@@ -31,3 +31,5 @@ Thời gian đo từ lúc chạy tiến trình tới HTTP 200 quan sát được
 ## Chuẩn bị lượt Meta thật
 
 Mở Quick Tunnel riêng và build APK debug với URL của lượt thử. APK dùng application ID `com.socialpilot.app.sp053qa` để cài song song. SHA nguồn `d3172f1`. SHA-256 APK `7198ea496d817445dcc5593662349720f27e616588674fa37f01050825496beb`. ADB cài và mở QA app trên Samsung SM-G990E thành công. Ca đăng nhập và cấp quyền Meta thật sẽ có kết quả riêng sau khi hoàn tất thiết lập callback và thử trên thiết bị.
+
+Sau khi Minh nạp cấu hình Meta thử cục bộ, backend trả health HTTP 200 `UP / CONFIGURED / socialpilot-oauth` qua loopback và Quick Tunnel. Spring báo khởi động trong 4,356 giây. Lúc đọc health, working set là 171,3 MiB và private memory là 217,4 MiB. Hai route start trả HTTP 200, dùng `www.facebook.com`, yêu cầu `business_management` và có callback trùng URL tunnel trong APK QA. Android API 36 nhận diện package QA đã cài. Các phép kiểm này xác nhận backend và cấu hình URL của lượt thử. Kết quả cấp quyền Meta, callback thật và trạng thái kênh trong app đang chờ thao tác trên Samsung.
