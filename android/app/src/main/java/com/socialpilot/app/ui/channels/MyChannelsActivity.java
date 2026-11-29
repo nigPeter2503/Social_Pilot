@@ -1,5 +1,6 @@
 package com.socialpilot.app.ui.channels;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
@@ -134,8 +135,9 @@ public final class MyChannelsActivity extends AppCompatActivity {
             case REAUTH_REQUIRED -> R.color.typegallery_warning;
             case DISCONNECTED -> R.color.typegallery_ink;
         }));
-        item.channelStatus.setBackgroundColor(getColor(channel.status == ConnectionStatus.CONNECTED
-                ? R.color.typegallery_ink : R.color.typegallery_muted_surface));
+        item.channelStatus.setBackgroundTintList(ColorStateList.valueOf(
+                getColor(channel.status == ConnectionStatus.CONNECTED
+                        ? R.color.typegallery_ink : R.color.typegallery_muted_surface)));
         boolean connectionNeeded = channel.status != ConnectionStatus.CONNECTED;
         item.channelCachedNotice.setVisibility(!online || connectionNeeded ? View.VISIBLE : View.GONE);
         boolean permissionRequired = false;

@@ -12,6 +12,8 @@
   <dimen name="typegallery_space_tight">4dp</dimen>
   <dimen name="typegallery_space_small">12dp</dimen>
   <dimen name="typegallery_space_group">24dp</dimen>
+  <dimen name="typegallery_corner_panel">8dp</dimen>
+  <dimen name="typegallery_corner_control">6dp</dimen>
 
   <style name="Theme.SocialPilot.TypeGallery" parent="Theme.MaterialComponents.Light.NoActionBar">
     <item name="colorPrimary">@color/typegallery_ink</item>
@@ -72,7 +74,7 @@
     <item name="android:letterSpacing">0</item>
     <item name="android:fontFamily">@font/manrope_medium</item>
     <item name="fontFamily">@font/manrope_medium</item>
-    <item name="cornerRadius">0dp</item>
+    <item name="cornerRadius">@dimen/typegallery_corner_control</item>
     <item name="strokeWidth">0dp</item>
     <item name="backgroundTint">@color/typegallery_action_fill</item>
     <item name="android:textColor">@color/typegallery_action_text</item>
@@ -98,7 +100,7 @@
     <item name="android:textColor">@color/typegallery_filter_text</item>
     <item name="android:foreground">@drawable/typegallery_focus</item>
     <item name="android:checkable">true</item>
-    <item name="chipCornerRadius">0dp</item>
+    <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.TypeGallery.Control</item>
     <item name="chipMinHeight">32dp</item>
     <item name="chipBackgroundColor">@color/typegallery_filter_fill</item>
     <item name="chipStrokeColor">@color/typegallery_rule</item>
@@ -107,5 +109,9 @@
     <item name="checkedIconVisible">false</item>
     <item name="ensureMinTouchTargetSize">true</item>
     <item name="rippleColor">@color/typegallery_pressed</item>
+  </style>
+  <style name="ShapeAppearanceOverlay.TypeGallery.Control" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/typegallery_corner_control</item>
   </style>
 </resources>

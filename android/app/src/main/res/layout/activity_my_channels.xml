@@ -20,7 +20,7 @@
       <LinearLayout android:id="@+id/channels_summary_panel"
           android:layout_width="match_parent" android:layout_height="wrap_content"
           android:layout_marginTop="@dimen/typegallery_space_small" android:orientation="vertical"
-          android:background="@color/typegallery_rust" android:padding="@dimen/typegallery_space_group"
+          android:background="@drawable/typegallery_summary_surface" android:padding="@dimen/typegallery_space_group"
           android:visibility="gone">
         <TextView android:id="@+id/channels_summary_total" style="@style/Widget.TypeGallery.ChannelTitle"
             android:layout_width="match_parent" android:layout_height="wrap_content"
