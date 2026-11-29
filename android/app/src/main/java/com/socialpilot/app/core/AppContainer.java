@@ -3,6 +3,7 @@ package com.socialpilot.app.core;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.util.Supplier;
 import androidx.room.Room;
 import androidx.work.WorkManager;
 import com.socialpilot.app.BuildConfig;
@@ -106,8 +107,16 @@ public final class AppContainer {
                 new OpenAiImageProvider(aiKeys.credentialSource(AiRequest.Provider.OPENAI)));
         images = new ImageService(modelSelections, imageProviders, provider -> aiKeys.status(provider).usable(),
                 ledger, imageStore, new BitmapTemplateRenderer(),
-                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()), io,
-                System::currentTimeMillis);
+                new ImageService.RevisionCheck() {
+                    @Override public boolean current(String id, long revision) {
+                        return database.channels().isConnectedRevision(id, revision, System.currentTimeMillis());
+                    }
+
+                    @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                            Supplier<ImageService.Result> claim) {
+                        return AppContainer.this.channels.claimIfConnectedRevision(id, revision, claim);
+                    }
+                }, io, System::currentTimeMillis);
         InstagramGraphClient graph = new InstagramGraphClient(connection -> database.channels().isConnectedGrant(
                 connection.provider, connection.externalAccountId, connection.sessionId, System.currentTimeMillis()));
         channels = new ChannelRepository(database, socialSecrets, graph, (scope, externalId, retiredAt) -> {

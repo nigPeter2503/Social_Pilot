@@ -8,15 +8,20 @@ import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.util.Supplier;
 import com.google.gson.Gson;
 import androidx.room.Room;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.data.ai.image.BitmapTemplateRenderer;
+import com.socialpilot.app.data.ai.image.ImageService;
+import com.socialpilot.app.data.ai.image.ImageStore;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.ImageSpec;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
@@ -40,6 +45,7 @@ import com.socialpilot.app.domain.contract.social.ConnectionStatus;
 import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.SocialOperation;
 import com.socialpilot.app.domain.editor.ContentVersion;
+import java.io.File;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -47,6 +53,7 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 import okhttp3.Protocol;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
@@ -586,6 +593,67 @@ public class ChannelRepositoryDeviceTest {
         assertNotNull(observed.get(0).branch(b.scope.channelId));
         assertNull(session.snapshot().branch(a.scope.channelId));
         assertNotNull(channels.credential(b.scope));
+    }
+
+    @Test public void imageDeliveryRejectsRoomRevisionEvenWhenCleanupIsDeferred() throws Exception {
+        open();
+        File files = new File(context.getCacheDir(), databaseName + "-images");
+        ImageStore images = new ImageStore(files);
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            throw new IllegalStateException("fixture cleanup deferred");
+        });
+        ChannelRepository.Snapshot a = channels.save(instagram("ig-a", "instagram-fake"));
+        ChannelRepository.Snapshot b = channels.save(page("fb-b", "facebook-fake"));
+        CountDownLatch readyToClaim = new CountDownLatch(1);
+        CountDownLatch allowClaim = new CountDownLatch(1);
+        AtomicReference<ImageService.Result> result = new AtomicReference<>();
+        ImageService.RevisionCheck revisions = new ImageService.RevisionCheck() {
+            @Override public boolean current(String id, long revision) {
+                return database.channels().isConnectedRevision(id, revision, System.currentTimeMillis());
+            }
+
+            @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                    Supplier<ImageService.Result> claim) {
+                assertTrue(current(id, revision));
+                readyToClaim.countDown();
+                try {
+                    assertTrue(allowClaim.await(10, TimeUnit.SECONDS));
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new AssertionError(interrupted);
+                }
+                return channels.claimIfConnectedRevision(id, revision, claim);
+            }
+        };
+        AtomicReference<Runnable> queued = new AtomicReference<>();
+        ImageService service = new ImageService(task -> null, Collections.emptyMap(), provider -> false,
+                null, images, new BitmapTemplateRenderer(), revisions, queued::set, System::currentTimeMillis);
+        ChannelTarget target = new ChannelTarget(a.scope.channelId, ChannelPlatform.INSTAGRAM,
+                a.scope.connectionRevision);
+        service.template(new ImageService.Request("fixture-img", target, "image",
+                ImageSpec.defaults(target.platform), "", "Fixture", "SocialPilot"), result::set);
+        FutureTask<Void> task = new FutureTask<>(queued.get(), null);
+        Thread worker = new Thread(task, "sp024-image-delivery-test");
+        worker.start();
+        try {
+            assertTrue(readyToClaim.await(10, TimeUnit.SECONDS));
+            String[] saved = files.list();
+            assertNotNull(saved);
+            assertEquals(1, saved.length);
+            assertEquals(DisconnectResult.CLEANUP_PENDING, channels.disconnect(a.scope));
+            assertNotNull(channels.credential(b.scope));
+            allowClaim.countDown();
+            task.get(10, TimeUnit.SECONDS);
+            assertEquals(ImageService.Result.Status.STALE, result.get().status);
+            assertNull(result.get().asset);
+            assertNull(images.file(saved[0]));
+        } finally {
+            allowClaim.countDown();
+            worker.join(10000);
+            String[] saved = files.list();
+            if (saved != null) for (String ref : saved) images.delete(ref);
+            files.delete();
+        }
     }
 
     @Test public void expiryDuringContainerCreationBlocksPublishUntilFreshConfirmation() {

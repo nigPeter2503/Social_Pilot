@@ -2,6 +2,7 @@ package com.socialpilot.app.data.repository;
 
 import android.database.SQLException;
 import android.util.Log;
+import androidx.core.util.Supplier;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.socialpilot.app.data.local.AppDatabase;
@@ -115,6 +116,11 @@ public final class ChannelRepository {
     public synchronized boolean isCurrent(Scope scope) {
         ChannelEntity row = current(scope);
         return usable(row) && readCredential(row) != null;
+    }
+
+    /** Claims a result under the same lock as disconnect and reconnect. Runs only local state changes. */
+    public synchronized <T> T claimIfConnectedRevision(String channelId, long revision, Supplier<T> claim) {
+        return channels.isConnectedRevision(channelId, revision, System.currentTimeMillis()) ? claim.get() : null;
     }
 
     public PageCheck checkFacebookPage(Scope scope) {

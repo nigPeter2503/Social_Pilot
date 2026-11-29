@@ -43,3 +43,17 @@ Chạy lại toàn bộ gate Android trên AVD API 36. Build APK, lint, build AP
 - `queuedPipelineSnapshotDropsRetiredBranchBeforeCleanupRuns` giữ snapshot A/B trong hàng đợi. Hook xác nhận Room đã commit ngắt A rồi mới giao snapshot. Observer và `Session.snapshot()` loại A và giữ B. Ca này bổ sung cho fixture JVM kiểm delta, terminal và quyết toán của A đã gửi.
 
 Main `c49676e` đã có [mapping SP-033 và đề xuất schema](../../agent-checkpoint-mapping.md), `CheckpointPolicy` và `MemoryCheckpointStore`. Wiring production vẫn dùng `CheckpointStore.NONE`. Ca B4 trên kiểm commit Room của **kết nối kênh**, còn lưu và khôi phục **checkpoint pipeline** qua Room thuộc SP-033. API 37 vẫn chưa chạy.
+
+### Callback ảnh đến sau khi ngắt kênh
+
+Ngày 29/11/2026, ba ca JVM mới cho template, fallback trước reserve và generated đều nhận `READY` trên mã gốc `ef398684`. Các ca giữ kết quả đọc revision sau khi file đã được lưu, ngắt A, chạy hook rồi kết nối lại trước khi cho job tiếp tục. Với bản sửa, cả ba trả `CANCELLED` và xóa file của revision cũ. Kênh B và revision mới của A vẫn nhận file, và ảnh đã sinh được quyết toán đúng một lần.
+
+Ca `imageDeliveryRejectsRoomRevisionEvenWhenCleanupIsDeferred` dùng Room, Keystore và bộ render template trên emulator. Khi Room đã commit ngắt A và hook cleanup báo cần thử lại, điểm chốt giao ảnh trả `STALE`, xóa file vừa lưu và giữ credential của B.
+
+Chạy Gradle Wrapper offline từ `android/` với JDK 21.
+
+```powershell
+.\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest :app:connectedDebugAndroidTest
+```
+
+Build hai APK thành công, 288/288 ca JVM đạt, lint 0 lỗi và 6 cảnh báo. Trên AVD `sp024_api36`, báo cáo XML ghi 65/67 ca đạt, 2 ca điều kiện UI bỏ qua như trên và 0 lỗi. API ảnh thật và thao tác gắn ảnh vào editor production chưa được kiểm trong lượt này. [Hợp đồng ảnh](../../ai-channel-images-contract.md#2-luồng-imageservice)
