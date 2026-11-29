@@ -51,16 +51,18 @@ hình chính vẫn khả dụng sau callback cũ thiếu phiên.
 
 ## Room và TypeGallery ngày 29/11/2026
 
-Bản cập nhật lấy `main` tại `c49676e`. Kênh của tôi đọc danh tính, trạng thái và quyền của Facebook Page và Instagram Professional qua `ChannelRepository` từ SP-022. Làm mới danh sách đọc lại Room. Kết quả thiếu bằng chứng hiện Chưa xác minh, kể cả mention.
+Bản cập nhật lấy `main` tại `c49676e`. Kênh của tôi đọc danh tính, trạng thái và quyền của Facebook Page và Instagram Professional qua `ChannelRepository` từ SP-022. Danh sách đọc lại Room khi quay về màn hình hoặc bấm Thử lại sau lỗi. Kết quả thiếu bằng chứng hiện Chưa xác minh, kể cả mention.
 
 Đợt đầu áp dụng palette kem, nâu đậm và đỏ gạch, thẻ trắng viền mảnh góc vuông, nút phẳng và viền focus 2dp cho Kênh của tôi. Android chuyển kích thước chữ sang `sp` và khoảng cách sang `dp`. EB Garamond và Manrope được đóng gói dưới dạng font tĩnh 400/500 để dùng offline, có kèm giấy phép OFL. [TypeGallery Design System](../typegallery-design-system-DESIGN.md) · [Nguồn EB Garamond](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [Nguồn Manrope](https://github.com/google/fonts/tree/main/ofl/manrope)
 
+Bố cục theo ảnh tham chiếu có thanh tiêu đề tối, thẻ tổng quan kết nối, bộ lọc Tất cả/Facebook/Instagram và thẻ kênh thu gọn. Mở **Xem quyền** để xem trạng thái theo từng thao tác. Màn hình dùng Back hệ thống và chỉ hiện **Thử lại** khi đọc lỗi.
+
 | Kiểm tra | Kết quả |
 | --- | --- |
-| `.\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest` | Đạt. 284 unit test, 0 lỗi lint, 7 cảnh báo. Hai APK đã build. |
+| `.\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest` | Đạt. 284 unit test, 0 lỗi lint, 6 cảnh báo. Hai APK đã build. |
 | Bộ glyph ở bốn font tĩnh | Đủ ký tự trong chuỗi VI của màn hình. |
-| `:app:connectedDebugAndroidTest` | Samsung SM-G990E, Android 16/API 36, package QA riêng `com.socialpilot.app.sp023qa.sp022review`. Đạt 61/61 ca, 0 bỏ qua. |
-| Giao diện TypeGallery với hai kênh Room giả lập | Một ca riêng đạt trên cùng thiết bị. [Facebook Page · EN](sp-023/sp-023-typegallery-facebook.png) · [Instagram Professional · VI](sp-023/sp-023-typegallery-instagram.png). |
+| `:app:connectedDebugAndroidTest` | Samsung SM-G990E, Android 16/API 36, package QA riêng `com.socialpilot.app.sp023layout.sp022review`. Đạt 61/61 ca, 0 bỏ qua. Lượt chạy trên package QA cũ có một ca yêu cầu Room trống gặp dữ liệu chụp ảnh còn lưu. |
+| Giao diện TypeGallery với hai kênh Room giả lập | Một ca riêng đạt trên cùng thiết bị. Lọc đúng từng nền tảng, mở/ẩn quyền và giữ bộ lọc cùng thẻ đang mở qua tái tạo Activity. [Tổng quan · EN](sp-023/sp-023-typegallery-facebook.png) · [Chi tiết Instagram · VI](sp-023/sp-023-typegallery-instagram.png). |
 | Quyền và reconnect với Meta thật | Chưa kiểm chứng trên bản cập nhật này. |
 
 ## Bàn giao còn mở

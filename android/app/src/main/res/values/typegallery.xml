@@ -7,12 +7,11 @@
   <color name="typegallery_success">#3D7A4A</color>
   <color name="typegallery_warning">#B45309</color>
   <color name="typegallery_pressed">#143C1518</color>
+  <color name="typegallery_muted_surface">#EDE8DE</color>
 
   <dimen name="typegallery_space_tight">4dp</dimen>
   <dimen name="typegallery_space_small">12dp</dimen>
   <dimen name="typegallery_space_group">24dp</dimen>
-  <dimen name="typegallery_space_card">36dp</dimen>
-  <dimen name="typegallery_space_section">48dp</dimen>
 
   <style name="Theme.SocialPilot.TypeGallery" parent="Theme.MaterialComponents.Light.NoActionBar">
     <item name="colorPrimary">@color/typegallery_ink</item>
@@ -23,9 +22,9 @@
     <item name="colorSurface">@color/typegallery_white</item>
     <item name="colorOnSurface">@color/typegallery_ink</item>
     <item name="colorError">@color/typegallery_rust</item>
-    <item name="android:windowBackground">@color/typegallery_paper</item>
-    <item name="android:statusBarColor">@color/typegallery_paper</item>
-    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowBackground">@color/typegallery_ink</item>
+    <item name="android:statusBarColor">@color/typegallery_ink</item>
+    <item name="android:windowLightStatusBar">false</item>
     <item name="android:navigationBarColor">@color/typegallery_ink</item>
   </style>
 
@@ -42,15 +41,15 @@
     <item name="fontFamily">@font/manrope_medium</item>
     <item name="android:lineSpacingMultiplier">1.5</item>
   </style>
-  <style name="Widget.TypeGallery.Headline" parent="Widget.TypeGallery.Body">
-    <item name="android:fontFamily">@font/eb_garamond_regular</item>
-    <item name="fontFamily">@font/eb_garamond_regular</item>
-    <item name="android:textSize">56sp</item>
-    <item name="android:lineSpacingMultiplier">1.05</item>
-  </style>
-  <style name="Widget.TypeGallery.ChannelTitle" parent="Widget.TypeGallery.Body">
+  <style name="Widget.TypeGallery.SectionTitle" parent="Widget.TypeGallery.Body">
     <item name="android:fontFamily">@font/eb_garamond_medium</item>
     <item name="fontFamily">@font/eb_garamond_medium</item>
+    <item name="android:textSize">24sp</item>
+    <item name="android:lineSpacingMultiplier">1.25</item>
+  </style>
+  <style name="Widget.TypeGallery.ChannelTitle" parent="Widget.TypeGallery.Body">
+    <item name="android:fontFamily">@font/eb_garamond_regular</item>
+    <item name="fontFamily">@font/eb_garamond_regular</item>
     <item name="android:textSize">36sp</item>
     <item name="android:lineSpacingMultiplier">1.15</item>
   </style>
@@ -91,5 +90,22 @@
     <item name="android:paddingStart">0dp</item>
     <item name="android:paddingEnd">0dp</item>
     <item name="android:minWidth">72dp</item>
+  </style>
+  <style name="Widget.TypeGallery.Filter" parent="Widget.MaterialComponents.Chip.Filter">
+    <item name="android:fontFamily">@font/manrope_medium</item>
+    <item name="fontFamily">@font/manrope_medium</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:textColor">@color/typegallery_filter_text</item>
+    <item name="android:foreground">@drawable/typegallery_focus</item>
+    <item name="android:checkable">true</item>
+    <item name="chipCornerRadius">0dp</item>
+    <item name="chipMinHeight">32dp</item>
+    <item name="chipBackgroundColor">@color/typegallery_filter_fill</item>
+    <item name="chipStrokeColor">@color/typegallery_rule</item>
+    <item name="chipStrokeWidth">1dp</item>
+    <item name="chipIconVisible">false</item>
+    <item name="checkedIconVisible">false</item>
+    <item name="ensureMinTouchTargetSize">true</item>
+    <item name="rippleColor">@color/typegallery_pressed</item>
   </style>
 </resources>

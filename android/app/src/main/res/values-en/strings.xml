@@ -46,9 +46,19 @@
   <string name="facebook_connected">Connected Page: %1$s</string>
   <string name="facebook_connected_short">Facebook Page connected.</string>
   <string name="my_channels">My channels</string>
-  <string name="channels_back">Back</string>
+  <string name="channels_overview">Connection overview</string>
+  <plurals name="channels_summary_total">
+    <item quantity="one">%d channel</item>
+    <item quantity="other">%d channels</item>
+  </plurals>
+  <string name="channels_summary_status">Connected %1$d · To connect %2$d</string>
+  <string name="channels_filter_all">All</string>
+  <string name="channels_filter_facebook">Facebook</string>
+  <string name="channels_filter_instagram">Instagram</string>
+  <string name="channels_filter_empty">No channels match this filter.</string>
+  <string name="channels_show_permissions">Show permissions</string>
+  <string name="channels_hide_permissions">Hide permissions</string>
   <string name="channels_loading">Loading channel information…</string>
-  <string name="channels_refresh">Refresh list</string>
   <string name="channels_retry">Retry</string>
   <string name="channels_empty">No saved channels yet.</string>
   <string name="channels_error">Could not load channel information. Please try again.</string>

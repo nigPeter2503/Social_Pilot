@@ -21,8 +21,14 @@ import com.socialpilot.app.domain.contract.social.SocialOperation;
 import com.socialpilot.app.ui.MainActivity;
 import com.socialpilot.app.ui.channels.MyChannelsViewModel.State;
 import com.socialpilot.app.ui.channels.MyChannelsViewModel.Status;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 public final class MyChannelsActivity extends AppCompatActivity {
+    private static final String FILTER = "filter";
+    private static final String EXPANDED_CHANNELS = "expanded_channels";
+    private final Set<String> expandedChannels = new HashSet<>();
     private ActivityMyChannelsBinding binding;
     private MyChannelsViewModel model;
 
@@ -36,8 +42,16 @@ public final class MyChannelsActivity extends AppCompatActivity {
             return insets;
         });
         model = new ViewModelProvider(this).get(MyChannelsViewModel.class);
-        binding.channelsBack.setOnClickListener(view -> finish());
-        binding.channelsRefresh.setOnClickListener(view -> model.refresh());
+        if (savedInstanceState != null) {
+            binding.channelsFilters.check(savedInstanceState.getInt(FILTER, R.id.channels_filter_all));
+            ArrayList<String> savedChannels = savedInstanceState.getStringArrayList(EXPANDED_CHANNELS);
+            if (savedChannels != null) expandedChannels.addAll(savedChannels);
+        }
+        binding.channelsFilters.setOnCheckedStateChangeListener((group, checked) -> {
+            State state = model.state().getValue();
+            if (state != null) renderChannelList(state);
+        });
+        binding.channelsRetry.setOnClickListener(view -> model.refresh());
         binding.channelsConnectFacebook.setOnClickListener(view -> MainActivity.openConnection(this, Platform.FACEBOOK));
         binding.channelsConnectInstagram.setOnClickListener(view -> MainActivity.openConnection(this, Platform.INSTAGRAM));
         model.state().observe(this, this::render);
@@ -48,13 +62,17 @@ public final class MyChannelsActivity extends AppCompatActivity {
         model.refresh();
     }
 
+    @Override protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(FILTER, binding.channelsFilters.getCheckedChipId());
+        outState.putStringArrayList(EXPANDED_CHANNELS, new ArrayList<>(expandedChannels));
+    }
+
     private void render(State state) {
         boolean hasChannels = !state.channels.isEmpty();
         boolean loading = state.status == Status.LOADING;
         binding.channelsProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
-        binding.channelsRefresh.setEnabled(!loading);
-        binding.channelsRefresh.setText(state.status == Status.ERROR || state.status == Status.OFFLINE
-                ? R.string.channels_retry : R.string.channels_refresh);
+        binding.channelsRetry.setVisibility(state.status == Status.ERROR ? View.VISIBLE : View.GONE);
         int emptyActions = state.status == Status.READY && !hasChannels ? View.VISIBLE : View.GONE;
         binding.channelsConnectFacebook.setVisibility(emptyActions);
         binding.channelsConnectInstagram.setVisibility(emptyActions);
@@ -67,11 +85,34 @@ public final class MyChannelsActivity extends AppCompatActivity {
         };
         binding.channelsMessage.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
         if (message != 0) binding.channelsMessage.setText(message);
+        binding.channelsSummaryPanel.setVisibility(hasChannels ? View.VISIBLE : View.GONE);
+        binding.channelsFilters.setVisibility(hasChannels ? View.VISIBLE : View.GONE);
+        if (hasChannels) {
+            int total = state.channels.size();
+            int connected = 0;
+            for (Channel channel : state.channels) {
+                if (channel.status == ConnectionStatus.CONNECTED) connected++;
+            }
+            binding.channelsSummaryTotal.setText(
+                    getResources().getQuantityString(R.plurals.channels_summary_total, total, total));
+            binding.channelsSummaryStatus.setText(
+                    getString(R.string.channels_summary_status, connected, total - connected));
+        }
+        renderChannelList(state);
+    }
 
+    private void renderChannelList(State state) {
+        int selected = binding.channelsFilters.getCheckedChipId();
+        Platform platform = selected == R.id.channels_filter_facebook ? Platform.FACEBOOK
+                : selected == R.id.channels_filter_instagram ? Platform.INSTAGRAM : null;
         binding.channelsList.removeAllViews();
         for (Channel channel : state.channels) {
-            renderChannel(channel, state.status == Status.READY);
+            if (platform == null || channel.platform == platform) {
+                renderChannel(channel, state.status == Status.READY);
+            }
         }
+        binding.channelsFilterEmpty.setVisibility(
+                !state.channels.isEmpty() && binding.channelsList.getChildCount() == 0 ? View.VISIBLE : View.GONE);
     }
 
     private void renderChannel(Channel channel, boolean online) {
@@ -89,20 +130,24 @@ public final class MyChannelsActivity extends AppCompatActivity {
             case DISCONNECTED -> R.string.channels_disconnected;
         });
         item.channelStatus.setTextColor(getColor(switch (channel.status) {
-            case CONNECTED -> R.color.typegallery_success;
+            case CONNECTED -> R.color.typegallery_paper;
             case REAUTH_REQUIRED -> R.color.typegallery_warning;
             case DISCONNECTED -> R.color.typegallery_ink;
         }));
+        item.channelStatus.setBackgroundColor(getColor(channel.status == ConnectionStatus.CONNECTED
+                ? R.color.typegallery_ink : R.color.typegallery_muted_surface));
         boolean connectionNeeded = channel.status != ConnectionStatus.CONNECTED;
         item.channelCachedNotice.setVisibility(!online || connectionNeeded ? View.VISIBLE : View.GONE);
         boolean permissionRequired = false;
         for (SocialOperation operation : SocialOperation.values()) {
-            ChannelCapability capability = channel.capability(operation);
-            permissionRequired |= capability.availability == CapabilityAvailability.PERMISSION_REQUIRED;
-            renderCapability(item, operationLabel(operation), capability);
+            permissionRequired |= channel.capability(operation).availability == CapabilityAvailability.PERMISSION_REQUIRED;
         }
-        // F1.B2 includes mention, which does not yet have a SocialOperation in the shared contract.
-        renderCapability(item, R.string.channels_op_mention, null);
+        renderPermissionDetails(item, channel, expandedChannels.contains(channel.channelId));
+        item.channelToggleCapabilities.setOnClickListener(view -> {
+            boolean expand = expandedChannels.add(channel.channelId);
+            if (!expand) expandedChannels.remove(channel.channelId);
+            renderPermissionDetails(item, channel, expand);
+        });
 
         if (online && (connectionNeeded || permissionRequired) && (facebookPage || instagramProfessional)) {
             item.channelOpenConnection.setVisibility(View.VISIBLE);
@@ -111,6 +156,18 @@ public final class MyChannelsActivity extends AppCompatActivity {
             item.channelOpenConnection.setOnClickListener(view -> MainActivity.openConnection(this, channel.platform));
         }
         binding.channelsList.addView(item.getRoot());
+    }
+
+    private void renderPermissionDetails(ItemChannelBinding item, Channel channel, boolean expanded) {
+        item.channelToggleCapabilities.setText(
+                expanded ? R.string.channels_hide_permissions : R.string.channels_show_permissions);
+        item.channelCapabilities.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        if (!expanded || item.channelCapabilities.getChildCount() != 0) return;
+        for (SocialOperation operation : SocialOperation.values()) {
+            renderCapability(item, operationLabel(operation), channel.capability(operation));
+        }
+        // The shared contract does not have a mention operation yet.
+        renderCapability(item, R.string.channels_op_mention, null);
     }
 
     private void renderCapability(ItemChannelBinding item, int label, ChannelCapability capability) {

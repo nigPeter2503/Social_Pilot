@@ -1,41 +1,82 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@color/typegallery_paper" android:fillViewport="true">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:paddingStart="@dimen/typegallery_space_group"
-      android:paddingEnd="@dimen/typegallery_space_group"
-      android:paddingTop="@dimen/typegallery_space_section"
-      android:paddingBottom="@dimen/typegallery_space_section">
-    <com.google.android.material.button.MaterialButton android:id="@+id/channels_back"
-        style="@style/Widget.TypeGallery.Button.Ghost"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="@string/channels_back" />
-    <TextView android:id="@+id/channels_title" style="@style/Widget.TypeGallery.Headline"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/typegallery_space_small" android:text="@string/my_channels" />
-    <ProgressBar android:id="@+id/channels_progress"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/typegallery_space_group" android:visibility="gone"
-        android:indeterminateTint="@color/typegallery_ink" />
-    <TextView android:id="@+id/channels_message" style="@style/Widget.TypeGallery.Body"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:accessibilityLiveRegion="polite" android:layout_marginTop="@dimen/typegallery_space_small" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/channels_refresh"
-        style="@style/Widget.TypeGallery.Button.Outline"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/typegallery_space_group" android:text="@string/channels_refresh" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/channels_connect_facebook"
-        style="@style/Widget.TypeGallery.Button"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/typegallery_space_small"
-        android:visibility="gone" android:text="@string/channels_open_facebook" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/channels_connect_instagram"
-        style="@style/Widget.TypeGallery.Button"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/typegallery_space_small"
-        android:visibility="gone" android:text="@string/channels_open_instagram" />
-    <LinearLayout android:id="@+id/channels_list"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" />
-  </LinearLayout>
-</ScrollView>
+    android:orientation="vertical">
+  <TextView android:id="@+id/channels_title" style="@style/Widget.TypeGallery.SectionTitle"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:minHeight="56dp" android:gravity="center_vertical"
+      android:background="@color/typegallery_ink" android:textColor="@color/typegallery_paper"
+      android:paddingStart="@dimen/typegallery_space_group" android:paddingEnd="@dimen/typegallery_space_group"
+      android:paddingTop="@dimen/typegallery_space_small" android:paddingBottom="@dimen/typegallery_space_small"
+      android:text="@string/my_channels" />
+
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:background="@color/typegallery_paper" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/typegallery_space_group">
+      <TextView style="@style/Widget.TypeGallery.SectionTitle"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/channels_overview" />
+      <LinearLayout android:id="@+id/channels_summary_panel"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_small" android:orientation="vertical"
+          android:background="@color/typegallery_rust" android:padding="@dimen/typegallery_space_group"
+          android:visibility="gone">
+        <TextView android:id="@+id/channels_summary_total" style="@style/Widget.TypeGallery.ChannelTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/typegallery_paper" />
+        <TextView android:id="@+id/channels_summary_status" style="@style/Widget.TypeGallery.Body"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/typegallery_space_tight" android:textColor="@color/typegallery_paper" />
+      </LinearLayout>
+      <ProgressBar android:id="@+id/channels_progress"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_small" android:visibility="gone"
+          android:indeterminateTint="@color/typegallery_ink" />
+      <TextView android:id="@+id/channels_message" style="@style/Widget.TypeGallery.Body"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" android:layout_marginTop="@dimen/typegallery_space_small" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/channels_retry"
+          style="@style/Widget.TypeGallery.Button.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_small" android:text="@string/channels_retry"
+          android:visibility="gone" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/channels_connect_facebook"
+          style="@style/Widget.TypeGallery.Button"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_small"
+          android:visibility="gone" android:text="@string/channels_open_facebook" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/channels_connect_instagram"
+          style="@style/Widget.TypeGallery.Button"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_small"
+          android:visibility="gone" android:text="@string/channels_open_instagram" />
+      <com.google.android.material.chip.ChipGroup android:id="@+id/channels_filters"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_group" android:visibility="gone"
+          app:chipSpacingHorizontal="@dimen/typegallery_space_tight" app:chipSpacingVertical="0dp"
+          app:singleSelection="true" app:selectionRequired="true" app:checkedChip="@id/channels_filter_all">
+        <com.google.android.material.chip.Chip android:id="@+id/channels_filter_all"
+            style="@style/Widget.TypeGallery.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_filter_all" />
+        <com.google.android.material.chip.Chip android:id="@+id/channels_filter_facebook"
+            style="@style/Widget.TypeGallery.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_filter_facebook" />
+        <com.google.android.material.chip.Chip android:id="@+id/channels_filter_instagram"
+            style="@style/Widget.TypeGallery.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_filter_instagram" />
+      </com.google.android.material.chip.ChipGroup>
+      <TextView android:id="@+id/channels_filter_empty" style="@style/Widget.TypeGallery.Body"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/typegallery_space_small"
+          android:accessibilityLiveRegion="polite" android:text="@string/channels_filter_empty"
+          android:visibility="gone" />
+      <LinearLayout android:id="@+id/channels_list"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" />
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

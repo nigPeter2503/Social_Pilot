@@ -46,9 +46,18 @@
   <string name="facebook_connected">Đã kết nối Page: %1$s</string>
   <string name="facebook_connected_short">Đã kết nối Facebook Page.</string>
   <string name="my_channels">Kênh của tôi</string>
-  <string name="channels_back">Quay lại</string>
+  <string name="channels_overview">Tổng quan kết nối</string>
+  <plurals name="channels_summary_total">
+    <item quantity="other">%d kênh của bạn</item>
+  </plurals>
+  <string name="channels_summary_status">%1$d đã kết nối · %2$d cần kết nối</string>
+  <string name="channels_filter_all">Tất cả</string>
+  <string name="channels_filter_facebook">Facebook</string>
+  <string name="channels_filter_instagram">Instagram</string>
+  <string name="channels_filter_empty">Chưa có kênh nào thuộc bộ lọc này.</string>
+  <string name="channels_show_permissions">Xem quyền</string>
+  <string name="channels_hide_permissions">Ẩn quyền</string>
   <string name="channels_loading">Đang tải thông tin kênh…</string>
-  <string name="channels_refresh">Làm mới danh sách</string>
   <string name="channels_retry">Thử lại</string>
   <string name="channels_empty">Chưa có kênh nào được lưu.</string>
   <string name="channels_error">Không đọc được thông tin kênh. Vui lòng thử lại.</string>
