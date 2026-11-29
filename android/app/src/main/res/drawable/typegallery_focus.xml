@@ -1,0 +1,8 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:state_focused="true" android:state_enabled="true">
+    <shape android:shape="rectangle">
+      <stroke android:width="2dp" android:color="@color/typegallery_rust" />
+    </shape>
+  </item>
+  <item android:drawable="@android:color/transparent" />
+</selector>

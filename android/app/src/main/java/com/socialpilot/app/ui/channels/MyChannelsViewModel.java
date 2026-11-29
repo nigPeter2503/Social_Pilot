@@ -30,7 +30,7 @@ public final class MyChannelsViewModel extends AndroidViewModel {
 
     public MyChannelsViewModel(@NonNull Application application) {
         super(application);
-        repository = ((SocialPilotApplication) application).container().channels;
+        repository = ((SocialPilotApplication) application).container().channelDirectory;
         refresh();
     }
 

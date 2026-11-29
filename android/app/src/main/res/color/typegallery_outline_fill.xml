@@ -1,0 +1,5 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:state_enabled="false" android:color="@android:color/transparent" android:alpha="0.35" />
+  <item android:state_hovered="true" android:color="@color/typegallery_ink" />
+  <item android:color="@android:color/transparent" />
+</selector>

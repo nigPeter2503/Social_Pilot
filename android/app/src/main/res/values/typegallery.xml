@@ -1,0 +1,95 @@
+<resources>
+  <color name="typegallery_ink">#3C1518</color>
+  <color name="typegallery_paper">#F5F0E8</color>
+  <color name="typegallery_rust">#A44A3F</color>
+  <color name="typegallery_white">#FFFFFF</color>
+  <color name="typegallery_rule">#D6CFC4</color>
+  <color name="typegallery_success">#3D7A4A</color>
+  <color name="typegallery_warning">#B45309</color>
+  <color name="typegallery_pressed">#143C1518</color>
+
+  <dimen name="typegallery_space_tight">4dp</dimen>
+  <dimen name="typegallery_space_small">12dp</dimen>
+  <dimen name="typegallery_space_group">24dp</dimen>
+  <dimen name="typegallery_space_card">36dp</dimen>
+  <dimen name="typegallery_space_section">48dp</dimen>
+
+  <style name="Theme.SocialPilot.TypeGallery" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <item name="colorPrimary">@color/typegallery_ink</item>
+    <item name="colorPrimaryVariant">@color/typegallery_ink</item>
+    <item name="colorOnPrimary">@color/typegallery_paper</item>
+    <item name="colorSecondary">@color/typegallery_rust</item>
+    <item name="colorOnSecondary">@color/typegallery_paper</item>
+    <item name="colorSurface">@color/typegallery_white</item>
+    <item name="colorOnSurface">@color/typegallery_ink</item>
+    <item name="colorError">@color/typegallery_rust</item>
+    <item name="android:windowBackground">@color/typegallery_paper</item>
+    <item name="android:statusBarColor">@color/typegallery_paper</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:navigationBarColor">@color/typegallery_ink</item>
+  </style>
+
+  <style name="Widget.TypeGallery.Body" parent="">
+    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">@color/typegallery_ink</item>
+    <item name="android:fontFamily">@font/manrope_regular</item>
+    <item name="fontFamily">@font/manrope_regular</item>
+    <item name="android:lineSpacingMultiplier">1.75</item>
+  </style>
+  <style name="Widget.TypeGallery.Caption" parent="Widget.TypeGallery.Body">
+    <item name="android:textSize">12sp</item>
+    <item name="android:fontFamily">@font/manrope_medium</item>
+    <item name="fontFamily">@font/manrope_medium</item>
+    <item name="android:lineSpacingMultiplier">1.5</item>
+  </style>
+  <style name="Widget.TypeGallery.Headline" parent="Widget.TypeGallery.Body">
+    <item name="android:fontFamily">@font/eb_garamond_regular</item>
+    <item name="fontFamily">@font/eb_garamond_regular</item>
+    <item name="android:textSize">56sp</item>
+    <item name="android:lineSpacingMultiplier">1.05</item>
+  </style>
+  <style name="Widget.TypeGallery.ChannelTitle" parent="Widget.TypeGallery.Body">
+    <item name="android:fontFamily">@font/eb_garamond_medium</item>
+    <item name="fontFamily">@font/eb_garamond_medium</item>
+    <item name="android:textSize">36sp</item>
+    <item name="android:lineSpacingMultiplier">1.15</item>
+  </style>
+  <style name="Widget.TypeGallery.Button" parent="Widget.MaterialComponents.Button">
+    <item name="android:minHeight">48dp</item>
+    <item name="android:minWidth">128dp</item>
+    <item name="android:paddingStart">@dimen/typegallery_space_group</item>
+    <item name="android:paddingEnd">@dimen/typegallery_space_group</item>
+    <item name="android:paddingTop">@dimen/typegallery_space_small</item>
+    <item name="android:paddingBottom">@dimen/typegallery_space_small</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:insetLeft">0dp</item>
+    <item name="android:insetRight">0dp</item>
+    <item name="android:stateListAnimator">@null</item>
+    <item name="android:elevation">0dp</item>
+    <item name="android:foreground">@drawable/typegallery_focus</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:fontFamily">@font/manrope_medium</item>
+    <item name="fontFamily">@font/manrope_medium</item>
+    <item name="cornerRadius">0dp</item>
+    <item name="strokeWidth">0dp</item>
+    <item name="backgroundTint">@color/typegallery_action_fill</item>
+    <item name="android:textColor">@color/typegallery_action_text</item>
+    <item name="rippleColor">@color/typegallery_pressed</item>
+  </style>
+  <style name="Widget.TypeGallery.Button.Outline">
+    <item name="backgroundTint">@color/typegallery_outline_fill</item>
+    <item name="android:textColor">@color/typegallery_outline_text</item>
+    <item name="strokeColor">@color/typegallery_outline_stroke</item>
+    <item name="strokeWidth">1dp</item>
+  </style>
+  <style name="Widget.TypeGallery.Button.Ghost">
+    <item name="backgroundTint">@color/typegallery_outline_fill</item>
+    <item name="android:textColor">@color/typegallery_ghost_text</item>
+    <item name="android:paddingStart">0dp</item>
+    <item name="android:paddingEnd">0dp</item>
+    <item name="android:minWidth">72dp</item>
+  </style>
+</resources>

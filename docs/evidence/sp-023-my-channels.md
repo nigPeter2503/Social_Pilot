@@ -49,11 +49,25 @@ Android Gradle Wrapper đạt `assembleDebug`, `testDebugUnitTest`, `lintDebug` 
 AndroidJUnitRunner đạt 35/35, gồm mở BYOK, định tuyến hai provider và kiểm màn
 hình chính vẫn khả dụng sau callback cũ thiếu phiên.
 
+## Room và TypeGallery ngày 29/11/2026
+
+Bản cập nhật lấy `main` tại `c49676e`. Kênh của tôi đọc danh tính, trạng thái và quyền của Facebook Page và Instagram Professional qua `ChannelRepository` từ SP-022. Làm mới danh sách đọc lại Room. Kết quả thiếu bằng chứng hiện Chưa xác minh, kể cả mention.
+
+Đợt đầu áp dụng palette kem, nâu đậm và đỏ gạch, thẻ trắng viền mảnh góc vuông, nút phẳng và viền focus 2dp cho Kênh của tôi. Android chuyển kích thước chữ sang `sp` và khoảng cách sang `dp`. EB Garamond và Manrope được đóng gói dưới dạng font tĩnh 400/500 để dùng offline, có kèm giấy phép OFL. [TypeGallery Design System](../typegallery-design-system-DESIGN.md) · [Nguồn EB Garamond](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · [Nguồn Manrope](https://github.com/google/fonts/tree/main/ofl/manrope)
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `.\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest` | Đạt. 284 unit test, 0 lỗi lint, 7 cảnh báo. Hai APK đã build. |
+| Bộ glyph ở bốn font tĩnh | Đủ ký tự trong chuỗi VI của màn hình. |
+| `:app:connectedDebugAndroidTest` | Samsung SM-G990E, Android 16/API 36, package QA riêng `com.socialpilot.app.sp023qa.sp022review`. Đạt 61/61 ca, 0 bỏ qua. |
+| Giao diện TypeGallery với hai kênh Room giả lập | Một ca riêng đạt trên cùng thiết bị. [Facebook Page · EN](sp-023/sp-023-typegallery-facebook.png) · [Instagram Professional · VI](sp-023/sp-023-typegallery-instagram.png). |
+| Quyền và reconnect với Meta thật | Chưa kiểm chứng trên bản cập nhật này. |
+
 ## Bàn giao còn mở
 
 | Phần còn mở | Điều kiện tiếp tục |
 | --- | --- |
-| Hai kênh thật, thời điểm xác minh sau restart và cập nhật khi thu hồi quyền | Minh bàn giao repository production SP-022 phát snapshot metadata đã lưu, đúng phạm vi tài khoản/kênh/revision. Đối chiếu kiểu Instagram trên `main`; dùng tài khoản thử có đủ quyền. Sau khi nối, chạy lại các ca offline với thời điểm xác minh thật và cạnh tranh revision tại điểm ghi. |
+| Hai kênh thật, thời điểm xác minh sau restart và cập nhật khi thu hồi quyền | Repository SP-022 đã nối. Minh và Nghị cần đối chiếu việc adapter ghi kết quả cho từng operation, rồi chạy ca offline với thời điểm xác minh thật và ca cạnh tranh revision tại điểm ghi. |
 | Reconnect theo kênh, callback và xoay trong lúc kết nối | Minh bàn giao API bắt đầu bằng `channelId`, callback và cập nhật snapshot. Thiện xác nhận điều hướng. Ca tái tạo Activity hiện chỉ xác nhận màn hình tiếp tục mở. Chạy lại ca xoay trong lúc đang tải/kết nối, theo dõi lần gọi mạng và lần mở OAuth. |
 | Mention | Hợp đồng Java chưa có operation mention. Màn hình hiển thị Chưa xác minh. Minh và Nghị xác nhận operation, trạng thái quyền và ca đối chiếu theo tài khoản trước khi nghiệm thu. [Ghi nhận trên issue](https://github.com/nigPeter2503/Social_Pilot/issues/25#issuecomment-7058172808) |
 

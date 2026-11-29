@@ -11,23 +11,35 @@ import com.socialpilot.app.data.ai.AiKeyRepository;
 import com.socialpilot.app.data.ai.ByokKeyVerifier;
 import com.socialpilot.app.data.ai.ModelRegistryParser;
 import com.socialpilot.app.data.ai.ModelSelectionStore;
+import com.socialpilot.app.data.ai.image.BitmapTemplateRenderer;
+import com.socialpilot.app.data.ai.image.ImageProvider;
+import com.socialpilot.app.data.ai.image.ImageService;
+import com.socialpilot.app.data.ai.image.ImageStore;
+import com.socialpilot.app.data.ai.image.OpenAiImageProvider;
+import com.socialpilot.app.data.ai.ledger.BudgetLedger;
+import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
+import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
+import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
+import com.socialpilot.app.domain.contract.ai.AiRequest;
+import com.socialpilot.app.domain.contract.ai.AttemptLedger;
 import com.socialpilot.app.domain.contract.ai.ModelRegistry;
-import com.socialpilot.app.domain.contract.ai.UsageLog;
 import com.socialpilot.app.domain.contract.secret.SecretNamespace;
 import com.socialpilot.app.domain.contract.secret.SecretStore;
 import com.socialpilot.app.prototype.DemoStreamCoordinator;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.TimeZone;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -39,21 +51,29 @@ public final class AppContainer {
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
     public final FacebookOAuthCoordinator facebookOAuth;
-    public final ChannelDirectoryRepository channels;
+    public final ChannelDirectoryRepository channelDirectory;
     public final EncryptedOAuthStore oauthStore;
     public final InstagramPublishRepository instagram;
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
     public final SecretStore socialSecrets;
+    public final ChannelRepository channels;
     public final AiKeyRepository aiKeys;
     public final ModelRegistry modelRegistry;
     public final ModelSelectionStore modelSelections;
-    /** Null until the SP-029 ledger exists; the gateway then rejects every dispatch. */
-    public final UsageLog usageLog = null;
+    /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
+    public final AttemptLedger ledger;
     public final AiGateway ai;
+    /** Week-3 text pipeline (SP-031); every stage goes through {@link #ai}. */
+    public final ChannelPipeline pipeline;
+    /** Private image files ({@code files/ai_images}, excluded from backup). */
+    public final ImageStore imageStore;
+    /** Channel images and template fallback (SP-032); same selection, BYOK and ledger as text. */
+    public final ImageService images;
 
     public AppContainer(Context context) {
         Context app = context.getApplicationContext();
-        database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db").build();
+        database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db")
+                .addMigrations(AppDatabase.MIGRATION_1_2).build();
         drafts = new DraftRepository(database.drafts(), io);
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
                 .addMigrations(PrototypeDatabase.MIGRATION_1_2,
@@ -65,20 +85,35 @@ public final class AppContainer {
                 main.postDelayed(action, delay));
         sampleResults.markInterruptedOnOpen();
         sampleResults.reconcileWorkOnOpen(WorkManager.getInstance(app));
-        oauthStore = new EncryptedOAuthStore(app);
-        instagram = new InstagramPublishRepository(app, oauthStore);
-        facebookOAuth = new FacebookOAuthCoordinator(oauthStore, io, BuildConfig.OAUTH_API_BASE_URL);
-        channels = new ChannelDirectoryRepository(app, facebookOAuth, io);
         socialSecrets = new EncryptedSecretStore(app, SecretNamespace.SOCIAL_TOKEN);
+        channels = new ChannelRepository(database, socialSecrets);
+        oauthStore = new EncryptedOAuthStore(app, channels);
+        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
+        instagram = new InstagramPublishRepository(app, oauthStore);
+        facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
+                BuildConfig.OAUTH_API_BASE_URL);
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
         modelRegistry = loadRegistry(app);
         modelSelections = new ModelSelectionStore(
                 app.getSharedPreferences("ai_model_selection_v1", Context.MODE_PRIVATE), modelRegistry);
+        BudgetLedger budgetLedger = new BudgetLedger(
+                LedgerDatabase.open(app, LedgerDatabase.FILE_NAME).store(), System::currentTimeMillis);
+        // Only rows of earlier processes are touched, so this may run while new calls reserve.
+        io.execute(budgetLedger::recoverInterrupted);
+        ledger = budgetLedger;
         ai = new AiGateway(modelSelections, AiGateway.adapters(aiKeys, modelRegistry),
-                provider -> aiKeys.status(provider).usable(), null, usageLog, io,
-                System::currentTimeMillis, () -> TimeZone.getDefault().getID());
+                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis);
+        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis);
+        imageStore = new ImageStore(new File(app.getFilesDir(), "ai_images"));
+        Map<AiRequest.Provider, ImageProvider> imageProviders = new EnumMap<>(AiRequest.Provider.class);
+        imageProviders.put(AiRequest.Provider.OPENAI,
+                new OpenAiImageProvider(aiKeys.credentialSource(AiRequest.Provider.OPENAI)));
+        // Channel connection revisions are wired with SP-022; until then the caller's revision is trusted.
+        images = new ImageService(modelSelections, imageProviders, provider -> aiKeys.status(provider).usable(),
+                ledger, imageStore, new BitmapTemplateRenderer(), ImageService.CALLER_REVISION, io,
+                System::currentTimeMillis);
     }
 
     private static ModelRegistry loadRegistry(Context context) {

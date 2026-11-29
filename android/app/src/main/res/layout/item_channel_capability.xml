@@ -1,16 +1,20 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:layout_marginTop="12dp">
-  <TextView android:id="@+id/capability_operation"
-      android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:textAppearance="?attr/textAppearanceSubtitle1" android:textStyle="bold" />
-  <TextView android:id="@+id/capability_status"
-      android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:textAppearance="?attr/textAppearanceBody2" />
-  <TextView android:id="@+id/capability_reason"
-      android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:visibility="gone" />
-  <TextView android:id="@+id/capability_verified"
-      android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:visibility="gone" />
+    android:orientation="vertical">
+  <View android:layout_width="match_parent" android:layout_height="1dp"
+      android:background="@color/typegallery_rule" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:minHeight="48dp"
+      android:paddingTop="@dimen/typegallery_space_small" android:paddingBottom="@dimen/typegallery_space_small">
+    <TextView android:id="@+id/capability_operation" style="@style/Widget.TypeGallery.Body"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:fontFamily="@font/manrope_medium" android:fontFamily="@font/manrope_medium" />
+    <TextView android:id="@+id/capability_status" style="@style/Widget.TypeGallery.Body"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/capability_reason" style="@style/Widget.TypeGallery.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+    <TextView android:id="@+id/capability_verified" style="@style/Widget.TypeGallery.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+  </LinearLayout>
 </LinearLayout>

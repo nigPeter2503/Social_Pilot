@@ -1,32 +1,33 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginTop="16dp">
+    android:layout_marginTop="@dimen/typegallery_space_section"
+    app:cardBackgroundColor="@color/typegallery_white" app:cardCornerRadius="0dp"
+    app:cardElevation="0dp" app:cardMaxElevation="0dp"
+    app:strokeColor="@color/typegallery_rule" app:strokeWidth="1dp">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="16dp">
-    <TextView android:id="@+id/channel_name"
+      android:orientation="vertical" android:padding="@dimen/typegallery_space_card">
+    <TextView android:id="@+id/channel_account" style="@style/Widget.TypeGallery.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/channel_name" style="@style/Widget.TypeGallery.ChannelTitle"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceHeadline6" />
-    <TextView android:id="@+id/channel_account"
+        android:layout_marginTop="@dimen/typegallery_space_tight" />
+    <TextView android:id="@+id/channel_account_id" style="@style/Widget.TypeGallery.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/channel_status" style="@style/Widget.TypeGallery.Body"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" android:textAppearance="?attr/textAppearanceBody1" />
-    <TextView android:id="@+id/channel_account_id"
+        android:layout_marginTop="@dimen/typegallery_space_small" />
+    <TextView android:id="@+id/channel_cached_notice" style="@style/Widget.TypeGallery.Caption"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceBody2" />
-    <TextView android:id="@+id/channel_status"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:textStyle="bold" />
-    <TextView android:id="@+id/channel_cached_notice"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" android:text="@string/channels_cached_notice"
-        android:visibility="gone" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/channel_open_connection"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:visibility="gone"
-        android:text="@string/channels_open_facebook" />
+        android:layout_marginTop="@dimen/typegallery_space_tight"
+        android:text="@string/channels_cached_notice" android:visibility="gone" />
     <LinearLayout android:id="@+id/channel_capabilities"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" android:orientation="vertical" />
+        android:layout_marginTop="@dimen/typegallery_space_group" android:orientation="vertical" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/channel_open_connection"
+        style="@style/Widget.TypeGallery.Button.Outline"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/typegallery_space_group" android:visibility="gone" />
   </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

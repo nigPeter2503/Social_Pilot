@@ -12,6 +12,7 @@ import com.socialpilot.app.data.repository.ChannelDirectory.Channel;
 import com.socialpilot.app.databinding.ActivityMyChannelsBinding;
 import com.socialpilot.app.databinding.ItemChannelBinding;
 import com.socialpilot.app.databinding.ItemChannelCapabilityBinding;
+import com.socialpilot.app.domain.contract.social.AccountType;
 import com.socialpilot.app.domain.contract.social.CapabilityAvailability;
 import com.socialpilot.app.domain.contract.social.ChannelCapability;
 import com.socialpilot.app.domain.contract.social.ConnectionStatus;
@@ -75,19 +76,23 @@ public final class MyChannelsActivity extends AppCompatActivity {
 
     private void renderChannel(Channel channel, boolean online) {
         ItemChannelBinding item = ItemChannelBinding.inflate(getLayoutInflater(), binding.channelsList, false);
-        boolean facebookPage = "FACEBOOK".equals(channel.identity.platform)
-                && "PAGE".equals(channel.identity.accountType);
-        boolean instagramProfessional = "INSTAGRAM".equals(channel.identity.platform)
-                && "PROFESSIONAL".equals(channel.identity.accountType);
+        boolean facebookPage = channel.platform == Platform.FACEBOOK && channel.accountType == AccountType.PAGE;
+        boolean instagramProfessional = channel.platform == Platform.INSTAGRAM
+                && channel.accountType == AccountType.PROFESSIONAL;
         item.channelName.setText(channel.displayName);
         item.channelAccount.setText(facebookPage ? R.string.channels_facebook_page
                 : instagramProfessional ? R.string.channels_instagram_professional : R.string.channels_other_account);
-        item.channelAccountId.setText(getString(R.string.channels_account_id, channel.identity.externalAccountId));
+        item.channelAccountId.setText(getString(R.string.channels_account_id, channel.externalAccountId));
         item.channelStatus.setText(switch (channel.status) {
             case CONNECTED -> R.string.channels_connected;
             case REAUTH_REQUIRED -> R.string.channels_reauth_required;
             case DISCONNECTED -> R.string.channels_disconnected;
         });
+        item.channelStatus.setTextColor(getColor(switch (channel.status) {
+            case CONNECTED -> R.color.typegallery_success;
+            case REAUTH_REQUIRED -> R.color.typegallery_warning;
+            case DISCONNECTED -> R.color.typegallery_ink;
+        }));
         boolean connectionNeeded = channel.status != ConnectionStatus.CONNECTED;
         item.channelCachedNotice.setVisibility(!online || connectionNeeded ? View.VISIBLE : View.GONE);
         boolean permissionRequired = false;
@@ -103,8 +108,7 @@ public final class MyChannelsActivity extends AppCompatActivity {
             item.channelOpenConnection.setVisibility(View.VISIBLE);
             item.channelOpenConnection.setText(facebookPage
                     ? R.string.channels_open_facebook : R.string.channels_open_instagram);
-            item.channelOpenConnection.setOnClickListener(view -> MainActivity.openConnection(this,
-                    facebookPage ? Platform.FACEBOOK : Platform.INSTAGRAM));
+            item.channelOpenConnection.setOnClickListener(view -> MainActivity.openConnection(this, channel.platform));
         }
         binding.channelsList.addView(item.getRoot());
     }
@@ -113,12 +117,19 @@ public final class MyChannelsActivity extends AppCompatActivity {
         ItemChannelCapabilityBinding row = ItemChannelCapabilityBinding.inflate(
                 getLayoutInflater(), item.channelCapabilities, false);
         row.capabilityOperation.setText(label);
-        row.capabilityStatus.setText(capability == null ? R.string.channels_unverified : switch (capability.availability) {
+        CapabilityAvailability availability = capability == null
+                ? CapabilityAvailability.UNVERIFIED : capability.availability;
+        row.capabilityStatus.setText(switch (availability) {
             case AVAILABLE -> R.string.channels_available;
             case PERMISSION_REQUIRED -> R.string.channels_permission_required;
             case UNSUPPORTED -> R.string.channels_unsupported;
             case UNVERIFIED -> R.string.channels_unverified;
         });
+        row.capabilityStatus.setTextColor(getColor(switch (availability) {
+            case AVAILABLE -> R.color.typegallery_success;
+            case PERMISSION_REQUIRED -> R.color.typegallery_warning;
+            case UNSUPPORTED, UNVERIFIED -> R.color.typegallery_ink;
+        }));
         int reason = capability == null ? R.string.channels_mention_pending : reasonLabel(capability);
         if (reason != 0) {
             row.capabilityReason.setVisibility(View.VISIBLE);
