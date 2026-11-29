@@ -485,8 +485,8 @@ public class ChannelRepositoryDeviceTest {
                             throw new java.io.IOException(failure);
                         }
                     }
-                    String id = publish ? "post-1"
-                            : "GET".equals(chain.request().method()) ? session.accountId : "container-1";
+                    String id = publish ? "876543210"
+                            : "GET".equals(chain.request().method()) ? session.accountId : "123456789";
                     return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
                             .code(200).message("Fixture").body(ResponseBody.create(
                                     "{\"id\":\"" + id + "\"}", null)).build();
@@ -512,8 +512,8 @@ public class ChannelRepositoryDeviceTest {
         assertFalse(preferences.contains(session.accountId));
         String retained = preferences.getString("retained:" + channel.scope.channelId + ":v1", null);
         assertNotNull(retained);
-        assertFalse(retained.contains("container-1"));
-        assertFalse(retained.contains("post-1"));
+        assertFalse(retained.contains("123456789"));
+        assertFalse(retained.contains("876543210"));
     }
 
     @Test public void choosingImmediateEraseKeepsOnlyTheManualCheckAfterReconnect() {
