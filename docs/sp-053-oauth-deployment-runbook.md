@@ -1,8 +1,35 @@
 # SP-053 · Runbook triển khai và kiểm chứng OAuth qua HTTPS
 
+Minh chọn Cloudflare Quick Tunnel cho lượt kiểm thử ngày 29/11. Backend Spring Boot và `cloudflared` chạy trên cùng một máy Windows. Bản bàn giao cần chốt hostname, revision và hai hiện vật JAR/APK. [Issue #55](https://github.com/nigPeter2503/Social_Pilot/issues/55) · [Kết quả ngày 29/11](evidence/sp-053-quick-tunnel-verification-2026-11-29.md)
+
+## Bắt đầu một lượt Quick Tunnel với hai kênh
+
+1. Tại `backend/` của revision ứng viên, dùng JDK 21 chạy `.\gradlew.bat test bootJar`. Lưu JAR và checksum từ `Get-FileHash .\build\libs\socialpilot-backend-0.1.0.jar -Algorithm SHA256`. Chuẩn bị một JAR đã kiểm chứng để quay lui. [Cấu hình mẫu](../backend/.env.example)
+2. Trên máy chạy backend, mở Quick Tunnel bằng `cloudflared tunnel --url http://127.0.0.1:8080` và ghi hostname HTTPS được cấp. Giữ connector chạy qua các lần restart JAR. URL `*.trycloudflare.com` được cấp lại khi khởi động Quick Tunnel mới. [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+3. Đăng ký chính xác `https://<hostname>/api/oauth/facebook/callback` trong Valid OAuth Redirect URIs của Meta app đang dùng. Đặt cùng URI vào `FACEBOOK_REDIRECT_URI`. Cả Facebook Page và Instagram Professional dùng đường dẫn callback này. Nạp `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_TARGET_PAGE_ID`, `FACEBOOK_GRAPH_API_VERSION` và, nếu Page cần quyền Business Portfolio, `FACEBOOK_BUSINESS_MANAGED_PAGE` ở môi trường tiến trình. Đặt `SERVER_ADDRESS=127.0.0.1` và `PORT=8080`. [Cấu hình OAuth của SP-022](https://github.com/nigPeter2503/Social_Pilot/pull/96)
+4. Chạy `java -jar .\build\libs\socialpilot-backend-0.1.0.jar`. Kiểm `http://127.0.0.1:8080/api/health`, sau đó từ mạng hoặc thiết bị khác mở `https://<hostname>/api/health`. Cả hai cần trả HTTP 200, `UP`, `CONFIGURED` và `socialpilot-oauth`. Health chỉ cho biết tiến trình phản hồi và cấu hình có định dạng hợp lệ. Ghi riêng kết quả OAuth thật.
+5. Tại `android/`, build APK với đúng URL bằng `.\gradlew.bat '-PsocialpilotOauthApiBaseUrl=https://<hostname>/' :app:assembleDebug`. Giao Thiện hostname, SHA nguồn, SHA-256 JAR và APK, cùng kết quả health. Nếu phải tạo Quick Tunnel mới, đăng ký URI mới, khởi động lại backend với URI mới và build lại APK trước khi thử. [Hướng dẫn môi trường](development.md)
+
+Đặt App Secret trong môi trường của tiến trình bằng kho bí mật hoặc phiên nhập cục bộ phù hợp. Trong log và ảnh bàn giao, giữ thời gian, mã lỗi và thông tin nhận diện bản build. Che toàn bộ query callback và mọi giá trị token, state, verifier, mã handoff hay App Secret.
+
+## Kiểm restart, khả năng phục hồi và số đo
+
+1. Cài APK ứng viên. Qua trình duyệt hệ thống, kết nối mỗi kênh thật và đối chiếu đúng Page/Instagram sau khi mở lại app. Có thể dùng lại hồ sơ phù hợp với hostname và bản build đã chọn. [OAuth hai kênh của SP-022](evidence/sp-022-fixture-verification.md#oauth-meta-thật-qua-https-ngày-25112026) · [OAuth Instagram của SP-065](sp-065-instagram-oauth-verification.md)
+2. Để một phiên đăng nhập đang chờ ở trình duyệt. Restart **riêng JVM**, giữ connector cùng hostname. Khi health HTTPS trở lại HTTP 200, hoàn tất phiên cũ trong TTL phiên. Kỳ vọng `INVALID_STATE`. Bắt đầu phiên mới và kiểm kết nối thành công trên app. Ca Facebook thật đã có hồ sơ và hai ảnh từ SP-010. [Bằng chứng restart Facebook](evidence/sp-010-backend-restart-callback-2026-11-12.md)
+3. Ghi phiên bản JDK, thời điểm phát lệnh, thời điểm Spring báo sẵn sàng, thời gian tới HTTP 200 đầu tiên qua HTTPS và PID. Đo working set và private memory của PID bằng `Get-Process -Id <java-pid>`, chia `WorkingSet64` và `PrivateMemorySize64` cho `1MB` để ghi MiB. Ghi nguồn đo và thời điểm lấy mẫu. Lượt Quick Tunnel ngày 29/11 dùng một tiến trình Windows và không đo wake. Nếu dùng host có sleep, đo từ request đánh thức rồi thử callback mới.
+4. Diễn tập rollback trên môi trường thử. Giữ hostname và tunnel, dừng đúng JVM, kiểm SHA-256 JAR đã chọn rồi khởi động bằng cấu hình đã ghi. Kiểm health HTTPS, phiên OAuth mới và provider được hỗ trợ. Khôi phục JAR ứng viên và kiểm lại. Khi thử bằng Meta giả, ghi riêng kết quả điều hướng và để trạng thái đăng nhập thật ở **Chưa chạy**.
+
+Khi health loopback đạt nhưng HTTPS lỗi, kiểm trạng thái connector, hostname đang được cấp và cổng origin. Nếu health HTTPS đạt nhưng callback thất bại, đối chiếu callback URI trong Meta và backend với base URL trong APK, sau đó xem mã lỗi và quyền của tài khoản thử. `INVALID_STATE` sau restart là kết quả dự kiến của phiên cũ.
+
+## Hostname cố định cho bản bàn giao
+
+Khi có tên miền trên Cloudflare, tạo một tunnel có tên và thêm **Published application** với subdomain của nhóm trỏ về `http://127.0.0.1:8080`. Chạy connector trên host và xác nhận tunnel Healthy. Đăng ký callback ở Meta, cấu hình backend và build APK như trên với hostname cố định. Ghi người có quyền restart, cơ chế tự khởi động, chính sách sleep và chi phí đã thống nhất. Hostname này do route DNS giữ ổn định qua các lần restart connector. [Thiết lập Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) · [Cách định tuyến hostname](https://developers.cloudflare.com/tunnel/concepts/routing/)
+
+## Hồ sơ thử ngày 19/11
+
 **Revision đã thử:** `230c2a6` · **Ngày:** 19/11/2026 (Asia/Bangkok) · **Người thử trên điện thoại:** Ngô Gia Minh. Môi trường thử gồm JDK 21.0.7, một tiến trình Spring Boot trên Windows, Cloudflare Quick Tunnel và Samsung SM-G990E. Phạm vi kiểm chứng thực tế là OAuth Facebook Page. [Issue #55](https://github.com/nigPeter2503/Social_Pilot/issues/55)
 
-## Kết quả ngày 19/11
+### Kết quả ngày 19/11
 
 | Hạng mục | Kết quả | Bằng chứng |
 |---|---|---|
@@ -19,7 +46,7 @@
 
 Bằng chứng SP-010 dùng để đối chiếu ca restart trước đó. [Hồ sơ SP-010](https://github.com/nigPeter2503/Social_Pilot/blob/230c2a6/docs/evidence/sp-010-backend-restart-callback-2026-11-12.md)
 
-## Tái lập môi trường
+### Tái lập môi trường ngày 19/11
 
 1. Checkout revision cần triển khai. Mở PowerShell tại thư mục `backend` của worktree. Dùng JDK 21, chạy `.\gradlew.bat test bootJar` và xác nhận có `build\libs\socialpilot-backend-0.1.0.jar`. Ghi commit và kết quả test.
 2. Với lượt thử trên laptop, giữ backend chỉ lắng nghe tại loopback. Trong cửa sổ riêng chạy `cloudflared tunnel --url http://127.0.0.1:8080` và giữ tunnel mở trong toàn bộ ca kiểm thử. Với host đã có HTTPS, dùng hostname của host và cấu hình secret tại host. Xác nhận môi trường và trần chi trước khi đăng ký dịch vụ có phí. [Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
@@ -39,7 +66,7 @@ Bằng chứng SP-010 dùng để đối chiếu ca restart trước đó. [Hồ
 
 7. Mở SocialPilot, chọn **Kết nối Facebook Page**, dùng tài khoản thử đã được cấp quyền và xác nhận đúng Page đích. Ghi kết quả sau khi trình duyệt trả về app. Nếu có `stage=page_list code=ACCESS_DENIED`, so `FACEBOOK_TARGET_PAGE_ID` với Page được chọn và kiểm quyền tạo nội dung của tài khoản trên Page.
 
-## Kiểm restart và wake
+### Trình tự kiểm restart và wake ngày 19/11
 
 1. Bắt đầu một phiên OAuth từ app và dừng tại màn hình Facebook trước khi xác nhận. Giữ nguyên tunnel và hostname.
 2. Dừng **backend** và chạy lại đúng JAR với cùng biến môi trường. Kiểm `/api/health` trả `UP` rồi hoàn tất màn hình Facebook đang mở. Ghi kết quả `INVALID_STATE`.
@@ -48,7 +75,7 @@ Bằng chứng SP-010 dùng để đối chiếu ca restart trước đó. [Hồ
 
 Backend hiện giữ phiên OAuth tạm thời trong bộ nhớ một instance. Khi restart, phiên đang chờ hết hiệu lực. Client secret nằm phía backend và Android lưu credential nhận được trong kho mã hóa. Nếu triển khai nhiều instance, phải chốt cách chia sẻ phiên và TTL trước khi đưa lên host.
 
-## Rollback và bàn giao
+### Ghi nhận rollback và bàn giao ngày 19/11
 
 - Chọn JAR của revision đã kiểm chứng, giữ cấu hình môi trường phù hợp với revision đó và dùng lại hostname đã đăng ký. Khởi động JAR và gọi health qua HTTPS. Tạo phiên OAuth mới từ app rồi xác nhận callback thành công. Quy trình rollback ở trên chưa chạy trong lượt 19/11.
-- Giao Thiện URL HTTPS của môi trường dùng chung và Gradle property cần đặt. Trong PR đính kèm bảng lệnh, revision và ảnh đã lược bỏ dữ liệu nhạy cảm. Reviewer dự kiến là Đạt và Thiện. Quick Tunnel là môi trường kiểm thử có URL tạm. Host ổn định, ca sleep/wake, phạm vi LinkedIn và lần thử rollback cần ghi trạng thái theo kết quả thực tế trên ticket.
+- Giao Thiện URL HTTPS của môi trường dùng chung và Gradle property cần đặt. Trong PR đính kèm bảng lệnh, revision và ảnh đã lược bỏ dữ liệu nhạy cảm. Reviewer dự kiến là Đạt và Thiện. Lượt 19/11 dùng URL Quick Tunnel tạm. Host ổn định, sleep/wake và rollback theo dõi theo bản bàn giao hiện hành ở trên.
