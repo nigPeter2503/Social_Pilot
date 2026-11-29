@@ -12,6 +12,14 @@ import com.google.gson.Gson;
 import androidx.room.Room;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
+import com.socialpilot.app.domain.agent.ChannelPlatform;
+import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.PipelineInput;
+import com.socialpilot.app.domain.agent.PipelineSnapshot;
+import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.ChannelSecretCleanup;
 import com.socialpilot.app.data.local.DraftEntity;
@@ -547,6 +555,85 @@ public class ChannelRepositoryDeviceTest {
 
     @Test public void expirySweepOnStartAlsoRequiresFreshConfirmation() {
         assertExpiryRequiresConfirmation(true);
+    }
+
+    @Test public void queuedPipelineSnapshotDropsRetiredBranchBeforeCleanupRuns() {
+        open();
+        java.util.ArrayDeque<Runnable> queued = new java.util.ArrayDeque<>();
+        java.util.List<PipelineSnapshot> observed = new java.util.ArrayList<>();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            assertFalse(database.channels().isConnectedRevision(scope.channelId, scope.connectionRevision, retiredAt));
+            assertTrue(observed.isEmpty());
+            queued.removeFirst().run();
+        });
+        ChannelRepository.Snapshot a = channels.save(instagram("ig-a", "instagram-fake"));
+        ChannelRepository.Snapshot b = channels.save(page("fb-b", "facebook-fake"));
+        AiGateway gateway = new AiGateway(task -> null, new java.util.EnumMap<>(AiRequest.Provider.class),
+                provider -> false, null, queued::addLast, System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
+        ChannelPipeline pipeline = new ChannelPipeline(gateway, queued::addLast, System::currentTimeMillis,
+                CheckpointStore.NONE, channels::wasRetired);
+        ChannelPipeline.Session session = pipeline.start(new PipelineInput(
+                "fixture-brief", "Topic", "Goal", "Audience", "Neutral", "vi", Collections.emptyList(),
+                java.util.Arrays.asList(
+                        new ChannelTarget(a.scope.channelId, ChannelPlatform.INSTAGRAM, a.scope.connectionRevision),
+                        new ChannelTarget(b.scope.channelId, ChannelPlatform.FACEBOOK, b.scope.connectionRevision))),
+                observed::add);
+        assertNotNull(session.snapshot().branch(a.scope.channelId));
+        assertEquals(DisconnectResult.DISCONNECTED, channels.disconnect(a.scope));
+        assertEquals(1, observed.size());
+        assertNull(observed.get(0).branch(a.scope.channelId));
+        assertNotNull(observed.get(0).branch(b.scope.channelId));
+        assertNull(session.snapshot().branch(a.scope.channelId));
+        assertNotNull(channels.credential(b.scope));
+    }
+
+    @Test public void expiryDuringContainerCreationBlocksPublishUntilFreshConfirmation() {
+        open();
+        AtomicLong clock = new AtomicLong();
+        AtomicInteger containers = new AtomicInteger();
+        AtomicInteger publishes = new AtomicInteger();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt);
+            clock.set(retiredAt + TimeUnit.DAYS.toMillis(30) - 1);
+        });
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        ChannelRepository.Snapshot original = channels.save(instagram("ig-original", "instagram-old"));
+        SharedPreferences attempts = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        assertTrue(attempts.edit().putString(original.info.externalAccountId,
+                "{\"versionId\":\"old\",\"containerId\":\"123456789\"}").commit());
+        assertEquals(DisconnectResult.DISCONNECTED, store.disconnect(original.scope));
+        channels.save(instagram("ig-new", "instagram-new"));
+        EncryptedOAuthStore.InstagramSession session = store.instagramSession();
+        InstagramPublishRepository publisher = new InstagramPublishRepository(context, store,
+                ControlledInstagramGraph.withResponse(chain -> {
+                    String path = chain.request().url().encodedPath();
+                    String body;
+                    if (path.endsWith("/media")) {
+                        if (containers.incrementAndGet() == 1) clock.incrementAndGet();
+                        body = "{\"id\":\"123456789\"}";
+                    } else if (path.endsWith("/media_publish")) {
+                        publishes.incrementAndGet();
+                        body = "{\"id\":\"987654321\"}";
+                    } else if (path.endsWith("/987654321")) {
+                        body = "{\"id\":\"987654321\",\"permalink\":\"https://www.instagram.com/p/fixture/\"}";
+                    } else {
+                        body = "{\"id\":\"" + session.accountId + "\"}";
+                    }
+                    return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("Fixture").body(ResponseBody.create(body, null)).build();
+                }), clock::get);
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
+        ContentVersion version = new ContentVersion("new", "b1", session.accountId, null,
+                "Fixture post", "https://example.test/photo.jpg", clock.get());
+        InstagramPublishRepository.Result blocked = publisher.publish(version, session);
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, blocked.status);
+        assertEquals(1, containers.get());
+        assertEquals(0, publishes.get());
+        assertFalse(attempts.contains(session.accountId));
+        assertNull(publisher.confirmPriorPostChecked(blocked));
+        assertEquals(InstagramPublishRepository.Status.PUBLISHED, publisher.publish(version, session).status);
+        assertEquals(1, publishes.get());
     }
 
     private void assertExpiryRequiresConfirmation(boolean startupSweep) {

@@ -10,6 +10,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -131,6 +132,68 @@ public final class MainActivityConnectionDeviceTest {
                 onView(withId(R.id.disconnectInstagramButton)).check(matches(withEffectiveVisibility(GONE)));
                 reopened.onActivity(activity ->
                         assertEquals(View.VISIBLE, activity.findViewById(R.id.disconnectFacebookButton).getVisibility()));
+            }
+        } finally {
+            app.unregisterActivityLifecycleCallbacks(installModel);
+            worker.shutdownNow();
+            database.close();
+            app.deleteSharedPreferences(prefix + "secrets_social_v1");
+            app.deleteSharedPreferences(prefix + "oauth_secure_v1");
+            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+        }
+    }
+
+    @Test public void openConfirmationCannotAcknowledgeAfterSessionChanges() throws Exception {
+        SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
+                .getTargetContext().getApplicationContext();
+        String prefix = "sp024_ack_" + UUID.randomUUID() + "_";
+        Context isolated = new ContextWrapper(app) {
+            @Override public Context getApplicationContext() { return this; }
+            @Override public SharedPreferences getSharedPreferences(String name, int mode) {
+                return super.getSharedPreferences(prefix + name, mode);
+            }
+        };
+        AppDatabase database = Room.inMemoryDatabaseBuilder(app, AppDatabase.class).build();
+        ExecutorService worker = Executors.newSingleThreadExecutor();
+        ChannelRepository channels = new ChannelRepository(database,
+                new EncryptedSecretStore(isolated, SecretNamespace.SOCIAL_TOKEN));
+        EncryptedOAuthStore store = new EncryptedOAuthStore(isolated, channels);
+        InstagramPublishRepository repository = ControlledInstagramPublishRepository.create(isolated, store, chain -> {
+            throw new AssertionError("Manual check must block Graph");
+        });
+        java.util.concurrent.atomic.AtomicReference<MainViewModel> viewModel = new java.util.concurrent.atomic.AtomicReference<>();
+        Application.ActivityLifecycleCallbacks installModel = installMainViewModel(() -> {
+            MainViewModel model = new MainViewModel(app, new DraftRepository(database.drafts(), worker),
+                    new FacebookOAuthCoordinator(store, worker, "https://127.0.0.1/"),
+                    store, repository, worker, channels);
+            ((MutableLiveData<Set<Platform>>) model.restoreFailures()).setValue(Collections.emptySet());
+            viewModel.set(model);
+            return model;
+        });
+        app.registerActivityLifecycleCallbacks(installModel);
+        try {
+            Snapshot original = channels.save(connection("fixture-original", null));
+            SharedPreferences attempts = isolated.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+            String marker = "needs-check:" + original.scope.channelId;
+            assertTrue(attempts.edit().putString(marker, "fixture-check").commit());
+            try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+                scenario.onActivity(activity -> viewModel.get().reconcileInstagram());
+                worker.submit(() -> {}).get(5, TimeUnit.SECONDS);
+                scenario.onActivity(activity -> {
+                    View button = scrollToChannelControl(activity, R.id.instagramConfirmPrior);
+                    assertEquals(View.VISIBLE, button.getVisibility());
+                    assertTrue(button.performClick());
+                });
+                Snapshot replacement = channels.save(connection("fixture-reconnected", null));
+                assertEquals(original.scope.channelId, replacement.scope.channelId);
+                assertEquals(original.scope.connectionRevision + 1, replacement.scope.connectionRevision);
+                onView(withId(android.R.id.button1)).perform(click());
+                worker.submit(() -> {}).get(5, TimeUnit.SECONDS);
+                assertEquals("fixture-check", attempts.getString(marker, null));
+                InstagramPublishRepository.Result current = repository.reconcile(store.instagramSession());
+                assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, current.status);
+                assertNull(repository.confirmPriorPostChecked(current));
+                assertFalse(attempts.contains(marker));
             }
         } finally {
             app.unregisterActivityLifecycleCallbacks(installModel);

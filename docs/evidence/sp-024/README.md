@@ -33,3 +33,13 @@ Mã Android và fixture được kiểm tại `61250fa6e28fa0b45071d26749bdcf78a
 | B4 | `retiredChannelDropsLateContentBeforeCancellationAndKeepsOtherBranch` đưa delta và terminal tới sau khi fixture đổi hiệu lực revision, trước hook hủy. Observer và snapshot không chứa A, nhánh B hoàn tất, A chỉ chuẩn bị Outline và khoản đã gửi được quyết toán một lần. |
 
 API 37 và fixture của reviewer chưa chạy lại. B1 được kiểm ở repository với clock điều khiển, còn ca đổi session qua hộp thoại và ca TTL trôi trong lúc tạo container chưa có kiểm thử riêng. B4 kiểm thứ tự ở gateway và pipeline bằng tín hiệu revision điều khiển, còn ca mở cửa sổ bằng commit Room thật và trì hoãn hàng đợi giao snapshot cần phép thử tích hợp riêng. Nghiệm thu F1.B4 trên bản tích hợp giữ ở SP-052.
+
+### Bổ sung hai ca B1 và kiểm Room cho B4
+
+Chạy lại toàn bộ gate Android trên AVD API 36. Build APK, lint, build APK instrumentation và 285 JVM đạt. Instrumentation có 66 ca, gồm 64 đạt, 2 bỏ qua theo điều kiện test và 0 lỗi.
+
+- `openConfirmationCannotAcknowledgeAfterSessionChanges` mở hộp thoại thật, kết nối lại cùng tài khoản với revision mới, bấm xác nhận cũ rồi đọc marker. Marker còn nguyên cho đến khi xác nhận đúng session mới.
+- `expiryDuringContainerCreationBlocksPublishUntilFreshConfirmation` đẩy clock qua mốc TTL trong phản hồi tạo container. Trước xác nhận mới có 0 POST `/media_publish` và attempt chưa gửi đã được dọn. Sau xác nhận hợp lệ có đúng một POST và đọc được permalink.
+- `queuedPipelineSnapshotDropsRetiredBranchBeforeCleanupRuns` giữ snapshot A/B trong hàng đợi. Hook xác nhận Room đã commit ngắt A rồi mới giao snapshot. Observer và `Session.snapshot()` loại A và giữ B. Ca này bổ sung cho fixture JVM kiểm delta, terminal và quyết toán của A đã gửi.
+
+Main `c49676e` đã có [mapping SP-033 và đề xuất schema](../../agent-checkpoint-mapping.md), `CheckpointPolicy` và `MemoryCheckpointStore`. Wiring production vẫn dùng `CheckpointStore.NONE`. Ca B4 trên kiểm commit Room của **kết nối kênh**, còn lưu và khôi phục **checkpoint pipeline** qua Room thuộc SP-033. API 37 vẫn chưa chạy.
