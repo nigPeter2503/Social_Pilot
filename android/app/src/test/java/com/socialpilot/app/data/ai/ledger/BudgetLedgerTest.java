@@ -176,6 +176,7 @@ public final class BudgetLedgerTest {
     @Test public void restartKeepsInterruptedReservationsHeldAndVisible() {
         AiRequest request = request("a", "instagram");
         ledger.reserve(request, AiTaskType.CONTENT_TEXT, usd(70));
+        assertTrue(ledger.claimDispatch("a"));
         assertEquals(0, ledger.recoverInterrupted()); // Own process: untouched.
         BudgetLedger afterRestart = new BudgetLedger(store, () -> now);
         assertEquals(1, afterRestart.recoverInterrupted());
@@ -312,6 +313,32 @@ public final class BudgetLedgerTest {
         assertFalse(ledger.forMonth("2026-11").stream().anyMatch(record -> "a".equals(record.requestId)));
         assertEquals("instagram", store.raw("b").channelId);
         assertEquals(Admission.DUPLICATE_REQUEST, ledger.reserve("a", usd(1))); // ID still burned.
+    }
+
+    @Test public void recoveryAndRetirementConvergeInEitherOrder() {
+        for (boolean recoverFirst : new boolean[]{true, false}) {
+            MemoryLedgerStore rows = new MemoryLedgerStore();
+            BudgetLedger before = new BudgetLedger(rows, () -> now);
+            before.setLimits(new AttemptLedger.Limits("USD", 1_000, 10_000, "Asia/Bangkok"));
+            before.reserve(request("queued", "facebook"), AiTaskType.CONTENT_TEXT, usd(60));
+            before.reserve(request("claimed", "facebook"), AiTaskType.CONTENT_TEXT, usd(80));
+            assertTrue(before.claimDispatch("claimed"));
+            before.reserve(request("settled", "facebook"), AiTaskType.CONTENT_TEXT, usd(40));
+            before.settle("settled", usd(40));
+            before.reserve(request("other", "instagram"), AiTaskType.CONTENT_TEXT, usd(5));
+            before.settle("other", usd(5));
+            BudgetLedger after = new BudgetLedger(rows, () -> now);
+            if (recoverFirst) after.recoverInterrupted();
+            after.forgetChannel("facebook", 2);
+            if (!recoverFirst) after.recoverInterrupted();
+            assertEquals(125, after.currentSpend().dayMicros);
+            assertEquals(125, after.currentSpend().monthMicros);
+            assertEquals(AttemptEntity.RELEASED, rows.raw("queued").state);
+            assertEquals(AttemptEntity.UNCERTAIN, rows.raw("claimed").state);
+            assertNull(rows.raw("claimed").channelId);
+            assertEquals("instagram", rows.raw("other").channelId);
+            assertEquals(0, after.recoverInterrupted());
+        }
     }
 
     @Test public void disconnectClosesAdmissionAndDispatchForTheRetiredRevisionOnly() {

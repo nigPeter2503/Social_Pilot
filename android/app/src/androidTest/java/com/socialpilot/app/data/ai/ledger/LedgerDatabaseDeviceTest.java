@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.socialpilot.app.domain.contract.BudgetManager.Admission;
 import com.socialpilot.app.domain.contract.ai.AiCostEstimate;
+import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
 import com.socialpilot.app.domain.contract.ai.AiUsage;
 import com.socialpilot.app.domain.contract.ai.AttemptLedger;
@@ -188,6 +189,41 @@ public final class LedgerDatabaseDeviceTest {
         assertEquals(AttemptEntity.SETTLED, row.state);
         assertEquals("REPORTED", row.usageState);
         assertEquals(15, ledger.currentSpend().dayMicros);
+    }
+
+    @Test public void recoveryAndCleanupConvergeOnRoom() {
+        for (boolean recoveryFirst : new boolean[]{true, false}) {
+            LedgerDatabase database = openDatabase();
+            LedgerStore store = database.store();
+            BudgetLedger original = new BudgetLedger(store, () -> NOW);
+            original.setLimits(new AttemptLedger.Limits("USD", 1_000, 10_000, "Asia/Bangkok"));
+            String prefix = recoveryFirst ? "recovery-" : "cleanup-";
+            for (String id : new String[]{"queued", "claimed", "settled", "other"}) {
+                String channel = "other".equals(id) ? "B" : "A";
+                long amount = "queued".equals(id) ? 60 : "claimed".equals(id) ? 80 : "settled".equals(id) ? 40 : 5;
+                AiRequest request =
+                        new AiRequest("session", channel, 1L, "outline",
+                                prefix + id, AiRequest.Provider.OPENAI,
+                                "fixture-open", AiRequest.Task.TEXT, "fixture", 12);
+                assertEquals(Admission.RESERVED, original.reserve(request, AiTaskType.CONTENT_TEXT, usd(amount)));
+                if (!"queued".equals(id)) assertTrue(original.claimDispatch(prefix + id));
+                if ("settled".equals(id) || "other".equals(id)) original.settle(prefix + id, usd(amount));
+            }
+            database.close();
+            open.remove(database);
+            LedgerDatabase reopened = openDatabase();
+            BudgetLedger recovered = new BudgetLedger(reopened.store(), () -> NOW);
+            if (recoveryFirst) recovered.recoverInterrupted();
+            assertEquals(3, recovered.forgetChannel("A", 1));
+            if (!recoveryFirst) recovered.recoverInterrupted();
+            assertEquals(125, recovered.currentSpend().dayMicros);
+            assertEquals(AttemptEntity.RELEASED, reopened.ledger().find(prefix + "queued").state);
+            assertEquals(AttemptEntity.UNCERTAIN, reopened.ledger().find(prefix + "claimed").state);
+            assertEquals("B", reopened.ledger().find(prefix + "other").channelId);
+            reopened.close();
+            open.remove(reopened);
+            context.deleteDatabase(fileName);
+        }
     }
 
     @Test public void reopeningAfterAProcessDiedKeepsReservationsHeld() {

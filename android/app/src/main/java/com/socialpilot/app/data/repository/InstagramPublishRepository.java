@@ -36,9 +36,16 @@ public final class InstagramPublishRepository {
         public final String permalink;
         public final InstagramSession session;
         private final InstagramSession visibleSession;
+        private final String checkId;
 
         private Result(InstagramSession session, InstagramSession visibleSession, Status status,
                 String mediaId, String permalink) {
+            this(session, visibleSession, status, mediaId, permalink, null);
+        }
+
+        private Result(InstagramSession session, InstagramSession visibleSession, Status status,
+                       String mediaId, String permalink, String checkId) {
+            this.checkId = checkId;
             this.session = session;
             this.visibleSession = visibleSession;
             this.status = status;
@@ -57,6 +64,7 @@ public final class InstagramPublishRepository {
 
     private final EncryptedOAuthStore connections;
     private final SharedPreferences attempts;
+    private boolean evidenceWriteFailed;
     private final InstagramGraphClient graph;
     private final Clock clock;
     private final Gson gson = new Gson();
@@ -115,7 +123,7 @@ public final class InstagramPublishRepository {
                 }
                 // Legacy attempts did not record dispatch. Treat those and unreadable rows as uncertain.
                 if (attempt == null || !Boolean.FALSE.equals(attempt.dispatched)) {
-                    edit.putBoolean(NEEDS_CHECK + scope.channelId, true);
+                    edit.putString(NEEDS_CHECK + scope.channelId, newCheckId());
                     long expiresAt = retiredAtMillis + RETENTION_MILLIS;
                     if (!erase && attempt != null && attempt.versionId != null
                             && System.currentTimeMillis() < expiresAt) {
@@ -127,7 +135,7 @@ public final class InstagramPublishRepository {
             if (erase) {
                 for (String key : store.getAll().keySet()) {
                     if (!key.startsWith(retainedPrefix(scope))) continue;
-                    edit.putBoolean(NEEDS_CHECK + scope.channelId, true).remove(key);
+                    edit.putString(NEEDS_CHECK + scope.channelId, newCheckId()).remove(key);
                 }
             }
             if (!edit.commit()) throw new IllegalStateException("Could not clean the retired publish attempt");
@@ -160,18 +168,45 @@ public final class InstagramPublishRepository {
             int separator = key.indexOf(':', RETAINED.length());
             if (separator > RETAINED.length()) {
                 // The earlier acknowledgement does not cover a newly expired record.
-                edit.putBoolean(NEEDS_CHECK + key.substring(RETAINED.length(), separator), true);
+                edit.putString(NEEDS_CHECK + key.substring(RETAINED.length(), separator), newCheckId());
             }
         }
-        return edit == null || edit.commit();
+        if (edit != null && !edit.commit()) evidenceWriteFailed = true;
+        return !evidenceWriteFailed;
     }
 
-    public boolean confirmPriorPostChecked(InstagramSession session) {
-        Scope scope = session.scope();
+    private static String newCheckId() {
+        return java.util.UUID.randomUUID().toString();
+    }
+
+    private Result pendingCheckLocked(InstagramSession session) {
+        String key = NEEDS_CHECK + session.scope().channelId;
+        Object saved = attempts.getAll().get(key);
+        if (saved == null || Boolean.FALSE.equals(saved)) return null;
+        String checkId;
+        if (saved instanceof String && !((String) saved).isEmpty()) {
+            checkId = (String) saved;
+        } else {
+            checkId = newCheckId();
+            if (!attempts.edit().putString(key, checkId).commit()) {
+                evidenceWriteFailed = true;
+                return result(session, Status.ERROR);
+            }
+        }
+        return new Result(session, session, Status.CONFIRM_PRIOR_POST, null, null, checkId);
+    }
+
+    public Result confirmPriorPostChecked(Result shown) {
+        InstagramSession session = shown.session;
         synchronized (connections) {
-            if (scope == null || !connections.isCurrentInstagramSession(session)) return false;
+            if (session.scope() == null || !connections.isCurrentInstagramSession(session)) return cancelled(session);
             synchronized (attempts) {
-                return expireEvidenceLocked() && attempts.edit().remove(NEEDS_CHECK + scope.channelId).commit();
+                if (!expireEvidenceLocked()) return result(session, Status.ERROR);
+                Result pending = pendingCheckLocked(session);
+                if (pending == null || shown.checkId == null || !shown.checkId.equals(pending.checkId)) return pending;
+                if (attempts.edit().remove(NEEDS_CHECK + session.scope().channelId).commit()) return null;
+                evidenceWriteFailed = true;
+                return result(session, Status.ERROR);
             }
         }
     }
@@ -187,10 +222,8 @@ public final class InstagramPublishRepository {
                 if (previous.permalink == null) return currentResult(session, result(session, Status.CHECK_REQUIRED));
                 if (previous.versionId.equals(version.versionId())) return currentResult(session, published(session, previous));
             }
-            Status blocked = publishBlock(session, version.versionId());
-            if (blocked != null) {
-                return currentResult(session, result(session, blocked));
-            }
+            Result blocked = publishBlock(session, version.versionId());
+            if (blocked != null) return currentResult(session, blocked);
             if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
             if (connection.expiresAt == null) {
                 graph.validateConnection(connection);
@@ -232,8 +265,8 @@ public final class InstagramPublishRepository {
     private Result reconcileAttempt(InstagramSession session, OAuthExchangeResponse connection, Attempt attempt)
             throws IOException {
         if (attempt == null) {
-            Status blocked = publishBlock(session, null);
-            if (blocked != null) return result(session, blocked);
+            Result blocked = publishBlock(session, null);
+            if (blocked != null) return blocked;
         }
         if (attempt == null || attempt.permalink != null) {
             graph.validateConnection(connection);
@@ -257,18 +290,30 @@ public final class InstagramPublishRepository {
         try {
             synchronized (connections) {
                 if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
-                save(session.accountId, new Attempt(attempt.versionId, attempt.containerId, null, null, true));
+                synchronized (attempts) {
+                    Result blocked = publishBlock(session, attempt.versionId);
+                    if (blocked != null) {
+                        if (!attempts.edit().remove(session.accountId).commit()) return result(session, Status.ERROR);
+                        return blocked;
+                    }
+                    save(session.accountId, new Attempt(attempt.versionId, attempt.containerId, null, null, true));
+                }
             }
             String mediaId = graph.publishContainer(connection, attempt.containerId);
             Attempt published = new Attempt(attempt.versionId, attempt.containerId, mediaId, null, true);
-            boolean stillTracked;
-            synchronized (attempts) {
-                Attempt saved = load(session.accountId);
-                stillTracked = saved != null && saved.versionId.equals(attempt.versionId)
-                        && saved.containerId.equals(attempt.containerId);
-                // Normal reconnect can retain the result. A retired attempt has been removed.
-                if (stillTracked) save(session.accountId, published);
-            }
+            boolean stillTracked = connections.updateInstagramAttempt(session, () -> {
+                synchronized (attempts) {
+                    try {
+                        Attempt saved = load(session.accountId);
+                        if (saved == null || !saved.versionId.equals(attempt.versionId)
+                                || !saved.containerId.equals(attempt.containerId)) return false;
+                        save(session.accountId, published);
+                        return true;
+                    } catch (IOException failure) {
+                        return false;
+                    }
+                }
+            });
             if (!stillTracked) return currentResult(session, result(session, Status.CHECK_REQUIRED));
             if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
             return currentResult(session, resolvePermalink(session, connection, published));
@@ -303,14 +348,15 @@ public final class InstagramPublishRepository {
         return attempt;
     }
 
-    private Status publishBlock(InstagramSession session, String versionId) {
+    private Result publishBlock(InstagramSession session, String versionId) {
         Scope scope = session.scope();
         if (scope == null) return null;
         synchronized (attempts) {
-            if (!expireEvidenceLocked()) return Status.ERROR;
-            if (attempts.getBoolean(NEEDS_CHECK + scope.channelId, false)) return Status.CONFIRM_PRIOR_POST;
+            if (!expireEvidenceLocked()) return result(session, Status.ERROR);
+            Result pending = pendingCheckLocked(session);
+            if (pending != null) return pending;
             if (versionId == null) return null;
-            return attempts.contains(retainedKey(scope, versionId)) ? Status.PRIOR_VERSION_BLOCKED : null;
+            return attempts.contains(retainedKey(scope, versionId)) ? result(session, Status.PRIOR_VERSION_BLOCKED) : null;
         }
     }
 

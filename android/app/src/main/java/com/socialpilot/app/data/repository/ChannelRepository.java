@@ -256,8 +256,31 @@ public final class ChannelRepository {
         return true;
     }
 
+    private final java.util.Map<String, Long> retiredRevisions = new java.util.HashMap<>();
+
+    public boolean wasRetired(String channelId, long revision) {
+        synchronized (retiredRevisions) {
+            Long retired = retiredRevisions.get(channelId);
+            return retired != null && revision <= retired;
+        }
+    }
+
     public synchronized DisconnectResult disconnect(Scope scope) {
-        ChannelEntity retired = database.runInTransaction(() -> {
+        ChannelEntity retired;
+        synchronized (retiredRevisions) {
+            retired = commitDisconnect(scope);
+            if (retired != null) retiredRevisions.put(scope.channelId, scope.connectionRevision);
+        }
+        if (retired == null) return DisconnectResult.STALE;
+        refreshSelected(Platform.valueOf(scope.platform));
+        graph.cancelAccount(scope.platform, retired.externalAccountId);
+        boolean workClean = finishRetirement(retired);
+        boolean secretsClean = drainCleanup();
+        return workClean && secretsClean ? DisconnectResult.DISCONNECTED : DisconnectResult.CLEANUP_PENDING;
+    }
+
+    private ChannelEntity commitDisconnect(Scope scope) {
+        return database.runInTransaction(() -> {
             ChannelEntity row = current(scope);
             if (row == null || ConnectionStatus.DISCONNECTED.name().equals(row.status)) return null;
             if (row.credentialRef != null) channels.queueCleanup(new ChannelSecretCleanup(row.credentialRef));
@@ -278,12 +301,6 @@ public final class ChannelRepository {
             channels.save(row);
             return row;
         });
-        if (retired == null) return DisconnectResult.STALE;
-        refreshSelected(Platform.valueOf(scope.platform));
-        graph.cancelAccount(scope.platform, retired.externalAccountId);
-        boolean workClean = finishRetirement(retired);
-        boolean secretsClean = drainCleanup();
-        return workClean && secretsClean ? DisconnectResult.DISCONNECTED : DisconnectResult.CLEANUP_PENDING;
     }
 
     private boolean finishRetirement(ChannelEntity retired) {
@@ -328,6 +345,22 @@ public final class ChannelRepository {
         });
         if (changed) refreshSelected(Platform.valueOf(scope.platform));
         return changed;
+    }
+
+    public interface AttemptUpdate {
+        boolean apply();
+    }
+
+    /** Serializes an attempt write with disconnect and promotion for the same durable identity. */
+    public synchronized boolean updatePublishAttempt(Scope scope, String accountId,
+                                                     AttemptUpdate update) {
+        if (scope == null || accountId == null) return false;
+        ChannelEntity row = channels.find(scope.channelId);
+        return row != null && scope.platform.equals(row.platform)
+                && accountId.equals(row.externalAccountId)
+                && row.connectionRevision >= scope.connectionRevision
+                && !ConnectionStatus.DISCONNECTED.name().equals(row.status)
+                && update.apply();
     }
 
     private ChannelEntity current(Scope scope) {

@@ -181,11 +181,16 @@ public final class MainActivity extends AppCompatActivity {
         });
         binding.instagramPublish.setOnClickListener(view -> model.publishInstagram());
         binding.instagramReconcile.setOnClickListener(view -> model.reconcileInstagram());
-        binding.instagramConfirmPrior.setOnClickListener(view -> new MaterialAlertDialogBuilder(this)
-                .setMessage(R.string.instagram_confirm_prior_prompt)
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.instagram_confirm_prior, (dialog, action) -> model.confirmPriorInstagramPostChecked())
-                .show());
+        binding.instagramConfirmPrior.setOnClickListener(view -> {
+            InstagramPublishRepository.Result shown = model.instagramResultFor(model.instagramConnection());
+            if (shown == null || shown.status != InstagramPublishRepository.Status.CONFIRM_PRIOR_POST) return;
+            new MaterialAlertDialogBuilder(this)
+                    .setMessage(R.string.instagram_confirm_prior_prompt)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.instagram_confirm_prior,
+                            (dialog, action) -> model.confirmPriorInstagramPostChecked(shown))
+                    .show();
+        });
         binding.instagramOpen.setOnClickListener(view -> {
             String permalink = model.instagramPermalink();
             if (permalink != null) {

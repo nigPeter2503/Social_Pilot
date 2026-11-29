@@ -451,12 +451,69 @@ public class ChannelRepositoryDeviceTest {
         assertTrue(evidence.contains("post-1"));
         assertFalse(evidence.contains("private-container"));
         assertFalse(evidence.contains("private-link"));
-        assertTrue(attempts.getBoolean("needs-check:" + profile.scope.channelId, false));
+        assertTrue(attempts.contains("needs-check:" + profile.scope.channelId));
         channels.restore();
         assertEquals(3, cleanups.get());
         ChannelRepository.Snapshot reconnected = channels.save(instagram("ig-new", "instagram-new"));
         assertEquals(profile.scope.connectionRevision + 1, reconnected.scope.connectionRevision);
         assertEquals("instagram-new", channels.credential(reconnected.scope).accessToken);
+    }
+
+    @Test public void latePublishResponseCannotUpdateAttemptWhileCleanupIsPending() throws Exception {
+        open();
+        CountDownLatch responding = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        AtomicInteger posts = new AtomicInteger();
+        AtomicInteger cleanup = new AtomicInteger();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            if (cleanup.getAndIncrement() == 0) throw new IllegalStateException("fixture cleanup failure");
+            InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt);
+        });
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        ChannelRepository.Snapshot channel = channels.save(instagram("ig-original", "instagram-old"));
+        EncryptedOAuthStore.InstagramSession session = store.instagramSession();
+        InstagramPublishRepository publisher = new InstagramPublishRepository(context, store,
+                ControlledInstagramGraph.withResponse(chain -> {
+                    boolean publish = chain.request().url().encodedPath().endsWith("/media_publish");
+                    if (publish) {
+                        posts.incrementAndGet();
+                        responding.countDown();
+                        try {
+                            assertTrue(release.await(5, TimeUnit.SECONDS));
+                        } catch (InterruptedException failure) {
+                            Thread.currentThread().interrupt();
+                            throw new java.io.IOException(failure);
+                        }
+                    }
+                    String id = publish ? "post-1"
+                            : "GET".equals(chain.request().method()) ? session.accountId : "container-1";
+                    return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("Fixture").body(ResponseBody.create(
+                                    "{\"id\":\"" + id + "\"}", null)).build();
+                }));
+        FutureTask<InstagramPublishRepository.Result> publish = new FutureTask<>(() -> publisher.publish(
+                new ContentVersion("v1", "b1", session.accountId, null,
+                        "Fixture post", "https://example.test/photo.jpg", 1L), session));
+        new Thread(publish).start();
+        SharedPreferences preferences = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        String before;
+        try {
+            assertTrue(responding.await(5, TimeUnit.SECONDS));
+            before = preferences.getString(session.accountId, null);
+            assertNotNull(before);
+            assertEquals(DisconnectResult.CLEANUP_PENDING, store.disconnect(channel.scope));
+        } finally {
+            release.countDown();
+        }
+        assertEquals(InstagramPublishRepository.Status.CANCELLED, publish.get(5, TimeUnit.SECONDS).status);
+        assertEquals(before, preferences.getString(session.accountId, null));
+        assertEquals(1, posts.get());
+        channels.restore();
+        assertFalse(preferences.contains(session.accountId));
+        String retained = preferences.getString("retained:" + channel.scope.channelId + ":v1", null);
+        assertNotNull(retained);
+        assertFalse(retained.contains("container-1"));
+        assertFalse(retained.contains("post-1"));
     }
 
     @Test public void choosingImmediateEraseKeepsOnlyTheManualCheckAfterReconnect() {
@@ -480,7 +537,7 @@ public class ChannelRepositoryDeviceTest {
         channels.save(instagram("ig-new", "instagram-new"));
         EncryptedOAuthStore.InstagramSession session = store.instagramSession();
         assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, publisher.reconcile(session).status);
-        assertTrue(publisher.confirmPriorPostChecked(session));
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
         assertFalse(attempts.contains("needs-check:" + initial.scope.channelId));
     }
 
@@ -516,17 +573,22 @@ public class ChannelRepositoryDeviceTest {
         EncryptedOAuthStore.InstagramSession session = store.instagramSession();
         ContentVersion version = new ContentVersion("v1", "b1", session.accountId, null,
                 "Fixture post", "https://example.test/photo.jpg", clock.get());
-        assertTrue(publisher.confirmPriorPostChecked(session));
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
 
         long boundary = disconnectedAt.get() + TimeUnit.DAYS.toMillis(30);
         clock.set(boundary - 1);
         assertEquals(InstagramPublishRepository.Status.PRIOR_VERSION_BLOCKED, publisher.publish(version, session).status);
         assertTrue(attempts.contains(key));
+        attempts.edit().putBoolean("needs-check:" + initial.scope.channelId, true).commit();
+        InstagramPublishRepository.Result shown = publisher.reconcile(session);
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, shown.status);
         clock.incrementAndGet();
         if (startupSweep) publisher.purgeExpiredEvidence();
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST,
+                publisher.confirmPriorPostChecked(shown).status);
         assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, publisher.publish(version, session).status);
         assertFalse(attempts.contains(key));
-        assertTrue(publisher.confirmPriorPostChecked(session));
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
         assertFalse(attempts.contains("needs-check:" + initial.scope.channelId));
     }
 

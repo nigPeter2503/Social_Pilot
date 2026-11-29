@@ -120,6 +120,7 @@ public final class AiGateway {
 
     public static final class Finished {
         public final AiRequest request;
+        public final String requestId;
         public final AiEvent terminal;
         public final String text;
         /** The ledger's stored record (period pinned at reserve); null when {@link #ledgerWriteFailed}. */
@@ -132,9 +133,10 @@ public final class AiGateway {
          */
         public final boolean ledgerWriteFailed;
 
-        Finished(AiRequest request, AiEvent terminal, String text, UsageRecord usage, boolean budgetStopped,
+        Finished(AiRequest request, String requestId, AiEvent terminal, String text, UsageRecord usage, boolean budgetStopped,
                  boolean ledgerWriteFailed) {
             this.request = request;
+            this.requestId = requestId;
             this.terminal = terminal;
             this.text = text;
             this.usage = usage;
@@ -148,7 +150,12 @@ public final class AiGateway {
     private final KeyGate keys;
     private final AttemptLedger ledger;
     private final Executor workers;
+    public interface ConnectionCheck {
+        boolean matches(String channelId, long revision);
+    }
+
     private final Clock clock;
+    private final ConnectionCheck connectionCurrent;
     private final Set<Run> active = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     /**
@@ -157,6 +164,13 @@ public final class AiGateway {
      */
     public AiGateway(Selections selections, Map<AiRequest.Provider, AiProvider> providers, KeyGate keys,
                      AttemptLedger ledger, Executor workers, Clock clock) {
+        this(selections, providers, keys, ledger, workers, clock, (id, revision) -> true);
+    }
+
+    public AiGateway(Selections selections, Map<AiRequest.Provider, AiProvider> providers, KeyGate keys,
+                     AttemptLedger ledger, Executor workers, Clock clock,
+                     ConnectionCheck connectionCurrent) {
+        this.connectionCurrent = Objects.requireNonNull(connectionCurrent);
         this.selections = Objects.requireNonNull(selections);
         this.providers = new EnumMap<>(providers);
         this.keys = Objects.requireNonNull(keys);
@@ -164,6 +178,14 @@ public final class AiGateway {
         this.workers = Objects.requireNonNull(workers);
         this.clock = Objects.requireNonNull(clock);
         if (ledger != null) ledger.addExhaustionListener(this::stopForBudget);
+    }
+
+    public boolean canDeliver(String channelId, Long revision) {
+        try {
+            return channelId == null || connectionCurrent.matches(channelId, revision);
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
     }
 
     public boolean dispatchEnabled() {
@@ -355,7 +377,7 @@ public final class AiGateway {
             if (event.type == AiEvent.Type.COMPLETED || event.type == AiEvent.Type.FAILED
                     || event.type == AiEvent.Type.CANCELLED) {
                 finish(event, true);
-            } else if (!retired) {
+            } else if (!retired && canDeliver(request.channelId, request.connectionRevision)) {
                 lastSequence = Math.max(lastSequence, event.sequence);
                 if (event.type == AiEvent.Type.TEXT_DELTA) text.append(event.delta);
                 callback.onEvent(event);
@@ -376,13 +398,14 @@ public final class AiGateway {
             }
             active.remove(this);
             if (!notify) return;
-            boolean discard = retired;
+            boolean discard = retired || !canDeliver(request.channelId, request.connectionRevision);
             AiEvent delivered = discard ? AiEvent.terminal(request, terminal.sequence, AiEvent.Type.CANCELLED,
                     null, AiUsage.MISSING, false, terminal.mayHaveDispatched) : terminal;
             try {
                 callback.onEvent(delivered);
             } finally {
-                callback.onFinished(new Finished(request, delivered, discard ? "" : text.toString(), record, budgetStopped,
+                callback.onFinished(new Finished(discard ? null : request, request.requestId, delivered,
+                        discard ? "" : text.toString(), discard ? null : record, budgetStopped,
                         record == null));
             }
         }

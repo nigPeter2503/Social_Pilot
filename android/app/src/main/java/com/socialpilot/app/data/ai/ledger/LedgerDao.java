@@ -41,7 +41,7 @@ public interface LedgerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void saveSettings(BudgetSettingsEntity settings);
 
-    @Query("UPDATE ai_attempts SET state = 'UNCERTAIN', interrupted = 1, updatedAt = :now "
+    @Query("UPDATE ai_attempts SET state = CASE WHEN state = 'QUEUED' THEN 'RELEASED' ELSE 'UNCERTAIN' END, interrupted = 1, updatedAt = :now "
             + "WHERE state IN ('RESERVED', 'QUEUED', 'DISPATCHING') AND bootId != :currentBootId")
     int markInterrupted(String currentBootId, long now);
 

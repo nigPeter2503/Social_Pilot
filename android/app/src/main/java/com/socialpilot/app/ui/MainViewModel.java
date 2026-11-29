@@ -299,10 +299,9 @@ public final class MainViewModel extends AndroidViewModel {
         runInstagram(session, () -> instagram.reconcile(session));
     }
 
-    void confirmPriorInstagramPostChecked() {
+    void confirmPriorInstagramPostChecked(InstagramPublishRepository.Result shown) {
         if (Boolean.TRUE.equals(instagramBusy.getValue())) return;
-        InstagramSession session = connections.instagramSession();
-        runInstagram(session, () -> instagram.confirmPriorPostChecked(session) ? null : instagram.reconcile(session));
+        runInstagram(shown.session, () -> instagram.confirmPriorPostChecked(shown));
     }
 
     private void runInstagram(InstagramSession session, Callable<InstagramPublishRepository.Result> operation) {

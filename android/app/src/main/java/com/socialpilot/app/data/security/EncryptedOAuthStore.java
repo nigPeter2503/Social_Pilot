@@ -231,6 +231,12 @@ public final class EncryptedOAuthStore {
         }
     }
 
+    public synchronized boolean updateInstagramAttempt(InstagramSession session,
+                                                       ChannelRepository.AttemptUpdate update) {
+        return channels == null ? update.apply()
+                : channels.updatePublishAttempt(session.scope(), session.accountId, update);
+    }
+
     public boolean isCurrentInstagramSession(InstagramSession session) {
         InstagramSession current = instagramSession();
         return session.generation == current.generation

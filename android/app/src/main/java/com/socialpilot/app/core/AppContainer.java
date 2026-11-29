@@ -98,8 +98,8 @@ public final class AppContainer {
         io.execute(budgetLedger::recoverInterrupted);
         ledger = budgetLedger;
         ai = new AiGateway(modelSelections, AiGateway.adapters(aiKeys, modelRegistry),
-                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis);
-        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis);
+                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
         imageStore = new ImageStore(new File(app.getFilesDir(), "ai_images"));
         Map<AiRequest.Provider, ImageProvider> imageProviders = new EnumMap<>(AiRequest.Provider.class);
         imageProviders.put(AiRequest.Provider.OPENAI,
@@ -118,6 +118,8 @@ public final class AppContainer {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }
         });
+        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
+                com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
         instagram = new InstagramPublishRepository(app, oauthStore, graph);
         io.execute(instagram::purgeExpiredEvidence);

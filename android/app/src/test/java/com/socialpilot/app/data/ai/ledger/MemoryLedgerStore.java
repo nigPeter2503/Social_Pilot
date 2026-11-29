@@ -137,7 +137,7 @@ public final class MemoryLedgerStore implements LedgerStore {
         int count = 0;
         for (AttemptEntity row : rows.values()) {
             if (retainsHold(row) && !row.bootId.equals(currentBootId)) {
-                row.state = AttemptEntity.UNCERTAIN;
+                row.state = AttemptEntity.QUEUED.equals(row.state) ? AttemptEntity.RELEASED : AttemptEntity.UNCERTAIN;
                 row.interrupted = true;
                 row.updatedAt = now;
                 count++;

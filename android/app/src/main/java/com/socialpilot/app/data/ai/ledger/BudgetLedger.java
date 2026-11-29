@@ -52,7 +52,7 @@ public final class BudgetLedger implements AttemptLedger {
 
     /**
      * Call once per process before serving the UI. Reservations of a previous process whose
-     * terminal never arrived may have been charged: they stay held as UNCERTAIN, never free.
+     * terminal never arrived stay held when dispatch was possible. Unclaimed queued work is released.
      */
     public int recoverInterrupted() {
         return store.inTransaction(() -> store.markInterrupted(bootId, clock.nowMillis()));
