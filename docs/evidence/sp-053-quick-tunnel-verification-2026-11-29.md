@@ -28,8 +28,17 @@ Thời gian đo từ lúc chạy tiến trình tới HTTP 200 quan sát được
 - Trên JAR sau restart, JAR quay lui và JAR ứng viên khôi phục, phiên mới của mỗi kênh tiếp nhận callback mô phỏng từ chối quyền và trả **HTTP 303 `ACCESS_DENIED`** vào deep link Android, với `no-store`. Ca này dừng trước khi gọi Meta.
 - Số đo và kết quả trên thuộc host thử. Bản bàn giao cần bộ hostname, JAR/APK và hồ sơ OAuth thật phù hợp. Sleep/wake chưa chạy. Dùng các hồ sơ OAuth thật đã có để đối chiếu phạm vi và quyết định ca nào cần chạy bổ sung. [Restart Facebook SP-010](sp-010-backend-restart-callback-2026-11-12.md) · [OAuth hai kênh SP-022](sp-022-fixture-verification.md) · [OAuth Instagram SP-065](../sp-065-instagram-oauth-verification.md)
 
-## Chuẩn bị lượt Meta thật
+## Kết quả OAuth Meta thật trên Samsung
 
-Mở Quick Tunnel riêng và build APK debug với URL của lượt thử. APK dùng application ID `com.socialpilot.app.sp053qa` để cài song song. SHA nguồn `d3172f1`. SHA-256 APK `7198ea496d817445dcc5593662349720f27e616588674fa37f01050825496beb`. ADB cài và mở QA app trên Samsung SM-G990E thành công. Ca đăng nhập và cấp quyền Meta thật sẽ có kết quả riêng sau khi hoàn tất thiết lập callback và thử trên thiết bị.
+Mở Quick Tunnel riêng và build APK debug với URL của lượt thử. APK dùng application ID `com.socialpilot.app.sp053qa` để cài song song. SHA nguồn `d3172f1`. SHA-256 APK `7198ea496d817445dcc5593662349720f27e616588674fa37f01050825496beb`. ADB cài và mở QA app trên Samsung SM-G990E thành công.
 
-Sau khi Minh nạp cấu hình Meta thử cục bộ, backend trả health HTTP 200 `UP / CONFIGURED / socialpilot-oauth` qua loopback và Quick Tunnel. Spring báo khởi động trong 4,356 giây. Lúc đọc health, working set là 171,3 MiB và private memory là 217,4 MiB. Hai route start trả HTTP 200, dùng `www.facebook.com`, yêu cầu `business_management` và có callback trùng URL tunnel trong APK QA. Android API 36 nhận diện package QA đã cài. Các phép kiểm này xác nhận backend và cấu hình URL của lượt thử. Kết quả cấp quyền Meta, callback thật và trạng thái kênh trong app đang chờ thao tác trên Samsung.
+Sau khi Minh nạp cấu hình Meta thử cục bộ, backend trả health HTTP 200 `UP / CONFIGURED / socialpilot-oauth` qua loopback và Quick Tunnel. Spring báo khởi động trong 4,356 giây. Lúc đọc health, working set là 171,3 MiB và private memory là 217,4 MiB. Hai route start trả HTTP 200, dùng `www.facebook.com`, yêu cầu `business_management` và có callback trùng URL tunnel trong APK QA.
+
+| Ca | Kết quả quan sát |
+|---|---|
+| Facebook Page qua trình duyệt hệ thống | Minh xác nhận trong luồng Meta. Sau khi Android về app QA, giao diện báo **Đã kết nối**. |
+| Instagram Professional qua trình duyệt hệ thống | Minh xác nhận riêng lượt Instagram. Sau callback, app QA báo **Đã kết nối**. |
+| Đóng tiến trình QA và mở lại | Dừng và mở lại riêng package QA trên Samsung SM-G990E, Android API 36. Đọc hai trạng thái từ giao diện, cả Facebook và Instagram đều là `CONNECTED`. |
+| Restart JVM qua cùng hostname Quick Tunnel | Tạo phiên start cho từng provider bằng cấu hình Meta thật, giữ connector, restart JVM và kiểm health công khai. Lượt đo từ lệnh restart tới lần HTTP 200 quan sát được là 6,555 giây. Callback cũ mô phỏng cho từng provider trả HTTP 400 `INVALID_STATE`. Sau đó cả hai route start trả HTTP 200 với callback cũ của hostname đang dùng. |
+
+Lượt restart JVM dùng callback mô phỏng để kiểm state cũ. Lượt cấp quyền thật trên Samsung được xác nhận ở hai ca riêng trong bảng. Hồ sơ này phục vụ môi trường Quick Tunnel thử. URL cố định, wake và cấu hình bàn giao vẫn cần xác nhận khi chọn host bàn giao.
