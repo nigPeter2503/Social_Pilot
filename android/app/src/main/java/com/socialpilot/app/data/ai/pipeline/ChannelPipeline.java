@@ -1,9 +1,12 @@
 package com.socialpilot.app.data.ai.pipeline;
 
 import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.data.ai.image.ImageService;
 import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.CheckpointPolicy;
 import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.ImageAsset;
+import com.socialpilot.app.domain.agent.ImageSpec;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.agent.PipelineStage;
@@ -26,9 +29,9 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.logging.Logger;
 
 /**
- * Week-3 text pipeline (SP-031): for each selected target, outline → draft → rule check. Every
- * stage is one {@link AiGateway#submit} with a new requestId, so model choice, BYOK, budget
- * reservation, cancellation and usage all go through the one shared gate.
+ * For each selected target, runs the text stages, requests a channel image and hands off the
+ * completed draft to the editor. Text goes through {@link AiGateway}; images use {@link ImageService}
+ * and the same budget ledger. Packaging is local.
  *
  * <p>One target runs exactly one branch. Two targets run two independent branches at the same
  * time; a failure, rejection or cancel in one never touches the other. Branches never retry on
@@ -39,9 +42,6 @@ import java.util.logging.Logger;
  * {@link CheckpointPolicy#recover}: stages that were running become INTERRUPTED and nothing is
  * scheduled or re-sent; the user decides whether to {@link Session#retry}. The production Room
  * store is not wired yet.
- *
- * <p>Two-target runs use two independent gateway branches until the SP-014 dual-stream coordinator
- * is merged; the snapshot shape stays the same when that swap happens.
  */
 public final class ChannelPipeline {
     private static final Logger LOGGER = Logger.getLogger(ChannelPipeline.class.getName());
@@ -59,27 +59,35 @@ public final class ChannelPipeline {
     static final int OUTLINE_TOKENS = 400;
     static final int DRAFT_TOKENS = 1000;
     static final int RULE_CHECK_TOKENS = 300;
+    static final int IMAGE_PROMPT_TOKENS = 300;
 
     private final AiGateway gateway;
     private final Executor workers;
     private final Clock clock;
     private final CheckpointStore checkpoints;
+    private final ImageService images;
 
     public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock) {
         this(gateway, workers, clock, CheckpointStore.NONE);
     }
 
     public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock, CheckpointStore checkpoints) {
+        this(gateway, workers, clock, checkpoints, null);
+    }
+
+    public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock, CheckpointStore checkpoints,
+                           ImageService images) {
         this.gateway = Objects.requireNonNull(gateway);
         this.workers = Objects.requireNonNull(workers);
         this.clock = Objects.requireNonNull(clock);
         this.checkpoints = Objects.requireNonNull(checkpoints);
+        this.images = images;
     }
 
     /** Starts one branch per target of a validated input. Safe to call from the main thread. */
     public Session start(PipelineInput input, Observer observer) {
         List<ChannelBranch> branches = new ArrayList<>();
-        for (ChannelTarget target : input.targets) branches.add(ChannelBranch.initial(target));
+        for (ChannelTarget target : input.targets) branches.add(ChannelBranch.initial(target, images != null));
         PipelineSnapshot initial = new PipelineSnapshot(UUID.randomUUID().toString(), input.briefId,
                 input.briefFingerprint, 1, branches);
         Session session = new Session(input, Objects.requireNonNull(observer), initial);
@@ -96,6 +104,13 @@ public final class ChannelPipeline {
      */
     public Session restore(PipelineInput input, PipelineSnapshot checkpoint, Observer observer) {
         Objects.requireNonNull(observer);
+        if (images == null) {
+            for (ChannelBranch branch : checkpoint.branches) {
+                if (branch.stage(PipelineStage.IMAGE).status != StageResult.Status.NOT_IMPLEMENTED) {
+                    throw new IllegalArgumentException("Image pipeline required for this checkpoint");
+                }
+            }
+        }
         PipelineSnapshot recovered = checkpoints.claimRecovery(input, checkpoint, now());
         Session session = new Session(input, observer, recovered);
         session.dispatchSnapshots();
@@ -106,7 +121,9 @@ public final class ChannelPipeline {
         switch (stage) {
             case OUTLINE: return OUTLINE_TOKENS;
             case DRAFT: return DRAFT_TOKENS;
-            default: return RULE_CHECK_TOKENS;
+            case RULE_CHECK: return RULE_CHECK_TOKENS;
+            case IMAGE_PROMPT: return IMAGE_PROMPT_TOKENS;
+            default: throw new IllegalArgumentException("No text request for " + stage);
         }
     }
 
@@ -117,7 +134,7 @@ public final class ChannelPipeline {
         /** Bumped by retry so callbacks of an older attempt can never write. */
         int generation;
         boolean cancelled;
-        AiGateway.Submission current;
+        Cancelable current;
         final StringBuilder streamed = new StringBuilder();
 
         Run(ChannelBranch branch) {
@@ -161,7 +178,7 @@ public final class ChannelPipeline {
 
         /** Cancels one branch only. Returns false when it is unknown or already finished. */
         public boolean cancelBranch(String channelId) {
-            AiGateway.Submission inFlight;
+            Cancelable inFlight;
             synchronized (lock) {
                 Run run = runs.get(channelId);
                 if (run == null || run.branch.status != ChannelBranch.Status.RUNNING || run.cancelled) return false;
@@ -175,8 +192,8 @@ public final class ChannelPipeline {
         }
 
         /**
-         * Explicit user retry of a failed or cancelled branch from its first incomplete text stage.
-         * Uses a new attempt and requestId; completed stages are kept. Returns false otherwise.
+         * Explicit user retry of a failed, cancelled or interrupted branch from its first incomplete
+         * stage. A new provider call uses a new requestId. Completed stages are kept.
          */
         public boolean retry(String channelId) {
             PipelineStage stage;
@@ -214,6 +231,10 @@ public final class ChannelPipeline {
 
         /** Worker thread: builds the prompt from earlier stages and submits one attempt. */
         private void runStage(Run run, PipelineStage stage, int generation) {
+            if (stage == PipelineStage.IMAGE || stage == PipelineStage.PACKAGE) {
+                runOutputStage(run, stage, generation);
+                return;
+            }
             AiGateway.Call call = null;
             synchronized (lock) {
                 if (run.generation != generation || run.branch.status != ChannelBranch.Status.RUNNING) return;
@@ -285,14 +306,92 @@ public final class ChannelPipeline {
             dispatchSnapshots();
         }
 
+        private void runOutputStage(Run run, PipelineStage stage, int generation) {
+            synchronized (lock) {
+                if (run.generation != generation || run.branch.status != ChannelBranch.Status.RUNNING) return;
+                StageResult previous = run.branch.stage(stage);
+                run.branch = run.branch.withStage(previous.running(previous.attempt + 1, now()));
+                publish();
+            }
+            dispatchSnapshots();
+            boolean current = images.isCurrent(run.target);
+            ImageService.Job job = null;
+            synchronized (lock) {
+                if (run.cancelled) {
+                    cancelOutputStage(run, stage);
+                } else if (!current) {
+                    StageResult stale = run.branch.stage(stage).rejected(null, "STALE_CHANNEL", null, now());
+                    run.branch = run.branch.withStatus(stale, ChannelBranch.Status.FAILED, stage);
+                    publish();
+                } else if (stage == PipelineStage.PACKAGE) {
+                    StageResult completed = run.branch.stage(stage).finished(StageResult.Status.COMPLETED,
+                            null, null, null, null, false, now());
+                    run.branch = run.branch.withStatus(completed, ChannelBranch.Status.COMPLETE, null);
+                    publish();
+                } else {
+                    ImageService.Request request = new ImageService.Request(sessionId, run.target, stage.stepId,
+                            ImageSpec.defaults(run.target.platform), run.branch.stage(PipelineStage.IMAGE_PROMPT).text,
+                            input.topic, "");
+                    job = images.prepareGeneration(request, result -> onImageFinished(run, generation, result));
+                    run.current = job;
+                }
+            }
+            if (job == null) dispatchSnapshots();
+            else job.enqueue();
+        }
+
+        private void onImageFinished(Run run, int generation, ImageService.Result result) {
+            boolean stale = result.status == ImageService.Result.Status.STALE
+                    || (result.asset != null && !images.isCurrent(run.target));
+            boolean accepted = false;
+            synchronized (lock) {
+                StageResult running = run.branch.stage(PipelineStage.IMAGE);
+                if (run.generation == generation && running.status == StageResult.Status.RUNNING) {
+                    run.current = null;
+                    boolean cancelled = run.cancelled || result.status == ImageService.Result.Status.CANCELLED;
+                    accepted = result.status == ImageService.Result.Status.READY && result.asset != null
+                            && !cancelled && !stale;
+                    ImageAsset asset = accepted ? result.asset : null;
+                    StageResult.Status status = accepted ? StageResult.Status.COMPLETED
+                            : cancelled && !result.budgetStopped ? StageResult.Status.CANCELLED : StageResult.Status.FAILED;
+                    String reason = stale ? "STALE_CHANNEL" : result.reason;
+                    StageResult finished = running.imageFinished(status, result.requestId, asset, reason, result.error,
+                            result.settlement, result.estimateMicros, result.budgetStopped, result.ledgerWriteFailed, now());
+                    if (accepted) {
+                        run.branch = run.branch.withStage(finished);
+                    } else {
+                        ChannelBranch.Status branchStatus = status == StageResult.Status.CANCELLED
+                                ? ChannelBranch.Status.CANCELLED : ChannelBranch.Status.FAILED;
+                        run.branch = run.branch.withStatus(finished, branchStatus, PipelineStage.IMAGE);
+                    }
+                    publish();
+                }
+            }
+            if (!accepted) images.discardUnclaimed(result);
+            dispatchSnapshots();
+            if (accepted) schedule(run, PipelineStage.PACKAGE, generation);
+        }
+
+        /** Holds the lock. */
+        private void cancelOutputStage(Run run, PipelineStage stage) {
+            StageResult cancelled = run.branch.stage(stage).finished(StageResult.Status.CANCELLED,
+                    null, null, null, null, false, now());
+            run.branch = run.branch.withStatus(cancelled, ChannelBranch.Status.CANCELLED, stage);
+            publish();
+        }
+
         private String prompt(Run run, PipelineStage stage) {
             switch (stage) {
                 case OUTLINE:
                     return PromptBuilder.outline(input, run.target);
                 case DRAFT:
                     return PromptBuilder.draft(input, run.target, run.branch.stage(PipelineStage.OUTLINE).text);
-                default:
+                case RULE_CHECK:
                     return PromptBuilder.ruleCheck(input, run.target, run.branch.stage(PipelineStage.DRAFT).text);
+                case IMAGE_PROMPT:
+                    return PromptBuilder.imagePrompt(input, run.target, run.branch.stage(PipelineStage.DRAFT).text);
+                default:
+                    throw new IllegalArgumentException("No text prompt for " + stage);
             }
         }
 
@@ -327,9 +426,9 @@ public final class ChannelPipeline {
                 synchronized (lock) {
                     // A retry started after this attempt: its result must not overwrite the new one.
                     if (run.generation != generation) return;
-                    run.current = null;
                     StageResult result = run.branch.stage(stage);
                     if (result.status != StageResult.Status.RUNNING) return;
+                    run.current = null;
                     String requestId = finished.request.requestId;
                     AiEvent terminal = finished.terminal;
                     if (run.cancelled || finished.budgetStopped) {
@@ -348,6 +447,7 @@ public final class ChannelPipeline {
                             RuleCheck check = RuleCheck.of(finished.text,
                                     run.branch.stage(PipelineStage.DRAFT).text, input.sources);
                             run.branch = run.branch.withRuleCheck(result, check);
+                            if (run.branch.status == ChannelBranch.Status.RUNNING) next = PipelineStage.IMAGE_PROMPT;
                         } else {
                             run.branch = run.branch.withStage(result);
                             next = PipelineStage.values()[stage.ordinal() + 1];

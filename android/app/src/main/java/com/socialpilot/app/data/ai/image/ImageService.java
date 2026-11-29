@@ -39,7 +39,7 @@ public final class ImageService {
         boolean current(String channelId, long connectionRevision);
     }
 
-    /** Until channel connections are wired (SP-022), trust the revision the caller passed. */
+    /** For fixtures whose caller supplies the connection scope. */
     public static final RevisionCheck CALLER_REVISION = (channelId, revision) -> true;
 
     public interface Callback {
@@ -143,12 +143,31 @@ public final class ImageService {
 
     /** Generated image, or the template when generation cannot start. */
     public Job generate(Request request, Callback callback) {
-        return start(new Job(request, callback, true));
+        return prepareGeneration(request, callback).enqueue();
+    }
+
+    /** Lets a pipeline register the cancellation handle before the worker can dispatch. */
+    public Job prepareGeneration(Request request, Callback callback) {
+        return new Job(request, callback, true);
     }
 
     /** Local template only; no provider call and no budget use. */
     public Job template(Request request, Callback callback) {
-        return start(new Job(request, callback, false));
+        return new Job(request, callback, false).enqueue();
+    }
+
+    /** A failed scope lookup cannot authorize use of the image. Call from a worker. */
+    public boolean isCurrent(ChannelTarget target) {
+        try {
+            return revisions.current(target.channelId, target.connectionRevision);
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
+    }
+
+    /** Releases a newly returned result that the caller has never published or shared. */
+    public void discardUnclaimed(Result result) {
+        if (result.asset != null) store.delete(result.asset.ref);
     }
 
     private Job start(Job job) {
@@ -168,12 +187,21 @@ public final class ImageService {
         private volatile boolean budgetStopped;
         private volatile ImageProvider.Attempt attempt;
         private volatile boolean ledgerWriteFailed;
+        private boolean enqueued;
         private boolean finished;
 
         Job(Request request, Callback callback, boolean generate) {
             this.request = request;
             this.callback = Objects.requireNonNull(callback);
             this.generate = generate;
+        }
+
+        public Job enqueue() {
+            synchronized (this) {
+                if (enqueued) throw new IllegalStateException("Image job already enqueued");
+                enqueued = true;
+            }
+            return start(this);
         }
 
         @Override
@@ -353,7 +381,7 @@ public final class ImageService {
                 return;
             }
             ChannelTarget target = request.target;
-            if (!revisions.current(target.channelId, target.connectionRevision)) {
+            if (!isCurrent(target)) {
                 finish(new Result(Result.Status.STALE, null, requestId, null, fallbackReason, settlement, micros, false));
                 return;
             }
@@ -364,7 +392,7 @@ public final class ImageService {
                 finish(new Result(Result.Status.FAILED, null, requestId, null, "STORAGE_FAILED", settlement, micros, false));
                 return;
             }
-            if (!revisions.current(target.channelId, target.connectionRevision)) {
+            if (!isCurrent(target)) {
                 store.delete(stored.ref); // Disconnected while saving: never attach to the old channel.
                 finish(new Result(Result.Status.STALE, null, requestId, null, fallbackReason, settlement, micros, false));
                 return;

@@ -7,6 +7,9 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import com.socialpilot.app.SocialPilotApplication;
+import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.data.local.ChannelEntity;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
 import com.socialpilot.app.domain.agent.ImageAsset;
@@ -15,6 +18,9 @@ import com.socialpilot.app.domain.contract.ai.AiRequest;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.EnumMap;
+import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -68,5 +74,55 @@ public final class TemplateRendererDeviceTest {
         assertTrue(file.getCanonicalPath().startsWith(context.getCacheDir().getCanonicalPath()));
         assertTrue(store.delete(asset.ref));
         dir.delete();
+    }
+
+    @Test public void appImageServiceUsesTheCurrentRoomConnectionRevision() throws Exception {
+        SocialPilotApplication app = ApplicationProvider.getApplicationContext();
+        AppContainer container = app.container();
+        String channelId = "template-device-" + UUID.randomUUID();
+        ChannelEntity channel = new ChannelEntity();
+        channel.channelId = channelId;
+        channel.externalAccountId = channelId;
+        channel.platform = "INSTAGRAM";
+        channel.accountType = "INSTAGRAM_PROFESSIONAL";
+        channel.status = "CONNECTED";
+        channel.connectionRevision = 2;
+        container.database.channels().save(channel);
+        ImageAsset ready = null;
+        try {
+            ImageService.Result obsolete = renderFor(container, channelId, 1);
+            assertEquals(ImageService.Result.Status.STALE, obsolete.status);
+            assertNull(obsolete.asset);
+            ImageService.Result current = renderFor(container, channelId, 2);
+            ready = current.asset;
+            assertEquals(ImageService.Result.Status.READY, current.status);
+            assertNotNull(ready);
+            assertEquals(2, ready.connectionRevision);
+            File file = container.imageStore.file(ready.ref);
+            assertNotNull(file);
+            Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+            assertNotNull(bitmap);
+            assertEquals(1080, bitmap.getWidth());
+            assertEquals(1350, bitmap.getHeight());
+            bitmap.recycle();
+        } finally {
+            if (ready != null) container.imageStore.delete(ready.ref);
+            container.database.getOpenHelper().getWritableDatabase()
+                    .execSQL("DELETE FROM channels WHERE channelId = ?", new Object[] {channelId});
+        }
+    }
+
+    private static ImageService.Result renderFor(AppContainer container, String channelId, long revision)
+            throws InterruptedException {
+        CountDownLatch done = new CountDownLatch(1);
+        AtomicReference<ImageService.Result> result = new AtomicReference<>();
+        ChannelTarget target = new ChannelTarget(channelId, ChannelPlatform.INSTAGRAM, revision);
+        container.images.template(new ImageService.Request("device-fixture", target, "image",
+                ImageSpec.defaults(target.platform), "", "Instagram template", ""), finished -> {
+                    result.set(finished);
+                    done.countDown();
+                });
+        assertTrue(done.await(5, TimeUnit.SECONDS));
+        return result.get();
     }
 }

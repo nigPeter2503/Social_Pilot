@@ -29,7 +29,7 @@ generate(request) → model IMAGE đã chọn → blockFor(IMAGE): capability im
 - **Lỗi provider có thể đã dispatch → `FAILED`**, reservation giữ `UNCERTAIN`. Người dùng/pipeline có thể gọi `template()` bằng thao tác riêng. Text đã sinh được giữ nguyên.
 - **Chi phí riêng khi không có token:** `PriceSheet.perImage` (đơn vị tiền/ảnh), `AiCostEstimate.image()`. Token usage nếu provider trả vẫn được lưu nhưng không dùng để tính tiền.
 - **Hủy:** trước khi chạy → không gửi. Trong lúc chạy → hủy HTTP Call. Nếu ảnh vẫn về thì vẫn quyết toán (đã bị tính phí) nhưng **không lưu file**. Vượt trần ngân sách giữa chừng → `FAILED`, `budgetStopped = true`.
-- **Revision:** kiểm `RevisionCheck` trước và sau khi lưu; nếu kênh đã ngắt/đổi revision thì xóa file và trả `STALE`, không bao giờ thêm ảnh vào kênh cũ. Bản trong `AppContainer` tạm dùng `CALLER_REVISION` (tin revision của caller) cho tới khi nối kết nối kênh SP-022.
+- **Revision** được `AppContainer` kiểm tra trong Room theo channel ID, revision, trạng thái kết nối và hạn hiệu lực. `ImageService` kiểm trước và sau khi lưu. Nếu scope mất hiệu lực, file mới ghi được dọn và kết quả trả về là `STALE`. Pipeline kiểm lại khi nhận ảnh và trước lúc đóng gói. Editor cần kiểm revision cùng expected version khi ghi phiên bản.
 
 ## 3. Lưu trữ
 
