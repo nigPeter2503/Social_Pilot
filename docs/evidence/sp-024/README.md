@@ -19,3 +19,17 @@ Ngày 27/11/2026, chạy trên AVD `sp024_api36` (Android API 36, x86_64, ngôn 
 
 - [Hộp thoại xác nhận, có tùy chọn xóa ngay dấu vết](confirm-disconnect.png)
 - [Sau khi ngắt Instagram, Facebook Page vẫn kết nối](after-disconnect.png)
+
+
+## Sửa review PR #108 ngày 29/11/2026
+
+Mã Android và fixture được kiểm tại `61250fa6e28fa0b45071d26749bdcf78a1dbc78d`, từ baseline `c3e0687`. Chạy Android Gradle Wrapper offline với `:app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest :app:connectedDebugAndroidTest` trên AVD `sp024_api36`, x86_64. Build APK, lint và 285/285 JVM đạt. Báo cáo XML instrumentation ghi 63 ca, gồm 61 đạt, 2 bỏ qua theo điều kiện test và 0 lỗi. Hai ca bỏ qua là `coldActivityShowsInstagramReconnectInVietnameseAndEnglish` và `reconcilePermissionIsShownInVietnameseAndEnglishWithoutClearingApproval`.
+
+| Blocker | Fixture và kết quả |
+| --- | --- |
+| B1 | Hai ca TTL trong `ChannelRepositoryDeviceTest` giữ yêu cầu hiện hành khi gửi lại xác nhận lấy ở T−1. Publish tại ranh giới bị chặn và fixture sẽ fail nếu có request Graph. |
+| B2 | `recoveryAndRetirementConvergeInEitherOrder` và `recoveryAndCleanupConvergeOnRoom` chạy cả hai thứ tự và đọc state sau recovery. A giữ 120 µUSD, tổng với B là 125 µUSD. |
+| B3 | `latePublishResponseCannotUpdateAttemptWhileCleanupIsPending` giữ response bằng latch. Sau commit ngắt, repo trả CANCELLED, attempt gốc giữ nguyên và có đúng một POST ban đầu. Sau retry, attempt gốc biến mất và tombstone loại container ID cùng post ID đến muộn. Ca đối soát permalink qua reconnect trong bộ hiện có vẫn đạt. |
+| B4 | `retiredChannelDropsLateContentBeforeCancellationAndKeepsOtherBranch` đưa delta và terminal tới sau khi fixture đổi hiệu lực revision, trước hook hủy. Observer và snapshot không chứa A, nhánh B hoàn tất, A chỉ chuẩn bị Outline và khoản đã gửi được quyết toán một lần. |
+
+API 37 và fixture của reviewer chưa chạy lại. B1 được kiểm ở repository với clock điều khiển, còn ca đổi session qua hộp thoại và ca TTL trôi trong lúc tạo container chưa có kiểm thử riêng. B4 kiểm thứ tự ở gateway và pipeline bằng tín hiệu revision điều khiển, còn ca mở cửa sổ bằng commit Room thật và trì hoãn hàng đợi giao snapshot cần phép thử tích hợp riêng. Nghiệm thu F1.B4 trên bản tích hợp giữ ở SP-052.
