@@ -47,7 +47,7 @@ Các hợp đồng đang review dùng làm đầu vào đối chiếu: [SP-009 s
 
 - Tên bảng mới dùng danh từ số nhiều, chữ thường và dấu gạch dưới khi có nhiều từ. Cột mới dùng `lowerCamelCase` theo schema v1. Ghi tên lưu trữ rõ trong entity khi tên Java có thể đổi độc lập.
 - ID local mới là chuỗi opaque, ưu tiên UUID sinh trên thiết bị trước khi enqueue hoặc gọi mạng. Giữ nguyên kiểu `long` và giá trị PK của `drafts.id`. Nếu nhập draft cũ, lưu mapping theo `legacyDraftId` với ràng buộc duy nhất, để mỗi dòng v1 chỉ nhập một lần.
-- Giữ external ID và URN đúng dạng provider trả về, kể cả hoa/thường và số 0 đầu. Tránh ép sang số, ghép ID bằng delimiter hoặc dùng display name làm khóa. Khi đã xác nhận semantics tài khoản, Minh dùng tuple `(platform, accountType, externalAccountId)` cho kết nối cùng danh tính. `connectionRevision` đánh dấu đời kết nối và phải đổi khi ngắt/thay kết nối.
+- Giữ external ID và URN đúng dạng provider trả về, kể cả hoa/thường và số 0 đầu. Tránh ép sang số, ghép ID bằng delimiter hoặc dùng display name làm khóa. Khi đã xác nhận semantics tài khoản, Minh dùng tuple `(platform, accountType, externalAccountId)` cho kết nối cùng danh tính. `connectionRevision` đánh dấu đời kết nối. SP-024 commit tombstone DISCONNECTED cùng r để chặn ghi; reconnect/thay grant lên r+1 sau retirement.
 - Khai báo FK cho quan hệ bắt buộc có cùng vòng đời và index các cột FK bên con dùng để join/xóa. Dùng composite FK hoặc kiểm tra trong transaction khi cần ràng buộc parent/version/subject thuộc cùng scope. Thành phần khóa nghiệp vụ bắt buộc phải `NOT NULL`. Ghi rõ phạm vi nullable cho cột dùng trong unique index vì SQLite cho phép nhiều giá trị `NULL`.
 
 | Đối tượng | Khóa nghiệp vụ và xử lý trùng | Index truy vấn cần xác nhận cùng owner |
@@ -81,13 +81,7 @@ Room chỉ lưu opaque credential reference khi cần. Key/token nằm trong kho
 
 ## 6. Thứ tự migration từ v1 và kiểm thử
 
-SP-022 hiện thực bước Channel bằng `AppDatabase.MIGRATION_1_2` trên main
-`c5b8b17`. Migration thêm `channels` và `channel_secret_cleanup`, giữ bảng
-`drafts` nguyên cấu trúc và dữ liệu. `channels` có khóa danh tính duy nhất
-`(platform, accountType, externalAccountId)` và ID nội bộ dạng UUID. Chỉ
-tham chiếu và revision của credential được lưu trong Room. Token nằm trong
-namespace `SOCIAL_TOKEN` của SP-027. Hạn token và hạn truy cập dữ liệu lưu
-theo epoch millisecond. Hạn hiệu lực cũng giữ được cho bản ghi OAuth cũ.
+Đối chiếu main `9991c9df48c1889f2cfd323421a073697a24cf6b`: AppDatabase vẫn v4 với chuỗi 1→2→3→4; #82 đã merge. #113 đã vào main qua `2d1f420`; nội dung chờ slot tại SHA cũ được bàn giao Đạt thay thế. PR #87 hiện triển khai v5 bên dưới.
 
 Ngày 30/11/2026, main `81b46d03dd60f341b9440984cac7f969d0866096` đã có production v4.
 Thiện xác nhận #113 tại `cd4e7ec`; [Đạt bàn giao slot 4→5 cho Nghị](https://github.com/nigPeter2503/Social_Pilot/pull/87#issuecomment-7283247653).
@@ -103,7 +97,7 @@ Các điều kiện chờ slot trước đó đã được giải quyết. PR #8
 `AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ bốn migration.
 `PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
 Comment/query FK đến local post; membership FK query với cascade. Scope platform/channel/revision/post được writer kiểm trong cùng transaction với page/membership/checkpoint/attempt.
-Luồng nhập bài có sẵn không cần PublishJob. CommentRoomStore dùng chính AppDatabase; candidate chỉ còn là fixture độc lập.
+Luồng nhập bài có sẵn không cần PublishJob. CommentRoomStore dùng chính AppDatabase; candidate chỉ còn là fixture độc lập. PrototypeDatabase và LedgerDatabase có chuỗi version riêng. Bốn bảng mới rỗng sau upgrade, dữ liệu cũ được giữ.
 Schema exports v1–v4 giữ nguyên; Room processor tạo `5.json`.
 [Ma trận production API 23/36 và gate live](sp-041-production-v5-verification-2026-11-30.md).
 
