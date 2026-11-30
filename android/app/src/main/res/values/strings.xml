@@ -193,7 +193,10 @@
   <string name="editor_open_for">Chỉnh sửa %1$s cho %2$s</string>
   <string name="editor_local_notice">Bản xem trước và duyệt cục bộ. Giới hạn đăng của kênh chưa được xác nhận; chưa gửi bài từ màn này.</string>
   <string name="editor_text_hint">Nội dung bài viết</string>
-  <string name="editor_character_count">%1$d ký tự</string>
+  <plurals name="editor_character_count">
+    <item quantity="one">%d ký tự</item>
+    <item quantity="other">%d ký tự</item>
+  </plurals>
   <string name="editor_count_initial">0 ký tự</string>
   <string name="editor_preview_title">Xem trước nội dung</string>
   <string name="editor_preview_empty">Chưa có nội dung.</string>
@@ -203,6 +206,11 @@
   <string name="editor_target_missing">Không tìm thấy brief hoặc kênh đã chọn.</string>
   <string name="editor_load_error">Không đọc được phiên bản. Hãy mở lại màn này.</string>
   <string name="editor_unsaved">Có thay đổi chưa lưu; bản duyệt cũ không áp dụng cho nội dung này.</string>
+  <string name="editor_draft_conflict">Brief hoặc phiên bản đã đổi. Nội dung bạn sửa vẫn còn; hãy chọn cách áp dụng trước khi lưu.</string>
+  <string name="editor_draft_conflict_title">Phiên bản đã thay đổi</string>
+  <string name="editor_draft_conflict_message">Nội dung bạn sửa dựa trên phiên bản cũ. Áp dụng sẽ tạo phiên bản mới từ bản hiện tại và cần duyệt lại. Bạn cũng có thể bỏ nội dung sửa để đọc bản mới.</string>
+  <string name="editor_apply_draft">Áp dụng nội dung sửa</string>
+  <string name="editor_discard_draft">Bỏ nội dung sửa</string>
   <string name="editor_no_version">Chưa có phiên bản cho kênh này.</string>
   <string name="editor_approved">Phiên bản hiện tại đã duyệt.</string>
   <string name="editor_unapproved">Phiên bản hiện tại chưa duyệt.</string>

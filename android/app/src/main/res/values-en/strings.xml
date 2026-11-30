@@ -193,7 +193,10 @@
   <string name="editor_open_for">Edit %1$s for %2$s</string>
   <string name="editor_local_notice">Local preview and approval. Channel publishing limits are unverified; this screen does not publish.</string>
   <string name="editor_text_hint">Post text</string>
-  <string name="editor_character_count">%1$d characters</string>
+  <plurals name="editor_character_count">
+    <item quantity="one">%d character</item>
+    <item quantity="other">%d characters</item>
+  </plurals>
   <string name="editor_count_initial">0 characters</string>
   <string name="editor_preview_title">Content preview</string>
   <string name="editor_preview_empty">No content yet.</string>
@@ -203,6 +206,11 @@
   <string name="editor_target_missing">Brief or selected channel was not found.</string>
   <string name="editor_load_error">Could not load the version. Reopen this screen.</string>
   <string name="editor_unsaved">Unsaved changes; the previous approval does not apply to this text.</string>
+  <string name="editor_draft_conflict">The brief or version changed. Your edited text is kept; choose how to apply it before saving.</string>
+  <string name="editor_draft_conflict_title">Version changed</string>
+  <string name="editor_draft_conflict_message">Your edit was based on an older version. Applying it creates a new version from the current one and requires approval again. You can also discard the edit and load the current version.</string>
+  <string name="editor_apply_draft">Apply my edit</string>
+  <string name="editor_discard_draft">Discard my edit</string>
   <string name="editor_no_version">No version for this channel yet.</string>
   <string name="editor_approved">Current version approved.</string>
   <string name="editor_unapproved">Current version not approved.</string>
