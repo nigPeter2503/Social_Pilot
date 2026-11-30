@@ -1,5 +1,7 @@
 package com.socialpilot.app.ui;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -16,6 +18,7 @@ import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.ContentVersionEntity;
 import com.socialpilot.app.databinding.ActivityEditorPreviewBinding;
 import com.socialpilot.app.domain.editor.ContentVersion;
+import java.io.File;
 import java.util.UUID;
 
 /** Local text preview and version approval for one brief/channel target. */
@@ -36,6 +39,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean loaded;
     private boolean userEdited;
     private boolean applyingLoadedText;
+    private Bitmap currentImage;
+    private boolean imageMissing;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -74,6 +79,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         loaded = false;
         userEdited = false;
         errorStatus = 0;
+        currentImage = null;
+        imageMissing = false;
+        binding.editorImage.setImageBitmap(null);
         renderPreview();
         container.io.execute(() -> {
             try {
@@ -82,6 +90,15 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 ContentVersionEntity foundVersion = foundTarget == null
                         || foundTarget.currentVersionId == null ? null
                         : container.database.editor().version(foundTarget.currentVersionId);
+                Bitmap foundImage = null;
+                boolean missingImage = false;
+                if (foundVersion != null && foundVersion.imageReference != null) {
+                    File imageFile = container.imageStore.file(foundVersion.imageReference);
+                    foundImage = imageFile == null ? null : decodePreview(imageFile);
+                    missingImage = foundImage == null;
+                }
+                Bitmap previewImage = foundImage;
+                boolean previewMissing = missingImage;
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     if (foundBrief == null || foundTarget == null) {
@@ -93,6 +110,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     brief = foundBrief;
                     target = foundTarget;
                     current = foundVersion;
+                    currentImage = previewImage;
+                    imageMissing = previewMissing;
+                    binding.editorImage.setImageBitmap(previewImage);
                     binding.editorTitle.setText(getString(R.string.editor_title_for,
                             foundBrief.topic, foundTarget.platform));
                     boolean hasUnsavedDraft = restoredDraft != null;
@@ -127,6 +147,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.editorCount.setText(getString(R.string.editor_character_count,
                 text.codePointCount(0, text.length())));
         binding.editorPreview.setText(text.trim().isEmpty() ? getString(R.string.editor_preview_empty) : text);
+        binding.editorImage.setVisibility(currentImage == null ? View.GONE : View.VISIBLE);
+        binding.editorImageStatus.setVisibility(imageMissing ? View.VISIBLE : View.GONE);
+        if (imageMissing) binding.editorImageStatus.setText(R.string.editor_image_missing);
         if (errorStatus != 0) {
             binding.editorStatus.setText(errorStatus);
         } else if (brief != null && target != null) {
@@ -139,6 +162,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.saveVersion.setEnabled(!busy && errorStatus == 0 && brief != null && target != null
                 && changed && !text.trim().isEmpty());
         binding.approveVersion.setEnabled(!busy && errorStatus == 0 && current != null && !changed
+                && !imageMissing
                 && target != null && !current.versionId.equals(target.approvedVersionId));
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
     }
@@ -174,7 +198,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void confirmApproval() {
-        if (busy || current == null || target == null) return;
+        if (busy || imageMissing || current == null || target == null) return;
         if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
         new AlertDialog.Builder(this).setTitle(R.string.editor_approve_title)
                 .setMessage(R.string.editor_approve_message)
@@ -184,7 +208,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void approve() {
-        if (busy || current == null || target == null) return;
+        if (busy || imageMissing || current == null || target == null) return;
         if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
         String versionId = current.versionId;
         busy = true;
@@ -203,5 +227,17 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    private static Bitmap decodePreview(File file) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+        int sample = 1;
+        while (bounds.outWidth / sample > 1024 || bounds.outHeight / sample > 1024) sample *= 2;
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inSampleSize = sample;
+        return BitmapFactory.decodeFile(file.getAbsolutePath(), options);
     }
 }
