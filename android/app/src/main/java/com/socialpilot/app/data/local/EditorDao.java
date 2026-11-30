@@ -20,6 +20,12 @@ public abstract class EditorDao {
     @Query("SELECT updatedAt FROM briefs WHERE briefId = :briefId LIMIT 1")
     public abstract Long briefUpdatedAt(String briefId);
 
+    @Query("SELECT COUNT(*) FROM channels WHERE channelId = :channelId AND platform = :platform "
+            + "AND connectionRevision = :revision AND status = 'CONNECTED' "
+            + "AND (effectiveExpiresAtMillis IS NULL OR effectiveExpiresAtMillis > :now)")
+    protected abstract int activeConnection(String channelId, String platform,
+            long revision, long now);
+
     @Insert protected abstract void insertVersion(ContentVersionEntity version);
 
     @Query("UPDATE brief_targets SET currentVersionId = :newVersionId, approvedVersionId = NULL "
@@ -43,10 +49,24 @@ public abstract class EditorDao {
     @Query("SELECT COUNT(*) FROM version_approvals WHERE versionId = :versionId")
     public abstract int approvalCount(String versionId);
 
-    /** A late AI result cannot advance a different brief or current version. */
+    /** Manual edits are tied to brief and current version, including offline drafts. */
     @Transaction
     public void saveVersion(ContentVersion version, String expectedCurrentVersionId,
             long expectedBriefUpdatedAt) {
+        saveVersion(version, expectedCurrentVersionId, expectedBriefUpdatedAt, false);
+    }
+
+    /** AI output must also match the live connection revision in this write transaction. */
+    @Transaction
+    public void saveGeneratedVersion(ContentVersion version, String expectedCurrentVersionId,
+            long expectedBriefUpdatedAt, long expectedConnectionRevision) {
+        if (version == null) throw new IllegalArgumentException("version is required");
+        BriefTargetEntity target = link(version.briefId(), version.channelId());
+        if (target == null) throw new IllegalArgumentException("channel is not selected by this brief");
+        if (expectedConnectionRevision <= 0 || activeConnection(version.channelId(),
+                target.platform, expectedConnectionRevision, System.currentTimeMillis()) != 1) {
+            throw new IllegalStateException("channel connection changed before AI result was saved");
+        }
         saveVersion(version, expectedCurrentVersionId, expectedBriefUpdatedAt, false);
     }
 

@@ -37,12 +37,14 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import okhttp3.mockwebserver.MockWebServer;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
@@ -307,6 +309,55 @@ public final class ImageServiceTest {
         assertEquals(0, dir.listFiles().length);
     }
 
+    @Test public void revisionLookupFailureBeforeDispatchFinishesWithoutReserving() {
+        assertRevisionLookupFailureFinishes(1, 0);
+    }
+
+    @Test public void revisionLookupFailureBeforeSavingFinishesAndKeepsSettlement() {
+        assertRevisionLookupFailureFinishes(2, 1);
+    }
+
+    @Test public void revisionLookupFailureDuringDeliveryDeletesFileAndKeepsSettlement() {
+        assertRevisionLookupFailureFinishes(3, 1);
+    }
+
+    private void assertRevisionLookupFailureFinishes(int failingRead, int expectedProviderCalls) {
+        selections.select(AiTaskType.IMAGE, verified);
+        Map<AiRequest.Provider, ImageProvider> adapters = new EnumMap<>(AiRequest.Provider.class);
+        adapters.put(AiRequest.Provider.OPENAI, provider);
+        AtomicInteger revisionChecks = new AtomicInteger();
+        Queue<Runnable> work = new ArrayDeque<>();
+        List<ImageService.Result> results = new ArrayList<>();
+        ImageService service = new ImageService(selections, adapters, p -> true, budget, store, renderer,
+                (channel, revision) -> {
+                    if (revisionChecks.incrementAndGet() == failingRead) {
+                        throw new IllegalStateException("fixture: Room revision lookup failed");
+                    }
+                    return true;
+                }, work::add, () -> 1_000L);
+
+        service.generate(request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)), results::add);
+        work.remove().run();
+
+        assertEquals(1, results.size());
+        ImageService.Result terminal = results.get(0);
+        assertEquals(ImageService.Result.Status.FAILED, terminal.status);
+        assertEquals("REVISION_CHECK_FAILED", terminal.reason);
+        assertNull(terminal.asset);
+        assertEquals(0, dir.listFiles().length);
+        assertEquals(expectedProviderCalls, provider.requests.size());
+        assertEquals(expectedProviderCalls, budget.count("reserve:"));
+        assertEquals(expectedProviderCalls, budget.count("settle:"));
+        if (expectedProviderCalls == 0) {
+            assertNull(terminal.requestId);
+            assertNull(terminal.settlement);
+        } else {
+            assertEquals(provider.requests.get(0).requestId, terminal.requestId);
+            assertEquals(UsageRecord.Settlement.SETTLED, terminal.settlement);
+            assertEquals(Long.valueOf(40_000), terminal.estimateMicros);
+        }
+    }
+
     @Test public void cancellationDuringCommitDiscardsTheFileButKeepsSettlement() throws Exception {
         selections.select(AiTaskType.IMAGE, verified);
         Map<AiRequest.Provider, ImageProvider> adapters = new EnumMap<>(AiRequest.Provider.class);
@@ -315,7 +366,7 @@ public final class ImageServiceTest {
         CountDownLatch resumeCommit = new CountDownLatch(1);
         AtomicInteger revisionChecks = new AtomicInteger();
         ImageService.RevisionCheck revisions = (channel, revision) -> {
-            if (revisionChecks.incrementAndGet() == 2) {
+            if (revisionChecks.incrementAndGet() == 3) {
                 fileSaved.countDown();
                 try {
                     if (!resumeCommit.await(5, TimeUnit.SECONDS)) throw new AssertionError("commit was not released");
@@ -344,6 +395,85 @@ public final class ImageServiceTest {
             assertEquals(0, dir.listFiles().length);
         } finally {
             resumeCommit.countDown();
+        }
+    }
+
+    @Test public void disconnectBeforeDeliveryDiscardsExplicitTemplate() throws Exception {
+        assertDisconnectBeforeImageDelivery(false, false);
+    }
+
+    @Test public void disconnectBeforeDeliveryDiscardsPreReserveFallback() throws Exception {
+        assertDisconnectBeforeImageDelivery(true, false);
+    }
+
+    @Test public void disconnectBeforeDeliveryDiscardsGeneratedImageButKeepsCharge() throws Exception {
+        assertDisconnectBeforeImageDelivery(true, true);
+    }
+
+    private void assertDisconnectBeforeImageDelivery(boolean generate, boolean dispatched) throws Exception {
+        if (dispatched) selections.select(AiTaskType.IMAGE, verified);
+        AtomicLong currentRevision = new AtomicLong(FACEBOOK.connectionRevision);
+        AtomicInteger checks = new AtomicInteger();
+        CountDownLatch revisionRead = new CountDownLatch(1);
+        CountDownLatch releaseDelivery = new CountDownLatch(1);
+        ExecutorService worker = Executors.newSingleThreadExecutor();
+        pools.add(worker);
+        ImageService service = new ImageService(selections,
+                Collections.singletonMap(AiRequest.Provider.OPENAI, provider), p -> true, budget, store,
+                renderer, (channel, revision) -> {
+                    if (!FACEBOOK.channelId.equals(channel)) return true;
+                    boolean current = currentRevision.get() == revision;
+                    if (revision == FACEBOOK.connectionRevision && checks.incrementAndGet() == 3) {
+                        revisionRead.countDown();
+                        try {
+                            assertTrue(releaseDelivery.await(5, TimeUnit.SECONDS));
+                        } catch (InterruptedException interrupted) {
+                            Thread.currentThread().interrupt();
+                            throw new AssertionError(interrupted);
+                        }
+                    }
+                    return current;
+                }, worker, () -> 1_000L);
+        ImageSpec spec = sized(ChannelPlatform.FACEBOOK);
+        CompletableFuture<ImageService.Result> retired = new CompletableFuture<>();
+        CompletableFuture<ImageService.Result> reconnected = new CompletableFuture<>();
+        CompletableFuture<ImageService.Result> other = new CompletableFuture<>();
+        if (generate) service.generate(request(FACEBOOK, spec), retired::complete);
+        else service.template(request(FACEBOOK, spec), retired::complete);
+
+        try {
+            assertTrue(revisionRead.await(5, TimeUnit.SECONDS));
+            String[] stored = dir.list();
+            assertNotNull(stored);
+            assertEquals(1, stored.length);
+            currentRevision.set(0);
+            service.cancelChannel(FACEBOOK.channelId, FACEBOOK.connectionRevision);
+            long nextRevision = FACEBOOK.connectionRevision + 1;
+            currentRevision.set(nextRevision);
+            ChannelTarget next = new ChannelTarget(FACEBOOK.channelId, FACEBOOK.platform, nextRevision);
+            service.template(request(next, spec), reconnected::complete);
+            service.template(request(INSTAGRAM, sized(ChannelPlatform.INSTAGRAM)), other::complete);
+            service.cancelChannel(FACEBOOK.channelId, FACEBOOK.connectionRevision);
+            releaseDelivery.countDown();
+
+            ImageService.Result dropped = retired.get(5, TimeUnit.SECONDS);
+            assertEquals(ImageService.Result.Status.CANCELLED, dropped.status);
+            assertNull(dropped.asset);
+            assertNull(store.file(stored[0]));
+            assertEquals(dispatched ? UsageRecord.Settlement.SETTLED : null, dropped.settlement);
+            assertEquals(dispatched ? 1 : 0, provider.requests.size());
+            assertEquals(dispatched ? 1 : 0, budget.count("settle:"));
+
+            ImageService.Result nextResult = reconnected.get(5, TimeUnit.SECONDS);
+            ImageService.Result otherResult = other.get(5, TimeUnit.SECONDS);
+            assertEquals(ImageService.Result.Status.READY, nextResult.status);
+            assertEquals(nextRevision, nextResult.asset.connectionRevision);
+            assertNotNull(store.file(nextResult.asset.ref));
+            assertEquals(ImageService.Result.Status.READY, otherResult.status);
+            assertEquals(INSTAGRAM.channelId, otherResult.asset.channelId);
+            assertNotNull(store.file(otherResult.asset.ref));
+        } finally {
+            releaseDelivery.countDown();
         }
     }
 
