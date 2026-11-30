@@ -211,4 +211,15 @@
   <string name="editor_approve_message">Chỉ duyệt bản xem trước cục bộ này. Đăng bài còn cần kiểm tra capability và queue riêng.</string>
   <string name="editor_approve_button">Duyệt phiên bản</string>
   <string name="editor_approve_error">Không duyệt được. Phiên bản có thể đã thay đổi; hãy mở lại.</string>
+    <string name="channel_disconnect">Ngắt kết nối</string>
+    <string name="channel_disconnect_title">Ngắt kết nối %1$s?</string>
+    <string name="channel_disconnect_summary">Thông tin kết nối và tác vụ AI của kênh này sẽ bị dọn khỏi thiết bị. Kênh khác, bản nháp dùng chung và bài đã đăng trên nền tảng được giữ nguyên.</string>
+    <string name="channel_disconnected">Đã ngắt kết nối kênh.</string>
+    <string name="instagram_disconnect_summary">Thông tin kết nối và tác vụ AI của kênh sẽ bị dọn khỏi thiết bị. Dấu vết đăng bài được giữ tối đa 30 ngày để tránh đăng trùng. Bạn có thể xóa ngay và kiểm tra tài khoản Instagram trước khi đăng lại. Bài đã đăng, kênh khác và bản nháp dùng chung vẫn được giữ.</string>
+    <string name="channel_disconnect_erase">Ngắt và xóa dấu vết</string>
+    <string name="instagram_confirm_prior">Xác nhận đã kiểm tra</string>
+    <string name="instagram_confirm_prior_prompt">Mở Instagram và kiểm tra bài trước đó. Chỉ xác nhận nếu bạn đã kiểm tra và việc gửi tiếp sẽ không đăng trùng.</string>
+    <string name="instagram_prior_version_blocked">Phiên bản này đã được gửi trước đó. Hãy kiểm tra bài trên Instagram.</string>
+    <string name="channel_cleanup_pending">Kênh đã ngắt. Ứng dụng sẽ thử dọn phần dữ liệu còn lại khi mở lại.</string>
+    <string name="channel_disconnect_failed">Chưa thể ngắt kết nối kênh. Hãy kiểm tra kết nối đã chọn và thử lại.</string>
 </resources>

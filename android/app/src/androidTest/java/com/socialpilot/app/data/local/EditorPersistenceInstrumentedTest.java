@@ -74,6 +74,53 @@ public final class EditorPersistenceInstrumentedTest {
         }
     }
 
+    @Test public void aiResultFromDisconnectedOrOldConnectionCannotReplaceApproval() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AppDatabase database = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
+        try {
+            seedBrief(database);
+            ChannelEntity channel = new ChannelEntity();
+            channel.channelId = "fb";
+            channel.platform = "FACEBOOK";
+            channel.accountType = "PAGE";
+            channel.externalAccountId = "page-1";
+            channel.displayName = "Page";
+            channel.status = "CONNECTED";
+            channel.sessionId = "session-1";
+            channel.tokenType = "PAGE";
+            channel.connectionRevision = 1;
+            database.channels().save(channel);
+            EditorDao editor = database.editor();
+            editor.saveVersion(version("fb-v1", "fb", null, "Approved"), null, 100);
+            editor.approve("brief-1", "fb", "fb-v1", 101);
+
+            channel.status = "DISCONNECTED";
+            database.channels().save(channel);
+            assertThrows(IllegalStateException.class,
+                    () -> editor.saveGeneratedVersion(version("fb-late-disconnected", "fb",
+                            "fb-v1", "Late AI"), "fb-v1", 100, 1));
+
+            channel.status = "CONNECTED";
+            channel.connectionRevision = 2;
+            database.channels().save(channel);
+            assertThrows(IllegalStateException.class,
+                    () -> editor.saveGeneratedVersion(version("fb-late-reconnect", "fb",
+                            "fb-v1", "Late AI"), "fb-v1", 100, 1));
+            assertNull(editor.version("fb-late-disconnected"));
+            assertNull(editor.version("fb-late-reconnect"));
+            assertEquals(1, editor.history("brief-1", "fb").size());
+            assertEquals("fb-v1", editor.link("brief-1", "fb").currentVersionId);
+            assertEquals("fb-v1", editor.link("brief-1", "fb").approvedVersionId);
+
+            editor.saveGeneratedVersion(version("fb-v2", "fb", "fb-v1", "Current AI"),
+                    "fb-v1", 100, 2);
+            assertEquals("fb-v2", editor.link("brief-1", "fb").currentVersionId);
+            assertNull(editor.link("brief-1", "fb").approvedVersionId);
+        } finally {
+            database.close();
+        }
+    }
+
     @Test public void restoreCreatesNewUnapprovedVersion() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         AppDatabase database = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
