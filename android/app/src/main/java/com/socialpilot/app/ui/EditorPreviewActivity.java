@@ -19,6 +19,7 @@ import com.socialpilot.app.data.local.ContentVersionEntity;
 import com.socialpilot.app.databinding.ActivityEditorPreviewBinding;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
+import java.util.Objects;
 import java.util.UUID;
 
 /** Local text preview and version approval for one brief/channel target. */
@@ -31,6 +32,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private String briefId;
     private String channelId;
     private String restoredDraft;
+    private String draftBaseVersionId;
+    private long draftBaseBriefRevision;
+    private boolean draftBaseKnown;
+    private boolean draftConflict;
     private BriefEntity brief;
     private BriefTargetEntity target;
     private ContentVersionEntity current;
@@ -51,6 +56,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         channelId = getIntent().getStringExtra(CHANNEL_ID);
         restoredDraft = state != null && state.containsKey("unsavedText")
                 ? state.getString("unsavedText") : null;
+        if (restoredDraft != null) {
+            draftBaseKnown = state.containsKey("draftBaseBriefRevision");
+            draftBaseVersionId = state.getString("draftBaseVersionId");
+            draftBaseBriefRevision = state.getLong("draftBaseBriefRevision");
+        }
         if (briefId == null || channelId == null) { finish(); return; }
         binding.editorText.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -67,9 +77,14 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
-        if (loaded && userEdited) {
-            out.putString("unsavedText", binding.editorText.getText() == null
-                    ? "" : binding.editorText.getText().toString());
+        String pendingText = loaded && userEdited
+                ? String.valueOf(binding.editorText.getText()) : restoredDraft;
+        if (pendingText != null) {
+            out.putString("unsavedText", pendingText);
+            if (draftBaseKnown) {
+                out.putString("draftBaseVersionId", draftBaseVersionId);
+                out.putLong("draftBaseBriefRevision", draftBaseBriefRevision);
+            }
         }
         super.onSaveInstanceState(out);
     }
@@ -118,6 +133,14 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     boolean hasUnsavedDraft = restoredDraft != null;
                     String text = hasUnsavedDraft ? restoredDraft
                             : foundVersion == null ? "" : foundVersion.text;
+                    if (!hasUnsavedDraft) {
+                        anchorDraftToCurrent();
+                    } else {
+                        draftConflict = !draftBaseKnown
+                                || !Objects.equals(draftBaseVersionId,
+                                        foundVersion == null ? null : foundVersion.versionId)
+                                || draftBaseBriefRevision != foundBrief.updatedAt;
+                    }
                     restoredDraft = null;
                     applyingLoadedText = true;
                     binding.editorText.setText(text);
@@ -144,8 +167,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 ? "" : binding.editorText.getText().toString();
         String savedText = current == null ? "" : current.text;
         boolean changed = !text.equals(savedText);
-        binding.editorCount.setText(getString(R.string.editor_character_count,
-                text.codePointCount(0, text.length())));
+        int count = text.codePointCount(0, text.length());
+        binding.editorCount.setText(getResources().getQuantityString(
+                R.plurals.editor_character_count, count, count));
         binding.editorPreview.setText(text.trim().isEmpty() ? getString(R.string.editor_preview_empty) : text);
         binding.editorImage.setVisibility(currentImage == null ? View.GONE : View.VISIBLE);
         binding.editorImageStatus.setVisibility(imageMissing ? View.VISIBLE : View.GONE);
@@ -153,16 +177,17 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         if (errorStatus != 0) {
             binding.editorStatus.setText(errorStatus);
         } else if (brief != null && target != null) {
-            binding.editorStatus.setText(changed ? R.string.editor_unsaved
+            binding.editorStatus.setText(draftConflict ? R.string.editor_draft_conflict
+                    : changed ? R.string.editor_unsaved
                     : current == null ? R.string.editor_no_version
                     : current.versionId.equals(target.approvedVersionId)
                     ? R.string.editor_approved : R.string.editor_unapproved);
         }
         binding.editorText.setEnabled(!busy && errorStatus == 0 && brief != null && target != null);
         binding.saveVersion.setEnabled(!busy && errorStatus == 0 && brief != null && target != null
-                && changed && !text.trim().isEmpty());
+                && (changed || draftConflict) && !text.trim().isEmpty());
         binding.approveVersion.setEnabled(!busy && errorStatus == 0 && current != null && !changed
-                && !imageMissing
+                && !draftConflict && !imageMissing
                 && target != null && !current.versionId.equals(target.approvedVersionId));
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
     }
@@ -172,9 +197,20 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         String text = binding.editorText.getText() == null
                 ? "" : binding.editorText.getText().toString().trim();
         if (text.isEmpty()) { binding.editorText.setError(getString(R.string.editor_text_required)); return; }
-        String expectedId = current == null ? null : current.versionId;
+        if (draftConflict) {
+            new AlertDialog.Builder(this).setTitle(R.string.editor_draft_conflict_title)
+                    .setMessage(R.string.editor_draft_conflict_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setNeutralButton(R.string.editor_discard_draft, (dialog, which) -> load())
+                    .setPositiveButton(R.string.editor_apply_draft, (dialog, which) -> {
+                        anchorDraftToCurrent();
+                        save();
+                    }).show();
+            return;
+        }
+        String expectedId = draftBaseVersionId;
         String image = current == null ? null : current.imageReference;
-        long briefRevision = brief.updatedAt;
+        long briefRevision = draftBaseBriefRevision;
         busy = true;
         renderPreview();
         container.io.execute(() -> {
@@ -189,12 +225,22 @@ public final class EditorPreviewActivity extends AppCompatActivity {
             } catch (RuntimeException error) {
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
-                    busy = false;
-                    errorStatus = R.string.editor_save_error;
-                    renderPreview();
+                    keepDraftAndReload();
                 });
             }
         });
+    }
+
+    private void anchorDraftToCurrent() {
+        draftBaseVersionId = current == null ? null : current.versionId;
+        draftBaseBriefRevision = brief.updatedAt;
+        draftBaseKnown = true;
+        draftConflict = false;
+    }
+
+    private void keepDraftAndReload() {
+        restoredDraft = String.valueOf(binding.editorText.getText());
+        load();
     }
 
     private void confirmApproval() {
@@ -211,10 +257,22 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         if (busy || imageMissing || current == null || target == null) return;
         if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
         String versionId = current.versionId;
+        String imageRef = current.imageReference;
         busy = true;
         renderPreview();
         container.io.execute(() -> {
             try {
+                if (imageRef != null && !imageReadable(imageRef)) {
+                    main.post(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        busy = false;
+                        currentImage = null;
+                        binding.editorImage.setImageBitmap(null);
+                        imageMissing = true;
+                        renderPreview();
+                    });
+                    return;
+                }
                 container.database.editor().approve(briefId, channelId, versionId,
                         System.currentTimeMillis());
                 main.post(() -> { if (!isFinishing() && !isDestroyed()) load(); });
@@ -227,6 +285,15 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    private boolean imageReadable(String ref) {
+        File file = container.imageStore.file(ref);
+        if (file == null) return false;
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
+        return bounds.outWidth > 0 && bounds.outHeight > 0;
     }
 
     private static Bitmap decodePreview(File file) {
