@@ -1,0 +1,118 @@
+package com.socialpilot.app.ui;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import android.content.Context;
+import android.content.Intent;
+import android.widget.EditText;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.R;
+import com.socialpilot.app.SocialPilotApplication;
+import com.socialpilot.app.data.local.BriefEntity;
+import com.socialpilot.app.data.local.BriefTargetEntity;
+import java.util.Collections;
+import java.util.UUID;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+@RunWith(AndroidJUnit4.class)
+public final class EditorPreviewInstrumentedTest {
+    @Test public void textEditInvalidatesCurrentApprovalAndKeepsHistory() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
+        String briefId = UUID.randomUUID().toString();
+        String channelId = UUID.randomUUID().toString();
+        long now = System.currentTimeMillis();
+        app.container().database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal",
+                "Audience", "Tone", "vi", now, now), Collections.emptyList(),
+                Collections.singletonList(new BriefTargetEntity(briefId, channelId, "FACEBOOK")));
+        Intent intent = new Intent(context, EditorPreviewActivity.class)
+                .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
+                .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
+        try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
+            await(activity, true);
+            activity.onActivity(screen -> {
+                ((EditText) screen.findViewById(R.id.editorText)).setText("First text");
+                assertTrue(screen.findViewById(R.id.saveVersion).isEnabled());
+                assertFalse(screen.findViewById(R.id.approveVersion).isEnabled());
+                screen.findViewById(R.id.saveVersion).performClick();
+            });
+            String firstId = awaitVersion(app, briefId, channelId, null);
+            await(activity, true);
+            activity.onActivity(screen -> assertTrue(screen.findViewById(R.id.approveVersion).isEnabled()));
+            activity.onActivity(screen -> screen.findViewById(R.id.approveVersion).performClick());
+            onView(withId(android.R.id.button1)).perform(click());
+            awaitApproved(app, briefId, channelId, firstId);
+            await(activity, true);
+            activity.onActivity(screen -> {
+                ((EditText) screen.findViewById(R.id.editorText)).setText("Second text");
+                assertFalse(screen.findViewById(R.id.approveVersion).isEnabled());
+            });
+            activity.recreate();
+            await(activity, true);
+            activity.onActivity(screen -> {
+                assertEquals("Second text", ((EditText) screen.findViewById(R.id.editorText))
+                        .getText().toString());
+                assertFalse(screen.findViewById(R.id.approveVersion).isEnabled());
+                screen.findViewById(R.id.saveVersion).performClick();
+            });
+            String secondId = awaitVersion(app, briefId, channelId, firstId);
+            BriefTargetEntity target = app.container().database.editor().link(briefId, channelId);
+            assertNull(target.approvedVersionId);
+            assertEquals(secondId, target.currentVersionId);
+            assertEquals(1, app.container().database.editor().approvalCount(firstId));
+            assertEquals(2, app.container().database.editor().history(briefId, channelId).size());
+            assertEquals("Second text", app.container().database.editor().version(secondId).text);
+            try {
+                app.container().database.editor().requireEnqueueable(briefId, channelId, secondId);
+                throw new AssertionError("Unapproved version admitted");
+            } catch (IllegalStateException expected) { /* Approval must be repeated for the edit. */ }
+        } finally {
+            app.container().database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
+        }
+    }
+
+    private static void await(ActivityScenario<EditorPreviewActivity> activity,
+            boolean enabled) throws InterruptedException {
+        boolean[] ready = new boolean[1];
+        for (int i = 0; i < 100; i++) {
+            activity.onActivity(screen -> ready[0] = screen.findViewById(R.id.editorText)
+                    .isEnabled() == enabled);
+            if (ready[0]) return;
+            Thread.sleep(25);
+        }
+        throw new AssertionError("Editor did not become ready");
+    }
+
+    private static String awaitVersion(SocialPilotApplication app, String briefId,
+            String channelId, String previous) throws InterruptedException {
+        for (int i = 0; i < 100; i++) {
+            BriefTargetEntity target = app.container().database.editor().link(briefId, channelId);
+            assertNotNull(target);
+            if (target.currentVersionId != null && !target.currentVersionId.equals(previous))
+                return target.currentVersionId;
+            Thread.sleep(25);
+        }
+        throw new AssertionError("Version was not saved");
+    }
+
+    private static void awaitApproved(SocialPilotApplication app, String briefId,
+            String channelId, String versionId) throws InterruptedException {
+        for (int i = 0; i < 100; i++) {
+            if (versionId.equals(app.container().database.editor()
+                    .link(briefId, channelId).approvedVersionId)) return;
+            Thread.sleep(25);
+        }
+        throw new AssertionError("Version was not approved");
+    }
+}

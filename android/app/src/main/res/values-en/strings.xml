@@ -172,4 +172,27 @@
   <string name="ai_budget_invalid">Invalid amount: enter a positive number with at most 6 decimals.</string>
   <string name="ai_budget_daily_above_monthly">The daily cap cannot be larger than the monthly cap.</string>
   <string name="ai_budget_save_error">Could not save the caps. Please try again.</string>
+  <string name="editor_title">Edit and preview</string>
+  <string name="editor_title_for">%1$s · %2$s</string>
+  <string name="editor_open_for">Edit %1$s for %2$s</string>
+  <string name="editor_local_notice">Local preview and approval. Channel publishing limits are unverified; this screen does not publish.</string>
+  <string name="editor_text_hint">Post text</string>
+  <string name="editor_character_count">%1$d characters</string>
+  <string name="editor_count_initial">0 characters</string>
+  <string name="editor_preview_title">Content preview</string>
+  <string name="editor_preview_empty">No content yet.</string>
+  <string name="editor_loading">Loading version…</string>
+  <string name="editor_target_missing">Brief or selected channel was not found.</string>
+  <string name="editor_load_error">Could not load the version. Reopen this screen.</string>
+  <string name="editor_unsaved">Unsaved changes; the previous approval does not apply to this text.</string>
+  <string name="editor_no_version">No version for this channel yet.</string>
+  <string name="editor_approved">Current version approved.</string>
+  <string name="editor_unapproved">Current version not approved.</string>
+  <string name="editor_text_required">Enter text before saving.</string>
+  <string name="editor_save_version">Save new version</string>
+  <string name="editor_save_error">Could not save. The brief or version may have changed; reopen this screen.</string>
+  <string name="editor_approve_title">Approve current version?</string>
+  <string name="editor_approve_message">This approves only the local preview. Publishing still needs capability and queue checks.</string>
+  <string name="editor_approve_button">Approve version</string>
+  <string name="editor_approve_error">Could not approve. The version may have changed; reopen this screen.</string>
 </resources>
