@@ -66,17 +66,29 @@ public final class ChannelPipeline {
     private final Clock clock;
     private final CheckpointStore checkpoints;
     private final ImageService images;
+    private final AiGateway.ConnectionCheck wasRetired;
 
     public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock) {
         this(gateway, workers, clock, CheckpointStore.NONE);
     }
 
     public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock, CheckpointStore checkpoints) {
-        this(gateway, workers, clock, checkpoints, null);
+        this(gateway, workers, clock, checkpoints, (id, revision) -> false);
     }
 
     public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock, CheckpointStore checkpoints,
                            ImageService images) {
+        this(gateway, workers, clock, checkpoints, images, (id, revision) -> false);
+    }
+
+    public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock, CheckpointStore checkpoints,
+                           AiGateway.ConnectionCheck wasRetired) {
+        this(gateway, workers, clock, checkpoints, null, wasRetired);
+    }
+
+    public ChannelPipeline(AiGateway gateway, Executor workers, Clock clock, CheckpointStore checkpoints,
+                           ImageService images, AiGateway.ConnectionCheck wasRetired) {
+        this.wasRetired = Objects.requireNonNull(wasRetired);
         this.gateway = Objects.requireNonNull(gateway);
         this.workers = Objects.requireNonNull(workers);
         this.clock = Objects.requireNonNull(clock);
@@ -166,7 +178,7 @@ public final class ChannelPipeline {
 
         public PipelineSnapshot snapshot() {
             synchronized (lock) {
-                return snapshot;
+                return visibleSnapshot(snapshot);
             }
         }
 
@@ -410,7 +422,8 @@ public final class ChannelPipeline {
             public void onEvent(AiEvent event) {
                 if (event.type != AiEvent.Type.TEXT_DELTA) return;
                 synchronized (lock) {
-                    if (run.generation != generation || run.cancelled) return;
+                    if (run.generation != generation || run.cancelled
+                            || !gateway.canDeliver(run.target.channelId, run.target.connectionRevision)) return;
                     StageResult result = run.branch.stage(stage);
                     if (result.status != StageResult.Status.RUNNING) return;
                     run.streamed.append(event.delta);
@@ -429,9 +442,14 @@ public final class ChannelPipeline {
                     StageResult result = run.branch.stage(stage);
                     if (result.status != StageResult.Status.RUNNING) return;
                     run.current = null;
-                    String requestId = finished.request.requestId;
-                    AiEvent terminal = finished.terminal;
-                    if (run.cancelled || finished.budgetStopped) {
+                    if (finished.request == null
+                            || !gateway.canDeliver(run.target.channelId, run.target.connectionRevision)) {
+                        result = result.finished(StageResult.Status.CANCELLED, finished.requestId,
+                                "", null, null, false, now());
+                        run.branch = run.branch.withStatus(result, ChannelBranch.Status.CANCELLED, stage);
+                    } else if (run.cancelled || finished.budgetStopped) {
+                        String requestId = finished.requestId;
+                        AiEvent terminal = finished.terminal;
                         ChannelBranch.Status branchStatus = finished.budgetStopped
                                 ? ChannelBranch.Status.FAILED : ChannelBranch.Status.CANCELLED;
                         StageResult.Status stageStatus = finished.budgetStopped
@@ -440,8 +458,8 @@ public final class ChannelPipeline {
                         result = result.finished(stageStatus, requestId, partial, terminal.error,
                                 finished.usage, finished.budgetStopped, now());
                         run.branch = run.branch.withStatus(result, branchStatus, stage);
-                    } else if (terminal.type == AiEvent.Type.COMPLETED && !finished.text.trim().isEmpty()) {
-                        result = result.finished(StageResult.Status.COMPLETED, requestId, finished.text, null,
+                    } else if (finished.terminal.type == AiEvent.Type.COMPLETED && !finished.text.trim().isEmpty()) {
+                        result = result.finished(StageResult.Status.COMPLETED, finished.requestId, finished.text, null,
                                 finished.usage, false, now());
                         if (stage == PipelineStage.RULE_CHECK) {
                             RuleCheck check = RuleCheck.of(finished.text,
@@ -454,6 +472,7 @@ public final class ChannelPipeline {
                         }
                     } else {
                         StageResult.Status status;
+                        AiEvent terminal = finished.terminal;
                         AiError error = terminal.error;
                         if (terminal.type == AiEvent.Type.COMPLETED) {
                             status = StageResult.Status.FAILED; // Completed with no text: nothing to build on.
@@ -462,7 +481,7 @@ public final class ChannelPipeline {
                             status = terminal.type == AiEvent.Type.CANCELLED
                                     ? StageResult.Status.CANCELLED : StageResult.Status.FAILED;
                         }
-                        result = result.finished(status, requestId, finished.text, error, finished.usage,
+                        result = result.finished(status, finished.requestId, finished.text, error, finished.usage,
                                 finished.budgetStopped, now());
                         run.branch = run.branch.withStatus(result, ChannelBranch.Status.FAILED, stage);
                     }
@@ -483,7 +502,7 @@ public final class ChannelPipeline {
             List<ChannelBranch> branches = new ArrayList<>();
             for (Run run : runs.values()) branches.add(run.branch);
             snapshot = new PipelineSnapshot(sessionId, input.briefId, input.briefFingerprint, ++revision, branches);
-            if (checkpoint) saveCheckpoint(snapshot);
+            if (checkpoint) saveCheckpoint(visibleSnapshot(snapshot));
             pendingSnapshots.addLast(snapshot);
         }
 
@@ -511,12 +530,22 @@ public final class ChannelPipeline {
                     }
                 }
                 try {
-                    observer.onSnapshot(next);
+                    observer.onSnapshot(visibleSnapshot(next));
                 } catch (RuntimeException ignored) {
                     // Observer errors cannot interrupt dispatch or delivery of later revisions.
                 }
             }
         }
+    }
+
+    private PipelineSnapshot visibleSnapshot(PipelineSnapshot snapshot) {
+        List<ChannelBranch> visible = new ArrayList<>();
+        for (ChannelBranch branch : snapshot.branches) {
+            if (!wasRetired.matches(branch.target.channelId, branch.target.connectionRevision)) visible.add(branch);
+        }
+        return visible.size() == snapshot.branches.size() ? snapshot
+                : new PipelineSnapshot(snapshot.sessionId, snapshot.briefId, snapshot.briefFingerprint,
+                        snapshot.revision, visible);
     }
 
     private void saveCheckpoint(PipelineSnapshot snapshot) {

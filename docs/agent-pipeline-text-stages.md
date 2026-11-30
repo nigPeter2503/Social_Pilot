@@ -51,7 +51,7 @@ ChannelPackage output = ChannelPackage.of(session.snapshot(), channelId);
 
 `ChannelPackage.of(snapshot, channelId)` trả kết quả khi cả sáu bước của nhánh đã hoàn tất. Gói chứa session, brief ID/fingerprint, target/revision, văn bản, kết quả tự rà, mô tả ảnh và `ImageAsset`. `ImageAsset.ref` chỉ được mở qua `ImageStore.file(ref)`. Thuộc tính `specVerified` giữ nguyên từ SP-032.
 
-Editor giữ expected current version ID lúc bắt đầu. Khi nhận gói, kiểm tra brief/fingerprint, kênh/revision hiện hành và expected version rồi áp dụng trong cùng giao dịch tạo phiên bản mới chưa duyệt. Áp dụng riêng từng kênh giữ nguyên approval của kênh kia. Editor nhận ảnh qua `ChannelPackage`. Pipeline dọn ảnh mới ghi nếu kết quả bước `IMAGE` bị hủy hoặc mất hiệu lực trước khi được ghi nhận. Việc giữ hoặc dọn ảnh đã bàn giao dựa trên tham chiếu của tất cả phiên bản.
+Editor giữ expected current version ID và revision kết nối lúc bắt đầu. Khi nhận `ChannelPackage`, bên tích hợp SP-036 kiểm tra brief/fingerprint và dùng `EditorDao.saveGeneratedVersion` của #82 với revision từ gói và expected current để tạo phiên bản mới chưa duyệt trong Room. Áp dụng riêng từng kênh giữ nguyên approval của kênh kia. Pipeline lọc revision đã ngắt khỏi snapshot và checkpoint theo SP-024. Pipeline dọn ảnh mới ghi nếu kết quả bước `IMAGE` bị hủy hoặc mất hiệu lực trước khi được ghi nhận. Việc giữ hoặc dọn ảnh đã bàn giao dựa trên tham chiếu của tất cả phiên bản.
 
 `TextStageOutput` tiếp tục cung cấp ba bước văn bản trong chế độ tương thích và khi nhánh đã dừng sau lỗi ảnh. `fullChainComplete` của DTO này luôn `false`.
 

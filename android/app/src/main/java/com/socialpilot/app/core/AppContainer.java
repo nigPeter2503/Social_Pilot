@@ -3,6 +3,7 @@ package com.socialpilot.app.core;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.util.Supplier;
 import androidx.room.Room;
 import androidx.work.WorkManager;
 import com.socialpilot.app.BuildConfig;
@@ -21,12 +22,13 @@ import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.local.AppDatabase;
-import com.socialpilot.app.data.local.ChannelEntity;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
+import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
+import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
@@ -34,7 +36,6 @@ import com.socialpilot.app.domain.contract.ai.AttemptLedger;
 import com.socialpilot.app.domain.contract.ai.ModelRegistry;
 import com.socialpilot.app.domain.contract.secret.SecretNamespace;
 import com.socialpilot.app.domain.contract.secret.SecretStore;
-import com.socialpilot.app.domain.contract.social.ConnectionStatus;
 import com.socialpilot.app.prototype.DemoStreamCoordinator;
 import java.io.File;
 import java.io.IOException;
@@ -49,6 +50,7 @@ public final class AppContainer {
     public final ExecutorService io = Executors.newFixedThreadPool(4);
     public final AppDatabase database;
     public final DraftRepository drafts;
+    public final MetricCollectionWork metrics;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
@@ -71,11 +73,15 @@ public final class AppContainer {
     /** Channel images and template fallback (SP-032); same selection, BYOK and ledger as text. */
     public final ImageService images;
 
-    public AppContainer(Context context) {
+    public AppContainer(Context context) { this(context, null); }
+
+    public AppContainer(Context context, MetricCollectionCoordinator collector) {
         Context app = context.getApplicationContext();
         database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db")
                 .addMigrations(AppDatabase.MIGRATION_1_2).build();
         drafts = new DraftRepository(database.drafts(), io);
+        // Wire the production coordinator once the Channel and Snapshot Room ports are available.
+        metrics = new MetricCollectionWork(app, collector, System::currentTimeMillis);
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
                 .addMigrations(PrototypeDatabase.MIGRATION_1_2,
                         PrototypeDatabase.MIGRATION_2_3,
@@ -87,11 +93,6 @@ public final class AppContainer {
         sampleResults.markInterruptedOnOpen();
         sampleResults.reconcileWorkOnOpen(WorkManager.getInstance(app));
         socialSecrets = new EncryptedSecretStore(app, SecretNamespace.SOCIAL_TOKEN);
-        channels = new ChannelRepository(database, socialSecrets);
-        oauthStore = new EncryptedOAuthStore(app, channels);
-        instagram = new InstagramPublishRepository(app, oauthStore);
-        facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
-                BuildConfig.OAUTH_API_BASE_URL);
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
@@ -99,27 +100,47 @@ public final class AppContainer {
         modelSelections = new ModelSelectionStore(
                 app.getSharedPreferences("ai_model_selection_v1", Context.MODE_PRIVATE), modelRegistry);
         BudgetLedger budgetLedger = new BudgetLedger(
-                LedgerDatabase.open(app, LedgerDatabase.FILE_NAME).store(), System::currentTimeMillis);
+                LedgerDatabase.open(app, LedgerDatabase.FILE_NAME).store(), System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
         // Only rows of earlier processes are touched, so this may run while new calls reserve.
         io.execute(budgetLedger::recoverInterrupted);
         ledger = budgetLedger;
         ai = new AiGateway(modelSelections, AiGateway.adapters(aiKeys, modelRegistry),
-                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis);
+                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
         imageStore = new ImageStore(new File(app.getFilesDir(), "ai_images"));
         Map<AiRequest.Provider, ImageProvider> imageProviders = new EnumMap<>(AiRequest.Provider.class);
         imageProviders.put(AiRequest.Provider.OPENAI,
                 new OpenAiImageProvider(aiKeys.credentialSource(AiRequest.Provider.OPENAI)));
         images = new ImageService(modelSelections, imageProviders, provider -> aiKeys.status(provider).usable(),
-                ledger, imageStore, new BitmapTemplateRenderer(), this::isCurrentImageTarget, io,
-                System::currentTimeMillis);
-        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis, CheckpointStore.NONE, images);
-    }
+                ledger, imageStore, new BitmapTemplateRenderer(),
+                new ImageService.RevisionCheck() {
+                    @Override public boolean current(String id, long revision) {
+                        return database.channels().isConnectedRevision(id, revision, System.currentTimeMillis());
+                    }
 
-    private boolean isCurrentImageTarget(String channelId, long revision) {
-        ChannelEntity row = database.channels().find(channelId);
-        return row != null && row.connectionRevision == revision
-                && ConnectionStatus.CONNECTED.name().equals(row.status)
-                && (row.effectiveExpiresAtMillis == null || System.currentTimeMillis() < row.effectiveExpiresAtMillis);
+                    @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                            Supplier<ImageService.Result> claim) {
+                        return AppContainer.this.channels.claimIfConnectedRevision(id, revision, claim);
+                    }
+                }, io, System::currentTimeMillis);
+        InstagramGraphClient graph = new InstagramGraphClient(connection -> database.channels().isConnectedGrant(
+                connection.provider, connection.externalAccountId, connection.sessionId, System.currentTimeMillis()));
+        channels = new ChannelRepository(database, socialSecrets, graph, (scope, externalId, retiredAt) -> {
+            ai.cancelChannel(scope.channelId, scope.connectionRevision);
+            images.cancelChannel(scope.channelId, scope.connectionRevision);
+            budgetLedger.forgetChannel(scope.channelId, scope.connectionRevision);
+            if ("INSTAGRAM".equals(scope.platform)) {
+                InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
+            }
+        });
+        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
+                CheckpointStore.NONE, images, channels::wasRetired);
+        oauthStore = new EncryptedOAuthStore(app, channels);
+        instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        io.execute(instagram::purgeExpiredEvidence);
+        facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
+                BuildConfig.OAUTH_API_BASE_URL);
     }
 
     private static ModelRegistry loadRegistry(Context context) {

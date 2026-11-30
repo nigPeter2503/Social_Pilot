@@ -3,6 +3,7 @@ package com.socialpilot.app.data.ai.pipeline;
 import static com.socialpilot.app.domain.contract.ai.ModelCapabilities.Support.*;
 import static org.junit.Assert.*;
 
+import androidx.core.util.Supplier;
 import com.socialpilot.app.data.ai.AiGateway;
 import com.socialpilot.app.data.ai.ModelSelectionStore;
 import com.socialpilot.app.data.ai.image.ImageService;
@@ -326,24 +327,44 @@ public final class ChannelPipelineTest {
         assertNull(ChannelPackage.of(stopped, FACEBOOK.channelId));
     }
 
-    @Test public void retiredConnectionAtImageHandoffDiscardsTheUnsharedFile() throws Exception {
+    @Test public void retiredConnectionAtImageHandoffDiscardsOnlyItsUnsharedFile() throws Exception {
         File directory = folder.newFolder();
-        AtomicInteger checks = new AtomicInteger();
-        ImageService images = images(inline, new ImageStore(directory),
+        ImageStore store = new ImageStore(directory);
+        AtomicBoolean retired = new AtomicBoolean();
+        AiGateway.ConnectionCheck isRetired = (id, revision) ->
+                FACEBOOK.channelId.equals(id) && FACEBOOK.connectionRevision == revision && retired.get();
+        ImageService images = images(inline, store,
                 (spec, title, footer) -> pngHeader(spec.widthPx, spec.heightPx),
-                (id, revision) -> {
-                    // Stage admission, before save and after save succeed; handoff loses the revision.
-                    if (checks.incrementAndGet() < 4) return true;
-                    assertEquals(1, directory.list().length);
-                    return false;
+                new ImageService.RevisionCheck() {
+                    @Override public boolean current(String id, long revision) {
+                        return !isRetired.matches(id, revision);
+                    }
+
+                    @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                            Supplier<ImageService.Result> claim) {
+                        ImageService.Result ready = ImageService.RevisionCheck.super.claimIfCurrent(id, revision, claim);
+                        if (FACEBOOK.channelId.equals(id)) {
+                            assertNotNull(ready);
+                            assertTrue(store.file(ready.asset.ref).isFile());
+                            // Disconnect after the service claims delivery and before the pipeline receives it.
+                            retired.set(true);
+                        }
+                        return ready;
+                    }
                 });
-        PipelineSnapshot stopped = pipeline(inline, p -> true, CheckpointStore.NONE, images)
-                .start(input(FACEBOOK), snapshot -> {}).snapshot();
-        StageResult result = stopped.branch(FACEBOOK.channelId).stage(PipelineStage.IMAGE);
-        assertEquals("STALE_CHANNEL", result.imageReason);
-        assertNull(result.image);
-        assertNull(ChannelPackage.of(stopped, FACEBOOK.channelId));
-        assertEquals(0, directory.list().length);
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        AiGateway gateway = new AiGateway(selections, providers, p -> true, budget, inline, clock::get,
+                (id, revision) -> !isRetired.matches(id, revision));
+        ChannelPipeline full = new ChannelPipeline(gateway, inline, clock::incrementAndGet,
+                CheckpointStore.NONE, images, isRetired);
+        PipelineSnapshot snapshot = full.start(input(FACEBOOK, INSTAGRAM), value -> {}).snapshot();
+        assertNull(snapshot.branch(FACEBOOK.channelId));
+        assertNull(ChannelPackage.of(snapshot, FACEBOOK.channelId));
+        ChannelPackage other = ChannelPackage.of(snapshot, INSTAGRAM.channelId);
+        assertNotNull(other);
+        assertTrue(store.file(other.image.ref).isFile());
+        assertEquals(1, directory.list().length);
     }
 
     @Test public void retryAfterCheckpointBetweenImageAndPackagingReusesTheImage() throws Exception {
@@ -373,6 +394,31 @@ public final class ChannelPipelineTest {
         assertTrue(restored.retry(FACEBOOK.channelId));
         assertSame(saved, ChannelPackage.of(restored.snapshot(), FACEBOOK.channelId).image);
         assertEquals(4, budget.count("reserve:"));
+    }
+
+    @Test public void retiredChannelDropsLateContentBeforeCancellationAndKeepsOtherBranch() throws Exception {
+        java.util.concurrent.atomic.AtomicBoolean retired = new java.util.concurrent.atomic.AtomicBoolean();
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        ExecutorService workers = pool();
+        AiGateway gateway = new AiGateway(selections, providers, p -> true, budget, workers, clock::get,
+                (id, revision) -> !"page-1".equals(id) || !retired.get());
+        ChannelPipeline pipeline = new ChannelPipeline(gateway, workers, clock::incrementAndGet,
+                CheckpointStore.NONE, (id, revision) -> "page-1".equals(id) && retired.get());
+        provider.hangStep = "page-1/outline";
+        provider.completeAfterCancel = true;
+        Recorder recorder = new Recorder();
+        ChannelPipeline.Session session = pipeline.start(input(FACEBOOK, INSTAGRAM), recorder);
+        assertTrue(provider.hanging.await(5, TimeUnit.SECONDS));
+        retired.set(true);
+        assertNull(session.snapshot().branch("page-1"));
+        provider.releaseHang.run();
+        assertTrue(recorder.settled.await(5, TimeUnit.SECONDS));
+        assertNull(recorder.last().branch("page-1"));
+        assertEquals(ChannelBranch.Status.TEXT_READY, recorder.last().branch("ig-1").status);
+        assertEquals(1, provider.prepared.stream().filter(request -> "page-1".equals(request.channelId)).count());
+        assertEquals(1, budget.count("settle:" + provider.prepared.stream()
+                .filter(request -> "page-1".equals(request.channelId)).findFirst().get().requestId));
     }
 
     @Test public void singleTargetRunsOneBranchWithOneAttemptPerTextStage() {
@@ -932,6 +978,7 @@ public final class ChannelPipelineTest {
         volatile String failPrepareStep;
         volatile String throwStep;
         volatile String hangStep;
+        volatile Runnable releaseHang;
         volatile boolean completeAfterCancel;
         volatile String emptyStep;
 
@@ -956,6 +1003,7 @@ public final class ChannelPipelineTest {
                     }
                     if (matches(hangStep, request)) {
                         listener.onEvent(AiEvent.text(request, 2, "partial " + request.channelId));
+                        releaseHang = cancelled::countDown;
                         hanging.countDown();
                         await(cancelled);
                         if (completeAfterCancel) {
