@@ -1,5 +1,14 @@
 # SP-046 · Query và DTO dashboard cho Thiện/SP-047
 
+**Cập nhật source 30/11/2026:** repository xác nhận readback bằng `attemptId` của commit
+source cùng metadata và multiset lỗi chuẩn hóa. Hai attempt trùng clock/state/errors
+vẫn khác khóa; cùng attempt sau deserialize giữ nguyên khóa. DTO/query consumer 0.1.0
+không đổi. [Chi tiết source](sp-046-source-query-proposal.md#khóa-commit-và-đối-chiếu-storage-port-trên-main)
+· [Kiểm chứng local mới](../sp-046-attempt-identity-verification-2026-11-30.md).
+Các số test, gate và trạng thái review ghi ngày 23/11 dưới đây là lịch sử theo SHA đó;
+SP-022/Channel và SP-066 hiện đã vào main, còn binding/grant/DAO production và T1/T2
+phải kiểm riêng. Không suy approval fixture/repository thành nghiệm thu dashboard thật.
+
 **Bản consumer 23/11/2026:** mã/test `aa5d592f27436b833edc5b3b562083cab1b64bd2`, kế thừa fix PARTIAL `0573ca9126a9bb22ad333996d75afc4ffdfa2bb1`. Chạy mới **159/159 JVM**, 17 suite, 0 failure/error/skip; assemble đạt, lint 0 lỗi/14 cảnh báo, analytics fixture 75/75. Java query/DTO vẫn draft **0.1.0**, analytics draft-4; không đổi schema. [Evidence và ma trận consumer](../sp-046-consumer-verification-2026-11-23.md) · [Manifest production NOT_RUN](../sp-046-reconciliation-manifest.json).
 
 ViewModel nhận `AnalyticsRepository`. Implementation là `DefaultAnalyticsRepository`, đọc và refresh projection qua `AnalyticsSource`. Fixture `SimulatedAnalyticsSource` nằm trong src/test và dùng bộ nhớ. Chưa có nguồn DAO SP-045 hoặc binding AppContainer cho dashboard thật. [PR #89](https://github.com/nigPeter2503/Social_Pilot/pull/89) · [Source port](sp-046-source-query-proposal.md) · [Implementation](../../android/app/src/main/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsRepository.java)
@@ -8,7 +17,7 @@ ViewModel nhận `AnalyticsRepository`. Implementation là `DefaultAnalyticsRepo
 
 ## PARTIAL: dữ liệu tốt cũ cùng dữ liệu mới
 
-Source commit sample thành công và attempt/errors nguyên tử trước khi trả. Batch của `refreshProjection` có thể thiếu lịch sử; repository chỉ project kết quả **readCached đầy đủ**, có attempt khớp. Readback không available hoặc attempt khác → FAILED/CACHE_READ_FAILED, giữ projection tốt đã có; không publish batch riêng của attempt như cache đầy đủ. Source chịu trách nhiệm tính đầy đủ của readback: so attempt không tự chứng minh DAO đã giữ mọi mẫu.
+Source commit khóa `attemptId`, sample thành công và attempt/errors nguyên tử trước khi trả. Batch của `refreshProjection` có thể thiếu lịch sử; repository chỉ project kết quả **readCached đầy đủ**, có khóa commit và metadata/multiset lỗi khớp theo giá trị. Readback không available hoặc attempt khác → FAILED/CACHE_READ_FAILED, giữ projection tốt đã có; không publish batch riêng của attempt như cache đầy đủ. Source chịu trách nhiệm tính đầy đủ của readback: so attempt không tự chứng minh DAO đã giữ mọi mẫu.
 
 Ca consumer qua repository thật và hàng đợi UI: cache follower 10, tương tác tuần `(12−0)+(3−0)+(5−0)=20`; refresh chỉ có follower 15 và NETWORK_ERROR/READ_POST_METRICS. Observer render follower 15, tuần 20, CONTENT/ERROR rồi callback PARTIAL. `lastAttemptAt` theo lần mới; 20 giữ snapshot/collection IDs, observedAt/basis, collectedAt, bounds và coverage cũ. Freshness lấy từ input cũ nhất của từng giá trị; timestamp mới của follower không làm 20 thành fresh. Đọc errors của dashboard/card và freshness của **từng metric**, không dùng `lastSuccessAt` toàn dashboard để tô mới mọi số.
 

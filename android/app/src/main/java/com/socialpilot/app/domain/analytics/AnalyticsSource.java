@@ -42,9 +42,21 @@ public interface AnalyticsSource {
     }
 
     record Channel(ChannelScope scope, String displayName, String followerDefinitionId) {}
-    record Attempt(Long lastSuccessAt, Long lastAttemptAt, SyncState state,
+    /**
+     * attemptId identifies one source projection commit for the exact query/namespace/scopes.
+     * The source/coordinator allocates a fresh durable ID (e.g. UUID) for each new attempt,
+     * even with identical timestamps/results; replay of the same commit keeps its ID.
+     * Persist it atomically with samples and attempt/errors. Reads/copies must retain it,
+     * never generate an ID or borrow one from a different commit. A repository/UI counter
+     * or metadata hash is not a commit identity. No legacy constructor synthesizes an ID.
+     */
+    record Attempt(String attemptId, Long lastSuccessAt, Long lastAttemptAt, SyncState state,
                    boolean offline, List<DashboardError> errors) {
-        public Attempt { errors = List.copyOf(errors); }
+        public Attempt {
+            Objects.requireNonNull(attemptId);
+            if (attemptId.trim().isEmpty()) throw new IllegalArgumentException("Attempt needs a commit ID");
+            errors = List.copyOf(errors);
+        }
     }
     /** One consistent local read, including ownership-checked LOCAL PublishedPost metadata. */
     record Batch(boolean available, EvidenceSource source, List<Definition> definitions,
@@ -63,16 +75,21 @@ public interface AnalyticsSource {
     /**
      * One consistent, durable projection for the exact query. Include every retained good
      * sample, even when the latest refresh failed for another operation or entity, plus
-     * the latest attempt/errors. Exclude disconnected or older connection revisions.
+     * the latest attempt/errors and its stored attemptId. Reading/rehydrating must not
+     * allocate or replace that ID. Exclude disconnected or older connection revisions.
      * A successful read with no rows differs from a failed read; failures must throw.
      */
     Batch readCached(DashboardQuery query) throws SourceFailure;
 
     /**
      * Delegate to a future sync coordinator; this module contains no network/collector.
-     * Commit successful samples and the attempt atomically before returning. The returned
-     * batch identifies that attempt; it may contain only samples read during this attempt.
-     * The immediately following readCached(query) must return the committed attempt and
+     * Allocate a unique attemptId at the source commit boundary, not at repository read.
+     * Commit that ID, successful samples and the attempt/errors atomically before returning.
+     * Independent attempts/queries/scopes must not share a commit ID; IDs must not be reused
+     * after restart. An empty projection also carries a stable source-allocated identity.
+     * The returned batch identifies that attempt; it may contain only samples read during it.
+     * The immediately following readCached(query) must return the same stored attemptId,
+     * matching metadata/errors (compared by value, not SocialError object identity), and
      * the full retained good history for that query. An operation error must not remove
      * successful samples from another entity or the earlier good samples it could not read.
      * Sample identity includes scope/revision, entity, definition semantics and window;

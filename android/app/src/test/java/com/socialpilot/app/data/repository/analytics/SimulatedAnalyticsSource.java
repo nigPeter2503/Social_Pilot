@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /** MO_PHONG raw in-memory source. Does not return any precomputed DashboardData. */
 final class SimulatedAnalyticsSource implements AnalyticsSource {
@@ -30,8 +31,14 @@ final class SimulatedAnalyticsSource implements AnalyticsSource {
     @Override public synchronized Batch refreshProjection(DashboardQuery query) throws SourceFailure {
         refreshes++;
         if (refreshFailure != null) throw refreshFailure;
-        if (refreshed == null) return cached;
-        Batch attempt = refreshed;
+        Batch input = refreshed == null ? cached : refreshed;
+        Attempt metadata = input.attempt();
+        // A fresh commit identity per execution, independent of clock and fixture reuse.
+        // This synchronized RAM commit models the required storage transaction, not Room.
+        Attempt committed = new Attempt(UUID.randomUUID().toString(), metadata.lastSuccessAt(),
+                metadata.lastAttemptAt(), metadata.state(), metadata.offline(), metadata.errors());
+        Batch attempt = new Batch(input.available(), input.source(), input.definitions(), input.channels(),
+                input.posts(), input.samples(), committed);
         if (attempt.available()) cached = commit(cached, attempt);
         return attempt;
     }

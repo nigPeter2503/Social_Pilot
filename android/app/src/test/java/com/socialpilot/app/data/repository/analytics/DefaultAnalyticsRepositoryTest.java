@@ -263,7 +263,7 @@ public final class DefaultAnalyticsRepositoryTest {
     @Test public void partialRefreshPreservesDataAndNormalizedErrors() {
         Batch good = content();
         source.refreshed = new Batch(true, good.source(), good.definitions(), good.channels(), good.posts(), good.samples(),
-                new Attempt(END + 7, END + 8, SyncState.ERROR, true, network().errors));
+                newAttempt(END + 7, END + 8, SyncState.ERROR, true, network().errors));
         repo.observeCachedDashboard(q, states::add);
         drain();
         repo.refresh(q, results::add);

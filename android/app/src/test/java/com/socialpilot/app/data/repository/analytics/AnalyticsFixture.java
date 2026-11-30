@@ -9,6 +9,7 @@ import com.socialpilot.app.domain.contract.social.Platform;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /** Raw MO_PHONG input builder; never constructs calculated dashboard outputs. */
 public final class AnalyticsFixture {
@@ -27,6 +28,11 @@ public final class AnalyticsFixture {
             Subject.POST, "PERCENT", List.of(REACTION.id(), COMMENT.id(), SHARE.id(), IMPRESSION.id()));
     public static final List<Definition> DEFINITIONS = List.of(REACTION, COMMENT, SHARE, IMPRESSION, FOLLOWER, ENGAGEMENT, RATE);
     private AnalyticsFixture() {}
+    /** Seed a simulated source commit; never call while reading/rehydrating it. */
+    public static Attempt newAttempt(Long successAt, Long attemptAt, SyncState state,
+                                     boolean offline, List<DashboardError> errors) {
+        return new Attempt(UUID.randomUUID().toString(), successAt, attemptAt, state, offline, errors);
+    }
     public static Definition def(String id, Key key, Kind kind, Subject subject) {
         return new Definition(id, key, kind, subject, "COUNT", List.of());
     }
@@ -58,11 +64,11 @@ public final class AnalyticsFixture {
     }
     public static Batch batch(List<PostMetadata> posts, List<Sample> samples) {
         return new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS, List.of(), posts, samples,
-                new Attempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
+                newAttempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
     }
     public static Batch followers(List<Sample> samples) {
         return new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS,
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())), List.of(), samples,
-                new Attempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
+                newAttempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
     }
 }

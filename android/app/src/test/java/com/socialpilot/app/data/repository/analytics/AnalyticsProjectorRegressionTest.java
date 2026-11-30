@@ -37,7 +37,7 @@ public final class AnalyticsProjectorRegressionTest {
         Batch data = new Batch(true, EvidenceSource.MO_PHONG, definitions,
                 List.of(new Channel(ig, "IG", FOLLOWER.id())),
                 List.of(new PostMetadata(ig, "post", null, START, null, null)), raw,
-                new Attempt(END, END, SyncState.IDLE, false, List.of()));
+                newAttempt(END, END, SyncState.IDLE, false, List.of()));
         DashboardQuery query = new DashboardQuery(List.of(ig), RATE.id(), START, END, "UTC",
                 new Cohort(List.of("post")), Grouping.TOPIC, 1);
         DashboardData dashboard = project(query, data);

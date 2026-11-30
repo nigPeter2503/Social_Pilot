@@ -173,7 +173,7 @@ public final class AnalyticsProjectorTest {
         Batch b = new Batch(true, EvidenceSource.MO_PHONG, defs, List.of(), List.of(post("p", START, null, null)),
                 List.of(sample(period, "p", START, 100L, SCOPE, EvidenceSource.MO_PHONG, "a", START - 1, START, ObservedAtBasis.PROVIDER),
                         sample(period, "p", END, 95L, SCOPE, EvidenceSource.MO_PHONG, "b", START, END, ObservedAtBasis.PROVIDER)),
-                new Attempt(null, null, SyncState.IDLE, false, List.of()));
+                newAttempt(null, null, SyncState.IDLE, false, List.of()));
         DashboardData d = project(query(period.id(), "p"), b);
         assertTrue(d.topPosts().isEmpty());
         assertEquals(CalculationReason.INCOMPATIBLE_PERIOD, d.topPostExclusions().get(0).reason());

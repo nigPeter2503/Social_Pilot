@@ -39,7 +39,7 @@ public final class AnalyticsDashboardConsumerTest {
         source.cached = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS,
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())),
                 List.of(post("p", START, null, null)), history,
-                new Attempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
+                newAttempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
         repository = newRepository();
         consumer = new Consumer(repository);
         consumer.attach(query);
@@ -146,7 +146,7 @@ public final class AnalyticsDashboardConsumerTest {
                 END, ObservedAtBasis.PROVIDER, now, null, null, "mock-v1");
         source.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS, List.of(), List.of(),
                 List.of(new Sample(FOLLOWER, Subject.CHANNEL, 15L, null, provenance, null)),
-                new Attempt(now, now, SyncState.ERROR, false, List.of(postError)));
+                newAttempt(now, now, SyncState.ERROR, false, List.of(postError)));
     }
 
     private void assertPartial(CalculatedValue previous, DashboardData actual) {

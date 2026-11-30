@@ -44,7 +44,7 @@ public final class AnalyticsRepositoryRegressionTest {
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())),
                 List.of(post("p", START, null, null)),
                 samples,
-                new Attempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
+                newAttempt(END + 7, END + 7, SyncState.IDLE, false, List.of()));
     }
     private DashboardData last() { return states.get(states.size() - 1); }
     private void drain() {
@@ -235,7 +235,7 @@ public final class AnalyticsRepositoryRegressionTest {
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())),
                 List.of(post("p", START, null, null)),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(postMetricError)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(postMetricError)));
 
         AtomicReference<DashboardData> dataBeforeCallback = new AtomicReference<>();
         repo.refresh(q, r -> {
@@ -283,7 +283,7 @@ public final class AnalyticsRepositoryRegressionTest {
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())),
                 List.of(post("p", START, null, null)),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(postMetricError)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(postMetricError)));
 
         repo.refresh(q, results::add);
         drain();
@@ -316,7 +316,7 @@ public final class AnalyticsRepositoryRegressionTest {
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())),
                 List.of(post("p", START, null, null)),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(postMetricError)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(postMetricError)));
         repo.refresh(q, results::add);
         drain();
         assertEquals(Long.valueOf(20), last().weeklyEngagement().get(0).metric().value());
@@ -344,7 +344,7 @@ public final class AnalyticsRepositoryRegressionTest {
                 new SocialError(SocialError.Code.NETWORK_ERROR, SocialError.NextAction.RETRY_WHEN_SAFE), null, null);
         source.raw.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS, List.of(),
                 List.of(post("p", START, null, null)), List.of(sample(REACTION, "p", END, 35L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(followerError)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(followerError)));
         repo.refresh(q, results::add); drain();
         assertEquals(RefreshOutcome.PARTIAL, results.get(0).outcome());
         assertEquals(Long.valueOf(10), last().channelCards().get(0).follower().value());
@@ -361,7 +361,7 @@ public final class AnalyticsRepositoryRegressionTest {
                 new SocialError(SocialError.Code.NETWORK_ERROR, SocialError.NextAction.RETRY_WHEN_SAFE), null, null);
         source.raw.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS, List.of(),
                 List.of(post("p", START, null, null)), List.of(sample(REACTION, "p", END, 25L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(failedPost)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(failedPost)));
         repo.refresh(twoPosts, results::add); drain();
         DashboardData latest = observed.get(observed.size() - 1);
         assertEquals(RefreshOutcome.PARTIAL, results.get(0).outcome());
@@ -375,7 +375,7 @@ public final class AnalyticsRepositoryRegressionTest {
         source.raw.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS,
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())), List.of(),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(postError)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(postError)));
         repo.refresh(q, results::add); drain();
         repo.observeCachedDashboard(q, states::add); drain();
         assertEquals(RefreshOutcome.PARTIAL, results.get(0).outcome());
@@ -391,12 +391,100 @@ public final class AnalyticsRepositoryRegressionTest {
         source.raw.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS,
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())), List.of(),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(postError)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(postError)));
         repo.refresh(q, results::add); drain();
         assertEquals(RefreshOutcome.FAILED, results.get(0).outcome());
         assertEquals(Long.valueOf(10), last().channelCards().get(0).follower().value());
         assertEquals(Long.valueOf(20), last().weeklyEngagement().get(0).metric().value());
         assertEquals(LocalFailure.CACHE_READ_FAILED, last().errors().get(0).localFailure());
+    }
+    @Test public void identicalMetadataFromDifferentAttemptCannotConfirmStaleReadback() {
+        source.raw.cached = contentWithFollower(20, 10);
+        repo.observeCachedDashboard(q, states::add); drain();
+        DashboardData good = last();
+        Batch old = source.raw.cached;
+        source.cacheOverride = old;
+        source.raw.refreshed = contentWithFollower(20, 15);
+        assertSameAttemptMetadata(old.attempt(), source.raw.refreshed.attempt());
+
+        repo.refresh(q, results::add); drain(); // Fixed repository/source clock throughout.
+
+        assertSameAttemptMetadata(old.attempt(), source.lastRefresh.attempt());
+        assertEquals(1, results.size());
+        assertEquals(RefreshOutcome.FAILED, results.get(0).outcome());
+        assertEquals(LocalFailure.CACHE_READ_FAILED, results.get(0).errors().get(0).localFailure());
+        assertEquals(SyncState.ERROR, last().syncState());
+        assertEquals(good.lastSuccessAt(), last().lastSuccessAt());
+        assertEquals(good.channelCards().get(0).follower(), last().channelCards().get(0).follower());
+        assertEquals(good.weeklyEngagement(), last().weeklyEngagement());
+        assertEquals(Long.valueOf(10), last().channelCards().get(0).follower().value());
+    }
+    @Test public void identicalMetadataWithCurrentReadbackPublishesNewFollowerBeforeSuccess() {
+        source.raw.cached = contentWithFollower(20, 10);
+        repo.observeCachedDashboard(q, states::add); drain();
+        Batch old = source.raw.cached;
+        source.raw.refreshed = contentWithFollower(20, 15);
+        assertSameAttemptMetadata(old.attempt(), source.raw.refreshed.attempt());
+        source.rehydrateReadback = true;
+        AtomicReference<DashboardData> beforeCallback = new AtomicReference<>();
+
+        repo.refresh(q, result -> { beforeCallback.set(last()); results.add(result); }); drain();
+
+        assertSameAttemptMetadata(old.attempt(), source.lastRefresh.attempt());
+        assertNotSame(source.lastRefresh.attempt(), source.readbackAttempt);
+        assertEquals(source.lastRefresh.attempt().attemptId(), source.readbackAttempt.attemptId());
+        assertEquals(1, results.size());
+        assertEquals(RefreshOutcome.SUCCESS, results.get(0).outcome());
+        assertTrue(results.get(0).errors().isEmpty());
+        assertNotNull(beforeCallback.get());
+        assertEquals(Long.valueOf(15), beforeCallback.get().channelCards().get(0).follower().value());
+        assertEquals(SyncState.IDLE, beforeCallback.get().syncState());
+        assertSame(last(), beforeCallback.get());
+    }
+    @Test public void unavailableReadbackKeepsGoodProjectionAndFailsRefresh() {
+        source.raw.cached = contentWithFollower(20, 10);
+        repo.observeCachedDashboard(q, states::add); drain();
+        DashboardData good = last();
+        source.raw.refreshed = contentWithFollower(20, 15);
+        Batch b = source.raw.refreshed;
+        source.cacheOverride = new Batch(false, b.source(), b.definitions(), b.channels(),
+                b.posts(), b.samples(), b.attempt());
+
+        repo.refresh(q, results::add); drain();
+
+        assertEquals(1, results.size());
+        assertEquals(RefreshOutcome.FAILED, results.get(0).outcome());
+        assertEquals(LocalFailure.CACHE_READ_FAILED, results.get(0).errors().get(0).localFailure());
+        assertEquals(good.lastSuccessAt(), last().lastSuccessAt());
+        assertEquals(good.channelCards().get(0).follower(), last().channelCards().get(0).follower());
+        assertEquals(good.weeklyEngagement(), last().weeklyEngagement());
+    }
+    private static void assertSameAttemptMetadata(Attempt a, Attempt b) {
+        assertNotSame(a, b);
+        assertNotEquals(a.attemptId(), b.attemptId());
+        assertEquals(a.lastSuccessAt(), b.lastSuccessAt());
+        assertEquals(a.lastAttemptAt(), b.lastAttemptAt());
+        assertEquals(a.state(), b.state());
+        assertEquals(a.offline(), b.offline());
+        assertEquals(a.errors(), b.errors());
+    }
+    @Test public void sourceCommitIdsSurviveReadsAndAreFreshAcrossExecutionsAndSourceRecreation() throws Exception {
+        source.raw.refreshed = contentWithFollower(20, 15);
+        Batch first = source.raw.refreshProjection(q);
+        Batch read = source.raw.readCached(q);
+        assertEquals(first.attempt().attemptId(), read.attempt().attemptId());
+        assertEquals(read.attempt().attemptId(), source.raw.readCached(q).attempt().attemptId());
+        Batch second = source.raw.refreshProjection(q); // Same input and fixed clock, new execution.
+        assertSameAttemptMetadata(first.attempt(), second.attempt());
+        assertEquals(second.attempt().attemptId(), source.raw.readCached(q).attempt().attemptId());
+
+        SimulatedAnalyticsSource recreated = new SimulatedAnalyticsSource();
+        recreated.cached = source.raw.cached; // Simulated saved history, not disk/process death.
+        assertEquals(second.attempt().attemptId(), recreated.readCached(q).attempt().attemptId());
+        recreated.refreshed = source.raw.refreshed;
+        Batch third = recreated.refreshProjection(q);
+        assertSameAttemptMetadata(second.attempt(), third.attempt());
+        assertNotEquals(first.attempt().attemptId(), third.attempt().attemptId());
     }
     @Test public void deserializedCommittedAttemptPublishesFullPartialProjectionBeforeCallback() {
         source.raw.cached = contentWithFollower(20, 10);
@@ -407,7 +495,7 @@ public final class AnalyticsRepositoryRegressionTest {
         source.raw.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS,
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())), List.of(),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(error)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(error)));
         source.rehydrateReadback = true;
         AtomicReference<DashboardData> beforeCallback = new AtomicReference<>();
 
@@ -415,6 +503,8 @@ public final class AnalyticsRepositoryRegressionTest {
         drain();
 
         assertNotSame(error.error(), source.readbackError);
+        assertNotSame(source.lastRefresh.attempt(), source.readbackAttempt);
+        assertEquals(source.lastRefresh.attempt().attemptId(), source.readbackAttempt.attemptId());
         assertEquals(1, results.size());
         assertEquals(RefreshOutcome.PARTIAL, results.get(0).outcome());
         assertNotNull(beforeCallback.get());
@@ -435,12 +525,13 @@ public final class AnalyticsRepositoryRegressionTest {
         source.raw.refreshed = new Batch(true, EvidenceSource.MO_PHONG, DEFINITIONS,
                 List.of(new Channel(SCOPE, "MO_PHONG", FOLLOWER.id())), List.of(),
                 List.of(sample(FOLLOWER, SCOPE.channelId(), END, 15L)),
-                new Attempt(END + 7, now, SyncState.ERROR, false, List.of(error)));
+                newAttempt(END + 7, now, SyncState.ERROR, false, List.of(error)));
         source.rehydrateReadback = true;
         source.changeReadbackCode = true;
 
         repo.refresh(q, results::add); drain();
 
+        assertEquals(source.lastRefresh.attempt().attemptId(), source.readbackAttempt.attemptId());
         assertEquals(1, results.size());
         assertEquals(RefreshOutcome.FAILED, results.get(0).outcome());
         assertEquals(LocalFailure.CACHE_READ_FAILED, results.get(0).errors().get(0).localFailure());
@@ -459,6 +550,8 @@ public final class AnalyticsRepositoryRegressionTest {
         boolean rehydrateReadback;
         boolean changeReadbackCode;
         SocialError readbackError;
+        Attempt readbackAttempt;
+        Batch lastRefresh;
         Runnable beforeRefresh = () -> {};
         @Override public Batch readCached(DashboardQuery q) throws SourceFailure {
             Batch committed = raw.readCached(q);
@@ -474,15 +567,17 @@ public final class AnalyticsRepositoryRegressionTest {
                         error.localFailure(), error.retryAfterAt()));
             }
             Attempt attempt = committed.attempt();
-            Attempt copy = new Attempt(attempt.lastSuccessAt(), attempt.lastAttemptAt(),
+            Attempt copy = new Attempt(attempt.attemptId(), attempt.lastSuccessAt(), attempt.lastAttemptAt(),
                     attempt.state(), attempt.offline(), errors);
+            readbackAttempt = copy;
             return new Batch(committed.available(), committed.source(), committed.definitions(),
                     committed.channels(), committed.posts(), committed.samples(), copy);
         }
         @Override public Batch refreshProjection(DashboardQuery q) throws SourceFailure {
             beforeRefresh.run();
             if (storageFailure) throw new IllegalStateException("private storage context");
-            return raw.refreshProjection(q);
+            lastRefresh = raw.refreshProjection(q);
+            return lastRefresh;
         }
         @Override public Cancelable watch(Runnable r) { return raw.watch(r); }
         @Override public boolean withCurrentScopes(List<ChannelScope> scopes, Runnable r) { return raw.withCurrentScopes(scopes, r); }

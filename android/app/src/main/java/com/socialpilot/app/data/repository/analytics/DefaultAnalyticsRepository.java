@@ -270,7 +270,9 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
         }
     }
     private static boolean sameAttempt(Attempt expected, Attempt readback) {
-        return Objects.equals(expected.lastSuccessAt(), readback.lastSuccessAt())
+        // Equal result metadata can belong to different commits, even under a fixed clock.
+        return expected.attemptId().equals(readback.attemptId())
+                && Objects.equals(expected.lastSuccessAt(), readback.lastSuccessAt())
                 && Objects.equals(expected.lastAttemptAt(), readback.lastAttemptAt())
                 && expected.state() == readback.state()
                 && expected.offline() == readback.offline()

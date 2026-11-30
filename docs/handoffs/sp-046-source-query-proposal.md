@@ -1,5 +1,10 @@
 # SP-046 — Source port và query đề xuất
 
+**Cập nhật contract 30/11/2026:** `AnalyticsSource.Attempt` bắt buộc nhận `attemptId`
+của commit source; repository kiểm khóa này **và** metadata/multiset lỗi theo giá trị.
+DTO/query consumer draft 0.1.0 không đổi. [Regression và kiểm chứng local](../sp-046-attempt-identity-verification-2026-11-30.md).
+Các SHA, số test và trạng thái ở phần ngày 23/11 bên dưới là lịch sử tại revision đó.
+
 **Source contract sau fix `0573ca9`, kiểm consumer tại `aa5d592`, 23/11/2026.** Java DTO/query draft 0.1.0 giữ nguyên; chưa phải Room schema/DAO. Thiện đã ACK consumer ở `2012752`/`c2da648`, chưa ACK phần source transaction/PARTIAL này. [Bằng chứng và gate](../sp-046-consumer-verification-2026-11-23.md).
 
 Triển khai độc lập dùng `domain/analytics/AnalyticsSource.java`, `AnalyticsCalculator.java`
@@ -18,9 +23,12 @@ chú thích đã đổi mã task con sang ticket SP-046, nên không khẳng đ�
   `DashboardError` đã chuẩn hóa. `available=false` chưa có projection dùng được.
 - `refreshProjection(query) -> Batch`: chạy trên IO executor, bàn giao cho coordinator
   collector/Worker của SP-045 khi tích hợp; không có HTTP, lịch thu hoặc Worker trong phần repository/query của SP-046.
-  Coordinator ghi atomically các sample thành công cùng attempt/errors trước khi trả;
+  Coordinator tạo khóa commit mới, ghi atomically khóa đó cùng các sample thành công
+  và attempt/errors trước khi trả;
   batch trả về có thể chỉ chứa sample mới. Repository đọc lại `readCached(query)` và
-  chỉ publish khi hai kết quả cùng attempt; nó không project batch attempt thiếu lịch sử.
+  chỉ publish khi hai kết quả cùng `attemptId` đã lưu, metadata và multiset lỗi theo giá trị;
+  nó không project batch attempt thiếu lịch sử. Timestamp/state/offline/errors giống nhau
+  không chứng minh hai kết quả thuộc cùng attempt.
   Readback không available hoặc attempt không khớp trả FAILED/CACHE_READ_FAILED,
   giữ projection tốt trước đó nếu có. So attempt không kiểm chứng tính đầy đủ của DAO:
   integration test phải đối chiếu từng sample/ID cũ và mới trong transaction/readback.
@@ -38,6 +46,52 @@ chú thích đã đổi mã task con sang ticket SP-046, nên không khẳng đ�
   API_THAT. Threshold dương bắt buộc, hai executor nền do composition root sở hữu;
   không truyền executor chạy inline/UI. Callback được serialize. `close()` gỡ watch,
   hủy việc riêng, xóa cache trong bộ nhớ; executor vẫn do caller quản lý.
+
+### Khóa commit và đối chiếu storage port trên main
+
+`Attempt(String attemptId, Long lastSuccessAt, Long lastAttemptAt, SyncState state,
+boolean offline, List<DashboardError> errors)` thay constructor source port cũ; không có
+overload tự sinh khóa khi đọc dữ liệu cũ. Null/rỗng bị từ chối. Mọi nơi dựng/copy đã đổi
+trong cùng bản sửa: `AnalyticsFixture`, `SimulatedAnalyticsSource`, các test repository,
+projector và consumer. `AnalyticsRepository`, `DashboardQuery`, `DashboardData` và
+analytics fixtures chuẩn không đổi.
+
+Khóa opaque xác định một commit projection cho **đúng toàn query, namespace và các
+Channel/scope/revision**. Source/coordinator cấp UUID mới cho mỗi execution/commit mới,
+kể cả khi clock/result không đổi; replay chính commit giữ nguyên khóa. UUID không dựa
+vào counter của repository/process, nên không reset theo vòng đời instance. Không chia
+một khóa cho các attempt/query/scope độc lập; không dùng timestamp, hash metadata,
+object identity hoặc UI generation thay khóa commit. Empty projection cũng có khóa
+ổn định do source cấp, không cấp lại trong `readCached`.
+
+Source lưu khóa trong cùng transaction với sample thành công và attempt/errors rồi
+trả cùng khóa qua refresh và readback nhất quán. Deserialize/copy phải dùng nguyên khóa
+đã lưu; không gán khóa của refresh cho projection cũ. Repository tiếp tục kiểm metadata
+và multiset `(scope, operation, localFailure, retryAfterAt, error.code, error.nextAction)`:
+`SocialError` mới dựng cùng giá trị được nhận, đổi code vẫn bị loại dù khóa đúng.
+Unavailable/sai khóa/sai metadata trả FAILED/CACHE_READ_FAILED, giữ giá trị, timestamps
+và provenance tốt trước đó. Readback đúng publish đầy đủ trước terminal callback.
+
+Đã đọc [CollectionAttempt](../../android/app/src/main/java/com/socialpilot/app/data/local/snapshot/CollectionAttempt.java),
+[SnapshotDao](../../android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotDao.java)
+và `SnapshotWriter` từ SP-045 trên main `5127ff8`, đối chiếu lại ở `81b46d0`.
+`CollectionAttempt` lưu attempt ID theo
+`Snapshot.Key`/subject/collection; redelivery dùng cùng ID, execution mới dùng ID mới.
+Coordinator hiện có thể dùng một execution UUID cho nhiều subject keys: ID đó đứng một
+mình không chứng minh commit projection của một dashboard query. Khi nối source thật,
+cần lưu riêng revision/UUID commit của projection tổng hợp cùng ánh xạ các attempt đầu
+vào trong transaction, hoặc chứng minh một commit tương đương ở đúng ranh giới query.
+Không sửa schema/version hay tự coi `SnapshotDao` đã có trường projection revision.
+
+SP-022/Channel và SP-066 đã vào main. Tip `81b46d0` còn nhập SP-035/SP-036:
+`AppDatabase` hiện version 4, có migrations 1→2→3→4; không còn là Room v1.
+Vẫn cần kiểm grant từng operation/query/media/version,
+Snapshot DAO/AnalyticsSource và binding production, PublishedPost local ownership cùng
+T1/T2; storage port SP-045 chưa phải Room production. `SimulatedAnalyticsSource` cấp UUID
+ngay tại synchronized RAM commit; đọc lại giữ nguyên UUID và error copy giữ khóa. Test
+tạo lại source/repository chỉ dùng history RAM được truyền lại, không kiểm process death,
+disk persistence, transaction rollback hay migration. Các bằng chứng Room v1/“chờ Channel”
+cũ bên dưới cần đọc theo SHA/ngày lịch sử, không thay bằng kết quả nghiệm thu mới.
 
 Batch bất biến; Definition ID pin nghĩa/provider filter/unit/subject/kind/aggregation.
 Derived ENGAGEMENT pin đúng ba component definition ID (reaction/comment/share),
@@ -101,7 +155,7 @@ WHERE post.id IN (:fixedLocalPostIds) AND post.channel_id = :channelId
 | Snapshot | `(platform, channel_id, connection_revision, source, subject_type, subject_id, snapshot_id)`; business unique theo contract collection |
 | MetricSample | `(snapshot_id, definition_id, observed_at, collected_at)` hoặc index bắt đầu definition/observed nếu plan cần; unique thêm provider period key khi một collection có nhiều kỳ |
 | PublishedPost | local PK + FK Channel; unique `(channel_id, external_post_id)`; metadata/event index `(channel_id, published_at, id)` |
-| Attempt | exact scope/operation/query/namespace key, lastSuccessAt tách lastAttemptAt/error |
+| Attempt/projection commit | unique durable attemptId + exact scope/revision/query/namespace binding; ghi atomically với sample và attempt/errors; lastSuccessAt tách lastAttemptAt/error |
 
 Không dùng INNER JOIN thiếu hàng để che orphan/ownership corruption: source adapter phải
 phân biệt integrity failure với query rỗng. Snapshot POST phải FK đúng PublishedPost
