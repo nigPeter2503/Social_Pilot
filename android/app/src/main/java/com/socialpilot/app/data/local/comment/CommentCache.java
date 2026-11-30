@@ -54,7 +54,10 @@ public final class CommentCache {
 
     private static void requireRetired(CommentStore.Transaction tx, String channel, long revision) {
         var current = tx.channel(channel);
-        if (revision < 1 || current == null || current.scope.connectionRevision <= revision)
+        // SP-024 commits DISCONNECTED at r; reconnect advances to r+1 only after cleanup.
+        // A later committed revision also proves that r can no longer admit writes.
+        if (revision < 1 || current == null || current.scope.connectionRevision < revision
+                || current.scope.connectionRevision == revision && current.status != ConnectionStatus.DISCONNECTED)
             throw new CommentPageWriter.Rejected(CommentPageWriter.Failure.REVISION_NOT_RETIRED);
     }
 

@@ -133,6 +133,31 @@ public final class ChannelPipelineTest {
         }
     }
 
+    @Test public void retiredChannelDropsLateContentBeforeCancellationAndKeepsOtherBranch() throws Exception {
+        java.util.concurrent.atomic.AtomicBoolean retired = new java.util.concurrent.atomic.AtomicBoolean();
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        ExecutorService workers = pool();
+        AiGateway gateway = new AiGateway(selections, providers, p -> true, budget, workers, clock::get,
+                (id, revision) -> !"page-1".equals(id) || !retired.get());
+        ChannelPipeline pipeline = new ChannelPipeline(gateway, workers, clock::incrementAndGet,
+                CheckpointStore.NONE, (id, revision) -> "page-1".equals(id) && retired.get());
+        provider.hangStep = "page-1/outline";
+        provider.completeAfterCancel = true;
+        Recorder recorder = new Recorder();
+        ChannelPipeline.Session session = pipeline.start(input(FACEBOOK, INSTAGRAM), recorder);
+        assertTrue(provider.hanging.await(5, TimeUnit.SECONDS));
+        retired.set(true);
+        assertNull(session.snapshot().branch("page-1"));
+        provider.releaseHang.run();
+        assertTrue(recorder.settled.await(5, TimeUnit.SECONDS));
+        assertNull(recorder.last().branch("page-1"));
+        assertEquals(ChannelBranch.Status.TEXT_READY, recorder.last().branch("ig-1").status);
+        assertEquals(1, provider.prepared.stream().filter(request -> "page-1".equals(request.channelId)).count());
+        assertEquals(1, budget.count("settle:" + provider.prepared.stream()
+                .filter(request -> "page-1".equals(request.channelId)).findFirst().get().requestId));
+    }
+
     @Test public void singleTargetRunsOneBranchWithOneAttemptPerTextStage() {
         Recorder recorder = new Recorder();
         ChannelPipeline.Session session = pipeline(inline).start(input(FACEBOOK), recorder);
@@ -690,6 +715,7 @@ public final class ChannelPipelineTest {
         volatile String failPrepareStep;
         volatile String throwStep;
         volatile String hangStep;
+        volatile Runnable releaseHang;
         volatile boolean completeAfterCancel;
         volatile String emptyStep;
 
@@ -714,6 +740,7 @@ public final class ChannelPipelineTest {
                     }
                     if (matches(hangStep, request)) {
                         listener.onEvent(AiEvent.text(request, 2, "partial " + request.channelId));
+                        releaseHang = cancelled::countDown;
                         hanging.countDown();
                         await(cancelled);
                         if (completeAfterCancel) {

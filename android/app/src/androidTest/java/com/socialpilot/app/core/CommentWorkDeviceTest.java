@@ -61,7 +61,7 @@ public final class CommentWorkDeviceTest {
         var driver = WorkManagerTestInitHelper.getTestDriver(app);
         var a = DeviceCommentFixture.instagram(7, CommentPageRequest.Target.POST);
         var b = fixture.query;
-        var fresh = DeviceCommentFixture.instagram(9, CommentPageRequest.Target.POST);
+        var fresh = DeviceCommentFixture.instagram(8, CommentPageRequest.Target.POST);
         fixture.seed(a);
         try {
             fixture.holdResponse = false;
@@ -85,7 +85,13 @@ public final class CommentWorkDeviceTest {
             assertEquals(WorkInfo.State.ENQUEUED, wm.getWorkInfoById(waiting).get().getState());
             ArrayBlockingQueue<CommentSyncCoordinator.Result> pull = new ArrayBlockingQueue<>(1);
             fixture.repo.refresh(a, pull::offer);
-            fixture.store.state(fixture.scope(DeviceCommentFixture.instagram(8, CommentPageRequest.Target.POST)),
+            assertEquals(com.socialpilot.app.data.local.comment.CommentPageWriter.Failure.REVISION_NOT_RETIRED,
+                    assertThrows(com.socialpilot.app.data.local.comment.CommentPageWriter.Rejected.class,
+                            () -> CommentSyncWorker.afterInvalidation(app, fixture.repo, a.channelId, 7)).reason);
+            assertEquals(WorkInfo.State.RUNNING, wm.getWorkInfoById(active).get().getState());
+            assertEquals(WorkInfo.State.ENQUEUED, wm.getWorkInfoById(waiting).get().getState());
+            assertEquals(1, fixture.store.counts(a.channelId, 7).rows());
+            fixture.store.state(fixture.scope(a),
                     com.socialpilot.app.domain.contract.social.ConnectionStatus.DISCONNECTED);
             fixture.store.failCleanup = true;
             try {
@@ -116,7 +122,7 @@ public final class CommentWorkDeviceTest {
                 CommentSyncWorker.afterInvalidation(app, fixture.repo, a.channelId, 7);
                 assertEquals(new com.socialpilot.app.data.local.publishedpost.SimulatedCommentStore.Counts(0, 0, 0, 0, 0, 0),
                         fixture.store.counts(a.channelId, 7));
-                assertEquals(full, fixture.store.counts(a.channelId, 9));
+                assertEquals(full, fixture.store.counts(a.channelId, 8));
                 assertEquals(full, fixture.store.counts(b.channelId, 7));
                 assertEquals(cachedA9, fixture.repo.loadCached(fresh, CommentStore.Handled.HANDLED));
                 assertEquals(cachedB, fixture.repo.loadCached(b, CommentStore.Handled.HANDLED));
@@ -208,8 +214,8 @@ public final class CommentWorkDeviceTest {
             assertEquals(WorkInfo.State.ENQUEUED, wm.getWorkInfoById(id).get().getState());
             assertEquals(0, fixture.calls.get());
             if (disconnect) {
-                fixture.invalidate(8);
-                assertTrue(mark.edit().putLong("retiredAtRevision", 8L).commit());
+                fixture.invalidate(fixture.query.connectionRevision);
+                assertTrue(mark.edit().putLong("retiredAtRevision", fixture.query.connectionRevision).commit());
             }
             assertTrue(mark.edit().putString("work", id.toString()).putInt("pid", android.os.Process.myPid()).commit());
             report("offline pid=" + android.os.Process.myPid() + " work=" + id + " requests=0");
@@ -222,7 +228,7 @@ public final class CommentWorkDeviceTest {
         assertEquals(0, fixture.calls.get());
         if (disconnect) {
             long revision = mark.getLong("retiredAtRevision", -1);
-            assertEquals(8, revision);
+            assertEquals(fixture.query.connectionRevision, revision);
             fixture.invalidate(revision);
             var fresh = DeviceCommentFixture.query(fixture.query.channelId, revision + 1, FB_STREAM);
             fixture.seed(fresh);
@@ -238,7 +244,8 @@ public final class CommentWorkDeviceTest {
             assertEquals("COMPLETE", finish(newId).getOutputData().getString("state"));
             assertEquals(1, fixture.calls.get());
             assertEquals(1, fixture.repo.loadCached(fresh, CommentStore.Handled.ALL).rows().size());
-            report("resume pid=" + android.os.Process.myPid() + " oldWork=" + id + " OBSOLETE calls=0; A9 COMPLETE calls=1");
+            report("resume pid=" + android.os.Process.myPid() + " oldWork=" + id
+                    + " OBSOLETE calls=0; revision=" + fresh.connectionRevision + " COMPLETE calls=1");
             return;
         }
         shell("svc wifi enable");

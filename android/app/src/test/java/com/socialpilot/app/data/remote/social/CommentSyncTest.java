@@ -513,7 +513,7 @@ public final class CommentSyncTest {
         assertEquals("fixture-position", position());
         var attempt = store.transaction(tx -> tx.attempt(checkpointKey));
         store.state(new PublishedPostScope(ig.platform, ig.account.type, ig.channelId,
-                ig.connectionRevision + 1, ig.externalAccountId), ConnectionStatus.DISCONNECTED);
+                ig.connectionRevision, ig.externalAccountId), ConnectionStatus.DISCONNECTED);
         release.countDown(); // Deliver a successful page before the cleanup hook can cancel HTTP.
         assertEquals(OBSOLETE, worker.get(5, TimeUnit.SECONDS).state());
         assertNull(store.row(ig.platform, ig.channelId, "late"));
@@ -535,10 +535,79 @@ public final class CommentSyncTest {
         assertEquals(4, server.getRequestCount());
     }
 
+    @Test public void sameRevisionTombstoneCancelsAndCleansIdempotently() throws Exception {
+        CommentCache.WorkKey key = repo.prepareWork(q);
+        respond(page(row("cached"), false));
+        assertEquals(COMPLETE, pull(q).state());
+        var before = store.counts(q.channelId, q.connectionRevision);
+        assertEquals(1, before.rows());
+        assertNotNull(store.transaction(tx -> tx.checkpoint(new CommentCheckpoint.Key(q))));
+        assertNotNull(cache.resolve(key));
+
+        var rejected = assertThrows(CommentPageWriter.Rejected.class,
+                () -> repo.afterInvalidation(q.channelId, q.connectionRevision, fp -> fail("connected")));
+        assertEquals(CommentPageWriter.Failure.REVISION_NOT_RETIRED, rejected.reason);
+        assertEquals(before, store.counts(q.channelId, q.connectionRevision));
+        assertNotNull(cache.resolve(key));
+
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
+        java.util.List<String> cancelled = new java.util.ArrayList<>();
+        repo.afterInvalidation(q.channelId, q.connectionRevision, fp -> {
+            assertEquals(before, store.counts(q.channelId, q.connectionRevision));
+            cancelled.add(fp);
+        });
+        assertEquals(Collections.singletonList(key.fingerprint()), cancelled);
+        assertEquals(new SimulatedCommentStore.Counts(0, 0, 0, 0, 0, 0),
+                store.counts(q.channelId, q.connectionRevision));
+        assertNull(cache.resolve(key));
+        repo.afterInvalidation(q.channelId, q.connectionRevision, fp -> fail("already cleaned"));
+    }
+
+    @Test public void cancellationFailureKeepsTombstoneDataForRetry() throws Exception {
+        var key = repo.prepareWork(q);
+        respond(page(row("cached"), true));
+        server.enqueue(new MockResponse().setResponseCode(503).setHeader("Retry-After", "120"));
+        assertEquals(WAIT, pull(q).state());
+        var before = store.counts(q.channelId, q.connectionRevision);
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
+        java.util.List<String> cancelled = new java.util.ArrayList<>();
+        assertThrows(ExecutionException.class, () -> repo.afterInvalidation(q.channelId, q.connectionRevision, fp -> {
+            cancelled.add(fp);
+            throw new ExecutionException(new java.io.IOException("fixture cancellation failure"));
+        }));
+        assertEquals(before, store.counts(q.channelId, q.connectionRevision));
+        assertNotNull(store.transaction(tx -> tx.checkpoint(new CommentCheckpoint.Key(q))));
+        repo.afterInvalidation(q.channelId, q.connectionRevision, cancelled::add);
+        assertEquals(java.util.Arrays.asList(key.fingerprint(), key.fingerprint()), cancelled);
+        assertEquals(new SimulatedCommentStore.Counts(0, 0, 0, 0, 0, 0),
+                store.counts(q.channelId, q.connectionRevision));
+    }
+
+    @Test public void cleanupRejectsUnprovenRetirement() throws Exception {
+        var key = repo.prepareWork(q);
+        respond(page(row("cached"), false));
+        assertEquals(COMPLETE, pull(q).state());
+        var before = store.counts(q.channelId, q.connectionRevision);
+        for (long revision : new long[]{-1, 0, q.connectionRevision + 1, Long.MAX_VALUE}) {
+            var denied = assertThrows(CommentPageWriter.Rejected.class,
+                    () -> repo.afterInvalidation(q.channelId, revision, fp -> fail("invalid revision")));
+            assertEquals(CommentPageWriter.Failure.REVISION_NOT_RETIRED, denied.reason);
+        }
+        assertEquals(CommentPageWriter.Failure.REVISION_NOT_RETIRED,
+                assertThrows(CommentPageWriter.Rejected.class,
+                        () -> repo.afterInvalidation("missing", 1, fp -> fail("missing"))).reason);
+        store.state(scope(q), ConnectionStatus.REAUTH_REQUIRED);
+        assertEquals(CommentPageWriter.Failure.REVISION_NOT_RETIRED,
+                assertThrows(CommentPageWriter.Rejected.class,
+                        () -> repo.afterInvalidation(q.channelId, q.connectionRevision, fp -> fail("reauth"))).reason);
+        assertEquals(before, store.counts(q.channelId, q.connectionRevision));
+        assertNotNull(cache.resolve(key));
+    }
+
     @Test public void cleanupInterruptedThenRetriedAfterReconnectPreservesNewAndOtherOwners() throws Exception {
         CommentPageRequest b = new CommentPageRequest(q.account, "B", 7, "account-B", q.postId,
                 q.target, q.targetId, null, q.query, q.pageSize, q.historyFrom, q.apiVersion, null);
-        CommentPageRequest a9 = query(q.query, q.target, q.targetId, 9);
+        CommentPageRequest fresh = query(q.query, q.target, q.targetId, 8);
         store.seed(scope(b), b.postId);
         CommentCache.WorkKey old = repo.prepareWork(q);
         for (CommentPageRequest r : new CommentPageRequest[]{q, b}) {
@@ -561,7 +630,7 @@ public final class CommentSyncTest {
             assertEquals(full, store.counts(q.channelId, 7));
         }
 
-        store.state(scope(query(q.query, q.target, q.targetId, 8)), ConnectionStatus.DISCONNECTED);
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
         assertDisconnected(pull(q));
         try {
             repo.prepareWork(query(Query.FB_TOPLEVEL, q.target, q.targetId, 7));
@@ -583,27 +652,27 @@ public final class CommentSyncTest {
         assertNotNull(store.transaction(tx -> tx.attempt(new CommentCheckpoint.Key(q))).retryAt());
         assertEquals(3, server.getRequestCount());
 
-        store.seed(scope(a9), a9.postId);
-        repo.prepareWork(a9);
+        store.seed(scope(fresh), fresh.postId);
+        repo.prepareWork(fresh);
         clock.incrementAndGet();
         respond(page(row("same"), false));
-        assertEquals(COMPLETE, pull(a9).state());
-        assertTrue(repo.loadCached(a9, CommentStore.Handled.HANDLED).rows().isEmpty());
-        assertEquals(9, view(a9).rows().get(0).observation.scope.connectionRevision);
+        assertEquals(COMPLETE, pull(fresh).state());
+        assertTrue(repo.loadCached(fresh, CommentStore.Handled.HANDLED).rows().isEmpty());
+        assertEquals(8, view(fresh).rows().get(0).observation.scope.connectionRevision);
         assertFalse(store.markHandled(q, "same"));
-        assertTrue(store.markHandled(a9, "same"));
-        var beforeA9 = view(a9);
+        assertTrue(store.markHandled(fresh, "same"));
+        var beforeFresh = view(fresh);
         store.failCleanup = false;
         java.util.List<String> cancelled = new java.util.ArrayList<>();
         for (int retry = 0; retry < 2; retry++) {
             repo.afterInvalidation(q.channelId, 7, cancelled::add);
             assertEquals(new SimulatedCommentStore.Counts(0, 0, 0, 0, 0, 0), store.counts(q.channelId, 7));
-            assertEquals(new SimulatedCommentStore.Counts(1, 1, 1, 1, 1, 1), store.counts(a9.channelId, 9));
+            assertEquals(new SimulatedCommentStore.Counts(1, 1, 1, 1, 1, 1), store.counts(fresh.channelId, 8));
             assertEquals(full, store.counts(b.channelId, 7));
-            assertEquals(beforeA9, view(a9));
+            assertEquals(beforeFresh, view(fresh));
             assertEquals(beforeB, view(b));
             assertEquals(1, repo.loadCached(b, CommentStore.Handled.HANDLED).rows().size());
-            assertEquals(1, repo.loadCached(a9, CommentStore.Handled.HANDLED).rows().size());
+            assertEquals(1, repo.loadCached(fresh, CommentStore.Handled.HANDLED).rows().size());
             assertEquals(OBSOLETE, resume(old).state());
         }
         assertEquals(Collections.singletonList(q.queryFingerprint), cancelled);
@@ -626,7 +695,7 @@ public final class CommentSyncTest {
         repo.refresh(q, pull::complete);
         repo.refresh(q, detached::complete).cancel();
         repo.refresh(query(Query.FB_TOPLEVEL, q.target, q.targetId, 7), queued::complete);
-        store.state(scope(query(q.query, q.target, q.targetId, 8)), ConnectionStatus.DISCONNECTED);
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
         repo.afterInvalidation(q.channelId, 7, fp -> assertEquals(q.queryFingerprint, fp));
         assertTrue(httpCancelled.await(2, TimeUnit.SECONDS));
         release.countDown();
@@ -649,7 +718,7 @@ public final class CommentSyncTest {
         var result = new CompletableFuture<Result>();
         repo.coordinator.resume(repo.prepareWork(q), result::complete);
         assertTrue(binding.await(5, TimeUnit.SECONDS));
-        store.state(scope(query(q.query, q.target, q.targetId, 8)), ConnectionStatus.DISCONNECTED);
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
         proceed.countDown();
         assertEquals(OBSOLETE, result.get(5, TimeUnit.SECONDS).state());
         assertEquals(0, server.getRequestCount());
@@ -663,7 +732,7 @@ public final class CommentSyncTest {
         assertNull(position());
         var key = new CommentCheckpoint.Key(q);
         var started = store.transaction(tx -> tx.attempt(key));
-        store.state(scope(query(q.query, q.target, q.targetId, 8)), ConnectionStatus.DISCONNECTED);
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
         release.countDown(); // Simulate death of the invalidation owner before any cancellation.
         assertDisconnected(result.get(5, TimeUnit.SECONDS));
         assertSame(started, store.transaction(tx -> tx.attempt(key)));
@@ -821,7 +890,7 @@ public final class CommentSyncTest {
         repo.refresh(q, oldResult::complete);
         assertNull(position());
         CommentPageRequest fresh = query(Query.FB_STREAM, Target.POST, "post", 9);
-        store.state(scope(query(q.query, q.target, q.targetId, 8)), ConnectionStatus.DISCONNECTED);
+        store.state(scope(q), ConnectionStatus.DISCONNECTED);
         store.seed(scope(fresh), fresh.postId);
         repo.afterInvalidation(q.channelId, 7, fp -> assertEquals(q.queryFingerprint, fp));
         repo.refresh(fresh, freshResult::complete);

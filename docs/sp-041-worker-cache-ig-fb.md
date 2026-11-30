@@ -2,7 +2,7 @@
 
 Nghị · PR #87 · 21/11/2026 · Base `5cebef2` · Fixture `MO_PHONG`
 
-Pull và WorkManager dùng chung `CommentRepository`. Work Data giữ fingerprint, connection revision và số chuỗi đã hoàn tất khi enqueue. Worker tra query trong registry và đọc cursor từ checkpoint của đúng kênh, post, fingerprint và revision. Sau khi owner tăng revision, hook `CommentSyncWorker.afterInvalidation` hủy unique work của revision cũ, hủy request đang chạy và dọn dữ liệu comment của revision đó. Có thể gọi lại hook với cùng cặp kênh/revision khi cleanup lỗi.
+Pull và WorkManager dùng chung `CommentRepository`. Work Data giữ fingerprint, connection revision và số chuỗi đã hoàn tất khi enqueue. Worker tra query trong registry và đọc cursor từ checkpoint của đúng kênh, post, fingerprint và revision. Sau khi owner commit tombstone `DISCONNECTED` tại chính revision r (hoặc đã commit revision lớn hơn r), hook `CommentSyncWorker.afterInvalidation` hủy unique work của revision cũ, hủy request đang chạy và dọn dữ liệu comment của revision đó. Có thể gọi lại hook với cùng cặp kênh/revision khi cleanup lỗi.
 
 | Phép thử | Kết quả quan sát |
 |---|---|

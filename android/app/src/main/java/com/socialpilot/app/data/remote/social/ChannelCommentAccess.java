@@ -29,7 +29,7 @@ public final class ChannelCommentAccess {
     public ChannelCommentAccess(ChannelRepository channels, OkHttpClient http) {
         this.channels = channels;
         this.http = http;
-        graph = new InstagramGraphClient(http);
+        graph = new InstagramGraphClient(http, channels::isCurrentGrant);
     }
 
     /** Worker thread. A caller supplies a candidate ID, never the ownership attestation. */

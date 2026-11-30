@@ -220,6 +220,122 @@ public class CommentRoomDeviceTest {
         }
     }
 
+    @Test public void sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent() throws Exception {
+        var ig = connect(true);
+        var fb = connect(false);
+        importOwned(ig);
+        importOwned(fb);
+        var old = query(ig, null);
+        var other = query(fb, null);
+        var oldWork = repo.prepareWork(old);
+        var otherWork = repo.prepareWork(other);
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"old\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(old).state());
+        reply(MEDIA + "/comments", "fixture-fb", "{\"data\":[{\"id\":\"other\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(other).state());
+        String checkpoint = db.commentSync().checkpoint(old.queryFingerprint);
+        assertNotNull(checkpoint);
+        var beforeOther = cachedView(other);
+        assertEquals(CommentPageWriter.Failure.REVISION_NOT_RETIRED,
+                assertThrows(CommentPageWriter.Rejected.class, () -> repo.afterInvalidation(old.channelId,
+                        old.connectionRevision, fp -> fail("connected revision"))).reason);
+        assertEquals(checkpoint, db.commentSync().checkpoint(old.queryFingerprint));
+        assertNotNull(db.commentSync().comment("INSTAGRAM", old.channelId, "old"));
+        assertWorkSurvives(oldWork);
+
+        assertEquals(ChannelRepository.DisconnectResult.DISCONNECTED, channels.disconnect(ig.scope));
+        var tombstone = channels.find(old.channelId).info;
+        assertEquals(old.connectionRevision, tombstone.connectionRevision);
+        assertEquals(ConnectionStatus.DISCONNECTED, tombstone.connectionStatus);
+        assertThrows(ExecutionException.class, () -> repo.afterInvalidation(old.channelId, old.connectionRevision,
+                fp -> { throw new ExecutionException(new IOException("fixture cancellation failure")); }));
+        assertEquals(checkpoint, db.commentSync().checkpoint(old.queryFingerprint));
+        assertNotNull(db.commentSync().definition(oldWork.fingerprint()));
+        assertNotNull(db.commentSync().comment("INSTAGRAM", old.channelId, "old"));
+        java.util.List<String> cancelled = new java.util.ArrayList<>();
+        repo.afterInvalidation(old.channelId, old.connectionRevision, fp -> {
+            assertNotNull(db.commentSync().checkpoint(fp));
+            cancelled.add(fp);
+        });
+        assertEquals(Collections.singletonList(oldWork.fingerprint()), cancelled);
+        repo.afterInvalidation(old.channelId, old.connectionRevision, fp -> fail("already cleaned"));
+        assertNull(db.commentSync().checkpoint(old.queryFingerprint));
+        assertNull(db.commentSync().definition(oldWork.fingerprint()));
+        assertNull(db.commentSync().comment("INSTAGRAM", old.channelId, "old"));
+        assertEquals(beforeOther, cachedView(other));
+        assertWorkSurvives(otherWork);
+    }
+
+    @Test public void cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel() throws Exception {
+        var ig = connect(true);
+        var fb = connect(false);
+        importOwned(ig);
+        importOwned(fb);
+        var old = query(ig, null);
+        var other = query(fb, null);
+        var oldWork = repo.prepareWork(old);
+        var otherWork = repo.prepareWork(other);
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"old\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(old).state());
+        reply(MEDIA + "/comments", "fixture-fb", "{\"data\":[{\"id\":\"other\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(other).state());
+        // Grant replacement commits r+1 independently of a disconnect cleanup retry.
+        var fresh = connect(true);
+        assertEquals(old.connectionRevision + 1, fresh.info.connectionRevision);
+        String freshMedia = "00075";
+        reply(freshMedia, "fixture-ig", "{\"id\":\"00075\",\"owner\":{\"id\":\"00017\"}}");
+        assertEquals(PublishedPostRepository.Status.COMMITTED,
+                access.importPost(posts, PublishedPostScope.from(fresh.info), freshMedia).status);
+        var newer = new CommentPageRequest(old.account, old.channelId, fresh.info.connectionRevision,
+                old.externalAccountId, freshMedia, old.target, freshMedia, null, old.query,
+                old.pageSize, old.historyFrom, old.apiVersion, null);
+        var newWork = repo.prepareWork(newer);
+        reply(freshMedia + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"new\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(newer).state());
+        var beforeNew = cachedView(newer);
+        var beforeOther = cachedView(other);
+        java.util.List<String> cancelled = new java.util.ArrayList<>();
+        for (int pass = 0; pass < 2; pass++) {
+            repo.afterInvalidation(old.channelId, old.connectionRevision, cancelled::add);
+            assertEquals(Collections.singletonList(oldWork.fingerprint()), cancelled);
+            assertNull(db.commentSync().definition(oldWork.fingerprint()));
+            assertNull(db.commentSync().comment("INSTAGRAM", old.channelId, "old"));
+            assertWorkSurvives(newWork);
+            assertWorkSurvives(otherWork);
+            assertEquals(beforeNew, cachedView(newer));
+            assertEquals(beforeOther, cachedView(other));
+        }
+    }
+
+    @Test public void sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup() throws Exception {
+        var ig = connect(true);
+        importOwned(ig);
+        var q = query(ig, null);
+        repo.prepareWork(q);
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"cached\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(q).state());
+        String checkpoint = db.commentSync().checkpoint(q.queryFingerprint);
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"late\"}]}");
+        holdResponse = true;
+        var done = new ArrayBlockingQueue<CommentSyncCoordinator.Result>(1);
+        repo.refresh(q, done::offer);
+        try {
+            assertTrue(entered.await(10, TimeUnit.SECONDS));
+            assertEquals(ChannelRepository.DisconnectResult.DISCONNECTED, channels.disconnect(ig.scope));
+            assertEquals(q.connectionRevision, channels.find(q.channelId).info.connectionRevision);
+        } finally {
+            holdResponse = false;
+            release.countDown();
+        }
+        assertEquals("DISCONNECTED", done.poll(10, TimeUnit.SECONDS).reason());
+        assertNull(db.commentSync().comment("INSTAGRAM", q.channelId, "late"));
+        assertEquals(checkpoint, db.commentSync().checkpoint(q.queryFingerprint));
+        repo.afterInvalidation(q.channelId, q.connectionRevision, fp -> assertEquals(q.queryFingerprint, fp));
+        assertNull(db.commentSync().definition(q.queryFingerprint));
+        assertNull(db.commentSync().comment("INSTAGRAM", q.channelId, "late"));
+        assertNull(db.commentSync().comment("INSTAGRAM", q.channelId, "cached"));
+    }
+
     @Test public void checkpointFailureRollsBackCommentAndMembership() throws Exception {
         var fb = connect(false);
         importOwned(fb);
@@ -282,6 +398,18 @@ public class CommentRoomDeviceTest {
         WorkerContext() { super(context); }
         @Override public Context getApplicationContext() { return this; }
         @Override public CommentRepository comments() { return repo; }
+    }
+
+    // Room materializes fresh DTOs on every read; compare values, including provenance.
+    private String cachedView(CommentPageRequest q) {
+        return new com.google.gson.Gson().toJson(repo.loadCached(q, CommentStore.Handled.ALL));
+    }
+
+    private void assertWorkSurvives(CommentCache.WorkKey key) {
+        assertNotNull(db.commentSync().definition(key.fingerprint()));
+        var worker = TestListenableWorkerBuilder.from(new WorkerContext(), CommentSyncWorker.class)
+                .setInputData(CommentSyncWorker.encode(key)).build();
+        assertTrue(worker.doWork() instanceof ListenableWorker.Result.Success);
     }
 
     @Test public void reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows() throws Exception {

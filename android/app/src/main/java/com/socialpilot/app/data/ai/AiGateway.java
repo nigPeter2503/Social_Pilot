@@ -36,7 +36,7 @@ public final class AiGateway {
         BUDGET_NOT_CONFIGURED,
         /** Ledger exists but no daily/monthly caps are set; nothing is admitted without caps. */
         BUDGET_NOT_SET,
-        BUDGET_LIMIT_REACHED, DUPLICATE_REQUEST, WORKER_UNAVAILABLE, PROVIDER_PREPARE_FAILED
+        BUDGET_LIMIT_REACHED, DUPLICATE_REQUEST, STALE_CHANNEL, WORKER_UNAVAILABLE, PROVIDER_PREPARE_FAILED
     }
 
     public interface Selections {
@@ -120,6 +120,7 @@ public final class AiGateway {
 
     public static final class Finished {
         public final AiRequest request;
+        public final String requestId;
         public final AiEvent terminal;
         public final String text;
         /** The ledger's stored record (period pinned at reserve); null when {@link #ledgerWriteFailed}. */
@@ -132,9 +133,10 @@ public final class AiGateway {
          */
         public final boolean ledgerWriteFailed;
 
-        Finished(AiRequest request, AiEvent terminal, String text, UsageRecord usage, boolean budgetStopped,
+        Finished(AiRequest request, String requestId, AiEvent terminal, String text, UsageRecord usage, boolean budgetStopped,
                  boolean ledgerWriteFailed) {
             this.request = request;
+            this.requestId = requestId;
             this.terminal = terminal;
             this.text = text;
             this.usage = usage;
@@ -148,7 +150,12 @@ public final class AiGateway {
     private final KeyGate keys;
     private final AttemptLedger ledger;
     private final Executor workers;
+    public interface ConnectionCheck {
+        boolean matches(String channelId, long revision);
+    }
+
     private final Clock clock;
+    private final ConnectionCheck connectionCurrent;
     private final Set<Run> active = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     /**
@@ -157,6 +164,13 @@ public final class AiGateway {
      */
     public AiGateway(Selections selections, Map<AiRequest.Provider, AiProvider> providers, KeyGate keys,
                      AttemptLedger ledger, Executor workers, Clock clock) {
+        this(selections, providers, keys, ledger, workers, clock, (id, revision) -> true);
+    }
+
+    public AiGateway(Selections selections, Map<AiRequest.Provider, AiProvider> providers, KeyGate keys,
+                     AttemptLedger ledger, Executor workers, Clock clock,
+                     ConnectionCheck connectionCurrent) {
+        this.connectionCurrent = Objects.requireNonNull(connectionCurrent);
         this.selections = Objects.requireNonNull(selections);
         this.providers = new EnumMap<>(providers);
         this.keys = Objects.requireNonNull(keys);
@@ -166,6 +180,14 @@ public final class AiGateway {
         if (ledger != null) ledger.addExhaustionListener(this::stopForBudget);
     }
 
+    public boolean canDeliver(String channelId, Long revision) {
+        try {
+            return channelId == null || connectionCurrent.matches(channelId, revision);
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
+    }
+
     public boolean dispatchEnabled() {
         return ledger != null;
     }
@@ -173,6 +195,14 @@ public final class AiGateway {
     /** Spend went above a cap: stop every running call; their partial text and usage are kept. */
     private void stopForBudget() {
         for (Run run : active) run.stopForBudget();
+    }
+
+    public void cancelChannel(String channelId, long retiredRevision) {
+        for (Run run : active) {
+            if (channelId.equals(run.request.channelId) && run.request.connectionRevision <= retiredRevision) {
+                run.retire();
+            }
+        }
     }
 
     /**
@@ -220,7 +250,8 @@ public final class AiGateway {
         }
         if (admission != BudgetManager.Admission.RESERVED) {
             active.remove(run);
-            return new Submission(request.requestId, Rejection.DUPLICATE_REQUEST, null, null);
+            return new Submission(request.requestId, admission == BudgetManager.Admission.STALE_CHANNEL
+                    ? Rejection.STALE_CHANNEL : Rejection.DUPLICATE_REQUEST, null, null);
         }
         if (!run.arm()) {
             // Budget stopped between reserve and dispatch: never sent; release the hold once.
@@ -254,6 +285,7 @@ public final class AiGateway {
         private final StringBuilder text = new StringBuilder();
         private long lastSequence;
         private volatile boolean cancelled;
+        private volatile boolean retired;
         private volatile boolean budgetStopped;
         private volatile AiProvider.Attempt attempt;
 
@@ -323,6 +355,11 @@ public final class AiGateway {
             if (current != null) current.cancel();
         }
 
+        void retire() {
+            retired = true;
+            cancel();
+        }
+
         void stopForBudget() {
             budgetStopped = true;
             cancel();
@@ -337,19 +374,18 @@ public final class AiGateway {
         @Override
         public void onEvent(AiEvent event) {
             if (!request.requestId.equals(event.requestId) || finished.get()) return;
-            lastSequence = Math.max(lastSequence, event.sequence);
-            if (event.type == AiEvent.Type.TEXT_DELTA) text.append(event.delta);
             if (event.type == AiEvent.Type.COMPLETED || event.type == AiEvent.Type.FAILED
                     || event.type == AiEvent.Type.CANCELLED) {
                 finish(event, true);
-            } else {
+            } else if (!retired && canDeliver(request.channelId, request.connectionRevision)) {
+                lastSequence = Math.max(lastSequence, event.sequence);
+                if (event.type == AiEvent.Type.TEXT_DELTA) text.append(event.delta);
                 callback.onEvent(event);
             }
         }
 
         private void finish(AiEvent terminal, boolean notify) {
             if (!finished.compareAndSet(false, true)) return;
-            active.remove(this);
             // Only a final provider report is priced; partial snapshots keep the reservation.
             AiCostEstimate estimate = terminal.mayHaveDispatched && terminal.usage.state == AiUsage.State.REPORTED
                     ? entry.price.fromUsage(request.provider, terminal.usage) : null;
@@ -360,11 +396,16 @@ public final class AiGateway {
                 // Nothing of the terminal was stored: the hold stays and is recovered as UNCERTAIN.
                 record = null;
             }
+            active.remove(this);
             if (!notify) return;
+            boolean discard = retired || !canDeliver(request.channelId, request.connectionRevision);
+            AiEvent delivered = discard ? AiEvent.terminal(request, terminal.sequence, AiEvent.Type.CANCELLED,
+                    null, AiUsage.MISSING, false, terminal.mayHaveDispatched) : terminal;
             try {
-                callback.onEvent(terminal);
+                callback.onEvent(delivered);
             } finally {
-                callback.onFinished(new Finished(request, terminal, text.toString(), record, budgetStopped,
+                callback.onFinished(new Finished(discard ? null : request, request.requestId, delivered,
+                        discard ? "" : text.toString(), discard ? null : record, budgetStopped,
                         record == null));
             }
         }

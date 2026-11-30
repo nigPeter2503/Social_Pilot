@@ -2,6 +2,7 @@ package com.socialpilot.app.data.repository;
 
 import android.database.SQLException;
 import android.util.Log;
+import androidx.core.util.Supplier;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.socialpilot.app.data.local.AppDatabase;
@@ -39,10 +40,19 @@ import java.util.Locale;
 import java.util.TimeZone;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 /** The connection registry. Call database and credential operations on a worker. */
 public final class ChannelRepository {
+    private static final String RETIRED_IDENTITY = "retired:";
     public enum PageCheck { IDLE, CHECKING, VERIFIED, RECONNECT, PERMISSION_REQUIRED, FAILED }
+    public enum DisconnectResult { DISCONNECTED, CLEANUP_PENDING, STALE }
+
+    public interface RetiredWork {
+        void clean(Scope scope, String externalAccountId, long retiredAtMillis);
+    }
 
     public static final class ExpiredGrantException extends IllegalStateException {
         private ExpiredGrantException() { super("OAuth grant has expired"); }
@@ -52,18 +62,40 @@ public final class ChannelRepository {
     private final ChannelDao channels;
     private final SecretStore secrets;
     private final InstagramGraphClient graph;
+    private final RetiredWork retireWork;
     private final Gson gson = new Gson();
     private final ConcurrentHashMap<Platform, Snapshot> selected = new ConcurrentHashMap<>();
 
     public ChannelRepository(AppDatabase database, SecretStore secrets) {
-        this(database, secrets, new InstagramGraphClient());
+        this(database, secrets, persistedGraph(database), (scope, account, retiredAt) -> {});
     }
 
     ChannelRepository(AppDatabase database, SecretStore secrets, InstagramGraphClient graph) {
+        this(database, secrets, graph, (scope, account, retiredAt) -> {});
+    }
+
+    public ChannelRepository(AppDatabase database, SecretStore secrets, RetiredWork retireWork) {
+        this(database, secrets, persistedGraph(database), retireWork);
+    }
+
+    private static InstagramGraphClient persistedGraph(AppDatabase database) {
+        return new InstagramGraphClient(connection -> database.channels().isConnectedGrant(connection.provider,
+                connection.externalAccountId, connection.sessionId, System.currentTimeMillis()));
+    }
+
+    /** Revalidates the durable grant immediately before admitting an ownership GET. */
+    public boolean isCurrentGrant(OAuthExchangeResponse connection) {
+        return channels.isConnectedGrant(connection.provider, connection.externalAccountId,
+                connection.sessionId, System.currentTimeMillis());
+    }
+
+    public ChannelRepository(AppDatabase database, SecretStore secrets, InstagramGraphClient graph,
+            RetiredWork retireWork) {
         this.database = database;
         channels = database.channels();
         this.secrets = secrets;
         this.graph = graph;
+        this.retireWork = retireWork;
     }
 
     public synchronized void restore() {
@@ -71,6 +103,9 @@ public final class ChannelRepository {
             refreshSelected(platform);
         }
         drainCleanup();
+        for (ChannelEntity row : channels.disconnected()) {
+            finishRetirement(row);
+        }
     }
 
     /** Memory-only projection for the current app screen. */
@@ -92,6 +127,11 @@ public final class ChannelRepository {
     public synchronized boolean isCurrent(Scope scope) {
         ChannelEntity row = current(scope);
         return usable(row) && readCredential(row) != null;
+    }
+
+    /** Claims a result under the same lock as disconnect and reconnect. Runs only local state changes. */
+    public synchronized <T> T claimIfConnectedRevision(String channelId, long revision, Supplier<T> claim) {
+        return channels.isConnectedRevision(channelId, revision, System.currentTimeMillis()) ? claim.get() : null;
     }
 
     public PageCheck checkFacebookPage(Scope scope) {
@@ -131,6 +171,8 @@ public final class ChannelRepository {
 
     /** Recover a persisted identity even if its old grant expired, without replacing a selection. */
     public synchronized Snapshot importLegacy(OAuthExchangeResponse response) {
+        ChannelEntity identity = findIdentity(response);
+        if (identity != null && ConnectionStatus.DISCONNECTED.name().equals(identity.status)) return snapshot(identity);
         Platform platform = Platform.valueOf(response.provider);
         Snapshot current = selected(platform);
         if (current != null) return current;
@@ -147,6 +189,11 @@ public final class ChannelRepository {
         Grant grant = ConnectionLifecycle.fromExchange(response.sessionId, response.provider, response);
         Long expiry = grant.effectiveExpiryMillis();
         if (requireFreshGrant) requireUnexpired(expiry);
+        ChannelEntity prior = findIdentity(response);
+        if (prior != null && ConnectionStatus.DISCONNECTED.name().equals(prior.status)
+                && !finishRetirement(prior)) {
+            throw new IllegalStateException("Previous channel cleanup is pending");
+        }
         SecretRef ref = new SecretRef(SecretNamespace.SOCIAL_TOKEN, UUID.randomUUID().toString());
         channels.queueCleanup(new ChannelSecretCleanup(ref.opaque()));
         Snapshot committed;
@@ -159,8 +206,7 @@ public final class ChannelRepository {
                 throw new IllegalStateException("Could not verify saved social credential");
             }
             committed = database.runInTransaction(() -> {
-                ChannelEntity previous = channels.findIdentity(response.provider, response.accountType,
-                        response.externalAccountId);
+                ChannelEntity previous = findIdentity(response);
                 ChannelEntity next = new ChannelEntity();
                 next.channelId = previous == null ? UUID.randomUUID().toString() : previous.channelId;
                 if (previous != null && previous.connectionRevision == Long.MAX_VALUE) {
@@ -227,6 +273,83 @@ public final class ChannelRepository {
         return true;
     }
 
+    private final java.util.Map<String, Long> retiredRevisions = new java.util.HashMap<>();
+
+    public boolean wasRetired(String channelId, long revision) {
+        synchronized (retiredRevisions) {
+            Long retired = retiredRevisions.get(channelId);
+            return retired != null && revision <= retired;
+        }
+    }
+
+    public synchronized DisconnectResult disconnect(Scope scope) {
+        ChannelEntity retired;
+        synchronized (retiredRevisions) {
+            retired = commitDisconnect(scope);
+            if (retired != null) retiredRevisions.put(scope.channelId, scope.connectionRevision);
+        }
+        if (retired == null) return DisconnectResult.STALE;
+        refreshSelected(Platform.valueOf(scope.platform));
+        graph.cancelAccount(scope.platform, retired.externalAccountId);
+        boolean workClean = finishRetirement(retired);
+        boolean secretsClean = drainCleanup();
+        return workClean && secretsClean ? DisconnectResult.DISCONNECTED : DisconnectResult.CLEANUP_PENDING;
+    }
+
+    private ChannelEntity commitDisconnect(Scope scope) {
+        return database.runInTransaction(() -> {
+            ChannelEntity row = current(scope);
+            if (row == null || ConnectionStatus.DISCONNECTED.name().equals(row.status)) return null;
+            if (row.credentialRef != null) channels.queueCleanup(new ChannelSecretCleanup(row.credentialRef));
+            row.status = ConnectionStatus.DISCONNECTED.name();
+            row.selected = false;
+            row.credentialRef = null;
+            row.credentialRevision = null;
+            row.displayName = row.platform;
+            row.sessionId = "";
+            row.tokenType = "";
+            row.scopesJson = "[]";
+            row.capabilitiesJson = "[]";
+            row.linkedPageId = null;
+            row.graphApiVersion = null;
+            row.tokenExpiresAtMillis = null;
+            row.dataAccessExpiresAtMillis = null;
+            row.effectiveExpiresAtMillis = System.currentTimeMillis(); // The grant ended at disconnect.
+            channels.save(row);
+            return row;
+        });
+    }
+
+    private boolean finishRetirement(ChannelEntity retired) {
+        if (retired.externalAccountId.startsWith(RETIRED_IDENTITY)) return true;
+        try {
+            Scope scope = new Scope(retired.platform, retired.channelId, retired.connectionRevision);
+            retireWork.clean(scope, retired.externalAccountId, retired.effectiveExpiresAtMillis);
+            retired.externalAccountId = retiredIdentity(retired.externalAccountId);
+            channels.save(retired);
+            return true;
+        } catch (RuntimeException retryOnRestore) {
+            Log.w("ChannelRepository", "Channel cleanup deferred");
+            return false;
+        }
+    }
+
+    private ChannelEntity findIdentity(OAuthExchangeResponse response) {
+        ChannelEntity connected = channels.findIdentity(response.provider, response.accountType, response.externalAccountId);
+        return connected != null ? connected : channels.findIdentity(response.provider, response.accountType,
+                retiredIdentity(response.externalAccountId));
+    }
+
+    private static String retiredIdentity(String externalAccountId) {
+        try {
+            byte[] bytes = MessageDigest.getInstance("SHA-256")
+                    .digest(externalAccountId.getBytes(StandardCharsets.UTF_8));
+            return RETIRED_IDENTITY + android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP);
+        } catch (NoSuchAlgorithmException failure) {
+            throw new IllegalStateException("SHA-256 unavailable", failure);
+        }
+    }
+
     /** Apply a result only to the same connected revision, preserving other operation results. */
     public synchronized boolean recordCapability(Scope scope, ChannelCapability capability) {
         return recordCapability(scope, null, capability);
@@ -249,6 +372,22 @@ public final class ChannelRepository {
         });
         if (changed) refreshSelected(Platform.valueOf(scope.platform));
         return changed;
+    }
+
+    public interface AttemptUpdate {
+        boolean apply();
+    }
+
+    /** Serializes an attempt write with disconnect and promotion for the same durable identity. */
+    public synchronized boolean updatePublishAttempt(Scope scope, String accountId,
+                                                     AttemptUpdate update) {
+        if (scope == null || accountId == null) return false;
+        ChannelEntity row = channels.find(scope.channelId);
+        return row != null && scope.platform.equals(row.platform)
+                && accountId.equals(row.externalAccountId)
+                && row.connectionRevision >= scope.connectionRevision
+                && !ConnectionStatus.DISCONNECTED.name().equals(row.status)
+                && update.apply();
     }
 
     private ChannelEntity current(Scope scope) {
@@ -323,14 +462,15 @@ public final class ChannelRepository {
         return result;
     }
 
-    private void drainCleanup() {
+    private boolean drainCleanup() {
         List<String> pending;
         try {
             pending = channels.pendingCleanup();
         } catch (SQLException unavailable) {
             Log.w("ChannelRepository", "Credential cleanup journal unavailable");
-            return;
+            return false;
         }
+        boolean completed = true;
         for (String ref : pending) {
             try {
                 if (channels.references(ref)) continue;
@@ -338,8 +478,10 @@ public final class ChannelRepository {
                 channels.finishCleanup(ref);
             } catch (SecretStoreException | SQLException retryOnRestore) {
                 Log.w("ChannelRepository", "Credential cleanup deferred");
+                completed = false;
             }
         }
+        return completed;
     }
 
     private static String utc(Long epochMillis) {
