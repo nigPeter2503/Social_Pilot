@@ -1,5 +1,7 @@
 # SP-041 · Bàn giao Worker và cache comment
 
+**Cập nhật 30/11/2026:** slot 4→5 đã được Đạt bàn giao; repository/Worker nay dùng production `socialpilot.db` v5 qua `AppDatabase.open()`. [Báo cáo production API 23/36](sp-041-production-v5-verification-2026-11-30.md) thay thế các blocker schema/Channel/hook bên dưới. Kết quả trong phần ngày 21/11 là lịch sử fixture, không tính thành nghiệm thu production hoặc Meta live.
+
 Nghị · PR #87 · 21/11/2026 · Base `5cebef2` · Fixture `MO_PHONG`
 
 Pull và WorkManager dùng chung `CommentRepository`. Work Data giữ fingerprint, connection revision và số chuỗi đã hoàn tất khi enqueue. Worker tra query trong registry và đọc cursor từ checkpoint của đúng kênh, post, fingerprint và revision. Sau khi owner commit tombstone `DISCONNECTED` tại chính revision r (hoặc đã commit revision lớn hơn r), hook `CommentSyncWorker.afterInvalidation` hủy unique work của revision cũ, hủy request đang chạy và dọn dữ liệu comment của revision đó. Có thể gọi lại hook với cùng cặp kênh/revision khi cleanup lỗi.

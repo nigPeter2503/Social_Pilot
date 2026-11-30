@@ -1,8 +1,10 @@
 # SP-041 · Mở inbox, lọc cache và chọn comment để reply
 
-## Bàn giao ngày 27/11/2026 cho SP-042/043, SP-051, SP-045 và SP-025
+## Bàn giao production v5 ngày 30/11/2026 cho SP-042/043, SP-051, SP-045 và SP-025
 
-Base tích hợp `c49676e`, sau SP-022 và PR #107. `socialpilot.db` v2 đã có Draft và Channel. Trong APK phát hành ở base này, `container.publishedPosts` và `container.comments()` trả `null` vì chưa có slot migration cho bốn bảng của SP-041. UI hiển thị chức năng chưa khả dụng khi gặp giá trị này. Bản instrumentation đăng ký cùng DAO trên database riêng để kiểm persistence. [Báo cáo kiểm thử](../sp-041-verification-2026-11-27.md) · [Manifest live](../sp-041-live-manifest.json)
+Base tích hợp `81b46d0`, PR head đầu vào `236cc71`. Đạt đã bàn giao slot 4→5 sau xác nhận #113 của Thiện. `AppDatabase.open()` mở `socialpilot.db` v5 với đủ migration 1→2→3→4→5. `container.publishedPosts` và `container.comments()` luôn được cấp từ CommentRoomStore trên cùng AppDatabase với Channel, Draft, Brief và Editor. Application cung cấp cùng repository cho Worker sau cold start. [Báo cáo production và log](../sp-041-production-v5-verification-2026-11-30.md) · [Gate Meta live riêng](../sp-041-live-manifest.json).
+
+PublishedPost là root local chung có FK Channel và unique `(channelId, externalPostId)`. Luồng `importPost` xác minh ownership bằng GET rồi upsert trong transaction kiểm revision, không cần PublishJob. Comment/query trỏ về local post, membership trỏ query. Không tích hợp Snapshot/MetricSample hoặc publish queue trong lượt v5. Các kết quả candidate và blocker của các ngày trước bên dưới chỉ là lịch sử tại SHA được ghi.
 
 | Người nhận | Cách dùng trên schema có DAO |
 |---|---|

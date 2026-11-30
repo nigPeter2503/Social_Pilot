@@ -200,5 +200,7 @@
       "path": "android/app/src/test/java/com/socialpilot/app/data/remote/social/CommentPageWriterTest.java",
       "blob": "ad9dfe58ea3de2872da40c4d3df84403d2336d26"
     }
-  ]
+  ],
+  "supersededBy": "sp-041-production-v5-verification-2026-11-30.md",
+  "historicalOnly": true
 }

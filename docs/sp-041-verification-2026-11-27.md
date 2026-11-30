@@ -1,5 +1,7 @@
 # SP-041 · Verification và nội dung cập nhật PR #87
 
+**Hồ sơ lịch sử tại revision ngày 27/11.** [Production v5 verification ngày 30/11](sp-041-production-v5-verification-2026-11-30.md) thay thế blocker chờ slot và kết quả candidate. Meta live vẫn có gate riêng; không tính kết quả cũ là PASS hiện tại.
+
 **Trạng thái đề nghị cho Nghị: giữ issue #43 mở.** Channel production đã nối được với adapter Meta. Các ca trên thiết bị dùng Room và Keystore thật, database instrumentation riêng và GET bị chặn tại OkHttp để trả payload mô phỏng. Việc đưa các bảng vào `socialpilot.db` cần slot của Đạt. Lượt đọc thật của ứng dụng cần grant, role và bài/media được Minh xác nhận theo revision. [Handoff consumer](handoffs/sp-041-published-post-input.md) · [Manifest app live](sp-041-live-manifest.json)
 
 ## Revision và môi trường

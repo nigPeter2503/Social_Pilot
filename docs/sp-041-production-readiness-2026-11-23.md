@@ -1,5 +1,7 @@
 # SP-041 · Đối chiếu SP-066 và gate production
 
+**Hồ sơ lịch sử.** [Bản cập nhật production v5 ngày 30/11](sp-041-production-v5-verification-2026-11-30.md) thay thế blocker chờ Channel/hook/slot trong hồ sơ này. Meta live vẫn có gate riêng.
+
 Owner Tô Lãng Nghị · 23/11/2026 20:43 +07:00 · giờ công thực tế: —.
 **Phần độc lập đã kiểm; production/live chưa hoàn tất.**
 
