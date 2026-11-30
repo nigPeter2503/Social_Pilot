@@ -35,6 +35,7 @@ import java.util.concurrent.RejectedExecutionException;
  * silently replaced: the caller may ask for {@link #template} explicitly. Text is never touched.
  */
 public final class ImageService {
+    private static final String REVISION_CHECK_FAILED = "REVISION_CHECK_FAILED";
     /** Whether a channel connection is still at the revision the image was made for. */
     public interface RevisionCheck {
         boolean current(String channelId, long connectionRevision);
@@ -228,10 +229,7 @@ public final class ImageService {
                 finish(new Result(Result.Status.CANCELLED, null, null, null, null, null, null, false));
                 return;
             }
-            if (!revisions.current(request.target.channelId, request.target.connectionRevision)) {
-                finish(new Result(Result.Status.STALE, null, null, null, "STALE_CHANNEL", null, null, false));
-                return;
-            }
+            if (!requireCurrentRevision(null, "STALE_CHANNEL", null, null)) return;
             if (!generate) {
                 renderTemplate(null);
                 return;
@@ -388,10 +386,7 @@ public final class ImageService {
                 return;
             }
             ChannelTarget target = request.target;
-            if (!revisions.current(target.channelId, target.connectionRevision)) {
-                finish(new Result(Result.Status.STALE, null, requestId, null, fallbackReason, settlement, micros, false));
-                return;
-            }
+            if (!requireCurrentRevision(requestId, fallbackReason, settlement, micros)) return;
             ImageStore.Stored stored;
             try {
                 stored = store.save(png);
@@ -404,6 +399,23 @@ public final class ImageService {
                     request.spec.verification == ImageSpec.Verification.VERIFIED,
                     kind == ImageAsset.Kind.GENERATED ? requestId : null, templateId, fallbackReason);
             finish(new Result(Result.Status.READY, asset, requestId, null, fallbackReason, settlement, micros, false));
+        }
+
+        private boolean requireCurrentRevision(String requestId, String staleReason,
+                                               UsageRecord.Settlement settlement, Long micros) {
+            ChannelTarget target = request.target;
+            boolean current;
+            try {
+                current = revisions.current(target.channelId, target.connectionRevision);
+            } catch (RuntimeException unavailable) {
+                finish(new Result(Result.Status.FAILED, null, requestId, null,
+                        REVISION_CHECK_FAILED, settlement, micros, false));
+                return false;
+            }
+            if (!current) {
+                finish(new Result(Result.Status.STALE, null, requestId, null, staleReason, settlement, micros, false));
+            }
+            return current;
         }
 
         /**
@@ -436,7 +448,7 @@ public final class ImageService {
                     }
                 } catch (RuntimeException unavailable) {
                     delivery = claimDelivery(new Result(Result.Status.FAILED, null, result.requestId,
-                            null, "REVISION_CHECK_FAILED", result.settlement, result.estimateMicros, false));
+                            null, REVISION_CHECK_FAILED, result.settlement, result.estimateMicros, false));
                 }
                 if (delivery != null && delivery.asset == null) store.delete(result.asset.ref);
             }

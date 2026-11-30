@@ -309,6 +309,55 @@ public final class ImageServiceTest {
         assertEquals(0, dir.listFiles().length);
     }
 
+    @Test public void revisionLookupFailureBeforeDispatchFinishesWithoutReserving() {
+        assertRevisionLookupFailureFinishes(1, 0);
+    }
+
+    @Test public void revisionLookupFailureBeforeSavingFinishesAndKeepsSettlement() {
+        assertRevisionLookupFailureFinishes(2, 1);
+    }
+
+    @Test public void revisionLookupFailureDuringDeliveryDeletesFileAndKeepsSettlement() {
+        assertRevisionLookupFailureFinishes(3, 1);
+    }
+
+    private void assertRevisionLookupFailureFinishes(int failingRead, int expectedProviderCalls) {
+        selections.select(AiTaskType.IMAGE, verified);
+        Map<AiRequest.Provider, ImageProvider> adapters = new EnumMap<>(AiRequest.Provider.class);
+        adapters.put(AiRequest.Provider.OPENAI, provider);
+        AtomicInteger revisionChecks = new AtomicInteger();
+        Queue<Runnable> work = new ArrayDeque<>();
+        List<ImageService.Result> results = new ArrayList<>();
+        ImageService service = new ImageService(selections, adapters, p -> true, budget, store, renderer,
+                (channel, revision) -> {
+                    if (revisionChecks.incrementAndGet() == failingRead) {
+                        throw new IllegalStateException("fixture: Room revision lookup failed");
+                    }
+                    return true;
+                }, work::add, () -> 1_000L);
+
+        service.generate(request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)), results::add);
+        work.remove().run();
+
+        assertEquals(1, results.size());
+        ImageService.Result terminal = results.get(0);
+        assertEquals(ImageService.Result.Status.FAILED, terminal.status);
+        assertEquals("REVISION_CHECK_FAILED", terminal.reason);
+        assertNull(terminal.asset);
+        assertEquals(0, dir.listFiles().length);
+        assertEquals(expectedProviderCalls, provider.requests.size());
+        assertEquals(expectedProviderCalls, budget.count("reserve:"));
+        assertEquals(expectedProviderCalls, budget.count("settle:"));
+        if (expectedProviderCalls == 0) {
+            assertNull(terminal.requestId);
+            assertNull(terminal.settlement);
+        } else {
+            assertEquals(provider.requests.get(0).requestId, terminal.requestId);
+            assertEquals(UsageRecord.Settlement.SETTLED, terminal.settlement);
+            assertEquals(Long.valueOf(40_000), terminal.estimateMicros);
+        }
+    }
+
     @Test public void cancellationDuringCommitDiscardsTheFileButKeepsSettlement() throws Exception {
         selections.select(AiTaskType.IMAGE, verified);
         Map<AiRequest.Provider, ImageProvider> adapters = new EnumMap<>(AiRequest.Provider.class);
