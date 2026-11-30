@@ -5,10 +5,10 @@ import static org.junit.Assert.*;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.SharedPreferences;
-import androidx.room.Room;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.work.ListenableWorker;
 import androidx.work.testing.TestListenableWorkerBuilder;
+import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.comment.*;
 import com.socialpilot.app.data.local.commentsync.*;
 import com.socialpilot.app.data.local.publishedpost.*;
@@ -38,7 +38,7 @@ public class CommentRoomDeviceTest {
     private volatile boolean holdResponse;
     private String name;
     private Context context;
-    private CommentCandidateDatabase db;
+    private AppDatabase db;
     private ChannelRepository channels;
     private ChannelCommentAccess access;
     private CommentRepository repo;
@@ -61,7 +61,7 @@ public class CommentRoomDeviceTest {
     }
 
     private void open() {
-        db = Room.databaseBuilder(context, CommentCandidateDatabase.class, name).build();
+        db = AppDatabase.open(context, name);
         channels = new ChannelRepository(db, new EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN));
         OkHttpClient http = new OkHttpClient.Builder().addInterceptor(chain -> {
             Request request = chain.request();
@@ -351,6 +351,89 @@ public class CommentRoomDeviceTest {
         assertNull(view.paging());
         assertEquals("STORAGE", view.failure());
         assertNull(db.commentSync().comment("FACEBOOK", fb.info.channelId, "c"));
+        try (var members = db.query("SELECT COUNT(*) FROM comment_membership", null)) {
+            assertTrue(members.moveToFirst());
+            assertEquals(0, members.getInt(0));
+        }
+    }
+
+    @Test public void productionRoomCancellationKeepsOtherAndNewRevisionWork() throws Exception {
+        var app = (CommentDeviceRunner.FixtureApp) InstrumentationRegistry.getInstrumentation()
+                .getTargetContext().getApplicationContext();
+        var workers = Executors.newFixedThreadPool(3);
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(app,
+                new androidx.work.Configuration.Builder().setExecutor(workers).build());
+        var wm = androidx.work.WorkManager.getInstance(app);
+        var driver = androidx.work.testing.WorkManagerTestInitHelper.getTestDriver(app);
+        app.roomRepository = repo;
+        try {
+            var ig = connect(true);
+            var fb = connect(false);
+            importOwned(ig);
+            importOwned(fb);
+            var old = query(ig, null);
+            var other = query(fb, null);
+            reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"parent\"}]}");
+            assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(old).state());
+            reply(MEDIA + "/comments", "fixture-fb", "{\"data\":[{\"id\":\"other\"}]}");
+            assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(other).state());
+            String beforeOther = cachedView(other);
+            holdResponse = true;
+            reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"late\"}]}");
+            UUID active = enqueueRoomWork(app, old);
+            UUID waiting = enqueueRoomWork(app, query(ig, "parent"));
+            UUID otherWork = enqueueRoomWork(app, other);
+            driver.setAllConstraintsMet(active);
+            assertTrue(entered.await(10, TimeUnit.SECONDS));
+            assertEquals(androidx.work.WorkInfo.State.RUNNING, wm.getWorkInfoById(active).get().getState());
+            assertEquals(CommentPageWriter.Failure.REVISION_NOT_RETIRED,
+                    assertThrows(CommentPageWriter.Rejected.class, () -> CommentSyncWorker.afterInvalidation(
+                            app, repo, old.channelId, old.connectionRevision)).reason);
+            assertEquals(androidx.work.WorkInfo.State.ENQUEUED, wm.getWorkInfoById(waiting).get().getState());
+            assertEquals(ChannelRepository.DisconnectResult.DISCONNECTED, channels.disconnect(ig.scope));
+            assertEquals(old.connectionRevision, channels.find(old.channelId).info.connectionRevision);
+            CommentSyncWorker.afterInvalidation(app, repo, old.channelId, old.connectionRevision);
+            holdResponse = false;
+            release.countDown();
+            assertEquals(androidx.work.WorkInfo.State.CANCELLED, wm.getWorkInfoById(active).get().getState());
+            assertEquals(androidx.work.WorkInfo.State.CANCELLED, wm.getWorkInfoById(waiting).get().getState());
+            assertNull(db.commentSync().definition(old.queryFingerprint));
+            assertNull(db.commentSync().comment("INSTAGRAM", old.channelId, "late"));
+            assertNull(db.commentSync().comment("INSTAGRAM", old.channelId, "parent"));
+            assertEquals(beforeOther, cachedView(other));
+            assertEquals(androidx.work.WorkInfo.State.ENQUEUED, wm.getWorkInfoById(otherWork).get().getState());
+            var fresh = connect(true);
+            assertEquals(old.connectionRevision + 1, fresh.info.connectionRevision);
+            reply("00075", "fixture-ig", "{\"id\":\"00075\",\"owner\":{\"id\":\"00017\"}}");
+            assertEquals(PublishedPostRepository.Status.COMMITTED,
+                    access.importPost(posts, PublishedPostScope.from(fresh.info), "00075").status);
+            var newer = new CommentPageRequest(old.account, old.channelId, fresh.info.connectionRevision,
+                    old.externalAccountId, "00075", old.target, "00075", null, old.query,
+                    old.pageSize, old.historyFrom, old.apiVersion, null);
+            reply("00075/comments", "fixture-ig", "{\"data\":[{\"id\":\"new\"}]}");
+            assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(newer).state());
+            UUID newWork = enqueueRoomWork(app, newer);
+            String beforeNew = cachedView(newer);
+            CommentSyncWorker.afterInvalidation(app, repo, old.channelId, old.connectionRevision);
+            assertEquals(beforeNew, cachedView(newer));
+            assertEquals(beforeOther, cachedView(other));
+            assertEquals(androidx.work.WorkInfo.State.ENQUEUED, wm.getWorkInfoById(newWork).get().getState());
+            assertEquals(androidx.work.WorkInfo.State.ENQUEUED, wm.getWorkInfoById(otherWork).get().getState());
+        } finally {
+            holdResponse = false;
+            release.countDown();
+            wm.cancelAllWork().getResult().get(10, TimeUnit.SECONDS);
+            app.roomRepository = null;
+            workers.shutdownNow();
+        }
+    }
+
+    private UUID enqueueRoomWork(Context app, CommentPageRequest query) throws Exception {
+        CommentSyncWorker.enqueue(app, repo, query).getResult().get(10, TimeUnit.SECONDS);
+        for (var info : androidx.work.WorkManager.getInstance(app)
+                .getWorkInfosForUniqueWork(CommentSyncWorker.uniqueName(query.queryFingerprint)).get())
+            if (!info.getState().isFinished()) return info.getId();
+        throw new AssertionError("Missing Room-backed work");
     }
 
     private void finishQueuedWork() throws Exception {

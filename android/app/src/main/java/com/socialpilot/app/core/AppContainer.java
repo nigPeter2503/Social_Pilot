@@ -29,6 +29,7 @@ import com.socialpilot.app.data.security.KeystoreRecordCipher;
 import okhttp3.OkHttpClient;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
+import com.socialpilot.app.data.repository.BriefRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
@@ -55,6 +56,7 @@ public final class AppContainer {
     public final ExecutorService io = Executors.newFixedThreadPool(4);
     public final AppDatabase database;
     public final DraftRepository drafts;
+    public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
@@ -68,7 +70,7 @@ public final class AppContainer {
     public final ChannelCommentAccess commentAccess;
     private final CommentRoomStore commentStore;
     private final NetworkStatus commentNetwork;
-    @androidx.annotation.Nullable public final PublishedPostRepository publishedPosts;
+    public final PublishedPostRepository publishedPosts;
     private CommentRepository comments;
     public final AiKeyRepository aiKeys;
     public final ModelRegistry modelRegistry;
@@ -87,9 +89,9 @@ public final class AppContainer {
 
     public AppContainer(Context context, MetricCollectionCoordinator collector) {
         Context app = context.getApplicationContext();
-        database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db")
-                .addMigrations(AppDatabase.MIGRATION_1_2).build();
+        database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
+        briefs = new BriefRepository(database.briefs(), io);
         // Wire the production coordinator once the Channel and Snapshot Room ports are available.
         metrics = new MetricCollectionWork(app, collector, System::currentTimeMillis);
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
@@ -104,8 +106,8 @@ public final class AppContainer {
         sampleResults.reconcileWorkOnOpen(WorkManager.getInstance(app));
         socialSecrets = new EncryptedSecretStore(app, SecretNamespace.SOCIAL_TOKEN);
         commentNetwork = NetworkStatus.of(app);
-        commentStore = database instanceof CommentRoomStore.Schema ? new CommentRoomStore(database) : null;
-        publishedPosts = commentStore == null ? null : PublishedPostRepository.forProduction(commentStore.posts);
+        commentStore = new CommentRoomStore(database);
+        publishedPosts = PublishedPostRepository.forProduction(commentStore.posts);
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
@@ -168,9 +170,9 @@ public final class AppContainer {
                 BuildConfig.OAUTH_API_BASE_URL);
     }
 
-    /** IO only. The v2 database has no comment tables. The assigned schema supplies the DAO. */
-    @androidx.annotation.Nullable public synchronized CommentRepository comments() {
-        if (commentStore != null && comments == null)
+    /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */
+    public synchronized CommentRepository comments() {
+        if (comments == null)
             comments = commentAccess.repository(commentStore.comments, KeystoreRecordCipher.commentCursors(),
                     commentNetwork::isOnline, io, java.util.concurrent.TimeUnit.MINUTES.toMillis(5));
         return comments;

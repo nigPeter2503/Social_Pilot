@@ -1,14 +1,31 @@
 package com.socialpilot.app.data.local;
 
+import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.room.Database;
+import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.commentsync.CommentSyncDao;
+import com.socialpilot.app.data.local.commentsync.CommentTables;
 
-@Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class},
-        version = 2, exportSchema = true)
-public abstract class AppDatabase extends RoomDatabase {
+@Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
+        BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
+        ContentVersionEntity.class, VersionApprovalEntity.class,
+        CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
+        CommentTables.Membership.class}, version = 5, exportSchema = true)
+public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema {
+    public static final String FILE_NAME = "socialpilot.db";
+
+    public static AppDatabase open(Context context) { return open(context, FILE_NAME); }
+
+    /** Shared production migration chain; named files also allow isolated device verification. */
+    public static AppDatabase open(Context context, String name) {
+        return Room.databaseBuilder(context, AppDatabase.class, name)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build();
+    }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
             db.execSQL("CREATE TABLE channels (channelId TEXT NOT NULL PRIMARY KEY, platform TEXT NOT NULL,"
@@ -24,6 +41,83 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS briefs (briefId TEXT NOT NULL PRIMARY KEY, "
+                    + "legacyDraftId INTEGER, topic TEXT NOT NULL, goal TEXT NOT NULL, "
+                    + "audience TEXT NOT NULL, tone TEXT NOT NULL, contentLanguage TEXT NOT NULL, "
+                    + "createdAt INTEGER NOT NULL, updatedAt INTEGER NOT NULL)");
+            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_briefs_legacyDraftId "
+                    + "ON briefs (legacyDraftId)");
+            database.execSQL("CREATE TABLE IF NOT EXISTS brief_sources (sourceId TEXT NOT NULL PRIMARY KEY, "
+                    + "briefId TEXT NOT NULL, kind TEXT NOT NULL, value TEXT NOT NULL, "
+                    + "position INTEGER NOT NULL, FOREIGN KEY(briefId) REFERENCES briefs(briefId) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS index_brief_sources_briefId "
+                    + "ON brief_sources (briefId)");
+            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_brief_sources_briefId_position "
+                    + "ON brief_sources (briefId, position)");
+            database.execSQL("CREATE TABLE IF NOT EXISTS brief_targets (briefId TEXT NOT NULL, "
+                    + "channelId TEXT NOT NULL, platform TEXT NOT NULL, "
+                    + "PRIMARY KEY(briefId, channelId), FOREIGN KEY(briefId) REFERENCES briefs(briefId) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_brief_targets_briefId_platform "
+                    + "ON brief_targets (briefId, platform)");
+        }
+    };
+
+    public static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE brief_targets ADD COLUMN currentVersionId TEXT");
+            database.execSQL("ALTER TABLE brief_targets ADD COLUMN approvedVersionId TEXT");
+            database.execSQL("CREATE TABLE IF NOT EXISTS content_versions ("
+                    + "versionId TEXT NOT NULL PRIMARY KEY, briefId TEXT NOT NULL, "
+                    + "channelId TEXT NOT NULL, parentVersionId TEXT, text TEXT NOT NULL, "
+                    + "imageReference TEXT, briefUpdatedAt INTEGER NOT NULL, "
+                    + "createdAt INTEGER NOT NULL, FOREIGN KEY(briefId, channelId) "
+                    + "REFERENCES brief_targets(briefId, channelId) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS index_content_versions_briefId_channelId "
+                    + "ON content_versions (briefId, channelId)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS index_content_versions_briefId_channelId_createdAt "
+                    + "ON content_versions (briefId, channelId, createdAt)");
+            database.execSQL("CREATE TABLE IF NOT EXISTS version_approvals ("
+                    + "versionId TEXT NOT NULL PRIMARY KEY, approvedAt INTEGER NOT NULL, "
+                    + "FOREIGN KEY(versionId) REFERENCES content_versions(versionId) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+        }
+    };
+
+    public static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS published_posts (id TEXT NOT NULL PRIMARY KEY, "
+                    + "channelId TEXT NOT NULL, externalPostId TEXT NOT NULL, payload TEXT NOT NULL, "
+                    + "FOREIGN KEY(channelId) REFERENCES channels(channelId) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_published_posts_channelId_externalPostId "
+                    + "ON published_posts(channelId, externalPostId)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS comments (platform TEXT NOT NULL, channelId TEXT NOT NULL, "
+                    + "commentId TEXT NOT NULL, localPostId TEXT NOT NULL, revision INTEGER NOT NULL, "
+                    + "handled INTEGER NOT NULL, createdAt INTEGER, payload TEXT NOT NULL, "
+                    + "PRIMARY KEY(platform, channelId, commentId), FOREIGN KEY(localPostId) "
+                    + "REFERENCES published_posts(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comments_localPostId ON comments(localPostId)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comments_channelId_revision ON comments(channelId, revision)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS comment_queries (fingerprint TEXT NOT NULL PRIMARY KEY, "
+                    + "localPostId TEXT NOT NULL, channelId TEXT NOT NULL, revision INTEGER NOT NULL, "
+                    + "definition TEXT NOT NULL, checkpoint TEXT, attempt TEXT, rateLimitedUntil INTEGER, "
+                    + "FOREIGN KEY(localPostId) REFERENCES published_posts(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comment_queries_localPostId ON comment_queries(localPostId)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comment_queries_channelId_revision "
+                    + "ON comment_queries(channelId, revision)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS comment_membership (fingerprint TEXT NOT NULL, "
+                    + "commentId TEXT NOT NULL, PRIMARY KEY(fingerprint, commentId), FOREIGN KEY(fingerprint) "
+                    + "REFERENCES comment_queries(fingerprint) ON UPDATE NO ACTION ON DELETE CASCADE)");
+        }
+    };
+
+    @Override public abstract CommentSyncDao commentSync();
     public abstract DraftDao drafts();
     public abstract ChannelDao channels();
+    public abstract BriefDao briefs();
+    public abstract EditorDao editor();
 }

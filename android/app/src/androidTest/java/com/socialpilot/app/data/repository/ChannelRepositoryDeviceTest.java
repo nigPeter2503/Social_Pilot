@@ -748,8 +748,7 @@ public class ChannelRepositoryDeviceTest {
     }
 
     private ChannelRepository open() {
-        database = Room.databaseBuilder(context, AppDatabase.class, databaseName)
-                .addMigrations(AppDatabase.MIGRATION_1_2).build();
+        database = AppDatabase.open(context, databaseName);
         return new ChannelRepository(database, secrets);
     }
 

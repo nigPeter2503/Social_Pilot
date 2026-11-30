@@ -22,7 +22,7 @@ public final class CommentRoomStore {
 
     public CommentRoomStore(AppDatabase db) {
         this.db = db;
-        this.dao = ((Schema) db).commentSync();
+        this.dao = db.commentSync();
     }
 
     public final PublishedPostStore posts = new PublishedPostStore() {

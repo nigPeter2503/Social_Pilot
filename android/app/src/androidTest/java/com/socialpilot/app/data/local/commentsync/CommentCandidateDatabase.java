@@ -5,6 +5,8 @@ import com.socialpilot.app.data.local.*;
 
 /** Instrumentation-only registration. Its version is private to this test database. */
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
+        BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
+        ContentVersionEntity.class, VersionApprovalEntity.class,
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
         CommentTables.Membership.class}, version = 1, exportSchema = false)
 public abstract class CommentCandidateDatabase extends AppDatabase implements CommentRoomStore.Schema {

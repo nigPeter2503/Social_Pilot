@@ -7,7 +7,7 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import com.socialpilot.app.data.local.ChannelEntity;
 
-/** Candidate tables compiled against the Channel v2 key. Slot assignment controls registration in AppDatabase. */
+/** Production v5 tables. Writers validate post/channel/revision scope in the same Room transaction. */
 public final class CommentTables {
     private CommentTables() {}
 
