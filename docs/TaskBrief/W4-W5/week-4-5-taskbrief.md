@@ -30,7 +30,7 @@ Các đầu ra dự kiến từ [bộ brief tuần 2–3](../W2-W3/week-2-3-task
 | [SP-042](tv4-nghi-taskbrief.md#sp-042) | Chờ Nghị gắn SHA/PR vào #44 | Chờ xác nhận triển khai hoặc merge, thread thật và cache offline. |
 | [SP-043](tv4-nghi-taskbrief.md#sp-043) | Chờ Nghị gắn SHA/PR vào #45 | Chờ xác nhận triển khai hoặc merge, rồi kiểm reply đúng thread và đúng một lần. |
 | [SP-047](tv3-thien-taskbrief.md#sp-047) | `fc772cc` trên nhánh SP-047 | Có mã trên nhánh. Thiện xác nhận PR/SHA đã merge và kiểm dashboard với dữ liệu thật từ SP-046. |
-| SP-035/036 · Brief/editor | `3d7fd25` / `bb220f6` trên nhánh tương ứng, [#82](https://github.com/nigPeter2503/Social_Pilot/pull/82), [#83](https://github.com/nigPeter2503/Social_Pilot/pull/83) | Review ghi hai PR còn mở. Thiện xác nhận SHA đã merge và đường brief thật → gói AI SP-031 → phiên bản editor chưa duyệt. |
+| SP-035/036 · Brief/editor | [#82](https://github.com/nigPeter2503/Social_Pilot/pull/82) tại `cc6a943`. [#83](https://github.com/nigPeter2503/Social_Pilot/pull/83) đã merge vào nhánh #82 tại `ee8d74f`. | `AppDatabase` trên `main` vẫn ở v2. #82 là PR duy nhất còn chờ vào `main` để đưa cả schema v3 và v4 vào bản tích hợp. Đạt điều phối migration `2 → 3 → 4`. Sau khi #82 merge, Thiện xác nhận SHA tích hợp và kiểm luồng brief thật → gói AI SP-031 → phiên bản editor chưa duyệt. |
 
 ## Lịch giao và thứ tự tích hợp
 
