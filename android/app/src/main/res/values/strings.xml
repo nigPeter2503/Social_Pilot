@@ -188,4 +188,27 @@
   <string name="history_restored">Đã khôi phục thành phiên bản mới, chưa được duyệt.</string>
   <string name="history_stale">Phiên bản hiện hành hoặc brief đã thay đổi. Tải lại lịch sử rồi thử lại.</string>
   <string name="history_error">Không đọc được lịch sử. Vui lòng thử lại.</string>
+  <string name="editor_title">Chỉnh sửa và xem trước</string>
+  <string name="editor_title_for">%1$s · %2$s</string>
+  <string name="editor_open_for">Chỉnh sửa %1$s cho %2$s</string>
+  <string name="editor_local_notice">Bản xem trước và duyệt cục bộ. Giới hạn đăng của kênh chưa được xác nhận; chưa gửi bài từ màn này.</string>
+  <string name="editor_text_hint">Nội dung bài viết</string>
+  <string name="editor_character_count">%1$d ký tự</string>
+  <string name="editor_count_initial">0 ký tự</string>
+  <string name="editor_preview_title">Xem trước nội dung</string>
+  <string name="editor_preview_empty">Chưa có nội dung.</string>
+  <string name="editor_loading">Đang đọc phiên bản…</string>
+  <string name="editor_target_missing">Không tìm thấy brief hoặc kênh đã chọn.</string>
+  <string name="editor_load_error">Không đọc được phiên bản. Hãy mở lại màn này.</string>
+  <string name="editor_unsaved">Có thay đổi chưa lưu; bản duyệt cũ không áp dụng cho nội dung này.</string>
+  <string name="editor_no_version">Chưa có phiên bản cho kênh này.</string>
+  <string name="editor_approved">Phiên bản hiện tại đã duyệt.</string>
+  <string name="editor_unapproved">Phiên bản hiện tại chưa duyệt.</string>
+  <string name="editor_text_required">Nhập nội dung trước khi lưu.</string>
+  <string name="editor_save_version">Lưu phiên bản mới</string>
+  <string name="editor_save_error">Không lưu được. Brief hoặc phiên bản có thể đã thay đổi; hãy mở lại.</string>
+  <string name="editor_approve_title">Duyệt phiên bản hiện tại?</string>
+  <string name="editor_approve_message">Chỉ duyệt bản xem trước cục bộ này. Đăng bài còn cần kiểm tra capability và queue riêng.</string>
+  <string name="editor_approve_button">Duyệt phiên bản</string>
+  <string name="editor_approve_error">Không duyệt được. Phiên bản có thể đã thay đổi; hãy mở lại.</string>
 </resources>

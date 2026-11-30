@@ -9,6 +9,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.Toast;
 import android.widget.CheckBox;
+import com.google.android.material.button.MaterialButton;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
@@ -113,6 +114,7 @@ public final class MainActivity extends AppCompatActivity {
         model.briefs().observe(this, briefs -> {
             StringBuilder text = new StringBuilder();
             binding.historyLinks.removeAllViews();
+            binding.briefEditorList.removeAllViews();
             for (com.socialpilot.app.data.local.BriefDao.BriefListItem item : briefs) {
                 com.socialpilot.app.data.local.BriefEntity brief = item.brief;
                 text.append("• ").append(brief.topic).append(" · ")
@@ -143,6 +145,13 @@ public final class MainActivity extends AppCompatActivity {
                                         .putExtra(EditorHistoryActivity.BRIEF_ID, brief.briefId)
                                         .putExtra(EditorHistoryActivity.CHANNEL_ID, target.channelId)));
                         binding.historyLinks.addView(history);
+                        MaterialButton editor = new MaterialButton(this);
+                        editor.setText(getString(R.string.editor_open_for, brief.topic, target.platform));
+                        editor.setOnClickListener(view -> startActivity(new Intent(this,
+                                EditorPreviewActivity.class).putExtra(EditorPreviewActivity.BRIEF_ID,
+                                brief.briefId).putExtra(EditorPreviewActivity.CHANNEL_ID,
+                                target.channelId)));
+                        binding.briefEditorList.addView(editor);
                     }
                 }
                 text.append("\n\n");

@@ -1,0 +1,42 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="24dp">
+    <TextView android:id="@+id/editorTitle" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/editor_title"
+        android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="@string/editor_local_notice" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:hint="@string/editor_text_hint">
+      <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/editorText" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences"
+          android:minLines="5" android:gravity="top" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView android:id="@+id/editorCount" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:text="@string/editor_count_initial" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:text="@string/editor_preview_title"
+        android:textSize="20sp" android:textStyle="bold" />
+    <TextView android:id="@+id/editorPreview" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:padding="16dp" android:background="?attr/colorSurface"
+        android:text="@string/editor_preview_empty" />
+    <TextView android:id="@+id/editorStatus" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:accessibilityLiveRegion="polite" android:text="@string/editor_loading" />
+    <ProgressBar android:id="@+id/editorBusy" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/saveVersion"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:text="@string/editor_save_version" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/approveVersion"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/editor_approve_button" />
+  </LinearLayout>
+</ScrollView>

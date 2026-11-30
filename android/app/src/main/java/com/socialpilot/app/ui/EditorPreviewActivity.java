@@ -1,0 +1,194 @@
+package com.socialpilot.app.ui;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import com.socialpilot.app.R;
+import com.socialpilot.app.SocialPilotApplication;
+import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.data.local.BriefEntity;
+import com.socialpilot.app.data.local.BriefTargetEntity;
+import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.databinding.ActivityEditorPreviewBinding;
+import com.socialpilot.app.domain.editor.ContentVersion;
+import java.util.UUID;
+
+/** Local text preview and version approval for one brief/channel target. */
+public final class EditorPreviewActivity extends AppCompatActivity {
+    public static final String BRIEF_ID = "briefId";
+    public static final String CHANNEL_ID = "channelId";
+    private ActivityEditorPreviewBinding binding;
+    private AppContainer container;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private String briefId;
+    private String channelId;
+    private String restoredDraft;
+    private BriefEntity brief;
+    private BriefTargetEntity target;
+    private ContentVersionEntity current;
+    private boolean busy;
+    private int errorStatus;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        binding = ActivityEditorPreviewBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        container = ((SocialPilotApplication) getApplication()).container();
+        briefId = getIntent().getStringExtra(BRIEF_ID);
+        channelId = getIntent().getStringExtra(CHANNEL_ID);
+        restoredDraft = state == null ? null : state.getString("unsavedText");
+        if (briefId == null || channelId == null) { finish(); return; }
+        binding.editorText.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                renderPreview();
+            }
+            @Override public void afterTextChanged(Editable s) { }
+        });
+        binding.saveVersion.setOnClickListener(view -> save());
+        binding.approveVersion.setOnClickListener(view -> confirmApproval());
+        renderPreview();
+        load();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        out.putString("unsavedText", binding.editorText.getText() == null
+                ? "" : binding.editorText.getText().toString());
+        super.onSaveInstanceState(out);
+    }
+
+    private void load() {
+        busy = true;
+        errorStatus = 0;
+        renderPreview();
+        container.io.execute(() -> {
+            try {
+                BriefEntity foundBrief = container.database.briefs().get(briefId);
+                BriefTargetEntity foundTarget = container.database.editor().link(briefId, channelId);
+                ContentVersionEntity foundVersion = foundTarget == null
+                        || foundTarget.currentVersionId == null ? null
+                        : container.database.editor().version(foundTarget.currentVersionId);
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (foundBrief == null || foundTarget == null) {
+                        errorStatus = R.string.editor_target_missing;
+                        busy = false;
+                        renderPreview();
+                        return;
+                    }
+                    brief = foundBrief;
+                    target = foundTarget;
+                    current = foundVersion;
+                    binding.editorTitle.setText(getString(R.string.editor_title_for,
+                            foundBrief.topic, foundTarget.platform));
+                    String text = restoredDraft != null ? restoredDraft
+                            : foundVersion == null ? "" : foundVersion.text;
+                    restoredDraft = null;
+                    binding.editorText.setText(text);
+                    busy = false;
+                    renderPreview();
+                });
+            } catch (RuntimeException error) {
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    busy = false;
+                    errorStatus = R.string.editor_load_error;
+                    renderPreview();
+                });
+            }
+        });
+    }
+
+    private void renderPreview() {
+        if (binding == null) return;
+        String text = binding.editorText.getText() == null
+                ? "" : binding.editorText.getText().toString();
+        String savedText = current == null ? "" : current.text;
+        boolean changed = !text.equals(savedText);
+        binding.editorCount.setText(getString(R.string.editor_character_count,
+                text.codePointCount(0, text.length())));
+        binding.editorPreview.setText(text.trim().isEmpty() ? getString(R.string.editor_preview_empty) : text);
+        if (errorStatus != 0) {
+            binding.editorStatus.setText(errorStatus);
+        } else if (brief != null && target != null) {
+            binding.editorStatus.setText(changed ? R.string.editor_unsaved
+                    : current == null ? R.string.editor_no_version
+                    : current.versionId.equals(target.approvedVersionId)
+                    ? R.string.editor_approved : R.string.editor_unapproved);
+        }
+        binding.editorText.setEnabled(!busy && errorStatus == 0 && brief != null && target != null);
+        binding.saveVersion.setEnabled(!busy && errorStatus == 0 && brief != null && target != null
+                && changed && !text.trim().isEmpty());
+        binding.approveVersion.setEnabled(!busy && errorStatus == 0 && current != null && !changed
+                && target != null && !current.versionId.equals(target.approvedVersionId));
+        binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
+    }
+
+    private void save() {
+        if (busy || brief == null || target == null) return;
+        String text = binding.editorText.getText() == null
+                ? "" : binding.editorText.getText().toString().trim();
+        if (text.isEmpty()) { binding.editorText.setError(getString(R.string.editor_text_required)); return; }
+        String expectedId = current == null ? null : current.versionId;
+        String image = current == null ? null : current.imageReference;
+        long briefRevision = brief.updatedAt;
+        busy = true;
+        renderPreview();
+        container.io.execute(() -> {
+            try {
+                container.database.editor().saveVersion(new ContentVersion(UUID.randomUUID().toString(),
+                        briefId, channelId, expectedId, text, image, System.currentTimeMillis()),
+                        expectedId, briefRevision);
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    restoredDraft = text;
+                    load();
+                });
+            } catch (RuntimeException error) {
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    busy = false;
+                    errorStatus = R.string.editor_save_error;
+                    renderPreview();
+                });
+            }
+        });
+    }
+
+    private void confirmApproval() {
+        if (busy || current == null || target == null) return;
+        if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
+        new AlertDialog.Builder(this).setTitle(R.string.editor_approve_title)
+                .setMessage(R.string.editor_approve_message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.editor_approve_button, (dialog, which) -> approve())
+                .show();
+    }
+
+    private void approve() {
+        if (busy || current == null || target == null) return;
+        if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
+        String versionId = current.versionId;
+        busy = true;
+        renderPreview();
+        container.io.execute(() -> {
+            try {
+                container.database.editor().approve(briefId, channelId, versionId,
+                        System.currentTimeMillis());
+                main.post(() -> { if (!isFinishing() && !isDestroyed()) load(); });
+            } catch (RuntimeException error) {
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    busy = false;
+                    errorStatus = R.string.editor_approve_error;
+                    renderPreview();
+                });
+            }
+        });
+    }
+}
