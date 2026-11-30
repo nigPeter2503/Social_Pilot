@@ -2,7 +2,7 @@
 
 Tiêu đề: `feat(analytics): persist snapshot candidate and bind follower collection [SP-045]`
 
-Refs #47. Tiếp nối #88 đã merge, từ main `81b46d0`; code `23cf3c6`. Nhánh `feat/sp-045-production-snapshots`. Chưa đăng PR hoặc yêu cầu review.
+Refs #47. Tiếp nối #88 đã merge, từ main `81b46d0`; runtime `23cf3c6`, harness test cuối `36dfa5e` sửa chờ WorkManager độc lập với thứ tự query. Nhánh `feat/sp-045-production-snapshots`. Chưa đăng PR hoặc yêu cầu review.
 
 SnapshotDao trước đây chỉ có implementation trong RAM ở test. Bản này thêm entity/SQL DAO/Room adapter và DDL chưa gán version, giữ replay/partial retry/last-good, đọc history nhất quán và chặn stale writes cùng transaction với Channel. Follower binding dùng credential/capability/API version đúng Channel; auth diagnostic được commit trước khi cập nhật reconnect. Thêm periodic trigger 24 giờ đi chung chain refresh, durable dispatch identity và hook SP-024 cancel/await/cleanup đúng revision, giữ AI/image/ledger/publish hooks.
 

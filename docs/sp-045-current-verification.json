@@ -47,7 +47,8 @@
   "worker": {
     "assumptionSkippedWithoutPhase": 1,
     "regularPassed": 5,
-    "twoPhase": "4/4 invocation PASS (MO_PHONG fixture)"
+    "twoPhase": "4/4 invocation PASS (MO_PHONG fixture)",
+    "finalRaw": "23 PASS / 1 assumption skip / 0 FAIL; order-independent harness"
   },
   "fullDeviceSuite": {
     "baselineTests": 84,
@@ -70,5 +71,6 @@
   },
   "evidence": "sp-045-production-continuation-2026-11-30.md",
   "previousEvidence": "evidence/sp-045/current-verification-2026-11-23.json",
-  "realHours": "—"
+  "realHours": "—",
+  "testRevision": "36dfa5e7e655cee6fc9e44c34160f635c0f32452"
 }

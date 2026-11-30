@@ -2,6 +2,8 @@
 
 Phạm vi phiên: làm phần độc lập theo yêu cầu người dùng khi chưa có slot Snapshot/grant app. Code local **`23cf3c68bc86d5c3bf6520c9d17d47680faabb73`**, base **`81b46d03dd60f341b9440984cac7f969d0866096`**, worktree `D:/CNTT/mobile/Social_Pilot-SP045-production`, nhánh `feat/sp-045-production-snapshots`. Chưa push, mở PR, gửi review, merge hoặc đóng issue. Giờ thực: **—**.
 
+Revision test cuối **`36dfa5e7e655cee6fc9e44c34160f635c0f32452`** chỉ sửa harness lịch ngày; source runtime vẫn như `23cf3c6`. Hồ sơ/manifest được commit riêng sau các revision này.
+
 ## Base, remote và đầu vào
 
 - Fetch thành công; `ls-remote` cuối lượt vẫn pin main `81b46d0`. Merge-base là main này. Không reset/clean/stash các worktree lịch sử hoặc đưa file người dùng từ worktree khác vào nhánh.
@@ -56,6 +58,7 @@ AVD `Pixel_9`, `emulator-5588`, **API37**, image duy nhất đang cài. **API23/
 - Bao gồm unique/FK/NULL-period/conflict, rollback sau lưu attempt, replay đồng thời, retry partial giữ zero/provenance, namespace cùng key, last-good trước from, biên thời gian/tie-break, stale read, identity hai attempt trùng metadata, serialize invalidation/write, cleanup tombstone/reconnect/B và lỗi cleanup retry.
 - [ChannelMetricBindingDeviceTest](../android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java): **4/4 PASS**, ChannelRepository thật + Room candidate + **FAKE interceptor**. Kiểm UNVERIFIED 0 HTTP; credential/IG version/target chính xác; zero, replay 0 HTTP thêm; auth diagnostic commit trước reconnect; wrong version/revision bị chặn. Test dùng namespace API_THAT để kiểm production adapter, transport vẫn giả, không tạo live evidence.
 - MetricWorkDeviceTest: **5 ca thường lệ PASS**, gồm ca lịch ngày mới; `offlineProcessRestart` bỏ qua khi thiếu tham số hai pha. Tổng lượt chọn ba class: 24 reported, **23 PASS/1 assumption skip**, không tính skip là đạt. Log `.reviews/sp045-device-acceptance.txt`.
+- Lượt raw xác nhận sau đó bắt được test lịch phụ thuộc thứ tự `getWorkInfosForUniqueWork`: đợi successor BLOCKED trước khi mở constraint parent gây timeout 90 giây (`sp045-device-final-raw.txt`, 1 FAIL/1 skip). Sửa harness ở `36dfa5e` để mở mọi constraint trước khi đợi terminal, không sửa collector hoặc bỏ ca. Chạy lại cả ba class: **23 PASS/1 skip/0 FAIL**, log `sp045-device-order-fixed.txt`; APK test mặc định build lại đạt (`sp045-order-independent-test-build.log`).
 - Room process death hai pha queue → force-stop → resume PASS, test assert PID mới và cùng snapshot/collection/attempt; đã chạy thêm khi Wi-Fi/data AVD tắt, rồi khôi phục mạng. Log `.reviews/sp045-room-process-*.txt`, `.reviews/sp045-room-offline-*.txt`. Tất cả dữ liệu **MO_PHONG**; không HTTP Meta.
 - Worker hai kịch bản offline/process death, mỗi kịch bản queue/resume: **4/4 invocation PASS** với `MetricDeviceRunner`. Lượt thường PID 15336→15404 giữ Work `58adac1a-119e-45fa-a548-24a061de8452`, collection `e6365899-a5d0-4c3e-b61e-6fe255e55775`, started `1796052763065`; 0 call khi offline, 1 call sau resume. Lượt reconnect chặn Work `0ce73ae5-d2d8-4485-a000-86bdda014610`, 0 old call/1 fresh call. Đây là provider/DAO **MO_PHONG** của runner hiện có, không phải Room production; tombstone cùng r được kiểm riêng trên candidate. Log `.reviews/sp045-worker-*.txt`; build runner dùng `'-PdeviceTestRunner=com.socialpilot.app.core.MetricDeviceRunner'` (quote toàn tham số trong PowerShell).
 
@@ -71,6 +74,8 @@ Chạy `adb shell am instrument -w -r com.socialpilot.app.test/androidx.test.run
 Cùng bốn ca lỗi: `SampleRepositoryInstrumentedTest.oldCheckpointCannotHideNewOrphanedJob`, `enqueueFailureKeepsPreviousCheckpointAndAllowsRetry`; và hai ca MainActivityConnection `openConfirmationCannotAcknowledgeAfterSessionChanges`, `cancelDisconnectLeavesBothChannelsAndConfirmDisconnectKeepsFacebook`. Hai lỗi SampleRepository chỉ xuất hiện khi cùng process sau nhóm WorkManager; chạy cô lập trên code mới **3/3 PASS**. Hai lỗi UI cùng `NoSuchMethodException: InputManager.getInstance` trên API37/Espresso hiện khóa. Ba skip: Worker two-phase thiếu tham số, hai ca UI gated có sẵn. Không sửa/xóa/bỏ qua test để báo xanh; **full suite không xanh**.
 
 Log `.reviews/sp045-full-device-suite.txt`, `sp045-full-device-baseline.txt`, `sp045-sample-isolated.txt`; baseline build `sp045-baseline-device-build.log`.
+
+Full suite sau sửa harness chạy lại trên `36dfa5e`: `sp045-full-device-final.txt`; giữ kết luận đối chứng ở bảng trên, không dùng lượt fail do thứ tự test để nhận là regression runtime.
 
 ## Validators và diff
 
