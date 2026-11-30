@@ -51,9 +51,9 @@ try {
         'test', 'bootJar', '--console=plain')
 
     $outputRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'dist'))
-    $folder = 'sp058-' + $revision.Substring(0, 7) + '-'
-        + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-'
-        + [Guid]::NewGuid().ToString('N').Substring(0, 6)
+    $folder = 'sp058-{0}-{1}-{2}' -f $revision.Substring(0, 7),
+        [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ'),
+        [Guid]::NewGuid().ToString('N').Substring(0, 6)
     $output = [IO.Path]::GetFullPath((Join-Path $outputRoot $folder))
     if (-not $output.StartsWith($outputRoot + [IO.Path]::DirectorySeparatorChar,
             [StringComparison]::OrdinalIgnoreCase)) {
