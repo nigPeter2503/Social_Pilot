@@ -57,3 +57,11 @@ Chạy Gradle Wrapper offline từ `android/` với JDK 21.
 ```
 
 Build hai APK thành công, 288/288 ca JVM đạt, lint 0 lỗi và 6 cảnh báo. Trên AVD `sp024_api36`, báo cáo XML ghi 65/67 ca đạt, 2 ca điều kiện UI bỏ qua như trên và 0 lỗi. API ảnh thật và thao tác gắn ảnh vào editor production chưa được kiểm trong lượt này. [Hợp đồng ảnh](../../ai-channel-images-contract.md#2-luồng-imageservice)
+
+### Lỗi đọc revision khi xử lý ảnh
+
+Tại `2a26fc3`, hai ca hồi quy mới tái hiện ngoại lệ thoát worker trước callback. Bản sửa `28ed681` trả đúng một callback `FAILED` với mã `REVISION_CHECK_FAILED` khi lookup lỗi trước dispatch hoặc trước khi lưu file. Ca thứ ba kiểm điểm chốt giao ảnh sau khi lưu. Cả ba ca bàn giao 0 ảnh và để lại 0 file. Lỗi trước dispatch không gọi provider hoặc giữ ngân sách. Lỗi sau dispatch giữ request ID, kết quả và số tiền đã quyết toán đúng một lần. [Review #108](https://github.com/nigPeter2503/Social_Pilot/pull/108#discussion_r4732940950)
+
+Kiểm ngày 30/11/2026 trên mã `337577c` sau khi ghép `main` `2c52ee0` (SP-045). Dùng Gradle Wrapper offline với JDK 21. Android `:app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest` đạt, 425 ca JVM và lint 0 lỗi, 6 cảnh báo. Backend `test bootJar` đạt 51 ca. `git diff --check` đạt.
+
+Trên `sp024_api36`, `:app:connectedDebugAndroidTest` chạy 72 ca, 67 đạt, 3 bỏ qua theo điều kiện và 2 lỗi `SampleRepositoryInstrumentedTest`. Lỗi `oldCheckpointCannotHideNewOrphanedJob` và `enqueueFailureKeepsPreviousCheckpointAndAllowsRetry` tái hiện trên APK chỉ có `main` `2c52ee0` khi `MetricWorkDeviceTest` chạy trước trong cùng tiến trình. `SampleRepositoryInstrumentedTest` chạy riêng trên baseline đạt 3/3. Trên `337577c`, chạy qua `adb shell am instrument` với `-e notClass com.socialpilot.app.core.MetricWorkDeviceTest`, rồi chạy lớp này riêng bằng `-e class`, cho 0 lỗi ở cả hai tiến trình. Hai ca UI yêu cầu package QA và ca metric yêu cầu hai pha restart vẫn được bỏ qua trong các lượt này.
