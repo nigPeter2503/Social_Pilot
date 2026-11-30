@@ -32,6 +32,44 @@ import static com.socialpilot.app.data.remote.social.DeviceMetricFixture.SCOPE;
 public class MetricWorkDeviceTest {
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
 
+    @Test public void dailyDispatchReusesDurableIdentityAndNextSlotCreatesFreshCollection() throws Exception {
+        java.util.concurrent.atomic.AtomicLong time = new java.util.concurrent.atomic.AtomicLong(System.currentTimeMillis());
+        DeviceMetricFixture fixture = new DeviceMetricFixture(time::get);
+        WorkManagerTestInitHelper.initializeTestWorkManager(context, new Configuration.Builder()
+                .setWorkerFactory(factory(fixture.coordinator)).setExecutor(new SynchronousExecutor()).build());
+        MetricCollectionWork work = new MetricCollectionWork(context, fixture.coordinator, time::get);
+        String tag = "sp045/7/" + SCOPE.channelId();
+        try {
+            work.forgetDaily(SCOPE.channelId(), 7);
+            WorkManager manager = WorkManager.getInstance(context);
+            work.scheduleDailyFollower(SCOPE, "v27.0").getResult().get(10, TimeUnit.SECONDS);
+            work.scheduleDailyFollower(SCOPE, "v27.0").getResult().get(10, TimeUnit.SECONDS);
+            assertEquals(1, manager.getWorkInfosForUniqueWork("daily/" + tag).get().size());
+            UUID periodicId = manager.getWorkInfosForUniqueWork("daily/" + tag).get().get(0).getId();
+            MetricJob template = MetricJob.fresh(time.get(), SCOPE, "v27.0", true, Collections.emptyList());
+            long anchor = time.get();
+            work.dispatchDaily(template, anchor);
+            new MetricCollectionWork(context, fixture.coordinator, time::get).dispatchDaily(template, anchor);
+            assertEquals(2, manager.getWorkInfosByTag(tag).get().size());
+            time.addAndGet(TimeUnit.DAYS.toMillis(1));
+            work.dispatchDaily(template, anchor);
+            assertEquals(3, manager.getWorkInfosByTag(tag).get().size());
+            TestDriver driver = WorkManagerTestInitHelper.getTestDriver(context);
+            for (WorkInfo info : manager.getWorkInfosForUniqueWork(tag).get()) {
+                assertNotEquals(periodicId, info.getId());
+                driver.setAllConstraintsMet(info.getId());
+                finished(manager, info.getId());
+            }
+            assertEquals(2, fixture.calls);
+            assertEquals(2, fixture.dao.read(SCOPE, FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).snapshots().size());
+            work.cancel(SCOPE.channelId(), 7).getResult().get(10, TimeUnit.SECONDS);
+            assertEquals(WorkInfo.State.CANCELLED, manager.getWorkInfoById(periodicId).get().getState());
+        } finally {
+            work.forgetDaily(SCOPE.channelId(), 7);
+            WorkManagerTestInitHelper.closeWorkDatabase();
+        }
+    }
+
     private static WorkerFactory factory(MetricCollectionCoordinator coordinator) {
         return new WorkerFactory() {
             @Override public ListenableWorker createWorker(Context app, String name, WorkerParameters params) {

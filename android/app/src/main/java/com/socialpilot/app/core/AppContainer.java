@@ -21,6 +21,9 @@ import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
+import com.socialpilot.app.data.remote.social.FollowerResult;
+import com.socialpilot.app.data.repository.metrics.ChannelMetricProvider;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.BriefRepository;
@@ -52,6 +55,8 @@ public final class AppContainer {
     public final DraftRepository drafts;
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
+    /** Unavailable until the shared database registers the assigned Snapshot schema slot. */
+    public final RoomSnapshotDao snapshots;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
@@ -83,8 +88,8 @@ public final class AppContainer {
                         AppDatabase.MIGRATION_3_4).build();
         drafts = new DraftRepository(database.drafts(), io);
         briefs = new BriefRepository(database.briefs(), io);
-        // Wire the production coordinator once the Channel and Snapshot Room ports are available.
-        metrics = new MetricCollectionWork(app, collector, System::currentTimeMillis);
+        snapshots = database instanceof RoomSnapshotDao.Schema
+                ? new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE) : null;
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
                 .addMigrations(PrototypeDatabase.MIGRATION_1_2,
                         PrototypeDatabase.MIGRATION_2_3,
@@ -136,7 +141,15 @@ public final class AppContainer {
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }
+            retireMetrics(scope);
         });
+        MetricCollectionCoordinator metricCollector = collector;
+        if (metricCollector == null && snapshots != null) {
+            ChannelMetricProvider provider = new ChannelMetricProvider(channels);
+            metricCollector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
+                    provider, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, provider::afterCommit);
+        }
+        metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
                 com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
@@ -144,6 +157,19 @@ public final class AppContainer {
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
+    }
+
+    private void retireMetrics(com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope scope) {
+        try {
+            metrics.cancel(scope.channelId, scope.connectionRevision).getResult().get(20, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("metric cancellation interrupted", interrupted);
+        } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException failed) {
+            throw new IllegalStateException("metric cancellation pending", failed);
+        }
+        metrics.forgetDaily(scope.channelId, scope.connectionRevision);
+        if (snapshots != null) snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision);
     }
 
     private static ModelRegistry loadRegistry(Context context) {
