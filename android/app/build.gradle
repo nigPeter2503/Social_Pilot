@@ -44,6 +44,7 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     androidTestImplementation 'androidx.room:room-testing:2.8.5'
+    androidTestAnnotationProcessor 'androidx.room:room-compiler:2.8.5'
     debugImplementation platform('org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1')
     androidTestImplementation 'androidx.work:work-testing:2.10.1'
 }
