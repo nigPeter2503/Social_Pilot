@@ -33,6 +33,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private ContentVersionEntity current;
     private boolean busy;
     private int errorStatus;
+    private boolean loaded;
+    private boolean userEdited;
+    private boolean applyingLoadedText;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -41,11 +44,13 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         container = ((SocialPilotApplication) getApplication()).container();
         briefId = getIntent().getStringExtra(BRIEF_ID);
         channelId = getIntent().getStringExtra(CHANNEL_ID);
-        restoredDraft = state == null ? null : state.getString("unsavedText");
+        restoredDraft = state != null && state.containsKey("unsavedText")
+                ? state.getString("unsavedText") : null;
         if (briefId == null || channelId == null) { finish(); return; }
         binding.editorText.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (loaded && !applyingLoadedText) userEdited = true;
                 renderPreview();
             }
             @Override public void afterTextChanged(Editable s) { }
@@ -57,13 +62,17 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
-        out.putString("unsavedText", binding.editorText.getText() == null
-                ? "" : binding.editorText.getText().toString());
+        if (loaded && userEdited) {
+            out.putString("unsavedText", binding.editorText.getText() == null
+                    ? "" : binding.editorText.getText().toString());
+        }
         super.onSaveInstanceState(out);
     }
 
     private void load() {
         busy = true;
+        loaded = false;
+        userEdited = false;
         errorStatus = 0;
         renderPreview();
         container.io.execute(() -> {
@@ -86,10 +95,15 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     current = foundVersion;
                     binding.editorTitle.setText(getString(R.string.editor_title_for,
                             foundBrief.topic, foundTarget.platform));
-                    String text = restoredDraft != null ? restoredDraft
+                    boolean hasUnsavedDraft = restoredDraft != null;
+                    String text = hasUnsavedDraft ? restoredDraft
                             : foundVersion == null ? "" : foundVersion.text;
                     restoredDraft = null;
+                    applyingLoadedText = true;
                     binding.editorText.setText(text);
+                    applyingLoadedText = false;
+                    loaded = true;
+                    userEdited = hasUnsavedDraft;
                     busy = false;
                     renderPreview();
                 });
@@ -146,7 +160,6 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                         expectedId, briefRevision);
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
-                    restoredDraft = text;
                     load();
                 });
             } catch (RuntimeException error) {

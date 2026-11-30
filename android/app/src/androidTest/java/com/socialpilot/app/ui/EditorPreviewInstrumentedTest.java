@@ -21,11 +21,66 @@ import com.socialpilot.app.data.local.BriefEntity;
 import com.socialpilot.app.data.local.BriefTargetEntity;
 import java.util.Collections;
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class EditorPreviewInstrumentedTest {
+    @Test public void rotationBeforeFirstRoomReadShowsPersistedVersion() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
+        String briefId = UUID.randomUUID().toString();
+        String channelId = UUID.randomUUID().toString();
+        long now = System.currentTimeMillis();
+        app.container().database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal",
+                "Audience", "Tone", "vi", now, now), Collections.emptyList(),
+                Collections.singletonList(new BriefTargetEntity(briefId, channelId, "FACEBOOK")));
+        app.container().database.editor().saveVersion(
+                new com.socialpilot.app.domain.editor.ContentVersion(UUID.randomUUID().toString(),
+                        briefId, channelId, null, "Persisted text", null, now), null, now);
+        CountDownLatch started = new CountDownLatch(4);
+        CountDownLatch release = new CountDownLatch(1);
+        List<Future<?>> blockers = new ArrayList<>();
+        try {
+            for (int i = 0; i < 4; i++) {
+                blockers.add(app.container().io.submit(() -> {
+                    started.countDown();
+                    try { release.await(10, TimeUnit.SECONDS); }
+                    catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+                }));
+            }
+            assertTrue(started.await(5, TimeUnit.SECONDS));
+            Intent intent = new Intent(context, EditorPreviewActivity.class)
+                    .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
+                    .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
+            try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
+                activity.onActivity(screen -> {
+                    assertFalse(screen.findViewById(R.id.editorText).isEnabled());
+                    assertEquals("", ((EditText) screen.findViewById(R.id.editorText))
+                            .getText().toString());
+                });
+                activity.recreate();
+                release.countDown();
+                await(activity, true);
+                activity.onActivity(screen -> {
+                    assertEquals("Persisted text", ((EditText) screen.findViewById(R.id.editorText))
+                            .getText().toString());
+                    assertFalse(screen.findViewById(R.id.saveVersion).isEnabled());
+                });
+            }
+        } finally {
+            release.countDown();
+            for (Future<?> blocker : blockers) blocker.get(10, TimeUnit.SECONDS);
+            app.container().database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
+        }
+    }
+
     @Test public void textEditInvalidatesCurrentApprovalAndKeepsHistory() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
