@@ -19,6 +19,8 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public final class DashboardInstrumentedTest {
     @Test public void fixtureIsLabelledAndMissingMetricSurvivesRecreation() {
+        TimeZone originalZone = TimeZone.getDefault();
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
         try (ActivityScenario<DashboardActivity> activity =
                      ActivityScenario.launch(DashboardActivity.class)) {
             activity.onActivity(screen -> {
@@ -50,6 +52,8 @@ public final class DashboardInstrumentedTest {
                 assertEquals(DashboardViewModel.ENGAGEMENT,
                         ((Spinner) screen.findViewById(R.id.metricSelector)).getSelectedItemPosition());
             });
+        } finally {
+            TimeZone.setDefault(originalZone);
         }
     }
 
@@ -57,9 +61,10 @@ public final class DashboardInstrumentedTest {
         try {
             SimpleDateFormat input = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
             input.setTimeZone(TimeZone.getTimeZone("UTC"));
-            return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT,
-                    screen.getResources().getConfiguration().locale)
-                    .format(input.parse("2026-11-08T17:00:00Z"));
+            DateFormat output = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT,
+                    screen.getResources().getConfiguration().locale);
+            output.setTimeZone(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+            return output.format(input.parse("2026-11-08T17:00:00Z"));
         } catch (java.text.ParseException error) {
             throw new AssertionError(error);
         }

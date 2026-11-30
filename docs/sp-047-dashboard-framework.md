@@ -7,3 +7,5 @@ Màn hình có nhãn fixture rõ ràng và trạng thái online/offline; không 
 Kiểm thử: build/JVM/lint và instrumentation trên API 23/36 được ghi tại PR. Chưa đối chiếu số liệu API thật.
 
 Ngày 26/11/2026: đồng bộ SP-051/SP-035/SP-022; giữ cả DashboardActivity, PrototypeActivity và AI Keys trong manifest. Android assemble/unit/lint và APK test đạt; 1/1 ca dashboard trên AVD API 36 đạt. Dashboard vẫn dùng fixture MO_PHONG, chưa có số liệu production.
+
+Ngày 30/11/2026: sửa formatter dùng `Asia/Ho_Chi_Minh` cố định cho detail và timeline theo quy ước trên. Ca `DashboardInstrumentedTest` đặt múi giờ mặc định của tiến trình là UTC trước khi mở màn và đối chiếu mốc `2026-11-08T17:00:00Z` với giờ Việt Nam; 1/1 đạt trên AVD API 36. `assembleDebug`, `testDebugUnitTest`, `lintDebug`, `assembleDebugAndroidTest` đều đạt. Chưa thử trên thiết bị vật lý hoặc với dữ liệu analytics thật.

@@ -141,8 +141,10 @@ public final class DashboardActivity extends AppCompatActivity {
         try {
             Date observed = input.parse(value);
             Locale locale = getResources().getConfiguration().locale;
-            return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
-                    .format(observed);
+            DateFormat output = DateFormat.getDateTimeInstance(
+                    DateFormat.SHORT, DateFormat.SHORT, locale);
+            output.setTimeZone(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+            return output.format(observed);
         } catch (ParseException error) {
             return value;
         }
