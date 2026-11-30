@@ -80,6 +80,8 @@
         android:layout_marginTop="24dp" android:text="@string/drafts" android:textSize="20sp" android:textStyle="bold" />
     <TextView android:id="@+id/draftList" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:text="@string/empty" android:textSize="16sp" />
+    <LinearLayout android:id="@+id/briefEditorList" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="20dp" android:text="@string/legacy_drafts" android:textStyle="bold" />
     <TextView android:id="@+id/legacyDraftList" android:layout_width="match_parent"

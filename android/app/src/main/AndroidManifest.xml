@@ -11,6 +11,8 @@
       <meta-data android:name="autoStoreLocales" android:value="true" />
     </service>
     <activity android:name=".ui.PrototypeActivity" android:exported="false" />
+    <activity android:name=".ui.EditorPreviewActivity" android:exported="false"
+        android:label="@string/editor_title" />
     <activity android:name=".ui.MainActivity" android:exported="true" android:launchMode="singleTop">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
