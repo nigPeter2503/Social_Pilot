@@ -55,11 +55,14 @@ public class MetricWorkDeviceTest {
             work.dispatchDaily(template, anchor);
             assertEquals(3, manager.getWorkInfosByTag(tag).get().size());
             TestDriver driver = WorkManagerTestInitHelper.getTestDriver(context);
-            for (WorkInfo info : manager.getWorkInfosForUniqueWork(tag).get()) {
+            java.util.List<WorkInfo> collections = manager.getWorkInfosForUniqueWork(tag).get();
+            // WorkManager does not promise chain order here. Open every constraint before awaiting
+            // any terminal state, otherwise a BLOCKED successor can hide its still-constrained parent.
+            for (WorkInfo info : collections) {
                 assertNotEquals(periodicId, info.getId());
                 driver.setAllConstraintsMet(info.getId());
-                finished(manager, info.getId());
             }
+            for (WorkInfo info : collections) finished(manager, info.getId());
             assertEquals(2, fixture.calls);
             assertEquals(2, fixture.dao.read(SCOPE, FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).snapshots().size());
             work.cancel(SCOPE.channelId(), 7).getResult().get(10, TimeUnit.SECONDS);
