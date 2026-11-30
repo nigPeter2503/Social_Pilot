@@ -11,6 +11,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.view.View;
 import android.widget.EditText;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -26,11 +28,54 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.io.ByteArrayOutputStream;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class EditorPreviewInstrumentedTest {
+    @Test public void privateImagePreviewBlocksApprovalWhenFileDisappears() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
+        String briefId = UUID.randomUUID().toString();
+        String channelId = UUID.randomUUID().toString();
+        long now = System.currentTimeMillis();
+        Bitmap sample = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888);
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        assertTrue(sample.compress(Bitmap.CompressFormat.PNG, 100, png));
+        sample.recycle();
+        String imageRef = app.container().imageStore.save(png.toByteArray()).ref;
+        app.container().database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal",
+                "Audience", "Tone", "vi", now, now), Collections.emptyList(),
+                Collections.singletonList(new BriefTargetEntity(briefId, channelId, "FACEBOOK")));
+        app.container().database.editor().saveVersion(
+                new com.socialpilot.app.domain.editor.ContentVersion(UUID.randomUUID().toString(),
+                        briefId, channelId, null, "Image caption", imageRef, now), null, now);
+        Intent intent = new Intent(context, EditorPreviewActivity.class)
+                .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
+                .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
+        try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
+            await(activity, true);
+            activity.onActivity(screen -> {
+                assertEquals(View.VISIBLE, screen.findViewById(R.id.editorImage).getVisibility());
+                assertEquals(View.GONE, screen.findViewById(R.id.editorImageStatus).getVisibility());
+                assertTrue(screen.findViewById(R.id.approveVersion).isEnabled());
+            });
+            assertTrue(app.container().imageStore.delete(imageRef));
+            activity.recreate();
+            await(activity, true);
+            activity.onActivity(screen -> {
+                assertEquals(View.GONE, screen.findViewById(R.id.editorImage).getVisibility());
+                assertEquals(View.VISIBLE, screen.findViewById(R.id.editorImageStatus).getVisibility());
+                assertFalse(screen.findViewById(R.id.approveVersion).isEnabled());
+            });
+        } finally {
+            app.container().imageStore.delete(imageRef);
+            app.container().database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
+        }
+    }
+
     @Test public void rotationBeforeFirstRoomReadShowsPersistedVersion() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();

@@ -197,6 +197,8 @@
   <string name="editor_count_initial">0 ký tự</string>
   <string name="editor_preview_title">Xem trước nội dung</string>
   <string name="editor_preview_empty">Chưa có nội dung.</string>
+  <string name="editor_image_preview">Ảnh của phiên bản hiện tại</string>
+  <string name="editor_image_missing">Ảnh của phiên bản không còn trên thiết bị; chưa thể duyệt.</string>
   <string name="editor_loading">Đang đọc phiên bản…</string>
   <string name="editor_target_missing">Không tìm thấy brief hoặc kênh đã chọn.</string>
   <string name="editor_load_error">Không đọc được phiên bản. Hãy mở lại màn này.</string>
