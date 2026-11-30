@@ -65,8 +65,8 @@
   <string name="channels_error_cached">Refresh failed. Showing previously loaded information.</string>
   <string name="channels_offline_cached">You’re offline. Showing saved channel information.</string>
   <string name="channels_offline_empty">You’re offline and there is no saved channel information.</string>
-  <string name="channels_open_facebook">Open Facebook connection settings</string>
-  <string name="channels_open_instagram">Open Instagram connection settings</string>
+  <string name="channels_open_facebook">Open Facebook connection</string>
+  <string name="channels_open_instagram">Open Instagram connection</string>
   <string name="channels_facebook_page">Facebook · Page</string>
   <string name="channels_instagram_professional">Instagram · Professional account</string>
   <string name="channels_other_account">Other account type</string>

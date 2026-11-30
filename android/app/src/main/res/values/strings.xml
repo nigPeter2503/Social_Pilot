@@ -64,8 +64,8 @@
   <string name="channels_error_cached">Không tải lại được. Đang hiển thị thông tin đã đọc trước đó.</string>
   <string name="channels_offline_cached">Đang ngoại tuyến. Đang hiển thị thông tin kênh đã lưu.</string>
   <string name="channels_offline_empty">Đang ngoại tuyến và chưa có thông tin kênh đã lưu.</string>
-  <string name="channels_open_facebook">Mở mục kết nối Facebook</string>
-  <string name="channels_open_instagram">Mở mục kết nối Instagram</string>
+  <string name="channels_open_facebook">Mở kết nối Facebook</string>
+  <string name="channels_open_instagram">Mở kết nối Instagram</string>
   <string name="channels_facebook_page">Facebook · Trang</string>
   <string name="channels_instagram_professional">Instagram · Tài khoản chuyên nghiệp</string>
   <string name="channels_other_account">Loại tài khoản khác</string>

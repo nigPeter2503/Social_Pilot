@@ -1,20 +1,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical">
   <View android:layout_width="match_parent" android:layout_height="1dp"
-      android:background="@color/typegallery_rule" android:importantForAccessibility="no" />
+      android:background="@color/channel_ui_border" android:importantForAccessibility="no" />
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
       android:orientation="vertical" android:minHeight="48dp"
-      android:paddingTop="@dimen/typegallery_space_small" android:paddingBottom="@dimen/typegallery_space_small">
-    <TextView android:id="@+id/capability_operation" style="@style/Widget.TypeGallery.Body"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        app:fontFamily="@font/manrope_medium" android:fontFamily="@font/manrope_medium" />
-    <TextView android:id="@+id/capability_status" style="@style/Widget.TypeGallery.Body"
+      android:paddingTop="@dimen/channel_ui_space_small" android:paddingBottom="@dimen/channel_ui_space_small">
+    <TextView android:id="@+id/capability_operation" style="@style/Widget.Channels.Label"
         android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/capability_reason" style="@style/Widget.TypeGallery.Caption"
+    <TextView android:id="@+id/capability_status" style="@style/Widget.Channels.Body"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/capability_reason" style="@style/Widget.Channels.Caption"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
-    <TextView android:id="@+id/capability_verified" style="@style/Widget.TypeGallery.Caption"
+    <TextView android:id="@+id/capability_verified" style="@style/Widget.Channels.Caption"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
   </LinearLayout>
 </LinearLayout>

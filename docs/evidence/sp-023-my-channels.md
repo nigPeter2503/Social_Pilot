@@ -65,6 +65,15 @@ Bố cục theo ảnh tham chiếu có thanh tiêu đề tối, thẻ tổng qua
 | Kiểm lại bản bo góc trên cùng thiết bị | Đạt 6/6 ca gồm 5 ca điều hướng và 1 ca giao diện với hai kênh Room giả lập. Đối chiếu góc bo, bộ lọc, thao tác mở/ẩn quyền và giữ bộ lọc cùng thẻ đang mở qua tái tạo Activity. [Tổng quan · EN](sp-023/sp-023-typegallery-facebook.png) · [Chi tiết Instagram · VI](sp-023/sp-023-typegallery-instagram.png). |
 | Quyền và reconnect với Meta thật | Chưa kiểm chứng trên bản cập nhật này. |
 
+## Bản thử giao diện sáng ngày 30/11/2026
+
+Bản thử đồng bộ với `main` tại `2c52ee0`. Màn hình dùng theme Android riêng, nền trắng, chữ sans-serif, thẻ nền xám nhẹ, xanh lam cho thao tác chính và góc bo nhỏ. Dữ liệu Room, bộ lọc, trạng thái offline và chi tiết quyền đi qua luồng SP-023 hiện có. Nhóm tiếp tục chốt bộ thiết kế dùng chung ở SP-068. [SP-068](https://github.com/nigPeter2503/Social_Pilot/issues/110) · [Ảnh phương án TypeGallery](sp-023/sp-023-typegallery-facebook.png)
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `.\\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest` | Đạt. 418 unit test, 0 lỗi lint và 6 cảnh báo. |
+| 5 ca điều hướng và 1 ca giao diện | Đạt 6/6 trên Samsung Android 16/API 36, package QA riêng. Ca giao diện dùng hai kênh Room giả lập và kiểm lọc, mở quyền, tái tạo Activity. [Tổng quan EN](sp-023/sp-023-light-overview-en.png) · [Chi tiết VI](sp-023/sp-023-light-detail-vi.png) |
+
 ## Bàn giao còn mở
 
 | Phần còn mở | Điều kiện tiếp tục |

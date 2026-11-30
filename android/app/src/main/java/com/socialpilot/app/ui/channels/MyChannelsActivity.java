@@ -131,13 +131,16 @@ public final class MyChannelsActivity extends AppCompatActivity {
             case DISCONNECTED -> R.string.channels_disconnected;
         });
         item.channelStatus.setTextColor(getColor(switch (channel.status) {
-            case CONNECTED -> R.color.typegallery_paper;
-            case REAUTH_REQUIRED -> R.color.typegallery_warning;
-            case DISCONNECTED -> R.color.typegallery_ink;
+            case CONNECTED -> R.color.channel_ui_success;
+            case REAUTH_REQUIRED -> R.color.channel_ui_warning;
+            case DISCONNECTED -> R.color.channel_ui_text;
         }));
         item.channelStatus.setBackgroundTintList(ColorStateList.valueOf(
-                getColor(channel.status == ConnectionStatus.CONNECTED
-                        ? R.color.typegallery_ink : R.color.typegallery_muted_surface)));
+                getColor(switch (channel.status) {
+                    case CONNECTED -> R.color.channel_ui_success_surface;
+                    case REAUTH_REQUIRED -> R.color.channel_ui_warning_surface;
+                    case DISCONNECTED -> R.color.channel_ui_raised;
+                })));
         boolean connectionNeeded = channel.status != ConnectionStatus.CONNECTED;
         item.channelCachedNotice.setVisibility(!online || connectionNeeded ? View.VISIBLE : View.GONE);
         boolean permissionRequired = false;
@@ -185,9 +188,9 @@ public final class MyChannelsActivity extends AppCompatActivity {
             case UNVERIFIED -> R.string.channels_unverified;
         });
         row.capabilityStatus.setTextColor(getColor(switch (availability) {
-            case AVAILABLE -> R.color.typegallery_success;
-            case PERMISSION_REQUIRED -> R.color.typegallery_warning;
-            case UNSUPPORTED, UNVERIFIED -> R.color.typegallery_ink;
+            case AVAILABLE -> R.color.channel_ui_success;
+            case PERMISSION_REQUIRED -> R.color.channel_ui_warning;
+            case UNSUPPORTED, UNVERIFIED -> R.color.channel_ui_text;
         }));
         int reason = capability == null ? R.string.channels_mention_pending : reasonLabel(capability);
         if (reason != 0) {
