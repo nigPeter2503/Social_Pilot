@@ -182,6 +182,11 @@ public final class MainActivity extends AppCompatActivity {
                             .append(source.value);
                 }
                 if (!item.targets.isEmpty()) {
+                    MaterialButton run = new MaterialButton(this);
+                    run.setText(getString(R.string.agent_open_for, brief.topic));
+                    run.setOnClickListener(view -> startActivity(new Intent(this, AgentRunActivity.class)
+                            .putExtra(AgentRunActivity.BRIEF_ID, brief.briefId)));
+                    binding.briefEditorList.addView(run);
                     text.append("\n").append(getString(R.string.targets_title)).append(": ");
                     for (int index = 0; index < item.targets.size(); index++) {
                         if (index > 0) text.append(", ");

@@ -96,7 +96,7 @@ Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log 
 | Restore không gửi, không reserve; retry dùng requestId mới, giữ outline | PASS (unit, fake provider qua gateway thật) | `ChannelPipelineTest.restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest` |
 | Store Room: ghi/đọc/guard trong transaction | NOT_RUN | Chưa có store Room |
 | Process death thật (`am kill` khi đang stream) rồi mở lại app | NOT_RUN | Chưa nối store/UI |
-| Xoay màn hình giữa stream giữ session | NOT_RUN | Chưa có UI pipeline |
+| Tạo lại Activity khi hai nhánh còn chờ xử lý giữ cùng session | PASS (emulator, fixture) | `AgentRunLifecycleDeviceTest` kiểm tra cùng ViewModel, sessionId và số tác vụ đã xếp hàng, rồi hủy và thử lại riêng Facebook. Xoay khi provider thật đang stream còn NOT_RUN. |
 | Ledger `UNCERTAIN` khớp stage `INTERRUPTED` cùng requestId sau restart | NOT_RUN | Chưa nối hai luồng khởi động |
 | Retry độc lập từng kênh sau restore với hai kênh | NOT_RUN ở production | Unit chỉ phủ một kênh sau restore; hai kênh độc lập đã phủ ở SP-031 khi không restore |
 | Ngắt kênh thật (SP-022) gọi `forgetChannel` | NOT_RUN | SP-022 chưa merge |
@@ -105,4 +105,10 @@ Không dùng evidence prototype SP-017 thay cho các ca NOT_RUN.
 
 ## 9. Ngoài phạm vi 2h (10h còn lại của #35)
 
-Store Room và migration; nối khởi động (đọc `all()`, restore, hiển thị trạng thái gián đoạn); ViewModel giữ session qua xoay màn hình; nối ngắt kênh; ca process death thật trên emulator; tích hợp coordinator SP-014 khi merge (snapshot giữ nguyên dạng). Không dựng lại coordinator SP-014 hay demo Room SP-017.
+Store Room và migration, khôi phục lúc khởi động, ca process death thật và kiểm thử xuyên đủ sáu bước vẫn thuộc phần tiếp theo của #35. Runtime hiện tại dùng kiểm tra revision hiện có khi hiển thị và khi thao tác từng nhánh.
+
+## 10. Giữ phiên khi tạo lại Activity
+
+Màn hình chạy AI mở từ brief đã có target. Người dùng nhấn bắt đầu để tải brief và kiểm tra revision của kết nối. ViewModel gọi pipeline một lần cho mỗi lượt mở màn hình, hiển thị snapshot theo revision và chuyển nút hủy/thử lại đến đúng channelId. Hệ thống giải phóng ViewModel khi rời màn hình sẽ hủy các nhánh còn chạy. Sau khi tiến trình bị dừng, phiên mới chờ thao tác bắt đầu.
+
+Ngày 30/11/2026, Đạt chạy trên Windows 11 build 26200, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và compile SDK 36, trên bản thay đổi SP-033 từ `5fec758`. `assembleDebug`, `testDebugUnitTest` (533 ca), `lintDebug` và `assembleDebugAndroidTest` đạt. `AgentRunLifecycleDeviceTest` đạt 1/1 trên emulator API 37 x86_64. Fixture dùng pipeline thật với hàng đợi kiểm soát và gateway khóa dispatch, vì vậy phép thử không phát sinh gọi provider hoặc chi phí. Room, process death và đóng gói sang editor là các phép thử còn lại.

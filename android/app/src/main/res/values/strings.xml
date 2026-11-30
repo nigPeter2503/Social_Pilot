@@ -217,4 +217,21 @@
     <string name="instagram_prior_version_blocked">Phiên bản này đã được gửi trước đó. Hãy kiểm tra bài trên Instagram.</string>
     <string name="channel_cleanup_pending">Kênh đã ngắt. Ứng dụng sẽ thử dọn phần dữ liệu còn lại khi mở lại.</string>
     <string name="channel_disconnect_failed">Chưa thể ngắt kết nối kênh. Hãy kiểm tra kết nối đã chọn và thử lại.</string>
+    <string name="agent_title">Chạy AI theo kênh</string>
+    <string name="agent_start">Bắt đầu tạo nội dung</string>
+    <string name="agent_loading">Đang kiểm tra bản brief và kết nối…</string>
+    <string name="agent_invalid_input">Kiểm tra lại brief và kết nối của các kênh đã chọn trước khi thử lại.</string>
+    <string name="agent_ready">Tạo nội dung nháp cho các kênh đã chọn trong brief.</string>
+    <string name="agent_no_active_channels">Không còn kênh nào trong lượt chạy này.</string>
+    <string name="agent_facebook">Facebook</string>
+    <string name="agent_instagram">Instagram</string>
+    <string name="agent_cancel">Hủy kênh này</string>
+    <string name="agent_retry">Thử lại kênh này</string>
+    <string name="agent_running">Đang tạo nội dung</string>
+    <string name="agent_cancelled">Đã hủy</string>
+    <string name="agent_interrupted">Bị gián đoạn</string>
+    <string name="agent_failed">Tạo nội dung thất bại</string>
+    <string name="agent_finished">Đã tạo nội dung nháp</string>
+    <string name="agent_stage_status">%1$s · %2$s</string>
+    <string name="agent_open_for">Chạy AI cho %1$s</string>
 </resources>
