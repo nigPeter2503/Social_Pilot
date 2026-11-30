@@ -26,3 +26,24 @@ Chạy lại riêng test trên bằng `am instrument`, rồi lấy file bằng `
 Kiểm bằng mắt: dấu tiếng Việt hiển thị đúng, chữ không tràn lề, màu và tỉ lệ khác nhau giữa hai kênh.
 
 Chưa chạy: API ảnh thật (NOT_RUN, chưa có model/size/giá theo ảnh được xác minh và chưa được cấp quyền thử); API 23.
+
+## Đối chiếu lại trên main ngày 01/12/2026
+
+Nguyễn Đức Đạt chạy tại [`5fec758`](https://github.com/nigPeter2503/Social_Pilot/commit/5fec7587b6e5687eab4673004d30a92fd18e224f), sau khi phần ảnh đã vào [#107](https://github.com/nigPeter2503/Social_Pilot/pull/107) và cơ chế ngắt theo revision đã vào [#108](https://github.com/nigPeter2503/Social_Pilot/pull/108). Môi trường Windows 11 build 26200, JDK 21.0.10, Gradle 8.13, AGP 8.13.2, compile SDK 36, emulator API 37 x86_64.
+
+| Phép thử | Kết quả trên revision này |
+|---|---|
+| `ImageServiceTest` và `BudgetLedgerTest` | 46/46 unit tests. Template không reserve, fixture GENERATED reserve/settle theo ảnh và giữ requestId. Hủy hoặc ngắt kênh sau dispatch vẫn giữ quyết toán hoặc khoản chưa rõ, dọn file thuộc job đó. |
+| `TemplateRendererDeviceTest` | 2/2 trên emulator. Canvas render và decode hai ảnh PNG đúng kích thước template và màu từng kênh. Đường fallback qua service lưu ref trong thư mục riêng. |
+| `ChannelRepositoryDeviceTest` | 20/20 trên cùng emulator. Ca `imageDeliveryRejectsRoomRevisionEvenWhenCleanupIsDeferred` kiểm bước chốt giao ảnh đọc trạng thái Room và từ chối revision đã ngắt. Sản phẩm của job cũ bị dọn. |
+
+Lệnh trong `android/`.
+
+```powershell
+.\gradlew.bat --offline :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest --tests '*ImageServiceTest' --tests '*BudgetLedgerTest'
+adb -s emulator-5564 install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s emulator-5564 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.ai.image.TemplateRendererDeviceTest,com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest' com.socialpilot.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Ảnh trên thiết bị là `TEMPLATE`, có `templateId` và `fallbackReason`, không có requestId của lượt sinh. Fixture `GENERATED` gắn requestId để đối soát với ledger. JPEG/PNG dùng để thử đăng trong ticket khác không xác nhận chuẩn sinh ảnh. Facebook 1080 × 1080 và Instagram 1080 × 1350 vẫn `PROVISIONAL`, `specVerified=false`. Thiện cần xác nhận chuẩn áp dụng cho editor trước nghiệm thu F2.B3. API ảnh thật, usage và giá thật giữ `NOT_RUN` đến khi có spec/model/giá đã xác minh, key/quota và quyền thử có giới hạn. [Hợp đồng ảnh](../ai-channel-images-contract.md) · [Brief Q1](../TaskBrief/W4-W5/tv2-dat-taskbrief.md#sp-032)
