@@ -172,4 +172,20 @@
   <string name="ai_budget_invalid">Số tiền không hợp lệ: nhập số dương, tối đa 6 chữ số thập phân.</string>
   <string name="ai_budget_daily_above_monthly">Hạn mức ngày không được lớn hơn hạn mức tháng.</string>
   <string name="ai_budget_save_error">Chưa lưu được hạn mức. Vui lòng thử lại.</string>
+  <string name="history_open">Lịch sử %1$s · %2$s</string>
+  <string name="history_title">Lịch sử phiên bản</string>
+  <string name="history_loading">Đang đọc lịch sử trên thiết bị…</string>
+  <string name="history_empty">Kênh này chưa có phiên bản nội dung.</string>
+  <string name="history_invalid">Không tìm thấy brief hoặc kênh này.</string>
+  <string name="history_current">Hiện hành</string>
+  <string name="history_approved">Đã duyệt</string>
+  <string name="history_old">Bản trước</string>
+  <string name="history_image_available">Ảnh còn trên thiết bị</string>
+  <string name="history_image_missing">Ảnh không còn trên thiết bị</string>
+  <string name="history_view_image">Xem ảnh</string>
+  <string name="history_restore">Khôi phục bản này</string>
+  <string name="history_restore_confirm">Khôi phục sẽ tạo một phiên bản mới từ bản đã chọn. Bản mới cần được duyệt lại.</string>
+  <string name="history_restored">Đã khôi phục thành phiên bản mới, chưa được duyệt.</string>
+  <string name="history_stale">Phiên bản hiện hành hoặc brief đã thay đổi. Tải lại lịch sử rồi thử lại.</string>
+  <string name="history_error">Không đọc được lịch sử. Vui lòng thử lại.</string>
 </resources>

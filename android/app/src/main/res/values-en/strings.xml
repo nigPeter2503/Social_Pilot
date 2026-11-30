@@ -172,4 +172,20 @@
   <string name="ai_budget_invalid">Invalid amount: enter a positive number with at most 6 decimals.</string>
   <string name="ai_budget_daily_above_monthly">The daily cap cannot be larger than the monthly cap.</string>
   <string name="ai_budget_save_error">Could not save the caps. Please try again.</string>
+  <string name="history_open">History %1$s · %2$s</string>
+  <string name="history_title">Version history</string>
+  <string name="history_loading">Reading local history…</string>
+  <string name="history_empty">This channel has no content versions yet.</string>
+  <string name="history_invalid">Brief or channel not found.</string>
+  <string name="history_current">Current</string>
+  <string name="history_approved">Approved</string>
+  <string name="history_old">Earlier version</string>
+  <string name="history_image_available">Image available on this device</string>
+  <string name="history_image_missing">Image missing from this device</string>
+  <string name="history_view_image">View image</string>
+  <string name="history_restore">Restore this version</string>
+  <string name="history_restore_confirm">Restoring creates a new version from the selected one. The new version must be approved again.</string>
+  <string name="history_restored">Restored as a new version without approval.</string>
+  <string name="history_stale">The current version or brief changed. Reload history and try again.</string>
+  <string name="history_error">Could not read history. Please try again.</string>
 </resources>

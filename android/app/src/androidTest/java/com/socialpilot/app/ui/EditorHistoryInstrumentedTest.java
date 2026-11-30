@@ -1,0 +1,114 @@
+package com.socialpilot.app.ui;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
+
+import android.content.Intent;
+import android.util.Base64;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.R;
+import com.socialpilot.app.SocialPilotApplication;
+import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.BriefTargetEntity;
+import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.domain.editor.ContentVersion;
+import java.util.List;
+import java.util.UUID;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+@RunWith(AndroidJUnit4.class)
+public final class EditorHistoryInstrumentedTest {
+    @Test public void restoreFromHistoryKeepsOldVersionsAndImageWithoutApproval()
+            throws Exception {
+        SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
+                .getInstrumentation().getTargetContext().getApplicationContext();
+        AppDatabase db = app.container().database;
+        String briefId = UUID.randomUUID().toString();
+        String channelId = UUID.randomUUID().toString();
+        String first = UUID.randomUUID().toString();
+        String second = UUID.randomUUID().toString();
+        byte[] png = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ"
+                + "AAAADUlEQVQIHWP4z8DwHwAFgAI/ScL/nwAAAABJRU5ErkJggg==", Base64.DEFAULT);
+        String imageRef = app.container().imageStore.save(png).ref;
+        long revision = System.currentTimeMillis();
+        db.getOpenHelper().getWritableDatabase().execSQL(
+                "INSERT INTO briefs (briefId,legacyDraftId,topic,goal,audience,tone,"
+                        + "contentLanguage,createdAt,updatedAt) VALUES (?,NULL,?,?,?,?,?,?,?)",
+                new Object[] {briefId, "History topic", "Goal", "Audience", "Tone", "vi",
+                        revision, revision});
+        db.getOpenHelper().getWritableDatabase().execSQL(
+                "INSERT INTO brief_targets (briefId,channelId,platform,currentVersionId,"
+                        + "approvedVersionId) VALUES (?,?,'FACEBOOK',NULL,NULL)",
+                new Object[] {briefId, channelId});
+        try {
+            db.editor().saveVersion(new ContentVersion(first, briefId, channelId, null,
+                    "First text", imageRef, revision + 1), null, revision);
+            db.editor().saveVersion(new ContentVersion(second, briefId, channelId, first,
+                    "Second text", imageRef, revision + 2), first, revision);
+            db.editor().approve(briefId, channelId, second, revision + 3);
+            Intent open = new Intent(app, EditorHistoryActivity.class)
+                    .putExtra(EditorHistoryActivity.BRIEF_ID, briefId)
+                    .putExtra(EditorHistoryActivity.CHANNEL_ID, channelId);
+            try (ActivityScenario<EditorHistoryActivity> activity = ActivityScenario.launch(open)) {
+                Button[] restore = new Button[1];
+                for (int attempt = 0; attempt < 100 && restore[0] == null; attempt++) {
+                    activity.onActivity(screen -> restore[0] = findRestore(screen, first));
+                    if (restore[0] == null) Thread.sleep(20);
+                }
+                assertNotNull(restore[0]);
+                activity.onActivity(screen -> assertTrue(findRestore(screen, first).performClick()));
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                onView(withText(R.string.history_restore)).inRoot(isDialog()).perform(click());
+                for (int attempt = 0; attempt < 100 && db.editor().history(briefId, channelId)
+                        .size() < 3; attempt++) Thread.sleep(20);
+                List<ContentVersionEntity> versions = db.editor().history(briefId, channelId);
+                assertEquals(3, versions.size());
+                BriefTargetEntity target = db.editor().link(briefId, channelId);
+                assertNotEquals(second, target.currentVersionId);
+                assertNull(target.approvedVersionId);
+                ContentVersionEntity restored = db.editor().version(target.currentVersionId);
+                assertEquals(first, restored.parentVersionId);
+                assertEquals("First text", restored.text);
+                assertEquals(imageRef, restored.imageReference);
+                assertNotNull(app.container().imageStore.file(restored.imageReference));
+                assertEquals(1, db.editor().approvalCount(second));
+                assertThrows(IllegalStateException.class, () -> db.editor()
+                        .requireEnqueueable(briefId, channelId, target.currentVersionId));
+                activity.recreate();
+                assertEquals(3, db.editor().history(briefId, channelId).size());
+                assertTrue(db.editor().history(briefId, channelId).stream()
+                        .anyMatch(version -> version.versionId.equals(first)));
+            }
+        } finally {
+            db.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
+            app.container().imageStore.delete(imageRef);
+        }
+    }
+
+    private static Button findRestore(EditorHistoryActivity screen, String versionId) {
+        LinearLayout entries = screen.findViewById(R.id.historyEntries);
+        for (int index = 0; index < entries.getChildCount(); index++) {
+            if (entries.getChildAt(index) instanceof Button) {
+                Button button = (Button) entries.getChildAt(index);
+                if (screen.getString(R.string.history_restore).contentEquals(button.getText())
+                        && button.getContentDescription() != null
+                        && button.getContentDescription().toString().contains(versionId)) return button;
+            }
+        }
+        return null;
+    }
+}

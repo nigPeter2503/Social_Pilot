@@ -112,6 +112,7 @@ public final class MainActivity extends AppCompatActivity {
         });
         model.briefs().observe(this, briefs -> {
             StringBuilder text = new StringBuilder();
+            binding.historyLinks.removeAllViews();
             for (com.socialpilot.app.data.local.BriefDao.BriefListItem item : briefs) {
                 com.socialpilot.app.data.local.BriefEntity brief = item.brief;
                 text.append("• ").append(brief.topic).append(" · ")
@@ -132,7 +133,16 @@ public final class MainActivity extends AppCompatActivity {
                     text.append("\n").append(getString(R.string.targets_title)).append(": ");
                     for (int index = 0; index < item.targets.size(); index++) {
                         if (index > 0) text.append(", ");
-                        text.append(item.targets.get(index).platform);
+                        com.socialpilot.app.data.local.BriefTargetEntity target =
+                                item.targets.get(index);
+                        text.append(target.platform);
+                        android.widget.Button history = new android.widget.Button(this);
+                        history.setText(getString(R.string.history_open, brief.topic, target.platform));
+                        history.setOnClickListener(view -> startActivity(
+                                new Intent(this, EditorHistoryActivity.class)
+                                        .putExtra(EditorHistoryActivity.BRIEF_ID, brief.briefId)
+                                        .putExtra(EditorHistoryActivity.CHANNEL_ID, target.channelId)));
+                        binding.historyLinks.addView(history);
                     }
                 }
                 text.append("\n\n");
