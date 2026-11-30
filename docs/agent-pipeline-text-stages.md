@@ -51,7 +51,7 @@ ChannelPackage output = ChannelPackage.of(session.snapshot(), channelId);
 
 `ChannelPackage.of(snapshot, channelId)` trả kết quả khi cả sáu bước của nhánh đã hoàn tất. Gói chứa session, brief ID/fingerprint, target/revision, văn bản, kết quả tự rà, mô tả ảnh và `ImageAsset`. `ImageAsset.ref` chỉ được mở qua `ImageStore.file(ref)`. Thuộc tính `specVerified` giữ nguyên từ SP-032.
 
-Editor giữ expected current version ID và revision kết nối lúc bắt đầu. Khi nhận `ChannelPackage`, bên tích hợp SP-036 kiểm tra brief/fingerprint và dùng `EditorDao.saveGeneratedVersion` của #82 với revision từ gói và expected current để tạo phiên bản mới chưa duyệt trong Room. Áp dụng riêng từng kênh giữ nguyên approval của kênh kia. Pipeline lọc revision đã ngắt khỏi snapshot và checkpoint theo SP-024. Pipeline dọn ảnh mới ghi nếu kết quả bước `IMAGE` bị hủy hoặc mất hiệu lực trước khi được ghi nhận. Việc giữ hoặc dọn ảnh đã bàn giao dựa trên tham chiếu của tất cả phiên bản.
+Editor giữ expected current version ID, `BriefEntity.updatedAt` và revision kết nối lúc bắt đầu. Khi nhận `ChannelPackage`, bên tích hợp SP-036 tải lại brief và kiểm tra ID, fingerprint, channelId và revision. Dựng `ContentVersion` mới từ `draft` và `image.ref` rồi gọi `EditorDao.saveGeneratedVersion(version, expectedCurrentVersionId, expectedBriefUpdatedAt, expectedConnectionRevision)` từ #82. DAO kiểm lại expected values trong cùng transaction khi tạo phiên bản chưa duyệt. Với ca hai kênh, áp dụng độc lập để giữ approval của kênh kia cho đến khi phiên bản kênh đó thực sự đổi. Pipeline lọc revision đã ngắt khỏi snapshot và checkpoint theo SP-024. Pipeline dọn ảnh mới ghi nếu kết quả bước `IMAGE` bị hủy hoặc mất hiệu lực trước khi được ghi nhận. Việc giữ hoặc dọn ảnh đã bàn giao dựa trên tham chiếu của tất cả phiên bản.
 
 `TextStageOutput` tiếp tục cung cấp ba bước văn bản trong chế độ tương thích và khi nhánh đã dừng sau lỗi ảnh. `fullChainComplete` của DTO này luôn `false`.
 
@@ -63,5 +63,6 @@ Editor giữ expected current version ID và revision kết nối lúc bắt đ�
 | `ChannelPipelineHttpTest` | Pipeline → gateway → `OpenAiProvider` thật → MockWebServer: 3 request có Bearer, đúng cap từng bước, draft mang outline, mỗi bước settle 80 micros | Pass |
 | `TextStagesTest` | Luật target, mapping brief, rào dữ liệu prompt, parse rule check và các bước bị vô hiệu ở chế độ chỉ văn bản | Pass |
 | `ChannelPipelineTest` (phần sáu bước, fixture) | Hai ca một kênh, hai gói áp dụng vào quy tắc editor in-memory, nhánh ảnh lỗi độc lập, hủy rồi retry ảnh, revision cũ lúc bàn giao, phục hồi trước bước đóng gói | Kiểm bằng provider/renderer giả và file store thật |
+| Bộ 20 brief (10 VI/10 EN) qua fixture offline | 12 mẫu một kênh và 8 mẫu hai kênh, trong đó 2 mẫu có một ảnh lỗi được tiêm | [Đầu vào, cách đọc và trace](evidence/sp-031-offline-briefs.md) |
 | Bộ 20 brief (10 VI/10 EN, Proposal §5.1) với provider thật | **NOT_RUN**: chưa có model đã xác minh, key/quota/trần thử được cấp | — |
 | Editor production | **NOT_RUN**: chờ consumer SP-036 nhận gói từ pipeline | — |

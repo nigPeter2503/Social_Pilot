@@ -39,8 +39,11 @@ import com.socialpilot.app.domain.editor.VersionApprovalState;
 import com.socialpilot.app.testing.MemoryPreferences;
 import com.socialpilot.app.testing.RecordingBudget;
 import java.io.File;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -229,6 +232,95 @@ public final class ChannelPipelineTest {
         ChannelPackage other = ChannelPackage.of(done, FACEBOOK.channelId);
         assertEquals("post for page-1", other.draft);
         assertNotNull(store.file(other.image.ref));
+    }
+
+    @Test public void twentyBriefFixtureChecksDispatchOverlapAndHandoff() throws Exception {
+        ExecutorService workers = pool();
+        ImageStore store = new ImageStore(folder.newFolder());
+        int vietnamese = 0;
+        int english = 0;
+        Set<String> briefs = new HashSet<>();
+        try (BufferedReader csv = new BufferedReader(new InputStreamReader(
+                getClass().getResourceAsStream("/sp031/briefs.tsv"), StandardCharsets.UTF_8))) {
+            assertEquals("id\tlang\ttargets\tinjectedError\ttopic\tgoal\taudience\ttone", csv.readLine());
+            String line;
+            while ((line = csv.readLine()) != null) {
+                String[] values = line.split("\t", -1);
+                assertEquals(8, values.length);
+                String id = values[0];
+                String lang = values[1];
+                assertTrue(id, briefs.add(id));
+                if ("vi".equals(lang)) vietnamese++;
+                if ("en".equals(lang)) english++;
+                assertTrue(id, Arrays.asList("FB", "IG", "BOTH").contains(values[2]));
+                assertTrue(id, Arrays.asList("-", "IG_IMAGE").contains(values[3]));
+                boolean both = "BOTH".equals(values[2]);
+                boolean failImage = "IG_IMAGE".equals(values[3]);
+                assertFalse(id, failImage && !both);
+                List<ChannelTarget> targets = both ? Arrays.asList(FACEBOOK, INSTAGRAM)
+                        : Collections.singletonList("FB".equals(values[2]) ? FACEBOOK : INSTAGRAM);
+                PipelineInput sample = new PipelineInput(id, values[4], values[5], values[6],
+                        values[7], lang, Collections.emptyList(), targets);
+                ImageService images = images(workers, store, (spec, title, footer) ->
+                        failImage && spec.platform == ChannelPlatform.INSTAGRAM
+                                ? new byte[0] : pngHeader(spec.widthPx, spec.heightPx),
+                        ImageService.CALLER_REVISION);
+                provider.prepared.clear();
+                provider.barrier = both ? new CyclicBarrier(2) : null;
+                Recorder recorder = new Recorder();
+                pipeline(workers, p -> true, CheckpointStore.NONE, images).start(sample, recorder);
+                assertTrue(id, recorder.settled.await(10, TimeUnit.SECONDS));
+                PipelineSnapshot done = recorder.last();
+                assertEquals(id, targets.size(), done.branches.size());
+                assertEquals(id, 4 * targets.size(), provider.prepared.size());
+                for (AiRequest request : provider.prepared) {
+                    assertNotNull(id, done.branch(request.channelId));
+                    assertTrue(id, request.prompt.contains("vi".equals(lang)
+                            ? "Write in Vietnamese." : "Write in English."));
+                    assertTrue(id, request.prompt.contains(sample.topic));
+                }
+                Set<String> imageRefs = new HashSet<>();
+                for (ChannelTarget target : targets) {
+                    ChannelBranch branch = done.branch(target.channelId);
+                    ChannelPackage output = ChannelPackage.of(done, target.channelId);
+                    int completed = 0;
+                    StringBuilder trace = new StringBuilder();
+                    for (PipelineStage step : PipelineStage.values()) {
+                        StageResult result = branch.stage(step);
+                        if (result.status == StageResult.Status.COMPLETED) completed++;
+                        if (trace.length() > 0) trace.append(',');
+                        trace.append(step.stepId).append('=').append(result.startedAtMillis)
+                                .append('-').append(result.finishedAtMillis);
+                    }
+                    if (failImage && target == INSTAGRAM) {
+                        assertNull(id, output);
+                        assertEquals(id, PipelineStage.IMAGE, branch.failedStage);
+                        assertEquals(id, "INVALID_IMAGE", branch.stage(PipelineStage.IMAGE).imageReason);
+                        assertEquals(id, "post for ig-1", branch.stage(PipelineStage.DRAFT).text);
+                        assertEquals(id, 4, completed);
+                    } else {
+                        assertNotNull(id, output);
+                        assertEquals(id, 6, completed);
+                        assertEquals(id, done.sessionId, output.sessionId);
+                        assertEquals(id, sample.briefFingerprint, output.briefFingerprint);
+                        assertEquals(id, target.channelId, output.image.channelId);
+                        assertEquals(id, target.connectionRevision, output.image.connectionRevision);
+                        assertEquals(id, "post for " + target.channelId, output.draft);
+                        assertTrue(id, imageRefs.add(output.image.ref));
+                    }
+                    System.out.printf("SP031 %s %s %s %s %d/6 %s%n", id, done.sessionId,
+                            target.channelId, branch.status, completed, trace);
+                }
+                if (both) {
+                    StageResult fb = done.branch(FACEBOOK.channelId).stage(PipelineStage.OUTLINE);
+                    StageResult ig = done.branch(INSTAGRAM.channelId).stage(PipelineStage.OUTLINE);
+                    assertTrue(id, Math.max(fb.startedAtMillis, ig.startedAtMillis)
+                            < Math.min(fb.finishedAtMillis, ig.finishedAtMillis));
+                }
+            }
+        }
+        assertEquals(10, vietnamese);
+        assertEquals(10, english);
     }
 
     @Test public void twoPackagesMapToDistinctUnapprovedVersions() throws Exception {
