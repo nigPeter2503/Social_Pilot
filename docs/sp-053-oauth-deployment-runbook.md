@@ -8,9 +8,38 @@ Minh chọn Cloudflare Quick Tunnel cho lượt kiểm thử ngày 29/11. Backen
 2. Trên máy chạy backend, mở Quick Tunnel bằng `cloudflared tunnel --url http://127.0.0.1:8080` và ghi hostname HTTPS được cấp. Giữ connector chạy qua các lần restart JAR. URL `*.trycloudflare.com` được cấp lại khi khởi động Quick Tunnel mới. [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 3. Đăng ký chính xác `https://<hostname>/api/oauth/facebook/callback` trong Valid OAuth Redirect URIs của Meta app đang dùng. Đặt cùng URI vào `FACEBOOK_REDIRECT_URI`. Cả Facebook Page và Instagram Professional dùng đường dẫn callback này. Nạp `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_TARGET_PAGE_ID`, `FACEBOOK_GRAPH_API_VERSION` và, nếu Page cần quyền Business Portfolio, `FACEBOOK_BUSINESS_MANAGED_PAGE` ở môi trường tiến trình. Đặt `SERVER_ADDRESS=127.0.0.1` và `PORT=8080`. [Cấu hình OAuth của SP-022](https://github.com/nigPeter2503/Social_Pilot/pull/96)
 4. Chạy `java -jar .\build\libs\socialpilot-backend-0.1.0.jar`. Kiểm `http://127.0.0.1:8080/api/health`, sau đó từ mạng hoặc thiết bị khác mở `https://<hostname>/api/health`. Cả hai cần trả HTTP 200, `UP`, `CONFIGURED` và `socialpilot-oauth`. Health chỉ cho biết tiến trình phản hồi và cấu hình có định dạng hợp lệ. Ghi riêng kết quả OAuth thật.
-5. Tại `android/`, build APK với đúng URL bằng `.\gradlew.bat '-PsocialpilotOauthApiBaseUrl=https://<hostname>/' :app:assembleDebug`. Giao Thiện hostname, SHA nguồn, SHA-256 JAR và APK, cùng kết quả health. Nếu phải tạo Quick Tunnel mới, đăng ký URI mới, khởi động lại backend với URI mới và build lại APK trước khi thử. [Hướng dẫn môi trường](development.md)
+5. Tại `android/`, build APK ứng viên với đúng URL bằng `.\gradlew.bat '-PsocialpilotOauthApiBaseUrl=https://<hostname>/' :app:assembleDebug`. Để cài song song cho phép thử Meta, dùng [công thức APK QA](#apk-qa-sp-053). Giao Thiện hostname, SHA nguồn, SHA-256 JAR và APK, cùng kết quả health. Nếu phải tạo Quick Tunnel mới, đăng ký URI mới, khởi động lại backend với URI mới và build lại APK trước khi thử. [Hướng dẫn môi trường](development.md)
 
 Đặt App Secret trong môi trường của tiến trình bằng kho bí mật hoặc phiên nhập cục bộ phù hợp. Trong log và ảnh bàn giao, giữ thời gian, mã lỗi và thông tin nhận diện bản build. Che toàn bộ query callback và mọi giá trị token, state, verifier, mã handoff hay App Secret.
+
+<a id="apk-qa-sp-053"></a>
+
+## Dựng APK QA cài song song để thử Meta
+
+Dùng một checkout riêng tại SHA cần thử. Lượt Samsung ngày 29/11 dùng `d3172f13239114ef1bdbd19ce94224fbbb860788` với init script thêm hậu tố `.sp053qa` cho build debug và tài nguyên đặt tên **SocialPilot SP-053 QA**. Lấy thư mục công thức từ nhánh tài liệu này. Nếu đang dựng lại từ SHA lịch sử, dùng đường dẫn tuyệt đối tới thư mục công thức trong checkout tài liệu. [Init script](evidence/sp-053-qa/sp053-physical.init.gradle) · [Tài nguyên nhãn QA](evidence/sp-053-qa/sp053-qa-res/values/strings.xml)
+
+Tại `android/` của checkout cần thử, thay đường dẫn và hostname bên dưới bằng giá trị của lượt thử. Script tìm `sp053-qa-res` cạnh thư mục `android/`. Đưa Android SDK Command-Line Tools vào PATH để dùng `apkanalyzer`.
+
+```powershell
+$qaRecipe = 'C:\path\to\docs\evidence\sp-053-qa'
+$qaBaseUrl = 'https://<hostname>/'
+$qaInit = Join-Path $qaRecipe 'sp053-physical.init.gradle'
+Copy-Item -LiteralPath (Join-Path $qaRecipe 'sp053-qa-res') -Destination '..' -Recurse
+
+.\gradlew.bat -I $qaInit "-PsocialpilotOauthApiBaseUrl=$qaBaseUrl" :app:assembleDebug
+if ($LASTEXITCODE -ne 0) { throw 'Build APK QA thất bại.' }
+
+$qaApk = '.\app\build\outputs\apk\debug\app-debug.apk'
+$qaAppId = apkanalyzer manifest application-id $qaApk
+if ($LASTEXITCODE -ne 0 -or $qaAppId -ne 'com.socialpilot.app.sp053qa') {
+    throw 'Dừng cài đặt: application ID của APK không khớp bản QA.'
+}
+Get-FileHash -LiteralPath $qaApk -Algorithm SHA256
+```
+
+Ghi SHA nguồn, application ID và SHA-256 của chính APK vừa kiểm trước khi chạy `adb install $qaApk`. Khi đối chiếu APK đã lưu của lượt Meta ngày 29/11, dùng digest ở [hồ sơ APK QA](evidence/sp-053-quick-tunnel-verification-2026-11-29.md#apk-qa-meta-20261129). Mỗi lần dựng với hostname hoặc chữ ký khác cần ghi checksum riêng.
+
+Hai bản có thể cùng đăng ký `socialpilot://oauth/callback`. Nếu Android hỏi app nhận callback, chọn **SocialPilot SP-053 QA**. Nếu callback tự mở bản khác, xóa lựa chọn mở mặc định của bản đó rồi bắt đầu một phiên OAuth mới. Xác nhận trình duyệt trả về app QA và kiểm tra trạng thái kết nối của từng kênh trong app này.
 
 ## Kiểm restart, khả năng phục hồi và số đo
 
