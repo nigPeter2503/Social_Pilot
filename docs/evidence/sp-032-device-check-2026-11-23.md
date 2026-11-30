@@ -47,3 +47,14 @@ adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.a
 ```
 
 Ảnh trên thiết bị là `TEMPLATE`, có `templateId` và `fallbackReason`, không có requestId của lượt sinh. Fixture `GENERATED` gắn requestId để đối soát với ledger. JPEG/PNG dùng để thử đăng trong ticket khác không xác nhận chuẩn sinh ảnh. Facebook 1080 × 1080 và Instagram 1080 × 1350 vẫn `PROVISIONAL`, `specVerified=false`. Thiện cần xác nhận chuẩn áp dụng cho editor trước nghiệm thu F2.B3. API ảnh thật, usage và giá thật giữ `NOT_RUN` đến khi có spec/model/giá đã xác minh, key/quota và quyền thử có giới hạn. [Hợp đồng ảnh](../ai-channel-images-contract.md) · [Brief Q1](../TaskBrief/W4-W5/tv2-dat-taskbrief.md#sp-032)
+
+### Kiểm tra lại khi bổ sung nguồn cấu hình và giá
+
+Trên cùng baseline mã `5fec758` và môi trường nêu trên, Đạt chạy lại ca unit theo phạm vi nguồn giá và cấu hình. Đạt **57/57** gồm 25 `ImageServiceTest`, 10 `ImageStoreAndProviderTest`, 21 `BudgetLedgerTest` và 1 ca registry vẫn khóa ứng viên trong `AiGatewayTest`. Emulator đạt **3/3** gồm hai ca render template bằng Canvas và một ca từ chối giao ảnh của revision đã ngắt. Đọc trực tiếp PNG gốc trong repo, Facebook 1080 × 1080 và 71.209 byte, Instagram 1080 × 1350 và 74.153 byte.
+
+```powershell
+.\gradlew.bat --offline :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest --tests '*ImageServiceTest' --tests '*ImageStoreAndProviderTest' --tests '*BudgetLedgerTest' --tests '*AiGatewayTest.registryAssetParsesAndEveryCandidateIsBlocked'
+adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.ai.image.TemplateRendererDeviceTest,com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest#imageDeliveryRejectsRoomRevisionEvenWhenCleanupIsDeferred' com.socialpilot.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Giá công khai của Flare theo token đã được đối chiếu. Phép thử vẫn dùng fixture giá cố định của ledger hiện hành. API thật và đối soát hóa đơn giữ `NOT_RUN`. [Cấu hình và công thức giá](../ai-channel-images-contract.md)
