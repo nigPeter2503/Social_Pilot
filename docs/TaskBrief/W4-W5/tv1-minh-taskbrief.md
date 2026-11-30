@@ -286,7 +286,7 @@ Nghiệm thu đầu ra kế thừa, 0 giờ phát triển mới. Kiểm rằng m
 |---|---|---|---:|---|
 | [#54](https://github.com/nigPeter2503/Social_Pilot/issues/54) | INFRA, F1.B4, F2.B5, F5.B3, F8.N1, F9.B1, F9.B2 | 28/11–02/12 | 16 | Thiện, Nghị |
 
-**Đầu vào** · SP-024, SP-026, SP-033, SP-044, SP-049, SP-050, SP-030, SP-051.
+**Đầu vào** · SP-024, SP-025/026, SP-030/031/032/033, SP-035/036, SP-044, SP-049/050/051. Xem [bảng đầu vào](week-4-5-taskbrief.md#dau-vao) để đối chiếu SHA và phần bàn giao đang chờ.
 
 ### 1. Mục tiêu
 
@@ -295,7 +295,8 @@ Nghiệm thu đầu ra kế thừa, 0 giờ phát triển mới. Kiểm rằng m
 ### 2. Phạm vi
 
 - Minh điều phối kiểm tra. Chủ module sửa lỗi phần mình. Ma trận và video cuối thuộc SP-056.
-- Đề xuất Minh nhận điều phối ticket liên thông từ Thiện để Thiện giữ editor, dashboard và APK. Thiện bàn giao bộ Espresso/CI, Đạt cung cấp ledger và chuỗi migration, Nghị cấp bộ snapshot/comment đã ẩn dữ liệu nhạy cảm. Chuẩn bị ca thử trên các module đã nhập main từ 28/11. Chốt bản ứng viên sau các PR tính năng ngày 30/11. Chạy bộ ca liên thông ngày 01/12, sửa lỗi và kiểm chứng lại sáng 02/12.
+- Đề xuất Minh nhận điều phối ticket liên thông từ Thiện để Thiện giữ editor, dashboard và APK. Thiện bàn giao bộ Espresso/CI, Đạt cung cấp ledger và chuỗi migration, Nghị cấp bộ snapshot/comment đã ẩn dữ liệu nhạy cảm. Chuẩn bị ca thử trên các module đã nhập main từ 28/11. Chốt SHA ứng viên ngày 30/11 và chạy các ca đủ đầu vào ngày 01/12.
+- Ca brief → AI → editor → đăng cần gói SP-031, điểm nhận SP-035/036 và publish SP-025 trên bản ứng viên. Ca phục hồi toàn chuỗi cần thêm SP-033. Ghi ca thiếu đầu vào là bị chặn, kèm PR/SHA, chủ module và giờ chạy lại dự kiến. Chạy lại sáng 02/12 nếu đủ đầu vào và giao SP-056 cả kết quả lẫn blocker còn mở. Dự toán 16 giờ bao gồm chạy lại theo lịch này. Minh ghi phần giờ vượt dự toán khi xác nhận được ca phát sinh.
 
 ### 3. Tệp và module liên quan
 

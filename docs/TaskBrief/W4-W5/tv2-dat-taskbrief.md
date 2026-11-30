@@ -2,7 +2,7 @@
 
 Bản phân công đề xuất cho Nguyễn Đức Đạt (`@dat532006`). Đạt sở hữu nền tảng AI và ledger chung. Các prompt cho editor, inbox và báo cáo thuộc người làm module. Đạt chốt số version và thứ tự migration cho từng PR, từng lần chỉ một người sửa chuỗi migration chung.
 
-Ước lượng 32 giờ thực hiện ticket. Các dòng “Đầu vào” dùng lại kết quả của bộ brief tuần 2–3 theo giả định lập kế hoạch. Ngày 30/11 khóa tính năng, 01–02/12 nghiệm thu và sửa lỗi, 03/12 bàn giao. [Lịch chung và phụ thuộc](week-4-5-taskbrief.md)
+Tạm tính 38 giờ thực hiện ticket, gồm 32 giờ trong dự toán hiện có và 6 giờ dành cho bàn giao SP-031. Đạt cập nhật phần còn lại sau khi đối chiếu #112. Ngày 30/11 khóa tính năng, 01–02/12 nghiệm thu và sửa lỗi, 03/12 bàn giao. [Lịch chung và phụ thuộc](week-4-5-taskbrief.md)
 
 <a id="sp-032"></a>
 
@@ -85,18 +85,18 @@ SP-032 trong đợt này là **kiểm tra lại đầu ra tuần 2–3**, với 
 
 | Issue | Yêu cầu | Cửa sổ | Giờ còn lại | Hai reviewer dự kiến |
 |---|---|---|---:|---|
-| [#33](https://github.com/nigPeter2503/Social_Pilot/issues/33) | F2.B1, F2.B2 | Đầu vào | 0 | Thiện, Nghị |
+| [#33](https://github.com/nigPeter2503/Social_Pilot/issues/33) | F2.B1, F2.B2 | Trước lượt chạy liên thông 01/12 | 6 tạm tính | Thiện, Nghị |
 
 **Đầu vào** · SP-014, SP-028, SP-029, SP-035.
 
 ### 1. Mục tiêu
 
-SP-031 là **nghiệm thu đầu ra kế thừa, 0 giờ phát triển mới**. Đạt chứng minh một brief khởi chạy đúng các kênh đã chọn và mỗi nhánh thành công giao cho editor một gói kết quả riêng, đủ sáu bước.
+Tại `c49676e` ([#107](https://github.com/nigPeter2503/Social_Pilot/pull/107)), pipeline chạy ba bước văn bản đến `RULE_CHECK`; `IMAGE_PROMPT` có trạng thái `NOT_IMPLEMENTED`. Review ghi [#112](https://github.com/nigPeter2503/Social_Pilot/pull/112) đang chờ duyệt. Đạt đối chiếu phần mô tả ảnh, nối ảnh từ SP-032 và đóng gói, rồi xác nhận với Thiện rằng bản đã merge bàn giao đủ sáu bước và mỗi nhánh tạo một phiên bản editor chưa duyệt.
 
 ### 2. Phạm vi
 
 - **Kiểm tra** số nhánh, thời gian chạy chồng lấp, thứ tự các bước, lỗi theo bước và gói văn bản/ảnh theo kênh. SP-035 cung cấp brief, SP-014 cung cấp cơ chế điều phối, SP-028/029 kiểm soát các lệnh AI.
-- **Ranh giới bàn giao** — SP-032 cung cấp ảnh hoặc template. SP-031 đóng gói đầu ra có kiểu dữ liệu xác định cho SP-036 tạo phiên bản chưa duyệt. Phục hồi checkpoint thuộc SP-033, đăng bài thuộc SP-025. Chỉ ghi việc sửa mã khi ca kiểm tra tái hiện được lỗi.
+- **Ranh giới bàn giao** — SP-032 cung cấp ảnh hoặc template. Đạt xác định phần cần bổ sung mã trong #112 và phần có thể chuyển sang review, merge và kiểm thử. Thiện xác nhận SHA của brief/editor theo [bảng đầu vào](week-4-5-taskbrief.md#dau-vao) và kiểm tra SP-036 nhận đúng gói để tạo phiên bản chưa duyệt. Phục hồi checkpoint thuộc SP-033, đăng bài thuộc SP-025.
 
 ### 3. Tệp và module liên quan
 
@@ -105,7 +105,7 @@ SP-031 là **nghiệm thu đầu ra kế thừa, 0 giờ phát triển mới**. 
 
 ### 4. Các bước thực hiện
 
-1. Lấy PR/SHA bàn giao của #33 và bộ 20 brief. Đánh dấu kênh đích, ngôn ngữ, kết quả hoặc lỗi của từng mẫu.
+1. Đối chiếu #112 với #33 và bản ứng viên. Ghi các bước đã có mã, việc còn lại và số giờ cập nhật, rồi giao SHA đã merge cùng bộ 20 brief. Đánh dấu kênh đích, ngôn ngữ, kết quả hoặc lỗi của từng mẫu.
 2. Đối chiếu hai ca một kênh: một brief chỉ chọn Facebook Page, một brief chỉ chọn Instagram Professional. Đếm nhánh và lệnh gửi theo kênh.
 3. Với một brief chọn cả hai, đọc thời điểm bắt đầu/kết thúc của từng nhánh trong cùng phiên. Đối chiếu từng bước với gói kết quả mà editor nhận.
 4. Dùng ca lỗi có kiểm soát ở một bước của một nhánh. So sánh tên bước lỗi, kết quả một phần và gói đã hoàn tất của nhánh kia.
@@ -146,9 +146,11 @@ SP-031 là **nghiệm thu đầu ra kế thừa, 0 giờ phát triển mới**. 
 
 | Issue | Yêu cầu | Cửa sổ | Giờ còn lại | Hai reviewer dự kiến |
 |---|---|---|---:|---|
-| [#35](https://github.com/nigPeter2503/Social_Pilot/issues/35) | F2.B4, F2.B5 | 24–25/11 | 10 | Minh, Thiện |
+| [#35](https://github.com/nigPeter2503/Social_Pilot/issues/35) | F2.B4, F2.B5 | 24–25/11 phần độc lập, 01–02/12 ca phụ thuộc khi đủ đầu vào | 10 | Minh, Thiện |
 
 **Đầu vào** · SP-031, SP-017. Phần mở đầu 2 giờ đã được tính trong bộ brief tuần 2–3.
+
+Kiểm stream văn bản, hủy, checkpoint và chạy lại riêng nhánh trên revision đã có các điểm vào tương ứng. Chạy ca phục hồi xuyên đủ sáu bước và bàn giao gói cho editor trên SHA ứng viên đã có SP-031 và SP-035/036. Nếu thiếu đầu vào vào ngày 01/12, Đạt ghi ca bị chặn, PR đang chờ và giờ chạy lại dự kiến. Chạy lại sáng 02/12 nếu đủ đầu vào, rồi báo kết quả cho Minh ở SP-052.
 
 ### 1. Mục tiêu
 
