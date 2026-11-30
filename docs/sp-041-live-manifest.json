@@ -1,10 +1,10 @@
 {
   "ticket": "SP-041",
   "owner": "Tô Lãng Nghị",
-  "assessedAt": "2026-11-30T23:08:38.6820198+07:00",
+  "assessedAt": "2026-11-30T23:14:27.5227398+07:00",
   "status": "NOT_RUN",
-  "codeRevision": "12f52c6b81e51fc45df39a19c2877af17962c6c2",
-  "baseRevision": "81b46d03dd60f341b9440984cac7f969d0866096",
+  "codeRevision": "4d000adc10f944001120958751111bf3743108e1",
+  "baseRevision": "9991c9df48c1889f2cfd323421a073697a24cf6b",
   "appDatabaseVersion": 5,
   "operation": "READ_COMMENTS",
   "expected": "GET two owned post/media pages, terminal page, refresh with deduplication, then reopen Room offline and compare IDs and checkpoint.",

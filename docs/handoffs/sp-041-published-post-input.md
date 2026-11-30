@@ -2,7 +2,7 @@
 
 ## Bàn giao production v5 ngày 30/11/2026 cho SP-042/043, SP-051, SP-045 và SP-025
 
-Base tích hợp `81b46d0`, PR head đầu vào `236cc71`. Đạt đã bàn giao slot 4→5 sau xác nhận #113 của Thiện. `AppDatabase.open()` mở `socialpilot.db` v5 với đủ migration 1→2→3→4→5. `container.publishedPosts` và `container.comments()` luôn được cấp từ CommentRoomStore trên cùng AppDatabase với Channel, Draft, Brief và Editor. Application cung cấp cùng repository cho Worker sau cold start. [Báo cáo production và log](../sp-041-production-v5-verification-2026-11-30.md) · [Gate Meta live riêng](../sp-041-live-manifest.json).
+Base tích hợp cuối `9991c9d` (ban đầu `81b46d0`), PR head đầu vào `236cc71`, code sau đồng bộ `4d000ad`. Đạt đã bàn giao slot 4→5 sau xác nhận #113 của Thiện. `AppDatabase.open()` mở `socialpilot.db` v5 với đủ migration 1→2→3→4→5. `container.publishedPosts` và `container.comments()` luôn được cấp từ CommentRoomStore trên cùng AppDatabase với Channel, Draft, Brief và Editor. Application cung cấp cùng repository cho Worker sau cold start. [Báo cáo production và log](../sp-041-production-v5-verification-2026-11-30.md) · [Gate Meta live riêng](../sp-041-live-manifest.json).
 
 PublishedPost là root local chung có FK Channel và unique `(channelId, externalPostId)`. Luồng `importPost` xác minh ownership bằng GET rồi upsert trong transaction kiểm revision, không cần PublishJob. Comment/query trỏ về local post, membership trỏ query. Không tích hợp Snapshot/MetricSample hoặc publish queue trong lượt v5. Các kết quả candidate và blocker của các ngày trước bên dưới chỉ là lịch sử tại SHA được ghi.
 
