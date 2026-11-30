@@ -12,6 +12,8 @@ import android.widget.Toast;
 import android.widget.CheckBox;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -48,6 +50,14 @@ public final class MainActivity extends AppCompatActivity {
     private List<ChannelRepository.Snapshot> availableTargets = Collections.emptyList();
     private boolean targetsLoaded;
     private boolean savingBrief;
+    private final ActivityResultLauncher<Intent> suggestions = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent data = result.getData();
+                if (result.getResultCode() == RESULT_OK && data != null && !savingBrief) {
+                    applySuggestion(data.getStringExtra(TopicSuggestionsActivity.TOPIC),
+                            data.getStringExtra(TopicSuggestionsActivity.SOURCE_URL));
+                }
+            });
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -205,6 +215,8 @@ public final class MainActivity extends AppCompatActivity {
             model.inspectSource(url);
         });
         binding.saveButton.setOnClickListener(view -> saveBrief());
+        binding.openSuggestionsButton.setOnClickListener(view ->
+                suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
         binding.openPrototype.setOnClickListener(view ->
                 startActivity(new Intent(this, PrototypeActivity.class)));
         handleOAuthIntent(getIntent());
@@ -232,6 +244,7 @@ public final class MainActivity extends AppCompatActivity {
         binding.toneInput.setEnabled(enabled);
         binding.sourceInput.setEnabled(enabled);
         binding.sourceUrlSwitch.setEnabled(enabled);
+        binding.openSuggestionsButton.setEnabled(enabled);
         binding.contentLanguageVi.setEnabled(enabled);
         binding.contentLanguageEn.setEnabled(enabled);
         binding.saveButton.setEnabled(enabled && (targetsLoaded || pendingTargets.isEmpty()));
@@ -317,6 +330,24 @@ public final class MainActivity extends AppCompatActivity {
         binding.sourceInput.setText(url);
         binding.sourceLayout.setError(null);
         Toast.makeText(this, R.string.share_ready, Toast.LENGTH_SHORT).show();
+    }
+
+    private void applySuggestion(String topic, String url) {
+        if (topic == null || topic.trim().isEmpty() || !validHttpUrl(url)) return;
+        Runnable apply = () -> {
+            binding.topicInput.setText(topic);
+            binding.sourceUrlSwitch.setChecked(true);
+            binding.sourceInput.setText(url);
+            binding.topicLayout.setError(null);
+            binding.sourceLayout.setError(null);
+        };
+        if (binding.topicInput.length() > 0 || binding.sourceInput.length() > 0) {
+            new AlertDialog.Builder(this).setMessage(R.string.suggestions_replace)
+                    .setPositiveButton(R.string.suggestions_replace_yes, (dialog, which) -> apply.run())
+                    .setNegativeButton(android.R.string.cancel, null).show();
+        } else {
+            apply.run();
+        }
     }
 
     private String importFailureMessage(PublicArticleRepository.Failure failure) {
