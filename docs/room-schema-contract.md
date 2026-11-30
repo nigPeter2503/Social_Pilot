@@ -80,6 +80,19 @@ Room chỉ lưu opaque credential reference khi cần. Key/token nằm trong kho
 
 ## 6. Thứ tự migration từ v1 và kiểm thử
 
+SP-022 hiện thực bước Channel bằng `AppDatabase.MIGRATION_1_2` trên main
+`c5b8b17`. Migration thêm `channels` và `channel_secret_cleanup`, giữ bảng
+`drafts` nguyên cấu trúc và dữ liệu. `channels` có khóa danh tính duy nhất
+`(platform, accountType, externalAccountId)` và ID nội bộ dạng UUID. Chỉ
+tham chiếu và revision của credential được lưu trong Room. Token nằm trong
+namespace `SOCIAL_TOKEN` của SP-027. Hạn token và hạn truy cập dữ liệu lưu
+theo epoch millisecond. Hạn hiệu lực cũng giữ được cho bản ghi OAuth cũ.
+
+Nhánh riêng SP-035 đang dùng v2 cho Brief, còn SP-036 đang dùng v3 cho Version.
+Khi đưa các nhánh đó lên main có SP-022, dời migration Brief thành bước kế sau
+Channel và cập nhật Version theo schema đã tích hợp. Bàn giao này dùng thứ tự
+Channel trước Brief theo xác nhận của Minh ngày 25/11/2026.
+
 | Thứ tự | Owner và đầu vào | Thay đổi dự kiến |
 |---|---|---|
 | Hiện tại | Đạt, SP-012 | Hợp đồng và walkthrough trên schema `1.json`. Database đang ở v1 |
@@ -103,9 +116,9 @@ Mỗi lượt schema có một owner sửa khai báo database, version và chu�
 
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|
-| Minh | Mapping danh tính external, publish tuple và revision guard. Chốt N1 cùng Đạt/Nghị tại [SP-009](https://github.com/nigPeter2503/Social_Pilot/issues/11) hoặc ticket kế nhiệm trước khi giữ tombstone sau disconnect. TTL 30 ngày trong PR #66 là đề xuất |
+| Minh | Mapping danh tính external, publish tuple và revision guard. [SP-024](https://github.com/nigPeter2503/Social_Pilot/issues/26) áp dụng N1 giữ dấu vết tối đa 30 ngày. Bàn giao quy tắc đối soát cho queue production |
 | Thiện | Bảo toàn draft v1, brief/link/version/approval, kế hoạch đọc hoặc nhập dữ liệu cũ và thời điểm chọn PR migration đầu tiên |
 | Nghị | Khóa comment, scope post/snapshot, period key khi có nhiều kỳ, null/provenance và dữ liệu cần dọn theo kênh |
-| Đạt | Giữ lịch cấp version và review đường nâng cấp. Chốt việc giữ aggregate chi phí tối thiểu, không nhận dạng kênh, cùng owner trước khi đưa vào persistence. Bàn giao convention `requestId`, scope và thời gian cho [SP-013](https://github.com/nigPeter2503/Social_Pilot/issues/15) |
+| Đạt | Giữ lịch cấp version và review đường nâng cấp. SP-024 giữ chi phí để tính trần và đối soát sau khi gỡ định danh kênh. Khi cấu hình cleanup cho checkpoint, giới hạn ở revision đã ngắt. Bàn giao convention `requestId`, scope và thời gian cho [SP-013](https://github.com/nigPeter2503/Social_Pilot/issues/15) |
 
 Khi mở PR migration, ghi schema revision, owner giữ lượt, nguồn và đích version, FK/index thay đổi, rollback hoặc cách xử lý lỗi, kết quả kiểm thử nâng cấp và người tiêu thụ cần review. [Quy trình phối hợp](../CONTRIBUTING.md#6-phối-hợp-phần-dùng-chung)
