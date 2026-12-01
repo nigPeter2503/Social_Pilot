@@ -1,5 +1,7 @@
 package com.socialpilot.app.data.remote.instagram;
 
+import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostScope;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
@@ -53,6 +55,27 @@ public final class MetaPublishAdapter {
         } catch (IOException failure) {
             return PublishResult.publishedUrlPending(request, postId);
         }
+    }
+
+    /** Runs the ownership read before the worker enters the Room completion transaction. */
+    public PublishedPostInput verifyPublishedPost(PublishResult result, PublishedPostScope scope,
+            OAuthExchangeResponse connection, long observedAt) throws IOException {
+        if (result.outcome != PublishResult.Outcome.SUCCESS || !result.channelId.equals(scope.channelId)
+                || result.connectionRevision != scope.connectionRevision
+                || !scope.platform.name().equals(connection.provider)
+                || !scope.accountType.name().equals(connection.accountType)
+                || !scope.externalAccountId.equals(connection.externalAccountId)) {
+            throw new IllegalArgumentException("Mismatched published post scope");
+        }
+        String version = connection.graphApiVersion == null ? "v27.0" : connection.graphApiVersion;
+        graph.verifyPostOwner(connection, version, result.postId);
+        String evidence = "INSTAGRAM".equals(connection.provider) ? "ig-media-owner" : "fb-post-from";
+        PublishedPostInput.Ownership owner = new PublishedPostInput.Ownership(scope, result.postId, evidence);
+        // PublishedPost rejects query-bearing links. The job retains the original provider permalink.
+        HttpUrl url = HttpUrl.parse(result.postUrl);
+        String sharedLink = url != null && url.query() == null ? result.postUrl : null;
+        return new PublishedPostInput(scope, result.postId, owner, null, sharedLink, null, null,
+                observedAt, PublishedPostInput.Source.API_THAT, evidence);
     }
 
     private PublishResult send(PublishRequest request, PublishCall operation) {

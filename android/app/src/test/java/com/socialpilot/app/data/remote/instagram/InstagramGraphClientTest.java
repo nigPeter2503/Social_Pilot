@@ -3,6 +3,10 @@ package com.socialpilot.app.data.remote.instagram;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
+import com.socialpilot.app.domain.contract.social.AccountType;
+import com.socialpilot.app.domain.contract.social.Platform;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostScope;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;
 import java.io.File;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
@@ -19,6 +23,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -168,6 +173,33 @@ public final class InstagramGraphClientTest {
         assertEquals(PublishResult.Outcome.PUBLISHED_URL_PENDING, pending.outcome);
         assertEquals("4567890123", pending.postId);
         assertEquals(2, calls.get());
+    }
+
+    @Test public void publishCompletionVerifiesOwnerBeforeCreatingSharedPostInput() throws Exception {
+        OAuthExchangeResponse page = new OAuthExchangeResponse("page-session", "FACEBOOK", "1234567890",
+                "PAGE", "Page", "test-page-token", null, "bearer", null);
+        PublishedPostScope scope = new PublishedPostScope(Platform.FACEBOOK, AccountType.PAGE,
+                "channel", 1, page.externalAccountId);
+        String postId = "1234567890_4567890123";
+        PublishResult result = PublishResult.success(new PublishRequest("job", "channel", 1, "approved"),
+                postId, "https://www.facebook.com/permalink.php?story_fbid=4567890123&id=1234567890");
+        AtomicInteger reads = new AtomicInteger();
+        MetaPublishAdapter adapter = new MetaPublishAdapter(new InstagramGraphClient(
+                new OkHttpClient.Builder().addInterceptor(chain -> {
+                    Request request = chain.request();
+                    assertEquals("GET", request.method());
+                    assertEquals("id,from{id}", request.url().queryParameter("fields"));
+                    String owner = reads.incrementAndGet() == 1 ? page.externalAccountId : "8888888888";
+                    String json = "{\"id\":\"" + postId + "\",\"from\":{\"id\":\"" + owner + "\"}}";
+                    return new Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("OK").body(ResponseBody.create(json, null)).build();
+                }).build()));
+        PublishedPostInput input = adapter.verifyPublishedPost(result, scope, page, 15);
+        assertEquals(PublishedPostInput.Source.API_THAT, input.source);
+        assertEquals(postId, input.ownership.externalPostId);
+        assertNull(input.permalink);
+        assertThrows(IOException.class, () -> adapter.verifyPublishedPost(result, scope, page, 16));
+        assertEquals(2, reads.get());
     }
 
     private static InstagramGraphClient graphError(int status, int code) {

@@ -186,6 +186,12 @@ kiểm approval, khóa chống trùng và ghi bài vào Room.
 Luồng thật còn cần URL JPEG do Meta tải được, queue production và bằng chứng trên
 hai tài khoản demo. Các ca JVM của adapter dùng phản hồi Graph giả.
 
+Trước khi ghi job thành công và cập nhật `PublishedPost`, gọi
+`verifyPublishedPost` ngoài transaction. Adapter dùng lại phép đọc ownership
+của SP-041 trên đúng account và revision. Permalink có query được giữ ở job
+để mở đúng bài. Root dùng chung chỉ nhận permalink đáp ứng định dạng của
+`PublishedPostInput`.
+
 cancelForConnection(channelId, revision) chỉ hủy revision được chỉ định; không ảnh hưởng kết nối mới.
 Hủy phải truyền đến HTTP Call và chặn callback muộn. Hủy không có nghĩa provider đã rollback.
 Nếu đã gửi, queue giữ trạng thái cần đối soát ngay cả khi callback UI bị bỏ qua.
