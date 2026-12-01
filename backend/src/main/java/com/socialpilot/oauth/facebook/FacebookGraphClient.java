@@ -96,10 +96,7 @@ public final class FacebookGraphClient {
                 }
                 stage = "instagram_token";
                 JsonNode metadata = pageTokenMetadata(pageToken, stage);
-                List<String> scopes = new ArrayList<>();
-                for (JsonNode scope : metadata.path("scopes")) {
-                    if (scope.isTextual() && scope.asText().matches("[a-z][a-z0-9_]*")) scopes.add(scope.asText());
-                }
+                List<String> scopes = grantedScopes(metadata);
                 if (!scopes.containsAll(List.of("instagram_basic", "instagram_content_publish",
                         "pages_read_engagement"))) throw OAuthFlowException.accessDenied();
                 LOGGER.info("Instagram token exchange verified: originalUserExpiresInSeconds={} "
@@ -122,7 +119,7 @@ public final class FacebookGraphClient {
                     || !pageName.equals(text(identity, "name"))) throw OAuthFlowException.providerError();
             stage = "page_token";
             JsonNode metadata = pageTokenMetadata(pageToken, stage);
-            return new PageIdentity(properties.getTargetPageId(), pageName, pageToken, null, null, List.of(),
+            return new PageIdentity(properties.getTargetPageId(), pageName, pageToken, null, null, grantedScopes(metadata),
                     positiveEpoch(metadata, "expires_at"), positiveEpoch(metadata, "data_access_expires_at"));
         } catch (OAuthFlowException exception) {
             LOGGER.warn("Facebook OAuth stopped at stage={} code={}", stage, exception.getCode());
@@ -158,6 +155,18 @@ public final class FacebookGraphClient {
                     exception.getClass().getSimpleName());
             throw OAuthFlowException.providerError();
         }
+    }
+
+    private static List<String> grantedScopes(JsonNode metadata) {
+        List<String> scopes = new ArrayList<>();
+        JsonNode values = metadata.path("scopes");
+        if (values.isArray()) {
+            for (JsonNode scope : values) {
+                if (scope.isTextual() && scope.asText().matches("[a-z][a-z0-9_]*")
+                        && !scopes.contains(scope.asText())) scopes.add(scope.asText());
+            }
+        }
+        return scopes;
     }
 
     private JsonNode pageTokenMetadata(String pageToken, String stage) {

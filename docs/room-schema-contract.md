@@ -6,7 +6,7 @@ Hợp đồng này mô tả mô hình logic và kế hoạch migration để mod
 
 ## 1. Baseline phải bảo toàn
 
-Baseline `0348982` chỉ có bảng `drafts` trong `socialpilot.db`. [Schema v1](../android/app/schemas/com.socialpilot.app.data.local.AppDatabase/1.json) là nguồn tạo fixture nâng cấp.
+Baseline `0348982` chỉ có bảng `drafts` trong `socialpilot.db`. [Schema v1](../android/app/schemas/com.socialpilot.app.data.local.AppDatabase/1.json) được giữ làm đầu vào fixture nâng cấp; schema hiện hành được mô tả ở mục 6.
 
 | Cột | Khai báo v1 | Quy tắc tương thích |
 |---|---|---|
@@ -14,7 +14,7 @@ Baseline `0348982` chỉ có bảng `drafts` trong `socialpilot.db`. [Schema v1]
 | `topic` | `TEXT`, nullable | Bảo toàn dữ liệu đã lưu, kể cả `NULL`. Luồng tạo mới qua repository vẫn validate và trim |
 | `createdAt` | `INTEGER NOT NULL` | Giữ epoch millisecond. Khi bằng nhau, dùng `id` để sắp xếp |
 
-[DraftDao](../android/app/src/main/java/com/socialpilot/app/data/local/DraftDao.java) đọc 20 dòng gần nhất theo `createdAt DESC, id DESC`. [DraftRepository](../android/app/src/main/java/com/socialpilot/app/data/repository/DraftRepository.java) ghi epoch ms trên executor. Chuỗi migration hiện hành của [AppContainer](../android/app/src/main/java/com/socialpilot/app/core/AppContainer.java) được đối chiếu ở mục 6.
+[DraftDao](../android/app/src/main/java/com/socialpilot/app/data/local/DraftDao.java) đọc 20 dòng gần nhất theo `createdAt DESC, id DESC`. [DraftRepository](../android/app/src/main/java/com/socialpilot/app/data/repository/DraftRepository.java) ghi epoch ms trên executor. [AppContainer](../android/app/src/main/java/com/socialpilot/app/core/AppContainer.java) dùng builder production `AppDatabase.open()` với chuỗi migration ở mục 6, không dùng destructive fallback.
 
 ## 2. Quan hệ và trách nhiệm dữ liệu
 
@@ -36,7 +36,7 @@ ContentVersion * ── 0..1 ImageRef
 | Draft v1, brief, source | Thiện → Đạt, Minh | Độc lập với kết nối kênh. Xóa một kênh chỉ gỡ liên kết tương ứng |
 | Link kênh, version, approval, ảnh của version | Thiện → Đạt, Minh | Version thuộc đúng một link. Parent và con trỏ current/approved cùng link. Enqueue chỉ nhận version vừa là current vừa có approval còn hiệu lực. Khi lưu version current mới, đánh dấu cần duyệt lại |
 | Channel, credential ref OAuth, publish job | Minh → Thiện, Đạt, Nghị | Scope theo kênh. Minh sở hữu vòng đời kết nối, invalidation, đối soát publish và xóa token |
-| PublishedPost | Nghị (SP-041) cung cấp bảng và DAO chung → Minh (SP-025), inbox và analytics | Bài có sẵn được nhập theo scope xác minh. Bài do SP-025 đăng dùng cùng ID local và khóa `(channelId, externalPostId)` |
+| PublishedPost | Nghị/SP-041 → Minh/SP-025, inbox và analytics | Root local chung, unique `(channelId, externalPostId)`. Nhập bài có sẵn độc lập PublishJob; SP-025 dùng cùng root khi tích hợp |
 | AI session, attempt, checkpoint, usage | Đạt → Thiện, Nghị | Scope chung hoặc scope kênh tường minh. Checkpoint, partial text và log riêng của kênh được dọn khi ngắt. Quyết định giữ tổng chi phí sau ngắt được theo dõi ở mục 7 |
 | Comment, sync cursor, snapshot, metric, goal | Nghị → Thiện, Minh | Comment/cursor/snapshot thuộc kênh. Goal mang scope tường minh. Goal cấp kênh được dọn theo kênh, goal độc lập giữ lại |
 | ImageRef và nội dung ảnh | Owner tạo ảnh → Thiện, Minh | Ảnh có thể được nhiều version tham chiếu. Dọn file chỉ sau khi xác định không còn reference hoạt động |
@@ -47,7 +47,7 @@ Các hợp đồng đang review dùng làm đầu vào đối chiếu: [SP-009 s
 
 - Tên bảng mới dùng danh từ số nhiều, chữ thường và dấu gạch dưới khi có nhiều từ. Cột mới dùng `lowerCamelCase` theo schema v1. Ghi tên lưu trữ rõ trong entity khi tên Java có thể đổi độc lập.
 - ID local mới là chuỗi opaque, ưu tiên UUID sinh trên thiết bị trước khi enqueue hoặc gọi mạng. Giữ nguyên kiểu `long` và giá trị PK của `drafts.id`. Nếu nhập draft cũ, lưu mapping theo `legacyDraftId` với ràng buộc duy nhất, để mỗi dòng v1 chỉ nhập một lần.
-- Giữ external ID và URN đúng dạng provider trả về, kể cả hoa/thường và số 0 đầu. Tránh ép sang số, ghép ID bằng delimiter hoặc dùng display name làm khóa. Khi đã xác nhận semantics tài khoản, Minh dùng tuple `(platform, accountType, externalAccountId)` cho kết nối cùng danh tính. `connectionRevision` đánh dấu đời kết nối và phải đổi khi ngắt/thay kết nối.
+- Giữ external ID và URN đúng dạng provider trả về, kể cả hoa/thường và số 0 đầu. Tránh ép sang số, ghép ID bằng delimiter hoặc dùng display name làm khóa. Khi đã xác nhận semantics tài khoản, Minh dùng tuple `(platform, accountType, externalAccountId)` cho kết nối cùng danh tính. `connectionRevision` đánh dấu đời kết nối. SP-024 commit tombstone DISCONNECTED cùng r để chặn ghi; reconnect/thay grant lên r+1 sau retirement.
 - Khai báo FK cho quan hệ bắt buộc có cùng vòng đời và index các cột FK bên con dùng để join/xóa. Dùng composite FK hoặc kiểm tra trong transaction khi cần ràng buộc parent/version/subject thuộc cùng scope. Thành phần khóa nghiệp vụ bắt buộc phải `NOT NULL`. Ghi rõ phạm vi nullable cho cột dùng trong unique index vì SQLite cho phép nhiều giá trị `NULL`.
 
 | Đối tượng | Khóa nghiệp vụ và xử lý trùng | Index truy vấn cần xác nhận cùng owner |
@@ -81,23 +81,26 @@ Room chỉ lưu opaque credential reference khi cần. Key/token nằm trong kho
 
 ## 6. Thứ tự migration từ v1 và kiểm thử
 
-Đối chiếu `socialpilot.db` tại `main` `5127ff867aa7d0915a57df8abe559b225bc55922` ngày 30/11/2026. [AppDatabase](../android/app/src/main/java/com/socialpilot/app/data/local/AppDatabase.java) đang ở v2 và đã đăng ký `MIGRATION_1_2` trong AppContainer. Bước Channel giữ bảng `drafts`, thêm `channels` và `channel_secret_cleanup`. `channels` dùng UUID nội bộ và khóa danh tính duy nhất `(platform, accountType, externalAccountId)`. Room lưu tham chiếu và revision của credential cùng hạn hiệu lực tính bằng epoch millisecond. Token thuộc namespace `SOCIAL_TOKEN` của SP-027. Cả hai bước của Thiện đang chờ vào `main` qua [#82](https://github.com/nigPeter2503/Social_Pilot/pull/82).
+Đối chiếu main đã fetch `5fec7587b6e5687eab4673004d30a92fd18e224f` ngày 01/12/2026: AppDatabase vẫn v4 với chuỗi 1→2→3→4; #82 và #118 đã merge. #113 đã vào main qua `2d1f420`; nội dung chờ slot tại SHA cũ được bàn giao Đạt thay thế. PR #87 hiện triển khai v5 bên dưới. Slot được chứng minh bằng ACK/handoff, không suy từ việc merge tài liệu.
 
-| Thứ tự | Ticket, owner và trạng thái | Nội dung schema |
+Ngày 30/11/2026, main `81b46d03dd60f341b9440984cac7f969d0866096` đã có production v4.
+Thiện xác nhận #113 tại `cd4e7ec`; [Đạt bàn giao slot 4→5 cho Nghị](https://github.com/nigPeter2503/Social_Pilot/pull/87#issuecomment-7283247653).
+Các điều kiện chờ slot trước đó đã được giải quyết. PR #87 triển khai production v5 theo chuỗi sau.
+
+| Thứ tự | Owner và đầu vào | Schema |
 |---|---|---|
-| `1 → 2` | SP-022, Minh. Đã vào `main` qua [#96](https://github.com/nigPeter2503/Social_Pilot/pull/96) | Thêm Channel và hàng dọn credential. Giữ draft v1, ID local, khóa danh tính kênh và opaque credential reference |
-| `2 → 3` | SP-035, Thiện. [Schema v3 của #82 tại `cc6a943`](https://github.com/nigPeter2503/Social_Pilot/blob/cc6a943c19df25fd9bd1ed33d7fc943a8ebd96cf/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/3.json) | Thêm brief, nguồn và target. Giữ schema Channel v2 và bảng draft |
-| `3 → 4` | SP-036, Thiện. [#83](https://github.com/nigPeter2503/Social_Pilot/pull/83) đã vào nhánh #82 tại `ee8d74f`. [Schema v4 của #82 tại `cc6a943`](https://github.com/nigPeter2503/Social_Pilot/blob/cc6a943c19df25fd9bd1ed33d7fc943a8ebd96cf/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/4.json) | Mở rộng target với con trỏ current/approved. Thêm content version và lịch sử duyệt |
-| `4 → 5` | SP-041, Nghị. **Đề xuất chờ Thiện xác nhận**. [#87](https://github.com/nigPeter2503/Social_Pilot/pull/87) hiện kiểm chứng trên database instrumentation riêng | Thêm `published_posts` trước, sau đó `comments`, `comment_queries` và `comment_membership` trong cùng lượt migration |
+| 1→2 | Minh/SP-022, đã vào main | Channel và credential cleanup; giữ drafts |
+| 2→3 | Thiện/SP-035, #82 đã vào main | Brief, sources, targets |
+| 3→4 | Thiện/SP-036, qua #82 | Content version, current/approved pointers và approval history |
+| 4→5 | Nghị/SP-041, #87 | Tạo published_posts trước comments, comment_queries, comment_membership; không thêm Snapshot/MetricSample hoặc publish queue |
 
-### Bàn giao lượt SP-041
-
-- **Thứ tự merge dự kiến** là [#82 chứa SP-035 và SP-036/v4](https://github.com/nigPeter2503/Social_Pilot/pull/82) → migration v5 của [SP-041/#43](https://github.com/nigPeter2503/Social_Pilot/issues/43). `main` giữ v2 cho tới khi #82 được merge. Thiện đối chiếu `MIGRATION_2_3`, `MIGRATION_3_4` và `4.json` trên #82. Sau khi #82 vào `main`, Đạt đối chiếu chuỗi production, schema v4 thực tế và slot `4 → 5` trước khi bàn giao cho Nghị. Nếu chuỗi hoặc version đã thay đổi, chốt lại slot trước khi sửa `AppDatabase`.
-- **Nghị giữ lượt schema cho SP-041** sau khi slot được xác nhận và v4 vào `main`. Khi `main` đã lên v4, PR của Nghị đăng ký bốn entity và `CommentSyncDao` trong `AppDatabase`, nối `MIGRATION_4_5` vào builder production và export `5.json`. Schema v1–v4 là đầu vào nâng cấp và được giữ lại. [Schema candidate của #87](https://github.com/nigPeter2503/Social_Pilot/blob/e0380e1ec6ee2961ad9887baad15235fb054d8c5/android/app/src/main/java/com/socialpilot/app/data/local/commentsync/CommentTables.java)
-- **PublishedPost là root chung** của comment và snapshot theo bài. `published_posts` trỏ về Channel và giữ unique `(channelId, externalPostId)`. Comment và query trỏ về bài local. Membership trỏ về query. Ghi bài, comment, cursor và attempt theo transaction cùng Room với Channel, kiểm scope/revision trong transaction. Luồng nhập bài đã có dùng root này độc lập với PublishJob. SP-025 dùng lại root khi tích hợp.
-- **Nối production** cần đăng ký DAO trên chính `socialpilot.db` để AppContainer có thể cấp repository cho inbox và Worker. `CommentCandidateDatabase`, `PrototypeDatabase` và `LedgerDatabase` có chuỗi version riêng. Bốn bảng mới bắt đầu rỗng khi nâng cấp. Giữ nguyên Draft, Channel, credential reference, Brief, version và approval. Snapshot/MetricSample, publish queue và checkpoint AI chờ lượt schema riêng.
-- **Điểm nối ngắt kênh** cần Minh và Nghị đối chiếu trước khi bật cleanup. [#108](https://github.com/nigPeter2503/Social_Pilot/pull/108) đã vào `main` và ghi `DISCONNECTED` ở revision r trước khi gọi hook. [#87](https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6104567487) hiện đòi revision đã tăng, nên ca cùng revision trả `REVISION_NOT_RETIRED`. Kiểm ba trạng thái gồm từ chối dọn khi CONNECTED r, dọn đúng r khi DISCONNECTED r, và giữ dữ liệu của CONNECTED r+1 cùng kênh B khi retry cleanup. Việc sửa và chạy các ca này thuộc PR triển khai.
-- **Kiểm chứng của PR migration** gồm cài mới v5 và nâng `1 → 5`, `2 → 5`, `3 → 5`, `4 → 5` trên API 23 và 36. So schema export, kiểm dữ liệu cũ và khóa/FK bốn bảng mới, rollback trang comment khi lỗi sau ghi dòng, đọc lại cache/cursor sau mở DB và chặn ghi từ revision đã ngắt. Hồ sơ candidate hỗ trợ đối chiếu hành vi. Migration production v5 và các ca nâng cấp này đang `NOT_RUN`.
+`AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ bốn migration.
+`PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
+Comment/query FK đến local post; membership FK query với cascade. Scope platform/channel/revision/post được writer kiểm trong cùng transaction với page/membership/checkpoint/attempt.
+Luồng nhập bài có sẵn không cần PublishJob. CommentRoomStore dùng chính AppDatabase; candidate chỉ còn là fixture độc lập. PrototypeDatabase và LedgerDatabase có chuỗi version riêng. Bốn bảng mới rỗng sau upgrade, dữ liệu cũ được giữ.
+Sau reconnect hoặc đổi grant, nhập lại cùng bài bằng ownership GET mới rồi gọi `revalidateOwnership` trong transaction. Chỉ cùng owner và revision hiện hành lớn hơn được gắn lại root, giữ local ID và metadata. `upsert`/lookup không tự promote revision. Query/comment/attempt giữ revision riêng; cleanup r không được xóa dữ liệu r+1. [Handoff và regression reconnect](handoffs/sp-041-published-post-input.md#reconnect-cùng-bài--01122026).
+Schema exports v1–v4 giữ nguyên; Room processor tạo `5.json`.
+[Ma trận production API 23/36 và gate live](sp-041-production-v5-verification-2026-11-30.md).
 
 Mỗi lượt schema có một owner sửa khai báo database, version và chuỗi migration chung. Chủ module đưa entity/DAO, migration, schema export và kiểm thử vào cùng PR. Đạt đối chiếu các đường từ mọi version được hỗ trợ, thứ tự merge và schema mới trên fresh install. Migration cần backfill, đổi ràng buộc hay chuyển ownership dùng migration tường minh. Cấm destructive fallback và xóa database để vượt qua kiểm thử.
 

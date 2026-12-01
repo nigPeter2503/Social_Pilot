@@ -167,9 +167,7 @@ public final class EditorPersistenceInstrumentedTest {
                 AppDatabase.MIGRATION_3_4);
         migrated.close();
 
-        AppDatabase database = Room.databaseBuilder(context, AppDatabase.class, name)
-                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
-                        AppDatabase.MIGRATION_3_4).build();
+        AppDatabase database = AppDatabase.open(context, name);
         try {
             assertNull(database.editor().link("brief-1", "fb").currentVersionId);
             database.editor().saveVersion(version("fb-v1", "fb", null, "Text"), null, 100);
@@ -177,9 +175,7 @@ public final class EditorPersistenceInstrumentedTest {
         } finally {
             database.close();
         }
-        database = Room.databaseBuilder(context, AppDatabase.class, name)
-                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
-                        AppDatabase.MIGRATION_3_4).build();
+        database = AppDatabase.open(context, name);
         try {
             assertEquals("fb-v1", database.editor()
                     .requireEnqueueable("brief-1", "fb", "fb-v1").versionId);

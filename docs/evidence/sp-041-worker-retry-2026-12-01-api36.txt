@@ -1,0 +1,58 @@
+SP-041 Worker retry regression / API36 / emulator-5592
+METHOD longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor
+
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.342
+
+OK (1 test)
+
+
+
+METHOD retryBudgetCountsActualFailuresAcrossWorkerRecreation
+
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.06
+
+OK (1 test)
+
+
+
+METHOD invalidatedWorkCancelsRunningAndNetworkConstrainedQueries
+
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.583
+
+OK (1 test)
+
+
+
+METHOD stopCancelsInFlightHttp
+
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.11
+
+OK (1 test)
+
+
+
+METHOD networkLossDuringSecondPageKeepsCheckpointAndResumes
+
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 30.083
+
+OK (1 test)
+
+
+
+Production Room regression
+
+com.socialpilot.app.core.CommentRoomDeviceTest:.........
+
+Time: 1.849
+
+OK (9 tests)
