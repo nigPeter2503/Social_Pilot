@@ -1,8 +1,8 @@
-# SP-033 (phần 2h) — Mapping checkpoint và khôi phục pipeline
+# SP-033 — Mapping checkpoint và khôi phục pipeline
 
 Issue [#35](https://github.com/nigPeter2503/Social_Pilot/issues/35) · F2.B4/B5 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-031 ([pipeline văn bản](agent-pipeline-text-stages.md)), SP-029 ([ledger](ai-budget-ledger-contract.md)). Người cần chốt cùng: Thiện (schema/boundary), Minh (sự kiện ngắt kênh).
 
-> **Trạng thái: PARTIAL.** Đây là phần 2h của ticket 12h. Đã có: policy thuần, seam lưu checkpoint, `restore` không dispatch, test bằng fake provider. **Chưa có:** store Room production, nối vào `AppContainer`/UI, ca restart/process death thật, xoay màn hình. Ticket #35 và F2.B4/B5 vẫn mở; PR này không đóng #35.
+> **Trạng thái: PARTIAL.** Đã có policy, giữ phiên qua tạo lại Activity và kiểm chứng checkpoint trên Room thử nghiệm. Store Room production, khôi phục UI sau process death và ca phục hồi xuyên sáu bước còn mở trong #35.
 
 ## 1. Đã làm trong 2h
 
@@ -60,11 +60,11 @@ Checkpoint không quyết toán chi phí. Ledger SP-029 tự khôi phục lúc k
 
 ## 6. Ngắt kênh
 
-Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log riêng của kênh được dọn khi ngắt. `CheckpointStore.forgetChannel(channelId, retiredConnectionRevision)` ghi mốc revision đã ngắt cùng lượt dọn. Snapshot đến sau bị lọc nhánh cùng kênh ở revision đã ngắt hoặc cũ hơn. Lượt dọn giữ revision checkpoint để nhánh còn lại lưu được cập nhật kế tiếp. Session rỗng bị xóa và không nhận ghi trễ. Kết nối mới hơn vẫn được lưu. Ledger dùng `BudgetLedger.forgetChannel` riêng. Quyết định giữ tổng chi phí sau ngắt và việc nối sự kiện từ SP-022 còn chờ Minh.
+Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log riêng của kênh được dọn khi ngắt. `CheckpointStore.forgetChannel(channelId, retiredConnectionRevision)` ghi mốc revision đã ngắt cùng lượt dọn. Snapshot đến sau bị lọc nhánh cùng kênh ở revision đã ngắt hoặc cũ hơn. Lượt dọn giữ revision checkpoint để nhánh còn lại lưu được cập nhật kế tiếp. Session rỗng bị xóa và không nhận ghi trễ. Kết nối mới hơn vẫn được lưu. Ledger dùng `BudgetLedger.forgetChannel` riêng. Hook ngắt kênh theo revision của SP-024 đã vào main qua #108. Nối hook đó với store checkpoint production thuộc phần tích hợp.
 
 ## 7. Đề xuất schema Room — CHƯA ÁP DỤNG, cần chốt với Thiện
 
-Đề xuất lưu checkpoint trong `socialpilot.db` của editor để đối chiếu scope và áp dụng version cùng transaction. Chốt số version sau khi #82 và #83 vào `main`. Chưa có migration.
+Đề xuất lưu checkpoint trong `socialpilot.db` của editor để đối chiếu scope và áp dụng version cùng transaction. `main` đang ở v4 và slot `4 → 5` đã bàn giao cho SP-041. Checkpoint chờ lượt schema riêng. [Bàn giao cho Nghị](https://github.com/nigPeter2503/Social_Pilot/pull/87#issuecomment-7283247653)
 
 | Bảng | Cột chính | Khóa |
 |---|---|---|
@@ -94,15 +94,42 @@ Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log 
 | Writer từ chối ghi, pipeline vẫn hoàn tất và observer vẫn nhận trạng thái | PASS (unit) | `ChannelPipelineTest.checkpointWriterFailureDoesNotLeaveAnAsyncStageRunning` |
 | Checkpoint ở thay đổi cấu trúc, không ở delta; revision tăng dần | PASS (unit) | `ChannelPipelineTest.structuralChangesAreCheckpointedButStreamedDeltasAreNot` |
 | Restore không gửi, không reserve; retry dùng requestId mới, giữ outline | PASS (unit, fake provider qua gateway thật) | `ChannelPipelineTest.restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest` |
-| Store Room: ghi/đọc/guard trong transaction | NOT_RUN | Chưa có store Room |
+| Store Room thử: ghi/đọc/guard và rollback trong transaction | PASS (emulator) | `RoomCheckpointDeviceTest`, DB file riêng thuộc APK test |
 | Process death thật (`am kill` khi đang stream) rồi mở lại app | NOT_RUN | Chưa nối store/UI |
-| Xoay màn hình giữa stream giữ session | NOT_RUN | Chưa có UI pipeline |
-| Ledger `UNCERTAIN` khớp stage `INTERRUPTED` cùng requestId sau restart | NOT_RUN | Chưa nối hai luồng khởi động |
+| Tạo lại Activity khi hai nhánh còn chờ xử lý giữ cùng session | PASS (emulator, fixture) | `AgentRunLifecycleDeviceTest` kiểm tra cùng ViewModel, sessionId và số tác vụ đã xếp hàng, rồi hủy và thử lại riêng Facebook. Xoay khi provider thật đang stream còn NOT_RUN. |
+| Ledger `UNCERTAIN` khớp stage `INTERRUPTED` cùng requestId sau mở lại DB | PASS (emulator, hai DB thử) | `reopenedCheckpointAndLedgerCorrelateTheSameInterruptedAttempt`. Ca production khi app khởi động lại còn NOT_RUN. |
 | Retry độc lập từng kênh sau restore với hai kênh | NOT_RUN ở production | Unit chỉ phủ một kênh sau restore; hai kênh độc lập đã phủ ở SP-031 khi không restore |
-| Ngắt kênh thật (SP-022) gọi `forgetChannel` | NOT_RUN | SP-022 chưa merge |
+| Ngắt kênh gọi `forgetChannel` của store checkpoint production | NOT_RUN | SP-024 đã có hook và store thử đã qua ca dọn theo revision. Chờ nối store production. |
 
 Không dùng evidence prototype SP-017 thay cho các ca NOT_RUN.
 
 ## 9. Ngoài phạm vi 2h (10h còn lại của #35)
 
-Store Room và migration; nối khởi động (đọc `all()`, restore, hiển thị trạng thái gián đoạn); ViewModel giữ session qua xoay màn hình; nối ngắt kênh; ca process death thật trên emulator; tích hợp coordinator SP-014 khi merge (snapshot giữ nguyên dạng). Không dựng lại coordinator SP-014 hay demo Room SP-017.
+Store Room và migration, khôi phục lúc khởi động, ca process death thật và kiểm thử xuyên đủ sáu bước vẫn thuộc phần tiếp theo của #35. Runtime hiện tại dùng kiểm tra revision hiện có khi hiển thị và khi thao tác từng nhánh.
+
+## 10. Giữ phiên khi tạo lại Activity
+
+Màn hình chạy AI mở từ brief đã có target. Người dùng nhấn bắt đầu để tải brief và kiểm tra revision của kết nối. ViewModel gọi pipeline một lần cho mỗi lượt mở màn hình, hiển thị snapshot theo revision và chuyển nút hủy/thử lại đến đúng channelId. Hệ thống giải phóng ViewModel khi rời màn hình sẽ hủy các nhánh còn chạy. Sau khi tiến trình bị dừng, phiên mới chờ thao tác bắt đầu.
+
+Ngày 30/11/2026, Đạt chạy trên Windows 11 build 26200, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và compile SDK 36, trên bản thay đổi SP-033 từ `5fec758`. `assembleDebug`, `testDebugUnitTest` (533 ca), `lintDebug` và `assembleDebugAndroidTest` đạt. `AgentRunLifecycleDeviceTest` đạt 1/1 trên emulator API 37 x86_64. Fixture dùng pipeline thật với hàng đợi kiểm soát và gateway khóa dispatch, vì vậy phép thử không phát sinh gọi provider hoặc chi phí. Room, process death và đóng gói sang editor là các phép thử còn lại.
+
+## 11. Kiểm chứng checkpoint bằng DB thử
+
+`CheckpointTestDatabase` dùng một file Room v1 riêng trong `androidTest`. File chứa session có JSON phiên bản 1, dấu xóa theo session và revision đã ngắt theo channel. Payload lưu scope, fingerprint, revision, trạng thái, bước, attempt, requestId, phần văn bản đã checkpoint và kết quả rà quy tắc. Ledger là nguồn quyết toán qua requestId. Store thử kiểm chính sách và ghi trong một transaction. Lượt claim dùng snapshot mới nhất từ DB, kiểm scope trước khi cập nhật và chỉ một caller thắng khi hai kết nối cùng claim một revision.
+
+Ngày 01/12/2026, Đạt kiểm trên cây SP-033 xuất phát từ `6229ac5`, cùng môi trường Windows/JDK/SDK ở trên và Room 2.8.5. Build, lint và 533 unit test đạt. Instrumentation thực chạy trên emulator API 37 x86_64, đạt 7/7 ca Room và 1/1 ca Activity. Bảy ca Room phủ mở lại file, giữ partial và nhánh đã xong, restore không chọn provider, mismatch brief/revision, claim đồng thời, dọn theo revision và chống callback muộn, rollback SQLite khi đang dọn, codec lỗi và đối chiếu khoản `UNCERTAIN` trong một file ledger thử riêng. Khoản giữ 25 micros của fixture được giữ sau recovery.
+
+```powershell
+.\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
+adb -s emulator-5564 install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s emulator-5564 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.ai.pipeline.RoomCheckpointDeviceTest,com.socialpilot.app.ui.AgentRunLifecycleDeviceTest' com.socialpilot.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Store thử chạy I/O đồng bộ trên worker của phép thử. Khi nối production cần writer tuần tự ngoài session lock, tích hợp hook ngắt kênh, xử lý checkpoint khi app khởi động và mở rộng codec để giữ dữ liệu ảnh/gói từ SP-031. Ca process death thật của app, migration production và nhận gói trong editor giữ `NOT_RUN`.
+
+## 12. Hiển thị tiến độ trực tiếp khi stream
+
+Review trên #120 chỉ ra rằng ViewModel đọc lại snapshot mới nhất cho mỗi callback. Khi chunk và terminal cùng nằm trong hàng đợi main thread, UI có thể bỏ qua snapshot RUNNING. ViewModel nhận đúng dữ liệu của từng revision theo thứ tự, đồng thời kiểm lại các kênh còn hiệu lực trước khi render. Mỗi kênh hiển thị tên bước hiện tại hoặc bước đã lỗi bằng tài nguyên VI/EN.
+
+`AgentRunLifecycleDeviceTest.renderedStreamSurvivesRecreationAndQueuedTerminalDoesNotSkipRunningText` tái hiện trên `cf44962`: ca test thấy đoạn đầu trước khi kết thúc, nhưng thiếu trạng thái RUNNING chứa cả hai đoạn khi worker đã phát terminal. Trên bản sửa, ca test thấy cả hai cập nhật đúng thứ tự, tạo lại Activity giữa stream vẫn giữ sessionId và chỉ có một dispatch fixture. Chạy cùng lớp Room checkpoint trên emulator API 37, Windows 11 build 26200, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và compile SDK 36. Stream đi qua gateway và ledger thật trên DB thử, với provider điều khiển trong test.
