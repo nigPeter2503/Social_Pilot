@@ -133,7 +133,7 @@ public final class PublicArticleRepository {
         return new Result(url, url, "", "", reason);
     }
 
-    private static final class PublicDns implements Dns {
+    static final class PublicDns implements Dns {
         @Override public List<InetAddress> lookup(String hostname) throws UnknownHostException {
             List<InetAddress> addresses = Dns.SYSTEM.lookup(hostname);
             for (InetAddress address : addresses) {
