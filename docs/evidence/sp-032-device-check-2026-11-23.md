@@ -58,3 +58,14 @@ adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.a
 ```
 
 Giá công khai của Flare theo token đã được đối chiếu. Phép thử vẫn dùng fixture giá cố định của ledger hiện hành. API thật và đối soát hóa đơn giữ `NOT_RUN`. [Cấu hình và công thức giá](../ai-channel-images-contract.md)
+
+### Template trong gói bàn giao SP-031
+
+Ngày 01/12/2026, trên [candidate #112 tại `0f3f098`](https://github.com/nigPeter2503/Social_Pilot/commit/0f3f09820f329d7aa4e2207aac6eeac7c974ee5a), Đạt chạy `ChannelPackageHandoffDeviceTest` và `TemplateRendererDeviceTest` trên emulator API 37, đạt **5/5**. Dùng một brief chọn hai kênh, provider text fixture, renderer Canvas thật và Room thử. Phép thử lưu từng gói thành phiên bản chưa duyệt bằng DAO hiện có và đối chiếu ref đã lưu với PNG đã giải mã. [Lệnh, mô tả ca thử và phạm vi](https://github.com/nigPeter2503/Social_Pilot/blob/0f3f09820f329d7aa4e2207aac6eeac7c974ee5a/docs/agent-pipeline-text-stages.md#6-kiểm-thử)
+
+| Kênh | Kết quả khi giải mã PNG từ ref bàn giao | Nguồn gốc và phí |
+|---|---|---|
+| Facebook Page | 1080 × 1080, ref và SHA-256 riêng. Facebook mất approval cũ khi lưu bản mới. Instagram giữ approval đến lượt lưu của chính kênh đó. | `TEMPLATE`, `NO_MODEL_SELECTED`, `specVerified=false`, requestId ảnh rỗng. |
+| Instagram Professional | 1080 × 1350, ref và SHA-256 riêng. Bản mới trong Room chưa duyệt. | `TEMPLATE`, `NO_MODEL_SELECTED`, `specVerified=false`, requestId ảnh rỗng. |
+
+Ledger ghi tám lượt text fixture và không có lượt ảnh. Ca callback cũ sau đổi brief, version hoặc revision kết nối tạo 0 phiên bản. Còn chờ Thiện xác nhận preset và nối thao tác nhận gói từ UI editor. Ca chia sẻ một ref giữa hai kênh rồi ngắt kênh qua luồng app, gọi provider ảnh thật và đối soát chi phí thật giữ `NOT_RUN`.
