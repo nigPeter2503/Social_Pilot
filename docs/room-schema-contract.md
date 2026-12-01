@@ -125,6 +125,14 @@ kiểm phiên bản hiện hành đã duyệt và revision còn kết nối. M�
 `publish_request_keys` giữ từng request ID, kể cả lần bấm lại trỏ về job cũ.
 Nếu request ID đã dùng cho đầu vào khác, DAO trả `REQUEST_CONFLICT`.
 
+Người dùng có thể xác nhận thử lại lỗi mạng, xác thực hoặc quyền đã dừng
+trước dispatch trong cùng revision. Trong một giao dịch Room, DAO kiểm lại
+approval, revision và ID job bị từ chối, thay job đó bằng job `QUEUED` có ID
+mới rồi gắn lại các request ID cũ để phát lại request vẫn idempotent. WorkManager
+dùng ID mới để xếp lượt chạy và khôi phục sau khi mở lại app. Sau reconnect,
+admission chỉ thay job cũ trước dispatch khi người dùng xác nhận đăng mới.
+Job đã có dấu dispatch hoặc kết quả đăng vẫn giữ khóa chống trùng.
+
 `claimForDispatch` kiểm lại điều kiện ngay trước lệnh có thể tạo bài, rồi
 chuyển nguyên tử `QUEUED` sang `DISPATCHING`. Nó lưu ID của lần gửi và
 container Instagram đã chuẩn bị, sau đó trả `PublishRequest` cho adapter.

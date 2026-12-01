@@ -208,6 +208,8 @@
   <string name="editor_publish_button">Đăng bài</string>
   <string name="editor_publish_confirm">Gửi phiên bản đã duyệt lên Facebook Page khi có mạng?</string>
   <string name="editor_publish_resume">Tiếp tục kiểm tra</string>
+  <string name="editor_publish_retry">Thử lại</string>
+  <string name="editor_publish_network_before_send">Mất kết nối khi kiểm tra Facebook Page. Bài chưa được gửi.</string>
   <string name="editor_publish_open">Mở bài gốc</string>
   <string name="editor_publish_queued">Đã xếp hàng. Bài sẽ được gửi khi có mạng.</string>
   <string name="editor_publish_sending">Đang gửi bài đã duyệt…</string>

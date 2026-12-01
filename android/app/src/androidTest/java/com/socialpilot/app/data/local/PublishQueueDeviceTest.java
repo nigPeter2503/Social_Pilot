@@ -13,6 +13,7 @@ import com.socialpilot.app.domain.contract.social.AccountType;
 import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
+import java.util.Collections;
 import java.util.UUID;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -22,6 +23,7 @@ import static com.socialpilot.app.data.local.PublishJobDao.Decision.CONNECTION_C
 import static com.socialpilot.app.data.local.PublishJobDao.Decision.CREATED;
 import static com.socialpilot.app.data.local.PublishJobDao.Decision.EXISTING;
 import static com.socialpilot.app.data.local.PublishJobDao.Decision.REQUEST_CONFLICT;
+import static com.socialpilot.app.data.local.PublishJobDao.Decision.RETRY_UNAVAILABLE;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -31,6 +33,90 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
 public final class PublishQueueDeviceTest {
+    @Test public void explicitRetryReplacesUnsentJobAndSurvivesReopening() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String name = "publish-retry-" + UUID.randomUUID() + ".db";
+        AppDatabase db = AppDatabase.open(context, name);
+        try {
+            seed(db);
+            PublishJobDao dao = db.publishJobs();
+            String oldId = dao.admit(request("first", 2), 10).jobId;
+            dao.rejectBeforeSend(oldId, "NETWORK_ERROR");
+            assertTrue(dao.job(oldId).canRetryBeforeDispatch());
+            assertEquals(oldId, dao.admit(request("ordinary", 2), 11).jobId);
+
+            PublishJobDao.Admission retry = dao.retryBeforeDispatch(request("retry", 2), 12, oldId);
+            assertEquals(CREATED, retry.decision);
+            assertNull(dao.job(oldId));
+            assertEquals(RETRY_UNAVAILABLE, dao.retryBeforeDispatch(request("double", 2), 13, oldId).decision);
+            assertEquals(retry.jobId, dao.retryBeforeDispatch(request("retry", 2), 13, oldId).jobId);
+            assertEquals(retry.jobId, dao.admit(request("first", 2), 13).jobId);
+            assertEquals(REQUEST_CONFLICT, dao.admit(request("first", 3), 13).decision);
+
+            db.close();
+            db = AppDatabase.open(context, name);
+            dao = db.publishJobs();
+            assertEquals(Collections.singletonList(retry.jobId), dao.unfinishedJobIds());
+            dao.rejectBeforeSend(oldId, "NETWORK_ERROR");
+            assertNull(dao.claimForDispatch(oldId, null, 14));
+            assertNotNull(dao.claimForDispatch(retry.jobId, null, 14));
+            assertNull(dao.claimForDispatch(retry.jobId, null, 14));
+        } finally {
+            db.close();
+            context.deleteDatabase(name);
+        }
+    }
+
+    @Test public void reconnectRequiresNewAdmissionAndCurrentApproval() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AppDatabase db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
+        try {
+            seed(db);
+            PublishJobDao dao = db.publishJobs();
+            String oldId = dao.admit(request("first", 2), 10).jobId;
+            dao.rejectBeforeSend(oldId, "PERMISSION_REQUIRED");
+            SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
+            sql.execSQL("UPDATE channels SET connectionRevision = 3");
+            assertEquals(RETRY_UNAVAILABLE, dao.retryBeforeDispatch(request("retry", 3), 11, oldId).decision);
+            sql.execSQL("UPDATE brief_targets SET approvedVersionId = NULL");
+            assertEquals(APPROVAL_REQUIRED, dao.admit(request("new", 3), 12).decision);
+            sql.execSQL("UPDATE brief_targets SET approvedVersionId = 'version'");
+            PublishJobDao.Admission fresh = dao.admit(request("new", 3), 13);
+            assertEquals(CREATED, fresh.decision);
+            assertNull(dao.job(oldId));
+            assertEquals(3, dao.job(fresh.jobId).connectionRevision);
+            assertEquals(3, dao.claimForDispatch(fresh.jobId, null, 14).connectionRevision);
+        } finally {
+            db.close();
+        }
+    }
+
+    @Test public void reconnectPreservesLockForRejectedDispatchAndKnownOrUncertainResults() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        for (String state : new String[]{"DISPATCHING", "REJECTED", "UNKNOWN", "PUBLISHED_URL_PENDING", "SUCCESS"}) {
+            AppDatabase db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
+            try {
+                seed(db);
+                PublishJobDao dao = db.publishJobs();
+                String oldId = dao.admit(request("first", 2), 10).jobId;
+                assertNotNull(dao.claimForDispatch(oldId, null, 11));
+                SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
+                sql.execSQL("UPDATE publish_jobs SET state = ?, errorCode = 'NETWORK_ERROR', postId = ?",
+                        new Object[]{state, "SUCCESS".equals(state) || "PUBLISHED_URL_PENDING".equals(state) ? "post" : null});
+                assertFalse(dao.job(oldId).canRetryBeforeDispatch());
+                assertEquals(RETRY_UNAVAILABLE, dao.retryBeforeDispatch(request("retry", 2), 12, oldId).decision);
+                sql.execSQL("UPDATE channels SET connectionRevision = 3");
+                PublishJobDao.Admission admission = dao.admit(request("new", 3), 13);
+                assertEquals(EXISTING, admission.decision);
+                assertEquals(oldId, admission.jobId);
+                assertEquals(state, dao.job(oldId).state);
+                assertNull(dao.claimForDispatch(oldId, null, 14));
+            } finally {
+                db.close();
+            }
+        }
+    }
+
     @Test public void approvedVersionReturnsTheSamePersistedJobAfterReopening() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         String name = "publish-queue-" + UUID.randomUUID() + ".db";

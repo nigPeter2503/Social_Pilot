@@ -227,8 +227,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 && target != null && current != null && current.versionId.equals(target.approvedVersionId)
                 && "FACEBOOK".equals(target.platform) && current.imageReference != null;
         boolean canResume = job != null && ("QUEUED".equals(job.state) || "PUBLISHED_URL_PENDING".equals(job.state));
-        binding.publishVersion.setEnabled(canSubmit && (job == null || canResume));
-        binding.publishVersion.setText(canResume ? R.string.editor_publish_resume : R.string.editor_publish_button);
+        boolean canRetry = job != null && job.canRetryBeforeDispatch();
+        binding.publishVersion.setEnabled(canSubmit && (job == null || canResume || canRetry));
+        int publishAction = canRetry ? R.string.editor_publish_retry : canResume
+                ? R.string.editor_publish_resume : R.string.editor_publish_button;
+        binding.publishVersion.setText(publishAction);
         binding.openPublishedPost.setVisibility(job != null && "SUCCESS".equals(job.state)
                 && job.permalink != null ? View.VISIBLE : View.GONE);
         int status = publishFeedback;
@@ -239,7 +242,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 case "UNKNOWN": status = R.string.editor_publish_unknown; break;
                 case "PUBLISHED_URL_PENDING": status = R.string.editor_publish_link_pending; break;
                 case "SUCCESS": status = R.string.editor_publish_success; break;
-                case "REJECTED": status = publishRejection(job.errorCode); break;
+                case "REJECTED":
+                    status = canRetry && "NETWORK_ERROR".equals(job.errorCode)
+                            ? R.string.editor_publish_network_before_send : publishRejection(job.errorCode);
+                    break;
                 default: break;
             }
         } else if (status == 0 && target != null && "INSTAGRAM".equals(target.platform)) {
@@ -264,17 +270,19 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         String versionId = current.versionId;
         PublishJobEntity job = currentPublishJob();
         if (job != null && "PUBLISHED_URL_PENDING".equals(job.state)) {
-            enqueuePublish(versionId);
+            enqueuePublish(versionId, null);
             return;
         }
-        new AlertDialog.Builder(this).setTitle(R.string.editor_publish_button)
+        String rejectedJobId = job != null && job.canRetryBeforeDispatch() ? job.jobId : null;
+        int action = rejectedJobId == null ? R.string.editor_publish_button : R.string.editor_publish_retry;
+        new AlertDialog.Builder(this).setTitle(action)
                 .setMessage(R.string.editor_publish_confirm)
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.editor_publish_button, (dialog, which) -> enqueuePublish(versionId))
+                .setPositiveButton(action, (dialog, which) -> enqueuePublish(versionId, rejectedJobId))
                 .show();
     }
 
-    private void enqueuePublish(String versionId) {
+    private void enqueuePublish(String versionId, String rejectedJobId) {
         if (!binding.publishVersion.isEnabled() || current == null || !versionId.equals(current.versionId)) return;
         enqueueing = true;
         publishFeedback = 0;
@@ -285,8 +293,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 ChannelRepository.Snapshot channel = container.channels.find(channelId);
                 if (channel != null && channel.connected()) {
                     PublishJobDao dao = container.database.publishJobs();
-                    PublishJobDao.Admission admission = dao.admit(new PublishRequest(UUID.randomUUID().toString(),
-                            channelId, channel.scope.connectionRevision, versionId), System.currentTimeMillis());
+                    PublishRequest request = new PublishRequest(UUID.randomUUID().toString(),
+                            channelId, channel.scope.connectionRevision, versionId);
+                    long now = System.currentTimeMillis();
+                    PublishJobDao.Admission admission = rejectedJobId == null ? dao.admit(request, now)
+                            : dao.retryBeforeDispatch(request, now, rejectedJobId);
                     if (admission.jobId != null) {
                         PublishJobEntity job = dao.job(admission.jobId);
                         if (job != null && job.connectionRevision == channel.scope.connectionRevision) {
@@ -299,6 +310,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                         feedback = R.string.editor_unapproved;
                     } else if (admission.decision == PublishJobDao.Decision.CONNECTION_CHANGED) {
                         feedback = R.string.editor_publish_connection_required;
+                    } else if (admission.decision == PublishJobDao.Decision.RETRY_UNAVAILABLE) {
+                        feedback = 0;
                     }
                 } else {
                     feedback = R.string.editor_publish_connection_required;

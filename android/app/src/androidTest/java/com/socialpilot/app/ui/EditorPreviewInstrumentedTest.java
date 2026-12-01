@@ -18,6 +18,7 @@ import android.os.Build;
 import android.view.View;
 import android.view.inspector.WindowInspector;
 import android.widget.EditText;
+import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -27,6 +28,7 @@ import com.socialpilot.app.data.local.BriefEntity;
 import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
+import com.socialpilot.app.domain.contract.social.PublishRequest;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.ArrayList;
@@ -42,6 +44,14 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public final class EditorPreviewInstrumentedTest {
     @Test public void approvedPhotoEnqueuesFromEditorAndWorkerRejectsMissingGrantBeforeSend() throws Exception {
+        submitApprovedPhotoWithMissingGrant(false);
+    }
+
+    @Test public void editorRetriesPreDispatchFailureAsNewWork() throws Exception {
+        submitApprovedPhotoWithMissingGrant(true);
+    }
+
+    private void submitApprovedPhotoWithMissingGrant(boolean retry) throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
         long now = System.currentTimeMillis();
@@ -62,11 +72,29 @@ public final class EditorPreviewInstrumentedTest {
         app.container().database.editor().saveVersion(new com.socialpilot.app.domain.editor.ContentVersion(
                 versionId, briefId, channelId, null, "Approved caption", imageRef, now), null, now);
         app.container().database.editor().approve(briefId, channelId, versionId, now);
+        String rejectedJobId = null;
+        if (retry) {
+            var jobs = app.container().database.publishJobs();
+            rejectedJobId = jobs.admit(new PublishRequest(UUID.randomUUID().toString(), channelId,
+                    channel.scope.connectionRevision, versionId), now).jobId;
+            assertNotNull(rejectedJobId);
+            jobs.rejectBeforeSend(rejectedJobId, "NETWORK_ERROR");
+        }
         Intent intent = new Intent(context, EditorPreviewActivity.class)
                 .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
                 .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
         try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
             await(activity, true);
+            int action = retry ? R.string.editor_publish_retry : R.string.editor_publish_button;
+            boolean[] actionReady = new boolean[1];
+            for (int i = 0; i < 100 && !actionReady[0]; i++) {
+                activity.onActivity(screen -> {
+                    TextView button = screen.findViewById(R.id.publishVersion);
+                    actionReady[0] = button.isEnabled() && screen.getString(action).contentEquals(button.getText());
+                });
+                if (!actionReady[0]) Thread.sleep(25);
+            }
+            assertTrue("Expected publish action should be shown", actionReady[0]);
             activity.onActivity(screen -> {
                 assertTrue(screen.findViewById(R.id.publishVersion).isEnabled());
                 screen.findViewById(R.id.publishVersion).performClick();
@@ -89,9 +117,10 @@ public final class EditorPreviewInstrumentedTest {
             boolean rejected = false;
             for (int i = 0; i < 100 && !rejected; i++) {
                 try (Cursor rows = app.container().database.getOpenHelper().getReadableDatabase().query(
-                        "SELECT state,errorCode,dispatchId FROM publish_jobs WHERE approvedVersionId = ?",
+                        "SELECT state,errorCode,dispatchId,jobId FROM publish_jobs WHERE approvedVersionId = ?",
                         new Object[]{versionId})) {
-                    if (rows.moveToFirst() && "REJECTED".equals(rows.getString(0))) {
+                    if (rows.moveToFirst() && "REJECTED".equals(rows.getString(0))
+                            && !rows.getString(3).equals(rejectedJobId)) {
                         assertEquals("PERMISSION_REQUIRED", rows.getString(1));
                         assertTrue(rows.isNull(2));
                         assertEquals(1, rows.getCount());

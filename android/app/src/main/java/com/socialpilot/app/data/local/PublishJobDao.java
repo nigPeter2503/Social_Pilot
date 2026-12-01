@@ -15,7 +15,7 @@ import java.util.List;
 
 @Dao
 public abstract class PublishJobDao {
-    public enum Decision { CREATED, EXISTING, REQUEST_CONFLICT, APPROVAL_REQUIRED, CONNECTION_CHANGED }
+    public enum Decision { CREATED, EXISTING, REQUEST_CONFLICT, APPROVAL_REQUIRED, CONNECTION_CHANGED, RETRY_UNAVAILABLE }
 
     public static final class Admission {
         public final Decision decision;
@@ -29,6 +29,12 @@ public abstract class PublishJobDao {
 
     @Query("SELECT * FROM publish_request_keys WHERE requestId = :requestId")
     protected abstract PublishRequestKeyEntity requestKey(String requestId);
+
+    @Query("SELECT * FROM publish_request_keys WHERE jobId = :jobId")
+    protected abstract List<PublishRequestKeyEntity> requestKeysForJob(String jobId);
+
+    @Query("DELETE FROM publish_jobs WHERE jobId = :jobId")
+    protected abstract void deleteJob(String jobId);
 
     @Query("SELECT * FROM publish_jobs WHERE jobId = :jobId")
     public abstract PublishJobEntity job(String jobId);
@@ -168,6 +174,16 @@ public abstract class PublishJobDao {
     /** Persists the identity before WorkManager is scheduled. Safe to call again after a restart. */
     @Transaction
     public Admission admit(PublishRequest request, long now) {
+        return admit(request, now, null);
+    }
+
+    @Transaction
+    public Admission retryBeforeDispatch(PublishRequest request, long now, String rejectedJobId) {
+        if (rejectedJobId == null) return new Admission(Decision.RETRY_UNAVAILABLE, null);
+        return admit(request, now, rejectedJobId);
+    }
+
+    private Admission admit(PublishRequest request, long now, String rejectedJobId) {
         PublishRequestKeyEntity key = requestKey(request.requestId);
         if (key != null) {
             PublishJobEntity job = job(key.jobId);
@@ -183,11 +199,37 @@ public abstract class PublishJobDao {
             return new Admission(Decision.CONNECTION_CHANGED, null);
         }
         PublishJobEntity existing = existing(request.channelId, briefId, request.approvedVersionId);
+        if (rejectedJobId != null) {
+            if (existing == null || !rejectedJobId.equals(existing.jobId)
+                    || existing.connectionRevision != request.connectionRevision
+                    || !existing.canRetryBeforeDispatch()) {
+                return new Admission(Decision.RETRY_UNAVAILABLE, null);
+            }
+            return replaceUnsentJob(existing, request, briefId, now);
+        }
         if (existing != null) {
+            if (existing.connectionRevision < request.connectionRevision && existing.wasRejectedBeforeDispatch()) {
+                return replaceUnsentJob(existing, request, briefId, now);
+            }
             insertRequestKey(new PublishRequestKeyEntity(request.requestId, existing.jobId,
                     request.connectionRevision));
             return new Admission(Decision.EXISTING, existing.jobId);
         }
+        return createJob(request, briefId, now);
+    }
+
+    private Admission replaceUnsentJob(PublishJobEntity existing, PublishRequest request, String briefId, long now) {
+        // Use a fresh job ID so old work cannot claim the new job or suppress its schedule via KEEP.
+        List<PublishRequestKeyEntity> previousKeys = requestKeysForJob(existing.jobId);
+        deleteJob(existing.jobId);
+        Admission replacement = createJob(request, briefId, now);
+        for (PublishRequestKeyEntity key : previousKeys) {
+            insertRequestKey(new PublishRequestKeyEntity(key.requestId, replacement.jobId, key.connectionRevision));
+        }
+        return replacement;
+    }
+
+    private Admission createJob(PublishRequest request, String briefId, long now) {
         String jobId = UUID.randomUUID().toString();
         insertJob(new PublishJobEntity(jobId, request.channelId, briefId, request.approvedVersionId,
                 request.connectionRevision, now, "QUEUED", null, null, null, null, null, null, null));

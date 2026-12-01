@@ -208,6 +208,8 @@
   <string name="editor_publish_button">Publish</string>
   <string name="editor_publish_confirm">Send this approved version to Facebook Page when online?</string>
   <string name="editor_publish_resume">Continue checking</string>
+  <string name="editor_publish_retry">Try again</string>
+  <string name="editor_publish_network_before_send">The connection failed while checking the Facebook Page. The post was not sent.</string>
   <string name="editor_publish_open">Open original post</string>
   <string name="editor_publish_queued">Queued. The post will be sent when online.</string>
   <string name="editor_publish_sending">Sending approved post…</string>

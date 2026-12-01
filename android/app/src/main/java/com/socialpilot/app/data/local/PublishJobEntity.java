@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
+import com.socialpilot.app.domain.contract.social.SocialError;
 
 /** Stores job identity without retaining credentials, caption or a signed image URL. */
 @Entity(tableName = "publish_jobs", indices = @Index(
@@ -23,6 +24,17 @@ public final class PublishJobEntity {
     public final String errorCode;
     public final String nextAction;
     public final String localPostId;
+
+    public boolean wasRejectedBeforeDispatch() {
+        return "REJECTED".equals(state) && dispatchId == null && containerId == null
+                && postId == null && permalink == null && localPostId == null;
+    }
+
+    public boolean canRetryBeforeDispatch() {
+        return wasRejectedBeforeDispatch() && (SocialError.Code.NETWORK_ERROR.name().equals(errorCode)
+                || SocialError.Code.AUTH_REQUIRED.name().equals(errorCode)
+                || SocialError.Code.PERMISSION_REQUIRED.name().equals(errorCode));
+    }
 
     public PublishJobEntity(@NonNull String jobId, @NonNull String channelId, @NonNull String briefId,
             @NonNull String approvedVersionId, long connectionRevision, long createdAt,
