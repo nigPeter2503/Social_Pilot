@@ -7,6 +7,9 @@ Fetch and `ls-remote` both verified main **`8f1438f8a1a861d5bfd79a92b260ddc2e581
 Before publication, main was fetched again at **`1bbf86b1e61c4060ada05f47f54021a12f2053f7`**
 and fast-forwarded locally. Its only addition is `docs/sp-057-project-report.md`; the tested
 Android source hashes match [the source manifest](sp-046-production-file-manifest.json).
+Verified source is committed at **`f02fdc2948a9e83299374d29f8a6f673ae06244e`**.
+Capture-time `workingTreeChanges=true` in evidence describes the original test run;
+the source manifest matches this commit. Later publication edits only pin documentation.
 SP-046/#89 is merged at `8ca0a07b3e57a186a022eacb21c81d994a04b367`; its attempt-ID fixes
 remain in place. SP-041/#87 is merged at `8af857a400346f888b7c985c9653edb3dfc51b47`.
 

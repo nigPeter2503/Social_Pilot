@@ -4,10 +4,10 @@
   "timezone": "Asia/Saigon",
   "owner": "Tô Lãng Nghị",
   "status": "NOT_RUN",
-  "codeRevision": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
+  "codeRevision": "f02fdc2948a9e83299374d29f8a6f673ae06244e",
   "partialFixRevision": "0573ca9126a9bb22ad333996d75afc4ffdfa2bb1",
   "verifiedMain": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
-  "mergeBase": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
+  "mergeBase": "1bbf86b1e61c4060ada05f47f54021a12f2053f7",
   "consumerContractRevision": "0.1.0",
   "analyticsContractRevision": "draft-4",
   "appDatabaseVersion": 5,
@@ -93,7 +93,7 @@
     "productionAcceptance": "NOT_RUN"
   },
   "workingTreeChanges": true,
-  "revisionBasis": "codeRevision is fetched base; working changes are identified by sp-046-production-file-manifest.json, not a new commit SHA",
+  "revisionBasis": "codeRevision pins the validated source commit; workingTreeChanges retains capture-time provenance, not publication status",
   "mergedPRs": {
     "sp041": "8af857a400346f888b7c985c9653edb3dfc51b47",
     "sp046": "8ca0a07b3e57a186a022eacb21c81d994a04b367"

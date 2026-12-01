@@ -2,6 +2,8 @@ Task: **SP-046** · Tô Lãng Nghị (TV4)
 Ticket: #48 · Related merged PRs: #89 (`8ca0a07`), #87 (`8af857a`).
 Yêu cầu: F7.B1/B2/B3/N1. Đây là **Draft PR tiếp nối**, chưa nghiệm thu toàn ticket.
 
+Source đã kiểm/commit: **`f02fdc2948a9e83299374d29f8a6f673ae06244e`**; các commit tài liệu sau đó không đổi cây Android đã kiểm.
+
 ## Thay đổi
 
 Dashboard đã có repository/contract trên main nhưng còn thiếu nguồn projection bền vững và production composition. PR này bổ sung Room projection candidate cùng factory có gate để chuẩn bị tích hợp với SP-045.
@@ -35,6 +37,6 @@ AppDatabase production vẫn **v5**, schemas v1–v5 không đổi. Candidate SP
 
 **Live reconciliation: NOT_RUN**, 0 Meta request lượt này; không có cặp app production T1/T2. Merge/ACK repository #89 không là nghiệm thu toàn SP-046. Không tự merge hoặc đóng issue từ PR này.
 
-Hồ sơ: [integration và acceptance](docs/sp-046-production-integration-2026-12-01.md) · [results](docs/sp-046-production-results-2026-12-01.json) · [source hashes](docs/sp-046-production-file-manifest.json) · [consumer handoff](docs/handoffs/sp-046-dashboard-contract.md) · [live manifest](docs/sp-046-reconciliation-manifest.json).
+Hồ sơ: [integration và acceptance](https://github.com/nigPeter2503/Social_Pilot/blob/f02fdc2948a9e83299374d29f8a6f673ae06244e/docs/sp-046-production-integration-2026-12-01.md) · [results](https://github.com/nigPeter2503/Social_Pilot/blob/f02fdc2948a9e83299374d29f8a6f673ae06244e/docs/sp-046-production-results-2026-12-01.json) · [source hashes](https://github.com/nigPeter2503/Social_Pilot/blob/f02fdc2948a9e83299374d29f8a6f673ae06244e/docs/sp-046-production-file-manifest.json) · [consumer handoff](https://github.com/nigPeter2503/Social_Pilot/blob/f02fdc2948a9e83299374d29f8a6f673ae06244e/docs/handoffs/sp-046-dashboard-contract.md) · [live manifest](https://github.com/nigPeter2503/Social_Pilot/blob/f02fdc2948a9e83299374d29f8a6f673ae06244e/docs/sp-046-reconciliation-manifest.json).
 
 Reviewers dự kiến theo CONTRIBUTING: Nguyễn Đức Đạt và Đỗ Phước Thiện; chưa gửi review request trong lượt push này.
