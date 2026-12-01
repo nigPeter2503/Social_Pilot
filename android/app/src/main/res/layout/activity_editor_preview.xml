@@ -1,49 +1,95 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:id="@+id/editorScroll" android:layout_width="match_parent"
+      android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/sp_page_gutter"
+        android:focusableInTouchMode="true">
+      <TextView android:id="@+id/editorTitle" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:text="@string/editor_title"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Title" android:accessibilityHeading="true" />
+      <TextView android:id="@+id/editorAccount" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:layout_marginTop="4dp"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:visibility="gone" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/editorHistory"
+          style="@style/Widget.SocialPilot.TextButton" android:layout_width="wrap_content"
+          android:layout_height="wrap_content" android:text="@string/sp_editor_history"
+          android:visibility="gone" />
+      <LinearLayout android:id="@+id/editorChannels" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:orientation="horizontal"
+          android:layout_marginTop="8dp" android:padding="3dp"
+          android:background="@drawable/sp_card" android:visibility="gone">
+        <com.google.android.material.button.MaterialButton android:id="@+id/editorFacebook"
+            style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/agent_facebook" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/editorInstagram"
+            style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/agent_instagram" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:layout_marginTop="12dp"
+          android:padding="3dp" android:background="@drawable/sp_card">
+        <com.google.android.material.button.MaterialButton android:id="@+id/editorEditMode"
+            style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_editor_edit" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/editorPreviewMode"
+            style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_editor_preview" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/editorEditPanel" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp">
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/editor_text_hint">
+          <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/editorText" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences"
+              android:minLines="5" android:gravity="top" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/editorCount" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Support"
+            android:text="@string/editor_count_initial" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/editorPreviewPanel" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"
+          android:background="@drawable/sp_card" android:padding="12dp" android:visibility="gone">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/editor_preview_title" android:textAppearance="@style/TextAppearance.SocialPilot.Section" />
+        <TextView android:id="@+id/editorPreview" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Body" android:text="@string/editor_preview_empty" />
+        <ImageView android:id="@+id/editorImage" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:adjustViewBounds="true" android:contentDescription="@string/editor_image_preview"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/editorViewImage"
+            style="@style/Widget.SocialPilot.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/sp_editor_view_image"
+            android:visibility="gone" />
+      </LinearLayout>
+      <TextView android:id="@+id/editorImageStatus" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:layout_marginTop="8dp"
+          android:textColor="@color/sp_error" android:visibility="gone" />
+      <ProgressBar android:id="@+id/editorBusy" android:layout_width="wrap_content"
+          android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+    </LinearLayout>
+  </ScrollView>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="24dp">
-    <TextView android:id="@+id/editorTitle" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:text="@string/editor_title"
-        android:textSize="24sp" android:textStyle="bold" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:text="@string/editor_local_notice" />
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="24dp" android:hint="@string/editor_text_hint">
-      <com.google.android.material.textfield.TextInputEditText
-          android:id="@+id/editorText" android:layout_width="match_parent"
-          android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences"
-          android:minLines="5" android:gravity="top" />
-    </com.google.android.material.textfield.TextInputLayout>
-    <TextView android:id="@+id/editorCount" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:text="@string/editor_count_initial" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="24dp" android:text="@string/editor_preview_title"
-        android:textSize="20sp" android:textStyle="bold" />
-    <TextView android:id="@+id/editorPreview" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:padding="16dp" android:background="?attr/colorSurface"
-        android:text="@string/editor_preview_empty" />
-    <ImageView android:id="@+id/editorImage" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="12dp"
-        android:adjustViewBounds="true" android:contentDescription="@string/editor_image_preview"
-        android:visibility="gone" />
-    <TextView android:id="@+id/editorImageStatus" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:visibility="gone" />
+      android:orientation="vertical" android:padding="12dp" android:background="@color/sp_surface">
     <TextView android:id="@+id/editorStatus" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.SocialPilot.Support"
         android:accessibilityLiveRegion="polite" android:text="@string/editor_loading" />
-    <ProgressBar android:id="@+id/editorBusy" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/saveVersion"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="16dp" android:text="@string/editor_save_version" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/approveVersion"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/editor_approve_button" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+      <com.google.android.material.button.MaterialButton android:id="@+id/saveVersion"
+          style="@style/Widget.SocialPilot.Outline" android:layout_width="0dp"
+          android:layout_height="wrap_content" android:layout_weight="2" android:text="@string/editor_save_version" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/approveVersion"
+          android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3"
+          android:layout_marginStart="8dp" android:text="@string/editor_approve_button" />
+    </LinearLayout>
   </LinearLayout>
-</ScrollView>
+</LinearLayout>

@@ -182,7 +182,7 @@ public final class AgentRunLifecycleDeviceTest {
                     assertEquals("Đoạn một", branchText(activity));
                     assertEquals(activity.getString(R.string.agent_stage_status,
                             activity.getString(R.string.agent_running), activity.getString(R.string.agent_step_outline)),
-                            branchLabel(activity, 1));
+                            branchLabel(activity, R.id.agentBranchStatus));
                 });
                 scenario.recreate();
                 scenario.onActivity(activity -> {
@@ -234,13 +234,13 @@ public final class AgentRunLifecycleDeviceTest {
     }
 
     private static String branchText(AgentRunActivity activity) {
-        return branchLabel(activity, 2);
+        return branchLabel(activity, R.id.agentBranchContent);
     }
 
-    private static String branchLabel(AgentRunActivity activity, int child) {
+    private static String branchLabel(AgentRunActivity activity, int id) {
         ViewGroup branches = activity.findViewById(R.id.agentBranches);
         ViewGroup branch = (ViewGroup) branches.getChildAt(0);
-        return ((TextView) branch.getChildAt(child)).getText().toString();
+        return ((TextView) branch.findViewById(id)).getText().toString();
     }
 
     private static void await(CountDownLatch gate) {

@@ -39,6 +39,7 @@ public class MyChannelsNavigationTest {
     @Test public void opensAiKeysFromTheSameHomeScreen() {
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
             home.onActivity(activity -> {
+                activity.findViewById(R.id.headerAction).performClick();
                 ScrollView root = activity.findViewById(R.id.root);
                 View button = activity.findViewById(R.id.openAiKeysButton);
                 Rect bounds = new Rect();

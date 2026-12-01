@@ -8,17 +8,24 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.ImageView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.data.local.BriefDao.BriefSnapshot;
 import com.socialpilot.app.data.local.BriefEntity;
 import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.databinding.ActivityEditorPreviewBinding;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -26,6 +33,7 @@ import java.util.UUID;
 public final class EditorPreviewActivity extends AppCompatActivity {
     public static final String BRIEF_ID = "briefId";
     public static final String CHANNEL_ID = "channelId";
+    static final String SHOW_PREVIEW = "showPreview";
     private ActivityEditorPreviewBinding binding;
     private AppContainer container;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -46,14 +54,22 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean applyingLoadedText;
     private Bitmap currentImage;
     private boolean imageMissing;
+    private List<BriefTargetEntity> channels = Collections.emptyList();
+    private List<ContentVersionEntity> versions = Collections.emptyList();
+    private boolean hasEarlierApproval;
+    private boolean previewMode;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         binding = ActivityEditorPreviewBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.header.headerTitle.setText(R.string.sp_editor_heading);
+        binding.header.headerBack.setOnClickListener(view -> getOnBackPressedDispatcher().onBackPressed());
         container = ((SocialPilotApplication) getApplication()).container();
         briefId = getIntent().getStringExtra(BRIEF_ID);
-        channelId = getIntent().getStringExtra(CHANNEL_ID);
+        channelId = state == null ? getIntent().getStringExtra(CHANNEL_ID) : state.getString(CHANNEL_ID);
+        previewMode = state == null ? getIntent().getBooleanExtra(SHOW_PREVIEW, false) : state.getBoolean(SHOW_PREVIEW);
         restoredDraft = state != null && state.containsKey("unsavedText")
                 ? state.getString("unsavedText") : null;
         if (restoredDraft != null) {
@@ -72,11 +88,20 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         });
         binding.saveVersion.setOnClickListener(view -> save());
         binding.approveVersion.setOnClickListener(view -> confirmApproval());
+        binding.editorFacebook.setOnClickListener(view -> requestChannel("FACEBOOK"));
+        binding.editorInstagram.setOnClickListener(view -> requestChannel("INSTAGRAM"));
+        binding.editorEditMode.setOnClickListener(view -> showPreview(false));
+        binding.editorPreviewMode.setOnClickListener(view -> showPreview(true));
+        binding.editorHistory.setOnClickListener(view -> showHistory());
+        binding.editorViewImage.setOnClickListener(view -> showImage());
+        renderMode();
         renderPreview();
         load();
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
+        out.putString(CHANNEL_ID, channelId);
+        out.putBoolean(SHOW_PREVIEW, previewMode);
         String pendingText = loaded && userEdited
                 ? String.valueOf(binding.editorText.getText()) : restoredDraft;
         if (pendingText != null) {
@@ -100,11 +125,19 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         renderPreview();
         container.io.execute(() -> {
             try {
-                BriefEntity foundBrief = container.database.briefs().get(briefId);
-                BriefTargetEntity foundTarget = container.database.editor().link(briefId, channelId);
+                BriefSnapshot snapshot = container.database.briefs().snapshot(briefId);
+                BriefEntity foundBrief = snapshot == null ? null : snapshot.brief;
+                List<BriefTargetEntity> foundChannels = snapshot == null ? Collections.emptyList() : snapshot.targets;
+                BriefTargetEntity foundTarget = targetForChannel(foundChannels, channelId);
                 ContentVersionEntity foundVersion = foundTarget == null
                         || foundTarget.currentVersionId == null ? null
                         : container.database.editor().version(foundTarget.currentVersionId);
+                List<ContentVersionEntity> foundHistory = foundVersion == null ? Collections.emptyList()
+                        : container.database.editor().history(briefId, channelId);
+                boolean hadApproval = foundVersion != null
+                        && container.database.editor().approvalCountForChannel(briefId, channelId) > 0;
+                ChannelRepository.Snapshot account = container.channels.find(channelId);
+                String accountName = account == null ? null : account.info.displayName;
                 Bitmap foundImage = null;
                 boolean missingImage = false;
                 if (foundVersion != null && foundVersion.imageReference != null) {
@@ -125,11 +158,15 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     brief = foundBrief;
                     target = foundTarget;
                     current = foundVersion;
+                    channels = foundChannels;
+                    versions = foundHistory;
+                    hasEarlierApproval = hadApproval;
                     currentImage = previewImage;
                     imageMissing = previewMissing;
                     binding.editorImage.setImageBitmap(previewImage);
-                    binding.editorTitle.setText(getString(R.string.editor_title_for,
-                            foundBrief.topic, foundTarget.platform));
+                    binding.editorTitle.setText(foundBrief.topic);
+                    binding.editorAccount.setText(accountName);
+                    binding.editorAccount.setVisibility(accountName == null ? View.GONE : View.VISIBLE);
                     boolean hasUnsavedDraft = restoredDraft != null;
                     String text = hasUnsavedDraft ? restoredDraft
                             : foundVersion == null ? "" : foundVersion.text;
@@ -148,6 +185,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     loaded = true;
                     userEdited = hasUnsavedDraft;
                     busy = false;
+                    if (foundVersion == null) {
+                        previewMode = false;
+                        renderMode();
+                    }
                     renderPreview();
                 });
             } catch (RuntimeException error) {
@@ -172,6 +213,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 R.plurals.editor_character_count, count, count));
         binding.editorPreview.setText(text.trim().isEmpty() ? getString(R.string.editor_preview_empty) : text);
         binding.editorImage.setVisibility(currentImage == null ? View.GONE : View.VISIBLE);
+        binding.editorViewImage.setVisibility(currentImage == null ? View.GONE : View.VISIBLE);
         binding.editorImageStatus.setVisibility(imageMissing ? View.VISIBLE : View.GONE);
         if (imageMissing) binding.editorImageStatus.setText(R.string.editor_image_missing);
         if (errorStatus != 0) {
@@ -190,6 +232,128 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 && !draftConflict && !imageMissing
                 && target != null && !current.versionId.equals(target.approvedVersionId));
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
+        renderScope();
+    }
+
+    private void renderScope() {
+        binding.header.headerSubtitle.setVisibility(target == null ? View.GONE : View.VISIBLE);
+        binding.editorChannels.setVisibility(channels.size() > 1 ? View.VISIBLE : View.GONE);
+        binding.editorFacebook.setVisibility(channelForPlatform("FACEBOOK") == null ? View.GONE : View.VISIBLE);
+        binding.editorInstagram.setVisibility(channelForPlatform("INSTAGRAM") == null ? View.GONE : View.VISIBLE);
+        binding.editorFacebook.setEnabled(!busy);
+        binding.editorInstagram.setEnabled(!busy);
+        binding.editorFacebook.setSelected(target != null && "FACEBOOK".equals(target.platform));
+        binding.editorInstagram.setSelected(target != null && "INSTAGRAM".equals(target.platform));
+        binding.editorHistory.setVisibility(versions.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.editorHistory.setEnabled(!busy);
+        if (target == null) return;
+        String name = getString("INSTAGRAM".equals(target.platform) ? R.string.agent_instagram : R.string.agent_facebook);
+        if (current == null) {
+            binding.header.headerSubtitle.setText(getString(R.string.sp_editor_no_version_scope, name));
+            binding.approveVersion.setText(R.string.editor_approve_button);
+            return;
+        }
+        boolean approved = current.versionId.equals(target.approvedVersionId);
+        int number = versionNumber();
+        int status = approved ? R.string.sp_editor_approved
+                : hasEarlierApproval ? R.string.sp_editor_reapproval : R.string.sp_editor_draft;
+        binding.header.headerSubtitle.setText(getString(R.string.sp_editor_scope, name, number, getString(status)));
+        binding.approveVersion.setText(getString(!approved && hasEarlierApproval
+                ? R.string.sp_editor_approve_again : R.string.sp_editor_approve, name, number));
+    }
+
+    private int versionNumber() {
+        for (int index = 0; index < versions.size(); index++) {
+            if (versions.get(index).versionId.equals(current.versionId)) return index + 1;
+        }
+        return 1;
+    }
+
+    private static BriefTargetEntity targetForChannel(List<BriefTargetEntity> channels, String channelId) {
+        for (BriefTargetEntity channel : channels) {
+            if (channelId.equals(channel.channelId)) return channel;
+        }
+        return null;
+    }
+
+    private BriefTargetEntity channelForPlatform(String platform) {
+        for (BriefTargetEntity channel : channels) {
+            if (platform.equals(channel.platform)) return channel;
+        }
+        return null;
+    }
+
+    private void requestChannel(String platform) {
+        BriefTargetEntity selected = channelForPlatform(platform);
+        if (busy || selected == null || selected.channelId.equals(channelId)) return;
+        String saved = current == null ? "" : current.text;
+        if (draftConflict || !saved.equals(String.valueOf(binding.editorText.getText()))) {
+            String name = getString("INSTAGRAM".equals(platform) ? R.string.agent_instagram : R.string.agent_facebook);
+            new AlertDialog.Builder(this).setTitle(getString(R.string.sp_editor_switch_title, name))
+                    .setMessage(R.string.sp_editor_switch_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.sp_editor_discard, (dialog, which) -> switchChannel(selected))
+                    .show();
+        } else {
+            switchChannel(selected);
+        }
+    }
+
+    private void switchChannel(BriefTargetEntity selected) {
+        channelId = selected.channelId;
+        target = null;
+        current = null;
+        versions = Collections.emptyList();
+        restoredDraft = null;
+        binding.editorAccount.setVisibility(View.GONE);
+        binding.editorStatus.setText(R.string.editor_loading);
+        binding.editorText.setText("");
+        load();
+    }
+
+    private void showPreview(boolean preview) {
+        if (preview) {
+            InputMethodManager ime = getSystemService(InputMethodManager.class);
+            if (ime != null) ime.hideSoftInputFromWindow(binding.editorText.getWindowToken(), 0);
+            binding.editorText.clearFocus();
+        }
+        previewMode = preview;
+        renderMode();
+    }
+
+    private void renderMode() {
+        binding.editorEditMode.setSelected(!previewMode);
+        binding.editorPreviewMode.setSelected(previewMode);
+        binding.editorEditPanel.setVisibility(previewMode ? View.GONE : View.VISIBLE);
+        binding.editorPreviewPanel.setVisibility(previewMode ? View.VISIBLE : View.GONE);
+    }
+
+    private void showHistory() {
+        if (versions.isEmpty()) return;
+        CharSequence[] titles = new CharSequence[versions.size()];
+        java.text.DateFormat format = java.text.DateFormat.getDateTimeInstance();
+        for (int index = 0; index < titles.length; index++) {
+            ContentVersionEntity version = versions.get(index);
+            titles[index] = getString(R.string.sp_editor_history_entry, index + 1,
+                    format.format(new java.util.Date(version.createdAt)));
+        }
+        new AlertDialog.Builder(this).setTitle(R.string.sp_editor_history)
+                .setItems(titles, null)
+                .setPositiveButton(android.R.string.ok, null).show();
+    }
+
+    private void showImage() {
+        if (currentImage == null) return;
+        ImageView image = new ImageView(this);
+        image.setImageBitmap(currentImage);
+        image.setAdjustViewBounds(true);
+        image.setMaxHeight(getResources().getDisplayMetrics().heightPixels * 2 / 3);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        image.setContentDescription(getString(R.string.editor_image_preview));
+        image.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        new AlertDialog.Builder(this).setTitle(R.string.sp_editor_view_image).setView(image)
+                .setPositiveButton(R.string.sp_editor_close_image, null).show();
     }
 
     private void save() {
@@ -246,7 +410,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private void confirmApproval() {
         if (busy || imageMissing || current == null || target == null) return;
         if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
-        new AlertDialog.Builder(this).setTitle(R.string.editor_approve_title)
+        new AlertDialog.Builder(this).setTitle(binding.approveVersion.getText())
                 .setMessage(R.string.editor_approve_message)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.editor_approve_button, (dialog, which) -> approve())

@@ -6,11 +6,14 @@ import static org.junit.Assert.assertFalse;
 
 import android.content.Context;
 import android.database.Cursor;
+import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.data.local.BriefDao;
 import com.socialpilot.app.data.repository.ChannelRepository;
@@ -35,6 +38,7 @@ public final class BriefFormInstrumentedTest {
         CountDownLatch locked = new CountDownLatch(1);
         CountDownLatch release = new CountDownLatch(1);
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            activity.onActivity(screen -> screen.findViewById(com.socialpilot.app.R.id.homeCreateBrief).performClick());
             activity.onActivity(screen -> {
                 ((android.widget.EditText) screen.findViewById(com.socialpilot.app.R.id.topicInput))
                         .setText(topic);
@@ -90,6 +94,7 @@ public final class BriefFormInstrumentedTest {
                 "fixture-token", null, "bearer", null));
         try {
             try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+                activity.onActivity(screen -> screen.findViewById(com.socialpilot.app.R.id.homeCreateBrief).performClick());
                 CheckBox[] selected = new CheckBox[1];
                 for (int attempt = 0; attempt < 100 && selected[0] == null; attempt++) {
                     activity.onActivity(screen -> selected[0] = findTarget(screen, accountId));
@@ -150,6 +155,7 @@ public final class BriefFormInstrumentedTest {
                 .container().database.briefs();
         String topic = "SP035 rotation " + UUID.randomUUID();
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            activity.onActivity(screen -> screen.findViewById(com.socialpilot.app.R.id.homeCreateBrief).performClick());
             activity.onActivity(screen -> {
                 ((android.widget.EditText) screen.findViewById(com.socialpilot.app.R.id.topicInput))
                         .setText(topic);
@@ -165,17 +171,30 @@ public final class BriefFormInstrumentedTest {
                 Thread.sleep(20);
             }
             assertEquals(1, dao.countByTopic(topic));
-            String[] visible = new String[1];
+            activity.onActivity(screen -> {
+                screen.findViewById(R.id.headerBack).performClick();
+                screen.findViewById(R.id.navDrafts).performClick();
+            });
+            boolean[] visible = new boolean[1];
             for (int attempt = 0; attempt < 100; attempt++) {
-                activity.onActivity(screen -> visible[0] = ((android.widget.TextView)
-                        screen.findViewById(com.socialpilot.app.R.id.draftList))
-                        .getText().toString());
-                if (visible[0].contains(topic) && visible[0].contains("Goal")
-                        && visible[0].contains("Audience")) break;
+                activity.onActivity(screen -> {
+                    LinearLayout cards = screen.findViewById(R.id.briefEditorList);
+                    for (int index = 0; index < cards.getChildCount(); index++) {
+                        LinearLayout card = (LinearLayout) cards.getChildAt(index);
+                        if (!topic.contentEquals(((TextView) card.getChildAt(0)).getText())) continue;
+                        for (int child = 1; child < card.getChildCount(); child++) {
+                            TextView label = (TextView) card.getChildAt(child);
+                            if (label.getText().equals(screen.getText(R.string.sp_brief_show_details))) label.performClick();
+                            String text = label.getText().toString();
+                            visible[0] |= label.getVisibility() == View.VISIBLE
+                                    && text.contains("Goal") && text.contains("Audience");
+                        }
+                    }
+                });
+                if (visible[0]) break;
                 Thread.sleep(20);
             }
-            assertTrue(visible[0].contains(topic) && visible[0].contains("Goal")
-                    && visible[0].contains("Audience"));
+            assertTrue("Saved brief details should remain visible in Drafts", visible[0]);
             activity.recreate();
             assertEquals(1, dao.countByTopic(topic));
         }

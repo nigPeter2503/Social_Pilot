@@ -1,6 +1,7 @@
 package com.socialpilot.app.ui;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.junit.Assert.assertEquals;
@@ -168,14 +169,14 @@ public final class EditorPreviewInstrumentedTest {
             assertEquals(secondId, app.container().database.editor().link(briefId, channelId).currentVersionId);
             assertEquals(secondId, app.container().database.editor().link(briefId, channelId).approvedVersionId);
             assertEquals(2, app.container().database.editor().history(briefId, channelId).size());
-            onView(withId(android.R.id.button2)).perform(click()); // Keep editing.
+            onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click()); // Keep editing.
             activity.onActivity(screen -> {
                 assertEquals("Unsaved edit of first", ((EditText) screen.findViewById(R.id.editorText))
                         .getText().toString());
                 assertTrue(screen.findViewById(R.id.saveVersion).isEnabled());
             });
             onView(withId(R.id.saveVersion)).perform(click());
-            onView(withId(android.R.id.button1)).perform(click()); // Explicitly apply to v2.
+            onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click()); // Explicitly apply to v2.
             String thirdId = awaitVersion(app, briefId, channelId, secondId);
             assertEquals(3, app.container().database.editor().history(briefId, channelId).size());
             assertNull(app.container().database.editor().link(briefId, channelId).approvedVersionId);
