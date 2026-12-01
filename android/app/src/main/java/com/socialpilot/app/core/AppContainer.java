@@ -30,6 +30,7 @@ import okhttp3.OkHttpClient;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.BriefRepository;
+import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
@@ -62,6 +63,7 @@ public final class AppContainer {
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
     public final FacebookOAuthCoordinator facebookOAuth;
+    public final ChannelDirectoryRepository channelDirectory;
     public final EncryptedOAuthStore oauthStore;
     public final InstagramPublishRepository instagram;
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
@@ -164,6 +166,7 @@ public final class AppContainer {
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
                 com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
+        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
         instagram = new InstagramPublishRepository(app, oauthStore, graph);
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
