@@ -20,6 +20,7 @@ import com.socialpilot.app.data.ai.image.OpenAiImageProvider;
 import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
@@ -80,7 +81,7 @@ public final class AppContainer {
     /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
     public final AttemptLedger ledger;
     public final AiGateway ai;
-    /** Week-3 text pipeline (SP-031); every stage goes through {@link #ai}. */
+    /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
@@ -164,7 +165,7 @@ public final class AppContainer {
         });
         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
-                com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
+                CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
         channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
         instagram = new InstagramPublishRepository(app, oauthStore, graph);
