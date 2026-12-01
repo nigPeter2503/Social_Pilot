@@ -217,4 +217,27 @@
     <string name="instagram_prior_version_blocked">This version was already sent. Check the post on Instagram.</string>
     <string name="channel_cleanup_pending">Channel disconnected. The app will retry the remaining cleanup when it reopens.</string>
     <string name="channel_disconnect_failed">Could not disconnect this channel. Check the selected connection and try again.</string>
+    <string name="agent_title">Generate per channel</string>
+    <string name="agent_start">Start generating</string>
+    <string name="agent_loading">Checking the brief and connected channels…</string>
+    <string name="agent_invalid_input">Check the brief and selected channel connections before trying again.</string>
+    <string name="agent_ready">Generate draft content for the channels selected in the brief.</string>
+    <string name="agent_no_active_channels">No channels remain in this run.</string>
+    <string name="agent_facebook">Facebook</string>
+    <string name="agent_instagram">Instagram</string>
+    <string name="agent_cancel">Cancel this channel</string>
+    <string name="agent_retry">Retry this channel</string>
+    <string name="agent_running">Generating content</string>
+    <string name="agent_cancelled">Cancelled</string>
+    <string name="agent_interrupted">Interrupted</string>
+    <string name="agent_failed">Content generation failed</string>
+    <string name="agent_finished">Draft content generated</string>
+    <string name="agent_stage_status">%1$s · %2$s</string>
+    <string name="agent_step_outline">Outline</string>
+    <string name="agent_step_draft">Draft</string>
+    <string name="agent_step_rule_check">Rule check</string>
+    <string name="agent_step_image_prompt">Image description</string>
+    <string name="agent_step_image">Image or template</string>
+    <string name="agent_step_package">Packaging</string>
+    <string name="agent_open_for">Generate for %1$s</string>
 </resources>
