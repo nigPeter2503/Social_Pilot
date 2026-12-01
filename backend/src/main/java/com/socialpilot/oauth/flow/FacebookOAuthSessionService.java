@@ -163,7 +163,8 @@ public final class FacebookOAuthSessionService {
             }
             return new OAuthExchangeResponse(session.id, "FACEBOOK", page.id, "PAGE", page.name,
                     page.accessToken, null, "bearer", formatExpiry(page.effectiveExpiry()),
-                    null, null, null, formatExpiry(page.tokenExpiresAt), formatExpiry(page.dataAccessExpiresAt));
+                    null, page.grantedScopes, properties.getGraphApiVersion(),
+                    formatExpiry(page.tokenExpiresAt), formatExpiry(page.dataAccessExpiresAt));
         }
     }
 
