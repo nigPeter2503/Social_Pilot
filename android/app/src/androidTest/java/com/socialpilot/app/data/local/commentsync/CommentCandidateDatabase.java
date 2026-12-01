@@ -8,7 +8,8 @@ import com.socialpilot.app.data.local.*;
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
         ContentVersionEntity.class, VersionApprovalEntity.class,
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
-        CommentTables.Membership.class}, version = 1, exportSchema = false)
+        CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class},
+        version = 1, exportSchema = false)
 public abstract class CommentCandidateDatabase extends AppDatabase implements CommentRoomStore.Schema {
     @Override public abstract CommentSyncDao commentSync();
 }

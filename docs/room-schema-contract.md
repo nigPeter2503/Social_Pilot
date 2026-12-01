@@ -93,6 +93,7 @@ Các điều kiện chờ slot trước đó đã được giải quyết. PR #8
 | 2→3 | Thiện/SP-035, #82 đã vào main | Brief, sources, targets |
 | 3→4 | Thiện/SP-036, qua #82 | Content version, current/approved pointers và approval history |
 | 4→5 | Nghị/SP-041, #87 | Tạo published_posts trước comments, comment_queries, comment_membership; không thêm Snapshot/MetricSample hoặc publish queue |
+| 5→6 | Minh/SP-026, #126 | Thêm `publish_jobs` và `publish_request_keys`. Giữ bảng bài đăng, comment và editor, cùng toàn bộ đường nâng cấp từ v1. |
 
 `AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ bốn migration.
 `PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
@@ -139,10 +140,9 @@ Room để upsert bài và đánh dấu `SUCCESS` trong một transaction. Job c
 trả về. Ca fixture chèn lỗi lúc cập nhật job để kiểm rollback cả bản ghi
 `PublishedPost`. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
 
-Hai bảng ứng viên dùng chung Room fixture với schema bài đăng của SP-041.
-Sau khi Đạt xác nhận lượt migration kế tiếp, Minh đăng ký hai bảng và DAO
-trong `AppDatabase`, nối editor và WorkManager, chạy ca migration và ngắt
-kênh theo thời hạn giữ dấu SP-024.
+Minh nhận lượt 5→6 cho SP-026 theo quyết định ngày 01/12/2026. Hai bảng và
+DAO được đăng ký trong `AppDatabase`. Fixture kiểm riêng các chuyển trạng
+thái và rollback. Ca migration kiểm từ v1–v5, giữ dữ liệu editor và comment.
 
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|
