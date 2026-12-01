@@ -70,7 +70,8 @@ class FacebookOAuthSessionServiceTest {
                 .andExpect(header("Authorization", "Bearer 123456789|fake-secret"))
                 .andRespond(withSuccess("""
                         {"data":{"is_valid":true,"app_id":"123456789",
-                        "expires_at":1893456000,"data_access_expires_at":1577836800}}
+                        "expires_at":1893456000,"data_access_expires_at":1577836800,
+                        "scopes":["pages_read_engagement","pages_read_user_content","pages_read_user_content",12,"Bad scope"]}}
                         """, MediaType.APPLICATION_JSON));
     }
 
@@ -96,6 +97,8 @@ class FacebookOAuthSessionServiceTest {
         assertEquals("2030-01-01T00:00:00Z", json.path("tokenExpiresAt").asText());
         assertEquals("2020-01-01T00:00:00Z", json.path("dataAccessExpiresAt").asText());
         assertEquals("2020-01-01T00:00:00Z", json.path("expiresAt").asText());
+        assertEquals(java.util.List.of("pages_read_engagement", "pages_read_user_content"), exchange.grantedScopes);
+        assertEquals("v27.0", exchange.graphApiVersion);
     }
 
     @Test void instagramHandoffKeepsPageAndProfessionalIdentitySeparate() throws Exception {
