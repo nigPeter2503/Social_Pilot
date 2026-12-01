@@ -67,7 +67,7 @@ public final class ChannelRepository {
     private final ConcurrentHashMap<Platform, Snapshot> selected = new ConcurrentHashMap<>();
 
     public ChannelRepository(AppDatabase database, SecretStore secrets) {
-        this(database, secrets, new InstagramGraphClient(), (scope, account, retiredAt) -> {});
+        this(database, secrets, persistedGraph(database), (scope, account, retiredAt) -> {});
     }
 
     ChannelRepository(AppDatabase database, SecretStore secrets, InstagramGraphClient graph) {
@@ -75,7 +75,18 @@ public final class ChannelRepository {
     }
 
     public ChannelRepository(AppDatabase database, SecretStore secrets, RetiredWork retireWork) {
-        this(database, secrets, new InstagramGraphClient(), retireWork);
+        this(database, secrets, persistedGraph(database), retireWork);
+    }
+
+    private static InstagramGraphClient persistedGraph(AppDatabase database) {
+        return new InstagramGraphClient(connection -> database.channels().isConnectedGrant(connection.provider,
+                connection.externalAccountId, connection.sessionId, System.currentTimeMillis()));
+    }
+
+    /** Revalidates the durable grant immediately before admitting an ownership GET. */
+    public boolean isCurrentGrant(OAuthExchangeResponse connection) {
+        return channels.isConnectedGrant(connection.provider, connection.externalAccountId,
+                connection.sessionId, System.currentTimeMillis());
     }
 
     public ChannelRepository(AppDatabase database, SecretStore secrets, InstagramGraphClient graph,
@@ -341,10 +352,20 @@ public final class ChannelRepository {
 
     /** Apply a result only to the same connected revision, preserving other operation results. */
     public synchronized boolean recordCapability(Scope scope, ChannelCapability capability) {
+        return recordCapability(scope, null, capability);
+    }
+
+    /** A concurrent permission check on this same revision can supersede an in-flight GET. */
+    public synchronized boolean recordCapability(Scope scope, ChannelCapability expected, ChannelCapability capability) {
         boolean changed = database.runInTransaction(() -> {
             ChannelEntity row = current(scope);
             if (!usable(row) || readCredential(row) == null) return false;
             EnumMap<SocialOperation, ChannelCapability> updated = capabilities(row);
+            ChannelCapability prior = updated.get(capability.operation);
+            if (expected != null && (prior == null || expected.operation != prior.operation
+                    || expected.availability != prior.availability
+                    || !java.util.Objects.equals(expected.reasonCode, prior.reasonCode)
+                    || !java.util.Objects.equals(expected.verifiedAt, prior.verifiedAt))) return false;
             updated.put(capability.operation, capability);
             return channels.saveCapabilities(scope.channelId, scope.platform, scope.connectionRevision,
                     gson.toJson(updated.values())) != 0;

@@ -1,0 +1,57 @@
+API 23 - emulator-5590 - SDK confirmed by adb getprop ro.build.version.sdk
+Room production + Worker fixture + restart phases:
+D:\CNTT\mobile\Social_Pilot-PR87-fix\android\app\build\outputs\apk\debug\app-debug.apk: 1 file pushed, 0 skipped. 62.0 MB/s (8293163 bytes in 0.128s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+
+Success
+
+D:\CNTT\mobile\Social_Pilot-PR87-fix\android\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk: 1 file pushed, 0 skipped. 50.1 MB/s (1119793 bytes in 0.021s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+
+Success
+
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#importedOwnerAndParentStayBoundToChannelAndRevision
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#reconnectDuringGetCannotCommitOrRetireTheOtherChannel
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#checkpointFailureRollsBackCommentAndMembership
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#productionRoomCancellationKeepsOtherAndNewRevisionWork
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#invalidatedWorkCancelsRunningAndNetworkConstrainedQueries
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#stopCancelsInFlightHttp
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#retryAfterCannotExceedStartBudgetOrSendEarlyHttp
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#networkLossDuringSecondPageKeepsCheckpointAndResumes
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase queue
+FORCE_STOP verified no PID: emulator-5590
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase resume
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase queue -e disconnect true
+FORCE_STOP verified no PID: emulator-5590
+PASS emulator-5590 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase resume -e disconnect true
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows -e roomPhase queue
+FORCE_STOP verified no PID: emulator-5590
+PASS emulator-5590 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows -e roomPhase resume
+
+Normal AndroidJUnitRunner - production Application + migration/Brief/Editor/Channel:
+
+
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:.....
+
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:.
+
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.....
+
+com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest:....................
+
+
+
+Time: 3.713
+
+
+
+OK (35 tests)
