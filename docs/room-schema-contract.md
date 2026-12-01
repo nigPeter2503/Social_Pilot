@@ -141,8 +141,17 @@ trả về. Ca fixture chèn lỗi lúc cập nhật job để kiểm rollback c
 `PublishedPost`. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
 
 Minh nhận lượt 5→6 cho SP-026 theo quyết định ngày 01/12/2026. Hai bảng và
-DAO được đăng ký trong `AppDatabase`. Fixture kiểm riêng các chuyển trạng
-thái và rollback. Ca migration kiểm từ v1–v5, giữ dữ liệu editor và comment.
+DAO được đăng ký trong `AppDatabase`. Ca kiểm chuyển trạng thái và rollback
+dùng schema production v6 trên dữ liệu thử. Ca migration kiểm từ v1–v5,
+giữ dữ liệu editor và comment.
+
+Editor xếp hàng bản ảnh Facebook đã duyệt và theo dõi kết quả riêng từng
+kênh. WorkManager giữ một việc cho mỗi job và chờ có mạng. Worker kiểm bản
+duyệt, revision, ảnh và quyền Page trước lệnh tạo bài. Nếu mở lại app sau
+khi đã ghi dấu gửi mà chưa biết kết quả, job đi vào `UNKNOWN`. Khi có post
+ID, mọi lượt thử tiếp theo chỉ đọc và xác minh permalink. Instagram từ
+editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #125 là
+đầu vào của đường gửi trong bản tích hợp.
 
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|

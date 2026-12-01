@@ -1,5 +1,6 @@
 package com.socialpilot.app.data.local;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
@@ -10,6 +11,7 @@ import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
 import com.socialpilot.app.domain.contract.social.SocialError;
 import java.util.UUID;
+import java.util.List;
 
 @Dao
 public abstract class PublishJobDao {
@@ -30,6 +32,18 @@ public abstract class PublishJobDao {
 
     @Query("SELECT * FROM publish_jobs WHERE jobId = :jobId")
     public abstract PublishJobEntity job(String jobId);
+
+    @Query("SELECT j.* FROM publish_jobs j JOIN channels c ON c.channelId = j.channelId "
+            + "AND c.connectionRevision = j.connectionRevision WHERE j.briefId = :briefId "
+            + "AND j.channelId = :channelId AND c.status != 'DISCONNECTED'")
+    public abstract LiveData<List<PublishJobEntity>> observeJobs(String briefId, String channelId);
+
+    @Query("SELECT jobId FROM publish_jobs WHERE state IN ('QUEUED', 'DISPATCHING')")
+    public abstract List<String> unfinishedJobIds();
+
+    @Query("UPDATE publish_jobs SET state = 'REJECTED', errorCode = :reason "
+            + "WHERE jobId = :jobId AND state = 'QUEUED'")
+    public abstract void rejectBeforeSend(String jobId, String reason);
 
     @Query("SELECT * FROM publish_jobs WHERE channelId = :channelId AND briefId = :briefId "
             + "AND approvedVersionId = :versionId")

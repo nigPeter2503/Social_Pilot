@@ -1,15 +1,11 @@
 package com.socialpilot.app.data.local;
 
 import android.content.Context;
-import androidx.room.Database;
 import androidx.room.Room;
-import androidx.room.RoomDatabase;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
-import com.socialpilot.app.data.local.commentsync.CommentSyncDao;
-import com.socialpilot.app.data.local.commentsync.CommentTables;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostScope;
@@ -35,21 +31,10 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
 public final class PublishQueueDeviceTest {
-    @Database(entities = {BriefEntity.class, BriefTargetEntity.class, ContentVersionEntity.class,
-            ChannelEntity.class, ChannelSecretCleanup.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
-            CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
-            CommentTables.Membership.class},
-            version = 1, exportSchema = false)
-    public abstract static class QueueTestDatabase extends RoomDatabase {
-        public abstract PublishJobDao publishJobs();
-        public abstract ChannelDao channels();
-        public abstract CommentSyncDao commentSync();
-    }
-
     @Test public void approvedVersionReturnsTheSamePersistedJobAfterReopening() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         String name = "publish-queue-" + UUID.randomUUID() + ".db";
-        QueueTestDatabase db = Room.databaseBuilder(context, QueueTestDatabase.class, name).build();
+        AppDatabase db = AppDatabase.open(context, name);
         try {
             seed(db);
             PublishJobDao.Admission first = db.publishJobs().admit(request("first", 2), 10);
@@ -58,7 +43,7 @@ public final class PublishQueueDeviceTest {
             assertEquals(jobId, db.publishJobs().admit(request("double-tap", 2), 11).jobId);
 
             db.close();
-            db = Room.databaseBuilder(context, QueueTestDatabase.class, name).build();
+            db = AppDatabase.open(context, name);
             assertEquals(EXISTING, db.publishJobs().admit(request("double-tap", 2), 12).decision);
             assertEquals(REQUEST_CONFLICT, db.publishJobs().admit(request("double-tap", 3), 12).decision);
             assertEquals(jobId, db.publishJobs().admit(request("new-id", 2), 12).jobId);
@@ -67,7 +52,7 @@ public final class PublishQueueDeviceTest {
             assertNotNull(dispatch);
 
             db.close();
-            db = Room.databaseBuilder(context, QueueTestDatabase.class, name).build();
+            db = AppDatabase.open(context, name);
             assertEquals("DISPATCHING", db.publishJobs().job(jobId).state);
             assertNull(db.publishJobs().claimForDispatch(jobId, null, 13));
             assertFalse(db.publishJobs().markInterrupted(jobId, "wrong-dispatch"));
@@ -80,7 +65,7 @@ public final class PublishQueueDeviceTest {
             assertFalse(db.publishJobs().recordResult(jobId,
                     PublishResult.success(dispatch, "other-post", "https://example.test/post")));
             PublishedPostRepository posts = PublishedPostRepository.forSimulation(
-                    new CommentRoomStore(db, db.channels(), db.commentSync()).posts);
+                    new CommentRoomStore(db).posts);
             PublishedPostScope scope = new PublishedPostScope(Platform.FACEBOOK, AccountType.PAGE, "page", 2, "123456");
             String link = "https://example.test/post";
             PublishedPostInput input = new PublishedPostInput(scope, "post",
@@ -92,7 +77,7 @@ public final class PublishQueueDeviceTest {
             SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
             sql.execSQL("CREATE TRIGGER fail_completion BEFORE UPDATE ON publish_jobs "
                     + "WHEN NEW.state = 'SUCCESS' BEGIN SELECT RAISE(ABORT, 'fixture'); END");
-            QueueTestDatabase current = db;
+            AppDatabase current = db;
             assertThrows(android.database.sqlite.SQLiteException.class,
                     () -> current.publishJobs().complete(jobId, result, input, posts));
             assertEquals(PublishedPostRepository.Status.MISSING, posts.lookupByExternalId(scope, "post").status);
@@ -113,7 +98,7 @@ public final class PublishQueueDeviceTest {
 
     @Test public void staleRevisionAndUnapprovedVersionRejectAdmission() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        QueueTestDatabase db = Room.inMemoryDatabaseBuilder(context, QueueTestDatabase.class).build();
+        AppDatabase db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         try {
             seed(db);
             PublishJobDao.Admission stale = db.publishJobs().admit(request("stale", 1), 10);
@@ -133,7 +118,7 @@ public final class PublishQueueDeviceTest {
 
     @Test public void instagramRequiresContainerAndRejectsResultsForRetiredConnection() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        QueueTestDatabase db = Room.inMemoryDatabaseBuilder(context, QueueTestDatabase.class).build();
+        AppDatabase db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         try {
             seed(db);
             SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
@@ -157,7 +142,7 @@ public final class PublishQueueDeviceTest {
         return new PublishRequest(id, "page", revision, "version");
     }
 
-    private static void seed(QueueTestDatabase db) {
+    private static void seed(AppDatabase db) {
         SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
         sql.execSQL("INSERT INTO channels (channelId,platform,accountType,externalAccountId,displayName,"
                 + "status,sessionId,tokenType,scopesJson,capabilitiesJson,connectionRevision,selected,"

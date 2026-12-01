@@ -12,8 +12,11 @@ import static org.junit.Assert.assertTrue;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.os.Build;
 import android.view.View;
+import android.view.inspector.WindowInspector;
 import android.widget.EditText;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -22,6 +25,8 @@ import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.data.local.BriefEntity;
 import com.socialpilot.app.data.local.BriefTargetEntity;
+import com.socialpilot.app.data.repository.ChannelRepository;
+import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.ArrayList;
@@ -36,6 +41,76 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class EditorPreviewInstrumentedTest {
+    @Test public void approvedPhotoEnqueuesFromEditorAndWorkerRejectsMissingGrantBeforeSend() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
+        long now = System.currentTimeMillis();
+        ChannelRepository.Snapshot channel = app.container().channels.save(new OAuthExchangeResponse(
+                UUID.randomUUID().toString(), "FACEBOOK", Long.toString(now), "PAGE", "Publish fixture",
+                "fixture-token", null, "bearer", null));
+        String briefId = UUID.randomUUID().toString();
+        String channelId = channel.scope.channelId;
+        String versionId = UUID.randomUUID().toString();
+        Bitmap sample = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888);
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        assertTrue(sample.compress(Bitmap.CompressFormat.PNG, 100, png));
+        sample.recycle();
+        String imageRef = app.container().imageStore.save(png.toByteArray()).ref;
+        app.container().database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal",
+                "Audience", "Tone", "vi", now, now), Collections.emptyList(),
+                Collections.singletonList(new BriefTargetEntity(briefId, channelId, "FACEBOOK")));
+        app.container().database.editor().saveVersion(new com.socialpilot.app.domain.editor.ContentVersion(
+                versionId, briefId, channelId, null, "Approved caption", imageRef, now), null, now);
+        app.container().database.editor().approve(briefId, channelId, versionId, now);
+        Intent intent = new Intent(context, EditorPreviewActivity.class)
+                .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
+                .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
+        try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
+            await(activity, true);
+            activity.onActivity(screen -> {
+                assertTrue(screen.findViewById(R.id.publishVersion).isEnabled());
+                screen.findViewById(R.id.publishVersion).performClick();
+            });
+            if (Build.VERSION.SDK_INT >= 29) {
+                activity.onActivity(screen -> {
+                    // Inspect the actual dialog button without requiring Espresso's focused root.
+                    for (View root : WindowInspector.getGlobalWindowViews()) {
+                        View confirm = root.findViewById(android.R.id.button1);
+                        if (confirm != null && confirm.isShown()) {
+                            assertTrue(confirm.performClick());
+                            return;
+                        }
+                    }
+                    throw new AssertionError("Publish confirmation dialog was not shown");
+                });
+            } else {
+                onView(withId(android.R.id.button1)).perform(click());
+            }
+            boolean rejected = false;
+            for (int i = 0; i < 100 && !rejected; i++) {
+                try (Cursor rows = app.container().database.getOpenHelper().getReadableDatabase().query(
+                        "SELECT state,errorCode,dispatchId FROM publish_jobs WHERE approvedVersionId = ?",
+                        new Object[]{versionId})) {
+                    if (rows.moveToFirst() && "REJECTED".equals(rows.getString(0))) {
+                        assertEquals("PERMISSION_REQUIRED", rows.getString(1));
+                        assertTrue(rows.isNull(2));
+                        assertEquals(1, rows.getCount());
+                        rejected = true;
+                    }
+                }
+                if (!rejected) Thread.sleep(100);
+            }
+            assertTrue("Worker should reject the fixture grant without sending", rejected);
+        } finally {
+            app.container().database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM publish_jobs WHERE briefId = ?", new Object[]{briefId});
+            app.container().database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE briefId = ?", new Object[]{briefId});
+            app.container().channels.disconnect(channel.scope);
+            app.container().imageStore.delete(imageRef);
+        }
+    }
+
     @Test public void englishCharacterCountUsesSingularAndPlural() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Configuration english = new Configuration(context.getResources().getConfiguration());
