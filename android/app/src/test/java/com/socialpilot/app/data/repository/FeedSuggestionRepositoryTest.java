@@ -15,6 +15,17 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class FeedSuggestionRepositoryTest {
+    @Test public void entriesWithoutArticleUrlNeverResolveToFeedUrl() {
+        for (String xml : new String[] {
+                "<rss><channel><item><title>Missing</title></item>"
+                        + "<item><title>Blank</title><link>  </link></item></channel></rss>",
+                "<feed><entry><title>Missing</title></entry>"
+                        + "<entry><title>Blank</title><link href='  '/></entry></feed>"}) {
+            assertTrue(FeedSuggestionRepository.parse(
+                    "https://news.example.com/feed.xml", xml, 1234).isEmpty());
+        }
+    }
+
     @Test public void rssKeepsSourceAndDeduplicatesRepeatedLink() {
         String xml = "<rss version='2.0'><channel><item><title>First topic</title>"
                 + "<link>https://news.example.com/one</link>"

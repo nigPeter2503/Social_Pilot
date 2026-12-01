@@ -147,6 +147,7 @@ public final class FeedSuggestionRepository {
             Element linkNode = entry.selectFirst(rss ? "link" : "link[href]");
             String link = linkNode == null ? "" : rss ? linkNode.text().trim()
                     : linkNode.attr("href").trim();
+            if (link.isEmpty()) continue;
             HttpUrl base = HttpUrl.parse(feedUrl);
             HttpUrl resolved = base == null ? null : base.resolve(link);
             String url = resolved == null ? "" : resolved.toString();
