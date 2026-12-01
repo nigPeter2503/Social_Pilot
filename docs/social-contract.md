@@ -169,6 +169,23 @@ Khóa channelId + approvedVersionId ngăn request ID mới lách chống đăng 
 yêu cầu đang hoạt động hoặc đã đăng. Cơ chế khóa/Room chưa được triển khai ở SP-009.
 requestId không mặc định là idempotency key của Facebook/Instagram.
 
+### Bàn giao adapter Meta cho SP-026
+
+SP-025 cung cấp `MetaPublishAdapter` cho Worker qua `AppContainer`. Worker truyền
+credential đúng kênh/revision sau khi kiểm phiên bản đã duyệt và giữ claim của job.
+Facebook Page gửi JPEG/PNG cục bộ qua multipart và nhận `post_id` của bài Page.
+Instagram chuẩn bị container bằng URL ảnh HTTPS. Worker lưu container ID trước lệnh
+publish để có thể tra lại trạng thái khi mất phản hồi.
+
+Khi gửi trả ID bài, adapter trả `PUBLISHED_URL_PENDING`. Worker lưu ID trước khi gọi
+`readPermalink`. Phép đọc lỗi giữ nguyên ID và trạng thái chờ link. Lỗi I/O khi gửi
+được phân loại `UNKNOWN`. Worker giữ kết quả qua restart và chỉ chạy đối soát.
+Credential hết hạn hoặc quyền bị từ chối có mã xử lý riêng. SP-026 vẫn sở hữu transaction
+kiểm approval, khóa chống trùng và ghi bài vào Room.
+
+Luồng thật còn cần URL JPEG do Meta tải được, queue production và bằng chứng trên
+hai tài khoản demo. Các ca JVM của adapter dùng phản hồi Graph giả.
+
 cancelForConnection(channelId, revision) chỉ hủy revision được chỉ định; không ảnh hưởng kết nối mới.
 Hủy phải truyền đến HTTP Call và chặn callback muộn. Hủy không có nghĩa provider đã rollback.
 Nếu đã gửi, queue giữ trạng thái cần đối soát ngay cả khi callback UI bị bỏ qua.

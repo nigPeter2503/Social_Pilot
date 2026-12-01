@@ -1,8 +1,12 @@
 package com.socialpilot.app.data.remote.instagram;
 
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
+import com.socialpilot.app.domain.contract.social.PublishRequest;
+import com.socialpilot.app.domain.contract.social.PublishResult;
+import java.io.File;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
+import java.nio.file.Files;
 import java.util.Collections;
 import java.util.concurrent.atomic.AtomicInteger;
 import okhttp3.OkHttpClient;
@@ -11,12 +15,15 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import okio.Buffer;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 public final class InstagramGraphClientTest {
+    @Rule public final TemporaryFolder files = new TemporaryFolder();
     private static final OAuthExchangeResponse CONNECTION = new OAuthExchangeResponse("test-session",
             "INSTAGRAM", "9876543210", "PROFESSIONAL", "demo_user", "test-page-token",
             null, "bearer", null, "1234567890", Collections.singletonList("instagram_basic"), "v27.0");
@@ -97,6 +104,70 @@ public final class InstagramGraphClientTest {
         }
         assertEquals(IOException.class,
                 assertThrows(IOException.class, () -> graphError(403, 300).validatePageConnection(page)).getClass());
+    }
+
+    @Test public void pagePhotoReturnsPostIdAndFetchesPermalinkWithoutResending() throws Exception {
+        OAuthExchangeResponse page = new OAuthExchangeResponse("page-session", "FACEBOOK", "1234567890",
+                "PAGE", "Page", "test-page-token", null, "bearer", null);
+        File image = files.newFile("approved.jpg");
+        Files.write(image.toPath(), new byte[] {1, 2, 3});
+        String postId = "1234567890_4567890123";
+        String permalink = "https://www.facebook.com/permalink.php?story_fbid=4567890123&id=1234567890";
+        AtomicInteger calls = new AtomicInteger();
+        InstagramGraphClient graph = new InstagramGraphClient(new OkHttpClient.Builder().addInterceptor(chain -> {
+            Request request = chain.request();
+            assertEquals("Bearer test-page-token", request.header("Authorization"));
+            String response;
+            if (calls.getAndIncrement() == 0) {
+                assertEquals("POST", request.method());
+                assertEquals("/v27.0/1234567890/photos", request.url().encodedPath());
+                assertTrue(request.body().isOneShot());
+                Buffer body = new Buffer();
+                request.body().writeTo(body);
+                String multipart = body.readUtf8();
+                assertTrue(multipart.contains("name=\"source\""));
+                assertTrue(multipart.contains("image/jpeg"));
+                assertTrue(multipart.contains("Approved caption"));
+                response = "{\"id\":\"9999999999\",\"post_id\":\"" + postId + "\"}";
+            } else {
+                assertEquals("GET", request.method());
+                assertEquals("/v27.0/" + postId, request.url().encodedPath());
+                assertEquals("id,permalink_url", request.url().queryParameter("fields"));
+                response = "{\"id\":\"" + postId + "\",\"permalink_url\":\"" + permalink + "\"}";
+            }
+            return new Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                    .code(200).message("OK").body(ResponseBody.create(response, null)).build();
+        }).build());
+
+        assertEquals(postId, graph.publishPagePhoto(page, image, "image/jpeg", "Approved caption"));
+        assertThrows(IllegalArgumentException.class,
+                () -> graph.publishPagePhoto(CONNECTION, image, "image/jpeg", "Wrong platform"));
+        assertThrows(IOException.class, () -> graph.pagePostPermalink(page, "8888888888_4567890123"));
+        assertEquals(permalink, graph.pagePostPermalink(page, postId));
+        assertEquals(2, calls.get());
+    }
+
+    @Test public void adapterPreservesKnownPostIdWhenPermalinkReadFails() {
+        PublishRequest job = new PublishRequest("request", "channel", 1, "approved-version");
+        AtomicInteger calls = new AtomicInteger();
+        MetaPublishAdapter adapter = new MetaPublishAdapter(new InstagramGraphClient(
+                new OkHttpClient.Builder().addInterceptor(chain -> {
+                    Request request = chain.request();
+                    if (calls.getAndIncrement() > 0) {
+                        assertEquals("GET", request.method());
+                        throw new SocketTimeoutException("fixture");
+                    }
+                    assertEquals("POST", request.method());
+                    return new Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("OK")
+                            .body(ResponseBody.create("{\"id\":\"4567890123\"}", null)).build();
+                }).build()));
+        PublishResult sent = adapter.publishInstagram(job, CONNECTION, "1234567890");
+        assertEquals(PublishResult.Outcome.PUBLISHED_URL_PENDING, sent.outcome);
+        PublishResult pending = adapter.readPermalink(job, CONNECTION, sent.postId);
+        assertEquals(PublishResult.Outcome.PUBLISHED_URL_PENDING, pending.outcome);
+        assertEquals("4567890123", pending.postId);
+        assertEquals(2, calls.get());
     }
 
     private static InstagramGraphClient graphError(int status, int code) {
