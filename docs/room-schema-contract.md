@@ -81,7 +81,7 @@ Room chỉ lưu opaque credential reference khi cần. Key/token nằm trong kho
 
 ## 6. Thứ tự migration từ v1 và kiểm thử
 
-Đối chiếu main `9991c9df48c1889f2cfd323421a073697a24cf6b`: AppDatabase vẫn v4 với chuỗi 1→2→3→4; #82 đã merge. #113 đã vào main qua `2d1f420`; nội dung chờ slot tại SHA cũ được bàn giao Đạt thay thế. PR #87 hiện triển khai v5 bên dưới.
+Đối chiếu main đã fetch `5fec7587b6e5687eab4673004d30a92fd18e224f` ngày 01/12/2026: AppDatabase vẫn v4 với chuỗi 1→2→3→4; #82 và #118 đã merge. #113 đã vào main qua `2d1f420`; nội dung chờ slot tại SHA cũ được bàn giao Đạt thay thế. PR #87 hiện triển khai v5 bên dưới. Slot được chứng minh bằng ACK/handoff, không suy từ việc merge tài liệu.
 
 Ngày 30/11/2026, main `81b46d03dd60f341b9440984cac7f969d0866096` đã có production v4.
 Thiện xác nhận #113 tại `cd4e7ec`; [Đạt bàn giao slot 4→5 cho Nghị](https://github.com/nigPeter2503/Social_Pilot/pull/87#issuecomment-7283247653).
@@ -98,6 +98,7 @@ Các điều kiện chờ slot trước đó đã được giải quyết. PR #8
 `PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
 Comment/query FK đến local post; membership FK query với cascade. Scope platform/channel/revision/post được writer kiểm trong cùng transaction với page/membership/checkpoint/attempt.
 Luồng nhập bài có sẵn không cần PublishJob. CommentRoomStore dùng chính AppDatabase; candidate chỉ còn là fixture độc lập. PrototypeDatabase và LedgerDatabase có chuỗi version riêng. Bốn bảng mới rỗng sau upgrade, dữ liệu cũ được giữ.
+Sau reconnect hoặc đổi grant, nhập lại cùng bài bằng ownership GET mới rồi gọi `revalidateOwnership` trong transaction. Chỉ cùng owner và revision hiện hành lớn hơn được gắn lại root, giữ local ID và metadata. `upsert`/lookup không tự promote revision. Query/comment/attempt giữ revision riêng; cleanup r không được xóa dữ liệu r+1. [Handoff và regression reconnect](handoffs/sp-041-published-post-input.md#reconnect-cùng-bài--01122026).
 Schema exports v1–v4 giữ nguyên; Room processor tạo `5.json`.
 [Ma trận production API 23/36 và gate live](sp-041-production-v5-verification-2026-11-30.md).
 

@@ -1,5 +1,21 @@
 # SP-041 · Mở inbox, lọc cache và chọn comment để reply
 
+## Nghiệm thu live và mapping root · 01/12/2026
+
+Hai grant app thật đã CONNECTED/READ_COMMENTS AVAILABLE ở revision 1. Facebook post `1427548503779474_122109617565532657` → local `3e31f36a-3d22-453c-b79c-5641389b2ab9`; IG media `18111630677338097` → local `cd5ae96d-4995-4559-9c5c-eb4da051c8f3`. [Mapping theo Channel/revision](sp-041-production-posts-2026-12-01.json) · [Evidence live](../sp-041-live-verification-2026-12-01.md).
+
+Facebook 2 trang/4 ID, Instagram 4 trang/4 ID comment gốc; refresh không trùng và offline sau restart giữ nguyên IDs/checkpoint, Facebook còn nguyên sau lượt IG. Đây là API_THAT từ app OAuth và socialpilot.db v5, không phải fixture/Explorer. UUID chỉ có nghĩa trong install đã kiểm; consumer phải lookup/import bằng scope hiện hành, không hardcode các UUID vào máy khác. READ_COMMENTS không cấp quyền metric/reply. SP-045 tiếp tục nhận slot Snapshot/grant metric riêng; inbox nhận API/cache đã kiểm, không coi evidence dữ liệu này là kiểm UI SP-042.
+
+## Reconnect cùng bài · 01/12/2026
+
+Tiếp tục trên candidate PR #87 `61742018c906ba273d1d601fd5e7d1e2430be0fb`, merge-base `9991c9d`; main đã fetch `5fec7587b6e5687eab4673004d30a92fd18e224f`. Source đã kiểm được commit tại `30acd12ad50f1fdd897acaa3d6d62af783c213fa`, gồm fix reconnect `596f140` và OAuth/live harness; công bố trên PR #87 theo yêu cầu người dùng, chưa merge. Slot 4→5 đã có [ACK Thiện trên #113](https://github.com/nigPeter2503/Social_Pilot/pull/113#pullrequestreview-6115074469) và [bàn giao Đạt](https://github.com/nigPeter2503/Social_Pilot/pull/87#issuecomment-7283247653). Không còn chờ Brief/Version hoặc slot SP-041. Main vẫn v4; production v5 nằm trong candidate #87.
+
+SP-045/SP-025 và inbox tiếp tục dùng `container.commentAccess.importPost(container.publishedPosts, currentScope, externalPostId)` trên IO. Sau reconnect/thay grant, phải gọi lại import cho **chính bài cũ**: ownership GET mới xác minh owner đúng revision hiện hành trước khi gọi `PublishedPostRepository.revalidateOwnership(Ownership, verifiedAt)`. API mới chỉ nhận ownership, không nhận nội dung mới. Trong transaction, chỉ root cùng platform/account type/channel/external account/post và revision thấp hơn được gắn lại revision mới; local ID, metadata và provenance từng field giữ nguyên. Root khác owner hoặc nguồn fixture bị từ chối; invalidation trước commit làm rollback. Consumer không tự dựng attestation từ request.
+
+`upsert`, `upsertAll` và lookup giữ guard cũ: không tự nâng revision của root còn giữ lại. Callback/query/attempt r không được dùng quyền r+1. Cleanup retry r chỉ xóa comment/query/membership r, giữ root dùng chung, cache/work r+1 và kênh B. Snapshot phải mang revision riêng; local post ID ổn định không cấp quyền đọc snapshot của revision cũ.
+
+Inbox tạo lại query từ Channel/revision mới sau import; checkpoint cũ không được chuyển sang query mới. `loadCached`, `refresh`, Worker và các trạng thái offline/permission/freshness giữ API hiện hữu. Kiểm chứng mới, ca tái hiện và giới hạn Meta live ở [báo cáo 01/12](../sp-041-continuation-2026-12-01.md). Các số kiểm chứng 30/11 bên dưới thuộc SHA cũ.
+
 ## Bàn giao production v5 ngày 30/11/2026 cho SP-042/043, SP-051, SP-045 và SP-025
 
 Base tích hợp cuối `9991c9d` (ban đầu `81b46d0`), PR head đầu vào `236cc71`, code sau đồng bộ `4d000ad`. Đạt đã bàn giao slot 4→5 sau xác nhận #113 của Thiện. `AppDatabase.open()` mở `socialpilot.db` v5 với đủ migration 1→2→3→4→5. `container.publishedPosts` và `container.comments()` luôn được cấp từ CommentRoomStore trên cùng AppDatabase với Channel, Draft, Brief và Editor. Application cung cấp cùng repository cho Worker sau cold start. [Báo cáo production và log](../sp-041-production-v5-verification-2026-11-30.md) · [Gate Meta live riêng](../sp-041-live-manifest.json).

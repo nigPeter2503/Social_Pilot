@@ -1,0 +1,55 @@
+{
+  "ticket": "SP-041",
+  "assessedAt": "2026-12-01T12:33:42.1001686+07:00",
+  "sourceHead": "61742018c906ba273d1d601fd5e7d1e2430be0fb",
+  "mergeBase": "9991c9df48c1889f2cfd323421a073697a24cf6b",
+  "verifiedMain": "5fec7587b6e5687eab4673004d30a92fd18e224f",
+  "workingTreeChanges": true,
+  "sourceDiffSha256": "888F6F069F19B10A13D82AB804C76B0E3D36283A24DC51FF8F1A7EDED0F9933F",
+  "appDatabaseVersion": 5,
+  "schemaV5Identity": "a4c1c167df2fa391e5167edd84ebcde5",
+  "jvm": {
+    "tests": 731,
+    "skips": 0,
+    "suites": 48,
+    "failures": 0,
+    "errors": 0
+  },
+  "lint": {
+    "warnings": 17,
+    "errors": 0
+  },
+  "devices": [
+    {
+      "serial": "emulator-5590",
+      "api": 23,
+      "roomProduction": 9,
+      "workerSimulation": 4,
+      "restartPhaseExecutions": 6,
+      "productionMigrationWiringRegression": 35,
+      "totalTestExecutions": 54,
+      "instrumentationInvocations": 20,
+      "failures": 0,
+      "skips": 0,
+      "forceStopsVerified": 3
+    },
+    {
+      "serial": "emulator-5592",
+      "api": 36,
+      "roomProduction": 9,
+      "workerSimulation": 4,
+      "restartPhaseExecutions": 6,
+      "productionMigrationWiringRegression": 35,
+      "totalTestExecutions": 54,
+      "instrumentationInvocations": 20,
+      "failures": 0,
+      "skips": 0,
+      "forceStopsVerified": 3
+    }
+  ],
+  "live": {
+    "appLiveGetCount": 0,
+    "status": "NOT_RUN",
+    "reason": "No verified current READ_COMMENTS app grant/revision/role/target"
+  }
+}
