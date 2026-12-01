@@ -1,85 +1,106 @@
 {
   "ticket": "SP-045",
   "date": "2026-12-01",
-  "state": "UNCOMMITTED_WORKTREE",
+  "state": "SOURCE_COMMITTED",
   "base": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
   "candidateAncestor": "a56ea013c36ff3ccbd2ba03ac40672df20e3582f",
   "files": [
     {
       "path": "android/app/schemas/com.socialpilot.app.data.local.snapshot.SnapshotCandidateDatabase/6.json",
-      "sha256": "f6e4486b971a4c07aada4aba35ec64735a24b0e8a609d91c44aa82f1f05e38b3"
+      "sha256": "f6e4486b971a4c07aada4aba35ec64735a24b0e8a609d91c44aa82f1f05e38b3",
+      "gitBlob": "faf4f406fa5f39082acb80f6675bbebf6a96f31f"
     },
     {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricRoomWorkerDeviceTest.java",
-      "sha256": "12c67c827375395cf11bd90034d6083bd62c23c2e5d3fa5fa9cef6cf625048e2"
+      "sha256": "12c67c827375395cf11bd90034d6083bd62c23c2e5d3fa5fa9cef6cf625048e2",
+      "gitBlob": "efca9994857979641d426df6029cce67e8c28aad"
     },
     {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricWorkDeviceTest.java",
-      "sha256": "5c0732465d48163938448cba5b5455301fd38e2ce0070c4f3442060d5eb24b63"
+      "sha256": "5c0732465d48163938448cba5b5455301fd38e2ce0070c4f3442060d5eb24b63",
+      "gitBlob": "e22c82fafafbfe80c039c4376f40e76c8552ca44"
     },
     {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/core/ProductionMetricWiringDeviceTest.java",
-      "sha256": "fb430e982199c577a4946b18ef73665cf13b4acf2c6659460277745034c70750"
+      "sha256": "fb430e982199c577a4946b18ef73665cf13b4acf2c6659460277745034c70750",
+      "gitBlob": "e7d1f2b592b62095fdcf666406cc0432f6325714"
     },
     {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/snapshot/SnapshotCandidateDatabase.java",
-      "sha256": "d35134f7f71730d57cf85d009105cf01e04637d49ad36eada81d1853621d9c37"
+      "sha256": "d35134f7f71730d57cf85d009105cf01e04637d49ad36eada81d1853621d9c37",
+      "gitBlob": "c91adba5e72f4fc35abd136960c8d4c77c17c0b8"
     },
     {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/snapshot/SnapshotRoomDeviceTest.java",
-      "sha256": "930f0855ff28d9118b0d1c3cba44da7114e3ca858482969ae423c319e48d1623"
+      "sha256": "930f0855ff28d9118b0d1c3cba44da7114e3ca858482969ae423c319e48d1623",
+      "gitBlob": "236a08ff2604e9a8bf461ef335309df73d401e5c"
     },
     {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java",
-      "sha256": "26b3c6cd92c6b36e45633c7e454a4199de391d4d3e4c7f821fa0bfaa35e0d2cc"
+      "sha256": "26b3c6cd92c6b36e45633c7e454a4199de391d4d3e4c7f821fa0bfaa35e0d2cc",
+      "gitBlob": "79e846421711d5e04304fa88bf70500a322912bb"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
-      "sha256": "4850174f9e3156388451be3f888ae7e8a97c404d69c51a7b87579e3db339f06c"
+      "sha256": "4850174f9e3156388451be3f888ae7e8a97c404d69c51a7b87579e3db339f06c",
+      "gitBlob": "d9e458331ca4ad23cc9addb8e48ba62f10863ae5"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/core/MetricCollectionWork.java",
-      "sha256": "26d2e8ae87a197ce87f75778ec851c1cdb1cb74f5def1a16894fef002dcb61d5"
+      "sha256": "26d2e8ae87a197ce87f75778ec851c1cdb1cb74f5def1a16894fef002dcb61d5",
+      "gitBlob": "26133b93316700aab4e1e140caa9de0582263040"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/core/MetricDailyWorker.java",
-      "sha256": "c54995c1d22c6dd005c397de48e14c36814ad9b6221a869e19ba5eadbb9f308b"
+      "sha256": "c54995c1d22c6dd005c397de48e14c36814ad9b6221a869e19ba5eadbb9f308b",
+      "gitBlob": "66f658c85bcdf9a5639ef419f948b0fe79fb8add"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomPostOwnership.java",
-      "sha256": "b67243bd8e6725e85020be04def352e7d9362030f6dc5c4b1ccef354bb38088a"
+      "sha256": "b67243bd8e6725e85020be04def352e7d9362030f6dc5c4b1ccef354bb38088a",
+      "gitBlob": "7632fb97668403da8d344b480663536346576896"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomSnapshotDao.java",
-      "sha256": "8a17eed6b14f36bc72d5a62543bed3c354f26f2798aa54b25eb96a464ec333c7"
+      "sha256": "8a17eed6b14f36bc72d5a62543bed3c354f26f2798aa54b25eb96a464ec333c7",
+      "gitBlob": "134c90ba737cdeac125832752df0a5f2b1782307"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotDao.java",
-      "sha256": "ae7baf6c8bda583d57b0a9da8a4a0680d22e6ba880dcec2d2f4ba1120e05c7fd"
+      "sha256": "ae7baf6c8bda583d57b0a9da8a4a0680d22e6ba880dcec2d2f4ba1120e05c7fd",
+      "gitBlob": "94c75ddf747b8be515fd5100a72fa6640b8a5479"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRoomQueries.java",
-      "sha256": "c989730bc8414db79b38b505f25e8e051081e49a9aa28fe41d04ef1b4fc3ae00"
+      "sha256": "c989730bc8414db79b38b505f25e8e051081e49a9aa28fe41d04ef1b4fc3ae00",
+      "gitBlob": "515ae91b8ad6d41f29387b072a23c549f2879aa9"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRows.java",
-      "sha256": "1f045b37e2ebfa6f5bd71d63544189eb07fafd4ef199c1ae6980f27f4e00ee2f"
+      "sha256": "1f045b37e2ebfa6f5bd71d63544189eb07fafd4ef199c1ae6980f27f4e00ee2f",
+      "gitBlob": "4a50e0c20cce3338f36299775dea864b66f3c6b3"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotSchema.java",
-      "sha256": "a6306f3e375f9efb9d9c2a03a2ff403e2d2836360541b2930a197ad447eaaf61"
+      "sha256": "a6306f3e375f9efb9d9c2a03a2ff403e2d2836360541b2930a197ad447eaaf61",
+      "gitBlob": "4f41317d473af289434eeb0245ec89d8009bed9b"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java",
-      "sha256": "ca431444393e7b8e0c01f108222fa4ec2c66d1a7285e96e21676d16cea016fd6"
+      "sha256": "ca431444393e7b8e0c01f108222fa4ec2c66d1a7285e96e21676d16cea016fd6",
+      "gitBlob": "90495f02568b92e973898dc10f721689694b7f48"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/MetricCollectionCoordinator.java",
-      "sha256": "edef046bb686ad3422cea469951391a7a15c94b37904b76749720dbb615347b9"
+      "sha256": "edef046bb686ad3422cea469951391a7a15c94b37904b76749720dbb615347b9",
+      "gitBlob": "46f15c66f13157fd6c220e38dd49e4e36f7b0f40"
     },
     {
       "path": "android/app/src/test/java/com/socialpilot/app/data/local/snapshot/SimulatedSnapshotDao.java",
-      "sha256": "b9e3483a9474a1a603797f3a62b27cdb025ba6e6d276f68b370afcda8163f0eb"
+      "sha256": "b9e3483a9474a1a603797f3a62b27cdb025ba6e6d276f68b370afcda8163f0eb",
+      "gitBlob": "89510d484762438ca1259f52fc9ef9a043872cc5"
     }
-  ]
+  ],
+  "codeRevision": "438fa9b106bde7d9132917bf7ab4c13eec4c9993",
+  "hashBasis": "sha256: working-tree bytes at publication; gitBlob: canonical committed Git content"
 }

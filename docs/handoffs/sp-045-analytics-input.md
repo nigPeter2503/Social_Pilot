@@ -4,7 +4,7 @@
 
 ## Hiện hành · 01/12/2026 · main v5
 
-Main fetch **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, candidate đầu vào **`a56ea01`**; diff tiếp tục còn local, xem [evidence hiện hành](../sp-045-production-continuation-2026-12-01.md) và [manifest](../sp-045-current-verification.json). Các mục 30/11 và trước đó bên dưới là lịch sử tại SHA đã ghi.
+Main fetch **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, candidate đầu vào **`a56ea01`**, source đã kiểm/commit **`438fa9b106bde7d9132917bf7ab4c13eec4c9993`**; xem [evidence hiện hành](../sp-045-production-continuation-2026-12-01.md) và [manifest](../sp-045-current-verification.json). Các mục 30/11 và trước đó bên dưới là lịch sử tại SHA đã ghi. Việc công bố/review tiếp tục qua PR #119 theo yêu cầu của người dùng; không phải ACK slot hoặc nghiệm thu production.
 
 **PublishedPost production không còn là blocker.** SP-041 đã merge trên chính `socialpilot.db` v5, `AppDatabase.open()` đăng ký 1→2→3→4→5. `RoomPostOwnership` gọi repository SP-041 trong cùng transaction Snapshot. Dùng `container.publishedPosts` và `container.commentAccess.importPost(posts, currentScope, externalId)` trên IO để GET ownership/import/revalidate sau reconnect. Lookup theo scope mới trả local ID của install hiện hành; UUID trong [mapping 01/12](sp-041-production-posts-2026-12-01.json) không được hardcode vào máy khác. Stable local ID không cấp quyền đọc snapshot r sau reconnect r+1.
 

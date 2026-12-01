@@ -4,7 +4,7 @@
   "assessmentDate": "2026-12-01",
   "timezone": "Asia/Saigon",
   "status": "NOT_RUN",
-  "codeRevision": null,
+  "codeRevision": "438fa9b106bde7d9132917bf7ab4c13eec4c9993",
   "baseRevision": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
   "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
   "appDatabaseVersion": 5,
@@ -71,11 +71,12 @@
     "T2": null,
     "reason": "Await Snapshot production slot/registration/readback and app READ_FOLLOWER_COUNT evidence. Legacy Page graph version uses verified v27.0 when omitted."
   },
-  "codeState": "LOCAL_WORKTREE_NOT_COMMITTED",
+  "codeState": "SOURCE_COMMITTED",
   "publishedPostProduction": {
     "installBound": true,
     "mapping": "handoffs/sp-041-production-posts-2026-12-01.json",
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "AVAILABLE_ON_MAIN_V5"
-  }
+  },
+  "validationBasis": "Source committed after verification; reviewed tree preserved exactly through main ancestry integration. Evidence results retain capture-time provenance."
 }

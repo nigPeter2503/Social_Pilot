@@ -3,7 +3,7 @@
 Owner Tô Lãng Nghị (TV4). Worktree `Social_Pilot-SP045-production`, branch `feat/sp-045-production-snapshots`.
 Candidate đầu vào sạch `a56ea013c36ff3ccbd2ba03ac40672df20e3582f`; runtime cũ `23cf3c6` được tái sử dụng.
 Fetch mạng thành công và `ls-remote` xác nhận main **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**; baseline người dùng không đổi.
-Thay đổi lượt này còn trong working tree, chưa tạo commit/push hoặc thao tác PR/issue. Hồ sơ 30/11 là lịch sử, không dùng số test cũ làm kết quả mới.
+Source sau kiểm chứng được commit tại **`438fa9b106bde7d9132917bf7ab4c13eec4c9993`**, đã tích hợp ancestry main và kiểm Git tree giữ nguyên cây được kiểm. Manifest hiện hành pin source này; JSON kết quả thiết bị giữ trạng thái working tree tại lúc thu bằng chứng. Theo yêu cầu tiếp theo của người dùng, gói được chuẩn bị push/cập nhật PR #119 và nhờ Đạt/Thiện review. Hồ sơ 30/11 là lịch sử, không dùng số test cũ làm kết quả mới.
 
 ## Diff đã thực hiện
 
