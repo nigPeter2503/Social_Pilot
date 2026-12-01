@@ -7,6 +7,14 @@ import androidx.room.RoomDatabase;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.commentsync.CommentSyncDao;
+import com.socialpilot.app.data.local.commentsync.CommentTables;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostScope;
+import com.socialpilot.app.domain.contract.social.AccountType;
+import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
 import java.util.UUID;
@@ -22,15 +30,20 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
 public final class PublishQueueDeviceTest {
     @Database(entities = {BriefEntity.class, BriefTargetEntity.class, ContentVersionEntity.class,
-            ChannelEntity.class, PublishJobEntity.class, PublishRequestKeyEntity.class},
+            ChannelEntity.class, ChannelSecretCleanup.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
+            CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
+            CommentTables.Membership.class},
             version = 1, exportSchema = false)
     public abstract static class QueueTestDatabase extends RoomDatabase {
         public abstract PublishJobDao publishJobs();
+        public abstract ChannelDao channels();
+        public abstract CommentSyncDao commentSync();
     }
 
     @Test public void approvedVersionReturnsTheSamePersistedJobAfterReopening() {
@@ -66,10 +79,32 @@ public final class PublishQueueDeviceTest {
             assertFalse(db.publishJobs().recordResult(jobId, PublishResult.unknown(dispatch)));
             assertFalse(db.publishJobs().recordResult(jobId,
                     PublishResult.success(dispatch, "other-post", "https://example.test/post")));
-            assertTrue(db.publishJobs().recordResult(jobId,
-                    PublishResult.success(dispatch, "post", "https://example.test/post")));
+            PublishedPostRepository posts = PublishedPostRepository.forSimulation(
+                    new CommentRoomStore(db, db.channels(), db.commentSync()).posts);
+            PublishedPostScope scope = new PublishedPostScope(Platform.FACEBOOK, AccountType.PAGE, "page", 2, "123456");
+            String link = "https://example.test/post";
+            PublishedPostInput input = new PublishedPostInput(scope, "post",
+                    new PublishedPostInput.Ownership(scope, "post", "fixture-verified"), null,
+                    link, null, null, 14, PublishedPostInput.Source.MO_PHONG, "fixture");
+            PublishResult result = PublishResult.success(dispatch, "post", link);
+            assertFalse(db.publishJobs().recordResult(jobId, result));
+
+            SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
+            sql.execSQL("CREATE TRIGGER fail_completion BEFORE UPDATE ON publish_jobs "
+                    + "WHEN NEW.state = 'SUCCESS' BEGIN SELECT RAISE(ABORT, 'fixture'); END");
+            QueueTestDatabase current = db;
+            assertThrows(android.database.sqlite.SQLiteException.class,
+                    () -> current.publishJobs().complete(jobId, result, input, posts));
+            assertEquals(PublishedPostRepository.Status.MISSING, posts.lookupByExternalId(scope, "post").status);
+            assertEquals("PUBLISHED_URL_PENDING", db.publishJobs().job(jobId).state);
+            sql.execSQL("DROP TRIGGER fail_completion");
+
+            String localId = db.publishJobs().complete(jobId, result, input, posts);
+            assertNotNull(localId);
             assertEquals("SUCCESS", db.publishJobs().job(jobId).state);
-            assertEquals("https://example.test/post", db.publishJobs().job(jobId).permalink);
+            assertEquals(link, db.publishJobs().job(jobId).permalink);
+            assertEquals(localId, db.publishJobs().job(jobId).localPostId);
+            assertEquals(localId, posts.lookupByExternalId(scope, "post").post.id);
         } finally {
             db.close();
             context.deleteDatabase(name);
@@ -125,8 +160,9 @@ public final class PublishQueueDeviceTest {
     private static void seed(QueueTestDatabase db) {
         SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
         sql.execSQL("INSERT INTO channels (channelId,platform,accountType,externalAccountId,displayName,"
-                + "status,sessionId,tokenType,scopesJson,capabilitiesJson,connectionRevision,selected,credentialRef) "
-                + "VALUES ('page','FACEBOOK','PAGE','123456','Page','CONNECTED','session','bearer','[]','[]',2,1,'ref')");
+                + "status,sessionId,tokenType,scopesJson,capabilitiesJson,connectionRevision,selected,"
+                + "credentialRef,credentialRevision) VALUES "
+                + "('page','FACEBOOK','PAGE','123456','Page','CONNECTED','session','bearer','[]','[]',2,1,'ref','rev')");
         sql.execSQL("INSERT INTO briefs (briefId,topic,goal,audience,tone,contentLanguage,createdAt,updatedAt) "
                 + "VALUES ('brief','topic','goal','audience','tone','vi',1,1)");
         sql.execSQL("INSERT INTO brief_targets (briefId,channelId,platform,currentVersionId,approvedVersionId) "

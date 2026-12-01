@@ -133,13 +133,16 @@ dang dở sang `UNKNOWN`. Job này chỉ được đối soát.
 `recordResult` kiểm ID lần gửi, kênh và revision còn hiệu lực trước khi ghi.
 Khi có ID bài, lưu `PUBLISHED_URL_PENDING` trước khi tra permalink. Lỗi đọc
 link giữ nguyên ID. Chỉ chuyển sang `SUCCESS` khi link khớp ID bài đã lưu.
-Phần lưu `SUCCESS` và upsert `PublishedPost` phải nằm trong cùng transaction
-khi nối schema production. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
+Sau #87, `PublishJobDao.complete` dùng `PublishedPostRepository` trên cùng
+Room để upsert bài và đánh dấu `SUCCESS` trong một transaction. Job chỉ nhận
+đầu vào đã xác minh ownership từ adapter. Job giữ `localPostId` do repository
+trả về. Ca fixture chèn lỗi lúc cập nhật job để kiểm rollback cả bản ghi
+`PublishedPost`. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
 
-Hai bảng đang được kiểm trên Room fixture riêng. Đạt xác nhận lượt migration
-trước khi đăng ký hai bảng, DAO và migration trong `AppDatabase`. Khi tích hợp,
-Minh nối WorkManager, ghi kết quả qua DAO `PublishedPost` của SP-041 và xử lý
-ngắt kênh theo thời hạn giữ dấu SP-024.
+Hai bảng ứng viên dùng chung Room fixture với schema bài đăng của SP-041.
+Sau khi Đạt xác nhận lượt migration kế tiếp, Minh đăng ký hai bảng và DAO
+trong `AppDatabase`, nối editor và WorkManager, chạy ca migration và ngắt
+kênh theo thời hạn giữ dấu SP-024.
 
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|

@@ -4,6 +4,8 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Transaction;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
 import com.socialpilot.app.domain.contract.social.SocialError;
@@ -62,6 +64,10 @@ public abstract class PublishJobDao {
     protected abstract void writeOutcome(String jobId, String state, String postId, String permalink,
             String errorCode, String nextAction);
 
+    @Query("UPDATE publish_jobs SET state = 'SUCCESS', permalink = :permalink, localPostId = :localPostId, "
+            + "errorCode = NULL, nextAction = NULL WHERE jobId = :jobId")
+    protected abstract void writeSuccess(String jobId, String permalink, String localPostId);
+
     /** Only the winning worker may send. Call just before the first request that can create a post. */
     @Transaction
     public PublishRequest claimForDispatch(String jobId, String containerId, long now) {
@@ -94,9 +100,7 @@ public abstract class PublishJobDao {
     @Transaction
     public boolean recordResult(String jobId, PublishResult result) {
         PublishJobEntity job = job(jobId);
-        if (job == null || !result.requestId.equals(job.dispatchId)
-                || !job.channelId.equals(result.channelId) || job.connectionRevision != result.connectionRevision
-                || activeRevisionPlatform(job.channelId, job.connectionRevision) == null
+        if (!matchesDispatch(job, result)
                 || !allowsResult(job, result)) return false;
 
         SocialError error = result.error;
@@ -113,10 +117,38 @@ public abstract class PublishJobDao {
             case PUBLISHED_URL_PENDING:
                 return "DISPATCHING".equals(job.state) || "UNKNOWN".equals(job.state);
             case SUCCESS:
-                return "PUBLISHED_URL_PENDING".equals(job.state) && result.postId.equals(job.postId);
+                return false; // Completion must also persist the shared post.
             default:
                 return false;
         }
+    }
+
+    /**
+     * The post repository must use the same Room database as this DAO. Ownership is verified by
+     * the provider adapter off the transaction before calling this method.
+     */
+    @Transaction
+    public String complete(String jobId, PublishResult result, PublishedPostInput verifiedPost,
+            PublishedPostRepository posts) {
+        PublishJobEntity job = job(jobId);
+        if (result.outcome != PublishResult.Outcome.SUCCESS || !matchesDispatch(job, result)
+                || !"PUBLISHED_URL_PENDING".equals(job.state) || !result.postId.equals(job.postId)
+                || !job.channelId.equals(verifiedPost.scope.channelId)
+                || job.connectionRevision != verifiedPost.scope.connectionRevision
+                || !result.postId.equals(verifiedPost.externalPostId)
+                || verifiedPost.permalink != null && !result.postUrl.equals(verifiedPost.permalink)) return null;
+
+        PublishedPostRepository.WriteResult saved = posts.upsert(verifiedPost);
+        if (saved.status != PublishedPostRepository.Status.COMMITTED) return null;
+        String localPostId = saved.entries.get(0).post.id;
+        writeSuccess(jobId, result.postUrl, localPostId);
+        return localPostId;
+    }
+
+    private boolean matchesDispatch(PublishJobEntity job, PublishResult result) {
+        return job != null && result.requestId.equals(job.dispatchId)
+                && job.channelId.equals(result.channelId) && job.connectionRevision == result.connectionRevision
+                && activeRevisionPlatform(job.channelId, job.connectionRevision) != null;
     }
 
     /** Persists the identity before WorkManager is scheduled. Safe to call again after a restart. */
@@ -144,7 +176,7 @@ public abstract class PublishJobDao {
         }
         String jobId = UUID.randomUUID().toString();
         insertJob(new PublishJobEntity(jobId, request.channelId, briefId, request.approvedVersionId,
-                request.connectionRevision, now, "QUEUED", null, null, null, null, null, null));
+                request.connectionRevision, now, "QUEUED", null, null, null, null, null, null, null));
         insertRequestKey(new PublishRequestKeyEntity(request.requestId, jobId, request.connectionRevision));
         return new Admission(Decision.CREATED, jobId);
     }

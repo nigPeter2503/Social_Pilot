@@ -1,7 +1,9 @@
 package com.socialpilot.app.data.local.commentsync;
 
 import com.google.gson.Gson;
+import androidx.room.RoomDatabase;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.ChannelDao;
 import com.socialpilot.app.data.local.ChannelEntity;
 import com.socialpilot.app.data.local.comment.*;
 import com.socialpilot.app.data.local.publishedpost.*;
@@ -15,14 +17,21 @@ import java.util.List;
 public final class CommentRoomStore {
     public interface Schema { CommentSyncDao commentSync(); }
 
-    private final AppDatabase db;
+    private final RoomDatabase db;
     private final CommentSyncDao dao;
+    private final ChannelDao channels;
     private final Gson json = new Gson();
     private final Transaction tx = new Transaction();
 
     public CommentRoomStore(AppDatabase db) {
+        this(db, db.channels(), db.commentSync());
+    }
+
+    /** Allows a Room fixture to exercise the same store with its own schema. */
+    public CommentRoomStore(RoomDatabase db, ChannelDao channels, CommentSyncDao dao) {
         this.db = db;
-        this.dao = db.commentSync();
+        this.dao = dao;
+        this.channels = channels;
     }
 
     public final PublishedPostStore posts = new PublishedPostStore() {
@@ -42,7 +51,7 @@ public final class CommentRoomStore {
 
     private final class Transaction implements PublishedPostStore.Transaction, CommentStore.Transaction {
         public PublishedPostStore.ChannelState channel(String id) {
-            ChannelEntity row = db.channels().find(id);
+            ChannelEntity row = channels.find(id);
             if (row == null) return null;
             PublishedPostScope scope = new PublishedPostScope(Platform.valueOf(row.platform),
                     AccountType.valueOf(row.accountType), row.channelId, row.connectionRevision, row.externalAccountId);
