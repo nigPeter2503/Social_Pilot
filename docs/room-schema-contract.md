@@ -113,6 +113,23 @@ Mỗi lượt schema có một owner sửa khai báo database, version và chu�
 
 ## 7. Bàn giao và quyết định còn mở
 
+### SP-026 · Nhận job và giữ dấu bắt đầu gửi
+
+`PublishJobDao.admit` dùng dữ liệu Channel và editor trong cùng transaction để
+kiểm phiên bản hiện hành đã duyệt và revision còn kết nối. Một bộ
+`(channelId, briefId, approvedVersionId)` chỉ có một job. Bảng
+`publish_request_keys` giữ từng request ID, kể cả lần bấm lại trỏ về job cũ.
+Nếu request ID đã dùng cho đầu vào khác, DAO trả `REQUEST_CONFLICT`.
+
+`claimForDispatch` kiểm lại điều kiện ngay trước lệnh có thể tạo bài, rồi
+chuyển nguyên tử `QUEUED` sang `DISPATCHING`. Worker thu hồi sau gián đoạn
+phải xử lý `DISPATCHING` như kết quả chưa rõ, qua đối soát.
+
+Hai bảng đang được kiểm trên Room fixture riêng. Đạt xác nhận lượt migration
+trước khi đăng ký hai bảng, DAO và migration trong `AppDatabase`. Khi tích hợp,
+Minh nối WorkManager, ghi kết quả qua DAO `PublishedPost` của SP-041 và xử lý
+ngắt kênh theo thời hạn giữ dấu SP-024.
+
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|
 | Minh | Mapping danh tính external, publish tuple và revision guard. [SP-024](https://github.com/nigPeter2503/Social_Pilot/issues/26) áp dụng N1 giữ dấu vết tối đa 30 ngày. Bàn giao quy tắc đối soát cho queue production |
