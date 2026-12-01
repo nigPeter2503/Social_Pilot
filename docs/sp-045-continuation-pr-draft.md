@@ -1,5 +1,13 @@
 # Draft PR · SP-045
 
+## Bản soạn hiện hành · 01/12/2026
+
+Refs #47. Main đã fetch `8f1438f8`, production v5; #88/#89/#87 đã merge. Candidate `a56ea01` được ghép main, giữ production builder/comment/editor/Channel/AI và thêm PostOwnership qua repository SP-041 trên cùng Room transaction. Proposal 5→6 nằm trong test database riêng cùng export, không tự cấp slot. Đã chuẩn bị regression upgrade từ v1–v5, giữ dữ liệu post/comment/checkpoint, rollback, reconnect và Worker/Room.
+
+Kiểm chứng mới, kết quả từng môi trường và gate tại [evidence 01/12](sp-045-production-continuation-2026-12-01.md). Không còn blocker thiếu PublishedPost production; còn ACK slot Snapshot, đăng ký production, grant từng operation/metric và T1/T2. Execution subject không thay commit projection SP-046. Chưa công bố draft hoặc gửi review trong lượt này.
+
+## Bản soạn lịch sử · 30/11/2026
+
 Tiêu đề: `feat(analytics): persist snapshot candidate and bind follower collection [SP-045]`
 
 Refs #47. Tiếp nối #88 đã merge, từ main `81b46d0`; runtime `23cf3c6`, harness test cuối `36dfa5e` sửa chờ WorkManager độc lập với thứ tự query. Nhánh `feat/sp-045-production-snapshots`. Chưa đăng PR hoặc yêu cầu review.

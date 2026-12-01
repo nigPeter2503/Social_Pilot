@@ -37,7 +37,10 @@ public class ChannelMetricBindingDeviceTest {
             @Override public String write(SecretRef reference, String value) {
                 String revision = UUID.randomUUID().toString(); records.put(reference, SecretRead.success(value, revision)); return revision;
             }
-            @Override public SecretRead read(SecretRef reference) { return records.getOrDefault(reference, SecretRead.missing()); }
+            @Override public SecretRead read(SecretRef reference) {
+                SecretRead stored = records.get(reference);
+                return stored == null ? SecretRead.missing() : stored;
+            }
             @Override public void delete(SecretRef reference) { records.remove(reference); }
         };
         channels = new ChannelRepository(database, secrets);
@@ -108,5 +111,49 @@ public class ChannelMetricBindingDeviceTest {
         collector().run(wrong, 0, new MetricCollectionCoordinator.Control()); assertEquals(0, calls.get());
         assertEquals(ChannelRepository.DisconnectResult.DISCONNECTED, channels.disconnect(connected.scope));
         collector().run(job(), 0, new MetricCollectionCoordinator.Control()); assertEquals(0, calls.get());
+    }
+
+    @Test public void readCommentsGrantCannotAuthorizeFollowerOrPostMetrics() {
+        assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
+                CapabilityAvailability.AVAILABLE, "MO_PHONG-comments-only", "2026-12-01T00:00:00Z")));
+        collector().run(job(), 0, new MetricCollectionCoordinator.Control());
+        assertEquals(0, calls.get());
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_POST_METRICS).availability);
+    }
+
+    @Test public void missingPostRootDoesNotPreventGrantedFollowerCollection() {
+        grant();
+        MetricJob mixed = MetricJob.fresh(System.currentTimeMillis(), scope, "v27.0", true,
+                Collections.singletonList(new MetricJob.PostTarget("MO_PHONG-unimported-media", PostRequest.Query.IG_REACH, null)));
+        MetricCollectionCoordinator.Result result = collector().run(mixed, 0, new MetricCollectionCoordinator.Control());
+        assertEquals(MetricCollectionCoordinator.State.PARTIAL, result.state());
+        assertEquals(1, calls.get());
+        assertEquals(Long.valueOf(0), store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).lastGood().get(0).sample().value());
+    }
+
+    @Test public void legacyPageGrantUsesVerifiedV27ButStillRequiresFollowerCapability() {
+        ChannelRepository.Snapshot page = channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(),
+                "FACEBOOK", "MO_PHONG-page", "PAGE", "MO_PHONG", "FAKE-PAGE-TOKEN", null, "bearer", null, null,
+                Collections.singletonList("pages_read_engagement"), null));
+        Snapshot.Scope pageScope = new Snapshot.Scope(Platform.FACEBOOK, FollowerRequest.Account.FACEBOOK_PAGE,
+                page.info.channelId, page.info.externalAccountId, page.info.connectionRevision);
+        AtomicInteger pageCalls = new AtomicInteger();
+        ChannelMetricProvider pageProvider = new ChannelMetricProvider(channels, new OkHttpClient.Builder().addInterceptor(chain -> {
+            pageCalls.incrementAndGet();
+            assertEquals("/v27.0/MO_PHONG-page", chain.request().url().encodedPath());
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("MO_PHONG")
+                    .body(ResponseBody.create("{\"id\":\"MO_PHONG-page\",\"followers_count\":0}", MediaType.get("application/json"))).build();
+        }).build());
+        MetricCollectionCoordinator collector = new MetricCollectionCoordinator(store, FollowerResult.Source.API_THAT,
+                pageProvider, System::currentTimeMillis, () -> true);
+        collector.run(MetricJob.fresh(System.currentTimeMillis(), pageScope, "v27.0", true, Collections.emptyList()),
+                0, new MetricCollectionCoordinator.Control());
+        assertEquals(0, pageCalls.get());
+        assertTrue(channels.recordCapability(page.scope, new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                CapabilityAvailability.AVAILABLE, "MO_PHONG-TEST-ONLY", "2026-12-01T00:00:00Z")));
+        assertEquals(MetricCollectionCoordinator.State.COMPLETE, collector.run(MetricJob.fresh(System.currentTimeMillis(),
+                pageScope, "v27.0", true, Collections.emptyList()), 0, new MetricCollectionCoordinator.Control()).state());
+        assertEquals(1, pageCalls.get());
     }
 }

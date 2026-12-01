@@ -1,16 +1,31 @@
 package com.socialpilot.app.data.local;
 
+import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.room.Database;
+import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.commentsync.CommentSyncDao;
+import com.socialpilot.app.data.local.commentsync.CommentTables;
 
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
-        ContentVersionEntity.class, VersionApprovalEntity.class},
-        version = 4, exportSchema = true)
-public abstract class AppDatabase extends RoomDatabase {
+        ContentVersionEntity.class, VersionApprovalEntity.class,
+        CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
+        CommentTables.Membership.class}, version = 5, exportSchema = true)
+public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema {
+    public static final String FILE_NAME = "socialpilot.db";
+
+    public static AppDatabase open(Context context) { return open(context, FILE_NAME); }
+
+    /** Shared production migration chain; named files also allow isolated device verification. */
+    public static AppDatabase open(Context context, String name) {
+        return Room.databaseBuilder(context, AppDatabase.class, name)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build();
+    }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
             db.execSQL("CREATE TABLE channels (channelId TEXT NOT NULL PRIMARY KEY, platform TEXT NOT NULL,"
@@ -73,6 +88,34 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS published_posts (id TEXT NOT NULL PRIMARY KEY, "
+                    + "channelId TEXT NOT NULL, externalPostId TEXT NOT NULL, payload TEXT NOT NULL, "
+                    + "FOREIGN KEY(channelId) REFERENCES channels(channelId) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_published_posts_channelId_externalPostId "
+                    + "ON published_posts(channelId, externalPostId)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS comments (platform TEXT NOT NULL, channelId TEXT NOT NULL, "
+                    + "commentId TEXT NOT NULL, localPostId TEXT NOT NULL, revision INTEGER NOT NULL, "
+                    + "handled INTEGER NOT NULL, createdAt INTEGER, payload TEXT NOT NULL, "
+                    + "PRIMARY KEY(platform, channelId, commentId), FOREIGN KEY(localPostId) "
+                    + "REFERENCES published_posts(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comments_localPostId ON comments(localPostId)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comments_channelId_revision ON comments(channelId, revision)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS comment_queries (fingerprint TEXT NOT NULL PRIMARY KEY, "
+                    + "localPostId TEXT NOT NULL, channelId TEXT NOT NULL, revision INTEGER NOT NULL, "
+                    + "definition TEXT NOT NULL, checkpoint TEXT, attempt TEXT, rateLimitedUntil INTEGER, "
+                    + "FOREIGN KEY(localPostId) REFERENCES published_posts(id) ON UPDATE NO ACTION ON DELETE NO ACTION)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comment_queries_localPostId ON comment_queries(localPostId)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_comment_queries_channelId_revision "
+                    + "ON comment_queries(channelId, revision)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS comment_membership (fingerprint TEXT NOT NULL, "
+                    + "commentId TEXT NOT NULL, PRIMARY KEY(fingerprint, commentId), FOREIGN KEY(fingerprint) "
+                    + "REFERENCES comment_queries(fingerprint) ON UPDATE NO ACTION ON DELETE CASCADE)");
+        }
+    };
+
+    @Override public abstract CommentSyncDao commentSync();
     public abstract DraftDao drafts();
     public abstract ChannelDao channels();
     public abstract BriefDao briefs();

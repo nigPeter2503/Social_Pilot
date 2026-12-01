@@ -1,0 +1,36 @@
+{
+  "ticket": "SP-041",
+  "schemaVersion": 5,
+  "sourceHead": "61742018c906ba273d1d601fd5e7d1e2430be0fb",
+  "workingTreeChanges": true,
+  "validatedCodeRevision": "30acd12ad50f1fdd897acaa3d6d62af783c213fa",
+  "validationBasis": "Source committed after acceptance; sourceHead and workingTreeChanges retain capture-time provenance.",
+  "provenance": "API_THAT",
+  "posts": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "996a93c8-81e4-420a-ac03-943cf2179ff8",
+      "connectionRevision": 1,
+      "externalAccountId": "1427548503779474",
+      "externalPostId": "1427548503779474_122109617565532657",
+      "localPostId": "3e31f36a-3d22-453c-b79c-5641389b2ab9",
+      "apiVersion": "v27.0",
+      "readComments": "AVAILABLE",
+      "metricOperations": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
+      "checkpointFingerprint": "676ac18a6339a3cc947bf635b8b3e38a404661ab0b2aa868f80de907381ddd82"
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "32808a5f-58b6-4e7b-8a0a-15de158490c4",
+      "connectionRevision": 1,
+      "externalAccountId": "17841459976957663",
+      "externalPostId": "18111630677338097",
+      "localPostId": "cd5ae96d-4995-4559-9c5c-eb4da051c8f3",
+      "apiVersion": "v27.0",
+      "readComments": "AVAILABLE",
+      "metricOperations": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
+      "checkpointFingerprint": "81b6e72f31691602d18a8006bba4ec2bb1c1a75268d14284c830e49749abd8b7"
+    }
+  ],
+  "evidence": "../evidence/sp-041-live-2026-12-01-results.json"
+}

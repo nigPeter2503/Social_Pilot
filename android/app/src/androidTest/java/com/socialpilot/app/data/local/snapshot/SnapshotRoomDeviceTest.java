@@ -7,6 +7,8 @@ import androidx.room.testing.MigrationTestHelper;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.data.local.*;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.publishedpost.*;
 import com.socialpilot.app.data.remote.social.*;
 import com.socialpilot.app.domain.contract.social.*;
 import java.util.*;
@@ -31,7 +33,8 @@ public class SnapshotRoomDeviceTest {
         return new Snapshot.Scope(Platform.FACEBOOK, FollowerRequest.Account.FACEBOOK_PAGE, "mock-" + id, "mock-page-" + id, revision);
     }
     private void open() {
-        database = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name).build();
+        database = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name)
+                .addMigrations(SnapshotCandidateDatabase.PROPOSED_5_6).build();
         dao = new RoomSnapshotDao(database, FollowerResult.Source.MO_PHONG, RoomSnapshotDao.PostOwnership.UNAVAILABLE);
     }
     private String phase() { return InstrumentationRegistry.getArguments().getString("roomPhase"); }
@@ -49,6 +52,7 @@ public class SnapshotRoomDeviceTest {
         row.channelId = scope.channelId(); row.platform = scope.platform().name(); row.accountType = scope.account().type.name();
         row.externalAccountId = scope.externalAccountId(); row.displayName = "MO_PHONG"; row.status = status;
         row.connectionRevision = scope.connectionRevision(); row.credentialRef = "DISCONNECTED".equals(status) ? null : "mock-reference";
+        row.credentialRevision = "DISCONNECTED".equals(status) ? null : "mock-secret-revision";
         database.channels().save(row);
     }
     private MetricSample sample(Long value, long at, Long start, Long end) {
@@ -83,8 +87,11 @@ public class SnapshotRoomDeviceTest {
         Snapshot retry = write("retry", "collection", AT + 2, sample(99L, AT + 2, null, null), sample(4L, AT + 2, 10L, 20L));
         assertEquals(original.snapshotId(), retry.snapshotId());
         assertEquals(2, retry.samples().size());
-        assertEquals(Long.valueOf(0), retry.samples().stream().filter(s -> s.requestedPeriodStart() == null).findFirst().get().value());
-        assertEquals(AT + 1, retry.samples().stream().filter(s -> s.requestedPeriodStart() == null).findFirst().get().observedAt());
+        MetricSample retainedGauge = null;
+        for (MetricSample candidate : retry.samples()) if (candidate.requestedPeriodStart() == null) retainedGauge = candidate;
+        assertNotNull(retainedGauge);
+        assertEquals(Long.valueOf(0), retainedGauge.value());
+        assertEquals(AT + 1, retainedGauge.observedAt());
         assertEquals(2, history(0, Long.MAX_VALUE).attempts().size());
         assertEquals(2, history(AT + 3, AT + 4).lastGood().size());
         assertEquals("retry", history(AT + 3, AT + 4).lastAttempt().attemptId());
@@ -230,7 +237,7 @@ public class SnapshotRoomDeviceTest {
         assertEquals(1, history(0, Long.MAX_VALUE).snapshots().size());
     }
 
-    @Test public void registeredCandidateSupportsProductionPortButSharedV4StaysClosed() {
+    @Test public void registeredCandidateSupportsProductionPortButSharedV5StaysClosed() {
         assertNotNull(new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
         AppDatabase current = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         try { assertThrows(IllegalArgumentException.class, () -> new RoomSnapshotDao(current, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE)); }
@@ -266,9 +273,77 @@ public class SnapshotRoomDeviceTest {
         assertTrue(cache.snapshots().isEmpty());
     }
 
+    private PublishedPostRepository postRepository() {
+        return PublishedPostRepository.forSimulation(new CommentRoomStore(database).posts);
+    }
+
+    private PublishedPostInput.Ownership owner(Snapshot.Scope scope, String external) {
+        return new PublishedPostInput.Ownership(new PublishedPostScope(scope.platform(), scope.account().type,
+                scope.channelId(), scope.connectionRevision(), scope.externalAccountId()), external, "MO_PHONG-owner-GET");
+    }
+
+    private Snapshot postWrite(Snapshot.Scope scope, String collection) {
+        MetricDefinition definition = new MetricDefinition("mock-post-reach-v1", "REACH_COUNT", "COUNT", "POST",
+                "CUMULATIVE", "DISTINCT_TOTAL", "reach", null, "LIFETIME", false, Collections.emptyList());
+        MetricSample sample = new MetricSample(definition, 0L, null, AT + 1, "COLLECTION", AT + 1,
+                null, null, null, null, null, "v27.0", FollowerResult.Source.MO_PHONG, "MO_PHONG-post");
+        return SnapshotWriter.simulation(dao).write("attempt", AT, AT + 1, Collections.singletonList(
+                normalized(scope, Snapshot.Subject.POST, "external", collection,
+                        new CollectionAttempt.Outcome("FB_UNIQUE_VIEWERS", "SUCCESS", null, null, null, Collections.singletonList(sample)))));
+    }
+
+    @Test public void realPostPortUsesScopedRootAndRejectsForeignOrFixtureNamespace() {
+        PublishedPostRepository posts = postRepository();
+        assertEquals(PublishedPostRepository.Status.COMMITTED, posts.revalidateOwnership(owner(a, "external"), AT).status);
+        String local = posts.lookupByExternalId(owner(a, "external").scope, "external").post.id;
+        RoomPostOwnership ownership = new RoomPostOwnership(database, FollowerResult.Source.MO_PHONG);
+        assertThrows(IllegalStateException.class, () -> ownership.resolve(a, "external"));
+        dao = new RoomSnapshotDao(database, FollowerResult.Source.MO_PHONG, ownership);
+        assertEquals(local, dao.transaction(tx -> tx.localPostId(a, "external")));
+        assertNull(dao.transaction(tx -> tx.localPostId(b, "external")));
+        assertFalse(dao.transaction(tx -> new RoomPostOwnership(database, FollowerResult.Source.API_THAT).owns(a, local)));
+        Snapshot saved = postWrite(a, "post-collection");
+        assertEquals(local, saved.key().subjectId());
+        assertEquals(Long.valueOf(0), saved.samples().get(0).value());
+        database.close(); open();
+        assertEquals(local, history(0, Long.MAX_VALUE).snapshots().get(0).key().subjectId());
+    }
+
+    @Test public void reconnectSamePostRequiresRevalidationAndNeverGrantsOldSnapshotRevision() {
+        PublishedPostRepository posts = postRepository();
+        assertEquals(PublishedPostRepository.Status.COMMITTED, posts.revalidateOwnership(owner(a, "external"), AT).status);
+        dao = new RoomSnapshotDao(database, FollowerResult.Source.MO_PHONG,
+                new RoomPostOwnership(database, FollowerResult.Source.MO_PHONG));
+        Snapshot old = postWrite(a, "old-post");
+        Snapshot.Scope fresh = scope("A", 8); bind(fresh, "CONNECTED");
+        assertThrows(IllegalStateException.class, () -> history(0, Long.MAX_VALUE));
+        assertNull(dao.transaction(tx -> tx.localPostId(fresh, "external")));
+        assertThrows(IllegalStateException.class, () -> postWrite(fresh, "before-owner-GET"));
+        assertEquals(PublishedPostRepository.Status.COMMITTED, posts.revalidateOwnership(owner(fresh, "external"), AT + 2).status);
+        assertEquals(old.key().subjectId(), dao.transaction(tx -> tx.localPostId(fresh, "external")));
+        assertTrue(dao.read(fresh, FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).snapshots().isEmpty());
+        Snapshot current = postWrite(fresh, "new-post");
+        dao.deleteRetired("FACEBOOK", a.channelId(), 7);
+        assertEquals(current.snapshotId(), dao.read(fresh, FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).snapshots().get(0).snapshotId());
+        assertEquals(PublishedPostRepository.Status.FOUND, posts.lookupByLocalId(owner(fresh, "external").scope, old.key().subjectId()).status);
+    }
+
+    @Test public void postOwnershipCheckedAgainWithinAtomicSampleAttemptWrite() {
+        assertEquals(PublishedPostRepository.Status.COMMITTED, postRepository().revalidateOwnership(owner(a, "external"), AT).status);
+        dao = new RoomSnapshotDao(database, FollowerResult.Source.MO_PHONG,
+                new RoomPostOwnership(database, FollowerResult.Source.MO_PHONG));
+        database.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER mock_post_invalidation AFTER INSERT ON metric_samples BEGIN UPDATE channels SET connectionRevision=8 WHERE channelId='mock-A'; END");
+        assertThrows(IllegalStateException.class, () -> postWrite(a, "race"));
+        assertEquals(7, database.channels().find(a.channelId()).connectionRevision);
+        assertTrue(history(0, Long.MAX_VALUE).snapshots().isEmpty());
+        assertTrue(history(0, Long.MAX_VALUE).attempts().isEmpty());
+        database.getOpenHelper().getWritableDatabase().execSQL("DROP TRIGGER mock_post_invalidation");
+        assertNotNull(postWrite(a, "race"));
+    }
+
     @Test public void additiveCandidateDdlMatchesFreshRoomAfterEverySupportedRootVersion() throws Exception {
         database.close(); database = null;
-        for (int version = 1; version <= 4; version++) {
+        for (int version = 1; version <= 5; version++) {
             context.deleteDatabase(name);
             SupportSQLiteDatabase old = helper.createDatabase(name, version);
             old.execSQL("INSERT INTO drafts(id, topic, createdAt) VALUES (7, 'MO_PHONG', 1795060800000), (11, 'MO_PHONG', 1795060800000), (42, NULL, 1795060800001), (50, 'deleted', 1795060800002)");
@@ -280,16 +355,17 @@ public class SnapshotRoomDeviceTest {
                 old.execSQL("INSERT INTO content_versions(versionId,briefId,channelId,text,briefUpdatedAt,createdAt) VALUES ('version','brief','mock-A','MO_PHONG',2,3)");
                 old.execSQL("INSERT INTO version_approvals(versionId,approvedAt) VALUES ('version',4)");
             }
+            if (version >= 5) {
+                old.execSQL("INSERT INTO published_posts(id,channelId,externalPostId,payload) VALUES ('kept-post','mock-A','external-kept','MO_PHONG-preservation')");
+                old.execSQL("INSERT INTO comments(platform,channelId,commentId,localPostId,revision,handled,createdAt,payload) VALUES ('FACEBOOK','mock-A','kept-comment','kept-post',7,0,1,'MO_PHONG-preservation')");
+                old.execSQL("INSERT INTO comment_queries(fingerprint,localPostId,channelId,revision,definition,checkpoint,attempt,rateLimitedUntil) VALUES ('kept-query','kept-post','mock-A',7,'MO_PHONG-definition','MO_PHONG-checkpoint','MO_PHONG-attempt',1234)");
+                old.execSQL("INSERT INTO comment_membership(fingerprint,commentId) VALUES ('kept-query','kept-comment')");
+            }
             old.close();
-            SupportSQLiteDatabase roots = helper.runMigrationsAndValidate(name, 4, true,
-                    AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4);
-            roots.beginTransaction();
-            try {
-                SnapshotSchema.createTables(roots);
-                // Candidate has its own identity, not a production target version. Room validates all tables below.
-                roots.execSQL("DROP TABLE room_master_table");
-                roots.setTransactionSuccessful();
-            } finally { roots.endTransaction(); roots.close(); }
+            SupportSQLiteDatabase roots = helper.runMigrationsAndValidate(name, 5, true,
+                    AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
+                    AppDatabase.MIGRATION_4_5);
+            roots.close();
             open();
             try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("SELECT id,topic,createdAt FROM drafts ORDER BY createdAt DESC,id DESC")) {
                 assertEquals(3, rows.getCount()); assertTrue(rows.moveToFirst()); assertEquals(42, rows.getInt(0));
@@ -305,11 +381,51 @@ public class SnapshotRoomDeviceTest {
                     assertTrue(row.moveToFirst()); assertEquals("MO_PHONG", row.getString(0)); assertEquals(4, row.getLong(1));
                 }
             }
+            if (version >= 5) {
+                try (Cursor row = database.getOpenHelper().getReadableDatabase().query(
+                        "SELECT id,commentId,comments.payload FROM published_posts JOIN comments ON id=localPostId")) {
+                    assertTrue(row.moveToFirst()); assertEquals("kept-post", row.getString(0));
+                    assertEquals("kept-comment", row.getString(1)); assertEquals("MO_PHONG-preservation", row.getString(2));
+                }
+                try (Cursor row = database.getOpenHelper().getReadableDatabase().query(
+                        "SELECT checkpoint,attempt,rateLimitedUntil,commentId FROM comment_queries JOIN comment_membership USING(fingerprint)")) {
+                    assertTrue(row.moveToFirst()); assertEquals("MO_PHONG-checkpoint", row.getString(0));
+                    assertEquals("MO_PHONG-attempt", row.getString(1)); assertEquals(1234, row.getLong(2));
+                    assertEquals("kept-comment", row.getString(3));
+                }
+            }
             if (version == 1) bind(a, "CONNECTED");
             write("after-upgrade", "after-upgrade", AT + 5, sample(0L, AT + 5, null, null));
             database.close(); open();
             assertEquals(1, history(0, Long.MAX_VALUE).snapshots().size());
             database.close(); database = null;
         }
+    }
+
+    @Test public void failedProposedMigrationRollsBackDdlAndKeepsProductionV5() throws Exception {
+        database.close(); database = null; context.deleteDatabase(name);
+        SupportSQLiteDatabase old = helper.createDatabase(name, 5);
+        old.execSQL("INSERT INTO drafts(id,topic,createdAt) VALUES (42,'MO_PHONG-kept',1)");
+        old.close();
+        SnapshotCandidateDatabase failing = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name)
+                .addMigrations(new androidx.room.migration.Migration(5, 6) {
+                    @Override public void migrate(SupportSQLiteDatabase db) {
+                        SnapshotSchema.createTables(db);
+                        throw new IllegalStateException("MO_PHONG-migration-fault");
+                    }
+                }).build();
+        try { assertThrows(IllegalStateException.class, () -> failing.getOpenHelper().getWritableDatabase()); }
+        finally { failing.close(); }
+        AppDatabase production = AppDatabase.open(context, name);
+        try {
+            SupportSQLiteDatabase db = production.getOpenHelper().getWritableDatabase();
+            assertEquals(5, db.getVersion());
+            try (Cursor row = db.query("SELECT topic FROM drafts WHERE id=42")) {
+                assertTrue(row.moveToFirst()); assertEquals("MO_PHONG-kept", row.getString(0));
+            }
+            try (Cursor row = db.query("SELECT name FROM sqlite_master WHERE name IN ('snapshots','metric_samples','metric_definitions','metric_collection_attempts')")) {
+                assertEquals(0, row.getCount());
+            }
+        } finally { production.close(); }
     }
 }

@@ -21,6 +21,9 @@ android {
     // The snapshot DAO fixture is shared by the two test source sets.
     sourceSets.androidTest.java.srcDir 'src/test/java/com/socialpilot/app/data/local/snapshot'
     buildFeatures { viewBinding true; buildConfig true }
+    // Both test environments use the same transactional MO_PHONG stores.
+    sourceSets.androidTest.java.srcDir 'src/test/java/com/socialpilot/app/data/local/publishedpost'
+    sourceSets.androidTest.java.exclude '**/PublishedPostRepositoryTest.java'
     sourceSets { androidTest.assets.srcDirs += files("$projectDir/schemas") }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -35,7 +38,6 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-livedata:2.10.0'
     implementation 'androidx.room:room-runtime:2.8.5'
     annotationProcessor 'androidx.room:room-compiler:2.8.5'
-    androidTestAnnotationProcessor 'androidx.room:room-compiler:2.8.5'
     implementation 'androidx.work:work-runtime:2.10.1'
     implementation 'com.squareup.retrofit2:retrofit:2.11.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
@@ -45,6 +47,7 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     androidTestImplementation 'androidx.room:room-testing:2.8.5'
+    androidTestAnnotationProcessor 'androidx.room:room-compiler:2.8.5'
     debugImplementation platform('org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1')
     androidTestImplementation 'androidx.work:work-testing:2.10.1'
 }

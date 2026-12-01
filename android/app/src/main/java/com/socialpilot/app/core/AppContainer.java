@@ -22,8 +22,15 @@ import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
+import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
 import com.socialpilot.app.data.remote.social.FollowerResult;
 import com.socialpilot.app.data.repository.metrics.ChannelMetricProvider;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
+import com.socialpilot.app.data.remote.social.ChannelCommentAccess;
+import com.socialpilot.app.data.repository.comment.CommentRepository;
+import com.socialpilot.app.data.security.KeystoreRecordCipher;
+import okhttp3.OkHttpClient;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.BriefRepository;
@@ -66,6 +73,11 @@ public final class AppContainer {
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
     public final SecretStore socialSecrets;
     public final ChannelRepository channels;
+    public final ChannelCommentAccess commentAccess;
+    private final CommentRoomStore commentStore;
+    private final NetworkStatus commentNetwork;
+    public final PublishedPostRepository publishedPosts;
+    private CommentRepository comments;
     public final AiKeyRepository aiKeys;
     public final ModelRegistry modelRegistry;
     public final ModelSelectionStore modelSelections;
@@ -83,13 +95,9 @@ public final class AppContainer {
 
     public AppContainer(Context context, MetricCollectionCoordinator collector) {
         Context app = context.getApplicationContext();
-        database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db")
-                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
-                        AppDatabase.MIGRATION_3_4).build();
+        database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
         briefs = new BriefRepository(database.briefs(), io);
-        snapshots = database instanceof RoomSnapshotDao.Schema
-                ? new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE) : null;
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
                 .addMigrations(PrototypeDatabase.MIGRATION_1_2,
                         PrototypeDatabase.MIGRATION_2_3,
@@ -101,6 +109,12 @@ public final class AppContainer {
         sampleResults.markInterruptedOnOpen();
         sampleResults.reconcileWorkOnOpen(WorkManager.getInstance(app));
         socialSecrets = new EncryptedSecretStore(app, SecretNamespace.SOCIAL_TOKEN);
+        commentNetwork = NetworkStatus.of(app);
+        commentStore = new CommentRoomStore(database);
+        publishedPosts = PublishedPostRepository.forProduction(commentStore.posts);
+        snapshots = database instanceof RoomSnapshotDao.Schema
+                ? new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
+                        new RoomPostOwnership(database, FollowerResult.Source.API_THAT)) : null;
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
@@ -142,7 +156,19 @@ public final class AppContainer {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }
             retireMetrics(scope);
+            CommentRepository repository = comments();
+            if (repository != null) {
+                try {
+                    CommentSyncWorker.afterInvalidation(app, repository, scope.channelId, scope.connectionRevision);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException("Comment cancellation interrupted", interrupted);
+                } catch (java.util.concurrent.ExecutionException failed) {
+                    throw new IllegalStateException("Comment cancellation failed", failed);
+                }
+            }
         });
+        commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
         MetricCollectionCoordinator metricCollector = collector;
         if (metricCollector == null && snapshots != null) {
             ChannelMetricProvider provider = new ChannelMetricProvider(channels);
@@ -170,6 +196,14 @@ public final class AppContainer {
         }
         metrics.forgetDaily(scope.channelId, scope.connectionRevision);
         if (snapshots != null) snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision);
+    }
+
+    /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */
+    public synchronized CommentRepository comments() {
+        if (comments == null)
+            comments = commentAccess.repository(commentStore.comments, KeystoreRecordCipher.commentCursors(),
+                    commentNetwork::isOnline, io, java.util.concurrent.TimeUnit.MINUTES.toMillis(5));
+        return comments;
     }
 
     private static ModelRegistry loadRegistry(Context context) {

@@ -61,6 +61,28 @@ class FacebookOAuthUrlBuilderTest {
         }
     }
 
+    @Test
+    void facebookCommentReadIsExplicitAndDoesNotRequestReplyPermission() {
+        FacebookOAuthProperties properties = properties();
+        String before = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(properties, "state-token")).get("scope");
+        assertFalse(before.contains("pages_read_user_content"));
+        properties.setCommentReadEnabled(true);
+        String after = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(properties, "state-token")).get("scope");
+        assertEquals(before + ",pages_read_user_content", after);
+        assertFalse(after.contains("pages_manage_engagement"));
+    }
+
+    @Test
+    void instagramCommentsUseFacebookLoginScopeOnlyWhenEnabled() {
+        FacebookOAuthProperties properties = properties();
+        String before = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(properties, "state-token", true)).get("scope");
+        assertFalse(before.contains("instagram_manage_comments"));
+        properties.setCommentReadEnabled(true);
+        String after = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(properties, "state-token", true)).get("scope");
+        assertEquals(before + ",instagram_manage_comments", after);
+        assertFalse(after.contains("instagram_business_manage_comments"));
+    }
+
     private static Map<String, String> decodedQuery(URI uri) {
         return Arrays.stream(uri.getRawQuery().split("&"))
                 .map(pair -> pair.split("=", 2))

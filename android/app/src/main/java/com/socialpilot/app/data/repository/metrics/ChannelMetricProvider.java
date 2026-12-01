@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import okhttp3.OkHttpClient;
 
-/** Production follower binding. POST stays closed until its Room ownership and metric grants exist. */
+/** Production follower binding. POST wire admission still requires target-specific metric grants. */
 public final class ChannelMetricProvider implements MetricProvider {
     private final ChannelRepository channels;
     private final FollowerMetricAdapter followers;
@@ -33,11 +33,15 @@ public final class ChannelMetricProvider implements MetricProvider {
 
     private FollowerMetricAdapter.Binding binding(String channelId) {
         ChannelRepository.Snapshot current = channels.find(channelId);
-        if (current == null || current.graphApiVersion == null) return null;
+        if (current == null) return null;
         FollowerRequest.Account account = account(current.info);
         if (account == null) return null;
+        // SP-022 legacy Page grants omit the version; their verified Page client is v27.0.
+        String version = current.graphApiVersion;
+        if (version == null && account == FollowerRequest.Account.FACEBOOK_PAGE) version = "v27.0";
+        if (version == null) return null;
         FollowerRequest scope = new FollowerRequest(account, current.info.channelId, current.info.connectionRevision,
-                current.info.externalAccountId, current.graphApiVersion, "binding-only");
+                current.info.externalAccountId, version, "binding-only");
         return new FollowerMetricAdapter.Binding(current.info, scope,
                 current.capability(SocialOperation.READ_FOLLOWER_COUNT), null);
     }
