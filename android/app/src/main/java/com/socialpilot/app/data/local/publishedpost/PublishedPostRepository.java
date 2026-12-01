@@ -64,7 +64,23 @@ public final class PublishedPostRepository {
         return upsertAll(Collections.singletonList(Objects.requireNonNull(input, "input")));
     }
 
+    /**
+     * IO only, after a fresh provider ownership GET for this exact connected revision.
+     * Reauthorizes the same owner/post while retaining the shared local ID and metadata.
+     * Ordinary upsert and lookup never promote a retained root across revisions.
+     */
+    public WriteResult revalidateOwnership(PublishedPostInput.Ownership ownership, long verifiedAt) {
+        Objects.requireNonNull(ownership, "ownership");
+        PublishedPostInput input = new PublishedPostInput(ownership.scope, ownership.externalPostId,
+                ownership, null, null, null, null, verifiedAt, allowedSource, ownership.evidenceRef);
+        return upsertAll(Collections.singletonList(input), true);
+    }
+
     public WriteResult upsertAll(List<PublishedPostInput> inputs) {
+        return upsertAll(inputs, false);
+    }
+
+    private WriteResult upsertAll(List<PublishedPostInput> inputs, boolean revalidateOwnership) {
         // Snapshot caller-owned collections before entering the transaction.
         List<PublishedPostInput> batch = new ArrayList<>(Objects.requireNonNull(inputs, "inputs"));
         if (batch.isEmpty()) throw PublishedPostScope.invalid();
@@ -79,13 +95,24 @@ public final class PublishedPostRepository {
                             || !input.externalPostId.equals(input.ownership.externalPostId))
                         reject(Status.OWNERSHIP_CONFLICT);
                     PublishedPost old = tx.byExternalId(input.scope.channelId, input.externalPostId);
-                    if (old != null && (!old.scope.same(input.scope) || old.source != allowedSource
+                    if (old != null && (old.source != allowedSource
                             || !old.externalPostId.equals(input.externalPostId)))
                         reject(Status.OWNERSHIP_CONFLICT);
                     if (old == null) {
                         PublishedPost created = new PublishedPost(UUID.randomUUID().toString(), input, null);
                         tx.insert(created);
                         entries.add(new Entry(Action.INSERTED, created));
+                    } else if (!old.scope.same(input.scope)) {
+                        if (!revalidateOwnership || old.scope.connectionRevision >= input.scope.connectionRevision
+                                || old.scope.platform != input.scope.platform
+                                || old.scope.accountType != input.scope.accountType
+                                || !old.scope.channelId.equals(input.scope.channelId)
+                                || !old.scope.externalAccountId.equals(input.scope.externalAccountId))
+                            reject(Status.OWNERSHIP_CONFLICT);
+                        // This ownership-only input cannot overwrite metadata from an older observation.
+                        PublishedPost rebound = new PublishedPost(old.id, input, old);
+                        tx.update(rebound);
+                        entries.add(new Entry(Action.UPDATED, rebound));
                     } else {
                         entries.add(merge(tx, old, input));
                     }

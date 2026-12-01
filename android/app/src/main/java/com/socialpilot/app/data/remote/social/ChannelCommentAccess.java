@@ -56,8 +56,7 @@ public final class ChannelCommentAccess {
             throw new IOException("Channel authorization changed during ownership read");
         String evidence = scope.platform == Platform.INSTAGRAM ? "ig-media-owner" : "fb-post-from";
         PublishedPostInput.Ownership owner = new PublishedPostInput.Ownership(scope, postId, evidence);
-        return posts.upsert(new PublishedPostInput(scope, postId, owner, null, null, null, null,
-                System.currentTimeMillis(), PublishedPostInput.Source.API_THAT, evidence));
+        return posts.revalidateOwnership(owner, System.currentTimeMillis());
     }
 
     private static boolean verifiedVersion(ChannelRepository.Snapshot channel) {

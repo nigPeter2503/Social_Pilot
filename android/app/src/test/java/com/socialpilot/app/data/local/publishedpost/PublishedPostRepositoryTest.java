@@ -234,6 +234,88 @@ public class PublishedPostRepositoryTest {
         saved(input(a, "p")); store.connect(revised(a, 2));
         rejected(OWNERSHIP_CONFLICT, input(revised(a, 2), "p"));
     }
+
+    private PublishedPostRepository.WriteResult revalidate(PublishedPostScope scope) {
+        return repo.revalidateOwnership(new PublishedPostInput.Ownership(scope, "p", "verified-owner"), 100);
+    }
+
+    @Test public void verifiedOwnerAtNewRevisionKeepsLocalIdAndMetadata() {
+        PublishedPost old = saved(input(a, "p", "good", "https://example.com/p", 5L, 10L, 1000));
+        PublishedPost other = saved(input(b, "p"));
+        PublishedPostScope fresh = revised(a, 2);
+        store.connect(fresh);
+        assertEquals(SCOPE_MISMATCH, repo.lookupByLocalId(fresh, old.id).status);
+        var result = revalidate(fresh);
+        assertEquals(COMMITTED, result.status);
+        assertEquals(UPDATED, result.entries.get(0).action);
+        PublishedPost current = repo.lookupByLocalId(fresh, old.id).post;
+        assertEquals(old.id, current.id);
+        assertTrue(fresh.same(current.scope));
+        assertEquals("good", current.content);
+        assertEquals(old.permalink, current.permalink);
+        assertEquals(old.publishedAt, current.publishedAt);
+        assertEquals(old.providerUpdatedAt, current.providerUpdatedAt);
+        assertEquals(1000, current.receivedAt);
+        assertEquals(old.contentSourceRef, current.contentSourceRef);
+        assertEquals("verified-owner", current.ownershipEvidenceRef);
+        assertEquals(other.id, repo.lookupByExternalId(b, "p").post.id);
+        assertEquals(SCOPE_MISMATCH, revalidate(a).status);
+        assertEquals(2, store.size());
+    }
+
+    @Test public void ownershipRevalidationCannotChangeAccountOrPlatform() {
+        saved(input(a, "p"));
+        for (PublishedPostScope changed : Arrays.asList(
+                scope(a.channelId, 2, a.platform, a.accountType, "other-owner"),
+                scope(a.channelId, 2, Platform.INSTAGRAM, AccountType.PROFESSIONAL, a.externalAccountId))) {
+            store.connect(changed);
+            assertEquals(OWNERSHIP_CONFLICT, revalidate(changed).status);
+        }
+    }
+
+    @Test public void ownershipRevalidationCannotDowngradeRootOrPromoteFixture() {
+        store.seed(new PublishedPost("future", input(revised(a, 3), "p"), null));
+        store.connect(revised(a, 2));
+        assertEquals(OWNERSHIP_CONFLICT, revalidate(revised(a, 2)).status);
+        PublishedPostScope fresh = revised(a, 4);
+        store.connect(fresh);
+        assertEquals(OWNERSHIP_CONFLICT, PublishedPostRepository.forProduction(store)
+                .revalidateOwnership(new PublishedPostInput.Ownership(fresh, "p", "verified-owner"), 200).status);
+    }
+
+    @Test public void ownershipRevalidationRequiresConnectedCurrentRevision() {
+        saved(input(a, "p"));
+        PublishedPostScope fresh = revised(a, 2);
+        store.state(fresh, ConnectionStatus.DISCONNECTED);
+        assertEquals(DISCONNECTED, revalidate(fresh).status);
+        store.state(fresh, ConnectionStatus.REAUTH_REQUIRED);
+        assertEquals(AUTH_REQUIRED, revalidate(fresh).status);
+    }
+
+    @Test public void invalidationDuringOwnershipRevalidationRollsBack() {
+        PublishedPost old = saved(input(a, "p"));
+        PublishedPostScope fresh = revised(a, 2);
+        store.connect(fresh);
+        store.afterWrite = () -> store.connect(revised(a, 3));
+        var result = revalidate(fresh);
+        assertEquals(SCOPE_MISMATCH, result.status);
+        assertTrue(result.entries.isEmpty());
+        assertEquals(old.scope.connectionRevision,
+                store.transaction(tx -> tx.byLocalId(old.id)).scope.connectionRevision);
+    }
+
+    @Test public void failedOwnershipRevalidationCommitKeepsOriginalRoot() {
+        PublishedPost old = saved(input(a, "p"));
+        PublishedPostScope fresh = revised(a, 2);
+        store.connect(fresh);
+        store.failCommit = true;
+        var result = revalidate(fresh);
+        assertEquals(STORAGE_ERROR, result.status);
+        assertTrue(result.entries.isEmpty());
+        store.failCommit = false;
+        assertEquals(old.scope.connectionRevision,
+                store.transaction(tx -> tx.byLocalId(old.id)).scope.connectionRevision);
+    }
     @Test public void ownershipConflictRollsBackEarlierInsert() {
         PublishedPostInput bad = new PublishedPostInput(a, "bad", new PublishedPostInput.Ownership(b, "bad", "mock"),
                 null, null, null, null, 100, PublishedPostInput.Source.MO_PHONG, "mock");

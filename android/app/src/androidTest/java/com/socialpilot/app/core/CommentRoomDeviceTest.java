@@ -183,6 +183,49 @@ public class CommentRoomDeviceTest {
         assertTrue(channels.find(fb.info.channelId).connected());
     }
 
+    @Test public void reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel() throws Exception {
+        var ig = connect(true);
+        var fb = connect(false);
+        var original = importOwned(ig);
+        importOwned(fb);
+        var old = query(ig, null);
+        var other = query(fb, null);
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"same\",\"text\":\"old\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(old).state());
+        reply(MEDIA + "/comments", "fixture-fb", "{\"data\":[{\"id\":\"same\",\"message\":\"other\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(other).state());
+        String beforeOther = new com.google.gson.Gson().toJson(repo.loadCached(other, CommentStore.Handled.ALL).rows());
+        assertEquals(ChannelRepository.DisconnectResult.DISCONNECTED, channels.disconnect(ig.scope));
+        repo.afterInvalidation(old.channelId, old.connectionRevision, fp -> {});
+        var fresh = connect(true);
+        var current = query(fresh, null);
+        reply(MEDIA, "fixture-ig", "{\"id\":\"00074\",\"owner\":{\"id\":\"00012\"}}");
+        assertThrows(IOException.class, () -> access.importPost(posts, PublishedPostScope.from(fresh.info), MEDIA));
+        assertEquals(PublishedPostRepository.Status.SCOPE_MISMATCH,
+                posts.lookupByLocalId(PublishedPostScope.from(fresh.info), original.id).status);
+        var rebound = importOwned(fresh);
+        assertEquals(original.id, rebound.id);
+        assertEquals(fresh.info.connectionRevision, rebound.scope.connectionRevision);
+        assertEquals(0, repo.loadCached(current, CommentStore.Handled.ALL).rows().size());
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"same\",\"text\":\"new\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(current).state());
+        int beforeStale = calls.get();
+        var stale = pull(old);
+        assertEquals(CommentSyncCoordinator.State.FAILED, stale.state());
+        assertEquals("RETIRED_REVISION", stale.reason());
+        assertEquals(beforeStale, calls.get());
+        repo.afterInvalidation(old.channelId, old.connectionRevision, fp -> {});
+        db.close();
+        open();
+        online = false;
+        var cached = repo.loadCached(current, CommentStore.Handled.ALL);
+        assertEquals(1, cached.rows().size());
+        assertEquals("new", cached.rows().get(0).message);
+        assertEquals(original.id, cached.rows().get(0).localPostId);
+        assertEquals(beforeOther, new com.google.gson.Gson().toJson(
+                repo.loadCached(other, CommentStore.Handled.ALL).rows()));
+    }
+
     @Test public void reconnectDuringGetCannotCommitOrRetireTheOtherChannel() throws Exception {
         var ig = connect(true);
         var fb = connect(false);
