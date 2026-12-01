@@ -17,6 +17,7 @@ public class FacebookOAuthProperties {
     private String targetPageId = "";
     private String graphApiVersion = "v27.0";
     private boolean businessManagedPage;
+    private boolean commentReadEnabled;
     private boolean appSecretHadOuterWhitespace;
 
     public String getAppId() { return appId; }
@@ -36,6 +37,8 @@ public class FacebookOAuthProperties {
     public void setGraphApiVersion(String graphApiVersion) { this.graphApiVersion = graphApiVersion == null ? "" : graphApiVersion.trim(); }
     public boolean isBusinessManagedPage() { return businessManagedPage; }
     public void setBusinessManagedPage(boolean businessManagedPage) { this.businessManagedPage = businessManagedPage; }
+    public boolean isCommentReadEnabled() { return commentReadEnabled; }
+    public void setCommentReadEnabled(boolean commentReadEnabled) { this.commentReadEnabled = commentReadEnabled; }
 
     @PostConstruct
     public void validateConfiguration() {

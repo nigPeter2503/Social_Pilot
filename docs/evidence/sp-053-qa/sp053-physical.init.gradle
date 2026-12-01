@@ -1,0 +1,7 @@
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('com.android.application') {
+        project.android.buildTypes.getByName('debug').applicationIdSuffix = '.sp053qa'
+        project.android.sourceSets.getByName('debug').res.srcDir(
+                new File(project.rootDir, '../sp053-qa-res'))
+    }
+}

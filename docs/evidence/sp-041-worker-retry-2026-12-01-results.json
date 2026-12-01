@@ -1,0 +1,90 @@
+{
+  "ticket": "SP-041",
+  "assessedAt": "2026-12-01T17:09:16.9255174+07:00",
+  "sourceHead": "ee47146dd7741113a30f05497c92572a71ece560",
+  "workingTreeChanges": true,
+  "sourceDiffSha256": "061C7C34DDC83A5340E1BC88D7DDD48F06E911E74A471C63507DAEF64625BD08",
+  "verifiedMain": "5fec7587b6e5687eab4673004d30a92fd18e224f",
+  "mergeBase": "9991c9df48c1889f2cfd323421a073697a24cf6b",
+  "sourceFiles": [
+    {
+      "workingFileSha256": "AAB077A8DF660DFED100563B2D7F9626099B6AF197B04328C471D6994625BB8E",
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/CommentWorkDeviceTest.java"
+    },
+    {
+      "workingFileSha256": "5CC97E52015D4098FC298CA023CA9503E3790B115CBA70838C888D6E1451D7F1",
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/DeviceCommentFixture.java"
+    },
+    {
+      "workingFileSha256": "5A013195D7FA6420497EC4A4DD9F6540D8E6F08BB317F3E8AB952DA441342BB5",
+      "path": "android/app/src/main/java/com/socialpilot/app/core/CommentSyncWorker.java"
+    },
+    {
+      "workingFileSha256": "D1A28D9110AFDE74B12348EEAEB92A432C5F775F64DBCF62825AEF088D868B17",
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/CommentSyncCoordinator.java"
+    },
+    {
+      "workingFileSha256": "9A41524F388971BDD293FB4A67ECA7B1FECE6458684CBDCF836AA284D9BE1EBB",
+      "path": "android/app/src/test/java/com/socialpilot/app/data/remote/social/CommentSyncTest.java"
+    }
+  ],
+  "androidJvm": {
+    "tests": 732,
+    "failures": 0,
+    "suites": 48,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "warnings": 17,
+    "errors": 0
+  },
+  "build": "assembleDebug/testDebugUnitTest/lintDebug/assembleDebugAndroidTest PASS",
+  "devices": [
+    {
+      "worker": 5,
+      "api": 23,
+      "total": 14,
+      "productionRoom": 9,
+      "device": "emulator-5590"
+    },
+    {
+      "worker": 5,
+      "api": 36,
+      "total": 14,
+      "productionRoom": 9,
+      "device": "emulator-5592"
+    }
+  ],
+  "red": {
+    "api": 23,
+    "runAttemptCount": 4,
+    "state": "EXHAUSTED",
+    "retryAt": 610000,
+    "clock": 220000,
+    "providerGetCount": 2
+  },
+  "greenLongRetry": {
+    "beforeDeadlineProbe": 609999,
+    "providerGetCount": 3,
+    "retryAt": 610000,
+    "manualRefreshOrReenqueue": false,
+    "clockStart": 10000,
+    "uniqueIds": 2,
+    "retryAfterSeconds": 600,
+    "sameCursor": true,
+    "waitWakeups": [
+      40000,
+      100000,
+      220000,
+      460000
+    ],
+    "terminal": "COMPLETE",
+    "automaticCompletionAt": 940000
+  },
+  "apkSha256": "EC4485F59B779BA93D82F4CC8585667791E90BD58DD4834B4D03C48F5C58BF5C",
+  "testApkSha256": "4CAFCAB5D322B9883C706760FCB15B900D6391861DC7B2F38B23003CBECBC64E",
+  "provenance": "WorkManager/Room device execution with synthetic HTTP interceptor, controllable clock and simulation store in Worker tests; no Meta request",
+  "migrationOrBackendChanged": false,
+  "liveRerun": false
+}

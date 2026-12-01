@@ -1,0 +1,49 @@
+
+
+com.socialpilot.app.core.CommentRoomDeviceTest:
+
+Error in reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel(com.socialpilot.app.core.CommentRoomDeviceTest):
+
+java.lang.AssertionError: expected:<COMMITTED> but was:<OWNERSHIP_CONFLICT>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at org.junit.Assert.assertEquals(Assert.java:146)
+
+	at com.socialpilot.app.core.CommentRoomDeviceTest.importOwned(CommentRoomDeviceTest.java:124)
+
+	at com.socialpilot.app.core.CommentRoomDeviceTest.reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel(CommentRoomDeviceTest.java:202)
+
+
+
+
+
+Time: 0.44
+
+There was 1 failure:
+
+1) reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel(com.socialpilot.app.core.CommentRoomDeviceTest)
+
+java.lang.AssertionError: expected:<COMMITTED> but was:<OWNERSHIP_CONFLICT>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at org.junit.Assert.assertEquals(Assert.java:146)
+
+	at com.socialpilot.app.core.CommentRoomDeviceTest.importOwned(CommentRoomDeviceTest.java:124)
+
+	at com.socialpilot.app.core.CommentRoomDeviceTest.reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel(CommentRoomDeviceTest.java:202)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
