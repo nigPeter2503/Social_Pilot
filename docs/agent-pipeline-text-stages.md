@@ -51,7 +51,7 @@ ChannelPackage output = ChannelPackage.of(session.snapshot(), channelId);
 
 `ChannelPackage.of(snapshot, channelId)` trả kết quả khi cả sáu bước của nhánh đã hoàn tất. Gói chứa session, brief ID/fingerprint, target/revision, văn bản, kết quả tự rà, mô tả ảnh và `ImageAsset`. `ImageAsset.ref` chỉ được mở qua `ImageStore.file(ref)`. Thuộc tính `specVerified` giữ nguyên từ SP-032.
 
-Editor giữ expected current version ID, `BriefEntity.updatedAt` và revision kết nối lúc bắt đầu. Khi nhận `ChannelPackage`, bên tích hợp SP-036 tải lại brief và kiểm tra ID, fingerprint, channelId và revision. Dựng `ContentVersion` mới từ `draft` và `image.ref` rồi gọi `EditorDao.saveGeneratedVersion(version, expectedCurrentVersionId, expectedBriefUpdatedAt, expectedConnectionRevision)` từ #82. DAO kiểm lại expected values trong cùng transaction khi tạo phiên bản chưa duyệt. Với ca hai kênh, áp dụng độc lập để giữ approval của kênh kia cho đến khi phiên bản kênh đó thực sự đổi. Pipeline lọc revision đã ngắt khỏi snapshot và checkpoint theo SP-024. Pipeline dọn ảnh mới ghi nếu kết quả bước `IMAGE` bị hủy hoặc mất hiệu lực trước khi được ghi nhận. Việc giữ hoặc dọn ảnh đã bàn giao dựa trên tham chiếu của tất cả phiên bản.
+Editor giữ expected current version ID, `BriefEntity.updatedAt` và revision kết nối lúc bắt đầu. Khi nhận `ChannelPackage`, bên tích hợp SP-036 tải lại brief và ánh xạ scope kết nối hiện hành thành `PipelineInput`. `ChannelPackage.matchesCurrentInput(current)` kiểm brief ID/fingerprint và target của gói theo ID, nền tảng và revision. Gói của kênh còn hoạt động vẫn hợp lệ nếu kênh kia đã kết nối lại. Dựng `ContentVersion` mới từ `draft` và `image.ref` rồi gọi `EditorDao.saveGeneratedVersion(version, expectedCurrentVersionId, expectedBriefUpdatedAt, expectedConnectionRevision)` từ #82. Các giá trị kỳ vọng lấy từ lúc bắt đầu. Kiểm tra gói ở producer bổ sung cho guard nằm trong transaction của DAO. Với ca hai kênh, áp dụng độc lập để giữ approval của kênh kia cho đến khi phiên bản kênh đó thực sự đổi. Pipeline lọc revision đã ngắt khỏi snapshot và checkpoint theo SP-024. Pipeline dọn ảnh mới ghi nếu kết quả bước `IMAGE` bị hủy hoặc mất hiệu lực trước khi được ghi nhận. Việc giữ hoặc dọn ảnh đã bàn giao dựa trên tham chiếu của tất cả phiên bản.
 
 `TextStageOutput` tiếp tục cung cấp ba bước văn bản trong chế độ tương thích và khi nhánh đã dừng sau lỗi ảnh. `fullChainComplete` của DTO này luôn `false`.
 
@@ -65,4 +65,13 @@ Editor giữ expected current version ID, `BriefEntity.updatedAt` và revision k
 | `ChannelPipelineTest` (phần sáu bước, fixture) | Hai ca một kênh, hai gói áp dụng vào quy tắc editor in-memory, nhánh ảnh lỗi độc lập, hủy rồi retry ảnh, revision cũ lúc bàn giao, phục hồi trước bước đóng gói | Kiểm bằng provider/renderer giả và file store thật |
 | Bộ 20 brief (10 VI/10 EN) qua fixture offline | 12 mẫu một kênh và 8 mẫu hai kênh, trong đó 2 mẫu có một ảnh lỗi được tiêm | [Đầu vào, cách đọc và trace](evidence/sp-031-offline-briefs.md) |
 | Bộ 20 brief (10 VI/10 EN, Proposal §5.1) với provider thật | **NOT_RUN**: chưa có model đã xác minh, key/quota/trần thử được cấp | — |
+| `ChannelPackageHandoffDeviceTest` | Sáu bước qua gateway, ledger Room, Canvas và file store. Fixture gọi `EditorDao.saveGeneratedVersion` với từng gói, đọc lại đúng nháp và ref PNG, xác nhận hai version chưa duyệt và callback quá hạn không ghi thêm. | 2/2 trên emulator API 37, provider text giả. |
 | Editor production | **NOT_RUN**: chờ consumer SP-036 nhận gói từ pipeline | — |
+
+Ngày 01/12/2026, Đạt chạy từ candidate #112 dựa trên `e3cb853` bằng JDK 21.0.10, Gradle 8.13, AGP 8.13.2, compile SDK 36 trên Windows 11 build 26200. Chạy `gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest` từ `android/`. Sau khi cài hai APK, chạy:
+
+```powershell
+adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.ai.pipeline.ChannelPackageHandoffDeviceTest,com.socialpilot.app.data.ai.image.TemplateRendererDeviceTest' com.socialpilot.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Hai ca bàn giao dùng Room bộ nhớ và file riêng của test. Xác nhận hai PNG thật được đóng gói từ cùng một brief, mỗi kênh có ref, SHA-256 và kích thước riêng. Ledger ghi tám lượt text fixture, không có lượt ảnh. Việc kết nối thao tác chạy AI và thao tác nhận gói trong UI editor vẫn thuộc đợt tích hợp SP-033/SP-036.

@@ -24,7 +24,7 @@ public final class ChannelPackage {
         this.image = image;
     }
 
-    /** The editor must validate its current brief, connection and expected version before applying. */
+    /** Only an entirely completed channel can hand off a package. */
     public static ChannelPackage of(PipelineSnapshot snapshot, String channelId) {
         ChannelBranch branch = snapshot.branch(channelId);
         if (branch == null || branch.status != ChannelBranch.Status.COMPLETE) return null;
@@ -35,5 +35,21 @@ public final class ChannelPackage {
             if (stage.status != StageResult.Status.COMPLETED) return null;
         }
         return new ChannelPackage(snapshot, branch, image);
+    }
+
+    /**
+     * Checks the handoff against a fresh validated brief and connection snapshot. The consumer
+     * must still check the captured brief timestamp, current version and revision in its write.
+     */
+    public boolean matchesCurrentInput(PipelineInput current) {
+        if (current == null || !current.briefId.equals(briefId)
+                || !current.briefFingerprint.equals(briefFingerprint)) return false;
+        for (ChannelTarget candidate : current.targets) {
+            if (candidate.channelId.equals(target.channelId)) {
+                return candidate.platform == target.platform
+                        && candidate.connectionRevision == target.connectionRevision;
+            }
+        }
+        return false;
     }
 }
