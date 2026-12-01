@@ -1,0 +1,54 @@
+[
+  {
+    "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionCandidateDatabase.java",
+    "sha256": "8daca6da5cfdaa827de49522d811d4e7b6cb3ba7189bfd624af48082a3471bed"
+  },
+  {
+    "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionProcessDeathDeviceTest.java",
+    "sha256": "08a8ac97193135bd27a41825ec7d98e094edd6cd6bfb0986126cadf04bbf951d"
+  },
+  {
+    "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSourceDeviceTest.java",
+    "sha256": "46809c7c3780b0ee9c648b07c9a2ede27e91b80e055eac756ad8d8132d6fb397"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+    "sha256": "5043a09f0dc0722735ea7f366ca5e6a1590169bccbeb64d493408662cbf92a26"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/ChannelAnalyticsPublication.java",
+    "sha256": "516be918b86f42f5ec9d007f9241c99f10701fba29061363f2c3184572bb1c28"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionCommit.java",
+    "sha256": "ff61140dcd2e774f0e62e407e62df771b91f756ae8d602d72114cc15b977e6e0"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionQueries.java",
+    "sha256": "41005fd914d0581decb6285cd986f4a96c7ff342d5b8b57ca8273d7bce2b2a99"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java",
+    "sha256": "95003734e5c450d90bdba3a2dd93ade3038c0a90c438a9993db24603849faa45"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java",
+    "sha256": "1869e949ad14108c68225cf90a192e22b2e2d4f98b67ac4fb353b13f611ee771"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/AnalyticsProductionFactory.java",
+    "sha256": "d349a1c9f89a3d832047713185033ea779b9cb2cc5dcb03fb0693d3301823666"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsRepository.java",
+    "sha256": "6483518d9f6321dd02010dbb1176eebf0b4ea0dbe02598c7699a2f8d309d26ff"
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/domain/analytics/AnalyticsSource.java",
+    "sha256": "1ba90674c55fac2207dae6fc26823faa7dfad69ae18b65420512e6e017681cb3"
+  },
+  {
+    "path": "android/app/src/test/java/com/socialpilot/app/data/repository/analytics/SnapshotProjectionRegistryTest.java",
+    "sha256": "af50e24c53cdb666055e65620eb475fa1409441a7fd01998af8d8a69a557d429"
+  }
+]

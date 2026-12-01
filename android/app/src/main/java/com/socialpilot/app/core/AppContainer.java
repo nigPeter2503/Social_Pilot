@@ -35,6 +35,7 @@ import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
+import com.socialpilot.app.data.repository.analytics.AnalyticsProductionFactory;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
@@ -58,6 +59,7 @@ public final class AppContainer {
     public final DraftRepository drafts;
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
+    public final AnalyticsProductionFactory.Binding analytics;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
@@ -88,6 +90,11 @@ public final class AppContainer {
     public AppContainer(Context context) { this(context, null); }
 
     public AppContainer(Context context, MetricCollectionCoordinator collector) {
+        this(context, collector, null);
+    }
+
+    public AppContainer(Context context, MetricCollectionCoordinator collector,
+            AnalyticsProductionFactory.Provider analyticsProvider) {
         Context app = context.getApplicationContext();
         database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
@@ -161,6 +168,9 @@ public final class AppContainer {
             }
         });
         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
+        analytics = AnalyticsProductionFactory.bind(database, channels,
+                analyticsProvider == null ? null : analyticsProvider.onDatabase(database),
+                java.util.concurrent.TimeUnit.HOURS.toMillis(48), io, io);
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
                 com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);

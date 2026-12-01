@@ -1,5 +1,29 @@
 # SP-046 — Source port và query đề xuất
 
+## Hiện hành · 01/12/2026 · continuation production
+
+Main fetch/remote **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, AppDatabase **v5**.
+SP-046/#89 đã merge tại `8ca0a07`, SP-041/#87 tại `8af857a`: Channel,
+PublishedPost/comment DAO, migration và binding production đã có. Không còn chờ hai PR này.
+Phần ngày 30/11/23/11 dưới đây giữ làm lịch sử ở SHA đã ghi.
+
+Continuation `feat/sp-046-production-projection` thêm `RoomAnalyticsSource`, projection
+entity/DAO candidate, `SnapshotProjectionInputs`, publication qua ChannelRepository monitor
+và factory có điều kiện trong AppContainer. [Transaction, gate và kiểm chứng mới](../sp-046-production-integration-2026-12-01.md).
+Commit lưu UUID riêng cho toàn exact query/namespace/scopes, full payload và input refs
+nguyên tử; read/deserialization không cấp UUID. Replay không promote commit cũ.
+`prepareCached(query)` là bước đăng ký query trên IO từ cache local, không collector;
+chỉ cấp/lưu commit đầu khi query chưa tồn tại. Repository gọi trước cache read, reattach
+giữ nguyên commit/errors. DTO/query consumer 0.1.0 không đổi.
+
+SP-045 candidate đối chiếu `bfa61be7` có Room adapter nhưng **chưa vào main**; chưa có
+slot Snapshot/projection trên database chung. Factory mặc định trả
+`DEPENDENCIES_UNAVAILABLE`, không RAM fallback. Đạt/Thiện cấp slot kết hợp; Nghị/SP-045
+giao DAO/collector bridge và hook materialize/invalidate/cleanup query sau background hoặc
+metadata commit. Thiện ACK source revision mới; T1/T2 và reconciliation live **NOT_RUN**.
+
+## Lịch sử contract · 30/11/2026 và trước đó
+
 **Cập nhật contract 30/11/2026:** `AnalyticsSource.Attempt` bắt buộc nhận `attemptId`
 của commit source; repository kiểm khóa này **và** metadata/multiset lỗi theo giá trị.
 DTO/query consumer draft 0.1.0 không đổi. [Regression và kiểm chứng local](../sp-046-attempt-identity-verification-2026-11-30.md).

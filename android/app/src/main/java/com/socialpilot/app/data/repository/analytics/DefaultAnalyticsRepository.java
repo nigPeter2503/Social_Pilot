@@ -155,6 +155,7 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
         io.execute(() -> {
             if (ticket.canceled()) return;
             try {
+                source.prepareCached(q);
                 Batch batch = source.readCached(q);
                 DashboardData result = projector.project(q, batch, namespace, clock.nowMillis());
                 delivery.execute(() -> ticket.deliver(() -> guarded(q, () -> {
@@ -290,7 +291,7 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
     @Override public void close() {
         List<Ticket> copy;
         synchronized (this) {
-            if (closed) return;
+            if (closed) { return; }
             closed = true;
             copy = new ArrayList<>(tickets);
             observers.clear();
