@@ -1,5 +1,7 @@
 # SP-041 / PR #87: giữ Retry-After khi body HTTP 429 timeout
 
+**Bổ sung tầng Worker sau review Minh:** [Hồi quy Retry-After 600 giây](sp-041-worker-retry-verification-2026-12-01.md) tái hiện Worker EXHAUSTED ở giây 210 và sửa cách tính ngân sách bằng lỗi fetch thực sự. Hồ sơ dưới đây vẫn là bằng chứng riêng của bản sửa adapter/coordinator tại `6174201`.
+
 Ngày kiểm chứng: 01/12/2026 (Asia/Saigon). Base local: `30a8974`, worktree
 `Social_Pilot-PR87-fix`, nhánh `fix/sp-041-pr87-retirement`.
 

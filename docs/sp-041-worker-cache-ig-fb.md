@@ -1,5 +1,7 @@
 # SP-041 · Bàn giao Worker và cache comment
 
+**Sửa retry ngày 01/12/2026:** Worker không còn hết lượt vì các lần WAIT trước Retry-After. Ngân sách background là bốn lỗi fetch liên tiếp được lưu theo query/checkpoint; chờ/offline không tiêu ngân sách. [Ca WorkManager 600 giây và regression API23/36](sp-041-worker-retry-verification-2026-12-01.md). Hành vi EXHAUSTED ở lần thức thứ tư trong bảng ngày 21/11 bên dưới là lịch sử đã được sửa.
+
 **Cập nhật 30/11/2026:** slot 4→5 đã được Đạt bàn giao; repository/Worker nay dùng production `socialpilot.db` v5 qua `AppDatabase.open()`. [Báo cáo production API 23/36](sp-041-production-v5-verification-2026-11-30.md) thay thế các blocker schema/Channel/hook bên dưới. Kết quả trong phần ngày 21/11 là lịch sử fixture, không tính thành nghiệm thu production hoặc Meta live.
 
 Nghị · PR #87 · 21/11/2026 · Base `5cebef2` · Fixture `MO_PHONG`

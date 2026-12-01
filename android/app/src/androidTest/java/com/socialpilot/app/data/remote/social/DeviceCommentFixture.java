@@ -32,6 +32,9 @@ public final class DeviceCommentFixture {
     }
     public final AtomicInteger calls = new AtomicInteger();
     public volatile int status = 200;
+    public volatile String retryAfter = "3600";
+    public volatile Long fixedNow;
+    public long nowMillis() { return fixedNow == null ? System.currentTimeMillis() : fixedNow; }
     public volatile boolean twoPages;
     public volatile boolean holdResponse = true;
     public volatile boolean resumedPosition;
@@ -60,8 +63,11 @@ public final class DeviceCommentFixture {
                     if (!release.await(45, TimeUnit.SECONDS)) throw new java.io.IOException("fixture timeout");
                 } catch (InterruptedException e) { throw new java.io.IOException("fixture interrupted"); }
             }
-            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(status).message("fixture")
-                    .header("Retry-After", "3600")
+            if (twoPages && request > 1)
+                resumedPosition = "fixture-page".equals(chain.request().url().queryParameter("after"));
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                    .code(twoPages && request == 1 ? 200 : status).message("fixture")
+                    .header("Retry-After", retryAfter)
                     .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
         }).build();
         CommentSyncCoordinator.Adapters adapters = q -> {
@@ -71,14 +77,14 @@ public final class DeviceCommentFixture {
                     "fixture-post-ownership", 2, null);
             if (q.platform == Platform.INSTAGRAM)
                 return new InstagramCommentAdapter(client, ignored -> binding, ignored -> "fixture-only",
-                        System::currentTimeMillis, null, codec, HttpUrl.get("https://fixture.invalid/"),
+                        this::nowMillis, null, codec, HttpUrl.get("https://fixture.invalid/"),
                         CommentRecord.Source.MO_PHONG, "device");
             return new FacebookCommentAdapter(client, ignored -> binding, ignored -> "fixture-only",
-                    System::currentTimeMillis, null, codec, HttpUrl.get("https://fixture.invalid/"),
+                    this::nowMillis, null, codec, HttpUrl.get("https://fixture.invalid/"),
                     CommentRecord.Source.MO_PHONG, "device");
         };
         repo = new CommentRepository(new CommentSyncCoordinator(new CommentCache(CommentPageWriter.forSimulation(store, codec)),
-                adapters, System::currentTimeMillis, network, Executors.newSingleThreadExecutor(), 2), 60_000);
+                adapters, this::nowMillis, network, Executors.newSingleThreadExecutor(), 2), 60_000);
         repo.prepareWork(query);
     }
 }

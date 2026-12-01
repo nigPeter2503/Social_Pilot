@@ -54,6 +54,97 @@ public final class CommentWorkDeviceTest {
         throw new AssertionError("work timeout");
     }
 
+    private WorkInfo retried(UUID id, int starts) throws Exception {
+        long deadline = SystemClock.elapsedRealtime() + 10_000;
+        do {
+            WorkInfo info = wm.getWorkInfoById(id).get(5, TimeUnit.SECONDS);
+            assertFalse("Worker stopped while waiting for Meta: " + info, info.getState().isFinished());
+            if (info.getState() == WorkInfo.State.ENQUEUED && info.getRunAttemptCount() == starts) return info;
+            SystemClock.sleep(20);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError("retry was not scheduled");
+    }
+
+    /** WorkManager's real backoff calculation, driven by a deterministic clock instead of a ten-minute sleep. */
+    private final class RetryScheduler implements RunnableScheduler {
+        private final Map<Runnable, Long> pending = new HashMap<>();
+        @Override public synchronized void scheduleWithDelay(long delay, Runnable task) {
+            pending.put(task, fixture.nowMillis() + delay);
+        }
+        @Override public synchronized void cancel(Runnable task) { pending.remove(task); }
+        void advanceTo(long at) throws Exception {
+            long deadline = SystemClock.elapsedRealtime() + 10_000;
+            while (true) {
+                synchronized (this) { if (!pending.isEmpty()) break; }
+                if (SystemClock.elapsedRealtime() >= deadline) throw new AssertionError("missing delayed retry");
+                SystemClock.sleep(20);
+            }
+            fixture.fixedNow = at;
+            List<Runnable> due = new ArrayList<>();
+            synchronized (this) {
+                for (var entry : pending.entrySet()) if (entry.getValue() <= at) due.add(entry.getKey());
+                for (Runnable task : due) pending.remove(task);
+            }
+            for (Runnable task : due) task.run();
+        }
+    }
+
+    @Test public void longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor() throws Exception {
+        fixture.fixedNow = 10_000L;
+        fixture.retryAfter = "600";
+        fixture.twoPages = true;
+        fixture.status = 429;
+        fixture.holdResponse = false;
+        ExecutorService workers = Executors.newFixedThreadPool(2);
+        RetryScheduler scheduler = new RetryScheduler();
+        WorkManagerTestInitHelper.initializeTestWorkManager(app, new Configuration.Builder()
+                .setExecutor(workers).setClock(fixture::nowMillis).setRunnableScheduler(scheduler).build(),
+                WorkManagerTestInitHelper.ExecutorsMode.USE_TIME_BASED_SCHEDULING);
+        wm = WorkManager.getInstance(app);
+        try {
+            UUID id = enqueue();
+            WorkManagerTestInitHelper.getTestDriver(app).setAllConstraintsMet(id);
+            WorkInfo waiting = retried(id, 1);
+            assertEquals(40_000, waiting.getNextScheduleTimeMillis());
+            assertEquals(2, fixture.calls.get()); // page one, then page two's 429
+            var partial = fixture.repo.loadCached(fixture.query, CommentStore.Handled.ALL);
+            assertEquals(Long.valueOf(610_000), partial.retryAt());
+            assertEquals(com.socialpilot.app.data.local.comment.CommentCheckpoint.State.MORE, partial.paging());
+            assertEquals(1, partial.rows().size());
+            assertNull(partial.lastCompleteSyncAt());
+            // TestScheduler resets its synthetic constraint state after each execution.
+            WorkManagerTestInitHelper.getTestDriver(app).setAllConstraintsMet(id);
+            long[] wakeups = {40_000, 100_000, 220_000, 460_000};
+            for (int i = 0; i < wakeups.length; i++) {
+                scheduler.advanceTo(wakeups[i]);
+                waiting = retried(id, i + 2);
+                assertEquals("No HTTP before Retry-After", 2, fixture.calls.get());
+                assertEquals(Long.valueOf(610_000),
+                        fixture.repo.loadCached(fixture.query, CommentStore.Handled.ALL).retryAt());
+                WorkManagerTestInitHelper.getTestDriver(app).setAllConstraintsMet(id);
+            }
+            scheduler.advanceTo(609_999);
+            assertEquals(WorkInfo.State.ENQUEUED, wm.getWorkInfoById(id).get().getState());
+            assertEquals(2, fixture.calls.get());
+            assertEquals(940_000, waiting.getNextScheduleTimeMillis());
+            fixture.status = 200;
+            scheduler.advanceTo(waiting.getNextScheduleTimeMillis());
+            WorkInfo complete = finish(id); // no second enqueue or manual repository refresh
+            assertEquals(WorkInfo.State.SUCCEEDED, complete.getState());
+            assertEquals("COMPLETE", complete.getOutputData().getString("state"));
+            assertEquals(3, fixture.calls.get());
+            assertTrue("Resume the encrypted page-two cursor", fixture.resumedPosition);
+            var cached = fixture.repo.loadCached(fixture.query, CommentStore.Handled.ALL);
+            assertEquals(2, cached.rows().size());
+            assertEquals(com.socialpilot.app.data.local.comment.CommentCheckpoint.State.COMPLETE, cached.paging());
+            assertNotNull(cached.lastCompleteSyncAt());
+            assertNull(cached.retryAt());
+        } finally {
+            wm.cancelAllWork().getResult().get(10, TimeUnit.SECONDS);
+            workers.shutdownNow();
+        }
+    }
+
     @Test public void invalidatedWorkCancelsRunningAndNetworkConstrainedQueries() throws Exception {
         ExecutorService workers = Executors.newFixedThreadPool(3);
         WorkManagerTestInitHelper.initializeTestWorkManager(app, new Configuration.Builder().setExecutor(workers).build());
@@ -150,23 +241,32 @@ public final class CommentWorkDeviceTest {
         assertNull(fixture.repo.loadCached(fixture.query, CommentStore.Handled.ALL).paging());
     }
 
-    @Test public void retryAfterCannotExceedStartBudgetOrSendEarlyHttp() {
+    @Test public void retryBudgetCountsActualFailuresAcrossWorkerRecreation() {
+        fixture.fixedNow = 10_000L;
         fixture.status = 429;
         fixture.release.countDown();
         Data input = CommentSyncWorker.encode(fixture.repo.prepareWork(fixture.query));
         assertEquals(new HashSet<>(Arrays.asList("query", "revision", "completedBefore")), input.getKeyValueMap().keySet());
         UUID work = UUID.randomUUID();
-        for (int start = 0; start <= CommentSyncCoordinator.MAX_WORK_STARTS; start++) {
+        for (int failure = 0; failure < CommentSyncCoordinator.MAX_WORK_FAILURES; failure++) {
             CommentSyncWorker worker = androidx.work.testing.TestListenableWorkerBuilder.from(app, CommentSyncWorker.class)
-                    .setInputData(input).setId(work).setRunAttemptCount(start).build();
+                    .setInputData(input).setId(work).setRunAttemptCount(failure * 5).build();
             ListenableWorker.Result outcome = worker.doWork();
-            if (start + 1 < CommentSyncCoordinator.MAX_WORK_STARTS) assertEquals(ListenableWorker.Result.retry(), outcome);
-            else {
-                assertTrue(outcome instanceof ListenableWorker.Result.Failure);
-                assertEquals("EXHAUSTED", ((ListenableWorker.Result.Failure) outcome).getOutputData().getString("state"));
-            }
-            assertEquals(1, fixture.calls.get());
+            assertEquals(ListenableWorker.Result.retry(), outcome);
+            assertEquals(failure + 1, fixture.calls.get());
+            Long deadline = fixture.repo.loadCached(fixture.query, CommentStore.Handled.ALL).retryAt();
+            assertNotNull(deadline);
+            worker = androidx.work.testing.TestListenableWorkerBuilder.from(app, CommentSyncWorker.class)
+                    .setInputData(input).setId(work).setRunAttemptCount(failure * 5 + 1).build();
+            assertEquals(ListenableWorker.Result.retry(), worker.doWork());
+            assertEquals(failure + 1, fixture.calls.get());
+            fixture.fixedNow = deadline;
         }
+        var exhausted = androidx.work.testing.TestListenableWorkerBuilder.from(app, CommentSyncWorker.class)
+                .setInputData(input).setId(work).setRunAttemptCount(25).build().doWork();
+        assertTrue(exhausted instanceof ListenableWorker.Result.Failure);
+        assertEquals("EXHAUSTED", ((ListenableWorker.Result.Failure) exhausted).getOutputData().getString("state"));
+        assertEquals(CommentSyncCoordinator.MAX_WORK_FAILURES, fixture.calls.get());
         assertNull(fixture.repo.loadCached(fixture.query, CommentStore.Handled.ALL).lastCompleteSyncAt());
     }
 

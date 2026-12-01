@@ -15,7 +15,8 @@ public final class CommentSyncCoordinator {
     public enum State { COMPLETE, PAGE_LIMIT, PAGING_UNKNOWN, WAIT, OFFLINE, FAILED, CANCELLED, OBSOLETE }
     public record Result(State state, String reason, SocialError error, Long retryAt) {}
     public static final long BACKOFF_MS = 30_000;
-    public static final int MAX_WORK_STARTS = 4;
+    /** Per checkpoint: waits/offline do not consume the persisted failed-fetch budget. */
+    public static final int MAX_WORK_FAILURES = 4;
     public static final int MAX_PAGES = 5;
     private static Result result(State state) { return new Result(state, null, null, null); }
 
@@ -213,6 +214,10 @@ public final class CommentSyncCoordinator {
                 if (prior != null && prior.retryAt() != null && at < prior.retryAt())
                     return new Result(State.WAIT, prior.failure(), prior.error(), prior.retryAt());
                 int failures = prior == null ? 0 : prior.transientFailures();
+                // completedBefore >= 0 identifies background resume. Foreground refresh may
+                // explicitly recover; committing a page clears this consecutive failure count.
+                if (before >= 0 && failures >= MAX_WORK_FAILURES)
+                    return new Result(State.FAILED, "EXHAUSTED", prior.error(), null);
                 synchronized (f) {
                     f.check();
                     if (!network.connected()) {
@@ -288,11 +293,11 @@ public final class CommentSyncCoordinator {
         Long retryAt = null;
         if (retry) {
             long now = clock.nowMillis();
-            long delay = BACKOFF_MS << Math.min(failures, MAX_WORK_STARTS - 1);
+            long delay = BACKOFF_MS << Math.min(failures, MAX_WORK_FAILURES - 1);
             retryAt = now > Long.MAX_VALUE - delay ? Long.MAX_VALUE : now + delay;
             if (r != null && r.retryAfterAt != null) retryAt = Math.max(retryAt, r.retryAfterAt);
         }
-        cache.record(attempt, new CommentAttempt(at, reason, error, retryAt, retry ? Math.min(failures + 1, MAX_WORK_STARTS) : 0));
+        cache.record(attempt, new CommentAttempt(at, reason, error, retryAt, retry ? Math.min(failures + 1, MAX_WORK_FAILURES) : 0));
         return new Result(retry ? State.WAIT : State.FAILED, reason, error, retryAt);
     }
 }

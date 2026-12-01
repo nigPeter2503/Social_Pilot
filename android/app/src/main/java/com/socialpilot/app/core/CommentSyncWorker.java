@@ -55,7 +55,6 @@ public final class CommentSyncWorker extends Worker {
         long before = getInputData().getLong("completedBefore", -1);
         if (fingerprint == null || !fingerprint.matches("[0-9a-f]{64}") || revision < 1 || before < 0)
             return failure("INVALID_WORK");
-        if (getRunAttemptCount() >= CommentSyncCoordinator.MAX_WORK_STARTS) return failure("EXHAUSTED");
         try {
             ArrayBlockingQueue<CommentSyncCoordinator.Result> reply = new ArrayBlockingQueue<>(1);
             synchronized (this) {
@@ -71,9 +70,12 @@ public final class CommentSyncWorker extends Worker {
             switch (outcome.state()) {
                 case WAIT:
                 case OFFLINE:
-                    if (getRunAttemptCount() + 1 < CommentSyncCoordinator.MAX_WORK_STARTS) return Result.retry();
-                    return Result.failure(output.putString("state", "EXHAUSTED").build());
+                    // A WorkManager wakeup may only observe an unexpired Retry-After.
+                    // The coordinator bounds actual failed fetches in durable attempt metadata.
+                    return Result.retry();
                 case FAILED:
+                    if ("EXHAUSTED".equals(outcome.reason())) output.putString("state", "EXHAUSTED");
+                    return Result.failure(output.build());
                 case CANCELLED:
                 case OBSOLETE:
                     return Result.failure(output.build());

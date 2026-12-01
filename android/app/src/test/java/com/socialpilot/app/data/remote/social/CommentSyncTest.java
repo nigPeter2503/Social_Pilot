@@ -292,6 +292,31 @@ public final class CommentSyncTest {
         assertNull(view(q).error());
     }
 
+    @Test public void workerBudgetCountsFailedFetchesAndManualRefreshCanRecover() throws Exception {
+        var job = repo.prepareWork(q);
+        for (int failure = 0; failure < 4; failure++) {
+            server.enqueue(new MockResponse().setResponseCode(429).setHeader("Retry-After", "600").setBody("{}"));
+            Result limited = resume(job);
+            assertEquals(WAIT, limited.state());
+            assertNotNull(limited.retryAt());
+            // Recreated coordinators and arbitrary early Worker wakeups cannot spend the HTTP budget.
+            repo = repository(3);
+            for (int early = 0; early < 5; early++) {
+                assertEquals(WAIT, resume(job).state());
+                assertEquals(failure + 1, server.getRequestCount());
+            }
+            clock.set(limited.retryAt());
+        }
+        Result exhausted = resume(job);
+        assertEquals(FAILED, exhausted.state());
+        assertEquals("EXHAUSTED", exhausted.reason());
+        assertEquals(4, server.getRequestCount());
+        respond(EMPTY_PAGE);
+        assertEquals(COMPLETE, pull(q).state()); // explicit foreground recovery is still allowed
+        assertEquals(COMPLETE, resume(job).state());
+        assertEquals(5, server.getRequestCount());
+    }
+
     @Test public void timeoutUsesIncreasingBackoffAndNeverRestartsCursor() throws Exception {
         repo = repository(1);
         respond(page(row("a"), true));

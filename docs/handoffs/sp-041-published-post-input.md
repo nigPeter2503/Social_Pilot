@@ -1,5 +1,9 @@
 # SP-041 · Mở inbox, lọc cache và chọn comment để reply
 
+## Worker chờ rate limit dài · 01/12/2026
+
+Sau nhận xét P2 của Minh, giới hạn background retry dùng bốn lỗi fetch liên tiếp đã lưu trong `CommentAttempt`, không dùng số lần WorkManager đánh thức. WAIT/OFFLINE không tiêu ngân sách lỗi; coordinator vẫn chặn HTTP trước `retryAt` và resume đúng cursor ở lượt hẹn sau hạn. Trang commit thành công reset bộ đếm; foreground refresh có thể phục hồi sau hạn. Work Data, schema và API cache giữ nguyên. [Tái hiện và kiểm chứng Worker](../sp-041-worker-retry-verification-2026-12-01.md).
+
 ## Nghiệm thu live và mapping root · 01/12/2026
 
 Hai grant app thật đã CONNECTED/READ_COMMENTS AVAILABLE ở revision 1. Facebook post `1427548503779474_122109617565532657` → local `3e31f36a-3d22-453c-b79c-5641389b2ab9`; IG media `18111630677338097` → local `cd5ae96d-4995-4559-9c5c-eb4da051c8f3`. [Mapping theo Channel/revision](sp-041-production-posts-2026-12-01.json) · [Evidence live](../sp-041-live-verification-2026-12-01.md).
