@@ -16,6 +16,7 @@ import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
+import com.socialpilot.app.domain.agent.PipelineStage;
 import com.socialpilot.app.domain.agent.StageResult;
 import com.socialpilot.app.domain.editor.Brief;
 import java.util.HashMap;
@@ -99,6 +100,18 @@ public final class AgentRunActivity extends AppCompatActivity {
         }
     }
 
+    private int stepLabel(PipelineStage step) {
+        switch (step) {
+            case OUTLINE: return R.string.agent_step_outline;
+            case DRAFT: return R.string.agent_step_draft;
+            case RULE_CHECK: return R.string.agent_step_rule_check;
+            case IMAGE_PROMPT: return R.string.agent_step_image_prompt;
+            case IMAGE: return R.string.agent_step_image;
+            case PACKAGE: return R.string.agent_step_package;
+        }
+        throw new AssertionError(step);
+    }
+
     private final class BranchViews {
         private final LinearLayout row = new LinearLayout(AgentRunActivity.this);
         private final TextView status = new TextView(AgentRunActivity.this);
@@ -136,8 +149,18 @@ public final class AgentRunActivity extends AppCompatActivity {
                 case FAILED: label = R.string.agent_failed; break;
                 default: label = R.string.agent_finished;
             }
-            status.setText(branch.failedStage == null ? getString(label)
-                    : getString(R.string.agent_stage_status, getString(label), branch.failedStage.stepId));
+            PipelineStage current = branch.failedStage;
+            if (branch.status == ChannelBranch.Status.RUNNING) {
+                for (StageResult stage : branch.stages) {
+                    if (stage.status == StageResult.Status.RUNNING
+                            || stage.status == StageResult.Status.NOT_STARTED) {
+                        current = stage.stage;
+                        break;
+                    }
+                }
+            }
+            status.setText(current == null ? getString(label)
+                    : getString(R.string.agent_stage_status, getString(label), getString(stepLabel(current))));
             StringBuilder text = new StringBuilder();
             for (StageResult stage : branch.stages) {
                 if (stage.text.isEmpty()) continue;

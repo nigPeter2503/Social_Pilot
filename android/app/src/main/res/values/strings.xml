@@ -233,5 +233,11 @@
     <string name="agent_failed">Tạo nội dung thất bại</string>
     <string name="agent_finished">Đã tạo nội dung nháp</string>
     <string name="agent_stage_status">%1$s · %2$s</string>
+    <string name="agent_step_outline">Dàn ý</string>
+    <string name="agent_step_draft">Bản nháp</string>
+    <string name="agent_step_rule_check">Rà quy tắc</string>
+    <string name="agent_step_image_prompt">Mô tả ảnh</string>
+    <string name="agent_step_image">Ảnh hoặc mẫu</string>
+    <string name="agent_step_package">Đóng gói</string>
     <string name="agent_open_for">Chạy AI cho %1$s</string>
 </resources>

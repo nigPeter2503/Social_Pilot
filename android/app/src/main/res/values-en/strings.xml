@@ -233,5 +233,11 @@
     <string name="agent_failed">Content generation failed</string>
     <string name="agent_finished">Draft content generated</string>
     <string name="agent_stage_status">%1$s · %2$s</string>
+    <string name="agent_step_outline">Outline</string>
+    <string name="agent_step_draft">Draft</string>
+    <string name="agent_step_rule_check">Rule check</string>
+    <string name="agent_step_image_prompt">Image description</string>
+    <string name="agent_step_image">Image or template</string>
+    <string name="agent_step_package">Packaging</string>
     <string name="agent_open_for">Generate for %1$s</string>
 </resources>

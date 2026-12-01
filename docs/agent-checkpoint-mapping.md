@@ -127,3 +127,9 @@ adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.a
 ```
 
 Store thử chạy I/O đồng bộ trên worker của phép thử. Khi nối production cần writer tuần tự ngoài session lock, tích hợp hook ngắt kênh, xử lý checkpoint khi app khởi động và mở rộng codec để giữ dữ liệu ảnh/gói từ SP-031. Ca process death thật của app, migration production và nhận gói trong editor giữ `NOT_RUN`.
+
+## 12. Hiển thị tiến độ trực tiếp khi stream
+
+Review trên #120 chỉ ra rằng ViewModel đọc lại snapshot mới nhất cho mỗi callback. Khi chunk và terminal cùng nằm trong hàng đợi main thread, UI có thể bỏ qua snapshot RUNNING. ViewModel nhận đúng dữ liệu của từng revision theo thứ tự, đồng thời kiểm lại các kênh còn hiệu lực trước khi render. Mỗi kênh hiển thị tên bước hiện tại hoặc bước đã lỗi bằng tài nguyên VI/EN.
+
+`AgentRunLifecycleDeviceTest.renderedStreamSurvivesRecreationAndQueuedTerminalDoesNotSkipRunningText` tái hiện trên `cf44962`: ca test thấy đoạn đầu trước khi kết thúc, nhưng thiếu trạng thái RUNNING chứa cả hai đoạn khi worker đã phát terminal. Trên bản sửa, ca test thấy cả hai cập nhật đúng thứ tự, tạo lại Activity giữa stream vẫn giữ sessionId và chỉ có một dispatch fixture. Chạy cùng lớp Room checkpoint trên emulator API 37, Windows 11 build 26200, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và compile SDK 36. Stream đi qua gateway và ledger thật trên DB thử, với provider điều khiển trong test.

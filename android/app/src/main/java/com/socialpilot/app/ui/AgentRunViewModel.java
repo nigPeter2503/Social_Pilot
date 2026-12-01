@@ -7,8 +7,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
@@ -51,19 +54,33 @@ public final class AgentRunViewModel extends ViewModel {
             state.setValue(State.INVALID_INPUT);
             return;
         }
-        session = pipeline.start(input, snapshot -> main.post(this::refresh));
+        session = pipeline.start(input, snapshot -> main.post(() -> show(snapshot)));
         state.setValue(State.RUNNING);
-        refresh();
     }
 
     @MainThread
     void refresh() {
-        if (cleared || session == null) return;
-        PipelineSnapshot snapshot = session.snapshot();
+        PipelineSnapshot displayed = snapshots.getValue();
+        if (displayed != null) show(displayed);
+    }
+
+    private void show(PipelineSnapshot offered) {
+        if (cleared || session == null || !session.sessionId.equals(offered.sessionId)) return;
         PipelineSnapshot previous = snapshots.getValue();
-        if (previous == null || snapshot.revision > previous.revision
-                || snapshot.branches.size() != previous.branches.size()) {
-            snapshots.setValue(snapshot);
+        if (previous != null && offered.revision < previous.revision) return;
+
+        // Recheck visibility on the main thread after a possible disconnect, while preserving
+        // text and status from this revision so queued deltas are delivered before the terminal.
+        PipelineSnapshot current = session.snapshot();
+        List<ChannelBranch> visible = new ArrayList<>();
+        for (ChannelBranch branch : offered.branches) {
+            if (current.branch(branch.target.channelId) != null) visible.add(branch);
+        }
+        if (previous == null || offered.revision > previous.revision
+                || visible.size() != previous.branches.size()) {
+            snapshots.setValue(visible.size() == offered.branches.size() ? offered
+                    : new PipelineSnapshot(offered.sessionId, offered.briefId, offered.briefFingerprint,
+                            offered.revision, visible));
         }
     }
 
