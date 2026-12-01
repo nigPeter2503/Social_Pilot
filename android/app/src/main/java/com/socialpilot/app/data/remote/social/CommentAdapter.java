@@ -171,7 +171,8 @@ public abstract class CommentAdapter {
                 String retryAfter = response.header("Retry-After");
                 long at = clock.nowMillis();
                 String body;
-                if (code == 503) {
+                // Rate-limit status and headers remain authoritative if the body cannot be read.
+                if (code == 429 || code == 503) {
                     try {
                         body = response.body() == null ? "" : response.body().string();
                     } catch (IOException ignored) {

@@ -883,6 +883,53 @@ public final class CommentSyncTest {
         assertEquals(3, server.getRequestCount());
     }
 
+    @Test public void nextPage429WithSlowBodyPreservesRetryAfterAndResumesSameCursor() throws Exception {
+        client = client.newBuilder().readTimeout(250, TimeUnit.MILLISECONDS).build();
+        repo = repository(3);
+        respond(page(row("c1"), true));
+        server.enqueue(new MockResponse().setResponseCode(429).setHeader("Retry-After", "120")
+                .setBody("{}").setBodyDelay(750, TimeUnit.MILLISECONDS));
+
+        Result waiting = pull(q);
+        assertEquals(WAIT, waiting.state());
+        assertEquals(Long.valueOf(130_000), waiting.retryAt());
+        assertEquals(SocialError.Code.RATE_LIMITED, waiting.error().code);
+        assertEquals(SocialError.NextAction.WAIT, waiting.error().nextAction);
+        assertEquals("PROVIDER_ERROR", waiting.reason());
+        assertEquals(2, server.getRequestCount());
+        assertNull(position());
+        assertEquals("fixture-position", position());
+
+        CommentCheckpoint checkpoint = writer.prepare(q).previous;
+        assertNotNull(checkpoint);
+        assertEquals(CommentCheckpoint.State.MORE, checkpoint.state);
+        assertNull(checkpoint.lastCompleteSyncAt);
+        assertEquals(1, view(q).rows().size());
+        assertEquals("c1", view(q).rows().get(0).observation.commentId);
+
+        // Recreating the coordinator must retain the provider deadline in the cache.
+        repo = repository(3);
+        for (long beforeDeadline : new long[]{10_000 + CommentSyncCoordinator.BACKOFF_MS, 129_999}) {
+            clock.set(beforeDeadline);
+            Result stillWaiting = pull(q);
+            assertEquals(WAIT, stillWaiting.state());
+            assertEquals(Long.valueOf(130_000), stillWaiting.retryAt());
+            assertEquals(2, server.getRequestCount());
+            assertSame(checkpoint, writer.prepare(q).previous);
+        }
+
+        clock.set(130_000);
+        respond(page(row("c1") + "," + row("c2"), false));
+        assertEquals(COMPLETE, pull(q).state());
+        assertEquals("fixture-position", position());
+        assertEquals(3, server.getRequestCount());
+        var cached = view(q);
+        assertEquals(CommentCheckpoint.State.COMPLETE, cached.paging());
+        assertEquals(2, cached.rows().size());
+        assertEquals(Long.valueOf(130_000), cached.lastCompleteSyncAt());
+        assertNull(cached.error());
+    }
+
     @Test public void invalidatedRevisionCannotReadOrJoinFreshRevision() throws Exception {
         CommentCache.WorkKey old = repo.prepareWork(q);
         blockFirst(page(row("old"), false), page(row("new"), false));
