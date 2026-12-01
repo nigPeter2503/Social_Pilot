@@ -1,4 +1,4 @@
-param()
+param([Parameter(Mandatory = $true)][string]$OauthApiBaseUrl)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -28,6 +28,13 @@ function Artifact-Info {
 }
 
 try {
+    $endpoint = $null
+    if (-not [Uri]::TryCreate($OauthApiBaseUrl, [UriKind]::Absolute, [ref]$endpoint) -or
+            $endpoint.Scheme -ne 'https' -or $endpoint.UserInfo -or
+            $endpoint.Query -or $endpoint.Fragment -or
+            -not $OauthApiBaseUrl.EndsWith('/')) {
+        throw 'Provide an explicit HTTPS OAuth base URL ending in /, without credentials, query or fragment.'
+    }
     Set-Location -LiteralPath $repoRoot
     $revision = (& git rev-parse --verify HEAD).Trim()
     if ($LASTEXITCODE -ne 0) { throw 'Cannot identify Git revision.' }
@@ -46,7 +53,8 @@ try {
     }
 
     Invoke-Checked (Join-Path $repoRoot 'android') '.\gradlew.bat' @(
-        ':app:assembleDebug', ':app:testDebugUnitTest', ':app:lintDebug', '--console=plain')
+        ':app:assembleDebug', ':app:testDebugUnitTest', ':app:lintDebug', '--console=plain',
+        "-PsocialpilotOauthApiBaseUrl=$OauthApiBaseUrl")
     Invoke-Checked (Join-Path $repoRoot 'backend') '.\gradlew.bat' @(
         'test', 'bootJar', '--console=plain')
 
@@ -75,7 +83,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Git source archive failed.' }
 
     $manifest = [ordered]@{
-        schemaVersion = 1
+        schemaVersion = 2
+        androidConfiguration = [ordered]@{
+            oauthApiBaseUrl = $OauthApiBaseUrl
+            variant = 'debug'
+        }
         revision = $revision
         createdAtUtc = [DateTime]::UtcNow.ToString('o')
         verification = @(
