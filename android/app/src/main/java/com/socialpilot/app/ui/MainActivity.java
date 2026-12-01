@@ -5,15 +5,21 @@ import androidx.appcompat.app.AlertDialog;
 import android.net.Uri;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.Toast;
 import android.widget.CheckBox;
+import com.google.android.material.button.MaterialButton;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -47,6 +53,20 @@ import java.util.Map;
 public final class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private MainViewModel model;
+    private boolean observingNetwork;
+    private final ConnectivityManager.NetworkCallback networkCallback =
+            new ConnectivityManager.NetworkCallback() {
+                @Override public void onAvailable(android.net.Network network) {
+                    postNetworkRefresh();
+                }
+                @Override public void onLost(android.net.Network network) {
+                    postNetworkRefresh();
+                }
+                @Override public void onCapabilitiesChanged(android.net.Network network,
+                        NetworkCapabilities capabilities) {
+                    postNetworkRefresh();
+                }
+            };
     private final Map<Platform, ChannelRepository.Snapshot> selectedTargets =
             new EnumMap<>(Platform.class);
     private final Map<Platform, Scope> pendingTargets = new EnumMap<>(Platform.class);
@@ -71,6 +91,20 @@ public final class MainActivity extends AppCompatActivity {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom); return insets;
         });
         model = new ViewModelProvider(this).get(MainViewModel.class);
+        LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
+        String uiLanguage = appLocales.isEmpty()
+                ? getResources().getConfiguration().locale.getLanguage()
+                : appLocales.get(0).getLanguage();
+        binding.appLanguageGroup.check("en".equals(uiLanguage)
+                ? R.id.appLanguageEn : R.id.appLanguageVi);
+        binding.appLanguageGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            String tag = checkedId == R.id.appLanguageEn ? "en" : "vi";
+            if (!tag.equals(AppCompatDelegate.getApplicationLocales().toLanguageTags())) {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag));
+            }
+        });
+        String page = model.connectedPageSummary();
+        if (page != null) binding.facebookPageStatus.setText(getString(R.string.facebook_connected, page));
         if (savedInstanceState != null) {
             for (Platform platform : Platform.values()) {
                 String id = savedInstanceState.getString("target." + platform.name());
@@ -143,6 +177,7 @@ public final class MainActivity extends AppCompatActivity {
         });
         model.briefs().observe(this, briefs -> {
             StringBuilder text = new StringBuilder();
+            binding.briefEditorList.removeAllViews();
             for (com.socialpilot.app.data.local.BriefDao.BriefListItem item : briefs) {
                 com.socialpilot.app.data.local.BriefEntity brief = item.brief;
                 text.append("• ").append(brief.topic).append(" · ")
@@ -164,6 +199,14 @@ public final class MainActivity extends AppCompatActivity {
                     for (int index = 0; index < item.targets.size(); index++) {
                         if (index > 0) text.append(", ");
                         text.append(item.targets.get(index).platform);
+                        com.socialpilot.app.data.local.BriefTargetEntity target = item.targets.get(index);
+                        MaterialButton editor = new MaterialButton(this);
+                        editor.setText(getString(R.string.editor_open_for, brief.topic, target.platform));
+                        editor.setOnClickListener(view -> startActivity(new Intent(this,
+                                EditorPreviewActivity.class).putExtra(EditorPreviewActivity.BRIEF_ID,
+                                brief.briefId).putExtra(EditorPreviewActivity.CHANNEL_ID,
+                                target.channelId)));
+                        binding.briefEditorList.addView(editor);
                     }
                 }
                 text.append("\n\n");
@@ -334,6 +377,7 @@ public final class MainActivity extends AppCompatActivity {
         }
     }
 
+
     private void handleShareIntent(Intent intent) {
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
         String mime = intent.getType();
@@ -400,20 +444,54 @@ public final class MainActivity extends AppCompatActivity {
         }
     }
 
-    @Override protected void onResume() {
-        super.onResume();
+
+    @Override protected void onStart() {
+        super.onStart();
+        ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        if (manager != null) {
+            try {
+                manager.registerNetworkCallback(new NetworkRequest.Builder()
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(),
+                        networkCallback);
+                observingNetwork = true;
+            } catch (RuntimeException ignored) {
+                observingNetwork = false;
+            }
+        }
+        refreshNetworkStatus();
+    }
+
+    @Override protected void onStop() {
+        if (observingNetwork) {
+            ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (manager != null) manager.unregisterNetworkCallback(networkCallback);
+            observingNetwork = false;
+        }
+        super.onStop();
+    }
+
+    private void postNetworkRefresh() {
+        new Handler(Looper.getMainLooper()).post(this::refreshNetworkStatus);
+    }
+
+    private void refreshNetworkStatus() {
         binding.networkStatus.setText(isOnline() ? R.string.online_draft_ready
                 : R.string.offline_draft_ready);
-        if (model != null) model.refreshChannelOptions();
     }
 
     private boolean isOnline() {
+
         ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         NetworkCapabilities capabilities = manager == null ? null
                 : manager.getNetworkCapabilities(manager.getActiveNetwork());
         return capabilities != null
                 && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
                 && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (model != null) model.refreshChannelOptions();
     }
 
     private void saveBrief() {

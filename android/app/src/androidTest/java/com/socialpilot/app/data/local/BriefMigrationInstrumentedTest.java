@@ -62,9 +62,7 @@ public final class BriefMigrationInstrumentedTest {
         }
         migrated.close();
 
-        AppDatabase reopened = Room.databaseBuilder(context, AppDatabase.class, name)
-                .addMigrations(AppDatabase.MIGRATION_1_2,
-                        AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4).build();
+        AppDatabase reopened = AppDatabase.open(context, name);
         try {
             assertTrue(reopened.drafts().insert(new DraftEntity("new", 400)) > 50);
             assertNull(reopened.briefs().get("missing"));

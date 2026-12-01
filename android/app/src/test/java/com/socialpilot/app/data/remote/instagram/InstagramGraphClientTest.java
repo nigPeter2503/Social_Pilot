@@ -105,4 +105,22 @@ public final class InstagramGraphClientTest {
                         .protocol(Protocol.HTTP_1_1).code(status).message("Fixture")
                         .body(ResponseBody.create("{\"error\":{\"code\":" + code + "}}", null)).build()).build());
     }
+
+    @Test public void injectedOwnershipClientRechecksGrantBeforeEveryGet() throws Exception {
+        var current = new java.util.concurrent.atomic.AtomicBoolean(true);
+        AtomicInteger requests = new AtomicInteger();
+        var http = new OkHttpClient.Builder().addInterceptor(chain -> {
+            requests.incrementAndGet();
+            assertEquals("INSTAGRAM:9876543210", chain.request().tag(String.class));
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                    .code(200).message("fixture").body(ResponseBody.create(
+                            "{\"id\":\"12345\",\"owner\":{\"id\":\"9876543210\"}}", null)).build();
+        }).build();
+        var graph = new InstagramGraphClient(http, connection -> current.get());
+        graph.verifyPostOwner(CONNECTION, "v27.0", "12345");
+        current.set(false);
+        assertEquals("Stale Graph connection", assertThrows(IOException.class,
+                () -> graph.verifyPostOwner(CONNECTION, "v27.0", "12345")).getMessage());
+        assertEquals(1, requests.get());
+    }
 }
