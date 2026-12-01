@@ -13,6 +13,7 @@ import com.socialpilot.app.domain.contract.social.AccountType;
 import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import com.socialpilot.app.domain.contract.social.PublishResult;
+import com.socialpilot.app.domain.editor.ContentVersion;
 import java.util.Collections;
 import java.util.UUID;
 import org.junit.Test;
@@ -33,6 +34,55 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
 public final class PublishQueueDeviceTest {
+    @Test public void restartFindsPendingPermalinkAfterSavingNewVersion() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String name = "publish-permalink-" + UUID.randomUUID() + ".db";
+        AppDatabase db = AppDatabase.open(context, name);
+        try {
+            seed(db);
+            PublishJobDao dao = db.publishJobs();
+            String jobId = dao.admit(request("first", 2), 10).jobId;
+            PublishRequest dispatch = dao.claimForDispatch(jobId, null, 11);
+            assertNotNull(dispatch);
+            assertTrue(dao.recordResult(jobId, PublishResult.publishedUrlPending(dispatch, "post")));
+            db.editor().saveVersion(new ContentVersion(
+                    "v2", "brief", "page", "version", "Updated caption", null, 12), "version", 1);
+
+            db.close();
+            db = AppDatabase.open(context, name);
+            dao = db.publishJobs();
+            assertEquals("v2", db.editor().link("brief", "page").currentVersionId);
+            assertEquals(Collections.singletonList(jobId), dao.unfinishedJobIds());
+            assertEquals("post", dao.job(jobId).postId);
+            assertNull(dao.claimForDispatch(jobId, null, 13));
+
+            PublishedPostRepository posts = PublishedPostRepository.forSimulation(
+                    new CommentRoomStore(db).posts);
+            PublishedPostScope scope = new PublishedPostScope(Platform.FACEBOOK, AccountType.PAGE, "page", 2, "123456");
+            String link = "https://example.test/post";
+            PublishedPostInput verified = new PublishedPostInput(scope, "post",
+                    new PublishedPostInput.Ownership(scope, "post", "fixture-verified"), null,
+                    link, null, null, 14, PublishedPostInput.Source.MO_PHONG, "fixture");
+            PublishResult result = PublishResult.success(dispatch, "post", link);
+            SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
+            sql.execSQL("UPDATE channels SET connectionRevision = 3");
+            assertNull(dao.complete(jobId, result, verified, posts));
+            assertEquals("post", dao.job(jobId).postId);
+            assertEquals("PUBLISHED_URL_PENDING", dao.job(jobId).state);
+
+            sql.execSQL("UPDATE channels SET connectionRevision = 2");
+            String localId = dao.complete(jobId, result, verified, posts);
+            assertNotNull(localId);
+            assertEquals("SUCCESS", dao.job(jobId).state);
+            assertEquals(link, dao.job(jobId).permalink);
+            assertEquals(localId, posts.lookupByExternalId(scope, "post").post.id);
+            assertTrue(dao.unfinishedJobIds().isEmpty());
+        } finally {
+            db.close();
+            context.deleteDatabase(name);
+        }
+    }
+
     @Test public void explicitRetryReplacesUnsentJobAndSurvivesReopening() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         String name = "publish-retry-" + UUID.randomUUID() + ".db";

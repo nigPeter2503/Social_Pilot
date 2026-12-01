@@ -44,7 +44,7 @@ public abstract class PublishJobDao {
             + "AND j.channelId = :channelId AND c.status != 'DISCONNECTED'")
     public abstract LiveData<List<PublishJobEntity>> observeJobs(String briefId, String channelId);
 
-    @Query("SELECT jobId FROM publish_jobs WHERE state IN ('QUEUED', 'DISPATCHING')")
+    @Query("SELECT jobId FROM publish_jobs WHERE state IN ('QUEUED', 'DISPATCHING', 'PUBLISHED_URL_PENDING')")
     public abstract List<String> unfinishedJobIds();
 
     @Query("UPDATE publish_jobs SET state = 'REJECTED', errorCode = :reason "

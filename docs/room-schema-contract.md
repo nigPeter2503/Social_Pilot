@@ -141,7 +141,9 @@ dang dở sang `UNKNOWN`. Job này chỉ được đối soát.
 
 `recordResult` kiểm ID lần gửi, kênh và revision còn hiệu lực trước khi ghi.
 Khi có ID bài, lưu `PUBLISHED_URL_PENDING` trước khi tra permalink. Lỗi đọc
-link giữ nguyên ID. Chỉ chuyển sang `SUCCESS` khi link khớp ID bài đã lưu.
+link giữ nguyên ID. Khi mở lại app, WorkManager tiếp tục đọc permalink và xác
+minh ownership theo revision đã lưu, kể cả khi editor đang ở phiên bản mới.
+Chỉ chuyển sang `SUCCESS` khi link khớp ID bài đã lưu.
 Sau #87, `PublishJobDao.complete` dùng `PublishedPostRepository` trên cùng
 Room để upsert bài và đánh dấu `SUCCESS` trong một transaction. Job chỉ nhận
 đầu vào đã xác minh ownership từ adapter. Job giữ `localPostId` do repository
