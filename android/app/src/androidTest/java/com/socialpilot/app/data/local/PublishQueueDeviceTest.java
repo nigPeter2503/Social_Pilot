@@ -8,6 +8,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
+import com.socialpilot.app.domain.contract.social.PublishResult;
 import java.util.UUID;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -20,6 +21,7 @@ import static com.socialpilot.app.data.local.PublishJobDao.Decision.REQUEST_CONF
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
@@ -48,12 +50,26 @@ public final class PublishQueueDeviceTest {
             assertEquals(REQUEST_CONFLICT, db.publishJobs().admit(request("double-tap", 3), 12).decision);
             assertEquals(jobId, db.publishJobs().admit(request("new-id", 2), 12).jobId);
             assertEquals("version", db.publishJobs().job(jobId).approvedVersionId);
-            assertTrue(db.publishJobs().claimForDispatch(jobId, 12));
+            PublishRequest dispatch = db.publishJobs().claimForDispatch(jobId, null, 12);
+            assertNotNull(dispatch);
 
             db.close();
             db = Room.databaseBuilder(context, QueueTestDatabase.class, name).build();
             assertEquals("DISPATCHING", db.publishJobs().job(jobId).state);
-            assertFalse(db.publishJobs().claimForDispatch(jobId, 13));
+            assertNull(db.publishJobs().claimForDispatch(jobId, null, 13));
+            assertFalse(db.publishJobs().markInterrupted(jobId, "wrong-dispatch"));
+            assertTrue(db.publishJobs().markInterrupted(jobId, dispatch.requestId));
+            assertEquals("UNKNOWN", db.publishJobs().job(jobId).state);
+            assertNull(db.publishJobs().claimForDispatch(jobId, null, 14));
+
+            assertTrue(db.publishJobs().recordResult(jobId, PublishResult.publishedUrlPending(dispatch, "post")));
+            assertFalse(db.publishJobs().recordResult(jobId, PublishResult.unknown(dispatch)));
+            assertFalse(db.publishJobs().recordResult(jobId,
+                    PublishResult.success(dispatch, "other-post", "https://example.test/post")));
+            assertTrue(db.publishJobs().recordResult(jobId,
+                    PublishResult.success(dispatch, "post", "https://example.test/post")));
+            assertEquals("SUCCESS", db.publishJobs().job(jobId).state);
+            assertEquals("https://example.test/post", db.publishJobs().job(jobId).permalink);
         } finally {
             db.close();
             context.deleteDatabase(name);
@@ -71,10 +87,32 @@ public final class PublishQueueDeviceTest {
             PublishJobDao.Admission approved = db.publishJobs().admit(request("approved", 2), 10);
             assertEquals(CREATED, approved.decision);
             db.getOpenHelper().getWritableDatabase().execSQL("UPDATE brief_targets SET approvedVersionId = NULL");
-            assertFalse(db.publishJobs().claimForDispatch(approved.jobId, 11));
+            assertNull(db.publishJobs().claimForDispatch(approved.jobId, null, 11));
             PublishJobDao.Admission unapproved = db.publishJobs().admit(request("unapproved", 2), 10);
             assertEquals(APPROVAL_REQUIRED, unapproved.decision);
             assertNull(unapproved.jobId);
+        } finally {
+            db.close();
+        }
+    }
+
+    @Test public void instagramRequiresContainerAndRejectsResultsForRetiredConnection() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        QueueTestDatabase db = Room.inMemoryDatabaseBuilder(context, QueueTestDatabase.class).build();
+        try {
+            seed(db);
+            SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
+            sql.execSQL("UPDATE channels SET platform = 'INSTAGRAM', accountType = 'PROFESSIONAL'");
+            sql.execSQL("UPDATE brief_targets SET platform = 'INSTAGRAM'");
+            String jobId = db.publishJobs().admit(request("instagram", 2), 10).jobId;
+            assertNull(db.publishJobs().claimForDispatch(jobId, null, 11));
+            PublishRequest dispatch = db.publishJobs().claimForDispatch(jobId, "123456", 11);
+            assertNotNull(dispatch);
+            assertEquals("123456", db.publishJobs().job(jobId).containerId);
+
+            sql.execSQL("UPDATE channels SET status = 'DISCONNECTED'");
+            assertFalse(db.publishJobs().recordResult(jobId, PublishResult.publishedUrlPending(dispatch, "post")));
+            assertNull(db.publishJobs().job(jobId).postId);
         } finally {
             db.close();
         }

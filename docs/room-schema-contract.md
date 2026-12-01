@@ -122,8 +122,16 @@ kiểm phiên bản hiện hành đã duyệt và revision còn kết nối. M�
 Nếu request ID đã dùng cho đầu vào khác, DAO trả `REQUEST_CONFLICT`.
 
 `claimForDispatch` kiểm lại điều kiện ngay trước lệnh có thể tạo bài, rồi
-chuyển nguyên tử `QUEUED` sang `DISPATCHING`. Worker thu hồi sau gián đoạn
-phải xử lý `DISPATCHING` như kết quả chưa rõ, qua đối soát.
+chuyển nguyên tử `QUEUED` sang `DISPATCHING`. Nó lưu ID của lần gửi và
+container Instagram đã chuẩn bị, sau đó trả `PublishRequest` cho adapter.
+Sau khi biết Worker cũ đã dừng, gọi `markInterrupted` để chuyển lần gửi
+dang dở sang `UNKNOWN`. Job này chỉ được đối soát.
+
+`recordResult` kiểm ID lần gửi, kênh và revision còn hiệu lực trước khi ghi.
+Khi có ID bài, lưu `PUBLISHED_URL_PENDING` trước khi tra permalink. Lỗi đọc
+link giữ nguyên ID. Chỉ chuyển sang `SUCCESS` khi link khớp ID bài đã lưu.
+Phần lưu `SUCCESS` và upsert `PublishedPost` phải nằm trong cùng transaction
+khi nối schema production. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
 
 Hai bảng đang được kiểm trên Room fixture riêng. Đạt xác nhận lượt migration
 trước khi đăng ký hai bảng, DAO và migration trong `AppDatabase`. Khi tích hợp,

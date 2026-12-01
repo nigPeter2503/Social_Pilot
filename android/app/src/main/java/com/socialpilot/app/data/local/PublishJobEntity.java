@@ -16,10 +16,17 @@ public final class PublishJobEntity {
     public final long connectionRevision;
     public final long createdAt;
     @NonNull public final String state;
+    public final String dispatchId;
+    public final String containerId;
+    public final String postId;
+    public final String permalink;
+    public final String errorCode;
+    public final String nextAction;
 
     public PublishJobEntity(@NonNull String jobId, @NonNull String channelId, @NonNull String briefId,
             @NonNull String approvedVersionId, long connectionRevision, long createdAt,
-            @NonNull String state) {
+            @NonNull String state, String dispatchId, String containerId, String postId,
+            String permalink, String errorCode, String nextAction) {
         this.jobId = jobId;
         this.channelId = channelId;
         this.briefId = briefId;
@@ -27,5 +34,11 @@ public final class PublishJobEntity {
         this.connectionRevision = connectionRevision;
         this.createdAt = createdAt;
         this.state = state;
+        this.dispatchId = dispatchId;
+        this.containerId = containerId;
+        this.postId = postId;
+        this.permalink = permalink;
+        this.errorCode = errorCode;
+        this.nextAction = nextAction;
     }
 }

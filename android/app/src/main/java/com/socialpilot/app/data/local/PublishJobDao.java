@@ -5,6 +5,8 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Transaction;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
+import com.socialpilot.app.domain.contract.social.PublishResult;
+import com.socialpilot.app.domain.contract.social.SocialError;
 import java.util.UUID;
 
 @Dao
@@ -47,16 +49,74 @@ public abstract class PublishJobDao {
     @Insert protected abstract void insertJob(PublishJobEntity job);
     @Insert protected abstract void insertRequestKey(PublishRequestKeyEntity key);
 
-    @Query("UPDATE publish_jobs SET state = 'DISPATCHING' WHERE jobId = :jobId AND state = 'QUEUED'")
-    protected abstract int markDispatching(String jobId);
+    @Query("UPDATE publish_jobs SET state = 'DISPATCHING', dispatchId = :dispatchId, containerId = :containerId "
+            + "WHERE jobId = :jobId AND state = 'QUEUED'")
+    protected abstract int markDispatching(String jobId, String dispatchId, String containerId);
+
+    @Query("SELECT platform FROM channels WHERE channelId = :channelId AND connectionRevision = :revision "
+            + "AND status != 'DISCONNECTED'")
+    protected abstract String activeRevisionPlatform(String channelId, long revision);
+
+    @Query("UPDATE publish_jobs SET state = :state, postId = :postId, permalink = :permalink, "
+            + "errorCode = :errorCode, nextAction = :nextAction WHERE jobId = :jobId")
+    protected abstract void writeOutcome(String jobId, String state, String postId, String permalink,
+            String errorCode, String nextAction);
 
     /** Only the winning worker may send. Call just before the first request that can create a post. */
     @Transaction
-    public boolean claimForDispatch(String jobId, long now) {
+    public PublishRequest claimForDispatch(String jobId, String containerId, long now) {
         PublishJobEntity job = job(jobId);
-        return job != null && job.briefId.equals(approvedBrief(job.channelId, job.approvedVersionId))
-                && currentConnection(job.channelId, job.connectionRevision, now)
-                && markDispatching(jobId) == 1;
+        if (job == null || !"QUEUED".equals(job.state)
+                || !job.briefId.equals(approvedBrief(job.channelId, job.approvedVersionId))
+                || !currentConnection(job.channelId, job.connectionRevision, now)) return null;
+        String platform = activeRevisionPlatform(job.channelId, job.connectionRevision);
+        if ("INSTAGRAM".equals(platform)) {
+            if (containerId == null || !containerId.matches("[0-9]{5,30}")) return null;
+        } else if (!"FACEBOOK".equals(platform) || containerId != null) {
+            return null;
+        }
+        String dispatchId = UUID.randomUUID().toString();
+        return markDispatching(jobId, dispatchId, containerId) == 1
+                ? new PublishRequest(dispatchId, job.channelId, job.connectionRevision, job.approvedVersionId)
+                : null;
+    }
+
+    /** Call after confirming the worker that held this dispatch has stopped. Only read-only recovery follows. */
+    @Transaction
+    public boolean markInterrupted(String jobId, String dispatchId) {
+        PublishJobEntity job = job(jobId);
+        if (job == null || !"DISPATCHING".equals(job.state) || !dispatchId.equals(job.dispatchId)) return false;
+        return recordResult(jobId, PublishResult.unknown(
+                new PublishRequest(dispatchId, job.channelId, job.connectionRevision, job.approvedVersionId)));
+    }
+
+    /** Accepts results only for the current stored dispatch and preserves known provider post IDs. */
+    @Transaction
+    public boolean recordResult(String jobId, PublishResult result) {
+        PublishJobEntity job = job(jobId);
+        if (job == null || !result.requestId.equals(job.dispatchId)
+                || !job.channelId.equals(result.channelId) || job.connectionRevision != result.connectionRevision
+                || activeRevisionPlatform(job.channelId, job.connectionRevision) == null
+                || !allowsResult(job, result)) return false;
+
+        SocialError error = result.error;
+        writeOutcome(jobId, result.outcome.name(), result.postId, result.postUrl,
+                error == null ? null : error.code.name(), error == null ? null : error.nextAction.name());
+        return true;
+    }
+
+    private static boolean allowsResult(PublishJobEntity job, PublishResult result) {
+        switch (result.outcome) {
+            case UNKNOWN:
+            case REJECTED:
+                return "DISPATCHING".equals(job.state);
+            case PUBLISHED_URL_PENDING:
+                return "DISPATCHING".equals(job.state) || "UNKNOWN".equals(job.state);
+            case SUCCESS:
+                return "PUBLISHED_URL_PENDING".equals(job.state) && result.postId.equals(job.postId);
+            default:
+                return false;
+        }
     }
 
     /** Persists the identity before WorkManager is scheduled. Safe to call again after a restart. */
@@ -84,7 +144,7 @@ public abstract class PublishJobDao {
         }
         String jobId = UUID.randomUUID().toString();
         insertJob(new PublishJobEntity(jobId, request.channelId, briefId, request.approvedVersionId,
-                request.connectionRevision, now, "QUEUED"));
+                request.connectionRevision, now, "QUEUED", null, null, null, null, null, null));
         insertRequestKey(new PublishRequestKeyEntity(request.requestId, jobId, request.connectionRevision));
         return new Admission(Decision.CREATED, jobId);
     }
