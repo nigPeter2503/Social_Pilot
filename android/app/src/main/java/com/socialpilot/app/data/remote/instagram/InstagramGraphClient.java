@@ -33,7 +33,8 @@ public final class InstagramGraphClient {
         this(new OkHttpClient());
     }
 
-    InstagramGraphClient(OkHttpClient client) {
+    /** For isolated HTTP fixtures. Production callers must supply the persisted grant check. */
+    public InstagramGraphClient(OkHttpClient client) {
         this(client, connection -> true);
     }
 
@@ -41,8 +42,8 @@ public final class InstagramGraphClient {
         this(new OkHttpClient(), grants);
     }
 
-    private InstagramGraphClient(OkHttpClient client, GrantCheck grants) {
-        this.grants = grants;
+    public InstagramGraphClient(OkHttpClient client, GrantCheck grants) {
+        this.grants = java.util.Objects.requireNonNull(grants);
         http = client.newBuilder()
                 .followRedirects(false)
                 .followSslRedirects(false)
@@ -128,6 +129,21 @@ public final class InstagramGraphClient {
         HttpUrl identity = graphUrl(version, accountId).addQueryParameter("fields", "id").build();
         JsonObject data = call(connection, identity, null);
         if (!accountId.equals(id(data))) throw new IOException("Unexpected Graph account");
+    }
+
+    /** Verify both returned IDs before importing an existing Page post or professional media. */
+    public void verifyPostOwner(OAuthExchangeResponse connection, String version, String postId) throws IOException {
+        String ownerField = "INSTAGRAM".equals(connection.provider) ? "owner" : "from";
+        HttpUrl target = graphUrl(version, postId).addQueryParameter("fields", "id," + ownerField + "{id}").build();
+        JsonObject payload = call(connection, target, null);
+        if (!matchesId(payload, postId) || !payload.has(ownerField) || !payload.get(ownerField).isJsonObject()
+                || !matchesId(payload.getAsJsonObject(ownerField), connection.externalAccountId))
+            throw new IOException("Post ownership not verified");
+    }
+
+    private static boolean matchesId(JsonObject object, String expected) {
+        return object.has("id") && object.get("id").isJsonPrimitive()
+                && object.getAsJsonPrimitive("id").isString() && expected.equals(object.get("id").getAsString());
     }
 
     public String permalink(OAuthExchangeResponse connection, String mediaId) throws IOException {

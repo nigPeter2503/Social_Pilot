@@ -1,0 +1,173 @@
+SP-041 production v5; API 36; x86_64; emulator-5592
+Code: 4d000adc10f944001120958751111bf3743108e1
+Main: 9991c9df48c1889f2cfd323421a073697a24cf6b
+Normal runner: production regression (35 tests). CommentDeviceRunner: 8 production Room tests, 4 simulated-store Worker tests, 2 production Room restart phases, 4 simulated-store restart phases.
+Provider HTTP intercepted; no Meta live requests. 53 test executions / 19 instrumentation invocations; skipped=0.
+
+Report: emulator-5592-checkpointFailureRollsBackCommentAndMembership-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.336
+
+OK (1 test)
+
+Report: emulator-5592-cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.644
+
+OK (1 test)
+
+Report: emulator-5592-importedOwnerAndParentStayBoundToChannelAndRevision-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.608
+
+OK (1 test)
+
+Report: emulator-5592-invalidatedWorkCancelsRunningAndNetworkConstrainedQueries-.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.683
+
+OK (1 test)
+
+Report: emulator-5592-networkLossDuringSecondPageKeepsCheckpointAndResumes-.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 30.194
+
+OK (1 test)
+
+Report: emulator-5592-offlineRestartAndPull--e-phase-queue--e-disconnect-true.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:offline pid=3843 work=8de93f75-8599-45ca-a9e7-dcb8667c416f requests=0
+.
+
+Time: 0.159
+
+OK (1 test)
+
+Report: emulator-5592-offlineRestartAndPull--e-phase-queue.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:offline pid=3725 work=1122fc51-1b40-486c-ab5d-1bc0f086a4d0 requests=0
+.
+
+Time: 0.159
+
+OK (1 test)
+
+Report: emulator-5592-offlineRestartAndPull--e-phase-resume--e-disconnect-true.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:resume pid=3883 oldWork=8de93f75-8599-45ca-a9e7-dcb8667c416f OBSOLETE calls=0; revision=8 COMPLETE calls=1
+.
+
+Time: 0.711
+
+OK (1 test)
+
+Report: emulator-5592-offlineRestartAndPull--e-phase-resume.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:online pid=3766 work=1122fc51-1b40-486c-ab5d-1bc0f086a4d0 requests=1 rows=1 state=COMPLETE
+.
+
+Time: 0.702
+
+OK (1 test)
+
+Report: emulator-5592-production-regression.txt
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:.....
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:.
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.....
+com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest:....................
+
+Time: 3.203
+
+OK (35 tests)
+
+Report: emulator-5592-productionRoomCancellationKeepsOtherAndNewRevisionWork-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.722
+
+OK (1 test)
+
+Report: emulator-5592-reconnectDuringGetCannotCommitOrRetireTheOtherChannel-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.411
+
+OK (1 test)
+
+Report: emulator-5592-reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows--e-roomPhase-queue.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.398
+
+OK (1 test)
+
+Report: emulator-5592-reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows--e-roomPhase-resume.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.851
+
+OK (1 test)
+
+Report: emulator-5592-reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.456
+
+OK (1 test)
+
+Report: emulator-5592-retryAfterCannotExceedStartBudgetOrSendEarlyHttp-.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.137
+
+OK (1 test)
+
+Report: emulator-5592-sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.379
+
+OK (1 test)
+
+Report: emulator-5592-sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent-.txt
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+Time: 0.455
+
+OK (1 test)
+
+Report: emulator-5592-stopCancelsInFlightHttp-.txt
+com.socialpilot.app.core.CommentWorkDeviceTest:.
+
+Time: 0.217
+
+OK (1 test)
+
+Suite / force-stop verification:
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#importedOwnerAndParentStayBoundToChannelAndRevision
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reconnectDuringGetCannotCommitOrRetireTheOtherChannel
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#checkpointFailureRollsBackCommentAndMembership
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#productionRoomCancellationKeepsOtherAndNewRevisionWork
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#invalidatedWorkCancelsRunningAndNetworkConstrainedQueries
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#stopCancelsInFlightHttp
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#retryAfterCannotExceedStartBudgetOrSendEarlyHttp
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#networkLossDuringSecondPageKeepsCheckpointAndResumes
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase queue
+FORCE_STOP verified no PID: emulator-5592
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase resume
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase queue -e disconnect true
+FORCE_STOP verified no PID: emulator-5592
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase resume -e disconnect true
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows -e roomPhase queue
+FORCE_STOP verified no PID: emulator-5592
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows -e roomPhase resume

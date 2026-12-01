@@ -1,0 +1,40 @@
+API 36 - emulator-5592 - SDK confirmed by adb getprop ro.build.version.sdk
+Room production + Worker fixture + restart phases:
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#importedOwnerAndParentStayBoundToChannelAndRevision
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reconnectDuringGetCannotCommitOrRetireTheOtherChannel
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#checkpointFailureRollsBackCommentAndMembership
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#productionRoomCancellationKeepsOtherAndNewRevisionWork
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#invalidatedWorkCancelsRunningAndNetworkConstrainedQueries
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#stopCancelsInFlightHttp
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#retryAfterCannotExceedStartBudgetOrSendEarlyHttp
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#networkLossDuringSecondPageKeepsCheckpointAndResumes
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase queue
+FORCE_STOP verified no PID: emulator-5592
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase resume
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase queue -e disconnect true
+FORCE_STOP verified no PID: emulator-5592
+PASS emulator-5592 com.socialpilot.app.core.CommentWorkDeviceTest#offlineRestartAndPull -e phase resume -e disconnect true
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows -e roomPhase queue
+FORCE_STOP verified no PID: emulator-5592
+PASS emulator-5592 com.socialpilot.app.core.CommentRoomDeviceTest#reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows -e roomPhase resume
+
+Normal AndroidJUnitRunner - production Application + migration/Brief/Editor/Channel:
+
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:.....
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:.
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.....
+com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest:....................
+
+Time: 6.792
+
+OK (35 tests)
