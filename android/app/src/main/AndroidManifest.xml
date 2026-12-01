@@ -8,7 +8,13 @@
       android:supportsRtl="true" android:usesCleartextTraffic="false">
     <activity android:name=".ui.channels.MyChannelsActivity" android:exported="false"
         android:theme="@style/Theme.SocialPilot.Channels" />
+    <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+        android:enabled="false" android:exported="false">
+      <meta-data android:name="autoStoreLocales" android:value="true" />
+    </service>
     <activity android:name=".ui.PrototypeActivity" android:exported="false" />
+    <activity android:name=".ui.EditorPreviewActivity" android:exported="false"
+        android:label="@string/editor_title" />
     <activity android:name=".ui.MainActivity" android:exported="true" android:launchMode="singleTop">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />

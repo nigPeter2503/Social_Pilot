@@ -8,13 +8,28 @@ import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.util.Supplier;
 import com.google.gson.Gson;
 import androidx.room.Room;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.data.ai.image.BitmapTemplateRenderer;
+import com.socialpilot.app.data.ai.image.ImageService;
+import com.socialpilot.app.data.ai.image.ImageStore;
+import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
+import com.socialpilot.app.domain.agent.ChannelPlatform;
+import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.ImageSpec;
+import com.socialpilot.app.domain.agent.PipelineInput;
+import com.socialpilot.app.domain.agent.PipelineSnapshot;
+import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.ChannelSecretCleanup;
+import com.socialpilot.app.data.local.DraftEntity;
 import com.socialpilot.app.data.repository.ChannelRepository.ExpiredGrantException;
+import com.socialpilot.app.data.repository.ChannelRepository.DisconnectResult;
 import com.socialpilot.app.data.remote.instagram.ControlledInstagramGraph;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
@@ -29,6 +44,8 @@ import com.socialpilot.app.domain.contract.social.ChannelCapability;
 import com.socialpilot.app.domain.contract.social.ConnectionStatus;
 import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.SocialOperation;
+import com.socialpilot.app.domain.editor.ContentVersion;
+import java.io.File;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -36,6 +53,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import okhttp3.Protocol;
 import okhttp3.Response;
@@ -68,6 +86,7 @@ public class ChannelRepositoryDeviceTest {
         context.deleteDatabase(databaseName);
         context.getSharedPreferences("oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
         context.getSharedPreferences("secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+        context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
     }
 
     @Test public void directoryReadsReopenedChannelsAndOnlyCurrentCapabilityEvidence() throws Exception {
@@ -437,9 +456,355 @@ public class ChannelRepositoryDeviceTest {
         }
     }
 
+    @Test public void disconnectFencesOldOAuthAndKeepsOtherChannelAndDraftAcrossReopen() {
+        ChannelRepository channels = open();
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        ChannelRepository.Snapshot page = channels.save(page("fb-a", "facebook-fake"));
+        ChannelRepository.Snapshot profile = channels.save(instagram("ig-a", "instagram-old"));
+        long draftId = database.drafts().insert(new DraftEntity("Shared draft", 42));
+        String verifier = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        store.savePending("ig-late", verifier, "INSTAGRAM");
+        EncryptedOAuthStore.Pending inFlight = store.takePending("ig-late");
+        store.savePending("fb-pending", verifier, "FACEBOOK");
+
+        assertEquals(DisconnectResult.DISCONNECTED, store.disconnect(profile.scope));
+        assertEquals(DisconnectResult.STALE, store.disconnect(profile.scope));
+        assertThrows(IllegalStateException.class, () -> store.saveConnected(inFlight, instagram("ig-late", "old")));
+        assertEquals("fb-pending", store.getPending().sessionId);
+        assertNull(channels.credential(profile.scope));
+        assertFalse(channels.requireReconnect(profile.scope));
+        assertEquals(SecretRead.Status.MISSING, secrets.read(SecretRef.parse(profile.info.tokenReference)).status);
+        database.close();
+
+        ChannelRepository reopened = open();
+        EncryptedOAuthStore restored = new EncryptedOAuthStore(context, reopened);
+        assertTrue(restored.restoreChannels().isEmpty());
+        assertNull(restored.selectedInstagramMetadata());
+        assertEquals("facebook-fake", reopened.credential(page.scope).accessToken);
+        try (android.database.Cursor drafts = database.getOpenHelper().getReadableDatabase()
+                .query("SELECT id, topic FROM drafts")) {
+            assertTrue(drafts.moveToFirst());
+            assertEquals(draftId, drafts.getLong(0));
+            assertEquals("Shared draft", drafts.getString(1));
+            assertFalse(drafts.moveToNext());
+        }
+        ChannelRepository.Snapshot reconnected = reopened.save(instagram("ig-new", "instagram-new"));
+        assertEquals(profile.scope.channelId, reconnected.scope.channelId);
+        assertEquals(profile.scope.connectionRevision + 1, reconnected.scope.connectionRevision);
+        assertEquals(DisconnectResult.STALE, reopened.disconnect(profile.scope));
+        assertEquals("instagram-new", reopened.credential(reconnected.scope).accessToken);
+    }
+
+    @Test public void cleanupCanResumeAndKeepsOnlyMinimalInstagramEvidence() {
+        open();
+        AtomicInteger cleanups = new AtomicInteger();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            if (cleanups.getAndIncrement() < 2) throw new IllegalStateException("fixture");
+            InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt);
+        });
+        ChannelRepository.Snapshot profile = channels.save(instagram("ig-a", "instagram-old"));
+        SharedPreferences attempts = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        attempts.edit().putString(profile.info.externalAccountId,
+                "{\"versionId\":\"v1\",\"containerId\":\"private-container\",\"mediaId\":\"post-1\","
+                        + "\"permalink\":\"https://example.test/private-link\"}").commit();
+
+        assertEquals(DisconnectResult.CLEANUP_PENDING, channels.disconnect(profile.scope));
+        assertNull(channels.credential(profile.scope));
+        assertThrows(IllegalStateException.class, () -> channels.save(instagram("ig-too-early", "ig-new")));
+        assertNull(channels.selected(Platform.INSTAGRAM));
+        channels.restore();
+        assertEquals(3, cleanups.get());
+        assertNull(attempts.getString(profile.info.externalAccountId, null));
+        String evidence = attempts.getString("retained:" + profile.scope.channelId + ":v1", null);
+        assertNotNull(evidence);
+        assertTrue(evidence.contains("post-1"));
+        assertFalse(evidence.contains("private-container"));
+        assertFalse(evidence.contains("private-link"));
+        assertTrue(attempts.contains("needs-check:" + profile.scope.channelId));
+        channels.restore();
+        assertEquals(3, cleanups.get());
+        ChannelRepository.Snapshot reconnected = channels.save(instagram("ig-new", "instagram-new"));
+        assertEquals(profile.scope.connectionRevision + 1, reconnected.scope.connectionRevision);
+        assertEquals("instagram-new", channels.credential(reconnected.scope).accessToken);
+    }
+
+    @Test public void latePublishResponseCannotUpdateAttemptWhileCleanupIsPending() throws Exception {
+        open();
+        CountDownLatch responding = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        AtomicInteger posts = new AtomicInteger();
+        AtomicInteger cleanup = new AtomicInteger();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            if (cleanup.getAndIncrement() == 0) throw new IllegalStateException("fixture cleanup failure");
+            InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt);
+        });
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        ChannelRepository.Snapshot channel = channels.save(instagram("ig-original", "instagram-old"));
+        EncryptedOAuthStore.InstagramSession session = store.instagramSession();
+        InstagramPublishRepository publisher = new InstagramPublishRepository(context, store,
+                ControlledInstagramGraph.withResponse(chain -> {
+                    boolean publish = chain.request().url().encodedPath().endsWith("/media_publish");
+                    if (publish) {
+                        posts.incrementAndGet();
+                        responding.countDown();
+                        try {
+                            assertTrue(release.await(5, TimeUnit.SECONDS));
+                        } catch (InterruptedException failure) {
+                            Thread.currentThread().interrupt();
+                            throw new java.io.IOException(failure);
+                        }
+                    }
+                    String id = publish ? "876543210"
+                            : "GET".equals(chain.request().method()) ? session.accountId : "123456789";
+                    return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("Fixture").body(ResponseBody.create(
+                                    "{\"id\":\"" + id + "\"}", null)).build();
+                }));
+        FutureTask<InstagramPublishRepository.Result> publish = new FutureTask<>(() -> publisher.publish(
+                new ContentVersion("v1", "b1", session.accountId, null,
+                        "Fixture post", "https://example.test/photo.jpg", 1L), session));
+        new Thread(publish).start();
+        SharedPreferences preferences = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        String before;
+        try {
+            assertTrue(responding.await(5, TimeUnit.SECONDS));
+            before = preferences.getString(session.accountId, null);
+            assertNotNull(before);
+            assertEquals(DisconnectResult.CLEANUP_PENDING, store.disconnect(channel.scope));
+        } finally {
+            release.countDown();
+        }
+        assertEquals(InstagramPublishRepository.Status.CANCELLED, publish.get(5, TimeUnit.SECONDS).status);
+        assertEquals(before, preferences.getString(session.accountId, null));
+        assertEquals(1, posts.get());
+        channels.restore();
+        assertFalse(preferences.contains(session.accountId));
+        String retained = preferences.getString("retained:" + channel.scope.channelId + ":v1", null);
+        assertNotNull(retained);
+        assertFalse(retained.contains("123456789"));
+        assertFalse(retained.contains("876543210"));
+    }
+
+    @Test public void choosingImmediateEraseKeepsOnlyTheManualCheckAfterReconnect() {
+        open();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) ->
+                InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt));
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        InstagramPublishRepository publisher = new InstagramPublishRepository(context, store,
+                ControlledInstagramGraph.withResponse(chain -> {
+                    throw new AssertionError("Checking a retired attempt must not send a request");
+                }));
+        ChannelRepository.Snapshot initial = channels.save(instagram("ig-original", "instagram-old"));
+        SharedPreferences attempts = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        attempts.edit().putString(initial.info.externalAccountId,
+                "{\"versionId\":\"v1\",\"containerId\":\"private-container\"}").commit();
+        publisher.setDisconnectChoice(initial.scope, true);
+        assertEquals(DisconnectResult.DISCONNECTED, store.disconnect(initial.scope));
+        assertFalse(attempts.contains(initial.info.externalAccountId));
+        assertFalse(attempts.contains("retained:" + initial.scope.channelId + ":v1"));
+
+        channels.save(instagram("ig-new", "instagram-new"));
+        EncryptedOAuthStore.InstagramSession session = store.instagramSession();
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, publisher.reconcile(session).status);
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
+        assertFalse(attempts.contains("needs-check:" + initial.scope.channelId));
+    }
+
+    @Test public void publishAtThirtyDaysRequiresFreshConfirmation() {
+        assertExpiryRequiresConfirmation(false);
+    }
+
+    @Test public void expirySweepOnStartAlsoRequiresFreshConfirmation() {
+        assertExpiryRequiresConfirmation(true);
+    }
+
+    @Test public void queuedPipelineSnapshotDropsRetiredBranchBeforeCleanupRuns() {
+        open();
+        java.util.ArrayDeque<Runnable> queued = new java.util.ArrayDeque<>();
+        java.util.List<PipelineSnapshot> observed = new java.util.ArrayList<>();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            assertFalse(database.channels().isConnectedRevision(scope.channelId, scope.connectionRevision, retiredAt));
+            assertTrue(observed.isEmpty());
+            queued.removeFirst().run();
+        });
+        ChannelRepository.Snapshot a = channels.save(instagram("ig-a", "instagram-fake"));
+        ChannelRepository.Snapshot b = channels.save(page("fb-b", "facebook-fake"));
+        AiGateway gateway = new AiGateway(task -> null, new java.util.EnumMap<>(AiRequest.Provider.class),
+                provider -> false, null, queued::addLast, System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
+        ChannelPipeline pipeline = new ChannelPipeline(gateway, queued::addLast, System::currentTimeMillis,
+                CheckpointStore.NONE, channels::wasRetired);
+        ChannelPipeline.Session session = pipeline.start(new PipelineInput(
+                "fixture-brief", "Topic", "Goal", "Audience", "Neutral", "vi", Collections.emptyList(),
+                java.util.Arrays.asList(
+                        new ChannelTarget(a.scope.channelId, ChannelPlatform.INSTAGRAM, a.scope.connectionRevision),
+                        new ChannelTarget(b.scope.channelId, ChannelPlatform.FACEBOOK, b.scope.connectionRevision))),
+                observed::add);
+        assertNotNull(session.snapshot().branch(a.scope.channelId));
+        assertEquals(DisconnectResult.DISCONNECTED, channels.disconnect(a.scope));
+        assertEquals(1, observed.size());
+        assertNull(observed.get(0).branch(a.scope.channelId));
+        assertNotNull(observed.get(0).branch(b.scope.channelId));
+        assertNull(session.snapshot().branch(a.scope.channelId));
+        assertNotNull(channels.credential(b.scope));
+    }
+
+    @Test public void imageDeliveryRejectsRoomRevisionEvenWhenCleanupIsDeferred() throws Exception {
+        open();
+        File files = new File(context.getCacheDir(), databaseName + "-images");
+        ImageStore images = new ImageStore(files);
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            throw new IllegalStateException("fixture cleanup deferred");
+        });
+        ChannelRepository.Snapshot a = channels.save(instagram("ig-a", "instagram-fake"));
+        ChannelRepository.Snapshot b = channels.save(page("fb-b", "facebook-fake"));
+        CountDownLatch readyToClaim = new CountDownLatch(1);
+        CountDownLatch allowClaim = new CountDownLatch(1);
+        AtomicReference<ImageService.Result> result = new AtomicReference<>();
+        ImageService.RevisionCheck revisions = new ImageService.RevisionCheck() {
+            @Override public boolean current(String id, long revision) {
+                return database.channels().isConnectedRevision(id, revision, System.currentTimeMillis());
+            }
+
+            @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                    Supplier<ImageService.Result> claim) {
+                assertTrue(current(id, revision));
+                readyToClaim.countDown();
+                try {
+                    assertTrue(allowClaim.await(10, TimeUnit.SECONDS));
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new AssertionError(interrupted);
+                }
+                return channels.claimIfConnectedRevision(id, revision, claim);
+            }
+        };
+        AtomicReference<Runnable> queued = new AtomicReference<>();
+        ImageService service = new ImageService(task -> null, Collections.emptyMap(), provider -> false,
+                null, images, new BitmapTemplateRenderer(), revisions, queued::set, System::currentTimeMillis);
+        ChannelTarget target = new ChannelTarget(a.scope.channelId, ChannelPlatform.INSTAGRAM,
+                a.scope.connectionRevision);
+        service.template(new ImageService.Request("fixture-img", target, "image",
+                ImageSpec.defaults(target.platform), "", "Fixture", "SocialPilot"), result::set);
+        FutureTask<Void> task = new FutureTask<>(queued.get(), null);
+        Thread worker = new Thread(task, "sp024-image-delivery-test");
+        worker.start();
+        try {
+            assertTrue(readyToClaim.await(10, TimeUnit.SECONDS));
+            String[] saved = files.list();
+            assertNotNull(saved);
+            assertEquals(1, saved.length);
+            assertEquals(DisconnectResult.CLEANUP_PENDING, channels.disconnect(a.scope));
+            assertNotNull(channels.credential(b.scope));
+            allowClaim.countDown();
+            task.get(10, TimeUnit.SECONDS);
+            assertEquals(ImageService.Result.Status.STALE, result.get().status);
+            assertNull(result.get().asset);
+            assertNull(images.file(saved[0]));
+        } finally {
+            allowClaim.countDown();
+            worker.join(10000);
+            String[] saved = files.list();
+            if (saved != null) for (String ref : saved) images.delete(ref);
+            files.delete();
+        }
+    }
+
+    @Test public void expiryDuringContainerCreationBlocksPublishUntilFreshConfirmation() {
+        open();
+        AtomicLong clock = new AtomicLong();
+        AtomicInteger containers = new AtomicInteger();
+        AtomicInteger publishes = new AtomicInteger();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt);
+            clock.set(retiredAt + TimeUnit.DAYS.toMillis(30) - 1);
+        });
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        ChannelRepository.Snapshot original = channels.save(instagram("ig-original", "instagram-old"));
+        SharedPreferences attempts = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        assertTrue(attempts.edit().putString(original.info.externalAccountId,
+                "{\"versionId\":\"old\",\"containerId\":\"123456789\"}").commit());
+        assertEquals(DisconnectResult.DISCONNECTED, store.disconnect(original.scope));
+        channels.save(instagram("ig-new", "instagram-new"));
+        EncryptedOAuthStore.InstagramSession session = store.instagramSession();
+        InstagramPublishRepository publisher = new InstagramPublishRepository(context, store,
+                ControlledInstagramGraph.withResponse(chain -> {
+                    String path = chain.request().url().encodedPath();
+                    String body;
+                    if (path.endsWith("/media")) {
+                        if (containers.incrementAndGet() == 1) clock.incrementAndGet();
+                        body = "{\"id\":\"123456789\"}";
+                    } else if (path.endsWith("/media_publish")) {
+                        publishes.incrementAndGet();
+                        body = "{\"id\":\"987654321\"}";
+                    } else if (path.endsWith("/987654321")) {
+                        body = "{\"id\":\"987654321\",\"permalink\":\"https://www.instagram.com/p/fixture/\"}";
+                    } else {
+                        body = "{\"id\":\"" + session.accountId + "\"}";
+                    }
+                    return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("Fixture").body(ResponseBody.create(body, null)).build();
+                }), clock::get);
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
+        ContentVersion version = new ContentVersion("new", "b1", session.accountId, null,
+                "Fixture post", "https://example.test/photo.jpg", clock.get());
+        InstagramPublishRepository.Result blocked = publisher.publish(version, session);
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, blocked.status);
+        assertEquals(1, containers.get());
+        assertEquals(0, publishes.get());
+        assertFalse(attempts.contains(session.accountId));
+        assertNull(publisher.confirmPriorPostChecked(blocked));
+        assertEquals(InstagramPublishRepository.Status.PUBLISHED, publisher.publish(version, session).status);
+        assertEquals(1, publishes.get());
+    }
+
+    private void assertExpiryRequiresConfirmation(boolean startupSweep) {
+        open();
+        AtomicLong disconnectedAt = new AtomicLong();
+        ChannelRepository channels = new ChannelRepository(database, secrets, (scope, account, retiredAt) -> {
+            disconnectedAt.set(retiredAt);
+            InstagramPublishRepository.retireAttempt(context, scope, account, retiredAt);
+        });
+        EncryptedOAuthStore store = new EncryptedOAuthStore(context, channels);
+        AtomicLong clock = new AtomicLong(System.currentTimeMillis());
+        InstagramPublishRepository publisher = new InstagramPublishRepository(context, store,
+                ControlledInstagramGraph.withResponse(chain -> {
+                    throw new AssertionError("Retained or expired evidence must block the Graph request");
+                }), clock::get);
+        ChannelRepository.Snapshot initial = channels.save(instagram("ig-original", "instagram-old"));
+        SharedPreferences attempts = context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE);
+        String key = "retained:" + initial.scope.channelId + ":v1";
+        attempts.edit().putString(initial.info.externalAccountId,
+                "{\"versionId\":\"v1\",\"containerId\":\"private-container\"}").commit();
+        assertEquals(DisconnectResult.DISCONNECTED, store.disconnect(initial.scope));
+        assertTrue(attempts.contains(key));
+        channels.save(instagram("ig-reconnect", "instagram-new"));
+        EncryptedOAuthStore.InstagramSession session = store.instagramSession();
+        ContentVersion version = new ContentVersion("v1", "b1", session.accountId, null,
+                "Fixture post", "https://example.test/photo.jpg", clock.get());
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
+
+        long boundary = disconnectedAt.get() + TimeUnit.DAYS.toMillis(30);
+        clock.set(boundary - 1);
+        assertEquals(InstagramPublishRepository.Status.PRIOR_VERSION_BLOCKED, publisher.publish(version, session).status);
+        assertTrue(attempts.contains(key));
+        attempts.edit().putBoolean("needs-check:" + initial.scope.channelId, true).commit();
+        InstagramPublishRepository.Result shown = publisher.reconcile(session);
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, shown.status);
+        clock.incrementAndGet();
+        if (startupSweep) publisher.purgeExpiredEvidence();
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST,
+                publisher.confirmPriorPostChecked(shown).status);
+        assertEquals(InstagramPublishRepository.Status.CONFIRM_PRIOR_POST, publisher.publish(version, session).status);
+        assertFalse(attempts.contains(key));
+        assertNull(publisher.confirmPriorPostChecked(publisher.reconcile(session)));
+        assertFalse(attempts.contains("needs-check:" + initial.scope.channelId));
+    }
+
     private ChannelRepository open() {
         database = Room.databaseBuilder(context, AppDatabase.class, databaseName)
-                .addMigrations(AppDatabase.MIGRATION_1_2).build();
+                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
+                        AppDatabase.MIGRATION_3_4).build();
         return new ChannelRepository(database, secrets);
     }
 

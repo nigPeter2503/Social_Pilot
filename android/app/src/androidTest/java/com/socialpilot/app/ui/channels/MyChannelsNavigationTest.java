@@ -3,7 +3,6 @@ package com.socialpilot.app.ui.channels;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -13,7 +12,10 @@ import static org.junit.Assert.assertEquals;
 import android.app.Instrumentation;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Rect;
 import android.net.Uri;
+import android.view.View;
+import android.widget.ScrollView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -36,7 +38,15 @@ public class MyChannelsNavigationTest {
 
     @Test public void opensAiKeysFromTheSameHomeScreen() {
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
-            onView(withId(R.id.openAiKeysButton)).perform(scrollTo(), click());
+            home.onActivity(activity -> {
+                ScrollView root = activity.findViewById(R.id.root);
+                View button = activity.findViewById(R.id.openAiKeysButton);
+                Rect bounds = new Rect();
+                button.getDrawingRect(bounds);
+                root.offsetDescendantRectToMyCoords(button, bounds);
+                root.scrollTo(0, Math.max(0, bounds.centerY() - root.getHeight() / 2));
+            });
+            onView(withId(R.id.openAiKeysButton)).perform(click());
             onView(withText(R.string.ai_keys_title)).check(matches(isDisplayed()));
             pressBack();
             onView(withId(R.id.openAiKeysButton)).check(matches(isDisplayed()));

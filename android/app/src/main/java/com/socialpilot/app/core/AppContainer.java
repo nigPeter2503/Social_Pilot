@@ -3,6 +3,7 @@ package com.socialpilot.app.core;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.core.util.Supplier;
 import androidx.room.Room;
 import androidx.work.WorkManager;
 import com.socialpilot.app.BuildConfig;
@@ -22,9 +23,11 @@ import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
+import com.socialpilot.app.data.repository.BriefRepository;
 import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
+import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
@@ -48,6 +51,7 @@ public final class AppContainer {
     public final ExecutorService io = Executors.newFixedThreadPool(4);
     public final AppDatabase database;
     public final DraftRepository drafts;
+    public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
@@ -77,8 +81,10 @@ public final class AppContainer {
     public AppContainer(Context context, MetricCollectionCoordinator collector) {
         Context app = context.getApplicationContext();
         database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db")
-                .addMigrations(AppDatabase.MIGRATION_1_2).build();
+                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
+                        AppDatabase.MIGRATION_3_4).build();
         drafts = new DraftRepository(database.drafts(), io);
+        briefs = new BriefRepository(database.briefs(), io);
         // Wire the production coordinator once the Channel and Snapshot Room ports are available.
         metrics = new MetricCollectionWork(app, collector, System::currentTimeMillis);
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
@@ -92,12 +98,6 @@ public final class AppContainer {
         sampleResults.markInterruptedOnOpen();
         sampleResults.reconcileWorkOnOpen(WorkManager.getInstance(app));
         socialSecrets = new EncryptedSecretStore(app, SecretNamespace.SOCIAL_TOKEN);
-        channels = new ChannelRepository(database, socialSecrets);
-        oauthStore = new EncryptedOAuthStore(app, channels);
-        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
-        instagram = new InstagramPublishRepository(app, oauthStore);
-        facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
-                BuildConfig.OAUTH_API_BASE_URL);
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
@@ -105,21 +105,48 @@ public final class AppContainer {
         modelSelections = new ModelSelectionStore(
                 app.getSharedPreferences("ai_model_selection_v1", Context.MODE_PRIVATE), modelRegistry);
         BudgetLedger budgetLedger = new BudgetLedger(
-                LedgerDatabase.open(app, LedgerDatabase.FILE_NAME).store(), System::currentTimeMillis);
+                LedgerDatabase.open(app, LedgerDatabase.FILE_NAME).store(), System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
         // Only rows of earlier processes are touched, so this may run while new calls reserve.
         io.execute(budgetLedger::recoverInterrupted);
         ledger = budgetLedger;
         ai = new AiGateway(modelSelections, AiGateway.adapters(aiKeys, modelRegistry),
-                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis);
-        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis);
+                provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis,
+                (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
         imageStore = new ImageStore(new File(app.getFilesDir(), "ai_images"));
         Map<AiRequest.Provider, ImageProvider> imageProviders = new EnumMap<>(AiRequest.Provider.class);
         imageProviders.put(AiRequest.Provider.OPENAI,
                 new OpenAiImageProvider(aiKeys.credentialSource(AiRequest.Provider.OPENAI)));
-        // Channel connection revisions are wired with SP-022; until then the caller's revision is trusted.
         images = new ImageService(modelSelections, imageProviders, provider -> aiKeys.status(provider).usable(),
-                ledger, imageStore, new BitmapTemplateRenderer(), ImageService.CALLER_REVISION, io,
-                System::currentTimeMillis);
+                ledger, imageStore, new BitmapTemplateRenderer(),
+                new ImageService.RevisionCheck() {
+                    @Override public boolean current(String id, long revision) {
+                        return database.channels().isConnectedRevision(id, revision, System.currentTimeMillis());
+                    }
+
+                    @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                            Supplier<ImageService.Result> claim) {
+                        return AppContainer.this.channels.claimIfConnectedRevision(id, revision, claim);
+                    }
+                }, io, System::currentTimeMillis);
+        InstagramGraphClient graph = new InstagramGraphClient(connection -> database.channels().isConnectedGrant(
+                connection.provider, connection.externalAccountId, connection.sessionId, System.currentTimeMillis()));
+        channels = new ChannelRepository(database, socialSecrets, graph, (scope, externalId, retiredAt) -> {
+            ai.cancelChannel(scope.channelId, scope.connectionRevision);
+            images.cancelChannel(scope.channelId, scope.connectionRevision);
+            budgetLedger.forgetChannel(scope.channelId, scope.connectionRevision);
+            if ("INSTAGRAM".equals(scope.platform)) {
+                InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
+            }
+        });
+        pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
+                com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
+        oauthStore = new EncryptedOAuthStore(app, channels);
+        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
+        instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        io.execute(instagram::purgeExpiredEvidence);
+        facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
+                BuildConfig.OAUTH_API_BASE_URL);
     }
 
     private static ModelRegistry loadRegistry(Context context) {
