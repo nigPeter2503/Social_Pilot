@@ -19,6 +19,8 @@ import java.util.concurrent.ExecutorService;
 public final class BriefRepository {
     public interface Completion { void complete(String briefId, boolean saved); }
 
+    public interface SnapshotReader { void complete(BriefSnapshot snapshot); }
+
     private final BriefDao dao;
     private final ExecutorService io;
 
@@ -61,9 +63,41 @@ public final class BriefRepository {
         });
     }
 
+    public void readSnapshot(String briefId, SnapshotReader reader) {
+        io.execute(() -> {
+            BriefSnapshot snapshot;
+            try {
+                snapshot = dao.snapshot(briefId);
+            } catch (RuntimeException failure) {
+                snapshot = null;
+            }
+            reader.complete(snapshot);
+        });
+    }
+
+    public void assignInitialTargets(String briefId, long expectedRevision, List<Scope> scopes,
+            Completion completion) {
+        List<BriefTargetEntity> targets = new ArrayList<>();
+        for (Scope scope : scopes) {
+            targets.add(new BriefTargetEntity(briefId, scope.channelId, scope.platform));
+        }
+        io.execute(() -> {
+            try {
+                dao.assignInitialTargets(briefId, expectedRevision, targets, scopes);
+            } catch (RuntimeException failure) {
+                completion.complete(briefId, false);
+                return;
+            }
+            completion.complete(briefId, true);
+        });
+    }
+
     /** Reads one stable validated payload for a later AI admission; never reads live Views. */
     public Brief loadValidated(String briefId) {
-        BriefSnapshot snapshot = dao.snapshot(briefId);
+        return validated(dao.snapshot(briefId));
+    }
+
+    public static Brief validated(BriefSnapshot snapshot) {
         if (snapshot == null) return null;
         BriefEntity row = snapshot.brief;
         List<Brief.Target> targets = new ArrayList<>();
@@ -74,7 +108,7 @@ public final class BriefRepository {
         for (BriefSourceEntity source : snapshot.sources) {
             sources.add(new Brief.Source(source.kind, source.value));
         }
-        return new Brief(briefId, row.topic, row.goal, row.audience, row.tone,
+        return new Brief(row.briefId, row.topic, row.goal, row.audience, row.tone,
                 row.contentLanguage, targets, sources);
     }
 }

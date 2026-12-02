@@ -33,6 +33,33 @@ public abstract class BriefDao {
     @Transaction
     public void insertScoped(BriefEntity brief, List<BriefSourceEntity> sources,
             List<BriefTargetEntity> targets, List<Scope> scopes) {
+        validateScopes(targets, scopes);
+        insertBrief(brief);
+        if (!sources.isEmpty()) insertSources(sources);
+        if (!targets.isEmpty()) insertTargets(targets);
+    }
+
+    @Query("UPDATE briefs SET updatedAt = :nextRevision "
+            + "WHERE briefId = :briefId AND updatedAt = :expectedRevision "
+            + "AND NOT EXISTS (SELECT 1 FROM brief_targets WHERE briefId = :briefId)")
+    protected abstract int advanceUnassignedBrief(String briefId, long expectedRevision, long nextRevision);
+
+    @Transaction
+    public void assignInitialTargets(String briefId, long expectedRevision,
+            List<BriefTargetEntity> targets, List<Scope> scopes) {
+        if (targets.isEmpty()) throw new IllegalArgumentException("Select at least one channel");
+        for (BriefTargetEntity target : targets) {
+            if (!briefId.equals(target.briefId)) throw new IllegalArgumentException("Brief target mismatch");
+        }
+        validateScopes(targets, scopes);
+        if (advanceUnassignedBrief(briefId, expectedRevision,
+                Math.max(System.currentTimeMillis(), expectedRevision + 1)) != 1) {
+            throw new IllegalStateException("The brief or its channels changed");
+        }
+        insertTargets(targets);
+    }
+
+    private void validateScopes(List<BriefTargetEntity> targets, List<Scope> scopes) {
         if (targets.size() != scopes.size()) throw new IllegalArgumentException("Target scope mismatch");
         long now = System.currentTimeMillis();
         for (int index = 0; index < targets.size(); index++) {
@@ -44,9 +71,6 @@ public abstract class BriefDao {
                 throw new IllegalStateException("Target connection changed");
             }
         }
-        insertBrief(brief);
-        if (!sources.isEmpty()) insertSources(sources);
-        if (!targets.isEmpty()) insertTargets(targets);
     }
 
     @Query("SELECT * FROM briefs ORDER BY createdAt DESC, briefId DESC LIMIT 20")
