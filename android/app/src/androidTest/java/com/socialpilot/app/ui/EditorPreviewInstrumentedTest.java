@@ -1,6 +1,7 @@
 package com.socialpilot.app.ui;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.junit.Assert.assertEquals;
@@ -29,6 +30,7 @@ import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.ArrayList;
@@ -47,7 +49,7 @@ public final class EditorPreviewInstrumentedTest {
         submitApprovedPhotoWithMissingGrant(false);
     }
 
-    @Test public void editorRetriesPreDispatchFailureAsNewWork() throws Exception {
+    @Test public void switchingToFacebookRestoresRetryForItsApprovedVersion() throws Exception {
         submitApprovedPhotoWithMissingGrant(true);
     }
 
@@ -60,6 +62,7 @@ public final class EditorPreviewInstrumentedTest {
                 "fixture-token", null, "bearer", null));
         String briefId = UUID.randomUUID().toString();
         String channelId = channel.scope.channelId;
+        String instagramId = UUID.randomUUID().toString();
         String versionId = UUID.randomUUID().toString();
         Bitmap sample = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888);
         ByteArrayOutputStream png = new ByteArrayOutputStream();
@@ -68,7 +71,8 @@ public final class EditorPreviewInstrumentedTest {
         String imageRef = app.container().imageStore.save(png.toByteArray()).ref;
         app.container().database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal",
                 "Audience", "Tone", "vi", now, now), Collections.emptyList(),
-                Collections.singletonList(new BriefTargetEntity(briefId, channelId, "FACEBOOK")));
+                Arrays.asList(new BriefTargetEntity(briefId, channelId, "FACEBOOK"),
+                        new BriefTargetEntity(briefId, instagramId, "INSTAGRAM")));
         app.container().database.editor().saveVersion(new com.socialpilot.app.domain.editor.ContentVersion(
                 versionId, briefId, channelId, null, "Approved caption", imageRef, now), null, now);
         app.container().database.editor().approve(briefId, channelId, versionId, now);
@@ -82,9 +86,19 @@ public final class EditorPreviewInstrumentedTest {
         }
         Intent intent = new Intent(context, EditorPreviewActivity.class)
                 .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
-                .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
+                .putExtra(EditorPreviewActivity.CHANNEL_ID, retry ? instagramId : channelId);
         try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
             await(activity, true);
+            if (retry) {
+                activity.onActivity(screen -> {
+                    assertFalse(screen.findViewById(R.id.publishVersion).isEnabled());
+                    TextView status = screen.findViewById(R.id.publishStatus);
+                    assertEquals(screen.getString(R.string.editor_publish_instagram_pending),
+                            status.getText().toString());
+                    assertTrue(screen.findViewById(R.id.editorFacebook).performClick());
+                });
+                await(activity, true);
+            }
             int action = retry ? R.string.editor_publish_retry : R.string.editor_publish_button;
             boolean[] actionReady = new boolean[1];
             for (int i = 0; i < 100 && !actionReady[0]; i++) {
@@ -272,14 +286,14 @@ public final class EditorPreviewInstrumentedTest {
             assertEquals(secondId, app.container().database.editor().link(briefId, channelId).currentVersionId);
             assertEquals(secondId, app.container().database.editor().link(briefId, channelId).approvedVersionId);
             assertEquals(2, app.container().database.editor().history(briefId, channelId).size());
-            onView(withId(android.R.id.button2)).perform(click()); // Keep editing.
+            onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click()); // Keep editing.
             activity.onActivity(screen -> {
                 assertEquals("Unsaved edit of first", ((EditText) screen.findViewById(R.id.editorText))
                         .getText().toString());
                 assertTrue(screen.findViewById(R.id.saveVersion).isEnabled());
             });
             onView(withId(R.id.saveVersion)).perform(click());
-            onView(withId(android.R.id.button1)).perform(click()); // Explicitly apply to v2.
+            onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click()); // Explicitly apply to v2.
             String thirdId = awaitVersion(app, briefId, channelId, secondId);
             assertEquals(3, app.container().database.editor().history(briefId, channelId).size());
             assertNull(app.container().database.editor().link(briefId, channelId).approvedVersionId);

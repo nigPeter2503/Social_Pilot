@@ -1,20 +1,20 @@
 <resources>
-  <color name="channel_ui_canvas">#FFFFFF</color>
-  <color name="channel_ui_surface">#F9F9F8</color>
-  <color name="channel_ui_raised">#EFEFEE</color>
-  <color name="channel_ui_text">#20201E</color>
-  <color name="channel_ui_muted">#57544F</color>
-  <color name="channel_ui_border">#E0E0E0</color>
-  <color name="channel_ui_accent">#0069C9</color>
-  <color name="channel_ui_accent_dark">#005BAB</color>
-  <color name="channel_ui_accent_soft">#F2F9FF</color>
-  <color name="channel_ui_accent_border">#D6E8F8</color>
-  <color name="channel_ui_pressed">#1A0069C9</color>
-  <color name="channel_ui_success">#216343</color>
-  <color name="channel_ui_success_surface">#E6F3EB</color>
-  <color name="channel_ui_warning">#824A04</color>
-  <color name="channel_ui_warning_surface">#FFF1D6</color>
-  <color name="channel_ui_error">#B33124</color>
+  <color name="channel_ui_canvas">@color/sp_paper</color>
+  <color name="channel_ui_surface">@color/sp_surface</color>
+  <color name="channel_ui_raised">@color/sp_inset_surface</color>
+  <color name="channel_ui_text">@color/sp_ink</color>
+  <color name="channel_ui_muted">@color/sp_muted</color>
+  <color name="channel_ui_border">@color/sp_border</color>
+  <color name="channel_ui_accent">@color/sp_brand</color>
+  <color name="channel_ui_accent_dark">@color/sp_accent</color>
+  <color name="channel_ui_accent_soft">@color/sp_inset_surface</color>
+  <color name="channel_ui_accent_border">@color/sp_border</color>
+  <color name="channel_ui_pressed">#28C83E1D</color>
+  <color name="channel_ui_success">@color/sp_success</color>
+  <color name="channel_ui_success_surface">@color/sp_success_surface</color>
+  <color name="channel_ui_warning">@color/sp_warning</color>
+  <color name="channel_ui_warning_surface">@color/sp_warning_surface</color>
+  <color name="channel_ui_error">@color/sp_error</color>
 
   <dimen name="channel_ui_space_tight">4dp</dimen>
   <dimen name="channel_ui_space_small">12dp</dimen>
@@ -22,18 +22,10 @@
   <dimen name="channel_ui_corner_panel">8dp</dimen>
   <dimen name="channel_ui_corner_control">6dp</dimen>
 
-  <style name="Theme.SocialPilot.Channels" parent="Theme.MaterialComponents.Light.NoActionBar">
-    <item name="colorPrimary">@color/channel_ui_accent</item>
-    <item name="colorPrimaryVariant">@color/channel_ui_accent_dark</item>
-    <item name="colorOnPrimary">@color/channel_ui_canvas</item>
-    <item name="colorSecondary">@color/channel_ui_accent</item>
-    <item name="colorOnSecondary">@color/channel_ui_canvas</item>
-    <item name="colorSurface">@color/channel_ui_canvas</item>
-    <item name="colorOnSurface">@color/channel_ui_text</item>
+  <style name="Theme.SocialPilot.Channels" parent="Theme.SocialPilot">
     <item name="colorError">@color/channel_ui_error</item>
     <item name="android:windowBackground">@color/channel_ui_canvas</item>
     <item name="android:statusBarColor">@color/channel_ui_canvas</item>
-    <item name="android:windowLightStatusBar">true</item>
   </style>
 
   <style name="Widget.Channels.Body" parent="">
@@ -81,7 +73,7 @@
     <item name="cornerRadius">@dimen/channel_ui_corner_control</item>
     <item name="strokeWidth">0dp</item>
     <item name="backgroundTint">@color/channel_ui_action_fill</item>
-    <item name="android:textColor">@color/channel_ui_canvas</item>
+    <item name="android:textColor">@color/sp_on_brand</item>
     <item name="rippleColor">@color/channel_ui_pressed</item>
   </style>
   <style name="Widget.Channels.Button.Outline">

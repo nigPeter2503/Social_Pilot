@@ -1,0 +1,4 @@
+<resources>
+    <item name="agentBranchStatus" type="id" />
+    <item name="agentBranchContent" type="id" />
+</resources>
