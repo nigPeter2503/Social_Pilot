@@ -93,6 +93,7 @@ Các điều kiện chờ slot trước đó đã được giải quyết. PR #8
 | 2→3 | Thiện/SP-035, #82 đã vào main | Brief, sources, targets |
 | 3→4 | Thiện/SP-036, qua #82 | Content version, current/approved pointers và approval history |
 | 4→5 | Nghị/SP-041, #87 | Tạo published_posts trước comments, comment_queries, comment_membership; không thêm Snapshot/MetricSample hoặc publish queue |
+| 5→6 | Minh/SP-026, #126 | Thêm `publish_jobs` và `publish_request_keys`. Giữ bảng bài đăng, comment và editor, cùng toàn bộ đường nâng cấp từ v1. |
 
 `AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ bốn migration.
 `PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
@@ -115,6 +116,52 @@ Mỗi lượt schema có một owner sửa khai báo database, version và chu�
 Đóng gói schema exports vào assets của instrumentation test khi thêm migration test đầu tiên. Chạy trên API 23 và 36 với revision cố định. PR SP-012 chỉ kiểm nội dung, liên kết, diff và walkthrough thiết kế. Các ca thực thi trong bảng mang trạng thái `NOT_RUN` tại thời điểm bàn giao hợp đồng.
 
 ## 7. Bàn giao và quyết định còn mở
+
+### SP-026 · Nhận job và giữ dấu bắt đầu gửi
+
+`PublishJobDao.admit` dùng dữ liệu Channel và editor trong cùng transaction để
+kiểm phiên bản hiện hành đã duyệt và revision còn kết nối. Một bộ
+`(channelId, briefId, approvedVersionId)` chỉ có một job. Bảng
+`publish_request_keys` giữ từng request ID, kể cả lần bấm lại trỏ về job cũ.
+Nếu request ID đã dùng cho đầu vào khác, DAO trả `REQUEST_CONFLICT`.
+
+Người dùng có thể xác nhận thử lại lỗi mạng, xác thực hoặc quyền đã dừng
+trước dispatch trong cùng revision. Trong một giao dịch Room, DAO kiểm lại
+approval, revision và ID job bị từ chối, thay job đó bằng job `QUEUED` có ID
+mới rồi gắn lại các request ID cũ để phát lại request vẫn idempotent. WorkManager
+dùng ID mới để xếp lượt chạy và khôi phục sau khi mở lại app. Sau reconnect,
+admission chỉ thay job cũ trước dispatch khi người dùng xác nhận đăng mới.
+Job đã có dấu dispatch hoặc kết quả đăng vẫn giữ khóa chống trùng.
+
+`claimForDispatch` kiểm lại điều kiện ngay trước lệnh có thể tạo bài, rồi
+chuyển nguyên tử `QUEUED` sang `DISPATCHING`. Nó lưu ID của lần gửi và
+container Instagram đã chuẩn bị, sau đó trả `PublishRequest` cho adapter.
+Sau khi biết Worker cũ đã dừng, gọi `markInterrupted` để chuyển lần gửi
+dang dở sang `UNKNOWN`. Job này chỉ được đối soát.
+
+`recordResult` kiểm ID lần gửi, kênh và revision còn hiệu lực trước khi ghi.
+Khi có ID bài, lưu `PUBLISHED_URL_PENDING` trước khi tra permalink. Lỗi đọc
+link giữ nguyên ID. Khi mở lại app, WorkManager tiếp tục đọc permalink và xác
+minh ownership theo revision đã lưu, kể cả khi editor đang ở phiên bản mới.
+Chỉ chuyển sang `SUCCESS` khi link khớp ID bài đã lưu.
+Sau #87, `PublishJobDao.complete` dùng `PublishedPostRepository` trên cùng
+Room để upsert bài và đánh dấu `SUCCESS` trong một transaction. Job chỉ nhận
+đầu vào đã xác minh ownership từ adapter. Job giữ `localPostId` do repository
+trả về. Ca fixture chèn lỗi lúc cập nhật job để kiểm rollback cả bản ghi
+`PublishedPost`. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
+
+Minh nhận lượt 5→6 cho SP-026 theo quyết định ngày 01/12/2026. Hai bảng và
+DAO được đăng ký trong `AppDatabase`. Ca kiểm chuyển trạng thái và rollback
+dùng schema production v6 trên dữ liệu thử. Ca migration kiểm từ v1–v5,
+giữ dữ liệu editor và comment.
+
+Editor xếp hàng bản ảnh Facebook đã duyệt và theo dõi kết quả riêng từng
+kênh. WorkManager giữ một việc cho mỗi job và chờ có mạng. Worker kiểm bản
+duyệt, revision, ảnh và quyền Page trước lệnh tạo bài. Nếu mở lại app sau
+khi đã ghi dấu gửi mà chưa biết kết quả, job đi vào `UNKNOWN`. Khi có post
+ID, mọi lượt thử tiếp theo chỉ đọc và xác minh permalink. Instagram từ
+editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #125 là
+đầu vào của đường gửi trong bản tích hợp.
 
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|

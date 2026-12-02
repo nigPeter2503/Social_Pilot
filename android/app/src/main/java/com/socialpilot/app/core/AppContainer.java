@@ -35,6 +35,7 @@ import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
+import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
@@ -67,6 +68,7 @@ public final class AppContainer {
     public final ChannelDirectoryRepository channelDirectory;
     public final EncryptedOAuthStore oauthStore;
     public final InstagramPublishRepository instagram;
+    public final MetaPublishAdapter metaPublish;
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
     public final SecretStore socialSecrets;
     public final ChannelRepository channels;
@@ -169,6 +171,7 @@ public final class AppContainer {
         oauthStore = new EncryptedOAuthStore(app, channels);
         channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
         instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);

@@ -11,4 +11,8 @@ import com.socialpilot.app.data.local.*;
         CommentTables.Membership.class}, version = 1, exportSchema = false)
 public abstract class CommentCandidateDatabase extends AppDatabase implements CommentRoomStore.Schema {
     @Override public abstract CommentSyncDao commentSync();
+
+    @Override public final PublishJobDao publishJobs() {
+        throw new UnsupportedOperationException("Comment fixture has no publish queue");
+    }
 }
