@@ -31,7 +31,7 @@ generate(request) → model IMAGE đã chọn → blockFor(IMAGE): capability im
 - **Hủy:** trước khi chạy → không gửi. Trong lúc chạy → hủy HTTP Call. Nếu ảnh vẫn về thì vẫn quyết toán (đã bị tính phí) nhưng **không lưu file**. Vượt trần ngân sách giữa chừng → `FAILED`, `budgetStopped = true`.
 - **Revision:** kiểm trước khi lưu file. Sau khi lưu, `AppContainer` chốt kết quả giao ảnh qua `ChannelRepository` dưới cùng khóa với ngắt và kết nối lại, dựa trên revision đang hoạt động trong Room. Job template, fallback và generated đều được theo dõi đến hết callback. Nếu hook hủy trước khi chốt kết quả hoặc revision đã cũ, service xóa file của job và trả `CANCELLED` hoặc `STALE`. Lượt đã gửi vẫn đi qua quyết toán hiện có.
 - Nếu đọc revision lỗi trước dispatch, trước khi lưu hoặc lúc chốt giao ảnh, job còn hoạt động kết thúc bằng `FAILED` với mã `REVISION_CHECK_FAILED`. Lỗi trước dispatch không gọi provider. Lỗi sau dispatch vẫn giữ kết quả quyết toán, không bàn giao ảnh và dọn file nếu đã lưu.
-- Callback chạy ngoài khóa. Khi editor nhận ảnh để ghi một version, editor kiểm kênh và revision rồi ghi version trong cùng transaction Room. Nếu kết quả bị từ chối, dọn file qua quy tắc tham chiếu của editor.
+- Callback chạy ngoài khóa. Pipeline kiểm lại revision khi nhận ảnh và trước khi đóng gói. Nếu mất hiệu lực ở điểm giao ảnh, pipeline dọn file chưa được nhận. Khi editor nhận gói, editor kiểm revision và expected current trong cùng transaction ghi version. File đã bàn giao đi qua quy tắc tham chiếu của editor.
 
 ## 3. Lưu trữ
 

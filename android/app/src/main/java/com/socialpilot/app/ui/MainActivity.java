@@ -1,6 +1,8 @@
 package com.socialpilot.app.ui;
 
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.net.Uri;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
@@ -10,10 +12,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.Toast;
 import android.widget.CheckBox;
+import android.widget.ScrollView;
 import com.google.android.material.button.MaterialButton;
-import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
@@ -42,10 +45,12 @@ import com.socialpilot.app.data.security.EncryptedOAuthStore.InstagramMetadata;
 import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope;
 import com.socialpilot.app.domain.contract.secret.SecretRead;
+import com.socialpilot.app.ui.channels.MyChannelsActivity;
 import java.util.EnumMap;
 import java.util.Map;
 
 public final class MainActivity extends AppCompatActivity {
+    private static final String OPEN_CONNECTION_PLATFORM = "open_connection_platform";
     private ActivityMainBinding binding;
     private MainViewModel model;
     private boolean observingNetwork;
@@ -69,6 +74,13 @@ public final class MainActivity extends AppCompatActivity {
     private boolean targetsLoaded;
     private boolean savingBrief;
 
+    public static void openConnection(Context context, Platform platform) {
+        Intent intent = new Intent(context, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(OPEN_CONNECTION_PLATFORM, platform.name());
+        context.startActivity(intent);
+    }
+
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -78,6 +90,8 @@ public final class MainActivity extends AppCompatActivity {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom); return insets;
         });
         model = new ViewModelProvider(this).get(MainViewModel.class);
+        binding.myChannelsButton.setOnClickListener(view ->
+                startActivity(new Intent(this, MyChannelsActivity.class)));
         LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
         String uiLanguage = appLocales.isEmpty()
                 ? getResources().getConfiguration().locale.getLanguage()
@@ -224,6 +238,7 @@ public final class MainActivity extends AppCompatActivity {
         binding.openPrototype.setOnClickListener(view ->
                 startActivity(new Intent(this, PrototypeActivity.class)));
         handleOAuthIntent(getIntent());
+        showConnection(getIntent());
     }
 
     @Override protected void onSaveInstanceState(Bundle outState) {
@@ -254,6 +269,27 @@ public final class MainActivity extends AppCompatActivity {
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent); setIntent(intent); handleOAuthIntent(intent);
+        showConnection(intent);
+    }
+
+    private void showConnection(Intent intent) {
+        String platform = intent.getStringExtra(OPEN_CONNECTION_PLATFORM);
+        intent.removeExtra(OPEN_CONNECTION_PLATFORM);
+        View button;
+        if (Platform.FACEBOOK.name().equals(platform)) {
+            button = binding.connectFacebookButton;
+        } else if (Platform.INSTAGRAM.name().equals(platform)) {
+            button = binding.connectInstagramButton;
+        } else {
+            return;
+        }
+        button.post(() -> {
+            ScrollView root = binding.getRoot();
+            Rect bounds = new Rect();
+            button.getDrawingRect(bounds);
+            root.offsetDescendantRectToMyCoords(button, bounds);
+            root.scrollTo(0, Math.max(0, bounds.centerY() - root.getHeight() / 2));
+        });
     }
 
     private void handleOAuthIntent(Intent intent) {

@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * Week-3 handoff to the editor (SP-036): the text of one channel with its correlation. The editor
  * applies it as a new unapproved version behind its expected-current guard. It is never a publish
- * request and never an approval. {@link #fullChainComplete} stays false until week-4 packaging.
+ * request and never an approval. Use {@link ChannelPackage} for the six-stage handoff.
  */
 public final class TextStageOutput {
     public final String sessionId;
@@ -41,7 +41,7 @@ public final class TextStageOutput {
     /** Null unless the channel's text stages all completed. */
     public static TextStageOutput of(PipelineSnapshot snapshot, String channelId, String language) {
         ChannelBranch branch = snapshot.branch(channelId);
-        if (branch == null || branch.status != ChannelBranch.Status.TEXT_READY) return null;
+        if (branch == null || branch.status == ChannelBranch.Status.RUNNING || branch.ruleCheck == null) return null;
         return new TextStageOutput(snapshot.sessionId, snapshot.briefId, branch, language);
     }
 }

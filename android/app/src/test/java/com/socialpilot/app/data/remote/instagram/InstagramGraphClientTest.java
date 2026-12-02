@@ -175,6 +175,30 @@ public final class InstagramGraphClientTest {
         assertEquals(2, calls.get());
     }
 
+    @Test public void adapterKeepsPostPendingWhenInstagramPermalinkIsNull() {
+        PublishRequest job = new PublishRequest("request", "channel", 1, "approved-version");
+        String postId = "4567890123";
+        AtomicInteger calls = new AtomicInteger();
+        MetaPublishAdapter adapter = new MetaPublishAdapter(new InstagramGraphClient(
+                new OkHttpClient.Builder().addInterceptor(chain -> {
+                    Request request = chain.request();
+                    calls.incrementAndGet();
+                    assertEquals("GET", request.method());
+                    assertEquals("/v27.0/" + postId, request.url().encodedPath());
+                    assertEquals("id,permalink", request.url().queryParameter("fields"));
+                    String json = "{\"id\":\"" + postId + "\",\"permalink\":null}";
+                    return new Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                            .code(200).message("OK").body(ResponseBody.create(json, null)).build();
+                }).build()));
+
+        PublishResult pending = adapter.readPermalink(job, CONNECTION, postId);
+
+        assertEquals(PublishResult.Outcome.PUBLISHED_URL_PENDING, pending.outcome);
+        assertEquals(postId, pending.postId);
+        assertNull(pending.postUrl);
+        assertEquals(1, calls.get());
+    }
+
     @Test public void publishCompletionVerifiesOwnerBeforeCreatingSharedPostInput() throws Exception {
         OAuthExchangeResponse page = new OAuthExchangeResponse("page-session", "FACEBOOK", "1234567890",
                 "PAGE", "Page", "test-page-token", null, "bearer", null);

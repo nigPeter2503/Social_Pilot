@@ -47,6 +47,7 @@ import com.socialpilot.app.domain.contract.social.SocialOperation;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.FutureTask;
@@ -86,6 +87,59 @@ public class ChannelRepositoryDeviceTest {
         context.getSharedPreferences("oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
         context.getSharedPreferences("secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
         context.getSharedPreferences("instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
+    }
+
+    @Test public void directoryReadsReopenedChannelsAndOnlyCurrentCapabilityEvidence() throws Exception {
+        ChannelRepository channels = open();
+        ChannelRepository.Snapshot page = channels.save(page("fb-a", "facebook-fixture"));
+        ChannelRepository.Snapshot instagram = channels.save(instagram("ig-a", "instagram-fixture"));
+        String verified = "2026-11-25T08:00:00Z";
+        ChannelCapability comments = new ChannelCapability(SocialOperation.READ_COMMENTS,
+                CapabilityAvailability.AVAILABLE, null, verified);
+        assertTrue(channels.recordCapability(page.scope, comments));
+        assertTrue(channels.recordCapability(instagram.scope, comments));
+        ChannelRepository.Snapshot renewed = channels.save(instagram("ig-b", "renewed-fixture"));
+        assertFalse(channels.recordCapability(instagram.scope, comments));
+        ChannelCapability followers = new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                CapabilityAvailability.PERMISSION_REQUIRED, "MISSING_FOLLOWER_PERMISSION", verified);
+        assertTrue(channels.recordCapability(renewed.scope, followers));
+        assertTrue(channels.requireReconnect(renewed.scope));
+        database.close();
+
+        ChannelRepository reopened = open();
+        ChannelDirectoryRepository directory = new ChannelDirectoryRepository(
+                context, reopened, new EncryptedOAuthStore(context, reopened), Runnable::run);
+        AtomicReference<List<ChannelDirectory.Channel>> rows = new AtomicReference<>();
+        CountDownLatch finished = new CountDownLatch(1);
+        directory.load(new ChannelDirectoryRepository.Callback() {
+            @Override public void onLoaded(List<ChannelDirectory.Channel> loaded, boolean online) {
+                rows.set(loaded);
+                finished.countDown();
+            }
+
+            @Override public void onFailure() {
+                finished.countDown();
+            }
+        });
+
+        assertTrue(finished.await(5, TimeUnit.SECONDS));
+        assertNotNull(rows.get());
+        assertEquals(2, rows.get().size());
+        ChannelDirectory.Channel pageRow = rows.get().get(0);
+        ChannelDirectory.Channel instagramRow = rows.get().get(1);
+        assertEquals(page.info.externalAccountId, pageRow.externalAccountId);
+        assertEquals(ConnectionStatus.CONNECTED, pageRow.status);
+        assertEquals(verified, pageRow.capability(SocialOperation.READ_COMMENTS).verifiedAt);
+        assertEquals(CapabilityAvailability.UNVERIFIED,
+                pageRow.capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertEquals(renewed.info.externalAccountId, instagramRow.externalAccountId);
+        assertEquals(renewed.scope.connectionRevision, instagramRow.connectionRevision);
+        assertEquals(ConnectionStatus.REAUTH_REQUIRED, instagramRow.status);
+        assertEquals(CapabilityAvailability.PERMISSION_REQUIRED,
+                instagramRow.capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertEquals(verified, instagramRow.capability(SocialOperation.READ_FOLLOWER_COUNT).verifiedAt);
+        assertEquals(CapabilityAvailability.UNVERIFIED,
+                instagramRow.capability(SocialOperation.READ_COMMENTS).availability);
     }
 
     @Test public void migrationPreservesDraftsAndImportsBothLegacyConnectionsOnce() {

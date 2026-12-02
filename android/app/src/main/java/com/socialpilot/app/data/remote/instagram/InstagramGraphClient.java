@@ -149,8 +149,9 @@ public final class InstagramGraphClient {
     public String permalink(OAuthExchangeResponse connection, String mediaId) throws IOException {
         JsonObject data = call(connection,
                 url(connection, mediaId).addQueryParameter("fields", "id,permalink").build(), null);
-        if (!mediaId.equals(id(data)) || !data.has("permalink")) throw new IOException("Missing Instagram permalink");
-        HttpUrl link = HttpUrl.parse(data.get("permalink").getAsString());
+        String permalink = string(data, "permalink");
+        if (!mediaId.equals(id(data)) || permalink.isEmpty()) throw new IOException("Missing Instagram permalink");
+        HttpUrl link = HttpUrl.parse(permalink);
         if (link == null || !link.isHttps() || link.port() != 443
                 || (!"www.instagram.com".equals(link.host()) && !"instagram.com".equals(link.host()))
                 || !link.username().isEmpty() || !link.password().isEmpty()
