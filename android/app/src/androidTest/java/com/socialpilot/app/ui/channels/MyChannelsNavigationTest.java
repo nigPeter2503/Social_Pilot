@@ -27,12 +27,16 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class MyChannelsNavigationTest {
-    @Test public void opensFromHomeAndReturnsToHome() {
+    @Test public void selectsChannelsTabAndOpensAccountManagement() {
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
             onView(withId(R.id.my_channels_button)).perform(click());
+            onView(withId(R.id.connectHeading)).check(matches(withText(R.string.sp_nav_channels)));
+            onView(withId(R.id.my_channels_button)).check(matches(androidx.test.espresso.matcher.ViewMatchers.isSelected()));
+            onView(withId(R.id.headerAction)).perform(click());
             onView(withId(R.id.channels_title)).check(matches(withText(R.string.my_channels)));
             pressBack();
-            onView(withId(R.id.my_channels_button)).check(matches(isDisplayed()));
+            onView(withId(R.id.navHome)).perform(click());
+            onView(withId(R.id.navHome)).check(matches(androidx.test.espresso.matcher.ViewMatchers.isSelected()));
         }
     }
 

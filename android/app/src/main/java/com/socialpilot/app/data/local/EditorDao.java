@@ -46,6 +46,10 @@ public abstract class EditorDao {
             + "ORDER BY createdAt, versionId")
     public abstract List<ContentVersionEntity> history(String briefId, String channelId);
 
+    @Query("SELECT v.versionId FROM content_versions v JOIN version_approvals a ON v.versionId = a.versionId "
+            + "WHERE v.briefId = :briefId AND v.channelId = :channelId")
+    public abstract List<String> approvedHistory(String briefId, String channelId);
+
     @Query("SELECT COUNT(*) FROM version_approvals WHERE versionId = :versionId")
     public abstract int approvalCount(String versionId);
 
