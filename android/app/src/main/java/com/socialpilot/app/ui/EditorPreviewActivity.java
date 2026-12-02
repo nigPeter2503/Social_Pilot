@@ -396,10 +396,20 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void renderPublish(boolean changed) {
-        PublishJobEntity job = currentPublishJob();
-        boolean canSubmit = loaded && publishJobsLoaded && !busy && !enqueueing
+        boolean canHandoff = loaded && !busy && !enqueueing
                 && !changed && !draftConflict && !imageMissing
-                && target != null && current != null && current.versionId.equals(target.approvedVersionId)
+                && target != null && current != null && current.versionId.equals(target.approvedVersionId);
+        if (target != null && "INSTAGRAM".equals(target.platform)) {
+            binding.publishVersion.setEnabled(canHandoff);
+            binding.publishVersion.setText(R.string.instagram_publish);
+            binding.openPublishedPost.setVisibility(View.GONE);
+            binding.publishStatus.setVisibility(View.VISIBLE);
+            binding.publishStatus.setText(R.string.editor_publish_instagram_url);
+            return;
+        }
+
+        PublishJobEntity job = currentPublishJob();
+        boolean canSubmit = canHandoff && publishJobsLoaded
                 && "FACEBOOK".equals(target.platform) && current.imageReference != null;
         boolean canResume = job != null && ("QUEUED".equals(job.state) || "PUBLISHED_URL_PENDING".equals(job.state));
         boolean canRetry = job != null && job.canRetryBeforeDispatch();
@@ -423,8 +433,6 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     break;
                 default: break;
             }
-        } else if (status == 0 && target != null && "INSTAGRAM".equals(target.platform)) {
-            status = R.string.editor_publish_instagram_pending;
         } else if (status == 0 && current != null && current.imageReference == null) {
             status = R.string.editor_publish_image_required;
         }
@@ -441,7 +449,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void confirmPublish() {
-        if (!binding.publishVersion.isEnabled() || current == null) return;
+        if (!binding.publishVersion.isEnabled() || current == null || target == null) return;
+        if ("INSTAGRAM".equals(target.platform)) {
+            startActivity(MainActivity.instagramPublishIntent(this, channelId, current.text));
+            return;
+        }
         String publishChannelId = channelId;
         String versionId = current.versionId;
         PublishJobEntity job = currentPublishJob();

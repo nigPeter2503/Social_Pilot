@@ -62,6 +62,8 @@ public final class MainActivity extends AppCompatActivity {
     private static final String OPEN_PANEL = "workspace_panel";
     private static final String START_AFTER_SAVE = "start_after_save";
     private static final String RETURN_TO_WELCOME = "return_to_welcome";
+    private static final String INSTAGRAM_PUBLISH_CHANNEL = "instagram_publish_channel";
+    private static final String INSTAGRAM_PUBLISH_CAPTION = "instagram_publish_caption";
 
     enum Panel {
         HOME(R.string.sp_home), CONNECT(R.string.sp_connect_title), BRIEF(R.string.sp_brief_create),
@@ -76,6 +78,7 @@ public final class MainActivity extends AppCompatActivity {
     private Panel panel;
     private boolean startAfterSave;
     private boolean returnToWelcome;
+    private String instagramPublishChannel;
     private OnBackPressedCallback workspaceBack;
     private final Map<String, View> draftCards = new HashMap<>();
     private boolean observingNetwork;
@@ -103,6 +106,12 @@ public final class MainActivity extends AppCompatActivity {
         return new Intent(context, MainActivity.class).putExtra(OPEN_PANEL, panel.name());
     }
 
+    static Intent instagramPublishIntent(Context context, String channelId, String caption) {
+        return workspaceIntent(context, Panel.SETTINGS)
+                .putExtra(INSTAGRAM_PUBLISH_CHANNEL, channelId)
+                .putExtra(INSTAGRAM_PUBLISH_CAPTION, caption);
+    }
+
     public static void openConnection(Context context, Platform platform) {
         Intent intent = new Intent(context, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -116,6 +125,9 @@ public final class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
         model = new ViewModelProvider(this).get(MainViewModel.class);
+        instagramPublishChannel = savedInstanceState == null
+                ? getIntent().getStringExtra(INSTAGRAM_PUBLISH_CHANNEL)
+                : savedInstanceState.getString(INSTAGRAM_PUBLISH_CHANNEL);
         setupWorkspace(savedInstanceState);
         LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
         String uiLanguage = appLocales.isEmpty()
@@ -195,6 +207,10 @@ public final class MainActivity extends AppCompatActivity {
             renderInstagramControls();
         });
         setupInstagram();
+        if (savedInstanceState == null && instagramPublishChannel != null) {
+            binding.instagramCaption.setText(getIntent().getStringExtra(INSTAGRAM_PUBLISH_CAPTION));
+            reveal(binding.instagramPublishTitle);
+        }
         model.drafts().observe(this, drafts -> {
             StringBuilder text = new StringBuilder();
             for (com.socialpilot.app.data.local.DraftEntity draft : drafts) {
@@ -243,7 +259,8 @@ public final class MainActivity extends AppCompatActivity {
         startAfterSave = restored != null && restored.getBoolean(START_AFTER_SAVE);
         workspaceBack = new OnBackPressedCallback(false) {
             @Override public void handleOnBackPressed() {
-                if (panel == Panel.CONNECT && returnToWelcome) finish();
+                if ((panel == Panel.CONNECT && returnToWelcome)
+                        || (panel == Panel.SETTINGS && instagramPublishChannel != null)) finish();
                 else showPanel(Panel.HOME, true);
             }
         };
@@ -456,6 +473,7 @@ public final class MainActivity extends AppCompatActivity {
         outState.putString(OPEN_PANEL, panel.name());
         outState.putBoolean(START_AFTER_SAVE, startAfterSave);
         outState.putBoolean(RETURN_TO_WELCOME, returnToWelcome);
+        outState.putString(INSTAGRAM_PUBLISH_CHANNEL, instagramPublishChannel);
         for (Map.Entry<Platform, Scope> target : pendingTargets.entrySet()) {
             outState.putString("target." + target.getKey().name(), target.getValue().channelId);
             outState.putLong("targetRevision." + target.getKey().name(),
@@ -746,7 +764,7 @@ public final class MainActivity extends AppCompatActivity {
         binding.instagramApprove.setOnClickListener(view -> {
             try {
                 model.approveInstagram(String.valueOf(binding.instagramCaption.getText()),
-                        String.valueOf(binding.instagramImageUrl.getText()));
+                        String.valueOf(binding.instagramImageUrl.getText()), instagramPublishChannel);
             } catch (IllegalArgumentException | IllegalStateException failure) {
                 binding.instagramPublishStatus.setText(R.string.instagram_invalid_preview);
             }
@@ -783,7 +801,9 @@ public final class MainActivity extends AppCompatActivity {
         boolean busy = Boolean.TRUE.equals(model.instagramBusy().getValue());
         InstagramMetadata selected = model.selectedInstagramConnection();
         InstagramMetadata connection = selected != null && selected.connected ? selected : null;
-        boolean connected = connection != null;
+        boolean matchesTarget = instagramPublishChannel == null || (selected != null && selected.scope != null
+                && instagramPublishChannel.equals(selected.scope.channelId));
+        boolean connected = connection != null && matchesTarget;
         boolean approved = model.isInstagramApprovedFor(connection);
         boolean checkingPage = model.currentFacebookPageCheck() == PageCheck.CHECKING;
         boolean disconnecting = model.disconnectState().getValue() == MainViewModel.DisconnectState.WORKING;
@@ -804,7 +824,13 @@ public final class MainActivity extends AppCompatActivity {
         binding.instagramApprove.setEnabled(connected && !busy && !oauthBusy);
         binding.instagramPublish.setEnabled(connected && approved && !busy && !oauthBusy && !disconnecting);
         binding.instagramReconcile.setEnabled(connected && !busy && !oauthBusy && !disconnecting);
-        InstagramPublishRepository.Result result = model.instagramResultFor(connection);
+        boolean showPublishTarget = instagramPublishChannel != null && connected;
+        binding.instagramPublishTarget.setVisibility(showPublishTarget ? View.VISIBLE : View.GONE);
+        if (showPublishTarget) {
+            binding.instagramPublishTarget.setText(getString(R.string.instagram_publish_target,
+                    connection.displayName));
+        }
+        InstagramPublishRepository.Result result = matchesTarget ? model.instagramResultFor(connection) : null;
         boolean needsPriorCheck = result != null && result.status == InstagramPublishRepository.Status.CONFIRM_PRIOR_POST;
         binding.instagramConfirmPrior.setVisibility(needsPriorCheck ? android.view.View.VISIBLE : android.view.View.GONE);
         binding.instagramConfirmPrior.setEnabled(needsPriorCheck && !busy && !disconnecting);
@@ -824,7 +850,8 @@ public final class MainActivity extends AppCompatActivity {
                     : model.restoreFailed(Platform.INSTAGRAM)
                             ? R.string.instagram_restore_failed : R.string.instagram_not_connected);
         }
-        if (busy) binding.instagramPublishStatus.setText(R.string.instagram_working);
+        if (!matchesTarget) binding.instagramPublishStatus.setText(R.string.instagram_publish_target_required);
+        else if (busy) binding.instagramPublishStatus.setText(R.string.instagram_working);
         else if (selected != null && !connected) binding.instagramPublishStatus.setText(R.string.instagram_reconnect);
         else if (result != null && (result.status == InstagramPublishRepository.Status.PERMISSION_REQUIRED
                 || result.status == InstagramPublishRepository.Status.PERMISSION_CHECK_REQUIRED)) {

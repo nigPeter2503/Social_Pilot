@@ -268,7 +268,9 @@
   <string name="editor_publish_failed">Publishing could not be completed. Check the connection and post status.</string>
   <string name="editor_publish_connection_required">Check publishing permissions or reconnect the channel.</string>
   <string name="editor_publish_image_required">Add a valid image to the approved version.</string>
-  <string name="editor_publish_instagram_pending">Publishing from the editor to Instagram requires an HTTPS URL for the approved JPEG.</string>
+  <string name="editor_publish_instagram_url">Paste the JPEG image HTTPS URL and approve it with the caption on the publishing screen.</string>
+  <string name="instagram_publish_target">Publishing to %1$s</string>
+  <string name="instagram_publish_target_required">Connect the Instagram account selected for this draft before publishing.</string>
   <string name="editor_publish_no_browser">No app can open the original post.</string>
   <string name="editor_approve_error">Could not approve. The version may have changed; reopen this screen.</string>
     <string name="channel_disconnect">Disconnect</string>
