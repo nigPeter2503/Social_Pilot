@@ -45,5 +45,14 @@
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/editor_approve_button" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/publishVersion"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:enabled="false" android:text="@string/editor_publish_button" />
+    <TextView android:id="@+id/publishStatus" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/openPublishedPost"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/editor_publish_open" android:visibility="gone" />
   </LinearLayout>
 </ScrollView>

@@ -33,6 +33,10 @@ public final class MetaPublishAdapter {
         return graph.containerStatus(connection, containerId);
     }
 
+    public void verifyFacebookPage(OAuthExchangeResponse connection) throws IOException {
+        graph.validatePageConnection(connection);
+    }
+
     public PublishResult publishInstagram(PublishRequest request, OAuthExchangeResponse connection,
             String containerId) {
         requireInstagram(connection);

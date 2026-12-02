@@ -2,6 +2,9 @@ package com.socialpilot.app.ui;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -13,12 +16,19 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.core.PublishJobWorker;
 import com.socialpilot.app.data.local.BriefEntity;
 import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.data.local.PublishJobDao;
+import com.socialpilot.app.data.local.PublishJobEntity;
+import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.databinding.ActivityEditorPreviewBinding;
 import com.socialpilot.app.domain.editor.ContentVersion;
+import com.socialpilot.app.domain.contract.social.PublishRequest;
 import java.io.File;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -46,6 +56,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean applyingLoadedText;
     private Bitmap currentImage;
     private boolean imageMissing;
+    private List<PublishJobEntity> publishJobs = Collections.emptyList();
+    private boolean enqueueing;
+    private int publishFeedback;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -72,6 +85,12 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         });
         binding.saveVersion.setOnClickListener(view -> save());
         binding.approveVersion.setOnClickListener(view -> confirmApproval());
+        binding.publishVersion.setOnClickListener(view -> confirmPublish());
+        binding.openPublishedPost.setOnClickListener(view -> openPublishedPost());
+        container.database.publishJobs().observeJobs(briefId, channelId).observe(this, jobs -> {
+            publishJobs = jobs == null ? Collections.emptyList() : jobs;
+            renderPreview();
+        });
         renderPreview();
         load();
     }
@@ -94,6 +113,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         loaded = false;
         userEdited = false;
         errorStatus = 0;
+        publishFeedback = 0;
         currentImage = null;
         imageMissing = false;
         binding.editorImage.setImageBitmap(null);
@@ -190,6 +210,134 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 && !draftConflict && !imageMissing
                 && target != null && !current.versionId.equals(target.approvedVersionId));
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
+        renderPublish(changed);
+    }
+
+    private PublishJobEntity currentPublishJob() {
+        if (current == null) return null;
+        for (PublishJobEntity job : publishJobs) {
+            if (current.versionId.equals(job.approvedVersionId)) return job;
+        }
+        return null;
+    }
+
+    private void renderPublish(boolean changed) {
+        PublishJobEntity job = currentPublishJob();
+        boolean canSubmit = loaded && !busy && !enqueueing && !changed && !draftConflict && !imageMissing
+                && target != null && current != null && current.versionId.equals(target.approvedVersionId)
+                && "FACEBOOK".equals(target.platform) && current.imageReference != null;
+        boolean canResume = job != null && ("QUEUED".equals(job.state) || "PUBLISHED_URL_PENDING".equals(job.state));
+        boolean canRetry = job != null && job.canRetryBeforeDispatch();
+        binding.publishVersion.setEnabled(canSubmit && (job == null || canResume || canRetry));
+        int publishAction = canRetry ? R.string.editor_publish_retry : canResume
+                ? R.string.editor_publish_resume : R.string.editor_publish_button;
+        binding.publishVersion.setText(publishAction);
+        binding.openPublishedPost.setVisibility(job != null && "SUCCESS".equals(job.state)
+                && job.permalink != null ? View.VISIBLE : View.GONE);
+        int status = publishFeedback;
+        if (status == 0 && job != null) {
+            switch (job.state) {
+                case "QUEUED": status = R.string.editor_publish_queued; break;
+                case "DISPATCHING": status = R.string.editor_publish_sending; break;
+                case "UNKNOWN": status = R.string.editor_publish_unknown; break;
+                case "PUBLISHED_URL_PENDING": status = R.string.editor_publish_link_pending; break;
+                case "SUCCESS": status = R.string.editor_publish_success; break;
+                case "REJECTED":
+                    status = canRetry && "NETWORK_ERROR".equals(job.errorCode)
+                            ? R.string.editor_publish_network_before_send : publishRejection(job.errorCode);
+                    break;
+                default: break;
+            }
+        } else if (status == 0 && target != null && "INSTAGRAM".equals(target.platform)) {
+            status = R.string.editor_publish_instagram_pending;
+        } else if (status == 0 && current != null && current.imageReference == null) {
+            status = R.string.editor_publish_image_required;
+        }
+        binding.publishStatus.setVisibility(status == 0 ? View.GONE : View.VISIBLE);
+        if (status != 0) binding.publishStatus.setText(status);
+    }
+
+    private static int publishRejection(String code) {
+        if ("PERMISSION_REQUIRED".equals(code) || "AUTH_REQUIRED".equals(code))
+            return R.string.editor_publish_connection_required;
+        if ("APPROVAL_REQUIRED".equals(code)) return R.string.editor_unapproved;
+        if ("INVALID_CONTENT".equals(code)) return R.string.editor_publish_image_required;
+        return R.string.editor_publish_failed;
+    }
+
+    private void confirmPublish() {
+        if (!binding.publishVersion.isEnabled() || current == null) return;
+        String versionId = current.versionId;
+        PublishJobEntity job = currentPublishJob();
+        if (job != null && "PUBLISHED_URL_PENDING".equals(job.state)) {
+            enqueuePublish(versionId, null);
+            return;
+        }
+        String rejectedJobId = job != null && job.canRetryBeforeDispatch() ? job.jobId : null;
+        int action = rejectedJobId == null ? R.string.editor_publish_button : R.string.editor_publish_retry;
+        new AlertDialog.Builder(this).setTitle(action)
+                .setMessage(R.string.editor_publish_confirm)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(action, (dialog, which) -> enqueuePublish(versionId, rejectedJobId))
+                .show();
+    }
+
+    private void enqueuePublish(String versionId, String rejectedJobId) {
+        if (!binding.publishVersion.isEnabled() || current == null || !versionId.equals(current.versionId)) return;
+        enqueueing = true;
+        publishFeedback = 0;
+        renderPreview();
+        container.io.execute(() -> {
+            int feedback = R.string.editor_publish_failed;
+            try {
+                ChannelRepository.Snapshot channel = container.channels.find(channelId);
+                if (channel != null && channel.connected()) {
+                    PublishJobDao dao = container.database.publishJobs();
+                    PublishRequest request = new PublishRequest(UUID.randomUUID().toString(),
+                            channelId, channel.scope.connectionRevision, versionId);
+                    long now = System.currentTimeMillis();
+                    PublishJobDao.Admission admission = rejectedJobId == null ? dao.admit(request, now)
+                            : dao.retryBeforeDispatch(request, now, rejectedJobId);
+                    if (admission.jobId != null) {
+                        PublishJobEntity job = dao.job(admission.jobId);
+                        if (job != null && job.connectionRevision == channel.scope.connectionRevision) {
+                            PublishJobWorker.enqueue(getApplicationContext(), job.jobId);
+                            feedback = 0;
+                        } else {
+                            feedback = R.string.editor_publish_unknown;
+                        }
+                    } else if (admission.decision == PublishJobDao.Decision.APPROVAL_REQUIRED) {
+                        feedback = R.string.editor_unapproved;
+                    } else if (admission.decision == PublishJobDao.Decision.CONNECTION_CHANGED) {
+                        feedback = R.string.editor_publish_connection_required;
+                    } else if (admission.decision == PublishJobDao.Decision.RETRY_UNAVAILABLE) {
+                        feedback = 0;
+                    }
+                } else {
+                    feedback = R.string.editor_publish_connection_required;
+                }
+            } catch (RuntimeException storageFailure) {
+                feedback = R.string.editor_publish_failed;
+            }
+            int displayedFeedback = feedback;
+            main.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                enqueueing = false;
+                if (current != null && versionId.equals(current.versionId)) publishFeedback = displayedFeedback;
+                renderPreview();
+            });
+        });
+    }
+
+    private void openPublishedPost() {
+        PublishJobEntity job = currentPublishJob();
+        if (job == null || job.permalink == null || !"SUCCESS".equals(job.state)) return;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(job.permalink)));
+        } catch (ActivityNotFoundException noBrowser) {
+            publishFeedback = R.string.editor_publish_no_browser;
+            renderPreview();
+        }
     }
 
     private void save() {
