@@ -1,5 +1,46 @@
 # SP-045 — Đầu vào analytics cho SP-046 và SP-047
 
+<a id="continuation-2026-12-01"></a>
+
+## Hiện hành · 01/12/2026 · main v5
+
+Main fetch **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, candidate đầu vào **`a56ea01`**, source đã kiểm/commit **`438fa9b106bde7d9132917bf7ab4c13eec4c9993`**; xem [evidence hiện hành](../sp-045-production-continuation-2026-12-01.md) và [manifest](../sp-045-current-verification.json). Các mục 30/11 và trước đó bên dưới là lịch sử tại SHA đã ghi. Việc công bố/review tiếp tục qua PR #119 theo yêu cầu của người dùng; không phải ACK slot hoặc nghiệm thu production.
+
+**PublishedPost production không còn là blocker.** SP-041 đã merge trên chính `socialpilot.db` v5, `AppDatabase.open()` đăng ký 1→2→3→4→5. `RoomPostOwnership` gọi repository SP-041 trong cùng transaction Snapshot. Dùng `container.publishedPosts` và `container.commentAccess.importPost(posts, currentScope, externalId)` trên IO để GET ownership/import/revalidate sau reconnect. Lookup theo scope mới trả local ID của install hiện hành; UUID trong [mapping 01/12](sp-041-production-posts-2026-12-01.json) không được hardcode vào máy khác. Stable local ID không cấp quyền đọc snapshot r sau reconnect r+1.
+
+**Slot Snapshot còn thiếu ACK riêng.** Test-only `SnapshotCandidateDatabase.PROPOSED_5_6` áp DDL `SnapshotSchema.createTables` sau toàn schema v5; export [candidate 6.json](../../android/app/schemas/com.socialpilot.app.data.local.snapshot.SnapshotCandidateDatabase/6.json) không phải production AppDatabase v6. Production chưa implement Snapshot Schema, default collector/subscription tiếp tục unavailable. Đạt/Thiện xác nhận source/target/base/thứ tự rồi mới đăng ký trên production. Không dùng lại slot 4→5 của SP-041.
+
+| Đầu vào cho SP-046 | Semantics hiện có |
+|---|---|
+| `SnapshotRows` / `SnapshotRoomQueries` / `RoomSnapshotDao` | Cùng DB với Channel/PublishedPost; Channel FK, polymorphic POST ownership kiểm trong transaction ghi; namespace API_THAT và MO_PHONG tách. Không tạo DB analytics thứ hai. |
+| Snapshot | Unique `(source,channelId,subjectType,subjectId,collectionId)`; subject POST là local ID. Header/payload giữ scope/revision; retry phải giữ scope, start và collection identity, không dùng lại ID qua đời kết nối. |
+| Definition / sample | Definition ID bất biến theo toàn semantics payload; PK sample `(snapshotId,definitionId,periodKey)`, periodKey `NONE` hoặc tuple bounds không null. 0 là số đo tốt; null có reason. Giữ GAUGE vs CUMULATIVE/PERIOD, provider/requested window, observedAt/basis/collectedAt/API version và provenance. Không ghi token/cursor/credential vào payload. |
+| Attempt | Khóa theo source/channel/subject/collection/attemptId; outcomes/errors/retry deadline ghi nguyên tử cùng sample và definition. Replay cùng execution không tạo thêm dòng; execution mới giữ collection nhưng ID mới. Lỗi không xóa last-good và không đổi thời gian/nguồn mẫu đã đo. |
+| `read(scope, source, from, through)` | Scope hiện hành; snapshots có sample `from <= observedAt <= through`; last-good mỗi subject/definition/requested period lấy tới `through`, có thể cũ hơn `from`. Consumer lọc mẫu trong snapshot đầy đủ; lastAttempt/errors tách last-good. Khoảng query đóng không đổi kỳ nghiệp vụ `[start,end)`. |
+| Cleanup SP-024 | Invalidate trước cancel/cleanup, kiểm retirement cùng DB; xóa đúng revision, cascade sample, giữ root dùng chung/r+1/kênh B và registry semantics công khai. Reconnect phải ownership GET mới trước post collection. |
+
+Follower binding kiểm **READ_FOLLOWER_COUNT** độc lập; READ_COMMENTS không cấp metric. Post wire còn đóng do chưa có grant attestation đúng operation + từng metric/query/media/version; follower có grant vẫn chạy khi post thiếu root/grant. IG reach LIFETIME/DISTINCT_TOTAL không là impression, không dùng làm mẫu số ER hoặc cộng thành unique reach toàn kênh.
+
+**Commit projection:** main SP-046/#89 đã merge, không còn gate merge #89. `CollectionAttempt.attemptId` chỉ định danh execution gắn subject keys; một execution chạy nhiều subject vẫn commit từng subject. SP-046 cần UUID/revision commit riêng cho toàn frozen query/namespace/current scopes, atomically lưu references tới retained samples và attempts/errors. `refreshProjection` và `readCached` phải trả cùng commit. DAO này chưa có bảng/projection commit đó và chưa được nối trực tiếp thành AnalyticsSource production.
+
+**Dữ liệu thật:** T1/T2 SP-045 **NOT_RUN**, IDs/readback chưa có; grant app cho follower và từng post metric chưa xác minh. SP-066/Explorer và READ_COMMENTS thật SP-041 không thay T1/T2 app. Kết quả JVM/device mới và giới hạn MO_PHONG/FAKE chỉ lấy từ evidence 01/12 liên kết trên; các số phía dưới là lịch sử.
+
+<a id="persistence-candidate-2026-11-30"></a>
+
+## Persistence candidate · 30/11/2026
+
+Code **`23cf3c68bc86d5c3bf6520c9d17d47680faabb73`**, main/base **`81b46d03dd60f341b9440984cac7f969d0866096`**. [Evidence mới](../sp-045-production-continuation-2026-11-30.md) thay trạng thái hiện hành, giữ hồ sơ bên dưới làm lịch sử. Main đã có Channel/SP-024/SP-066 và AppDatabase v4; không dùng blocker v1/thiếu Channel cũ. Snapshot chưa có slot riêng; #113 đề xuất lượt SP-041, không cấp lượt Snapshot.
+
+Port `SnapshotDao.read(scope, source, from, through)` không đổi. Implementation mới là `RoomSnapshotDao` + `SnapshotRoomQueries` + `SnapshotRows`; `SnapshotSchema.createTables` là DDL chưa gán version. Follower binding và default conditional wiring đã chuẩn bị; production v4 chưa đăng ký schema nên APK mặc định **chưa bật collector**. Candidate Room 14/14, FAKE binding 4/4 trên API37; không phải T1/T2. POST vẫn khóa vì PublishedPost/per-metric grants production chưa có.
+
+**Mapping attempt identity cho SP-046:** đã đọc `AnalyticsSource` tại **`6bb2151fd177c9d8c04f3cb0e4dce829eb125697`** (remote #89 đã xác nhận cùng SHA). `CollectionAttempt.attemptId` của SP-045 định danh execution **một subject**. DAO lưu ID trong cùng transaction với snapshot/registry/outcome, deserialize/read giữ nguyên; hai execution trùng metadata vẫn khác ID. Với projection có đúng **một subject/execution**, có thể dùng nguyên ID này khi frozen query, namespace, scopes và mọi outcome tương ứng được chứng minh khớp. Không lấy lastAttempt toàn kênh để chứng nhận query khác.
+
+**Query nhiều subject/scope cần commit projection riêng.** SP-045 hiện commit từng subject, nên chưa có identity nguyên tử cho toàn dashboard. SP-046 source/coordinator phải cấp UUID mới cho commit frozen query/namespace/scopes, lưu cùng projection references tới snapshot/sample và attempts/errors trong một transaction cuối, kiểm lại mọi current scope/ownership trên cùng database. `refreshProjection` và `readCached` đọc lại cùng commit row/UUID và retained-good refs. Không tạo ID lúc đọc, không hash timestamp/metadata và không mượn execution ID của subject khác. Chưa đăng ký bảng projection hoặc đổi interface SP-046 ở đây; đây là yêu cầu tích hợp cần Nghị/Thiện chốt cùng slot, **không bind DAO này trực tiếp thành source dashboard rồi tuyên bố đã đạt contract #89**.
+
+Last-good theo subject/definition/requested period độc lập với lastAttempt/error mới. Read trả matching snapshot đầy đủ để giữ provenance, nhưng consumer vẫn lọc mẫu theo observedAt; khoảng đóng cho delta không thay kỳ nghiệp vụ `[start,end)`. IG follower GAUGE/COUNT/LATEST và reach CUMULATIVE/COUNT/DISTINCT_TOTAL/LIFETIME giữ nguyên. Không dùng reach làm impression/mẫu số ER, không cộng reach bài thành unique reach kênh.
+
+**Đầu vào còn cần:** Đạt/Thiện cấp slot Snapshot; Minh xác nhận Channel test/API version/revision và operation grant trong app; Nghị/SP-041 giao PublishedPost local ownership; Nghị/Thiện xác nhận query projection. Sau production migration/readback mới thu T1, rồi T2 thực kế tiếp tương thích. Manifest production vẫn NOT_RUN.
+
 **Cập nhật 23/11/2026:** mã `88f7649`, main `a351435`, **173/173** JVM; assemble/lint đạt (0 lỗi, 6 cảnh báo). SP-066 `eda55ac` đã cung cấp follower **1** (IG-06/13), reach **0/lifetime** (IG-07/13), impression null/**UNSUPPORTED** cho media IG-11 và code 10 theo scope reach (IG-12). Replay các payload trong app adapter/collector dùng **MO_PHONG**, không phải hai snapshot production. [Expected → actual và gate](../sp-045-production-readiness-2026-11-23.md) · [Manifest T1/T2 NOT_RUN](../sp-045-live-manifest.json).
 
 **Cho SP-046/Thiện:** nhận follower `GAUGE/COUNT/LATEST` theo IG account, reach `CUMULATIVE/COUNT/DISTINCT_TOTAL/LIFETIME` theo từng POST local ID. Scope/revision, definition, source và window phải trùng để so cặp; 0 hợp lệ, null có reason. Với IG-11, Channel owner cấp metricGrants[IMPRESSION_COUNT] = UNSUPPORTED cho đúng query/media/version; thiếu binding giữ UNVERIFIED. Không suy UNSUPPORTED từ mọi lỗi code 100, không thay impression bằng reach/views hay tính ER từ reach. Các media fields IG-08/09/10 chưa được ánh xạ thành insights metrics. Mẫu Explorer chưa nhập Room và bị loại khỏi history production. PublishedPost local ID production còn chờ SP-041; follower cũng chờ Channel/grant/slot. Thiện ACK semantics/DTO ở revision này trước tích hợp DAO; phần lịch sử bên dưới giữ để truy vết.

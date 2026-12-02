@@ -5,6 +5,7 @@ import com.socialpilot.app.domain.contract.social.ChannelInfo;
 import com.socialpilot.app.domain.contract.social.ConnectionStatus;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,13 +16,19 @@ public final class SimulatedSnapshotDao implements SnapshotDao {
     private record Post(Snapshot.Scope scope, String nativeId) {}
     private record AttemptKey(Snapshot.Key key, String id) {}
     private record Series(Snapshot.Subject type, String id, String definitionId, Long start, Long end) {}
-    private static final Comparator<SavedSample> BY_OBSERVATION = Comparator
-            .comparingLong((SavedSample row) -> row.sample().observedAt())
-            .thenComparingLong(row -> row.sample().collectedAt()).thenComparing(SavedSample::snapshotId);
-    private static final Comparator<CollectionAttempt> BY_COMPLETION = Comparator
-            .comparingLong(CollectionAttempt::completedAt).thenComparing(CollectionAttempt::attemptId)
-            .thenComparing(a -> a.key().subjectType()).thenComparing(a -> a.key().subjectId())
-            .thenComparing(a -> a.key().collectionId());
+    // Shared by JVM and API23 instrumentation: java.util Comparator default/static helpers need API24.
+    private static final Comparator<SavedSample> BY_OBSERVATION = (left, right) -> {
+        int order = Long.compare(left.sample().observedAt(), right.sample().observedAt());
+        if (order == 0) order = Long.compare(left.sample().collectedAt(), right.sample().collectedAt());
+        return order == 0 ? left.snapshotId().compareTo(right.snapshotId()) : order;
+    };
+    private static final Comparator<CollectionAttempt> BY_COMPLETION = (left, right) -> {
+        int order = Long.compare(left.completedAt(), right.completedAt());
+        if (order == 0) order = left.attemptId().compareTo(right.attemptId());
+        if (order == 0) order = left.key().subjectType().compareTo(right.key().subjectType());
+        if (order == 0) order = left.key().subjectId().compareTo(right.key().subjectId());
+        return order == 0 ? left.key().collectionId().compareTo(right.key().collectionId()) : order;
+    };
 
     private final Map<String, ChannelInfo> channels = new HashMap<>();
     private final Map<Post, String> posts = new HashMap<>();
@@ -66,7 +73,7 @@ public final class SimulatedSnapshotDao implements SnapshotDao {
         @Override public List<CollectionAttempt> attemptsForCollection(Snapshot.Key key) {
             List<CollectionAttempt> rows = new ArrayList<>();
             for (CollectionAttempt attempt : attempts.values()) if (key.equals(attempt.key())) rows.add(attempt);
-            rows.sort(BY_COMPLETION);
+            Collections.sort(rows, BY_COMPLETION);
             return rows;
         }
         @Override public CollectionAttempt firstAttempt(Snapshot.Key key) {
@@ -117,8 +124,11 @@ public final class SimulatedSnapshotDao implements SnapshotDao {
             if (a.completedAt() >= from) attempts.add(a);
             if (latest == null || BY_COMPLETION.compare(a, latest) > 0) latest = a;
         }
-        snapshots.sort(Comparator.comparingLong(Snapshot::collectedAt).thenComparing(Snapshot::snapshotId));
-        attempts.sort(BY_COMPLETION);
+        Collections.sort(snapshots, (left, right) -> {
+            int order = Long.compare(left.collectedAt(), right.collectedAt());
+            return order == 0 ? left.snapshotId().compareTo(right.snapshotId()) : order;
+        });
+        Collections.sort(attempts, BY_COMPLETION);
         return new History(snapshots, attempts, new ArrayList<>(good.values()), latest);
     }
 }

@@ -1,0 +1,225 @@
+
+
+com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest:.............
+
+Error in reopenedDatabaseReplaysAndFillsOnlyMissingPeriods(com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method stream()Ljava/util/stream/Stream; in class Ljava/util/List; or its super classes (declaration of 'java.util.List' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest.reopenedDatabaseReplaysAndFillsOnlyMissingPeriods(SnapshotRoomDeviceTest.java:90)
+
+....
+
+com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest:
+
+Error in wrongVersionAndRetiredRevisionRejectBeforeHttp(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+Error in authDiagnosticCommitsBeforeChannelRequiresReconnect(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+Error in scopedCredentialFollowerZeroPersistsAndReplayDoesNoHttp(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+Error in readCommentsGrantCannotAuthorizeFollowerOrPostMetrics(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+Error in unverifiedDoesNotCallHttpOrPromoteExplorerEvidence(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+Error in legacyPageGrantUsesVerifiedV27ButStillRequiresFollowerCapability(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+Error in missingPostRootDoesNotPreventGrantedFollowerCollection(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+com.socialpilot.app.core.ProductionMetricWiringDeviceTest:.
+
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:.
+
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:.....
+
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.....
+
+com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest:....................
+
+
+
+Time: 14.795
+
+There were 8 failures:
+
+1) reopenedDatabaseReplaysAndFillsOnlyMissingPeriods(com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method stream()Ljava/util/stream/Stream; in class Ljava/util/List; or its super classes (declaration of 'java.util.List' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest.reopenedDatabaseReplaysAndFillsOnlyMissingPeriods(SnapshotRoomDeviceTest.java:90)
+
+2) wrongVersionAndRetiredRevisionRejectBeforeHttp(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+3) authDiagnosticCommitsBeforeChannelRequiresReconnect(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+4) scopedCredentialFollowerZeroPersistsAndReplayDoesNoHttp(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+5) readCommentsGrantCannotAuthorizeFollowerOrPostMetrics(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+6) unverifiedDoesNotCallHttpOrPromoteExplorerEvidence(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+7) legacyPageGrantUsesVerifiedV27ButStillRequiresFollowerCapability(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+8) missingPostRootDoesNotPreventGrantedFollowerCollection(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; in class Ljava/util/Map; or its super classes (declaration of 'java.util.Map' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest$1.read(ChannelMetricBindingDeviceTest.java:40)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:203)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.save(ChannelRepository.java:169)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.setup(ChannelMetricBindingDeviceTest.java:44)
+
+
+
+FAILURES!!!
+
+Tests run: 61,  Failures: 8

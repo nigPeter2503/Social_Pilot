@@ -1,5 +1,7 @@
 # SP-045 (lượt T2/recovery) · Cặp snapshot thật và đọc lại cache sau restart
 
+**Trạng thái hiện hành 30/11/2026:** xem [evidence tiếp nối](sp-045-production-continuation-2026-11-30.md). Main `81b46d0` đã có Channel/SP-024/SP-066 và AppDatabase v4. Có Room candidate/binding follower mới ở `23cf3c6`, chưa có slot Snapshot/đăng ký production; T1/T2 vẫn NOT_RUN. Các kết quả và blocker theo SHA/ngày bên dưới là lịch sử, không dùng thay trạng thái hiện hành.
+
 **Chờ nghiệm thu live** · Nghị · #47 · 19/11/2026 22:28 Asia/Saigon. Cả ba loại tài khoản đều thiếu T1 cho follower và cho từng metric bài. **0 cặp đủ giao SP-046 (đối soát live) và Thiện.** Lượt kiểm T2/recovery dừng ở kiểm đầu vào, thực hiện 0 request đến Facebook/LinkedIn, chưa tạo collection, snapshot, sample hoặc attempt. Số call provider khi reload production **chưa đo** vì chưa có lượt reload. Thiết bị trong lượt kiểm này: không dùng. Mốc giờ trên là giờ kiểm hồ sơ.
 
 ## Bàn giao tại thời điểm kiểm
