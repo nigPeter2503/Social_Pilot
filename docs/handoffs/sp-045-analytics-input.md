@@ -1,5 +1,24 @@
 # SP-045 — Đầu vào analytics cho SP-046 và SP-047
 
+## Đối chiếu tích hợp SP-046 · 01/12/2026
+
+Main fetch **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, production **v5**;
+Channel/SP-041 PublishedPost/comment production đã merge. SP-045 candidate sạch
+`bfa61be799ef96a1c4543c50c407d470c8405c94` tại `Social_Pilot-SP045-production`
+có RoomSnapshotDao/Rows/Queries/Schema/RoomPostOwnership và conditional binding, chưa
+đăng ký Snapshot trên production và chưa vào main. Không tự lấy candidate đó làm dependency
+đã bàn giao. [So sánh, source mapper và slot kết hợp còn thiếu](../sp-046-production-integration-2026-12-01.md).
+
+SP-046 map SnapshotDao/history đã có trên main, pin follower theo exact ChannelScope,
+giữ local PublishedPost ID và revision; dùng commit UUID riêng + full projection/input refs
+trong transaction, không dùng subject execution/collection ID thay dashboard commit.
+Nghị/SP-045 cần bàn giao bridge exact-query qua coordinator cùng hook background/metadata
+invalidation và cleanup. Đạt/Thiện cấp slot Snapshot + projection chung trước bật factory.
+Minh xác minh grant metric độc lập READ_COMMENTS. **T1/T2 NOT_RUN**; các đoạn thiếu Channel,
+PublishedPost hoặc v1/v4 bên dưới chỉ là lịch sử tại SHA/ngày tương ứng.
+
+## Lịch sử bàn giao · 23/11/2026 và trước đó
+
 **Cập nhật 23/11/2026:** mã `88f7649`, main `a351435`, **173/173** JVM; assemble/lint đạt (0 lỗi, 6 cảnh báo). SP-066 `eda55ac` đã cung cấp follower **1** (IG-06/13), reach **0/lifetime** (IG-07/13), impression null/**UNSUPPORTED** cho media IG-11 và code 10 theo scope reach (IG-12). Replay các payload trong app adapter/collector dùng **MO_PHONG**, không phải hai snapshot production. [Expected → actual và gate](../sp-045-production-readiness-2026-11-23.md) · [Manifest T1/T2 NOT_RUN](../sp-045-live-manifest.json).
 
 **Cho SP-046/Thiện:** nhận follower `GAUGE/COUNT/LATEST` theo IG account, reach `CUMULATIVE/COUNT/DISTINCT_TOTAL/LIFETIME` theo từng POST local ID. Scope/revision, definition, source và window phải trùng để so cặp; 0 hợp lệ, null có reason. Với IG-11, Channel owner cấp metricGrants[IMPRESSION_COUNT] = UNSUPPORTED cho đúng query/media/version; thiếu binding giữ UNVERIFIED. Không suy UNSUPPORTED từ mọi lỗi code 100, không thay impression bằng reach/views hay tính ER từ reach. Các media fields IG-08/09/10 chưa được ánh xạ thành insights metrics. Mẫu Explorer chưa nhập Room và bị loại khỏi history production. PublishedPost local ID production còn chờ SP-041; follower cũng chờ Channel/grant/slot. Thiện ACK semantics/DTO ở revision này trước tích hợp DAO; phần lịch sử bên dưới giữ để truy vết.

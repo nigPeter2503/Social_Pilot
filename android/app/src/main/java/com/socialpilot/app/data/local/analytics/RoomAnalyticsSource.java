@@ -1,0 +1,192 @@
+package com.socialpilot.app.data.local.analytics;
+
+import androidx.room.InvalidationTracker;
+import androidx.room.RoomDatabase;
+import com.google.gson.*;
+import com.socialpilot.app.domain.analytics.AnalyticsSource;
+import com.socialpilot.app.domain.contract.Cancelable;
+import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
+import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
+import com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope;
+import com.socialpilot.app.domain.contract.social.SocialError;
+import java.util.*;
+
+/** Uses the caller's shared Room database; never opens a file or installs a schema. IO only. */
+public final class RoomAnalyticsSource implements AnalyticsSource {
+    public interface Schema { ProjectionQueries analyticsProjections(); }
+    /** Implement using the same ChannelRepository monitor as save/disconnect/requireReconnect. */
+    public interface Publication {
+        boolean run(List<ChannelScope> scopes, Runnable action);
+    }
+    /** Executes inside the encompassing Room transaction, including all scopes and local posts. */
+    public interface Inputs { Captured read(DashboardQuery query); }
+    /** SP-045 owns all network, collection identities and retry policy; no provider code here. */
+    public interface Collector { Refresh collect(DashboardQuery query) throws SourceFailure; }
+    public record Refresh(Long attemptedAt, boolean offline, List<DashboardError> errors) {
+        public Refresh { errors = List.copyOf(errors); }
+    }
+    public record Captured(List<Definition> definitions, List<Channel> channels,
+            List<com.socialpilot.app.domain.contract.analytics.DashboardData.PostMetadata> posts,
+            List<Sample> samples, Long lastSuccessAt, List<String> inputReferences,
+            Long lastAttemptAt, boolean offline, List<DashboardError> errors) {
+        public Captured {
+            definitions = List.copyOf(definitions); channels = List.copyOf(channels);
+            posts = List.copyOf(posts); samples = List.copyOf(samples);
+            inputReferences = List.copyOf(inputReferences);
+            errors = List.copyOf(errors);
+        }
+    }
+    private record Stored(DashboardQuery query, Batch batch, List<String> inputReferences) {}
+    private final RoomDatabase db;
+    private final ProjectionQueries queries;
+    private final EvidenceSource namespace;
+    private final Inputs inputs;
+    private final Collector collector;
+    private final Publication publication;
+    private final Gson json = new GsonBuilder().registerTypeAdapter(SocialError.class,
+            (JsonDeserializer<SocialError>) (value, type, context) -> {
+                JsonObject object = value.getAsJsonObject();
+                return new SocialError(SocialError.Code.valueOf(object.get("code").getAsString()),
+                        SocialError.NextAction.valueOf(object.get("nextAction").getAsString()));
+            }).create();
+
+    public RoomAnalyticsSource(RoomDatabase db, EvidenceSource namespace, Inputs inputs,
+            Collector collector, Publication publication) {
+        if (!(db instanceof Schema)) throw new IllegalArgumentException("Projection schema unavailable");
+        if (namespace != EvidenceSource.API_THAT && namespace != EvidenceSource.MO_PHONG)
+            throw new IllegalArgumentException("Projection namespace");
+        this.db = db; this.queries = ((Schema) db).analyticsProjections();
+        this.namespace = namespace; this.inputs = Objects.requireNonNull(inputs);
+        this.collector = Objects.requireNonNull(collector); this.publication = Objects.requireNonNull(publication);
+    }
+
+    private String key(DashboardQuery query) { return json.toJson(List.of(namespace, query)); }
+
+    @Override public void prepareCached(DashboardQuery query) throws SourceFailure {
+        try {
+            if (!publication.run(query.scopes(), () -> db.runInTransaction(() -> {
+                if (queries.latest(key(query)) == null) {
+                    try { commit(query, UUID.randomUUID().toString(), new Refresh(null, false, List.of())); }
+                    catch (SourceFailure failure) { throw new IllegalStateException("Cannot register cached query"); }
+                }
+            }))) throw new IllegalStateException("Retired query registration");
+        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }
+    }
+
+    @Override public Batch readCached(DashboardQuery query) throws SourceFailure {
+        try {
+            Batch[] result = new Batch[1];
+            if (!publication.run(query.scopes(), () -> result[0] = db.runInTransaction(
+                    () -> decode(queries.latest(key(query)), query).batch())))
+                throw new IllegalStateException("Retired projection scope");
+            return result[0];
+        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_READ_FAILED); }
+    }
+
+    @Override public Batch refreshProjection(DashboardQuery query) throws SourceFailure {
+        // Query execution ID is independent of every collection/subject execution ID.
+        String commitId = UUID.randomUUID().toString();
+        long attemptedAt = System.currentTimeMillis();
+        Refresh refresh;
+        try { refresh = collector.collect(query); }
+        catch (SourceFailure failure) { refresh = new Refresh(attemptedAt, failure.offline, failure.errors); }
+        return commit(query, commitId, refresh);
+    }
+
+    /** SP-045 delivery/recovery entry point. Persist the UUID in its durable request before delivery.
+     * Replaying an older commit returns that commit and never promotes it over a newer commit. */
+    public Batch commit(DashboardQuery query, String commitId, Refresh refresh) throws SourceFailure {
+        try {
+            UUID.fromString(commitId);
+            Batch[] result = new Batch[1];
+            boolean current = publication.run(query.scopes(), () -> result[0] = db.runInTransaction(() -> {
+                ProjectionCommit replay = queries.byId(commitId);
+                if (replay != null) return decode(replay, query).batch();
+                Captured captured = inputs.read(query);
+                List<DashboardError> errors = mergeErrors(captured.errors(), refresh.errors());
+                Batch batch = new Batch(true, namespace, captured.definitions(), captured.channels(),
+                        captured.posts(), captured.samples(), new Attempt(commitId, captured.lastSuccessAt(),
+                        latest(captured.lastAttemptAt(), refresh.attemptedAt()), errors.isEmpty() ? SyncState.IDLE : SyncState.ERROR,
+                        refresh.offline() || captured.offline(), errors));
+                validate(query, batch);
+                ProjectionCommit row = new ProjectionCommit();
+                row.commitId = commitId; row.queryKey = key(query);
+                row.payload = json.toJson(new Stored(query, batch, captured.inputReferences()));
+                queries.insert(row);
+                return batch;
+            }));
+            if (!current) throw new IllegalStateException("Retired projection scope");
+            return result[0];
+        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }
+    }
+
+    private Stored decode(ProjectionCommit row, DashboardQuery query) {
+        if (row == null || !row.queryKey.equals(key(query))) throw new IllegalStateException("No committed query");
+        Stored stored = json.fromJson(row.payload, Stored.class);
+        if (!stored.query().equals(query) || stored.batch().source() != namespace
+                || !stored.batch().attempt().attemptId().equals(row.commitId))
+            throw new IllegalStateException("Projection identity mismatch");
+        validate(query, stored.batch());
+        return stored;
+    }
+
+    private void validate(DashboardQuery query, Batch batch) {
+        Set<ChannelScope> scopes = new HashSet<>();
+        for (Channel channel : batch.channels()) if (!scopes.add(channel.scope()))
+            throw new IllegalStateException("Duplicate projection scope");
+        if (!scopes.equals(new HashSet<>(query.scopes()))) throw new IllegalStateException("Incomplete query scopes");
+        Map<String, Definition> registry = new HashMap<>();
+        for (Definition definition : batch.definitions())
+            if (registry.put(definition.id(), definition) != null) throw new IllegalStateException("Duplicate registry");
+        if (!registry.containsKey(query.metricDefinitionId())) throw new IllegalStateException("Unknown metric");
+        for (Sample sample : batch.samples()) {
+            var p = sample.provenance();
+            if (!scopes.contains(p.scope()) || p.source() != namespace
+                    || !sample.definition().equals(registry.get(p.definitionId())))
+                throw new IllegalStateException("Projection input identity mismatch");
+        }
+        for (var post : batch.posts()) if (!scopes.contains(post.scope()) || !query.cohort().cohortPostIds().contains(post.postId()))
+            throw new IllegalStateException("Projection post ownership mismatch");
+        for (DashboardError error : batch.attempt().errors()) if (error.scope() != null && !scopes.contains(error.scope()))
+            throw new IllegalStateException("Error scope mismatch");
+    }
+
+    private List<DashboardError> mergeErrors(List<DashboardError> captured, List<DashboardError> collected) {
+        // Preserve the larger multiset: collector summaries must not double-count durable outcomes.
+        List<DashboardError> result = new ArrayList<>(captured);
+        Map<String, Integer> counts = new HashMap<>();
+        for (DashboardError error : captured) {
+            String key = json.toJson(error);
+            Integer count = counts.get(key);
+            counts.put(key, count == null ? 1 : count + 1);
+        }
+        for (DashboardError error : collected) {
+            String key = json.toJson(error);
+            Integer count = counts.get(key);
+            if (count != null && count > 0) counts.put(key, count - 1); else result.add(error);
+        }
+        return result;
+    }
+    private static Long latest(Long a, Long b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        return Math.max(a, b);
+    }
+
+    @Override public Cancelable watch(Runnable invalidated) {
+        // Room's invalidation tracker dispatches only after transaction completion, including Channel writes.
+        InvalidationTracker.Observer observer = new InvalidationTracker.Observer("analytics_projection_commits", "channels") {
+            @Override public void onInvalidated(Set<String> tables) { invalidated.run(); }
+        };
+        db.getInvalidationTracker().addObserver(observer);
+        return () -> db.getInvalidationTracker().removeObserver(observer);
+    }
+
+    @Override public boolean withCurrentScopes(List<ChannelScope> scopes, Runnable action) {
+        return publication.run(scopes, action);
+    }
+
+    private static SourceFailure failure(LocalFailure code) {
+        return new SourceFailure(List.of(new DashboardError(null, null, null, code, null)), false);
+    }
+}

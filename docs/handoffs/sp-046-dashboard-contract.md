@@ -1,5 +1,24 @@
 # SP-046 · Query và DTO dashboard cho Thiện/SP-047
 
+## Hiện hành · 01/12/2026
+
+Main **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, production **v5**; #89 đã merge
+`8ca0a07`, #87 đã merge `8af857a`. Channel/PublishedPost production được dùng trực tiếp,
+không giữ blocker chờ SP-041. Continuation thêm Room projection commit/mapper và
+`AppContainer.analytics` có gate; trên main hiện tại status vẫn **DEPENDENCIES_UNAVAILABLE**
+vì Snapshot/projection chưa đăng ký và SP-045 bridge chưa bàn giao. Không giao repository RAM
+cho consumer production. [Evidence và các gate hiện hành](../sp-046-production-integration-2026-12-01.md)
+· [Manifest live NOT_RUN](../sp-046-reconciliation-manifest.json).
+
+DTO/query **0.1.0** giữ nguyên. `prepareCached` là source IO registration, không
+đổi API consumer hoặc gọi collector khi observe. UUID thuộc toàn frozen query, không là
+ID execution subject. Test projection trên Room candidate và mapper SnapshotDao mô phỏng
+không phải nghiệm thu snapshot production/T1/T2. Thiện/SP-047 nhận binding READY sau slot,
+DAO/collector/lifecycle thật và kiểm chứng chung; không suy ACK cũ thành ACK bản mới.
+Các trạng thái PR/test/version bên dưới là **lịch sử theo ngày/SHA**, không trạng thái hiện tại.
+
+## Lịch sử handoff · 30/11/2026 và trước đó
+
 **Cập nhật source 30/11/2026:** repository xác nhận readback bằng `attemptId` của commit
 source cùng metadata và multiset lỗi chuẩn hóa. Hai attempt trùng clock/state/errors
 vẫn khác khóa; cùng attempt sau deserialize giữ nguyên khóa. DTO/query consumer 0.1.0

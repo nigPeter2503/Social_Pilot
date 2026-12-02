@@ -1,0 +1,501 @@
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=productionBuilderRemainsV5AndFactoryHasNoMemoryFallback
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=productionBuilderRemainsV5AndFactoryHasNoMemoryFallback
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=identicalMetadataCreatesDistinctQueryCommitAndReplayDoesNotPromoteOld
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=identicalMetadataCreatesDistinctQueryCommitAndReplayDoesNotPromoteOld
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=publicationSerializesWithRealChannelInvalidationAndDropsOldRevision
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=publicationSerializesWithRealChannelInvalidationAndDropsOldRevision
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=partialKeepsFullHistoryThroughRepositoryAndNewConsumer
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=partialKeepsFullHistoryThroughRepositoryAndNewConsumer
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity(com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest):
+
+com.socialpilot.app.domain.analytics.AnalyticsSource$SourceFailure: Analytics source failed
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.failure(RoomAnalyticsSource.java:186)
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.prepareCached(RoomAnalyticsSource.java:73)
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest.registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity(RoomAnalyticsSourceDeviceTest.java:307)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: stack=com.socialpilot.app.domain.analytics.AnalyticsSource$SourceFailure: Analytics source failed
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.failure(RoomAnalyticsSource.java:186)
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.prepareCached(RoomAnalyticsSource.java:73)
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest.registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity(RoomAnalyticsSourceDeviceTest.java:307)
+
+
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=entireMultiScopeQueryOwnsCommitIdentityAndCannotBeBorrowed
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=entireMultiScopeQueryOwnsCommitIdentityAndCannotBeBorrowed
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=storageFailureAndMissingQueryAreFailuresNotEmpty
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=storageFailureAndMissingQueryAreFailuresNotEmpty
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=proposalMigrationPreservesV5DraftChannelAndPublishedPost
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=proposalMigrationPreservesV5DraftChannelAndPublishedPost
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=collectorFailureCommitsErrorAndRetainsLastGood
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=collectorFailureCommitsErrorAndRetainsLastGood
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=snapshotPortMapsLocalPostAndRetainsAllLastGoodWithInputManifest
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=snapshotPortMapsLocalPostAndRetainsAllLastGoodWithInputManifest
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=incompleteScopesAndWrongNamespaceNeverCommit
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=incompleteScopesAndWrongNamespaceNeverCommit
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=watchReadsOnlyCommittedPayload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=watchReadsOnlyCommittedPayload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=namespaceAndQueryWindowAreSeparateDurableKeys
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=namespaceAndQueryWindowAreSeparateDurableKeys
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reopenRetainsCommitZeroErrorsAndNeverReadsInputs
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reopenRetainsCommitZeroErrorsAndNeverReadsInputs
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=indexedLatestQueryUsesCompositeIndex
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=indexedLatestQueryUsesCompositeIndex
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=rollbackRetainsPreviousPayloadAndCommitId
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=16
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=16
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=rollbackRetainsPreviousPayloadAndCommitId
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+
+INSTRUMENTATION_STATUS: current=16
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 2.374
+
+There was 1 failure:
+
+1) registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity(com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest)
+
+com.socialpilot.app.domain.analytics.AnalyticsSource$SourceFailure: Analytics source failed
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.failure(RoomAnalyticsSource.java:186)
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.prepareCached(RoomAnalyticsSource.java:73)
+
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest.registeringNewOfflineQueryUsesLocalHistoryAndKeepsStableIdentity(RoomAnalyticsSourceDeviceTest.java:307)
+
+
+
+FAILURES!!!
+
+Tests run: 16,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1
