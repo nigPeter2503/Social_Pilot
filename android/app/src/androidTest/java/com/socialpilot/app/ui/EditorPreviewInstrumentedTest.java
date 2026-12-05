@@ -53,6 +53,61 @@ public final class EditorPreviewInstrumentedTest {
         submitApprovedPhotoWithMissingGrant(true);
     }
 
+    @Test public void approvedInstagramCaptionOpensManualPublishFormWithoutSending() throws Exception {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        Context context = instrumentation.getTargetContext();
+        SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
+        var database = app.container().database;
+        String briefId = UUID.randomUUID().toString();
+        String channelId = UUID.randomUUID().toString();
+        String versionId = UUID.randomUUID().toString();
+        String caption = "Approved Instagram caption";
+        long now = System.currentTimeMillis();
+        database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal", "Audience",
+                "Tone", "en", now, now), Collections.emptyList(),
+                Collections.singletonList(new BriefTargetEntity(briefId, channelId, "INSTAGRAM")));
+        var monitor = instrumentation.addMonitor(MainActivity.class.getName(), null, false);
+        try {
+            database.editor().saveVersion(new com.socialpilot.app.domain.editor.ContentVersion(
+                    versionId, briefId, channelId, null, caption, null, now), null, now);
+            database.editor().approve(briefId, channelId, versionId, now);
+            Intent intent = new Intent(context, EditorPreviewActivity.class)
+                    .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
+                    .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
+            try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
+                await(activity, true);
+                activity.onActivity(screen -> {
+                    EditText text = screen.findViewById(R.id.editorText);
+                    View publish = screen.findViewById(R.id.publishVersion);
+                    text.setText("Unsaved change");
+                    assertFalse(publish.isEnabled());
+                    text.setText(caption);
+                    assertTrue(publish.isEnabled());
+                    assertTrue(publish.performClick());
+                });
+                MainActivity form = (MainActivity) monitor.waitForActivityWithTimeout(5_000);
+                assertNotNull("Instagram form did not open", form);
+                instrumentation.runOnMainSync(() -> {
+                    try {
+                        assertEquals(View.VISIBLE, form.findViewById(R.id.settingsPanel).getVisibility());
+                        EditText captionInput = form.findViewById(R.id.instagramCaption);
+                        EditText imageInput = form.findViewById(R.id.instagramImageUrl);
+                        assertEquals(caption, captionInput.getText().toString());
+                        assertEquals("", imageInput.getText().toString());
+                        assertFalse(form.findViewById(R.id.instagramApprove).isEnabled());
+                        assertFalse(form.findViewById(R.id.instagramPublish).isEnabled());
+                    } finally {
+                        form.finish();
+                    }
+                });
+            }
+        } finally {
+            instrumentation.removeMonitor(monitor);
+            database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
+        }
+    }
+
     private void submitApprovedPhotoWithMissingGrant(boolean retry) throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
@@ -93,7 +148,7 @@ public final class EditorPreviewInstrumentedTest {
                 activity.onActivity(screen -> {
                     assertFalse(screen.findViewById(R.id.publishVersion).isEnabled());
                     TextView status = screen.findViewById(R.id.publishStatus);
-                    assertEquals(screen.getString(R.string.editor_publish_instagram_pending),
+                    assertEquals(screen.getString(R.string.editor_publish_instagram_url),
                             status.getText().toString());
                     assertTrue(screen.findViewById(R.id.editorFacebook).performClick());
                 });
