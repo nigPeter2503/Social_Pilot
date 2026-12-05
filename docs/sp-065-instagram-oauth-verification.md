@@ -27,6 +27,21 @@ token, client secret, authorization code, session verifier, mã bàn giao và UR
 - Chuẩn bị URL HTTPS trỏ trực tiếp vào ảnh JPEG mà Meta tải được và caption nhận biết riêng.
   Chọn nội dung được phép đăng trên tài khoản thử.
 
+## Đăng Instagram từ editor trong bản demo
+
+Đường vào editor thuộc [SP-025](https://github.com/nigPeter2503/Social_Pilot/issues/27).
+
+1. Mở bản nháp Instagram, lưu caption và duyệt phiên bản đang xem.
+2. Bấm **Đăng lên Instagram**. Màn đăng nhận caption của phiên bản đã duyệt
+   và yêu cầu kết nối đúng tài khoản Instagram của bản nháp.
+3. Dán URL HTTPS của ảnh JPEG vào màn đăng, duyệt cặp ảnh và caption rồi bấm
+   đăng. Khi app trả permalink, bấm **Mở bài gốc** để đối chiếu.
+4. Nếu kết quả gửi chưa rõ, bấm **Kiểm tra kết nối và đối soát** rồi kiểm tra
+   bài trên Instagram trước khi thử lại.
+
+Luồng này yêu cầu nhập URL ảnh thủ công. Việc tự tải ảnh từ editor lên HTTPS
+và hàng đợi Instagram đầy đủ còn thuộc phần tích hợp tiếp theo.
+
 ## Ma trận kiểm chứng
 
 | Ca | Cách thử | Kết quả cần ghi |
