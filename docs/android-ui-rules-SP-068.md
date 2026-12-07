@@ -1,39 +1,34 @@
-# SP-068 — Đề xuất quy tắc giao diện Android
+# SP-068 — Quy tắc và tình trạng giao diện Android
 
-Trạng thái ngày 30/11/2026 (UTC+7): **đề xuất của Thiện, chờ Minh, Nghị và Đạt phản hồi trong [SP-068](https://github.com/nigPeter2503/Social_Pilot/issues/110)**. Tài liệu này chưa phải quyết định đồng thuận và chưa cho phép coi [SP-069](https://github.com/nigPeter2503/Social_Pilot/issues/111) đã hoàn thành.
+Thiện tổng hợp ngày 07/12/2026 (UTC+7), liên quan [SP-068](https://github.com/nigPeter2503/Social_Pilot/issues/110) và [SP-069](https://github.com/nigPeter2503/Social_Pilot/issues/111).
 
-## Đầu vào và lựa chọn đề xuất
+## Căn cứ hiện tại
 
-- [Theme SocialPilot trên main](../android/app/src/main/res/values/themes.xml) đang dùng `#176B61` cho primary/secondary và parent `Theme.MaterialComponents.DayNight.NoActionBar`.
-- [Bản thử TypeGallery](https://github.com/nigPeter2503/Social_Pilot/blob/682b871/docs/evidence/sp-023/sp-023-typegallery-facebook.png) dùng kem, nâu, font EB Garamond/Manrope và thanh tiêu đề tối. [Tài liệu gốc](https://github.com/nigPeter2503/Social_Pilot/blob/682b871/docs/typegallery-design-system-DESIGN.md) mô tả góc vuông; bản thử Android đã đổi thẻ sang 8dp và điều khiển sang 6dp.
-- [Bản thử giao diện sáng mới nhất](https://github.com/nigPeter2503/Social_Pilot/blob/004bfe997f3e8aa5a6000a2187bc1b5bad3dd42b/docs/evidence/sp-023/sp-023-light-overview-en.png) của PR #97 dùng sans-serif, nền trắng, thẻ xám nhẹ, nút xanh lam và góc bo nhỏ. Đây là nhánh thử, chưa nằm trên main.
+Đề xuất B ngày 30/11 của tôi là lịch sử trao đổi, không còn mô tả giao diện đã tích hợp. [PR #128](https://github.com/nigPeter2503/Social_Pilot/pull/128) đã merge vào main `3682615`. [PR #129](https://github.com/nigPeter2503/Social_Pilot/pull/129), head `cc6dc7d`, tiếp tục chỉnh sáu màn theo thiết kế tác giả ghi đã chốt; đang review, chưa nằm trên main tại lúc tổng hợp. Tôi đã review và approve phạm vi triển khai của #129. Việc này không thay thế việc ghi quyết định và phạm vi áp dụng cuối cùng của nhóm ở issue #110.
 
-**Tôi đề xuất B:** giữ theme SocialPilot trên main làm nền; dùng cấu trúc và cách trình bày dễ đọc của bản sáng SP-023, nhưng đưa màu thao tác về token xanh hiện có của SocialPilot. Như vậy các màn không mang hai màu nhận diện riêng. Tôi đề xuất thẻ 8dp, nút/bộ lọc/nhãn 6dp như bản thử trước; số đo này cần được kiểm lại ở cỡ chữ lớn và màn nhỏ. Không đưa màu xanh lam của bản thử sáng hoặc toàn bộ palette/font TypeGallery vào shared resources trước khi nhóm chọn hướng chung.
+| Thành phần | Main `3682615`, sau #128 | Candidate #129 `cc6dc7d` |
+| --- | --- | --- |
+| Theme | MaterialComponents DayNight NoActionBar, màu theo token `sp_*` | Giữ theme, cập nhật token sáng/tối |
+| Nhận diện sáng | Accent `#AD3216`, brand `#C83E1D`, nền `#F7F6F2` | Accent/brand `#51288F`, nền `#F8F6F1` |
+| Chữ | Style Title/Section/Body/Support; chưa đóng gói font riêng của candidate | Be Vietnam Pro regular/bold/extrabold, kèm giấy phép OFL |
+| Kích thước | Gutter 16dp, token radius 14dp, nút/input 10dp | Gutter 15dp, token radius 16dp, nút/input 10dp; component có biến thể riêng |
+| Sáu màn | Giới thiệu, Kết nối, Trang chủ, Brief, Chạy AI, Editor | Cùng phạm vi, thêm điều chỉnh typography, trạng thái, insets/IME và hành vi hồi quy |
 
-## Quy tắc đề xuất cho SP-069
+Nguồn đối chiếu: `android/app/src/main/res/values/prototype_ui.xml`, `values-night/prototype_ui.xml`, `values/themes.xml` và `ui/PrototypeChrome.java` tại từng SHA. Không sao chép màu/font/bo góc cố định từ đề xuất cũ sang màn mới. Mỗi màn dùng style và token của bản tích hợp; nếu #129 merge, chủ màn cần kiểm lại với bộ token mới.
 
-| Thành phần | Quy tắc và biến thể cần có |
-| --- | --- |
-| Màu | Resource theo vai trò `primary`, `onPrimary`, `background`, `surface`, `onSurface`, `outline`, `success`, `warning`, `error`; dùng `#176B61` làm primary sáng hiện tại. Định nghĩa màu ở `values` và `values-night`, kiểm tương phản chữ, viền và trạng thái trong cả hai chế độ trước khi chốt mã hex còn lại. |
-| Chữ | Ưu tiên font hệ thống sans-serif trên Android cho body, nhãn và thao tác; tiêu đề phân cấp theo `sp`, không khóa chiều cao hàng chữ. VI/EN dùng cùng cấp chữ, tự xuống dòng ở cỡ chữ lớn. |
-| Khoảng cách | Dùng bội số 4dp; 8dp cho khoảng gần, 16dp trong nhóm, 24dp giữa các nhóm. Mép màn tối thiểu 16dp; chiều cao vùng chạm tối thiểu 48dp. |
-| Thanh tiêu đề | Một tiêu đề màn và vùng Back hệ thống; không dùng thanh trang trí tối chỉ ở một màn. Giữ trạng thái cuộn và bộ lọc khi quay lại. |
-| Thẻ tổng quan/thẻ nội dung | Surface + chữ onSurface; 8dp, viền nhẹ hoặc độ nổi nhất quán. Thẻ tổng quan chỉ tóm tắt, thẻ nội dung chứa hành động và trạng thái; không dùng màu làm nguồn thông tin duy nhất. |
-| Nút | Primary cho hành động chính của mỗi nhóm; secondary cho hành động phụ; text/ghost cho mở rộng chi tiết; destructive chỉ cho thao tác xóa/ngắt kết nối. Có trạng thái enabled, pressed, focused, disabled, loading. |
-| Bộ lọc | Nhãn rõ, trạng thái selected có cả nền/viền và mô tả truy cập; giữ lựa chọn sau tái tạo Activity; cuộn ngang hoặc xuống dòng trên màn hẹp. |
-| Nhãn trạng thái | Kèm chữ cụ thể: Đã kết nối, Cần kết nối lại, Chưa xác minh, Thiếu quyền, Ngoại tuyến. Màu chỉ bổ trợ, không gộp `chưa xác minh` thành `đã cấp quyền`. |
+## Quy tắc bàn giao giữa các màn
 
-## Trạng thái và hành vi
+- VI/EN nằm trong resource; chữ tự xuống dòng, không khóa chiều cao chứa nội dung. Vùng chạm tối thiểu 48dp. Màu trạng thái luôn có chữ hoặc biểu tượng đi kèm.
+- Back hệ thống, Back trên thanh tiêu đề, system bars và bàn phím dùng hành vi Android. Với caption chưa lưu, phải có lựa chọn giữ/lưu hoặc bỏ rõ ràng trước khi rời/đổi kênh; không mất bản nháp do xoay màn hình.
+- Tải/lỗi/offline/thiếu quyền được phân biệt. Giữ cache và thời điểm nếu có; dữ liệu chưa có không được hiện thành 0. OAuth và gửi bài phải xuất phát từ thao tác chủ động.
+- Brief và version giữ đúng định danh khi mở lại. Kết quả AI được gắn kênh/revision; bản nháp mới cần duyệt lại. Lịch sử và lần gửi phải ghi đúng kênh, phiên bản, trạng thái, không gắn kết quả v1 vào v2.
+- CTA có thể đặt cuối màn khi đủ chỗ; màn hẹp, chữ lớn hoặc mở IME phải cuộn tới được. Không dùng footer để che nút hay trường nhập.
+- Không coi fixture, ảnh prototype hoặc trạng thái kết nối là bằng chứng quyền/API production. Tình trạng giả lập phải được ghi rõ trong evidence.
 
-- **Tải:** chỉ báo tiến trình, không thay danh sách cũ bằng trạng thái rỗng trước khi đọc xong. Khóa đúng hành động đang chạy, tránh lặp yêu cầu.
-- **Rỗng:** thông báo vì sao chưa có dữ liệu và hành động tiếp theo nếu có; phân biệt chưa có cache khi offline.
-- **Lỗi:** giữ dữ liệu đã biết nếu an toàn, cho **Thử lại** sau lỗi đọc; không dùng Thử lại để tự kích hoạt kết nối OAuth.
-- **Offline:** hiển thị dữ liệu cache cùng nhãn thời điểm nếu có, nói rõ thao tác cần mạng. Đọc lại khi trở về màn hoặc người dùng bấm Thử lại.
-- **Thiếu quyền/hết hạn:** nêu kênh và thao tác bị ảnh hưởng, đường vào kết nối lại; không suy luận quyền thật từ sự hiện diện của tài khoản.
-- Dùng chuỗi trong `values/strings.xml` và `values-en/strings.xml`; kiểm màn 360dp, font scale ít nhất 1.3, TalkBack label và thứ tự focus. Kiểm light/dark trước khi áp dụng rộng.
+## Kiểm chứng và phần còn mở
 
-## Phạm vi và điểm cần chốt
+Tôi chạy #129 nguyên trạng trên API36: EditorPreviewInstrumentedTest, BriefFormInstrumentedTest, AgentRunLifecycleDeviceTest và EditorPersistenceInstrumentedTest đạt **21/21**. Build, unit test, lint và APK test build đạt. Lượt đầu chịu ảnh hưởng hai fixture SP-039 chưa khởi tạo xong trên emulator của tôi; đã dọn đúng hai fixture rồi chạy lại mã PR nguyên trạng đạt. [Bằng chứng sáu màn và các giới hạn của tác giả](https://github.com/nigPeter2503/Social_Pilot/blob/cc6dc7d4cca76eebcc23c25b2bb5b6b95423cac2/docs/evidence/sp-068-redesign-2026-12-02/README.md) ghi thêm màn hẹp, chữ 200%, sáng/tối và Gboard. OAuth/Meta/AI thật và lời đọc TalkBack chưa được nghiệm thu từ các fixture này.
 
-Màn đối chiếu đầu tiên là **Kênh của tôi** trên PR #97. Tôi đề xuất màn thứ hai là **form brief SP-035**, vì có nút, trạng thái lưu/lỗi và nhập liệu; chỉ áp dụng sau khi SP-069 có resource/style ổn định và PR #82 được tích hợp. SP-069 do Minh triển khai shared components; mỗi owner áp dụng vào màn mình trong PR riêng để tránh đụng XML đồng thời.
+Để đóng SP-068/SP-069, cần nhóm ghi xác nhận hướng cuối và phạm vi áp dụng ngoài sáu màn ở #110/#111, cùng kết quả review/merge #129. Các màn Kênh của tôi, dashboard, history/restore, URL/RSS và AI edit có PR riêng; chưa được ghi là đã đồng bộ toàn bộ chỉ vì sáu màn đã có bản mới. Chủ màn cập nhật sau khi shared styles được merge, tránh nhiều nhánh sửa cùng resource đồng thời.
 
-Chưa có phản hồi A/B/C của các thành viên trong issue tại lúc viết. Cần xác nhận (1) B hay phương án khác, (2) xanh SocialPilot hay xanh lam bản thử, (3) 8dp/6dp, (4) màn áp dụng thứ hai, (5) mức hỗ trợ dark mode trước bàn giao. Nếu ý kiến chưa thống nhất hết ngày 30/11, ghi rõ người cần quyết định và mốc mới trong issue; không đánh dấu SP-068 hoàn tất chỉ vì có tài liệu này.
+Tham chiếu lịch sử: [đề xuất B của tôi](https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7271611679), [bản thử TypeGallery](https://github.com/nigPeter2503/Social_Pilot/pull/97). Không coi phương án xanh `#176B61` và bo 8dp/6dp của đề xuất đó là bộ token đang chạy trên main.
