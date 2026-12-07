@@ -5,38 +5,35 @@
   <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
       android:layout_weight="1" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="@dimen/sp_page_gutter">
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:orientation="vertical" android:background="@drawable/sp_card" android:padding="12dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_brief_subject" android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
-        <TextView android:id="@+id/agentBrief" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" android:textAppearance="@style/TextAppearance.SocialPilot.Section"
-            android:accessibilityHeading="true" />
-      </LinearLayout>
+        android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
+        android:paddingVertical="20dp">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/sp_agent_title" android:textAppearance="@style/TextAppearance.SocialPilot.Title"
+          android:accessibilityHeading="true" />
+      <TextView android:id="@+id/agentBrief" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="8dp" android:textAppearance="@style/TextAppearance.SocialPilot.Lead" />
       <TextView android:id="@+id/agentStatus" android:layout_width="match_parent"
-          android:layout_height="wrap_content" android:layout_marginTop="12dp"
-          android:textAppearance="@style/TextAppearance.SocialPilot.Support"
+          android:layout_height="wrap_content" android:layout_marginTop="16dp"
+          android:background="@drawable/sp_inset" android:padding="12dp"
+          android:drawableStart="@drawable/sp_spark" android:drawablePadding="8dp"
+          android:drawableTint="@color/sp_accent" android:textAppearance="@style/TextAppearance.SocialPilot.Support"
           android:accessibilityLiveRegion="polite" />
-      <TextView android:id="@+id/agentHandoffStatus" android:layout_width="match_parent"
-          android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/sp_error"
-          android:accessibilityLiveRegion="polite" android:visibility="gone" />
       <TextView android:id="@+id/agentEmpty" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone"
           android:text="@string/agent_no_active_channels" />
       <LinearLayout android:id="@+id/agentBranches" android:layout_width="match_parent"
-          android:layout_height="wrap_content" android:orientation="vertical"
-          android:layout_marginTop="12dp" />
+          android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp" />
     </LinearLayout>
   </ScrollView>
   <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="12dp" android:background="@color/sp_surface">
+      android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
+      android:paddingTop="10dp" android:paddingBottom="4dp">
     <com.google.android.material.button.MaterialButton android:id="@+id/agentStart"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/agent_start" />
     <com.google.android.material.button.MaterialButton android:id="@+id/agentBack"
         style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:text="@string/sp_back" android:visibility="gone" />
+        android:layout_height="wrap_content" android:text="@string/sp_agent_drafts" />
   </LinearLayout>
 </LinearLayout>
