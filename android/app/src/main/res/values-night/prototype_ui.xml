@@ -1,0 +1,18 @@
+<resources>
+  <color name="sp_paper">#191816</color>
+  <color name="sp_surface">#23211E</color>
+  <color name="sp_ink">#F8F4ED</color>
+  <color name="sp_muted">#CDC3B7</color>
+  <color name="sp_border">#4F4A42</color>
+  <color name="sp_inset_surface">#322E28</color>
+  <color name="sp_accent">#FFA487</color>
+  <color name="sp_on_accent">#3F160B</color>
+  <color name="sp_success">#A3D8B5</color>
+  <color name="sp_success_surface">#22372B</color>
+  <color name="sp_warning">#FFD28B</color>
+  <color name="sp_warning_surface">#3B2D19</color>
+  <color name="sp_error">#FFB6A4</color>
+  <color name="sp_error_surface">#442823</color>
+  <color name="sp_link">#A8C9FF</color>
+  <bool name="sp_light_bars">false</bool>
+</resources>

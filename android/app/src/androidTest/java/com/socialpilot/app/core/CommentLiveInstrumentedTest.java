@@ -44,7 +44,7 @@ public final class CommentLiveInstrumentedTest {
         assertTrue("Normal production Application required", context.getApplicationContext() instanceof SocialPilotApplication);
         AppContainer app = ((SocialPilotApplication) context.getApplicationContext()).container();
         assertEquals("socialpilot.db", new File(app.database.getOpenHelper().getWritableDatabase().getPath()).getName());
-        assertEquals(5, app.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(6, app.database.getOpenHelper().getWritableDatabase().getVersion());
         // Instrumentation starts a fresh process without the screen's normal restore step.
         app.channels.restore();
         String phase = args.getString("phase", "inventory");

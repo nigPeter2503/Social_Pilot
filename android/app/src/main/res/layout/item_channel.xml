@@ -1,0 +1,40 @@
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/channel_ui_space_small"
+    app:cardBackgroundColor="@color/channel_ui_surface" app:cardCornerRadius="@dimen/channel_ui_corner_panel"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/channel_ui_border" app:strokeWidth="1dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/channel_account" style="@style/Widget.Channels.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/channel_name" style="@style/Widget.Channels.SectionTitle"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/channel_ui_space_tight" />
+    <TextView android:id="@+id/channel_account_id" style="@style/Widget.Channels.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/channel_status" style="@style/Widget.Channels.Caption"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/channel_ui_space_small"
+        android:background="@drawable/channel_ui_status_surface"
+        android:paddingStart="@dimen/channel_ui_space_small" android:paddingEnd="@dimen/channel_ui_space_small"
+        android:paddingTop="@dimen/channel_ui_space_tight" android:paddingBottom="@dimen/channel_ui_space_tight" />
+    <TextView android:id="@+id/channel_cached_notice" style="@style/Widget.Channels.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/channel_ui_space_tight"
+        android:text="@string/channels_cached_notice" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/channel_open_connection"
+        style="@style/Widget.Channels.Button"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/channel_ui_space_small" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/channel_toggle_capabilities"
+        style="@style/Widget.Channels.Button.Ghost"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/channels_show_permissions" />
+    <LinearLayout android:id="@+id/channel_capabilities"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:visibility="gone" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,83 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+  <TextView android:id="@+id/channels_title" style="@style/Widget.Channels.ScreenTitle"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:minHeight="56dp" android:gravity="center_vertical"
+      android:background="@color/channel_ui_canvas"
+      android:paddingStart="@dimen/channel_ui_space_group" android:paddingEnd="@dimen/channel_ui_space_group"
+      android:paddingTop="@dimen/channel_ui_space_small" android:paddingBottom="@dimen/channel_ui_space_small"
+      android:text="@string/my_channels" />
+  <View android:layout_width="match_parent" android:layout_height="1dp"
+      android:background="@color/channel_ui_border" android:importantForAccessibility="no" />
+
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:background="@color/channel_ui_canvas" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/channel_ui_space_group">
+      <TextView style="@style/Widget.Channels.SectionTitle"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:text="@string/channels_overview" />
+      <LinearLayout android:id="@+id/channels_summary_panel"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_small" android:orientation="vertical"
+          android:background="@drawable/channel_ui_summary_surface" android:padding="@dimen/channel_ui_space_group"
+          android:visibility="gone">
+        <TextView android:id="@+id/channels_summary_total" style="@style/Widget.Channels.SummaryTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/channels_summary_status" style="@style/Widget.Channels.Body"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/channel_ui_space_tight" android:textColor="@color/channel_ui_muted" />
+      </LinearLayout>
+      <ProgressBar android:id="@+id/channels_progress"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_small" android:visibility="gone"
+          android:indeterminateTint="@color/channel_ui_accent" />
+      <TextView android:id="@+id/channels_message" style="@style/Widget.Channels.Body"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" android:layout_marginTop="@dimen/channel_ui_space_small" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/channels_retry"
+          style="@style/Widget.Channels.Button.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_small" android:text="@string/channels_retry"
+          android:visibility="gone" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/channels_connect_facebook"
+          style="@style/Widget.Channels.Button"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_small"
+          android:visibility="gone" android:text="@string/channels_open_facebook" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/channels_connect_instagram"
+          style="@style/Widget.Channels.Button"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_small"
+          android:visibility="gone" android:text="@string/channels_open_instagram" />
+      <com.google.android.material.chip.ChipGroup android:id="@+id/channels_filters"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_group" android:visibility="gone"
+          app:chipSpacingHorizontal="@dimen/channel_ui_space_tight" app:chipSpacingVertical="0dp"
+          app:singleSelection="true" app:selectionRequired="true" app:checkedChip="@id/channels_filter_all">
+        <com.google.android.material.chip.Chip android:id="@+id/channels_filter_all"
+            style="@style/Widget.Channels.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_filter_all" />
+        <com.google.android.material.chip.Chip android:id="@+id/channels_filter_facebook"
+            style="@style/Widget.Channels.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_filter_facebook" />
+        <com.google.android.material.chip.Chip android:id="@+id/channels_filter_instagram"
+            style="@style/Widget.Channels.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/channels_filter_instagram" />
+      </com.google.android.material.chip.ChipGroup>
+      <TextView android:id="@+id/channels_filter_empty" style="@style/Widget.Channels.Body"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/channel_ui_space_small"
+          android:accessibilityLiveRegion="polite" android:text="@string/channels_filter_empty"
+          android:visibility="gone" />
+      <LinearLayout android:id="@+id/channels_list"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" />
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

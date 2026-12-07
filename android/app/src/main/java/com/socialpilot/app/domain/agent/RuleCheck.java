@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -36,6 +37,13 @@ public final class RuleCheck {
         this.modelIssues = Collections.unmodifiableList(modelIssues);
         this.localIssues = Collections.unmodifiableList(localIssues);
         this.unknownLinks = Collections.unmodifiableList(unknownLinks);
+    }
+
+    /** Restores the original decision without rerunning rules against potentially changed sources. */
+    public static RuleCheck fromCheckpoint(Verdict verdict, List<String> modelIssues,
+                                           List<LocalIssue> localIssues, List<String> unknownLinks) {
+        return new RuleCheck(Objects.requireNonNull(verdict), new ArrayList<>(modelIssues),
+                new ArrayList<>(localIssues), new ArrayList<>(unknownLinks));
     }
 
     /** True when nothing needs attention beyond the always-present unverified-limit note. */
