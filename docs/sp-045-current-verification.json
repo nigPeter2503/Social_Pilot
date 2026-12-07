@@ -1,35 +1,32 @@
 {
   "ticket": "SP-045",
-  "assessmentDate": "2026-12-01",
+  "assessmentDate": "2026-12-07",
   "timezone": "Asia/Saigon",
-  "codeRevision": "438fa9b106bde7d9132917bf7ab4c13eec4c9993",
+  "codeRevision": "f6abcf6fd197e9e33ca12e05cc04c5482f80c07e",
   "codeState": "SOURCE_COMMITTED",
-  "candidateAncestor": "a56ea013c36ff3ccbd2ba03ac40672df20e3582f",
-  "reusedRuntime": "23cf3c68bc86d5c3bf6520c9d17d47680faabb73",
-  "baseRevision": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
+  "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "branch": "feat/sp-045-production-snapshots",
   "source": "MO_PHONG/FAKE",
-  "appDatabaseVersion": 5,
+  "appDatabaseVersion": 6,
   "schemaRegistered": false,
   "productionRoom": "SNAPSHOT_NOT_REGISTERED",
   "productionLive": "NOT_RUN",
+  "androidGates": "PASS",
   "jvm": {
-    "errors": 0,
-    "skipped": 0,
+    "tests": 755,
+    "suites": 50,
     "failures": 0,
-    "tests": 732,
-    "suites": 48
+    "errors": 0,
+    "skipped": 0
   },
   "lint": {
     "errors": 0,
-    "warnings": 9
+    "warnings": 73
   },
-  "androidGates": "PASS",
   "candidateRoom": {
     "database": "SnapshotCandidateDatabase",
-    "version": 6,
-    "productionExports1Through5Unchanged": true,
-    "proposedMigration": "5->6",
+    "version": 7,
+    "proposedMigration": "6->7",
     "slotAssigned": false,
     "productionMigration": false,
     "rootsChecked": [
@@ -37,55 +34,70 @@
       2,
       3,
       4,
-      5
-    ]
+      5,
+      6
+    ],
+    "productionExports1Through6Unchanged": true,
+    "productionRootEntitiesRetainedExactly": 14,
+    "publishQueuePreserved": true,
+    "rollbackToProductionV6": true
   },
-  "postOwnership": {
-    "reconnectRequiresFreshOwnershipGet": true,
-    "rootMissingBlockerRemoved": true,
-    "sameDatabaseTransaction": true,
-    "hardcodedInstallIds": false,
-    "repository": "SP-041 PublishedPostRepository / CommentRoomStore"
-  },
-  "api23And36": "PASS_TARGETED_70_INVOCATIONS_PER_API",
-  "fullDeviceSuite": "NOT_RUN_THIS_SESSION",
-  "validators": {
-    "instagram": "PASS",
-    "analytics": "75/75 PASS",
-    "draft": "PASS"
-  },
-  "evidence": "sp-045-production-continuation-2026-12-01.md",
-  "previousEvidence": "evidence/sp-045/current-verification-2026-11-30.json",
-  "realHours": "—",
   "deviceVerification": {
-    "productionSnapshotLive": "NOT_RUN",
-    "provider": "MO_PHONG/FAKE",
-    "api36": {
-      "serial": "emulator-5592",
-      "offlineProcessPhasesPassed": 2,
-      "acceptancePassed": 68,
-      "acceptanceFailed": 0,
-      "acceptanceSkipped": 0
-    },
     "api23": {
       "serial": "emulator-5590",
-      "offlineProcessPhasesPassed": 2,
-      "acceptancePassed": 68,
+      "provider": "MO_PHONG/FAKE",
+      "acceptancePassed": 80,
       "acceptanceFailed": 0,
-      "acceptanceSkipped": 0
+      "acceptanceSkipped": 0,
+      "offlineProcessPhasesPassed": 2,
+      "runs": [
+        75,
+        5,
+        1,
+        1
+      ],
+      "log": "evidence/sp-045/continuation-2026-12-07/api23.txt",
+      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api23-query-plans.txt"
     },
-    "candidateRoomTestsPerApi": 18,
-    "bindingTestsPerApi": 7,
-    "productionSnapshotBuilder": "NOT_REGISTERED",
-    "productionBuilderMigrationTestsPerApi": 36,
-    "roomWorkerTestsPerApi": 2,
-    "api37LiveInstall": "UNTOUCHED",
-    "workManagerTestsPerApi": 5
+    "api36": {
+      "serial": "emulator-5592",
+      "provider": "MO_PHONG/FAKE",
+      "acceptancePassed": 80,
+      "acceptanceFailed": 0,
+      "acceptanceSkipped": 0,
+      "offlineProcessPhasesPassed": 2,
+      "runs": [
+        75,
+        5,
+        1,
+        1
+      ],
+      "log": "evidence/sp-045/continuation-2026-12-07/api36.txt",
+      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api36-query-plans.txt"
+    }
   },
-  "evidenceFiles": [
-    "evidence/sp-045/continuation-2026-12-01-build.txt",
-    "evidence/sp-045/continuation-2026-12-01-api23.txt",
-    "evidence/sp-045/continuation-2026-12-01-api36.txt"
-  ],
-  "validationBasis": "Source committed after verification; reviewed tree preserved exactly through main ancestry integration. Evidence results retain capture-time provenance."
+  "validators": {
+    "analytics": "75/75 PASS",
+    "instagram": "PASS MO_PHONG",
+    "instagramSanitizedResponses": "PASS OFFLINE_REPLAY_ONLY",
+    "draft": "PASS MO_PHONG"
+  },
+  "bridge": {
+    "frozenQueryScopesJobsDefinitions": true,
+    "coordinatorSharedStore": true,
+    "subjectAttemptsIncludeExecutionsAfterRequestedEnd": true,
+    "historicalReadBoundsUnchanged": true,
+    "businessPeriodsIndependentFromHistoryBounds": true,
+    "retainedGood": true,
+    "roomReopen": true,
+    "wholeQueryProjectionCommit": false,
+    "productionWiring": false
+  },
+  "combinedSnapshotProjection": "NOT_RUN: #127 dependency and schema slot; separate unpublished collector patch supplied",
+  "defaultCollector": "DEPENDENCIES_UNAVAILABLE",
+  "postWireBinding": "CLOSED_PENDING_EXACT_GRANTS",
+  "fullDeviceSuite": "NOT_RUN_THIS_SESSION",
+  "evidence": "sp-045-production-continuation-2026-12-07.md",
+  "sourceManifest": "sp-045-file-manifest.json",
+  "historicalVerification": "evidence/sp-045/continuation-2026-12-07/historical-2026-12-01-sp-045-current-verification.json"
 }

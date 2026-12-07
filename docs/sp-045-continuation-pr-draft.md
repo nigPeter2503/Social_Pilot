@@ -1,3 +1,53 @@
+# SP-045 · Bản nháp cập nhật PR #119 · 07/12/2026
+
+CHƯA GỬI. Head local sẽ bao gồm commit tài liệu sau source đã kiểm f6abcf6fd197e9e33ca12e05cc04c5482f80c07e.
+
+## PR body đề xuất
+
+Refs #47. Candidate Snapshot đã đồng bộ main b5dc95fee71c52e07222c64a8a8c05cc401e19b1,
+bảo toàn production AppDatabase v6, migrations 1→2→3→4→5→6, editor/comment/Channel/publish queue.
+Slot5→6 thuộc SP-026/#126. Proposal6→7 nằm trong test-only candidate, chưa có ACK và không đăng ký production.
+
+Candidate7 giữ nguyên đủ14 entity root v6 +4 bảng Snapshot. Migration từ từng root1–6, rollback và queue
+readback được kiểm mới. FrozenMetricCollection nhận exact query/scopes/jobs/definitions/namespace, gọi
+coordinator/store chung; giữ collection identity, retained-good và references attempt của từng subject,
+kể cả execution sau requestedEnd. Kỳ nghiệp vụ không bị đổi thành khoảng đọc query; query commit UUID
+vẫn là trách nhiệm SP-046. Có proposal/collector patch riêng cho #127, không chép #127 vào PR này.
+
+Source đã kiểm: f6abcf6fd197e9e33ca12e05cc04c5482f80c07e. Build app/test APK PASS;
+JVM 755/755,50 suites,0fail/error/skip; lint 0 lỗi/73 cảnh báo. API23/API36 mỗi API 80/80 ca + 2/2 pha
+offline/force-stop PASS. Analytics75/75, Instagram mock/sanitized và Draft validators PASS.
+Provider FAKE/MO_PHONG; 0 Meta requests. Full UI/combined projection/production Snapshot/live T1/T2 NOT_RUN.
+
+Gate: Đạt pin base/owner/version/tables/order (combined hay sequential); sau đó Nghị đăng ký production
+và kiểm all upgrades/readback. #127 cần rebase v6, durable frozen planner, exact attempt refs trong query
+commit transaction và hooks/retention. Minh pin grant/target/revision/API version; live cần ủy quyền thử riêng.
+Default collector/subscription giữ DEPENDENCIES_UNAVAILABLE; không dùng candidate để đóng #47.
+
+Evidence: docs/sp-045-production-continuation-2026-12-07.md; docs/sp-045-current-verification.json;
+docs/sp-045-file-manifest.json; docs/handoffs/sp-045-analytics-input.md#continuation-2026-12-07.
+CI4/4 trên head remote cũ bfa61be không là CI của head local mới. Cần hai human approvals cho cây công bố.
+
+## Nhờ Đạt chốt ACK schema (bản nháp, chưa gửi)
+
+@dat532006: Nhờ Đạt xác nhận slot Snapshot/projection trên base **b5dc95fee71c52e07222c64a8a8c05cc401e19b1**,
+production **v6**, slot 5→6 đã thuộc SP-026/#126. Đề xuất một lượt **6→7** do Nghị triển khai, phạm vi4 bảng
+Snapshot + analytics_projection_commits của #127 trên cùng AppDatabase; hoặc Đạt pin hai lượt nối tiếp
+và owner từng lượt. Nhờ ghi rõ base SHA, owner, source→target, bảng/FK/index, thứ tự tích hợp #119/#127,
+retention/cleanup và reviewer. Candidate7 hiện chỉ có Snapshot +14 roots v6; chưa phải combined/production.
+Nếu base/slot đã đổi, nhờ ghi SHA/version mới. Xác nhận phía brief/editor của Thiện không được coi là ACK slot.
+
+## Nhờ Đạt/Thiện review sau công bố (bản nháp, chưa gửi)
+
+@dat532006 @PhuocThien06: Nhờ review cây mới dựa main v6 và source **f6abcf6**:
+upgrade1–6→candidate 7, queue/editor preservation, rollback, ownership/reconnect/revision/namespace,
+Worker replay/deadline/cancel và bridge retained-good/subject-attempt. Hai API đều80+2 PASS, HTTP FAKE;
+production Snapshot và T1/T2 chưa chạy. Nhờ Thiện đối chiếu consumer handoff, Đạt chốt slot/base/order.
+Patch collector #127 là proposal riêng chưa compile/runtime; cần review exact references/retention/hooks
+khi ghép schema chung. Chưa xin đóng issue/nghiệm thu production chỉ dựa candidate.
+
+---
+
 # Draft PR · SP-045
 
 ## Bản soạn hiện hành · 01/12/2026

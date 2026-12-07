@@ -1,3 +1,23 @@
+# SP-045 continuation · 07/12/2026
+
+- [x] Baseline clean bfa61be; fetch main b5dc95f; read contracts/handoff and current PR comments. Thiện confirms v6 roots; no Snapshot slot ACK.
+- [x] Merge main locally; retain production v6 and exports 1–6.
+- [x] Candidate full v6 roots + PROPOSED 6→7; upgrades 1–6, queue/editor preservation and rollback.
+- [x] Exact frozen-job bridge on shared coordinator; retain per-subject history/attempts; separate projection UUID/dependency #127.
+- [x] Build/JVM/lint/AndroidTest APK, inspected validators and isolated API23/36 regression/offline restart.
+- [x] Evidence/source hashes/live NOT_RUN, SP-046 handoff, local plans and unpublished PR/ACK drafts.
+
+Production registration waits for Đạt to pin base/owner/source→target/tables/order. Collector/live T1/T2 remain gated.
+
+Source checked/committed **f6abcf6**: JVM 755/755, lint 0 lỗi/73 cảnh báo, API23/36 each80+2 PASS (FAKE).
+[Evidence](docs/sp-045-production-continuation-2026-12-07.md), [integration dependency/patch](docs/sp-045-sp-046-integration-proposal-2026-12-07.md), [unpublished drafts](docs/sp-045-continuation-pr-draft.md).
+
+- [ ] Đạt ACK schema slot/base/owner/tables/order; register production and verify combined persistence.
+- [ ] #127 rebasev6 + durable planner/exact references/hooks/retention and whole-query restart acceptance.
+- [ ] Minh verifies grants and separate live scope/request budget authorization, then real T1/T2/readback.
+
+---
+
 # SP-045 production continuation
 
 ## Continuation 01/12/2026

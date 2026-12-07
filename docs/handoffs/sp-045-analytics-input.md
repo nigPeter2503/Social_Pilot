@@ -1,5 +1,37 @@
 # SP-045 — Đầu vào analytics cho SP-046 và SP-047
 
+
+<a id="continuation-2026-12-07"></a>
+
+## Hiện hành · 07/12/2026 · root v6 / candidate 7
+
+Source **f6abcf6fd197e9e33ca12e05cc04c5482f80c07e**, main **b5dc95fee71c52e07222c64a8a8c05cc401e19b1**.
+Production AppDatabase v6/exports 1–6 giữ nguyên main;5→6 thuộc SP-026/#126. Candidate7 = đủ14 root entityv6
+(kể cả publish jobs/request keys) +4 Snapshot tables; PROPOSED_6_7 chỉ ở androidTest. Chưa có ACK Snapshot.
+[Evidence](../sp-045-production-continuation-2026-12-07.md) · [Proposal/hook matrix](../sp-045-sp-046-integration-proposal-2026-12-07.md).
+
+**Đầu vào SP-046:** FrozenMetricCollection.Request(query,namespace,jobs,definitions) là frozen job plan;
+cấp/persist collectionId trước retry. Gọi bridge dùng coordinator/store chung; không tạo HTTP collector/DB khác.
+Collected trả job results + scoped History/last-good + SubjectAttempts(scope,key,attempts) với references
+đủ subject/collection/attempt. Fresh execution sau requestedEnd vẫn có receipt riêng; history giữ khoảng
+đọc đóng cho delta, kỳ nghiệp vụ vẫn [start,end) theo request của provider. Không đổi0/null/time/provenance.
+
+**Ba định danh:** collectionId = đợt thu; attemptId +subject key = execution; UUID projection của #127 =
+commit toàn frozen query/namespace/scopes/references. Không thay UUID toàn query bằng timestamp/hash hoặc
+attempt của một subject. #127 materialize trên cùng Room transaction, re-read exact retained samples và
+attempt refs; current mapper còn lọc attempts theo lịch sử nên cần extension cho receipt sau requestedEnd.
+Durable frozen planner/ref-retention/background/metadata/cleanup hooks là dependency cần tích hợp riêng.
+[Patch collector riêng](../integration-candidates/sp-045-sp-046-collector.patch) apply-check PASS, compile/runtime NOT_RUN;
+không áp patch hay sửa checkout SP-046 ở lượt này. Combined schema/projection/restart tests NOT_RUN.
+
+**Kiểm mới:** JVM 755/755; lint 0 lỗi/73 cảnh báo; mỗi API23/36 **80+2 PASS**, candidate fresh/1–6 upgrades,
+queue/ownership/Worker/bridge/reopen/plan indexes. Provider FAKE/MO_PHONG, kể cả test namespace API_THAT.
+Production Snapshot chưa đăng ký; collector mặc định/subscription unavailable; T1/T2 NOT_RUN,0 Meta requests.
+PublishedPost đã có trên production v6, vẫn import/revalidate đúng install/revision. Follower không chờ POST;
+READ_COMMENTS không cấp quyền metric. Đạt chốt slot; Minh pin grant/target/version và cần live authorization riêng.
+
+Các mục01/12,30/11 phía dưới là lịch sử theo SHA/ngày, không phải kết quả cây hiện hành.
+
 <a id="continuation-2026-12-01"></a>
 
 ## Hiện hành · 01/12/2026 · main v5
