@@ -1,4 +1,20 @@
-<resources><style name="Theme.SocialPilot" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-  <item name="colorPrimary">#176B61</item><item name="colorPrimaryVariant">#104D46</item>
-  <item name="colorSecondary">#176B61</item>
-</style></resources>
+<resources>
+  <style name="Theme.SocialPilot" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <item name="colorPrimary">@color/sp_accent</item>
+    <item name="colorPrimaryVariant">@color/sp_brand_pressed</item>
+    <item name="colorOnPrimary">@color/sp_on_accent</item>
+    <item name="colorSecondary">@color/sp_accent</item>
+    <item name="colorOnSecondary">@color/sp_on_accent</item>
+    <item name="colorSurface">@color/sp_surface</item>
+    <item name="colorOnSurface">@color/sp_ink</item>
+    <item name="android:colorBackground">@color/sp_paper</item>
+    <item name="android:windowBackground">@color/sp_paper</item>
+    <item name="android:statusBarColor">@color/sp_paper</item>
+    <item name="android:navigationBarColor">@android:color/black</item>
+    <item name="android:windowLightStatusBar">@bool/sp_light_bars</item>
+    <item name="android:textColorPrimary">@color/sp_ink</item>
+    <item name="android:textColorSecondary">@color/sp_muted</item>
+    <item name="materialButtonStyle">@style/Widget.SocialPilot.Button</item>
+    <item name="textInputStyle">@style/Widget.SocialPilot.Field</item>
+  </style>
+</resources>

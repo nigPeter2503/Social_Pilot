@@ -20,13 +20,22 @@ import com.socialpilot.app.data.ai.image.OpenAiImageProvider;
 import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
+import com.socialpilot.app.data.remote.social.ChannelCommentAccess;
+import com.socialpilot.app.data.repository.comment.CommentRepository;
+import com.socialpilot.app.data.security.KeystoreRecordCipher;
+import okhttp3.OkHttpClient;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.BriefRepository;
+import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
+import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
@@ -56,18 +65,25 @@ public final class AppContainer {
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
     public final FacebookOAuthCoordinator facebookOAuth;
+    public final ChannelDirectoryRepository channelDirectory;
     public final EncryptedOAuthStore oauthStore;
     public final InstagramPublishRepository instagram;
+    public final MetaPublishAdapter metaPublish;
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
     public final SecretStore socialSecrets;
     public final ChannelRepository channels;
+    public final ChannelCommentAccess commentAccess;
+    private final CommentRoomStore commentStore;
+    private final NetworkStatus commentNetwork;
+    public final PublishedPostRepository publishedPosts;
+    private CommentRepository comments;
     public final AiKeyRepository aiKeys;
     public final ModelRegistry modelRegistry;
     public final ModelSelectionStore modelSelections;
     /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
     public final AttemptLedger ledger;
     public final AiGateway ai;
-    /** Week-3 text pipeline (SP-031); every stage goes through {@link #ai}. */
+    /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
@@ -78,9 +94,7 @@ public final class AppContainer {
 
     public AppContainer(Context context, MetricCollectionCoordinator collector) {
         Context app = context.getApplicationContext();
-        database = Room.databaseBuilder(app, AppDatabase.class, "socialpilot.db")
-                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
-                        AppDatabase.MIGRATION_3_4).build();
+        database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
         briefs = new BriefRepository(database.briefs(), io);
         // Wire the production coordinator once the Channel and Snapshot Room ports are available.
@@ -96,6 +110,9 @@ public final class AppContainer {
         sampleResults.markInterruptedOnOpen();
         sampleResults.reconcileWorkOnOpen(WorkManager.getInstance(app));
         socialSecrets = new EncryptedSecretStore(app, SecretNamespace.SOCIAL_TOKEN);
+        commentNetwork = NetworkStatus.of(app);
+        commentStore = new CommentRoomStore(database);
+        publishedPosts = PublishedPostRepository.forProduction(commentStore.posts);
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
@@ -136,14 +153,36 @@ public final class AppContainer {
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }
+            CommentRepository repository = comments();
+            if (repository != null) {
+                try {
+                    CommentSyncWorker.afterInvalidation(app, repository, scope.channelId, scope.connectionRevision);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException("Comment cancellation interrupted", interrupted);
+                } catch (java.util.concurrent.ExecutionException failed) {
+                    throw new IllegalStateException("Comment cancellation failed", failed);
+                }
+            }
         });
+        commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
-                com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
+                CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
+        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
         instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
+    }
+
+    /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */
+    public synchronized CommentRepository comments() {
+        if (comments == null)
+            comments = commentAccess.repository(commentStore.comments, KeystoreRecordCipher.commentCursors(),
+                    commentNetwork::isOnline, io, java.util.concurrent.TimeUnit.MINUTES.toMillis(5));
+        return comments;
     }
 
     private static ModelRegistry loadRegistry(Context context) {

@@ -36,6 +36,13 @@ public final class PromptBuilder {
                 + "- one line per issue (none when PASS)\n";
     }
 
+    public static String imagePrompt(PipelineInput input, ChannelTarget target, String draft) {
+        return header(input, target)
+                + "Draft to illustrate:\n" + fence(draft)
+                + "Task: describe one image to accompany this draft. Include the subject, framing and mood. "
+                + "Do not include words in the image. Output only the image description.\n";
+    }
+
     private static String header(PipelineInput input, ChannelTarget target) {
         StringBuilder text = new StringBuilder();
         text.append("You are writing social media content for one channel.\n")

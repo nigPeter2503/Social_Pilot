@@ -3,6 +3,7 @@ package com.socialpilot.app.data.remote.instagram;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
+import java.io.File;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
@@ -10,6 +11,7 @@ import okhttp3.Call;
 import okhttp3.FormBody;
 import okhttp3.HttpUrl;
 import okhttp3.MediaType;
+import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -31,7 +33,8 @@ public final class InstagramGraphClient {
         this(new OkHttpClient());
     }
 
-    InstagramGraphClient(OkHttpClient client) {
+    /** For isolated HTTP fixtures. Production callers must supply the persisted grant check. */
+    public InstagramGraphClient(OkHttpClient client) {
         this(client, connection -> true);
     }
 
@@ -39,8 +42,8 @@ public final class InstagramGraphClient {
         this(new OkHttpClient(), grants);
     }
 
-    private InstagramGraphClient(OkHttpClient client, GrantCheck grants) {
-        this.grants = grants;
+    public InstagramGraphClient(OkHttpClient client, GrantCheck grants) {
+        this.grants = java.util.Objects.requireNonNull(grants);
         http = client.newBuilder()
                 .followRedirects(false)
                 .followSslRedirects(false)
@@ -69,11 +72,56 @@ public final class InstagramGraphClient {
     }
 
     public void validatePageConnection(OAuthExchangeResponse connection) throws IOException {
+        validateIdentity(connection, pageVersion(connection));
+    }
+
+    /** Returns the Page post ID rather than the distinct photo object ID. */
+    public String publishPagePhoto(OAuthExchangeResponse connection, File image, String mimeType,
+            String caption) throws IOException {
+        String version = pageVersion(connection);
+        if (image == null || !image.isFile() || image.length() == 0
+                || (!"image/jpeg".equals(mimeType) && !"image/png".equals(mimeType))) {
+            throw new IllegalArgumentException("A local JPEG or PNG is required");
+        }
+        RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM)
+                .addFormDataPart("caption", caption)
+                .addFormDataPart("published", "true")
+                .addFormDataPart("source", "image", RequestBody.create(image, MediaType.get(mimeType)))
+                .build();
+        JsonObject result = call(connection,
+                graphUrl(version, connection.externalAccountId).addPathSegment("photos").build(), body);
+        return pagePostId(connection, string(result, "post_id"));
+    }
+
+    public String pagePostPermalink(OAuthExchangeResponse connection, String postId) throws IOException {
+        String version = pageVersion(connection);
+        pagePostId(connection, postId);
+        JsonObject data = call(connection, graphUrl(version, postId)
+                .addQueryParameter("fields", "id,permalink_url").build(), null);
+        if (!postId.equals(string(data, "id"))) throw new IOException("Unexpected Graph Page post");
+        HttpUrl link = HttpUrl.parse(string(data, "permalink_url"));
+        if (link == null || !link.isHttps() || link.port() != 443
+                || (!"www.facebook.com".equals(link.host()) && !"facebook.com".equals(link.host()))
+                || !link.username().isEmpty() || !link.password().isEmpty()) {
+            throw new IOException("Unexpected Facebook permalink");
+        }
+        // Some Page links identify the post through query parameters.
+        return link.newBuilder().fragment(null).build().toString();
+    }
+
+    private static String pagePostId(OAuthExchangeResponse connection, String postId) throws IOException {
+        if (postId == null || !postId.matches("[0-9]{5,30}_[0-9]{5,30}")
+                || !postId.startsWith(connection.externalAccountId + "_")) {
+            throw new IOException("Missing or mismatched Graph Page post ID");
+        }
+        return postId;
+    }
+
+    private static String pageVersion(OAuthExchangeResponse connection) {
         if (!"FACEBOOK".equals(connection.provider) || !"PAGE".equals(connection.accountType)) {
             throw new IllegalArgumentException("Facebook Page credential required");
         }
-        validateIdentity(connection, connection.graphApiVersion == null
-                ? DEFAULT_PAGE_GRAPH_VERSION : connection.graphApiVersion);
+        return connection.graphApiVersion == null ? DEFAULT_PAGE_GRAPH_VERSION : connection.graphApiVersion;
     }
 
     private void validateIdentity(OAuthExchangeResponse connection, String version) throws IOException {
@@ -83,11 +131,27 @@ public final class InstagramGraphClient {
         if (!accountId.equals(id(data))) throw new IOException("Unexpected Graph account");
     }
 
+    /** Verify both returned IDs before importing an existing Page post or professional media. */
+    public void verifyPostOwner(OAuthExchangeResponse connection, String version, String postId) throws IOException {
+        String ownerField = "INSTAGRAM".equals(connection.provider) ? "owner" : "from";
+        HttpUrl target = graphUrl(version, postId).addQueryParameter("fields", "id," + ownerField + "{id}").build();
+        JsonObject payload = call(connection, target, null);
+        if (!matchesId(payload, postId) || !payload.has(ownerField) || !payload.get(ownerField).isJsonObject()
+                || !matchesId(payload.getAsJsonObject(ownerField), connection.externalAccountId))
+            throw new IOException("Post ownership not verified");
+    }
+
+    private static boolean matchesId(JsonObject object, String expected) {
+        return object.has("id") && object.get("id").isJsonPrimitive()
+                && object.getAsJsonPrimitive("id").isString() && expected.equals(object.get("id").getAsString());
+    }
+
     public String permalink(OAuthExchangeResponse connection, String mediaId) throws IOException {
         JsonObject data = call(connection,
                 url(connection, mediaId).addQueryParameter("fields", "id,permalink").build(), null);
-        if (!mediaId.equals(id(data)) || !data.has("permalink")) throw new IOException("Missing Instagram permalink");
-        HttpUrl link = HttpUrl.parse(data.get("permalink").getAsString());
+        String permalink = string(data, "permalink");
+        if (!mediaId.equals(id(data)) || permalink.isEmpty()) throw new IOException("Missing Instagram permalink");
+        HttpUrl link = HttpUrl.parse(permalink);
         if (link == null || !link.isHttps() || link.port() != 443
                 || (!"www.instagram.com".equals(link.host()) && !"instagram.com".equals(link.host()))
                 || !link.username().isEmpty() || !link.password().isEmpty()
@@ -156,9 +220,13 @@ public final class InstagramGraphClient {
     }
 
     private static String id(JsonObject data) throws IOException {
-        String id = data.has("id") && data.get("id").isJsonPrimitive() ? data.get("id").getAsString() : "";
+        String id = string(data, "id");
         if (!id.matches("[0-9]{5,30}")) throw new IOException("Missing Graph ID");
         return id;
+    }
+
+    private static String string(JsonObject data, String name) {
+        return data.has(name) && data.get(name).isJsonPrimitive() ? data.get(name).getAsString() : "";
     }
 
     public static final class AuthorizationExpired extends IOException {}

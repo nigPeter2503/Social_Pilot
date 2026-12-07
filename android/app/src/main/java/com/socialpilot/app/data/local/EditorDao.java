@@ -49,6 +49,10 @@ public abstract class EditorDao {
     @Query("SELECT COUNT(*) FROM version_approvals WHERE versionId = :versionId")
     public abstract int approvalCount(String versionId);
 
+    @Query("SELECT COUNT(*) FROM version_approvals a JOIN content_versions v ON a.versionId = v.versionId "
+            + "WHERE v.briefId = :briefId AND v.channelId = :channelId")
+    public abstract int approvalCountForChannel(String briefId, String channelId);
+
     /** Manual edits are tied to brief and current version, including offline drafts. */
     @Transaction
     public void saveVersion(ContentVersion version, String expectedCurrentVersionId,
