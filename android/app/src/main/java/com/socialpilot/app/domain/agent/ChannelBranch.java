@@ -9,18 +9,20 @@ import java.util.Objects;
 public final class ChannelBranch {
     public enum Status {
         RUNNING,
-        /** Outline, draft and rule check completed. Not the full F2 chain: image/package are week 4. */
+        /** Outline, draft and rule check completed in a text-only pipeline. */
         TEXT_READY,
         /** A stage failed or was rejected; {@link #failedStage} names it. Earlier results are kept. */
         FAILED,
         CANCELLED,
         /** Restored from a checkpoint after process death; waits for an explicit user retry. */
-        INTERRUPTED
+        INTERRUPTED,
+        /** All six stages finished and the channel has an editor handoff. */
+        COMPLETE
     }
 
     public final ChannelTarget target;
     public final Status status;
-    /** All six stages in order; week-4 stages are NOT_IMPLEMENTED. */
+    /** All six stages in order. Text-only sessions leave the last three unimplemented. */
     public final List<StageResult> stages;
     public final PipelineStage failedStage;
     /** Set once the rule-check stage completed. */
@@ -37,8 +39,14 @@ public final class ChannelBranch {
     }
 
     public static ChannelBranch initial(ChannelTarget target) {
+        return initial(target, false);
+    }
+
+    public static ChannelBranch initial(ChannelTarget target, boolean includeImages) {
         List<StageResult> stages = new ArrayList<>();
-        for (PipelineStage stage : PipelineStage.values()) stages.add(StageResult.initial(stage));
+        for (PipelineStage stage : PipelineStage.values()) {
+            stages.add(StageResult.initial(stage, includeImages || stage.textStage));
+        }
         return new ChannelBranch(target, Status.RUNNING, stages, null, null);
     }
 
@@ -61,18 +69,21 @@ public final class ChannelBranch {
     }
 
     public ChannelBranch withRuleCheck(StageResult result, RuleCheck check) {
-        return with(result, Status.TEXT_READY, null, check);
+        return with(result, stage(PipelineStage.IMAGE_PROMPT).status == StageResult.Status.NOT_IMPLEMENTED
+                ? Status.TEXT_READY : Status.RUNNING, null, check);
     }
 
     /** The stage to resume from after a failure, or null when nothing failed. */
     public PipelineStage resumeStage() {
         return status == Status.FAILED || status == Status.CANCELLED || status == Status.INTERRUPTED
-                ? firstIncompleteTextStage() : null;
+                ? firstIncompleteStage() : null;
     }
 
-    private PipelineStage firstIncompleteTextStage() {
+    PipelineStage firstIncompleteStage() {
         for (StageResult result : stages) {
-            if (result.stage.textStage && result.status != StageResult.Status.COMPLETED) return result.stage;
+            if (result.status != StageResult.Status.COMPLETED && result.status != StageResult.Status.NOT_IMPLEMENTED) {
+                return result.stage;
+            }
         }
         return null;
     }

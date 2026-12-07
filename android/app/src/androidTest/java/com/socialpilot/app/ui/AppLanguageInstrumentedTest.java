@@ -20,7 +20,10 @@ public final class AppLanguageInstrumentedTest {
             try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
                 String[] expected = new String[1];
                 activity.onActivity(screen -> {
+                    screen.findViewById(R.id.homeCreateBrief).performClick();
                     ((RadioButton) screen.findViewById(R.id.contentLanguageEn)).setChecked(true);
+                    screen.getOnBackPressedDispatcher().onBackPressed();
+                    screen.findViewById(R.id.headerAction).performClick();
                     boolean currentlyVi = ((RadioButton)
                             screen.findViewById(R.id.appLanguageVi)).isChecked();
                     expected[0] = currentlyVi ? "en" : "vi";
@@ -38,8 +41,9 @@ public final class AppLanguageInstrumentedTest {
                             ? R.id.appLanguageVi : R.id.appLanguageEn)).isChecked());
                     assertTrue(((RadioButton)
                             screen.findViewById(R.id.contentLanguageEn)).isChecked());
-                    assertEquals("vi".equals(expected[0]) ? "Bắt đầu một ý tưởng mới"
-                            : "Start a new idea", screen.getString(R.string.title));
+                    assertTrue(screen.findViewById(R.id.settingsPanel).isShown());
+                    assertEquals("vi".equals(expected[0]) ? "Cài đặt" : "Settings",
+                            screen.getString(R.string.sp_settings));
                 });
                 activity.recreate();
                 activity.onActivity(screen -> {

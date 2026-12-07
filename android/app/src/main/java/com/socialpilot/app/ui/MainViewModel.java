@@ -87,6 +87,7 @@ public final class MainViewModel extends AndroidViewModel {
     private final ChannelRepository channels;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<SaveState> saveState = new MutableLiveData<>(SaveState.IDLE);
+    private String savedBriefId;
     private final MutableLiveData<OAuthUiState> oauthState = new MutableLiveData<>(new OAuthUiState(OAuthStatus.IDLE, null));
     private final PublicArticleRepository articleRepository = new PublicArticleRepository();
     private final ExecutorService importExecutor = Executors.newSingleThreadExecutor();
@@ -287,7 +288,12 @@ public final class MainViewModel extends AndroidViewModel {
     public boolean isInstagramApprovedFor(InstagramMetadata connection) {
         return approvedSession != null && approvedSession.matches(connection);
     }
-    public void acknowledge() { saveState.setValue(SaveState.IDLE); }
+    String savedBriefId() { return savedBriefId; }
+
+    public void acknowledge() {
+        savedBriefId = null;
+        saveState.setValue(SaveState.IDLE);
+    }
 
     public void save(String topic) {
         if (saveState.getValue() == SaveState.SAVING) return;
@@ -333,8 +339,10 @@ public final class MainViewModel extends AndroidViewModel {
             }
             List<Scope> scopes = new ArrayList<>();
             for (ChannelRepository.Snapshot selected : selectedChannels) scopes.add(selected.scope);
-            briefRepository.saveDraft(form, scopes, (id, saved) -> new Handler(Looper.getMainLooper()).post(
-                    () -> saveState.setValue(saved ? SaveState.SAVED : SaveState.FAILED)));
+            briefRepository.saveDraft(form, scopes, (id, saved) -> new Handler(Looper.getMainLooper()).post(() -> {
+                savedBriefId = saved ? id : null;
+                saveState.setValue(saved ? SaveState.SAVED : SaveState.FAILED);
+            }));
         });
     }
 
