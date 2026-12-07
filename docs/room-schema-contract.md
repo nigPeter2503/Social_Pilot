@@ -117,6 +117,25 @@ Mỗi lượt schema có một owner sửa khai báo database, version và chu�
 
 ## 7. Bàn giao và quyết định còn mở
 
+### SP-045 và SP-046 · Lượt Snapshot và projection ngày 07/12/2026
+
+Đạt xác nhận thứ tự trên `main` `b5dc95fee71c52e07222c64a8a8c05cc401e19b1`. `AppDatabase` production đang ở v6. Lượt 4→5 thuộc SP-041/#87 và 5→6 thuộc SP-026/#126. Hai lượt tiếp theo dùng cùng `socialpilot.db` và cùng Room builder production.
+
+| Lượt | Owner và nơi triển khai | Base và phạm vi |
+| --- | --- | --- |
+| **6→7** | Nghị (`@bob35306`), SP-045 trong [#119](https://github.com/nigPeter2503/Social_Pilot/pull/119) | Base v6 đã xác minh tại `b5dc95f`. Đăng ký production bốn bảng Snapshot, DAO, migration, builder và export `AppDatabase/7.json`. Giữ 14 bảng v6 và exports v1–v6. |
+| **7→8** | Nghị (`@bob35306`), SP-046 trong [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127) | Giữ lượt tiếp theo cho projection. Base phải là SHA `main` có production v7 sau #119. Đồng bộ #127 lên SHA đó trước khi triển khai migration và export `AppDatabase/8.json`. |
+
+Chọn hai lượt nối tiếp vì [candidate #119](https://github.com/nigPeter2503/Social_Pilot/tree/131da6cdc599657f061a328e3963e87b45e2b187) đã có export v7 gồm đủ root v6 và Snapshot. [Candidate #127](https://github.com/nigPeter2503/Social_Pilot/tree/bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4) còn dựa trên base production v5 và cần tích hợp exact references cùng cleanup trước khi bind. Nghị là người sửa chuỗi migration cho cả hai lượt, theo thứ tự #119 → #127. Lượt checkpoint/log AI thuộc quyết định riêng sau khi đối chiếu version đã tích hợp.
+
+**Phạm vi FK và index của 6→7.** `metric_definitions` giữ `definitionId` làm khóa chính. `snapshots` tham chiếu `channels` với cascade khi xóa vật lý, unique theo `(source, channelId, subjectType, subjectId, collectionId)` và index tra cứu `(channelId, connectionRevision, source)`. `metric_samples` khóa `(snapshotId, definitionId, periodKey)`, cascade từ `snapshots`, khóa ngoại đến `metric_definitions` giữ `NO ACTION`, index theo `definitionId` và `(snapshotId, observedAt)`. `metric_collection_attempts` tham chiếu `channels` với cascade khi xóa vật lý, khóa `(source, channelId, subjectType, subjectId, collectionId, attemptId)` và index `(channelId, connectionRevision, source, completedAt)`. Đối chiếu trực tiếp DDL và cột với export v7. POST dùng local PublishedPost và xác minh ownership trong cùng giao dịch ghi. Giá trị `subjectId` dùng chung cho CHANNEL và POST, nên giữ kiểm ownership theo loại subject tại DAO. Dùng collection ID mới khi bắt đầu lượt mới ở revision mới và kiểm scope của exact references khi projection đọc lại.
+
+**Phạm vi 7→8.** `analytics_projection_commits` giữ sequence để chọn bản mới nhất, unique `commitId` và index `(queryKey, sequence)`. UUID commit là của toàn frozen query, độc lập với execution/attempt của từng subject. Nghị chốt cách lưu query và tham chiếu chính xác cùng cách tìm các projection phụ thuộc trong cùng Room transaction. Nếu cần bảng chỉ mục tham chiếu riêng, ghi FK, unique key và index trong diff schema #127 trước khi yêu cầu review.
+
+**Retention và cleanup.** Disconnect kênh A tại revision r làm sạch snapshot/attempt của chính `(A, r)` ở mọi namespace. Cascade dọn samples, giữ definitions dùng chung, kênh B và revision r+1. Chặn ghi lại từ job đã retire và chạy lại cleanup an toàn sau restart. Khi #127 có mặt, vô hiệu hóa hoặc xóa toàn projection có tham chiếu `(A, r)` trong cùng transaction với cleanup của nguồn, gồm cả projection nhiều kênh. Publish invalidation sau commit. Chỉ materialize lại từ scope hiện hành đã xác minh. Cleanup định kỳ phải giữ input còn được projection hiệu lực tham chiếu, hoặc vô hiệu hóa projection trong cùng transaction. Chưa thêm TTL mới vào migration. Reconnect giữ định danh root phù hợp, yêu cầu xác minh ownership hiện hành trước khi thu POST và chặn đọc lại projection từ revision cũ.
+
+**Bằng chứng và điều kiện bàn giao.** Đã đối chiếu exports production v1–v6, đủ 14 root của candidate v7 và chạy DDL candidate trên SQLite fixture. Kết quả đạt khi so cấu trúc với fresh export, kiểm FK, dedupe, rollback và dọn revision r mà vẫn giữ B/r+1. File `SnapshotCandidateDatabase/6.json` là export lịch sử có Snapshot nhưng thiếu hai bảng queue. Dùng `AppDatabase/6.json` làm nguồn upgrade. Lượt này chưa chạy migration Room production trên thiết bị. Trong #119, kiểm fresh install, mọi đường 1–6→7, qua `AppDatabase.open()` với dữ liệu editor, publish queue, post/comment, FK, rollback, restart và readback. Trong #127, lặp các đường 1–7→8 sau khi pin SHA v7, kiểm UUID replay, invalidation, retention và cleanup nhiều scope. Thiện kiểm phần consumer và bảo toàn editor/queue. Collector production và T1/T2 tiếp tục chờ persistence, quyền hiện hành và lượt thử được cho phép riêng.
+
 ### SP-026 · Nhận job và giữ dấu bắt đầu gửi
 
 `PublishJobDao.admit` dùng dữ liệu Channel và editor trong cùng transaction để
