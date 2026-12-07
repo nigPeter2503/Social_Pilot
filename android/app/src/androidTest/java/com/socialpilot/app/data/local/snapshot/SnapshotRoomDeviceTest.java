@@ -34,7 +34,7 @@ public class SnapshotRoomDeviceTest {
     }
     private void open() {
         database = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name)
-                .addMigrations(SnapshotCandidateDatabase.PROPOSED_5_6).build();
+                .addMigrations(SnapshotCandidateDatabase.PROPOSED_6_7).build();
         dao = new RoomSnapshotDao(database, FollowerResult.Source.MO_PHONG, RoomSnapshotDao.PostOwnership.UNAVAILABLE);
     }
     private String phase() { return InstrumentationRegistry.getArguments().getString("roomPhase"); }
@@ -237,7 +237,7 @@ public class SnapshotRoomDeviceTest {
         assertEquals(1, history(0, Long.MAX_VALUE).snapshots().size());
     }
 
-    @Test public void registeredCandidateSupportsProductionPortButSharedV5StaysClosed() {
+    @Test public void registeredCandidateSupportsProductionPortButSharedV6StaysClosed() {
         assertNotNull(new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
         AppDatabase current = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         try { assertThrows(IllegalArgumentException.class, () -> new RoomSnapshotDao(current, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE)); }
@@ -270,6 +270,9 @@ public class SnapshotRoomDeviceTest {
         assertEquals("persisted-attempt", cache.lastAttempt().attemptId());
         assertEquals("persisted-collection", cache.lastAttempt().key().collectionId());
         assertEquals(Long.valueOf(0), cache.lastGood().get(0).sample().value());
+        assertEquals(AT + 1, cache.lastGood().get(0).sample().observedAt());
+        assertEquals(AT + 1, cache.lastGood().get(0).sample().collectedAt());
+        assertEquals("COLLECTION", cache.lastGood().get(0).sample().observedAtBasis());
         assertTrue(cache.snapshots().isEmpty());
     }
 
@@ -343,7 +346,7 @@ public class SnapshotRoomDeviceTest {
 
     @Test public void additiveCandidateDdlMatchesFreshRoomAfterEverySupportedRootVersion() throws Exception {
         database.close(); database = null;
-        for (int version = 1; version <= 5; version++) {
+        for (int version = 1; version <= 6; version++) {
             context.deleteDatabase(name);
             SupportSQLiteDatabase old = helper.createDatabase(name, version);
             old.execSQL("INSERT INTO drafts(id, topic, createdAt) VALUES (7, 'MO_PHONG', 1795060800000), (11, 'MO_PHONG', 1795060800000), (42, NULL, 1795060800001), (50, 'deleted', 1795060800002)");
@@ -361,10 +364,11 @@ public class SnapshotRoomDeviceTest {
                 old.execSQL("INSERT INTO comment_queries(fingerprint,localPostId,channelId,revision,definition,checkpoint,attempt,rateLimitedUntil) VALUES ('kept-query','kept-post','mock-A',7,'MO_PHONG-definition','MO_PHONG-checkpoint','MO_PHONG-attempt',1234)");
                 old.execSQL("INSERT INTO comment_membership(fingerprint,commentId) VALUES ('kept-query','kept-comment')");
             }
+            if (version >= 6) seedQueue(old);
             old.close();
-            SupportSQLiteDatabase roots = helper.runMigrationsAndValidate(name, 5, true,
+            SupportSQLiteDatabase roots = helper.runMigrationsAndValidate(name, 6, true,
                     AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
-                    AppDatabase.MIGRATION_4_5);
+                    AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6);
             roots.close();
             open();
             try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("SELECT id,topic,createdAt FROM drafts ORDER BY createdAt DESC,id DESC")) {
@@ -394,6 +398,7 @@ public class SnapshotRoomDeviceTest {
                     assertEquals("kept-comment", row.getString(3));
                 }
             }
+            if (version >= 6) assertQueue(database.getOpenHelper().getWritableDatabase());
             if (version == 1) bind(a, "CONNECTED");
             write("after-upgrade", "after-upgrade", AT + 5, sample(0L, AT + 5, null, null));
             database.close(); open();
@@ -402,13 +407,14 @@ public class SnapshotRoomDeviceTest {
         }
     }
 
-    @Test public void failedProposedMigrationRollsBackDdlAndKeepsProductionV5() throws Exception {
+    @Test public void failedProposedMigrationRollsBackDdlAndKeepsProductionV6() throws Exception {
         database.close(); database = null; context.deleteDatabase(name);
-        SupportSQLiteDatabase old = helper.createDatabase(name, 5);
+        SupportSQLiteDatabase old = helper.createDatabase(name, 6);
         old.execSQL("INSERT INTO drafts(id,topic,createdAt) VALUES (42,'MO_PHONG-kept',1)");
+        seedQueue(old);
         old.close();
         SnapshotCandidateDatabase failing = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name)
-                .addMigrations(new androidx.room.migration.Migration(5, 6) {
+                .addMigrations(new androidx.room.migration.Migration(6, 7) {
                     @Override public void migrate(SupportSQLiteDatabase db) {
                         SnapshotSchema.createTables(db);
                         throw new IllegalStateException("MO_PHONG-migration-fault");
@@ -419,7 +425,8 @@ public class SnapshotRoomDeviceTest {
         AppDatabase production = AppDatabase.open(context, name);
         try {
             SupportSQLiteDatabase db = production.getOpenHelper().getWritableDatabase();
-            assertEquals(5, db.getVersion());
+            assertEquals(6, db.getVersion());
+            assertQueue(db);
             try (Cursor row = db.query("SELECT topic FROM drafts WHERE id=42")) {
                 assertTrue(row.moveToFirst()); assertEquals("MO_PHONG-kept", row.getString(0));
             }
@@ -428,4 +435,52 @@ public class SnapshotRoomDeviceTest {
             }
         } finally { production.close(); }
     }
+    private void seedQueue(SupportSQLiteDatabase db) {
+        db.execSQL("INSERT INTO publish_jobs(jobId,channelId,briefId,approvedVersionId,connectionRevision,createdAt,state,dispatchId,containerId,postId,permalink,errorCode,nextAction,localPostId) VALUES ('kept-job','mock-A','brief','version',7,123,'UNKNOWN','dispatch','container','native-post',NULL,'NETWORK_ERROR','WAIT','kept-post')");
+        db.execSQL("INSERT INTO publish_request_keys(requestId,jobId,connectionRevision) VALUES ('kept-request','kept-job',7)");
+    }
+
+    private void assertQueue(SupportSQLiteDatabase db) {
+        try (Cursor row = db.query("SELECT state,dispatchId,containerId,postId,permalink,errorCode,nextAction,localPostId,createdAt,connectionRevision FROM publish_jobs WHERE jobId='kept-job'")) {
+            assertEquals(1, row.getCount()); assertTrue(row.moveToFirst());
+            assertEquals("UNKNOWN", row.getString(0)); assertEquals("dispatch", row.getString(1));
+            assertEquals("container", row.getString(2)); assertEquals("native-post", row.getString(3));
+            assertTrue(row.isNull(4)); assertEquals("NETWORK_ERROR", row.getString(5));
+            assertEquals("WAIT", row.getString(6)); assertEquals("kept-post", row.getString(7));
+            assertEquals(123, row.getLong(8)); assertEquals(7, row.getLong(9));
+        }
+        try (Cursor row = db.query("SELECT jobId,connectionRevision FROM publish_request_keys WHERE requestId='kept-request'")) {
+            assertTrue(row.moveToFirst()); assertEquals("kept-job", row.getString(0)); assertEquals(7, row.getLong(1));
+        }
+        assertThrows(android.database.sqlite.SQLiteConstraintException.class, () -> db.execSQL(
+                "INSERT INTO publish_jobs(jobId,channelId,briefId,approvedVersionId,connectionRevision,createdAt,state) VALUES ('duplicate','mock-A','brief','version',7,124,'QUEUED')"));
+        assertThrows(android.database.sqlite.SQLiteConstraintException.class, () -> db.execSQL(
+                "INSERT INTO publish_request_keys(requestId,jobId,connectionRevision) VALUES ('orphan','missing',7)"));
+        assertThrows(android.database.sqlite.SQLiteConstraintException.class, () -> db.execSQL(
+                "INSERT INTO publish_request_keys(requestId,jobId,connectionRevision) VALUES ('kept-request','kept-job',7)"));
+    }
+
+    @Test public void scopedQueriesUseIndexesWithPopulatedHistory() {
+        for (int i = 0; i < 160; i++) write("plan-attempt-" + i, "plan-collection-" + i, AT + i + 1, sample((long) i, AT + i + 1, null, null));
+        assertPlan("SELECT * FROM snapshots WHERE source='MO_PHONG' AND channelId='mock-A' AND connectionRevision=7 ORDER BY snapshotId",
+                "index_snapshots_channelId_connectionRevision_source");
+        assertPlan("SELECT * FROM metric_collection_attempts WHERE source='MO_PHONG' AND channelId='mock-A' AND connectionRevision=7 AND completedAt <= " + (AT + 160) + " ORDER BY completedAt,attemptId,subjectType,subjectId,collectionId",
+                "index_metric_collection_attempts_channelId_connectionRevision_source_completedAt");
+        String snapshot = history(0, Long.MAX_VALUE).lastGood().get(0).snapshotId();
+        assertPlan("SELECT * FROM metric_samples WHERE snapshotId='" + snapshot + "' ORDER BY definitionId,periodKey", "sqlite_autoindex_metric_samples");
+        assertEquals(160, history(0, Long.MAX_VALUE).snapshots().size());
+    }
+
+    private void assertPlan(String sql, String index) {
+        boolean indexed = false;
+        try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("EXPLAIN QUERY PLAN " + sql)) {
+            while (rows.moveToNext()) {
+                String detail = rows.getString(3);
+                android.util.Log.i("SP045_QUERY_PLAN", detail);
+                indexed |= detail.contains(index);
+            }
+        }
+        assertTrue("Expected scoped index " + index, indexed);
+    }
+
 }

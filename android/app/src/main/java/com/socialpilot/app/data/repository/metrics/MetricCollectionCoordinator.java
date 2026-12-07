@@ -97,6 +97,9 @@ public final class MetricCollectionCoordinator {
         }
     }
 
+    public FollowerResult.Source source() { return source; }
+    SnapshotDao snapshotStore() { return dao; }
+
     public Result run(MetricJob job, int workStart, Control control) {
         synchronized (this) {
             if (active.containsKey(job.scope())) return simple(State.BUSY);

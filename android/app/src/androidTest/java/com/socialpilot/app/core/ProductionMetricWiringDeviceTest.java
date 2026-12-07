@@ -13,11 +13,11 @@ import static org.junit.Assert.*;
 
 /** Normal production builder/Worker; the unassigned Snapshot slot must stay closed. */
 public class ProductionMetricWiringDeviceTest {
-    @Test public void sharedV5KeepsCommentsAndReportsUnavailableSnapshotWithoutCollecting() {
+    @Test public void sharedV6KeepsCommentsAndReportsUnavailableSnapshotWithoutCollecting() {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         AppContainer container = app.container();
-        assertEquals(5, container.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(6, container.database.getOpenHelper().getWritableDatabase().getVersion());
         assertEquals("socialpilot.db", new java.io.File(container.database.getOpenHelper().getDatabaseName()).getName());
         assertNotNull(container.publishedPosts);
         assertNotNull(container.comments());

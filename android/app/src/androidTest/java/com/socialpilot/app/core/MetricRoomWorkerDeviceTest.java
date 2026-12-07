@@ -88,4 +88,28 @@ public class MetricRoomWorkerDeviceTest {
         assertEquals(1, store.read(job.scope(), FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).attempts().size());
         assertEquals(0, provider.calls);
     }
+    @Test public void frozenBridgeCapturesRoomRetainedInputsAndReplaysAfterReopen() {
+        MetricJob job = job();
+        com.socialpilot.app.domain.contract.analytics.DashboardQuery query = new com.socialpilot.app.domain.contract.analytics.DashboardQuery(
+                Collections.singletonList(new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                        job.scope().platform(), job.scope().channelId(), job.scope().connectionRevision())),
+                com.socialpilot.app.data.remote.social.SnapshotReading.expectedDefinitions(new com.socialpilot.app.data.remote.social.FollowerRequest(
+                        job.scope().account(), job.scope().channelId(), job.scope().connectionRevision(), job.scope().externalAccountId(), "v27.0", job.collectionId())).get(0).definitionId(),
+                0, Long.MAX_VALUE, "Asia/Ho_Chi_Minh", new com.socialpilot.app.domain.contract.analytics.DashboardQuery.Cohort(Collections.emptyList()),
+                com.socialpilot.app.domain.contract.analytics.DashboardQuery.Grouping.TOPIC, 10);
+        FrozenMetricCollection.Request request = new FrozenMetricCollection.Request(query, FollowerResult.Source.MO_PHONG,
+                Collections.singletonList(job), com.socialpilot.app.data.remote.social.SnapshotReading.expectedDefinitions(
+                        new com.socialpilot.app.data.remote.social.FollowerRequest(job.scope().account(), job.scope().channelId(), job.scope().connectionRevision(),
+                                job.scope().externalAccountId(), "v27.0", job.collectionId())));
+        FrozenMetricCollection.Collected first = new FrozenMetricCollection(coordinator).collect(request, new MetricCollectionCoordinator.Control());
+        String snapshot = first.inputs().get(0).history().lastGood().get(0).snapshotId();
+        String attempt = first.inputs().get(0).history().lastAttempt().attemptId();
+        db.close(); open();
+        FrozenMetricCollection.Collected replay = new FrozenMetricCollection(coordinator).collect(request, new MetricCollectionCoordinator.Control());
+        assertEquals(1, provider.calls);
+        assertEquals(snapshot, replay.inputs().get(0).history().lastGood().get(0).snapshotId());
+        assertEquals(attempt, replay.inputs().get(0).history().lastAttempt().attemptId());
+        assertEquals(Long.valueOf(0), replay.inputs().get(0).history().lastGood().get(0).sample().value());
+    }
+
 }

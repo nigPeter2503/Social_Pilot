@@ -726,4 +726,99 @@ public class MetricCollectionTest {
             assertEquals(1, held.calls);
         } finally { executor.shutdownNow(); }
     }
+    private FrozenMetricCollection.Request frozen(List<MetricJob> jobs) {
+        List<com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope> scopes = new ArrayList<>();
+        for (MetricJob job : jobs) scopes.add(new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                job.scope().platform(), job.scope().channelId(), job.scope().connectionRevision()));
+        MetricDefinition definition = MetricDefinition.from(new FollowerResult.MetricDefinition(request("pin")));
+        com.socialpilot.app.domain.contract.analytics.DashboardQuery query = new com.socialpilot.app.domain.contract.analytics.DashboardQuery(
+                scopes, definition.definitionId(), START - 1, clock.get() + 1000, "Asia/Ho_Chi_Minh",
+                new com.socialpilot.app.domain.contract.analytics.DashboardQuery.Cohort(Collections.emptyList()),
+                com.socialpilot.app.domain.contract.analytics.DashboardQuery.Grouping.TOPIC, 10);
+        return new FrozenMetricCollection.Request(query, FollowerResult.Source.MO_PHONG, jobs, Collections.singletonList(definition));
+    }
+
+    @Test public void frozenBridgeMultiScopeOfflineRetainsGoodAndSubjectAttemptReferences() {
+        good(); run(job(true), 0);
+        SnapshotDao.SavedSample retained = history().lastGood().get(0);
+        Snapshot.Scope second = new Snapshot.Scope(Platform.FACEBOOK, FollowerRequest.Account.FACEBOOK_PAGE, "other", "other-page", 7);
+        dao.bind(new ChannelInfo(second.channelId(), second.platform(), second.externalAccountId(), second.account().type,
+                "MO_PHONG", ConnectionStatus.CONNECTED, 7, "mock-ref"));
+        online = false; clock.addAndGet(10);
+        MetricJob firstJob = job(true);
+        MetricJob secondJob = MetricJob.fresh(clock.get(), second, "v27.0", true, Collections.emptyList());
+        FrozenMetricCollection bridge = new FrozenMetricCollection(coordinator);
+        FrozenMetricCollection.Collected batch = bridge.collect(frozen(Arrays.asList(firstJob, secondJob)), new MetricCollectionCoordinator.Control());
+        assertEquals(2, batch.results().size()); assertEquals(2, batch.inputs().size());
+        assertEquals(retained, batch.inputs().get(0).history().lastGood().get(0));
+        assertTrue(batch.inputs().get(1).history().lastGood().isEmpty());
+        for (FrozenMetricCollection.ScopedInputs inputs : batch.inputs()) {
+            assertNotNull(inputs.history().lastAttempt());
+            assertEquals(SocialError.Code.NETWORK_ERROR, inputs.history().lastAttempt().outcomes().get(0).error().code);
+        }
+        assertEquals(1, server.getRequestCount());
+    }
+
+    @Test public void frozenBridgeReplayReusesCollectionAndAttemptWithoutProviderCall() {
+        good(); FrozenMetricCollection bridge = new FrozenMetricCollection(coordinator);
+        FrozenMetricCollection.Request request = frozen(Collections.singletonList(job(true)));
+        FrozenMetricCollection.Collected first = bridge.collect(request, new MetricCollectionCoordinator.Control());
+        FrozenMetricCollection.Collected replay = bridge.collect(request, new MetricCollectionCoordinator.Control());
+        assertEquals(1, server.getRequestCount());
+        assertEquals(first.inputs(), replay.inputs());
+        assertEquals(request.jobs().get(0).collectionId(), replay.inputs().get(0).history().lastAttempt().key().collectionId());
+    }
+
+    @Test public void frozenBridgeRejectsRetiredScopeBeforeAnyProviderCall() {
+        FrozenMetricCollection bridge = new FrozenMetricCollection(coordinator);
+        FrozenMetricCollection.Request request = frozen(Collections.singletonList(job(true)));
+        dao.bind(channel(8));
+        assertThrows(IllegalStateException.class, () -> bridge.collect(request, new MetricCollectionCoordinator.Control()));
+        assertEquals(0, server.getRequestCount());
+    }
+
+    @Test public void frozenBridgeRejectsChangedDefinitionAndNamespaceBeforeCollection() {
+        FrozenMetricCollection.Request request = frozen(Collections.singletonList(job(true)));
+        MetricDefinition d = request.definitions().get(0);
+        MetricDefinition changed = new MetricDefinition(d.definitionId(), d.metricKey(), d.unit(), d.entityType(),
+                d.measurementKind(), "DISTINCT_TOTAL", d.providerMetricName(), null, null, false, Collections.emptyList());
+        assertThrows(IllegalArgumentException.class, () -> new FrozenMetricCollection.Request(request.query(), request.source(), request.jobs(), Collections.singletonList(changed)));
+        FrozenMetricCollection.Request wrong = new FrozenMetricCollection.Request(request.query(), FollowerResult.Source.API_THAT, request.jobs(), request.definitions());
+        assertThrows(IllegalArgumentException.class, () -> new FrozenMetricCollection(coordinator).collect(wrong, new MetricCollectionCoordinator.Control()));
+        assertEquals(0, server.getRequestCount());
+    }
+
+    @Test public void frozenBridgeKeepsFreshAttemptOutsideHistoricalWindowWithoutWideningSamples() {
+        FrozenMetricCollection.Request template = frozen(Collections.singletonList(job(true)));
+        clock.addAndGet(2000); good();
+        MetricJob fresh = job(true);
+        FrozenMetricCollection.Request request = new FrozenMetricCollection.Request(template.query(), template.source(),
+                Collections.singletonList(fresh), template.definitions());
+        FrozenMetricCollection.Collected batch = new FrozenMetricCollection(coordinator).collect(request, new MetricCollectionCoordinator.Control());
+        assertTrue(batch.inputs().get(0).history().snapshots().isEmpty());
+        assertTrue(batch.inputs().get(0).history().lastGood().isEmpty());
+        assertEquals(1, batch.subjects().size()); assertEquals(1, batch.subjects().get(0).attempts().size());
+        assertEquals(fresh.collectionId(), batch.subjects().get(0).key().collectionId());
+        assertTrue(batch.subjects().get(0).attempts().get(0).completedAt() > request.query().requestedEnd());
+    }
+
+    @Test public void frozenBridgePreservesDistinctBusinessPeriodsWithinOneHistoricalQuery() {
+        Snapshot.Scope member = new Snapshot.Scope(Platform.LINKEDIN, FollowerRequest.Account.LINKEDIN_MEMBER, "member", "urn:li:person:mock", 7);
+        PostRequest.Period day1 = new PostRequest.Period("2026-11-01", "2026-11-02", "Asia/Ho_Chi_Minh", "MO_PHONG-period");
+        PostRequest.Period day2 = new PostRequest.Period("2026-11-02", "2026-11-03", "Asia/Ho_Chi_Minh", "MO_PHONG-period");
+        MetricJob first = MetricJob.fresh(START, member, "202611", false, Collections.singletonList(new MetricJob.PostTarget("urn:li:share:123", PostRequest.Query.MEMBER_IMPRESSION, day1)));
+        MetricJob second = MetricJob.fresh(START, member, "202611", false, Collections.singletonList(new MetricJob.PostTarget("urn:li:share:123", PostRequest.Query.MEMBER_IMPRESSION, day2)));
+        List<MetricDefinition> definitions = SnapshotReading.expectedDefinitions(new PostRequest(member.account(), member.channelId(), 7,
+                member.externalAccountId(), "urn:li:share:123", "202611", first.collectionId(), PostRequest.Query.MEMBER_IMPRESSION, day1));
+        com.socialpilot.app.domain.contract.analytics.DashboardQuery query = new com.socialpilot.app.domain.contract.analytics.DashboardQuery(
+                Collections.singletonList(new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(member.platform(), member.channelId(), 7)),
+                definitions.get(0).definitionId(), day1.start - 1000, day2.end + 1000, "Asia/Ho_Chi_Minh",
+                new com.socialpilot.app.domain.contract.analytics.DashboardQuery.Cohort(Collections.singletonList("local-post")),
+                com.socialpilot.app.domain.contract.analytics.DashboardQuery.Grouping.TOPIC, 10);
+        FrozenMetricCollection.Request frozen = new FrozenMetricCollection.Request(query, FollowerResult.Source.MO_PHONG, Arrays.asList(first, second), definitions);
+        assertSame(day1, frozen.jobs().get(0).posts().get(0).period());
+        assertSame(day2, frozen.jobs().get(1).posts().get(0).period());
+        assertThrows(IllegalArgumentException.class, () -> new FrozenMetricCollection.Request(query, FollowerResult.Source.MO_PHONG, Arrays.asList(first, first), definitions));
+    }
+
 }
