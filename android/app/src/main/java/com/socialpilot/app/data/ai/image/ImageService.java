@@ -1,5 +1,6 @@
 package com.socialpilot.app.data.ai.image;
 
+import androidx.core.util.Supplier;
 import com.socialpilot.app.data.ai.AiGateway;
 import com.socialpilot.app.domain.agent.ChannelTarget;
 import com.socialpilot.app.domain.agent.ImageAsset;
@@ -34,16 +35,22 @@ import java.util.concurrent.RejectedExecutionException;
  * silently replaced: the caller may ask for {@link #template} explicitly. Text is never touched.
  */
 public final class ImageService {
+    private static final String REVISION_CHECK_FAILED = "REVISION_CHECK_FAILED";
     /** Whether a channel connection is still at the revision the image was made for. */
     public interface RevisionCheck {
         boolean current(String channelId, long connectionRevision);
+
+        /** Production serializes this claim with connection changes. The claim runs no caller code. */
+        default Result claimIfCurrent(String channelId, long connectionRevision, Supplier<Result> claim) {
+            return current(channelId, connectionRevision) ? claim.get() : null;
+        }
     }
 
-    /** Until channel connections are wired (SP-022), trust the revision the caller passed. */
+    /** For fixtures whose caller supplies the connection scope. */
     public static final RevisionCheck CALLER_REVISION = (channelId, revision) -> true;
 
     public interface Callback {
-        /** Called once outside the job lock. Worker rejection is reported on the calling thread. */
+        /** Called once outside the locks. Check revision again when applying a result asynchronously. */
         void onFinished(Result result);
     }
 
@@ -120,7 +127,8 @@ public final class ImageService {
     private final RevisionCheck revisions;
     private final Executor workers;
     private final AiGateway.Clock clock;
-    private final Set<Job> active = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private final Set<Job> jobs = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private final Set<Job> budgetJobs = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     public ImageService(AiGateway.Selections selections, Map<AiRequest.Provider, ImageProvider> providers,
                         AiGateway.KeyGate keys, AttemptLedger ledger, ImageStore store, TemplateRenderer renderer,
@@ -136,26 +144,65 @@ public final class ImageService {
         this.clock = Objects.requireNonNull(clock);
         if (ledger != null) {
             ledger.addExhaustionListener(() -> {
-                for (Job job : active) job.stopForBudget();
+                for (Job job : budgetJobs) job.stopForBudget();
             });
         }
     }
 
     /** Generated image, or the template when generation cannot start. */
     public Job generate(Request request, Callback callback) {
-        return start(new Job(request, callback, true));
+        return prepareGeneration(request, callback).enqueue();
+    }
+
+    /** Lets a pipeline register the cancellation handle before the worker can dispatch. */
+    public Job prepareGeneration(Request request, Callback callback) {
+        return new Job(request, callback, true);
     }
 
     /** Local template only; no provider call and no budget use. */
     public Job template(Request request, Callback callback) {
-        return start(new Job(request, callback, false));
+        return new Job(request, callback, false).enqueue();
+    }
+
+    /** A failed scope lookup cannot authorize use of the image. Call from a worker. */
+    public boolean isCurrent(ChannelTarget target) {
+        try {
+            return revisions.current(target.channelId, target.connectionRevision);
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
+    }
+
+    /** Releases a newly returned result that the caller has never published or shared. */
+    public void discardUnclaimed(Result result) {
+        if (result.asset != null) store.delete(result.asset.ref);
+    }
+
+    public void cancelChannel(String channelId, long retiredRevision) {
+        for (Job job : jobs) {
+            if (channelId.equals(job.request.target.channelId)
+                    && job.request.target.connectionRevision <= retiredRevision) {
+                job.cancel();
+            }
+        }
     }
 
     private Job start(Job job) {
+        jobs.add(job);
         try {
-            workers.execute(job::run);
+            workers.execute(() -> {
+                try {
+                    job.run();
+                } finally {
+                    jobs.remove(job);
+                }
+            });
         } catch (RejectedExecutionException full) {
-            job.finish(new Result(Result.Status.FAILED, null, null, null, "WORKER_UNAVAILABLE", null, null, false));
+            try {
+                job.finish(new Result(Result.Status.FAILED, null, null, null, "WORKER_UNAVAILABLE", null, null, false));
+            } finally {
+                jobs.remove(job);
+            }
         }
         return job;
     }
@@ -168,12 +215,21 @@ public final class ImageService {
         private volatile boolean budgetStopped;
         private volatile ImageProvider.Attempt attempt;
         private volatile boolean ledgerWriteFailed;
+        private boolean enqueued;
         private boolean finished;
 
         Job(Request request, Callback callback, boolean generate) {
             this.request = request;
             this.callback = Objects.requireNonNull(callback);
             this.generate = generate;
+        }
+
+        public Job enqueue() {
+            synchronized (this) {
+                if (enqueued) throw new IllegalStateException("Image job already enqueued");
+                enqueued = true;
+            }
+            return start(this);
         }
 
         @Override
@@ -201,6 +257,7 @@ public final class ImageService {
                 finish(new Result(Result.Status.CANCELLED, null, null, null, null, null, null, false));
                 return;
             }
+            if (!requireCurrentRevision(null, "STALE_CHANNEL", null, null)) return;
             if (!generate) {
                 renderTemplate(null);
                 return;
@@ -216,17 +273,21 @@ public final class ImageService {
                     AiRequest.Task.IMAGE, prompt(), 1);
             AiCostEstimate bound = entry.price.imageCost(1);
             // Registered before reserve: a cap lowered right after the reservation commits must stop this job.
-            active.add(this);
+            budgetJobs.add(this);
             BudgetManager.Admission admission;
             try {
                 admission = ledger.reserve(ai, AiTaskType.IMAGE, bound);
             } catch (RuntimeException failure) {
-                active.remove(this);
+                budgetJobs.remove(this);
                 finish(new Result(Result.Status.FAILED, null, null, null, "LEDGER_WRITE_FAILED", null, null, false));
                 return;
             }
             if (admission != BudgetManager.Admission.RESERVED) {
-                active.remove(this);
+                budgetJobs.remove(this);
+                if (admission == BudgetManager.Admission.STALE_CHANNEL) {
+                    finish(new Result(Result.Status.STALE, null, null, null, "STALE_CHANNEL", null, null, false));
+                    return;
+                }
                 renderTemplate(admission == BudgetManager.Admission.LIMIT_REACHED
                         ? AiGateway.Rejection.BUDGET_LIMIT_REACHED.name() : AiGateway.Rejection.DUPLICATE_REQUEST.name());
                 return;
@@ -235,7 +296,7 @@ public final class ImageService {
             try {
                 response = invokeProvider(ai);
             } finally {
-                active.remove(this);
+                budgetJobs.remove(this);
                 attempt = null;
             }
             boolean succeeded = response.outcome == ImageProvider.Response.Outcome.SUCCEEDED;
@@ -344,7 +405,7 @@ public final class ImageService {
                     fallbackReason, settlement, micros);
         }
 
-        /** Saves only while the channel is still at the request's revision; re-checks after saving. */
+        /** Check before writing, then claim delivery against the current revision after writing. */
         private void commit(byte[] png, PngInfo info, ImageAsset.Kind kind, String requestId, String templateId,
                             String fallbackReason, UsageRecord.Settlement settlement, Long micros) {
             if (cancelled) {
@@ -353,10 +414,7 @@ public final class ImageService {
                 return;
             }
             ChannelTarget target = request.target;
-            if (!revisions.current(target.channelId, target.connectionRevision)) {
-                finish(new Result(Result.Status.STALE, null, requestId, null, fallbackReason, settlement, micros, false));
-                return;
-            }
+            if (!requireCurrentRevision(requestId, fallbackReason, settlement, micros)) return;
             ImageStore.Stored stored;
             try {
                 stored = store.save(png);
@@ -364,16 +422,28 @@ public final class ImageService {
                 finish(new Result(Result.Status.FAILED, null, requestId, null, "STORAGE_FAILED", settlement, micros, false));
                 return;
             }
-            if (!revisions.current(target.channelId, target.connectionRevision)) {
-                store.delete(stored.ref); // Disconnected while saving: never attach to the old channel.
-                finish(new Result(Result.Status.STALE, null, requestId, null, fallbackReason, settlement, micros, false));
-                return;
-            }
             ImageAsset asset = new ImageAsset(target.channelId, target.connectionRevision, kind, stored.ref,
                     "image/png", info.width, info.height, stored.byteSize, stored.sha256,
                     request.spec.verification == ImageSpec.Verification.VERIFIED,
                     kind == ImageAsset.Kind.GENERATED ? requestId : null, templateId, fallbackReason);
             finish(new Result(Result.Status.READY, asset, requestId, null, fallbackReason, settlement, micros, false));
+        }
+
+        private boolean requireCurrentRevision(String requestId, String staleReason,
+                                               UsageRecord.Settlement settlement, Long micros) {
+            ChannelTarget target = request.target;
+            boolean current;
+            try {
+                current = revisions.current(target.channelId, target.connectionRevision);
+            } catch (RuntimeException unavailable) {
+                finish(new Result(Result.Status.FAILED, null, requestId, null,
+                        REVISION_CHECK_FAILED, settlement, micros, false));
+                return false;
+            }
+            if (!current) {
+                finish(new Result(Result.Status.STALE, null, requestId, null, staleReason, settlement, micros, false));
+            }
+            return current;
         }
 
         /**
@@ -392,20 +462,37 @@ public final class ImageService {
         }
 
         void finish(Result result) {
-            ImageAsset discarded = null;
-            synchronized (this) {
-                if (finished) return;
-                finished = true;
-                if (cancelled) {
-                    discarded = result.asset;
-                    result = new Result(budgetStopped ? Result.Status.FAILED : Result.Status.CANCELLED, null,
-                            result.requestId, result.error,
-                            budgetStopped ? AiGateway.Rejection.BUDGET_LIMIT_REACHED.name() : result.reason,
-                            result.settlement, result.estimateMicros, budgetStopped);
+            Result delivery;
+            if (result.asset == null) {
+                delivery = claimDelivery(result);
+            } else {
+                ChannelTarget target = request.target;
+                try {
+                    delivery = revisions.claimIfCurrent(target.channelId, target.connectionRevision,
+                            () -> claimDelivery(result));
+                    if (delivery == null) {
+                        delivery = claimDelivery(new Result(Result.Status.STALE, null, result.requestId,
+                                null, "STALE_CHANNEL", result.settlement, result.estimateMicros, false));
+                    }
+                } catch (RuntimeException unavailable) {
+                    delivery = claimDelivery(new Result(Result.Status.FAILED, null, result.requestId,
+                            null, REVISION_CHECK_FAILED, result.settlement, result.estimateMicros, false));
                 }
+                if (delivery != null && delivery.asset == null) store.delete(result.asset.ref);
             }
-            if (discarded != null) store.delete(discarded.ref);
-            callback.onFinished(ledgerWriteFailed ? result.withLedgerWriteFailed() : result);
+            if (delivery != null) {
+                callback.onFinished(ledgerWriteFailed ? delivery.withLedgerWriteFailed() : delivery);
+            }
+        }
+
+        private synchronized Result claimDelivery(Result result) {
+            if (finished) return null;
+            finished = true;
+            if (!cancelled) return result;
+            return new Result(budgetStopped ? Result.Status.FAILED : Result.Status.CANCELLED, null,
+                    result.requestId, result.error,
+                    budgetStopped ? AiGateway.Rejection.BUDGET_LIMIT_REACHED.name() : result.reason,
+                    result.settlement, result.estimateMicros, budgetStopped);
         }
     }
 }

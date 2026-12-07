@@ -14,7 +14,7 @@ public enum PipelineStage {
 
     /** Used in {@code stepId}; stable across releases because it is stored in the ledger. */
     public final String stepId;
-    /** Implemented by the week-3 text pipeline. */
+    /** Included in the text-only handoff. */
     public final boolean textStage;
 
     PipelineStage(String stepId, boolean textStage) {

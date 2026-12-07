@@ -1,0 +1,243 @@
+package com.socialpilot.app.ui;
+
+import android.os.Handler;
+import android.os.Looper;
+import androidx.annotation.MainThread;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.local.BriefDao.BriefSnapshot;
+import com.socialpilot.app.data.local.BriefTargetEntity;
+import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.data.repository.ChannelRepository;
+import com.socialpilot.app.domain.agent.ChannelBranch;
+import com.socialpilot.app.domain.agent.ChannelPackage;
+import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.PipelineInput;
+import com.socialpilot.app.domain.agent.PipelineSnapshot;
+import com.socialpilot.app.domain.editor.Brief;
+import com.socialpilot.app.domain.editor.ContentVersion;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+
+/** Owns one explicit run for the lifetime of the preview screen's ViewModel. */
+public final class AgentRunViewModel extends ViewModel {
+    enum State { READY, LOADING, RUNNING, INVALID_INPUT }
+    static final class Handoff {
+        final String channelId;
+        final boolean saved;
+
+        Handoff(String channelId, boolean saved) {
+            this.channelId = channelId;
+            this.saved = saved;
+        }
+    }
+
+    private static final class RunInput {
+        final PipelineInput input;
+        final long briefRevision;
+        final Map<String, String> baseVersions;
+        final Map<String, String> accounts;
+
+        RunInput(PipelineInput input, long briefRevision, Map<String, String> baseVersions,
+                Map<String, String> accounts) {
+            this.input = input;
+            this.briefRevision = briefRevision;
+            this.baseVersions = baseVersions;
+            this.accounts = accounts;
+        }
+    }
+
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final MutableLiveData<State> state = new MutableLiveData<>(State.READY);
+    private final MutableLiveData<PipelineSnapshot> snapshots = new MutableLiveData<>();
+    private final MutableLiveData<Handoff> handoff = new MutableLiveData<>();
+    private ChannelPipeline.Session session;
+    private RunInput runInput;
+    private boolean savingPackage;
+    private boolean cleared;
+
+    LiveData<State> state() { return state; }
+    LiveData<PipelineSnapshot> snapshots() { return snapshots; }
+    LiveData<Handoff> handoff() { return handoff; }
+
+    void acknowledgeHandoff() { handoff.setValue(null); }
+
+    String account(String channelId) {
+        return runInput == null ? null : runInput.accounts.get(channelId);
+    }
+
+    boolean canOpen(ChannelPackage draft) {
+        return draft != null && runInput != null && runInput.baseVersions.containsKey(draft.target.channelId);
+    }
+
+    @MainThread
+    void startForBrief(AppContainer app, String briefId, ChannelPipeline pipeline) {
+        startPrepared(app.io, () -> prepare(app, briefId), pipeline);
+    }
+
+    @MainThread
+    void start(Executor reader, Callable<PipelineInput> load, ChannelPipeline pipeline) {
+        startPrepared(reader, () -> new RunInput(load.call(), 0, Collections.emptyMap(),
+                Collections.emptyMap()), pipeline);
+    }
+
+    private void startPrepared(Executor reader, Callable<RunInput> load, ChannelPipeline pipeline) {
+        if (cleared || session != null || state.getValue() == State.LOADING) return;
+        state.setValue(State.LOADING);
+        try {
+            reader.execute(() -> {
+                try {
+                    RunInput input = load.call();
+                    main.post(() -> begin(input, pipeline));
+                } catch (Exception ignored) {
+                    main.post(() -> {
+                        if (!cleared) state.setValue(State.INVALID_INPUT);
+                    });
+                }
+            });
+        } catch (RuntimeException ignored) {
+            state.setValue(State.INVALID_INPUT);
+        }
+    }
+
+    private static RunInput prepare(AppContainer app, String briefId) {
+        BriefSnapshot stored = app.database.briefs().snapshot(briefId);
+        Brief brief = app.briefs.loadValidated(briefId);
+        if (stored == null || brief == null) return null;
+        Map<String, String> bases = new HashMap<>();
+        for (BriefTargetEntity target : stored.targets) bases.put(target.channelId, target.currentVersionId);
+        Map<String, Long> revisions = new HashMap<>();
+        Map<String, String> accounts = new HashMap<>();
+        for (Brief.Target target : brief.targets()) {
+            ChannelRepository.Snapshot channel = app.channels.find(target.channelId());
+            if (channel == null || !channel.connected()
+                    || !target.platform().equals(channel.scope.platform)
+                    || !bases.containsKey(target.channelId())) return null;
+            revisions.put(target.channelId(), channel.scope.connectionRevision);
+            accounts.put(target.channelId(), channel.info.displayName);
+        }
+        return new RunInput(PipelineInput.from(brief, revisions).input, stored.brief.updatedAt, bases, accounts);
+    }
+
+    private void begin(RunInput prepared, ChannelPipeline pipeline) {
+        if (cleared) return;
+        if (prepared == null || prepared.input == null) {
+            state.setValue(State.INVALID_INPUT);
+            return;
+        }
+        runInput = prepared;
+        session = pipeline.start(prepared.input, snapshot -> main.post(() -> show(snapshot)));
+        state.setValue(State.RUNNING);
+    }
+
+    @MainThread
+    void openDraft(AppContainer app, String channelId) {
+        if (cleared || session == null || savingPackage) return;
+        ChannelPackage draft = ChannelPackage.of(session.snapshot(), channelId);
+        if (!canOpen(draft)) return;
+        RunInput original = runInput;
+        savingPackage = true;
+        try {
+            app.io.execute(() -> {
+                boolean saved;
+                try {
+                    saved = saveDraft(app, original, draft);
+                } catch (RuntimeException ignored) {
+                    saved = false;
+                }
+                Handoff result = new Handoff(channelId, saved);
+                main.post(() -> {
+                    savingPackage = false;
+                    if (!cleared) handoff.setValue(result);
+                });
+            });
+        } catch (RuntimeException ignored) {
+            savingPackage = false;
+            handoff.setValue(new Handoff(channelId, false));
+        }
+    }
+
+    private static boolean saveDraft(AppContainer app, RunInput original, ChannelPackage draft) {
+        String channelId = draft.target.channelId;
+        ChannelRepository.Snapshot channel = app.channels.find(channelId);
+        if (channel == null || !channel.connected()) return false;
+        Brief current = app.briefs.loadValidated(draft.briefId);
+        if (current == null) return false;
+        Map<String, Long> revisions = new HashMap<>();
+        // Only this package's connection needs revalidation. Another branch may have been retired.
+        for (ChannelTarget target : original.input.targets) revisions.put(target.channelId, target.connectionRevision);
+        revisions.put(channelId, channel.scope.connectionRevision);
+        if (!draft.matchesCurrentInput(PipelineInput.from(current, revisions).input)) return false;
+        File image = app.imageStore.file(draft.image.ref);
+        if (image == null || !image.isFile() || image.length() == 0) return false;
+        String versionId = UUID.nameUUIDFromBytes((draft.sessionId + "\n" + channelId)
+                .getBytes(StandardCharsets.UTF_8)).toString();
+        ContentVersionEntity saved = app.database.editor().version(versionId);
+        if (saved != null) return draft.briefId.equals(saved.briefId) && channelId.equals(saved.channelId);
+
+        String parent = original.baseVersions.get(channelId);
+        ContentVersion version = new ContentVersion(versionId, draft.briefId, channelId, parent, draft.draft,
+                draft.image.ref, System.currentTimeMillis());
+        app.database.editor().saveGeneratedVersion(version, parent, original.briefRevision,
+                draft.target.connectionRevision);
+        return true;
+    }
+
+    @MainThread
+    void refresh() {
+        PipelineSnapshot displayed = snapshots.getValue();
+        if (displayed != null) show(displayed);
+    }
+
+    private void show(PipelineSnapshot offered) {
+        if (cleared || session == null || !session.sessionId.equals(offered.sessionId)) return;
+        PipelineSnapshot previous = snapshots.getValue();
+        if (previous != null && offered.revision < previous.revision) return;
+
+        // Recheck visibility on the main thread after a possible disconnect, while preserving
+        // text and status from this revision so queued deltas are delivered before the terminal.
+        PipelineSnapshot current = session.snapshot();
+        List<ChannelBranch> visible = new ArrayList<>();
+        for (ChannelBranch branch : offered.branches) {
+            if (current.branch(branch.target.channelId) != null) visible.add(branch);
+        }
+        if (previous == null || offered.revision > previous.revision
+                || visible.size() != previous.branches.size()) {
+            snapshots.setValue(visible.size() == offered.branches.size() ? offered
+                    : new PipelineSnapshot(offered.sessionId, offered.briefId, offered.briefFingerprint,
+                            offered.revision, visible));
+        }
+    }
+
+    @MainThread
+    void cancelBranch(String channelId) {
+        if (session != null && session.snapshot().branch(channelId) != null) {
+            session.cancelBranch(channelId);
+        }
+    }
+
+    @MainThread
+    void retryBranch(String channelId) {
+        if (session != null && session.snapshot().branch(channelId) != null) {
+            session.retry(channelId);
+        }
+    }
+
+    @Override protected void onCleared() {
+        cleared = true;
+        if (session != null) session.cancel();
+        main.removeCallbacksAndMessages(null);
+    }
+}

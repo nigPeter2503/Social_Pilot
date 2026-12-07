@@ -1,0 +1,45 @@
+
+
+com.socialpilot.app.core.CommentWorkDeviceTest:
+
+Error in longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor(com.socialpilot.app.core.CommentWorkDeviceTest):
+
+java.lang.AssertionError: Worker stopped while waiting for Meta: WorkInfo{id='5cc8527a-81c4-4d0c-bf8e-5d6d7ebe2d47', state=FAILED, outputData=Data {state : EXHAUSTED, reason : PROVIDER_ERROR, retryAt : 610000, error : RATE_LIMITED}, tags=[com.socialpilot.app.core.CommentSyncWorker], progress=Data {}, runAttemptCount=4, generation=0, constraints=Constraints{requiredNetworkType=CONNECTED, requiresCharging=false, requiresDeviceIdle=false, requiresBatteryNotLow=false, requiresStorageNotLow=false, contentTriggerUpdateDelayMillis=-1, contentTriggerMaxDelayMillis=-1, contentUriTriggers=[], }, initialDelayMillis=0, periodicityInfo=null, nextScheduleTimeMillis=9223372036854775807}, stopReason=-256
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at com.socialpilot.app.core.CommentWorkDeviceTest.retried(CommentWorkDeviceTest.java:61)
+
+	at com.socialpilot.app.core.CommentWorkDeviceTest.longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor(CommentWorkDeviceTest.java:120)
+
+
+
+
+
+Time: 0.144
+
+There was 1 failure:
+
+1) longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor(com.socialpilot.app.core.CommentWorkDeviceTest)
+
+java.lang.AssertionError: Worker stopped while waiting for Meta: WorkInfo{id='5cc8527a-81c4-4d0c-bf8e-5d6d7ebe2d47', state=FAILED, outputData=Data {state : EXHAUSTED, reason : PROVIDER_ERROR, retryAt : 610000, error : RATE_LIMITED}, tags=[com.socialpilot.app.core.CommentSyncWorker], progress=Data {}, runAttemptCount=4, generation=0, constraints=Constraints{requiredNetworkType=CONNECTED, requiresCharging=false, requiresDeviceIdle=false, requiresBatteryNotLow=false, requiresStorageNotLow=false, contentTriggerUpdateDelayMillis=-1, contentTriggerMaxDelayMillis=-1, contentUriTriggers=[], }, initialDelayMillis=0, periodicityInfo=null, nextScheduleTimeMillis=9223372036854775807}, stopReason=-256
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at com.socialpilot.app.core.CommentWorkDeviceTest.retried(CommentWorkDeviceTest.java:61)
+
+	at com.socialpilot.app.core.CommentWorkDeviceTest.longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor(CommentWorkDeviceTest.java:120)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
