@@ -1,0 +1,112 @@
+<resources>
+  <color name="channel_ui_canvas">@color/sp_paper</color>
+  <color name="channel_ui_surface">@color/sp_surface</color>
+  <color name="channel_ui_raised">@color/sp_inset_surface</color>
+  <color name="channel_ui_text">@color/sp_ink</color>
+  <color name="channel_ui_muted">@color/sp_muted</color>
+  <color name="channel_ui_border">@color/sp_border</color>
+  <color name="channel_ui_accent">@color/sp_brand</color>
+  <color name="channel_ui_accent_dark">@color/sp_accent</color>
+  <color name="channel_ui_accent_soft">@color/sp_inset_surface</color>
+  <color name="channel_ui_accent_border">@color/sp_border</color>
+  <color name="channel_ui_pressed">#28C83E1D</color>
+  <color name="channel_ui_success">@color/sp_success</color>
+  <color name="channel_ui_success_surface">@color/sp_success_surface</color>
+  <color name="channel_ui_warning">@color/sp_warning</color>
+  <color name="channel_ui_warning_surface">@color/sp_warning_surface</color>
+  <color name="channel_ui_error">@color/sp_error</color>
+
+  <dimen name="channel_ui_space_tight">4dp</dimen>
+  <dimen name="channel_ui_space_small">12dp</dimen>
+  <dimen name="channel_ui_space_group">20dp</dimen>
+  <dimen name="channel_ui_corner_panel">8dp</dimen>
+  <dimen name="channel_ui_corner_control">6dp</dimen>
+
+  <style name="Theme.SocialPilot.Channels" parent="Theme.SocialPilot">
+    <item name="colorError">@color/channel_ui_error</item>
+    <item name="android:windowBackground">@color/channel_ui_canvas</item>
+    <item name="android:statusBarColor">@color/channel_ui_canvas</item>
+  </style>
+
+  <style name="Widget.Channels.Body" parent="">
+    <item name="android:textSize">15sp</item>
+    <item name="android:textColor">@color/channel_ui_text</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:lineSpacingMultiplier">1.25</item>
+  </style>
+  <style name="Widget.Channels.Caption" parent="Widget.Channels.Body">
+    <item name="android:textSize">13sp</item>
+    <item name="android:textColor">@color/channel_ui_muted</item>
+  </style>
+  <style name="Widget.Channels.Label" parent="Widget.Channels.Body">
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+  <style name="Widget.Channels.SectionTitle" parent="Widget.Channels.Label">
+    <item name="android:textSize">20sp</item>
+  </style>
+  <style name="Widget.Channels.ScreenTitle" parent="Widget.Channels.SectionTitle">
+    <item name="android:textSize">24sp</item>
+  </style>
+  <style name="Widget.Channels.SummaryTitle" parent="Widget.Channels.Label">
+    <item name="android:textSize">32sp</item>
+    <item name="android:lineSpacingMultiplier">1.08</item>
+  </style>
+
+  <style name="Widget.Channels.Button" parent="Widget.MaterialComponents.Button">
+    <item name="android:minHeight">48dp</item>
+    <item name="android:minWidth">96dp</item>
+    <item name="android:paddingStart">16dp</item>
+    <item name="android:paddingEnd">16dp</item>
+    <item name="android:paddingTop">10dp</item>
+    <item name="android:paddingBottom">10dp</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:insetLeft">0dp</item>
+    <item name="android:insetRight">0dp</item>
+    <item name="android:stateListAnimator">@null</item>
+    <item name="android:elevation">0dp</item>
+    <item name="android:foreground">@drawable/channel_ui_focus</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="cornerRadius">@dimen/channel_ui_corner_control</item>
+    <item name="strokeWidth">0dp</item>
+    <item name="backgroundTint">@color/channel_ui_action_fill</item>
+    <item name="android:textColor">@color/sp_on_brand</item>
+    <item name="rippleColor">@color/channel_ui_pressed</item>
+  </style>
+  <style name="Widget.Channels.Button.Outline">
+    <item name="backgroundTint">@color/channel_ui_outline_fill</item>
+    <item name="android:textColor">@color/channel_ui_text</item>
+    <item name="strokeColor">@color/channel_ui_border</item>
+    <item name="strokeWidth">1dp</item>
+  </style>
+  <style name="Widget.Channels.Button.Ghost">
+    <item name="backgroundTint">@color/channel_ui_outline_fill</item>
+    <item name="android:textColor">@color/channel_ui_accent_dark</item>
+    <item name="android:paddingStart">0dp</item>
+    <item name="android:paddingEnd">0dp</item>
+    <item name="android:minWidth">72dp</item>
+  </style>
+  <style name="Widget.Channels.Filter" parent="Widget.MaterialComponents.Chip.Filter">
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textColor">@color/channel_ui_filter_text</item>
+    <item name="android:foreground">@drawable/channel_ui_focus</item>
+    <item name="android:checkable">true</item>
+    <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Channels.Control</item>
+    <item name="chipMinHeight">32dp</item>
+    <item name="chipBackgroundColor">@color/channel_ui_filter_fill</item>
+    <item name="chipStrokeColor">@color/channel_ui_filter_stroke</item>
+    <item name="chipStrokeWidth">1dp</item>
+    <item name="chipIconVisible">false</item>
+    <item name="checkedIconVisible">false</item>
+    <item name="ensureMinTouchTargetSize">true</item>
+    <item name="rippleColor">@color/channel_ui_pressed</item>
+  </style>
+  <style name="ShapeAppearanceOverlay.Channels.Control" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/channel_ui_corner_control</item>
+  </style>
+</resources>
