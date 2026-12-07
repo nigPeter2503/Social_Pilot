@@ -6,7 +6,19 @@ Nguyễn Đức Đạt chạy ngày 01/12/2026 trên bản thay đổi từ `e87
 
 Kết quả fixture gồm 20/20 mẫu đúng oracle. 12 lượt một kênh gửi 4 lượt text cho đúng kênh. Tám lượt hai kênh đều có khoảng chồng lấp dương ở OUTLINE, xác nhận bằng barrier và timestamp trên đồng hồ fixture dùng chung. Có 26 gói hoàn tất. Hai nhánh Instagram lỗi ở IMAGE giữ draft, trả 0 gói. Hai nhánh Facebook cùng phiên vẫn có gói riêng. Đồng hồ fixture cho biết thứ tự và chồng lấp, không dùng để báo độ trễ provider.
 
-Dữ liệu và provider trong phép thử là giả, ảnh template dùng PNG header fixture. Không đo chất lượng ngôn ngữ sinh ra, chuẩn ảnh hoặc chi phí thật. Truy vết hướng tích hợp qua [hợp đồng bàn giao](../agent-pipeline-text-stages.md). Consumer editor production và chạy 20 mẫu qua provider thật giữ `NOT_RUN`.
+Dữ liệu và provider trong phép thử là giả, ảnh template dùng PNG header fixture. Chất lượng nội dung, chuẩn ảnh và chi phí thật nằm ngoài phép thử này. [Hợp đồng bàn giao](../agent-pipeline-text-stages.md)
+
+<a id="main-recheck"></a>
+
+## Kiểm lại trên main
+
+Đạt kiểm lại mã tại [`b5dc95fe`](https://github.com/nigPeter2503/Social_Pilot/commit/b5dc95fee71c52e07222c64a8a8c05cc401e19b1), gồm pipeline đã merge qua [#112](https://github.com/nigPeter2503/Social_Pilot/pull/112) và consumer vào `main` qua [#129](https://github.com/nigPeter2503/Social_Pilot/pull/129). [`ChannelPackage.of`](../../android/app/src/main/java/com/socialpilot/app/domain/agent/ChannelPackage.java) chỉ xuất gói cho nhánh đã hoàn thành cả sáu bước và có ảnh cùng kênh/revision. [`AgentRunViewModel.persistCompleted`](../../android/app/src/main/java/com/socialpilot/app/ui/AgentRunViewModel.java) nhận gói, đối chiếu brief/kết nối và kiểm file ảnh còn đọc được. [`EditorDao.saveGeneratedVersion`](../../android/app/src/main/java/com/socialpilot/app/data/local/EditorDao.java) kiểm revision của kết nối, brief và bản cha trong transaction, rồi lưu phiên bản mới chưa duyệt.
+
+Môi trường Windows 11 build 26300, JDK 21.0.10, Gradle 8.13, AGP 8.13.2, compile SDK 36 và emulator SocialPilotUiSmoke API 37 x86_64. `gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest --offline` đạt. Toàn bộ unit test đạt 749/749, gồm `ChannelPipelineTest` 35/35. Trace `SP031` có 20 brief, 28 nhánh, 26 gói đủ sáu bước và hai lỗi IMAGE của Instagram (`VI-04`, `EN-04`). Mỗi nhánh Facebook cùng phiên vẫn có gói.
+
+`ChannelPackageHandoffDeviceTest` thực chạy 2/2 ca qua AndroidJUnitRunner. Ca đầu dùng provider text fixture, renderer Canvas và DAO trên Room in-memory. Facebook và Instagram có PNG, tham chiếu và phiên bản chưa duyệt riêng. Ca sau kiểm guard khi brief, bản cha hoặc revision kết nối đã đổi. Phép thử thiết bị đi từ pipeline đến DAO. [Ảnh UI và hồ sơ riêng của #129](sp-068-redesign-2026-12-02/README.md)
+
+Lượt AI dùng provider thật và luồng hoàn chỉnh từ AI tới bài đăng thật hai kênh vẫn `NOT_RUN`. Thiện nhận đường lưu phiên bản để đối chiếu SP-036. Nghị nhận trace 20 brief và phạm vi kiểm thử offline để đối chiếu SP-056.
 
 ## Trace của lần chạy
 
