@@ -15,7 +15,8 @@ import com.socialpilot.app.data.local.commentsync.CommentTables;
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
         ContentVersionEntity.class, VersionApprovalEntity.class,
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
-        CommentTables.Membership.class}, version = 5, exportSchema = true)
+        CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class},
+        version = 6, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema {
     public static final String FILE_NAME = "socialpilot.db";
 
@@ -24,7 +25,8 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
     /** Shared production migration chain; named files also allow isolated device verification. */
     public static AppDatabase open(Context context, String name) {
         return Room.databaseBuilder(context, AppDatabase.class, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build();
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                .build();
     }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -115,7 +117,24 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
         }
     };
 
+    public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE publish_jobs (jobId TEXT NOT NULL PRIMARY KEY, "
+                    + "channelId TEXT NOT NULL, briefId TEXT NOT NULL, approvedVersionId TEXT NOT NULL, "
+                    + "connectionRevision INTEGER NOT NULL, createdAt INTEGER NOT NULL, state TEXT NOT NULL, "
+                    + "dispatchId TEXT, containerId TEXT, postId TEXT, permalink TEXT, errorCode TEXT, "
+                    + "nextAction TEXT, localPostId TEXT)");
+            db.execSQL("CREATE UNIQUE INDEX index_publish_jobs_channelId_briefId_approvedVersionId "
+                    + "ON publish_jobs(channelId, briefId, approvedVersionId)");
+            db.execSQL("CREATE TABLE publish_request_keys (requestId TEXT NOT NULL PRIMARY KEY, "
+                    + "jobId TEXT NOT NULL, connectionRevision INTEGER NOT NULL, "
+                    + "FOREIGN KEY(jobId) REFERENCES publish_jobs(jobId) ON UPDATE NO ACTION ON DELETE CASCADE)");
+            db.execSQL("CREATE INDEX index_publish_request_keys_jobId ON publish_request_keys(jobId)");
+        }
+    };
+
     @Override public abstract CommentSyncDao commentSync();
+    public abstract PublishJobDao publishJobs();
     public abstract DraftDao drafts();
     public abstract ChannelDao channels();
     public abstract BriefDao briefs();

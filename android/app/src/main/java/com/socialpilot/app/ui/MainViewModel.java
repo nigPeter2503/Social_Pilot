@@ -74,6 +74,7 @@ public final class MainViewModel extends AndroidViewModel {
     private final ChannelRepository channels;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<SaveState> saveState = new MutableLiveData<>(SaveState.IDLE);
+    private String savedBriefId;
     private final MutableLiveData<OAuthUiState> oauthState = new MutableLiveData<>(new OAuthUiState(OAuthStatus.IDLE, null));
     private final MutableLiveData<InstagramPublishRepository.Result> instagramResult = new MutableLiveData<>();
     private final MutableLiveData<Boolean> instagramBusy = new MutableLiveData<>(false);
@@ -183,6 +184,7 @@ public final class MainViewModel extends AndroidViewModel {
                         facebookPageCheck.setValue(null);
                     }
                 }
+                if (completed != DisconnectState.FAILED) refreshChannelOptions();
                 disconnectState.setValue(completed);
             });
         });
@@ -244,7 +246,12 @@ public final class MainViewModel extends AndroidViewModel {
     public boolean isInstagramApprovedFor(InstagramMetadata connection) {
         return approvedSession != null && approvedSession.matches(connection);
     }
-    public void acknowledge() { saveState.setValue(SaveState.IDLE); }
+    String savedBriefId() { return savedBriefId; }
+
+    public void acknowledge() {
+        savedBriefId = null;
+        saveState.setValue(SaveState.IDLE);
+    }
 
     public void save(String topic) {
         if (saveState.getValue() == SaveState.SAVING) return;
@@ -290,8 +297,10 @@ public final class MainViewModel extends AndroidViewModel {
             }
             List<Scope> scopes = new ArrayList<>();
             for (ChannelRepository.Snapshot selected : selectedChannels) scopes.add(selected.scope);
-            briefRepository.saveDraft(form, scopes, (id, saved) -> new Handler(Looper.getMainLooper()).post(
-                    () -> saveState.setValue(saved ? SaveState.SAVED : SaveState.FAILED)));
+            briefRepository.saveDraft(form, scopes, (id, saved) -> new Handler(Looper.getMainLooper()).post(() -> {
+                savedBriefId = saved ? id : null;
+                saveState.setValue(saved ? SaveState.SAVED : SaveState.FAILED);
+            }));
         });
     }
 
@@ -304,14 +313,31 @@ public final class MainViewModel extends AndroidViewModel {
         connect("INSTAGRAM");
     }
 
+    void loadBrief(String briefId, BriefRepository.SnapshotReader reader) {
+        briefRepository.readSnapshot(briefId, snapshot -> main.post(() -> reader.complete(snapshot)));
+    }
+
+    void assignBriefChannels(String briefId, long expectedRevision,
+            List<ChannelRepository.Snapshot> selectedChannels) {
+        if (saveState.getValue() == SaveState.SAVING) return;
+        List<Scope> scopes = new ArrayList<>();
+        for (ChannelRepository.Snapshot selected : selectedChannels) scopes.add(selected.scope);
+        saveState.setValue(SaveState.SAVING);
+        briefRepository.assignInitialTargets(briefId, expectedRevision, scopes,
+                (id, saved) -> main.post(() -> {
+                    savedBriefId = saved ? id : null;
+                    saveState.setValue(saved ? SaveState.SAVED : SaveState.FAILED);
+                }));
+    }
+
     private void connect(String provider) {
-        oauthState.setValue(new OAuthUiState(OAuthStatus.STARTING, null));
-        facebookOAuth.start(provider, oauthListener());
+        oauthState.setValue(new OAuthUiState(OAuthStatus.STARTING, null, provider));
+        facebookOAuth.start(provider, oauthListener(provider));
     }
 
     public void handleFacebookCallback(Uri callback) {
         oauthState.setValue(new OAuthUiState(OAuthStatus.EXCHANGING, null));
-        facebookOAuth.handleCallback(callback, oauthListener());
+        facebookOAuth.handleCallback(callback, oauthListener(null));
     }
 
     public void consumeAuthorizationUrl() {
@@ -398,10 +424,10 @@ public final class MainViewModel extends AndroidViewModel {
         });
     }
 
-    private FacebookOAuthCoordinator.Listener oauthListener() {
+    private FacebookOAuthCoordinator.Listener oauthListener(String startingProvider) {
         return new FacebookOAuthCoordinator.Listener() {
             @Override public void onAuthorizationUrl(String url) {
-                oauthState.setValue(new OAuthUiState(OAuthStatus.AUTHORIZATION_READY, url));
+                oauthState.setValue(new OAuthUiState(OAuthStatus.AUTHORIZATION_READY, url, startingProvider));
             }
             @Override public void onConnected(String provider, String displayName, String accountId, String sessionId) {
                 String summary = displayName + " (" + accountId + ")";
@@ -415,10 +441,14 @@ public final class MainViewModel extends AndroidViewModel {
                 } else if (currentFacebookPageCheck() == PageCheck.IDLE) {
                     facebookPageCheck.setValue(null);
                 }
+                refreshChannelOptions();
                 oauthState.setValue(new OAuthUiState(OAuthStatus.CONNECTED, summary, provider));
             }
             @Override public void onFailure(String code) {
-                oauthState.setValue(new OAuthUiState(OAuthStatus.FAILED, code));
+                onFailure(startingProvider, code);
+            }
+            @Override public void onFailure(String provider, String code) {
+                oauthState.setValue(new OAuthUiState(OAuthStatus.FAILED, code, provider));
             }
         };
     }

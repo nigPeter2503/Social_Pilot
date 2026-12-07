@@ -71,7 +71,7 @@ public final class CheckpointPolicy {
     /**
      * The meaning of a stored snapshot after process death. RUNNING stages become INTERRUPTED with
      * their attempt, requestId and checkpointed text kept; RUNNING branches become INTERRUPTED at
-     * that stage (or at the first incomplete text stage when none had started). Finished branches
+     * that stage (or at the first incomplete stage when none had started). Finished branches
      * are unchanged. The revision moves forward so the recovered state wins over the stored one.
      */
     public static PipelineSnapshot recover(PipelineSnapshot stored, long now) {
@@ -91,14 +91,7 @@ public final class CheckpointPolicy {
                 if (at == null) at = result.stage;
             }
         }
-        if (at == null) {
-            for (StageResult result : branch.stages) {
-                if (result.stage.textStage && result.status != StageResult.Status.COMPLETED) {
-                    at = result.stage;
-                    break;
-                }
-            }
-        }
+        if (at == null) at = branch.firstIncompleteStage();
         if (at == null) at = PipelineStage.RULE_CHECK;
         return next.withStatus(next.stage(at), ChannelBranch.Status.INTERRUPTED, at);
     }

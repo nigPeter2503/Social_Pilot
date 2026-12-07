@@ -20,6 +20,7 @@ import com.socialpilot.app.data.ai.image.OpenAiImageProvider;
 import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
 import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
@@ -34,9 +35,11 @@ import okhttp3.OkHttpClient;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.BriefRepository;
+import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
+import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
@@ -68,8 +71,10 @@ public final class AppContainer {
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
     public final FacebookOAuthCoordinator facebookOAuth;
+    public final ChannelDirectoryRepository channelDirectory;
     public final EncryptedOAuthStore oauthStore;
     public final InstagramPublishRepository instagram;
+    public final MetaPublishAdapter metaPublish;
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
     public final SecretStore socialSecrets;
     public final ChannelRepository channels;
@@ -84,7 +89,7 @@ public final class AppContainer {
     /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
     public final AttemptLedger ledger;
     public final AiGateway ai;
-    /** Week-3 text pipeline (SP-031); every stage goes through {@link #ai}. */
+    /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
@@ -177,9 +182,11 @@ public final class AppContainer {
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
-                com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
+                CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
+        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
         instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);

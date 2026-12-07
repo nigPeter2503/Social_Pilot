@@ -1,0 +1,32 @@
+<resources>
+  <color name="sp_paper">#1E1728</color>
+  <color name="sp_surface">#292032</color>
+  <color name="sp_ink">#F5EEFC</color>
+  <color name="sp_muted">#C8BCD6</color>
+  <color name="sp_border">#4D3D5B</color>
+  <color name="sp_inset_surface">#38294C</color>
+  <color name="sp_control">#A995BD</color>
+  <color name="sp_accent">#D7BAFF</color>
+  <color name="sp_on_accent">#27143F</color>
+  <color name="sp_brand">#D7BAFF</color>
+  <color name="sp_brand_pressed">#BB96EF</color>
+  <color name="sp_on_brand">#27143F</color>
+  <color name="sp_hero">#352546</color>
+  <color name="sp_hero_ink">#F8EFFF</color>
+  <color name="sp_hero_muted">#E0CCEF</color>
+  <color name="sp_lime">#D9ECA0</color>
+  <color name="sp_lime_ink">#26300F</color>
+  <color name="sp_hero_instagram">#54348A</color>
+  <color name="sp_success">#B5E4BD</color>
+  <color name="sp_success_surface">#243D30</color>
+  <color name="sp_warning">#FFC5AC</color>
+  <color name="sp_warning_surface">#4B2C26</color>
+  <color name="sp_error">#FFC5AC</color>
+  <color name="sp_error_surface">#4B2C26</color>
+  <color name="sp_link">#D7BAFF</color>
+  <color name="sp_facebook_tile">#303A60</color>
+  <color name="sp_facebook_mark">#C0D1FF</color>
+  <color name="sp_instagram_tile">#512D45</color>
+  <color name="sp_instagram_mark">#F5B8D4</color>
+  <bool name="sp_light_bars">false</bool>
+</resources>

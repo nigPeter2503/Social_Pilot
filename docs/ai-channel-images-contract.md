@@ -4,15 +4,18 @@ Issue [#34](https://github.com/nigPeter2503/Social_Pilot/issues/34) · F2.B3, F8
 
 ## 1. Cấu hình theo kênh
 
-`ImageSpec.defaults(platform)`:
+`ImageSpec.defaults(platform)` đặt `PROVISIONAL`, truyền `specVerified=false` vào asset và giữ `providerSize=null` cho đến khi ứng viên API và cách tính chi phí được kiểm chứng trên app. Khi model vượt qua các gate còn lại nhưng thiếu `providerSize`, service trả template với lý do `IMAGE_SIZE_UNVERIFIED`.
 
-| Kênh | Kích thước template | Phong cách sinh ảnh | Màu template |
+### Cấu hình đề xuất để Thiện đối chiếu với editor
+
+Tài liệu OpenAI và Meta được đối chiếu ngày **01/12/2026**. Kích thước ở cột thử API là đề xuất dựa trên tài liệu. Cả hai kênh giữ `PROVISIONAL` đến khi có xác nhận của Thiện và bằng chứng trên bản tích hợp.
+
+| Kênh | Template trong app | Ứng viên cho lượt thử Images API | Ràng buộc khi đăng ảnh |
 |---|---|---|---|
-| Facebook | 1080 × 1080 | ảnh vuông gọn cho bài Page, không chữ trong ảnh | xanh đậm → xanh, vạch vàng |
-| Instagram | 1080 × 1350 | ảnh feed dọc, chủ thể nổi bật, không chữ trong ảnh | tím → cam, vạch trắng |
+| Facebook Page | PNG **1080 × 1080**, tỉ lệ 1:1. Phong cách ảnh vuông gọn, không chữ. Template xanh, điểm nhấn vàng. [PNG thiết bị](evidence/sp-032-template-facebook-2026-11-23.png) | `1024x1024`, 1:1. Giữ bố cục vuông và chủ thể rõ. | Page Photos chấp nhận PNG và JPEG, tối đa 10 MB. Meta khuyến nghị PNG không quá 1 MB để tránh vỡ hình. Mẫu 1200 × 630 của SP-010 dùng cho ca đăng thử. [Meta Page Photos](https://developers.facebook.com/docs/graph-api/reference/page/photos/) · [Hồ sơ SP-010](evidence/sp-010-photo-alt-text-2026-11-12.md) |
+| Instagram Professional feed | PNG **1080 × 1350**, tỉ lệ 4:5. Phong cách dọc sáng, chủ thể nổi bật, không chữ. Template tím–cam, điểm nhấn trắng. [PNG thiết bị](evidence/sp-032-template-instagram-2026-11-23.png) | `1024x1280`, 4:5. Giữ chủ thể nổi bật theo khung dọc. | Đầu vào đăng ảnh qua `image_url` là JPEG, tối đa 8 MB. Meta nhận tỉ lệ 4:5 đến 1,91:1, điều chỉnh chiều rộng về khoảng 320–1440 px và dùng sRGB. PNG nội bộ cần được chuẩn bị thành JPEG ở biên publish SP-025. [Meta IG User Media](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) · [Hồ sơ SP-065](sp-065-instagram-oauth-verification.md) |
 
-- **Tất cả là `PROVISIONAL`.** Repo chưa có thông số nền tảng đã chốt; các số trên chỉ để template chạy. `ImageAsset.specVerified = false` đi theo mọi ảnh để SP-025 chặn hoặc xác nhận trước khi đăng.
-- `providerSize` (kích thước gửi API ảnh) mặc định là `null` vì chưa có size được xác minh cho model nào. Khi `null`, service không gọi API và dùng template (`IMAGE_SIZE_UNVERIFIED`).
+Đề xuất thử `POST /v1/images/generations` với `gpt-image-2.5-flare-2026-09-08`, `quality=low`, `output_format=png`, `n=1` và `size` tường minh. API công bố hỗ trợ kích thước tùy chọn cho snapshot này khi hai chiều chia hết cho 16, tỉ lệ trong khoảng 1:3–3:1 và thỏa giới hạn model. Hai ứng viên trên đáp ứng các tiêu chí đó theo tài liệu. Hai độ phân giải template 1080 px không dùng trực tiếp làm `size` cho Flare. Adapter hiện gửi `model/prompt/size/n`, nên việc ghim chất lượng thuộc bước tích hợp sau. [OpenAI Images API](https://developers.openai.com/api/reference/resources/images/methods/generate) · [Trang model Flare](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare)
 
 ## 2. Luồng `ImageService`
 
@@ -31,7 +34,7 @@ generate(request) → model IMAGE đã chọn → blockFor(IMAGE): capability im
 - **Hủy:** trước khi chạy → không gửi. Trong lúc chạy → hủy HTTP Call. Nếu ảnh vẫn về thì vẫn quyết toán (đã bị tính phí) nhưng **không lưu file**. Vượt trần ngân sách giữa chừng → `FAILED`, `budgetStopped = true`.
 - **Revision:** kiểm trước khi lưu file. Sau khi lưu, `AppContainer` chốt kết quả giao ảnh qua `ChannelRepository` dưới cùng khóa với ngắt và kết nối lại, dựa trên revision đang hoạt động trong Room. Job template, fallback và generated đều được theo dõi đến hết callback. Nếu hook hủy trước khi chốt kết quả hoặc revision đã cũ, service xóa file của job và trả `CANCELLED` hoặc `STALE`. Lượt đã gửi vẫn đi qua quyết toán hiện có.
 - Nếu đọc revision lỗi trước dispatch, trước khi lưu hoặc lúc chốt giao ảnh, job còn hoạt động kết thúc bằng `FAILED` với mã `REVISION_CHECK_FAILED`. Lỗi trước dispatch không gọi provider. Lỗi sau dispatch vẫn giữ kết quả quyết toán, không bàn giao ảnh và dọn file nếu đã lưu.
-- Callback chạy ngoài khóa. Khi editor nhận ảnh để ghi một version, editor kiểm kênh và revision rồi ghi version trong cùng transaction Room. Nếu kết quả bị từ chối, dọn file qua quy tắc tham chiếu của editor.
+- Callback chạy ngoài khóa. Pipeline kiểm lại revision khi nhận ảnh và trước khi đóng gói. Nếu mất hiệu lực ở điểm giao ảnh, pipeline dọn file chưa được nhận. Khi editor nhận gói, editor kiểm revision và expected current trong cùng transaction ghi version. File đã bàn giao đi qua quy tắc tham chiếu của editor.
 
 ## 3. Lưu trữ
 
@@ -44,8 +47,22 @@ generate(request) → model IMAGE đã chọn → blockFor(IMAGE): capability im
 ## 4. Adapter và registry
 
 - `OpenAiImageProvider`: `POST /v1/images/generations` với `model`, `prompt`, `size`, `n = 1`; đọc `data[0].b64_json`. Định dạng wire chỉ mới kiểm bằng MockWebServer. Giới hạn body 40 MB, không theo redirect, không retry.
-- Registry thêm ứng viên `gpt-image-2.5-flare` (`IMAGE`), `UNVERIFIED`, capability `UNKNOWN`, `price = null`, cần xác minh model/size/định dạng phản hồi/giá theo ảnh theo nguồn ghi trong file. Hiện mọi đường sinh ảnh đều bị chặn nên app luôn dùng template.
+- Registry có ứng viên `gpt-image-2.5-flare` (`IMAGE`), `UNVERIFIED`, capability `UNKNOWN`, `price=null`. Tài liệu công khai đã xác nhận model và endpoint. App dùng template trong khi chờ kiểm chứng phản hồi thật và xử lý giá theo token.
 - Màn hình AI hiện có thêm dòng chọn model cho "Ảnh theo kênh".
+
+### Nguồn giá cho GPT-Image-2.5 Flare
+
+Bảng dùng giá **Standard**, USD trên một triệu token, tra ngày **01/12/2026**. Direct Images API không áp dụng giá cached input. [OpenAI Pricing](https://developers.openai.com/api/docs/pricing) · [Hướng dẫn tính phí ảnh](https://developers.openai.com/api/docs/guides/image-generation#calculating-costs)
+
+| Thành phần | Đơn giá | Trường usage để đối chiếu |
+|---|---:|---|
+| Text đầu vào | 5 USD / 1 triệu | `usage.input_tokens_details.text_tokens` |
+| Ảnh đầu vào nếu có | 8 USD / 1 triệu | `usage.input_tokens_details.image_tokens` |
+| Ảnh đầu ra | 30 USD / 1 triệu | `usage.output_tokens_details.image_tokens` khi provider trả chi tiết. Đối chiếu `usage.output_tokens` cho phản hồi chỉ có ảnh. |
+
+Với `T` token text vào, `I` token ảnh vào và `O` token ảnh ra, ước tính là `(5*T + 8*I + 30*O) / 1_000_000` USD. Ví dụ số học với 100 token text, 0 token ảnh vào và 1.000 token ảnh ra cho **0,03050 USD**. Đó là số minh họa, chưa phải dữ liệu đo cho hai preset. Phần ảnh đầu ra thay đổi theo kích thước và chất lượng. Usage chưa đủ để tính giữ trạng thái chưa rõ. [Schema usage](https://developers.openai.com/api/reference/resources/images/methods/generate) · [Đơn giá và giới hạn theo tier](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare)
+
+`ImageService` hiện reserve và settle theo `PriceSheet.perImage`. Số token trong phản hồi đang được giữ dưới dạng tổng, và adapter chưa ghim `quality`. Do đó giá theo token ở bảng này chỉ dùng để đối chiếu, registry tiếp tục `UNVERIFIED`, `price=null` và `providerSize=null` ở các preset mặc định. Trước khi bật cần định giá được trần giữ theo kích thước/chất lượng, đọc nhóm usage để quyết toán, rồi xác nhận quyền thử, tier/quota của project, số lượt cho phép và trần chi. Các giới hạn được công bố theo tier không xác nhận quyền dùng của project thử. API thật vẫn `NOT_RUN`.
 
 ## 5. Kiểm thử
 

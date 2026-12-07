@@ -10,6 +10,7 @@ import androidx.room.testing.MigrationTestHelper;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.util.Arrays;
 import java.util.Collections;
@@ -41,8 +42,46 @@ public final class EditorPersistenceInstrumentedTest {
             assertThrows(IllegalStateException.class,
                     () -> editor.requireEnqueueable("brief-1", "fb", "fb-v2"));
             assertEquals(1, editor.approvalCount("fb-v1"));
+            assertEquals(Collections.singletonList("fb-v1"), editor.approvedHistory("brief-1", "fb"));
+            assertEquals(Collections.singletonList("li-v1"), editor.approvedHistory("brief-1", "li"));
             editor.approve("brief-1", "fb", "fb-v2", 102);
             assertEquals("fb-v2", editor.requireEnqueueable("brief-1", "fb", "fb-v2").versionId);
+        } finally {
+            database.close();
+        }
+    }
+
+    @Test public void assignInitialTargetsChecksRevisionAndPreservesTheOfflineBrief() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        AppDatabase database = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
+        try {
+            BriefDao dao = database.briefs();
+            dao.insert(new BriefEntity("offline", null, "Topic", "Goal", "Audience", "Tone", "vi", 100, 100),
+                    Collections.singletonList(new BriefSourceEntity("source", "offline", "TEXT", "Notes", 0)),
+                    Collections.emptyList());
+            ChannelEntity channel = new ChannelEntity();
+            channel.channelId = "fb";
+            channel.platform = "FACEBOOK";
+            channel.accountType = "PAGE";
+            channel.externalAccountId = "page-1";
+            channel.displayName = "Page";
+            channel.status = "CONNECTED";
+            channel.connectionRevision = 2;
+            database.channels().save(channel);
+            var targets = Collections.singletonList(new BriefTargetEntity("offline", "fb", "FACEBOOK"));
+            var retired = Collections.singletonList(new Scope("FACEBOOK", "fb", 1));
+            var current = Collections.singletonList(new Scope("FACEBOOK", "fb", 2));
+            assertThrows(IllegalStateException.class, () -> dao.assignInitialTargets("offline", 100, targets, retired));
+            assertEquals(0, dao.targets("offline").size());
+            assertEquals(100, dao.get("offline").updatedAt);
+
+            dao.assignInitialTargets("offline", 100, targets, current);
+            long revision = dao.get("offline").updatedAt;
+            assertThrows(IllegalStateException.class, () -> dao.assignInitialTargets("offline", revision, targets, current));
+            assertEquals(1, dao.countByTopic("Topic"));
+            assertEquals("fb", dao.targets("offline").get(0).channelId);
+            assertEquals("Notes", dao.sources("offline").get(0).value);
+            assertEquals(100, dao.get("offline").createdAt);
         } finally {
             database.close();
         }
