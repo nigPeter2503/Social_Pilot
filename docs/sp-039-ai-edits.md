@@ -1,0 +1,34 @@
+# SP-039 — Đề xuất AI trong editor
+
+Thiện thực hiện; kiểm chứng ngày 07/12/2026, trên main gốc `3682615`.
+
+## Phần đã triển khai
+
+Từ editor của một phiên bản đã lưu, mở **Viết lại và tạo hook bằng AI**. Lưu sửa tay trước khi mở. Chọn vùng văn bản rồi yêu cầu viết lại; phần ngoài vùng chọn được giữ nguyên bằng phép ghép chuỗi cục bộ. Không cắt giữa cặp surrogate UTF-16.
+
+**Tạo 3 hook** yêu cầu đúng ba chuỗi khác nhau, không rỗng và không xuống dòng. Chọn một phương án chỉ thay dòng đầu, giữ nguyên phần thân. Phản hồi sai cấu trúc bị từ chối.
+
+**Tạo lại ảnh cho kênh này** dùng ImageService chung, cấu hình kích thước theo nền tảng và ngân sách chung. Nếu dịch vụ dùng template dự phòng, giao diện ghi rõ đây là ảnh cục bộ, chưa phải bằng chứng ảnh AI thật. Văn bản và phiên bản kênh khác được giữ nguyên.
+
+Không phản hồi nào tự ghi phiên bản. Bấm **Lưu đề xuất thành bản chưa duyệt** mới tạo version con bằng transaction hiện có. Kiểm tra version gốc, revision brief và revision kết nối trước khi ghi; phiên bản mới cần duyệt lại. Hủy hoặc đóng màn hình vô hiệu hóa callback cũ và dọn ảnh chưa được nhận. Không sửa schema Room.
+
+## Kiểm chứng
+
+Windows, JDK/Gradle theo repo; emulator Android API 36. `assembleDebug`, `testDebugUnitTest`, `lintDebug`, `assembleDebugAndroidTest` đạt. Ba unit test TextRevision đạt; bốn ca AiTextEditDeviceTest đạt trên APK sau sửa system insets:
+
+1. Ba hook, chọn B chỉ thay mở đầu, bỏ approval cũ.
+2. Có phiên bản mới được duyệt trước lúc áp dụng: từ chối đề xuất cũ, giữ version và approval mới.
+3. Không đủ ngân sách: không dispatch provider, giữ dữ liệu và approval.
+4. Tạo ảnh template rồi áp dụng: giữ caption, chỉ đổi ảnh kênh chọn, không đổi version/approval kênh còn lại.
+
+Các ca dùng provider giả và ledger/Room thật; không dùng key người dùng. Ảnh chụp là fixture, không chứng minh Meta hoặc provider AI thật:
+
+![Ba hook fixture](evidence/sp-039/sp039-hooks-fixture.png)
+![Ảnh template fixture](evidence/sp-039/sp039-image-fixture.png)
+
+## Phần còn thiếu để nghiệm thu toàn bộ SP-039
+
+- Alt text có thể sửa và lưu theo version: cần phối hợp Đạt chốt schema/migration chung, hiện chưa triển khai và chưa đổi database version.
+- Minh xác nhận capability/giới hạn alt text và payload đăng thật theo nền tảng; chưa có bàn giao này. Không gửi alt text giả định vào adapter.
+- Chưa thử provider AI BYOK thật, gửi alt text Meta thật, TalkBack hoặc toàn bộ biến thể cấu hình màn hình. Các kiểm tra fixture không thay cho các bằng chứng này.
+- Cần hai reviewer khác tác giả và xử lý review trước merge; issue #41 vẫn mở.

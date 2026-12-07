@@ -304,4 +304,23 @@
     <string name="agent_step_image">Ảnh hoặc mẫu</string>
     <string name="agent_step_package">Đóng gói</string>
     <string name="agent_open_for">Chạy AI cho %1$s</string>
+  <string name="ai_edit_open">Viết lại và tạo hook bằng AI</string>
+  <string name="ai_edit_help">Chọn vùng văn bản cần viết lại. Ba hook thay dòng mở đầu; phần thân được giữ nguyên. Đề xuất chỉ được lưu khi bạn bấm áp dụng và cần duyệt lại.</string>
+  <string name="ai_edit_instruction">Yêu cầu viết lại (ví dụ: ngắn gọn hơn)</string>
+  <string name="ai_edit_rewrite">Viết lại vùng đã chọn</string>
+  <string name="ai_edit_hooks">Tạo 3 hook</string>
+  <string name="ai_edit_apply">Lưu đề xuất thành bản chưa duyệt</string>
+  <string name="ai_edit_unavailable">Cần phiên bản hiện tại và kênh đã kết nối. Hãy mở lại sau khi dữ liệu sẵn sàng.</string>
+  <string name="ai_edit_ready">Chọn vùng hoặc tạo ba hook cho phiên bản này.</string>
+  <string name="ai_edit_offline">Đang offline; chưa thể gọi AI mới.</string>
+  <string name="ai_edit_selection_only">Màn này chỉ chọn vùng. Hãy sửa tay ở editor chính rồi lưu trước.</string>
+  <string name="ai_edit_select">Chọn một vùng văn bản không rỗng.</string>
+  <string name="ai_edit_running">Đang tạo đề xuất qua ngân sách AI…</string>
+  <string name="ai_edit_failed">Không có đề xuất hợp lệ. Kiểm tra mạng, model, key và ngân sách; không lưu thay đổi.</string>
+  <string name="ai_edit_choose">Chọn hook</string>
+  <string name="ai_edit_review">Đọc lại đề xuất trước khi lưu; chưa thay đổi phiên bản.</string>
+  <string name="ai_edit_cancelled">Đã hủy; phản hồi cũ không được áp dụng.</string>
+  <string name="ai_edit_stale">Không lưu được: phiên bản, brief hoặc kết nối có thể đã đổi. Quay lại editor để kiểm tra; bản hiện tại được giữ.</string>
+  <string name="ai_edit_image">Tạo lại ảnh cho kênh này</string>
+  <string name="ai_edit_template">Đang xem ảnh template dự phòng cục bộ; chưa phải ảnh AI hoặc payload đăng đã xác minh. Lưu tạo bản mới cần duyệt lại.</string>
 </resources>
