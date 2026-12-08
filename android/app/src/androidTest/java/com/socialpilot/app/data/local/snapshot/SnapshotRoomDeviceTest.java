@@ -16,11 +16,11 @@ import java.util.concurrent.*;
 import org.junit.*;
 import static org.junit.Assert.*;
 
-/** MO_PHONG persistence proof. No provider IO and no production schema registration. */
+/** Production AppDatabase v7 persistence proof with MO_PHONG inputs; no provider IO. */
 public class SnapshotRoomDeviceTest {
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    private final String name = "sp045-candidate-tests.db";
-    private SnapshotCandidateDatabase database;
+    private final String name = "sp045-production-tests.db";
+    private AppDatabase database;
     private RoomSnapshotDao dao;
     private final Snapshot.Scope a = scope("A", 7), b = scope("B", 7);
     private static final long AT = 1_795_060_800_000L;
@@ -33,8 +33,7 @@ public class SnapshotRoomDeviceTest {
         return new Snapshot.Scope(Platform.FACEBOOK, FollowerRequest.Account.FACEBOOK_PAGE, "mock-" + id, "mock-page-" + id, revision);
     }
     private void open() {
-        database = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name)
-                .addMigrations(SnapshotCandidateDatabase.PROPOSED_6_7).build();
+        database = AppDatabase.open(context, name);
         dao = new RoomSnapshotDao(database, FollowerResult.Source.MO_PHONG, RoomSnapshotDao.PostOwnership.UNAVAILABLE);
     }
     private String phase() { return InstrumentationRegistry.getArguments().getString("roomPhase"); }
@@ -201,6 +200,48 @@ public class SnapshotRoomDeviceTest {
         } finally { pool.shutdownNow(); }
     }
 
+    @Test public void retiredCleanupAfterRestartDeletesEveryNamespaceAndKeepsBAndNextRevision() {
+        write("old", "old", AT + 1, sample(1L, AT + 1, null, null));
+        RoomSnapshotDao real = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
+                RoomSnapshotDao.PostOwnership.UNAVAILABLE);
+        MetricSample fixture = new MetricSample(FOLLOWER, 0L, null, AT + 1, "COLLECTION", AT + 1,
+                null, null, null, null, null, "v27.0", FollowerResult.Source.API_THAT, "FAKE-no-HTTP");
+        SnapshotWriter.production(real).write("old", AT, AT + 1,
+                Collections.singletonList(reading(a, "old", Collections.singletonList(fixture))));
+        SnapshotWriter.simulation(dao).write("b", AT, AT + 1, Collections.singletonList(
+                reading(b, "b", Collections.singletonList(sample(2L, AT + 1, null, null)))));
+        Snapshot.Scope fresh = scope("A", 8); bind(fresh, "CONNECTED");
+        SnapshotWriter.simulation(dao).write("fresh", AT, AT + 2, Collections.singletonList(
+                reading(fresh, "fresh", Collections.singletonList(sample(3L, AT + 2, null, null)))));
+        database.close(); open();
+        dao.deleteRetired("FACEBOOK", a.channelId(), 7);
+        database.close(); open();
+        dao.deleteRetired("FACEBOOK", a.channelId(), 7);
+        for (String namespace : Arrays.asList("API_THAT", "MO_PHONG")) {
+            assertTrue(database.snapshotQueries().headers(namespace, a.channelId(), 7).isEmpty());
+            assertTrue(database.snapshotQueries().attempts(namespace, a.channelId(), 7, Long.MAX_VALUE).isEmpty());
+        }
+        assertEquals(1, dao.read(fresh, FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).snapshots().size());
+        assertEquals(1, dao.read(b, FollowerResult.Source.MO_PHONG, 0, Long.MAX_VALUE).snapshots().size());
+        assertNotNull(database.snapshotQueries().definition(FOLLOWER.definitionId()));
+        try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("PRAGMA foreign_key_check")) {
+            assertEquals(0, rows.getCount());
+        }
+    }
+
+    @Test public void physicalChannelDeletionCascadesPrivateInputsAndDefinitionsRemainShared() {
+        Snapshot saved = write("first", "first", AT + 1, sample(0L, AT + 1, null, null));
+        androidx.sqlite.db.SupportSQLiteDatabase sql = database.getOpenHelper().getWritableDatabase();
+        assertThrows(android.database.sqlite.SQLiteConstraintException.class, () -> sql.execSQL(
+                "DELETE FROM metric_definitions WHERE definitionId='mock-followers-v1'"));
+        sql.execSQL("DELETE FROM channels WHERE channelId='mock-A'");
+        assertTrue(database.snapshotQueries().samples(saved.snapshotId()).isEmpty());
+        assertTrue(database.snapshotQueries().headers("MO_PHONG", a.channelId(), 7).isEmpty());
+        assertTrue(database.snapshotQueries().attempts("MO_PHONG", a.channelId(), 7, Long.MAX_VALUE).isEmpty());
+        assertNotNull(database.snapshotQueries().definition(FOLLOWER.definitionId()));
+        assertNotNull(database.channels().find(b.channelId()));
+    }
+
     @Test public void invalidationSerializesWithCommitAndRejectsLateWrite() throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(2);
         CountDownLatch inside = new CountDownLatch(1), release = new CountDownLatch(1), invalidating = new CountDownLatch(1);
@@ -237,10 +278,14 @@ public class SnapshotRoomDeviceTest {
         assertEquals(1, history(0, Long.MAX_VALUE).snapshots().size());
     }
 
-    @Test public void registeredCandidateSupportsProductionPortButSharedV6StaysClosed() {
+    @Test public void sharedProductionV7RegistersSnapshotAndExistingPorts() {
         assertNotNull(new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
         AppDatabase current = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
-        try { assertThrows(IllegalArgumentException.class, () -> new RoomSnapshotDao(current, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE)); }
+        try {
+            assertEquals(7, current.getOpenHelper().getWritableDatabase().getVersion());
+            assertNotNull(new RoomSnapshotDao(current, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
+            assertNotNull(current.commentSync()); assertNotNull(current.publishJobs());
+        }
         finally { current.close(); }
     }
 
@@ -344,7 +389,7 @@ public class SnapshotRoomDeviceTest {
         assertNotNull(postWrite(a, "race"));
     }
 
-    @Test public void additiveCandidateDdlMatchesFreshRoomAfterEverySupportedRootVersion() throws Exception {
+    @Test public void productionBuilderUpgradesEverySupportedRootAndPreservesAllRows() throws Exception {
         database.close(); database = null;
         for (int version = 1; version <= 6; version++) {
             context.deleteDatabase(name);
@@ -366,11 +411,8 @@ public class SnapshotRoomDeviceTest {
             }
             if (version >= 6) seedQueue(old);
             old.close();
-            SupportSQLiteDatabase roots = helper.runMigrationsAndValidate(name, 6, true,
-                    AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4,
-                    AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6);
-            roots.close();
             open();
+            assertEquals(7, database.getOpenHelper().getWritableDatabase().getVersion());
             try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("SELECT id,topic,createdAt FROM drafts ORDER BY createdAt DESC,id DESC")) {
                 assertEquals(3, rows.getCount()); assertTrue(rows.moveToFirst()); assertEquals(42, rows.getInt(0));
                 assertTrue(rows.isNull(1)); assertEquals(AT + 1, rows.getLong(2));
@@ -407,13 +449,13 @@ public class SnapshotRoomDeviceTest {
         }
     }
 
-    @Test public void failedProposedMigrationRollsBackDdlAndKeepsProductionV6() throws Exception {
+    @Test public void failedProductionMigrationRollsBackToV6AndProductionOpenRecovers() throws Exception {
         database.close(); database = null; context.deleteDatabase(name);
         SupportSQLiteDatabase old = helper.createDatabase(name, 6);
         old.execSQL("INSERT INTO drafts(id,topic,createdAt) VALUES (42,'MO_PHONG-kept',1)");
         seedQueue(old);
         old.close();
-        SnapshotCandidateDatabase failing = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, name)
+        AppDatabase failing = AppDatabase.builder(context, name)
                 .addMigrations(new androidx.room.migration.Migration(6, 7) {
                     @Override public void migrate(SupportSQLiteDatabase db) {
                         SnapshotSchema.createTables(db);
@@ -422,17 +464,20 @@ public class SnapshotRoomDeviceTest {
                 }).build();
         try { assertThrows(IllegalStateException.class, () -> failing.getOpenHelper().getWritableDatabase()); }
         finally { failing.close(); }
-        AppDatabase production = AppDatabase.open(context, name);
-        try {
-            SupportSQLiteDatabase db = production.getOpenHelper().getWritableDatabase();
+        try (android.database.sqlite.SQLiteDatabase db = android.database.sqlite.SQLiteDatabase.openDatabase(
+                context.getDatabasePath(name).getPath(), null, android.database.sqlite.SQLiteDatabase.OPEN_READONLY)) {
             assertEquals(6, db.getVersion());
-            assertQueue(db);
-            try (Cursor row = db.query("SELECT topic FROM drafts WHERE id=42")) {
+            try (Cursor row = db.rawQuery("SELECT topic FROM drafts WHERE id=42", null)) {
                 assertTrue(row.moveToFirst()); assertEquals("MO_PHONG-kept", row.getString(0));
             }
-            try (Cursor row = db.query("SELECT name FROM sqlite_master WHERE name IN ('snapshots','metric_samples','metric_definitions','metric_collection_attempts')")) {
+            try (Cursor row = db.rawQuery("SELECT name FROM sqlite_master WHERE name IN ('snapshots','metric_samples','metric_definitions','metric_collection_attempts')", null)) {
                 assertEquals(0, row.getCount());
             }
+        }
+        AppDatabase production = AppDatabase.open(context, name);
+        try {
+            assertEquals(7, production.getOpenHelper().getWritableDatabase().getVersion());
+            assertQueue(production.getOpenHelper().getWritableDatabase());
         } finally { production.close(); }
     }
     private void seedQueue(SupportSQLiteDatabase db) {

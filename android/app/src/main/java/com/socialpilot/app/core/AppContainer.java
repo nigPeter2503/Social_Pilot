@@ -117,9 +117,8 @@ public final class AppContainer {
         commentNetwork = NetworkStatus.of(app);
         commentStore = new CommentRoomStore(database);
         publishedPosts = PublishedPostRepository.forProduction(commentStore.posts);
-        snapshots = database instanceof RoomSnapshotDao.Schema
-                ? new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
-                        new RoomPostOwnership(database, FollowerResult.Source.API_THAT)) : null;
+        snapshots = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
+                new RoomPostOwnership(database, FollowerResult.Source.API_THAT));
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);

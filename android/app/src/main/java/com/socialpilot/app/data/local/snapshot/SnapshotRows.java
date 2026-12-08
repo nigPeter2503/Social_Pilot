@@ -7,7 +7,7 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import com.socialpilot.app.data.local.ChannelEntity;
 
-/** Candidate tables. Register these in the shared database only in an assigned schema slot. */
+/** Production Snapshot tables on the shared AppDatabase, registered in version 7. */
 public final class SnapshotRows {
     private SnapshotRows() {}
 

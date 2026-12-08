@@ -2,8 +2,7 @@ package com.socialpilot.app.data.local.snapshot;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-/** Additive DDL proposal with NO assigned source/target version. The schema owner wraps this
- * in an approved Migration after choosing integration order; never run it on production open. */
+/** Additive production DDL for the SP-012-assigned SP-045 migration 6->7. */
 public final class SnapshotSchema {
     private SnapshotSchema() {}
 

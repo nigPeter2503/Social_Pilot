@@ -9,7 +9,7 @@ import com.socialpilot.app.domain.contract.social.*;
 import java.util.*;
 
 /** Durable adapter. The supplied Room database MUST also own Channel and PublishedPost.
- * No database/file is created here. A schema slot is required to register Schema in production. */
+ * No database/file is created here. AppDatabase v7 implements Schema in production. */
 public final class RoomSnapshotDao implements SnapshotDao {
     public interface Schema {
         ChannelDao snapshotChannels();

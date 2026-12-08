@@ -6,7 +6,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.socialpilot.app.data.local.*;
 import com.socialpilot.app.data.local.commentsync.CommentTables;
 
-/** TEST ONLY: complete production v6 roots plus PROPOSED 6->7. No slot is assigned. */
+/** Historical 07/12 test fixture. Production now uses AppDatabase v7 and MIGRATION_6_7. */
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
         ContentVersionEntity.class, VersionApprovalEntity.class,

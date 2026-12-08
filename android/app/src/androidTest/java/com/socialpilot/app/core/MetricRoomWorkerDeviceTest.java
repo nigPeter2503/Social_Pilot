@@ -6,6 +6,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.work.*;
 import androidx.work.testing.TestListenableWorkerBuilder;
 import com.socialpilot.app.data.local.ChannelEntity;
+import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.snapshot.*;
 import com.socialpilot.app.data.remote.social.DeviceMetricFixture;
 import com.socialpilot.app.data.remote.social.FollowerResult;
@@ -17,14 +18,14 @@ import static org.junit.Assert.*;
 /** Real Room/Worker persistence with a simulated provider; no Meta requests. */
 public class MetricRoomWorkerDeviceTest {
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    private static final String NAME = "sp045-worker-candidate.db";
-    private SnapshotCandidateDatabase db;
+    private static final String NAME = "sp045-worker-production.db";
+    private AppDatabase db;
     private RoomSnapshotDao store;
     private DeviceMetricFixture provider;
     private MetricCollectionCoordinator coordinator;
 
     private void open() {
-        db = Room.databaseBuilder(context, SnapshotCandidateDatabase.class, NAME).build();
+        db = AppDatabase.open(context, NAME);
         store = new RoomSnapshotDao(db, FollowerResult.Source.MO_PHONG,
                 new RoomPostOwnership(db, FollowerResult.Source.MO_PHONG));
         coordinator = new MetricCollectionCoordinator(store, FollowerResult.Source.MO_PHONG, provider,

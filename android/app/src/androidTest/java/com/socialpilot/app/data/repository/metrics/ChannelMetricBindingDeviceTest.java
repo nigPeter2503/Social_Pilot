@@ -1,7 +1,7 @@
 package com.socialpilot.app.data.repository.metrics;
 
 import android.content.Context;
-import androidx.room.Room;
+import com.socialpilot.app.data.local.AppDatabase;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.data.local.snapshot.*;
 import com.socialpilot.app.data.remote.social.*;
@@ -16,9 +16,9 @@ import okhttp3.*;
 import org.junit.*;
 import static org.junit.Assert.*;
 
-/** FAKE transport through production binding/candidate Room. No Meta request, no live evidence. */
+/** FAKE transport through production binding/AppDatabase v7. No Meta request, no live evidence. */
 public class ChannelMetricBindingDeviceTest {
-    private SnapshotCandidateDatabase database;
+    private AppDatabase database;
     private ChannelRepository channels;
     private ChannelRepository.Snapshot connected;
     private ChannelMetricProvider provider;
@@ -30,7 +30,8 @@ public class ChannelMetricBindingDeviceTest {
 
     @Before public void setup() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        database = Room.inMemoryDatabaseBuilder(context, SnapshotCandidateDatabase.class).build();
+        context.deleteDatabase("sp045-binding-production.db");
+        database = AppDatabase.open(context, "sp045-binding-production.db");
         SecretStore secrets = new SecretStore() {
             private final Map<SecretRef, SecretRead> records = new HashMap<>();
             @Override public SecretNamespace namespace() { return SecretNamespace.SOCIAL_TOKEN; }

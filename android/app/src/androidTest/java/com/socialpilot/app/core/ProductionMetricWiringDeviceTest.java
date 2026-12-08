@@ -11,26 +11,27 @@ import java.util.Collections;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-/** Normal production builder/Worker; the unassigned Snapshot slot must stay closed. */
+/** Normal production builder/Worker; unknown scopes are rejected before provider IO. */
 public class ProductionMetricWiringDeviceTest {
-    @Test public void sharedV6KeepsCommentsAndReportsUnavailableSnapshotWithoutCollecting() {
+    @Test public void sharedV7KeepsCommentsAndRejectsUnknownScopeWithoutCollecting() {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         AppContainer container = app.container();
-        assertEquals(6, container.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(7, container.database.getOpenHelper().getWritableDatabase().getVersion());
         assertEquals("socialpilot.db", new java.io.File(container.database.getOpenHelper().getDatabaseName()).getName());
         assertNotNull(container.publishedPosts);
         assertNotNull(container.comments());
-        assertFalse(container.database instanceof RoomSnapshotDao.Schema);
-        assertNull(container.snapshots);
+        assertTrue(container.database instanceof RoomSnapshotDao.Schema);
+        assertNotNull(container.snapshots);
+        assertNotNull(container.metrics.coordinator);
         MetricJob job = MetricJob.fresh(System.currentTimeMillis(), DeviceMetricFixture.SCOPE,
                 "v27.0", true, Collections.emptyList());
         MetricCollectionWorker worker = TestListenableWorkerBuilder.from(app, MetricCollectionWorker.class)
                 .setInputData(MetricCollectionWork.encode(job)).build();
         ListenableWorker.Result result = worker.doWork();
         assertTrue(result instanceof ListenableWorker.Result.Success);
-        assertEquals("DEPENDENCIES_UNAVAILABLE", ((ListenableWorker.Result.Success) result).getOutputData().getString("state"));
+        assertEquals("FAILED", ((ListenableWorker.Result.Success) result).getOutputData().getString("state"));
+        assertTrue(((ListenableWorker.Result.Success) result).getOutputData().getBoolean("gap", false));
         assertEquals(job.collectionId(), ((ListenableWorker.Result.Success) result).getOutputData().getString("resultCollection"));
-        assertThrows(IllegalStateException.class, () -> container.metrics.scheduleDailyFollower(job.scope(), job.apiVersion()));
     }
 }
