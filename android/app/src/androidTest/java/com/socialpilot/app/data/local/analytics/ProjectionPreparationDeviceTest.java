@@ -204,6 +204,18 @@ public class ProjectionPreparationDeviceTest {
         assertEquals(payload, db.analyticsProjections().byId(good).payload);
     }
 
+    @Test public void historicalRegistryVersionDoesNotMakeBackgroundFollowerRelevantToCurrentQuery() {
+        FollowerRequest old = new FollowerRequest(SCOPE.account(), "A", 7, "external-A", "v26.0", "old-version");
+        MetricDefinition historical = SnapshotReading.expectedDefinitions(old).get(0);
+        DurableProjectionPlanner versions = new DurableProjectionPlanner(db, FollowerResult.Source.MO_PHONG, selected ->
+                new FrozenMetricCollection.Request(selected, FollowerResult.Source.MO_PHONG,
+                        List.of(MetricJob.fresh(200, SCOPE, "v27.0", true, List.of())), List.of(follower, historical)));
+        var plan = versions.prepare(query()); int rows = db.analyticsExecutions().all().size();
+        assertNull(versions.prepareMaterialization(query(), plan.commitId(), new MetricJob("old-version-event", 550, SCOPE, "v26.0", true, List.of())));
+        assertEquals(rows, db.analyticsExecutions().all().size()); assertEquals(0, calls);
+        assertEquals("v27.0", versions.restore(query(), plan.commitId()).request().jobs().get(0).apiVersion());
+    }
+
     @Test public void mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower() throws Exception {
         source.refreshProjection(query()); seed("mixed-background", 250, 12);
         var posts = PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts);

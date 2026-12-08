@@ -120,13 +120,27 @@ public final class DurableProjectionPlanner {
                 || scope.connectionRevision() != current.connectionRevision || !"CONNECTED".equals(current.status)) return null;
         Map<String, MetricDefinition> registry = new HashMap<>();
         for (MetricDefinition definition : base.definitions()) registry.put(definition.definitionId(), definition);
+        boolean versionPinned = false, followerPinned = false;
+        for (MetricJob pinned : base.jobs()) if (pinned.scope().equals(scope) && pinned.apiVersion().equals(committed.apiVersion())) {
+            versionPinned = true;
+            followerPinned |= pinned.follower();
+        }
+        if (!versionPinned) return null;
         Set<String> selected = new HashSet<>();
         select(base.query().metricDefinitionId(), registry, selected);
-        for (MetricDefinition definition : base.definitions()) if ("FOLLOWER_COUNT".equals(definition.metricKey()))
-            select(definition.definitionId(), registry, selected);
+        // A registry may retain old API versions for history. Only the frozen query's jobs pin
+        // its follower card version; presence in the registry is not relevance to this query.
+        for (MetricJob pinned : base.jobs()) {
+            if (!pinned.follower() || !pinned.scope().equals(scope)) continue;
+            var owner = pinned.scope();
+            FollowerRequest pinnedFollower = new FollowerRequest(owner.account(), owner.channelId(), owner.connectionRevision(),
+                    owner.externalAccountId(), pinned.apiVersion(), pinned.collectionId());
+            for (MetricDefinition definition : SnapshotReading.expectedDefinitions(pinnedFollower))
+                if (registry.containsKey(definition.definitionId())) select(definition.definitionId(), registry, selected);
+        }
         FollowerRequest follower = new FollowerRequest(scope.account(), scope.channelId(), scope.connectionRevision(),
                 scope.externalAccountId(), committed.apiVersion(), committed.collectionId());
-        boolean keepFollower = committed.follower() && selected(SnapshotReading.expectedDefinitions(follower), selected);
+        boolean keepFollower = committed.follower() && followerPinned && selected(SnapshotReading.expectedDefinitions(follower), selected);
         RoomPostOwnership owners = new RoomPostOwnership((AppDatabase) db, source);
         List<MetricJob.PostTarget> retained = new ArrayList<>();
         for (MetricJob.PostTarget target : committed.posts()) {
