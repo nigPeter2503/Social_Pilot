@@ -357,11 +357,23 @@ public final class ChannelRepository {
 
     /** A concurrent permission check on this same revision can supersede an in-flight GET. */
     public synchronized boolean recordCapability(Scope scope, ChannelCapability expected, ChannelCapability capability) {
+        return recordCapability(scope, null, expected, capability);
+    }
+
+    /** Explicit verification must compare the complete grant inside the capability write transaction. */
+    public synchronized boolean recordVerifiedCapability(Snapshot grant, ChannelCapability expected,
+            ChannelCapability capability) {
+        return recordCapability(grant.scope, grant, expected, capability);
+    }
+
+    private boolean recordCapability(Scope scope, Snapshot grant, ChannelCapability expected, ChannelCapability capability) {
         boolean changed = database.runInTransaction(() -> {
             ChannelEntity row = current(scope);
             if (!usable(row) || readCredential(row) == null) return false;
+            if (grant != null && !grant.sameGrant(snapshot(row))) return false;
             EnumMap<SocialOperation, ChannelCapability> updated = capabilities(row);
             ChannelCapability prior = updated.get(capability.operation);
+            if (grant != null && expected == null && prior != null) return false;
             if (expected != null && (prior == null || expected.operation != prior.operation
                     || expected.availability != prior.availability
                     || !java.util.Objects.equals(expected.reasonCode, prior.reasonCode)
@@ -511,12 +523,14 @@ public final class ChannelRepository {
         public final List<String> grantedScopes;
         public final List<ChannelCapability> capabilities;
         public final SecretRead.Status credentialStatus;
+        public final String credentialRevision;
         private final Long expiryMillis;
 
         private Snapshot(ChannelInfo info, ChannelEntity row, SecretRead.Status credentialStatus, List<String> scopes,
                 List<ChannelCapability> capabilities) {
             this.info = info;
             this.credentialStatus = credentialStatus;
+            credentialRevision = row.credentialRevision;
             scope = new Scope(row.platform, row.channelId, row.connectionRevision);
             sessionId = row.sessionId;
             linkedPageId = row.linkedPageId;
@@ -530,6 +544,18 @@ public final class ChannelRepository {
         public boolean connected() {
             return info.connectionStatus == ConnectionStatus.CONNECTED
                     && (expiryMillis == null || System.currentTimeMillis() < expiryMillis);
+        }
+
+        public boolean sameGrant(Snapshot other) {
+            return other != null && info.platform == other.info.platform && info.accountType == other.info.accountType
+                    && info.channelId.equals(other.info.channelId) && info.externalAccountId.equals(other.info.externalAccountId)
+                    && info.connectionRevision == other.info.connectionRevision && info.connectionStatus == other.info.connectionStatus
+                    && java.util.Objects.equals(info.tokenReference, other.info.tokenReference)
+                    && java.util.Objects.equals(credentialRevision, other.credentialRevision)
+                    && credentialStatus == other.credentialStatus && java.util.Objects.equals(sessionId, other.sessionId)
+                    && java.util.Objects.equals(linkedPageId, other.linkedPageId)
+                    && java.util.Objects.equals(graphApiVersion, other.graphApiVersion)
+                    && java.util.Objects.equals(expiryMillis, other.expiryMillis) && grantedScopes.equals(other.grantedScopes);
         }
 
         public ChannelCapability capability(SocialOperation operation) {

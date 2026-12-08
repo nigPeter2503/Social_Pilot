@@ -27,12 +27,13 @@ public class ChannelMetricBindingDeviceTest {
     private int responseCode;
     private String body;
     private Snapshot.Scope scope;
+    private SecretStore secrets;
 
     @Before public void setup() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         context.deleteDatabase("sp045-binding-production.db");
         database = AppDatabase.open(context, "sp045-binding-production.db");
-        SecretStore secrets = new SecretStore() {
+        secrets = new SecretStore() {
             private final Map<SecretRef, SecretRead> records = new HashMap<>();
             @Override public SecretNamespace namespace() { return SecretNamespace.SOCIAL_TOKEN; }
             @Override public String write(SecretRef reference, String value) {
@@ -227,5 +228,108 @@ public class ChannelMetricBindingDeviceTest {
         assertFalse(verify(provider, job().followerRequest()).verified()); assertEquals(1, calls.get());
         assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
         assertEquals(CapabilityAvailability.AVAILABLE, channels.find(scope.channelId()).capability(SocialOperation.READ_COMMENTS).availability);
+    }
+
+    @Test public void credentialRevisionChangedDuringGetCannotPromoteOldProbe() throws Exception {
+        ChannelMetricProvider access = new ChannelMetricProvider(channels, new OkHttpClient.Builder().addInterceptor(chain -> {
+            calls.incrementAndGet();
+            database.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET sessionId='NEW_SESSION', effectiveExpiresAtMillis=9999999999999");
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("FAKE")
+                    .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
+        }).build());
+        assertFalse("A response sent under the old session cannot verify the new session", verify(access, job().followerRequest()).verified());
+        assertEquals(1, calls.get());
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertTrue(store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).snapshots().isEmpty());
+    }
+
+    @Test public void initialStorageFailureIsReportedThroughCallback() throws Exception {
+        database.close();
+        ChannelMetricProvider.FollowerVerification result = verify(provider, job().followerRequest());
+        assertFalse(result.verified());
+        assertEquals(FollowerResult.Failure.LOCAL_ERROR, result.observation().failure);
+        assertEquals(0, calls.get());
+    }
+
+    private ChannelMetricProvider gated(CountDownLatch entered, CountDownLatch release) {
+        return gated(entered, release, Executors.newCachedThreadPool());
+    }
+    private ChannelMetricProvider gated(CountDownLatch entered, CountDownLatch release, ExecutorService executor) {
+        return new ChannelMetricProvider(channels, new OkHttpClient.Builder().dispatcher(new Dispatcher(executor)).addInterceptor(chain -> {
+            calls.incrementAndGet(); entered.countDown();
+            try { assertTrue(release.await(10, TimeUnit.SECONDS)); }
+            catch (InterruptedException interrupted) { throw new java.io.IOException("FAKE interrupted"); }
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("FAKE")
+                    .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
+        }).build());
+    }
+
+    @Test public void cancellationBeforeExecutorStartsDoesNotLookupDatabaseOrSendHttp() throws Exception {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        CountDownLatch entered = new CountDownLatch(1), release = new CountDownLatch(1);
+        executor.submit(() -> { entered.countDown(); try { release.await(); } catch (InterruptedException ignored) {} });
+        assertTrue(entered.await(5, TimeUnit.SECONDS));
+        AtomicInteger callbacks = new AtomicInteger();
+        ChannelMetricProvider access = new ChannelMetricProvider(channels,
+                new OkHttpClient.Builder().dispatcher(new Dispatcher(executor)).build());
+        try {
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                access.verifyFollower(job().followerRequest(), ignored -> callbacks.incrementAndGet()).cancel();
+            });
+            release.countDown(); executor.submit(() -> {}).get(5, TimeUnit.SECONDS);
+            assertEquals(0, callbacks.get()); assertEquals(0, calls.get());
+            assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        } finally { release.countDown(); executor.shutdownNow(); }
+    }
+
+    @Test public void cancellationDuringGetSuppressesLateCallbackAndCapabilityWrite() throws Exception {
+        CountDownLatch entered = new CountDownLatch(1), release = new CountDownLatch(1);
+        AtomicInteger callbacks = new AtomicInteger();
+        // A sentinel on the same dispatcher proves the canceled response has finished before assertions.
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        ChannelMetricProvider access = gated(entered, release, executor);
+        var handle = access.verifyFollower(job().followerRequest(), ignored -> callbacks.incrementAndGet());
+        try {
+            assertTrue(entered.await(5, TimeUnit.SECONDS)); handle.cancel(); release.countDown();
+            executor.submit(() -> {}).get(5, TimeUnit.SECONDS);
+            assertEquals(0, callbacks.get()); assertEquals(1, calls.get());
+            assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+            assertTrue(store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).attempts().isEmpty());
+        } finally { release.countDown(); handle.cancel(); executor.shutdownNow(); }
+    }
+
+    @Test public void concurrentProbesOnlyOneCanReplacePriorCapability() throws Exception {
+        CountDownLatch entered = new CountDownLatch(2), release = new CountDownLatch(1), done = new CountDownLatch(2);
+        AtomicInteger verified = new AtomicInteger();
+        ExecutorService executor = Executors.newCachedThreadPool();
+        ChannelMetricProvider access = gated(entered, release, executor);
+        var callback = (ChannelMetricProvider.VerificationCallback) result -> {
+            assertFalse(database.inTransaction()); if (result.verified()) verified.incrementAndGet(); done.countDown();
+        };
+        var first = access.verifyFollower(job().followerRequest(), callback);
+        var second = access.verifyFollower(job().followerRequest(), callback);
+        try {
+            assertTrue(entered.await(5, TimeUnit.SECONDS)); release.countDown(); assertTrue(done.await(5, TimeUnit.SECONDS));
+            assertEquals(1, verified.get()); assertEquals(2, calls.get());
+            assertTrue(channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).verifiedAt
+                    .matches("[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"));
+            assertTrue(store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).attempts().isEmpty());
+        } finally { release.countDown(); first.cancel(); second.cancel(); executor.shutdownNow(); }
+    }
+
+    @Test public void sameReferenceNewCredentialRevisionRejectsOldResponse() throws Exception {
+        CountDownLatch entered = new CountDownLatch(1), release = new CountDownLatch(1), done = new CountDownLatch(1);
+        java.util.concurrent.atomic.AtomicReference<ChannelMetricProvider.FollowerVerification> result = new java.util.concurrent.atomic.AtomicReference<>();
+        ExecutorService executor = Executors.newCachedThreadPool();
+        var handle = gated(entered, release, executor).verifyFollower(job().followerRequest(), r -> { result.set(r); done.countDown(); });
+        try {
+            assertTrue(entered.await(5, TimeUnit.SECONDS));
+            SecretRef reference = SecretRef.parse(connected.info.tokenReference);
+            String revision = secrets.write(reference, secrets.read(reference).value.replace("FAKE-NOT-A-CREDENTIAL", "FAKE-ROTATED"));
+            database.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET credentialRevision=? WHERE channelId=?", new Object[] {revision, scope.channelId()});
+            assertTrue(channels.find(scope.channelId()).connected()); release.countDown(); assertTrue(done.await(5, TimeUnit.SECONDS));
+            assertFalse(result.get().verified()); assertEquals(1, calls.get());
+            assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        } finally { release.countDown(); handle.cancel(); executor.shutdownNow(); }
     }
 }

@@ -56,12 +56,22 @@ public final class ChannelMetricProvider implements MetricProvider {
     public Cancelable verifyFollower(FollowerRequest request, VerificationCallback callback) {
         Objects.requireNonNull(request);
         Objects.requireNonNull(callback);
-        ChannelRepository.Snapshot expected = channels.find(request.channelId);
-        ChannelCapability previous = storedFollower(expected);
+        // All lookup/credential/storage work runs on the adapter executor, including the first lookup.
+        // Its Pending handle linearizes cancel with delivery (and the capability write below).
+        java.util.concurrent.atomic.AtomicReference<ChannelRepository.Snapshot> pinned = new java.util.concurrent.atomic.AtomicReference<>();
+        java.util.concurrent.atomic.AtomicBoolean initialized = new java.util.concurrent.atomic.AtomicBoolean();
         FollowerMetricAdapter probe = new FollowerMetricAdapter(client,
-                id -> probeBinding(request, expected, previous), this::credential,
+                id -> {
+                    if (!initialized.get()) {
+                        pinned.set(channels.find(request.channelId));
+                        initialized.set(true);
+                    }
+                    return probeBinding(request, pinned.get(), storedFollower(pinned.get()));
+                }, this::credential,
                 System::currentTimeMillis, "SP-045:app-follower-capability-probe");
         return probe.read(request, result -> {
+            ChannelRepository.Snapshot expected = pinned.get();
+            ChannelCapability previous = storedFollower(expected);
             boolean verified = false;
             if (result.status == FollowerResult.Status.SUCCESS && result.sample != null
                     && result.sample.value != null && result.sample.source == FollowerResult.Source.API_THAT) {
@@ -73,7 +83,7 @@ public final class ChannelMetricProvider implements MetricProvider {
                             java.text.SimpleDateFormat utc = new java.text.SimpleDateFormat(
                                     "yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.ROOT);
                             utc.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
-                            verified = channels.recordCapability(current.scope, previous,
+                            verified = channels.recordVerifiedCapability(expected, previous,
                                     new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
                                             CapabilityAvailability.AVAILABLE, "SP045_FOLLOWER_PROBE",
                                             utc.format(new java.util.Date(result.sample.collectedAt))));
@@ -92,7 +102,7 @@ public final class ChannelMetricProvider implements MetricProvider {
         ChannelRepository.Snapshot current = channels.find(request.channelId);
         if (expected == null || current == null || !request.matches(current.info) || !current.connected()
                 || !request.matches(expected.info) || !request.apiVersion.equals(version(current))
-                || !Objects.equals(expected.info.tokenReference, current.info.tokenReference)
+                || !expected.sameGrant(current)
                 || !sameCapability(previous, storedFollower(current)) || !probeScopes(current)) return null;
         // This temporary grant is confined to an explicitly requested, current-scope verification GET.
         // It never enters the repository before a successful normalized numeric response.
