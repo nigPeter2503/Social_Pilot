@@ -1,3 +1,12 @@
+# Superseded decision · 08/12/2026
+
+Đạt đã ACK sequential SP-045/#119 6→7 trước, SP-046/#127 7→8 sau main v7 SHA.
+Combined6→7/chờ cấp slot bên dưới chỉ còn lịch sử07/12. [Productionv7 mới](sp-045-production-v7-2026-12-08.md).
+Collector patch cũ giữ nguyên để đối chiếu; implementation được hoàn thiện/compile/test riêng tại #127 candidate,
+[evidence local](../../Social_Pilot-SP046-production/docs/sp-046-preparation-2026-12-08.md). #132 còn OPEN.
+
+---
+
 # SP-045 → SP-046 integration proposal · 07/12/2026
 
 Base production: main b5dc95fee71c52e07222c64a8a8c05cc401e19b1, AppDatabase v6.

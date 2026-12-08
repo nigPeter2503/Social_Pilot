@@ -1,3 +1,25 @@
+**Publication update:** source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+## Hiện hành · 08/12/2026 · production v7 local
+
+ACK Đạt đã cấp SP-045/#119 **6→7**, SP-046/#127 **7→8 sau main v7**. Source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9**, capture-time overlay **52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56**. [Evidence mới](../sp-045-production-v7-2026-12-08.md).
+AppDatabase/7.json +SnapshotRoomQueries/RoomSnapshotDao.Schema đăng ký trên cùng socialpilot.db;14 root v6 và exports 1–6
+giữ nguyên. Không dùng SnapshotCandidateDatabase/6.json làm nguồn upgrade. API23/API36 mỗi API82+2 PASS FAKE.
+
+API: RoomSnapshotDao(database, namespace, new RoomPostOwnership(database,namespace)); SnapshotDao.transaction(work)
+và read(scope,source,from,through). Transaction ghi definition/sample/subject-attempt nguyên tử; DAO kiểm current scope,
+namespace và local POST ownership. deleteRetired(platform,channelId,revision) xóa mọi namespace đúng A/r, cascade samples,
+giữ definitions/B/r+1; gọi lại an toàn sau restart. AppContainer.snapshots là adapter trên database thật; metrics dùng
+coordinator/ChannelMetricProvider chung, follower qua capability/credential guard; POST vẫn cần binding/grant chính xác.
+
+FrozenMetricCollection.Request pin query/scopes/jobs/definitions/source trước IO. capture giữ historical bounds;
+SubjectAttempts trả exact collection/subject attempts kể cả sau requestedEnd. SP-046 phải đọc lại references trong
+transaction materialize; UUID commit toàn query khác collectionId/attemptId. Candidate #127 đã compile/device-check
+planner/exact refs/hooks riêng; production v8 phải chờ main v7 SHA. Chưa có live T1/T2 hoặc consumer ACK mới.
+Các mục phía dưới là lịch sử theo ngày/SHA, kể cả lời chờ slot/combined cũ.
+
+---
+
 # SP-045 — Đầu vào analytics cho SP-046 và SP-047
 
 

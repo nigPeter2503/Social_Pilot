@@ -1,103 +1,82 @@
 {
-  "ticket": "SP-045",
-  "assessmentDate": "2026-12-07",
+  "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
-  "codeRevision": "f6abcf6fd197e9e33ca12e05cc04c5482f80c07e",
-  "codeState": "SOURCE_COMMITTED",
-  "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "verifiedRemoteMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "live": "NOT_RUN",
+  "metaRequests": 0,
+  "externalWrites": 0,
+  "ticket": "SP-045",
+  "sourceState": "SOURCE_COMMITTED",
+  "head": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "sourceOverlaySha256": "52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56",
+  "sourceManifest": "docs/evidence/sp-045/production-v7-2026-12-08/source-manifest.json",
+  "sourcePatch": "docs/evidence/sp-045/production-v7-2026-12-08/source.patch",
   "branch": "feat/sp-045-production-snapshots",
-  "source": "MO_PHONG/FAKE",
-  "appDatabaseVersion": 6,
-  "schemaRegistered": false,
-  "productionRoom": "SNAPSHOT_NOT_REGISTERED",
-  "productionLive": "NOT_RUN",
-  "androidGates": "PASS",
+  "appDatabaseVersion": 7,
+  "schemaRegistered": true,
+  "productionBuilder": "AppDatabase.open()/builder; same socialpilot.db",
+  "productionOnMain": false,
+  "migration": "6->7",
+  "schemaExport": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/7.json",
+  "slotAck": "https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7489400830",
+  "exports1Through6Unchanged": true,
+  "oldRootsRetainedExactly": 14,
   "jvm": {
-    "tests": 755,
     "suites": 50,
     "failures": 0,
-    "errors": 0,
-    "skipped": 0
+    "skipped": 0,
+    "tests": 755,
+    "errors": 0
   },
   "lint": {
     "errors": 0,
     "warnings": 73
   },
-  "candidateRoom": {
-    "database": "SnapshotCandidateDatabase",
-    "version": 7,
-    "proposedMigration": "6->7",
-    "slotAssigned": false,
-    "productionMigration": false,
-    "rootsChecked": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
-    "productionExports1Through6Unchanged": true,
-    "productionRootEntitiesRetainedExactly": 14,
-    "publishQueuePreserved": true,
-    "rollbackToProductionV6": true
-  },
-  "deviceVerification": {
+  "devices": {
     "api23": {
-      "serial": "emulator-5590",
-      "provider": "MO_PHONG/FAKE",
-      "acceptancePassed": 80,
-      "acceptanceFailed": 0,
-      "acceptanceSkipped": 0,
-      "offlineProcessPhasesPassed": 2,
       "runs": [
-        75,
+        77,
         5,
         1,
         1
       ],
-      "log": "evidence/sp-045/continuation-2026-12-07/api23.txt",
-      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api23-query-plans.txt"
+      "tests": 84,
+      "provider": "FAKE/MO_PHONG",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-045/production-v7-2026-12-08/api23.txt"
     },
     "api36": {
-      "serial": "emulator-5592",
-      "provider": "MO_PHONG/FAKE",
-      "acceptancePassed": 80,
-      "acceptanceFailed": 0,
-      "acceptanceSkipped": 0,
-      "offlineProcessPhasesPassed": 2,
       "runs": [
-        75,
+        77,
         5,
         1,
         1
       ],
-      "log": "evidence/sp-045/continuation-2026-12-07/api36.txt",
-      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api36-query-plans.txt"
+      "tests": 84,
+      "provider": "FAKE/MO_PHONG",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-045/production-v7-2026-12-08/api36.txt"
     }
   },
   "validators": {
-    "analytics": "75/75 PASS",
-    "instagram": "PASS MO_PHONG",
-    "instagramSanitizedResponses": "PASS OFFLINE_REPLAY_ONLY",
-    "draft": "PASS MO_PHONG"
+    "analytics": "75/75 PASS new run",
+    "instagram": "PASS FAKE",
+    "instagramSanitized": "PASS offline replay",
+    "draft": "PASS fixture",
+    "schema": "PASS supplemental SQLite equivalence"
   },
-  "bridge": {
-    "frozenQueryScopesJobsDefinitions": true,
-    "coordinatorSharedStore": true,
-    "subjectAttemptsIncludeExecutionsAfterRequestedEnd": true,
-    "historicalReadBoundsUnchanged": true,
-    "businessPeriodsIndependentFromHistoryBounds": true,
-    "retainedGood": true,
-    "roomReopen": true,
-    "wholeQueryProjectionCommit": false,
-    "productionWiring": false
+  "defaultCollector": "WIRED: follower requires current binding/capability/credential per request; no automatic schedule activated",
+  "postBinding": "CLOSED_PENDING_TARGET_QUERY_MEDIA_VERSION_GRANTS",
+  "ci": {
+    "previousPublishedHead": "131da6cdc599657f061a328e3963e87b45e2b187",
+    "previousChecks": "4/4 success on previous head",
+    "newHead": "PENDING_REMOTE_CHECK_AFTER_PUSH"
   },
-  "combinedSnapshotProjection": "NOT_RUN: #127 dependency and schema slot; separate unpublished collector patch supplied",
-  "defaultCollector": "DEPENDENCIES_UNAVAILABLE",
-  "postWireBinding": "CLOSED_PENDING_EXACT_GRANTS",
-  "fullDeviceSuite": "NOT_RUN_THIS_SESSION",
-  "evidence": "sp-045-production-continuation-2026-12-07.md",
-  "sourceManifest": "sp-045-file-manifest.json",
-  "historicalVerification": "evidence/sp-045/continuation-2026-12-07/historical-2026-12-01-sp-045-current-verification.json"
+  "sp046Gate": "WAIT_MAIN_V7; no v8 registration; candidate is separate",
+  "ticketComplete": false,
+  "captureParentHead": "131da6cdc599657f061a328e3963e87b45e2b187",
+  "sourceCommit": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "codeRevision": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "codeState": "SOURCE_COMMITTED",
+  "sourcePublication": "docs/evidence/sp-045/production-v7-2026-12-08/publication.json"
 }

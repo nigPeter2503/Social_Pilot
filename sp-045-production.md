@@ -1,3 +1,18 @@
+**Publication update:** source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+# Current local checklist · 08/12/2026
+
+- [x] Read latest ACK/reviews/CI and verify mainb5dc95fee71c52e07222c64a8a8c05cc401e19b1;6→7 assigned toSP-045.
+- [x] Register production entity/DAO/migration/open()/builder/export v7; preserve14 roots and exports 1–6.
+- [x] New build/JVM 755/lint 0 errors, API23/API36 each82+2, validators and schema preservation.
+- [x] Prepare exact source overlay/patch, production handoff/live manifest and unsent PR/comments.
+- [ ] Separately authorized publication/review; after normal merge provide exact main v7 SHA toSP-046.
+- [ ] Minh current grants + explicit live request budget; then real T1/T2/readback.
+
+[Evidence](docs/sp-045-production-v7-2026-12-08.md). Historical checklists below are superseded by sequential ACK.
+
+---
+
 # SP-045 continuation · 07/12/2026
 
 - [x] Baseline clean bfa61be; fetch main b5dc95f; read contracts/handoff and current PR comments. Thiện confirms v6 roots; no Snapshot slot ACK.

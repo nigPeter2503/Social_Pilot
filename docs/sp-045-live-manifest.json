@@ -1,13 +1,13 @@
 {
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị",
-  "assessmentDate": "2026-12-07",
+  "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
   "status": "NOT_RUN",
-  "codeRevision": "f6abcf6fd197e9e33ca12e05cc04c5482f80c07e",
+  "codeRevision": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
   "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
-  "appDatabaseVersion": 6,
+  "appDatabaseVersion": 7,
   "platform": "INSTAGRAM",
   "channelId": null,
   "connectionRevision": null,
@@ -23,7 +23,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "Await Snapshot slot after production v6, registration/readback, verified app READ_FOLLOWER_COUNT and separate live test authorization. Follower does not depend on POST."
+      "reason": "Production v7 persistence/readback locally verified. Await current READ_FOLLOWER_COUNT grant and separate live scope/request budget authorization. Independent of POST."
     },
     {
       "metric": "REACH_COUNT",
@@ -34,7 +34,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "PublishedPost production is present in v6. Resolve/import/revalidate current install/revision; Snapshot slot/readback, exact target/query/media/version grants and live authorization remain required."
+      "reason": "Production v7 persistence/readback locally verified. Await current-install local post ownership and exact per-query/media/metric/version grants plus live authorization."
     },
     {
       "metric": "IMPRESSION_COUNT",
@@ -51,24 +51,24 @@
   "collectionIds": [],
   "readbackAt": null,
   "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
-  "actual": "0 Meta requests. Candidate v7/FAKE only; production AppDatabase v6 has no Snapshot registration. No SP-045 production T1/T2 IDs/readback.",
+  "actual": "Local production AppDatabase v7 persistence/readback verified with FAKE inputs on API23/API36. 0 Meta requests; no production live T1/T2 IDs.",
   "blockerOwners": [
-    "Đạt: ACK exact base/owner/source-target/tables/order; proposed combined Snapshot/projection 6->7 is unassigned",
-    "Nghị: production registration/readback and combined integration after ACK",
-    "Minh: current Channel/revision/version per-operation/per-metric grants and explicit request budget authorization",
-    "Nghị/Thiện: projection input refs/retention/hooks and consumer review"
+    "Minh: current Channel/revision/API version + READ_FOLLOWER_COUNT; POST also exact current-install ownership and per-metric/query/media/version grants",
+    "Owner/user: authorize live request scope and budget after persistence/readback",
+    "Nghị: collect real compatible T1 then T2 and record masked IDs/readback once authorized",
+    "Đạt/Thiện: review new local v7 source; after normal merge process provide exact main v7 SHA to SP-046"
   ],
-  "evidence": "sp-045-production-continuation-2026-12-07.md",
+  "evidence": "sp-045-production-v7-2026-12-08.md",
   "platformsInScope": [
     "FACEBOOK_PAGE",
     "INSTAGRAM_PROFESSIONAL"
   ],
-  "previousEvidence": "evidence/sp-045/continuation-2026-12-07/historical-2026-12-01-sp-045-live-manifest.json",
+  "previousEvidence": "docs/evidence/sp-045/production-v7-2026-12-08/historical-2026-12-07-live-manifest.json",
   "facebookFollower": {
     "status": "NOT_RUN",
     "T1": null,
     "T2": null,
-    "reason": "Await Snapshot slot after production v6, registration/readback, verified app READ_FOLLOWER_COUNT and separate live test authorization. Follower does not depend on POST."
+    "reason": "Production v7 persistence/readback locally verified. Await current READ_FOLLOWER_COUNT grant and separate live scope/request budget authorization. Independent of POST."
   },
   "codeState": "SOURCE_COMMITTED",
   "publishedPostProduction": {
@@ -77,5 +77,10 @@
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "AVAILABLE_ON_MAIN_V6"
   },
-  "validationBasis": "New evidence is candidate/FAKE only. No credential reads or Meta requests; historical 01/12 evidence retained separately."
+  "validationBasis": "New production Room builder/device evidence uses FAKE provider only, including API_THAT namespace fixtures. No current grants/credentials inspected, no Meta request.",
+  "sourceOverlaySha256": "52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56",
+  "captureParentHead": "131da6cdc599657f061a328e3963e87b45e2b187",
+  "sourceCommit": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "sourceState": "SOURCE_COMMITTED",
+  "sourcePublication": "docs/evidence/sp-045/production-v7-2026-12-08/publication.json"
 }

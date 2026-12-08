@@ -1,0 +1,1 @@
+PASS sanitized API response fixtures IG-01–IG-13; timing, token binding and production integration not asserted

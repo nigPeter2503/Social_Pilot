@@ -1,3 +1,36 @@
+**Publication update:** source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+# Draft cập nhật #119 và bàn giao · 08/12/2026 · CHƯA GỬI
+
+Tiêu đề đề xuất: **feat(analytics): register shared Snapshot production v7 [SP-045]**
+
+Refs#47. Theo ACK Đạt, đăng ký bốn bảng Snapshot/DAO và migration6→7 trên AppDatabase/socialpilot.db, export v7;
+giữ14 root v6/exports 1–6/editor/queue/PublishedPost/comment. Builder production kiểm fresh và từng1–6→7.
+POST ownership/revision và definition/sample/attempt giữ cùng transaction; cleanup A/r mọi namespace giữB/r+1/definitions.
+
+Source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9**, capture-time overlay **52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56**; source đã commit như trên.
+Khi chuẩn bị commit/publish, pinSHA mới khớp [source-manifest](evidence/sp-045/production-v7-2026-12-08/source-manifest.json);
+CI4/4 tại131da6c là published-head cũ, CI cây mới NOT_RUN. New local:755 JVM, lint 0 errors / 73 warnings;
+API23/API36 mỗi 82+2 PASS FAKE; analytics75/IG/Draft/schema validators PASS.0 Meta requests, T1/T2 NOT_RUN.
+[Evidence](sp-045-production-v7-2026-12-08.md). Production v8 không nằm trong diff này.
+
+## Draft comment Đạt/Thiện
+
+@dat532006 @PhuocThien06: SP-045 đã triển khai local production6→7 theo ACK, schema/export/builder và các đường1–6→7
+đã kiểm API23/API36, giữ editor/queue/post/comment. Source/diff và bằng chứng ở trên. Nhờ review revision production mới
+về FK/index/atomic write/retired cleanup,0/null/reason và seam consumer. Sau quy trình publish/review/merge được cho phép,
+pin exact main v7 SHA cho #127; không cần cấp lại slot và chưa kết luận hoàn tất ticket.
+
+## Draft comment Minh
+
+@nigPeter2503: persistence/readback v7 local đã kiểm bằng FAKE. Nhờ bàn giao current Channel/revision/API version và
+READ_FOLLOWER_COUNT; POST thêm local target ownership đúng install và READ_POST_METRICS theo từng metric/query/media/version.
+Không gửi secret vào comment. Follower độc lập POST. T1/T2 vẫn NOT_RUN đến khi có quyền và phạm vi/số request live được duyệt.
+
+Không push/comment/request review/merge/đóng issue trong phiên này. Các draft07/12 dưới đây giữ làm lịch sử.
+
+---
+
 # SP-045 · Bản nháp cập nhật PR #119 · 07/12/2026
 
 CHƯA GỬI. Head local sẽ bao gồm commit tài liệu sau source đã kiểm f6abcf6fd197e9e33ca12e05cc04c5482f80c07e.
