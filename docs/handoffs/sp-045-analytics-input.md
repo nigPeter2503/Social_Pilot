@@ -1,3 +1,21 @@
+**Source committed:** 51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a. Prompt synchronized with actual implementation, test evidence and required follow-up checks. Capture-time overlay/results below remain historical.
+
+## Continuation after Đạt review · 08/12/2026
+
+#119 P3 title/body fixed and read back. New follower verification/harness source is local overlay
+**a0054f89f56bcd6b5dc671da85f1aa735ad31893596c322fd0291f3520cd11e6** on headcc25866de2518acabdbc6c8c47ae0494d8ff8f5d.
+[New evidence](../sp-045-capability-continuation-2026-12-08.md).
+
+AppContainer.metricAccess.verifyFollower(request,callback) is explicit IO capability verification. A successful numeric
+current-scope adapter response is required before persisting AVAILABLE; ordinary unverified collection remains blocked.
+Probe is not a T1 receipt. The opt-in production harness separates inventory/verify/collect/readback, enforces read-only
+wire budget, and persists collection identity for retries. API23/API36 each88+2 plus1 QA inventory PASS FAKE; no Meta request.
+Actual installed manualqa inventory crashed; current runtime grants are UNKNOWN, not MISSING. User confirms Meta config.
+POST binding is still unfinished integration. #127 has two open P2; see [fix prompt](sp-045-sp-046-dat-fix-prompt-2026-12-08.md).
+No new schema slot/version or productionv8 claim. Older sections retain their capture-time status.
+
+---
+
 **Publication update:** source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
 
 ## Hiện hành · 08/12/2026 · production v7 local

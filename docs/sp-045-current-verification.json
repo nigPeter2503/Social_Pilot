@@ -1,32 +1,27 @@
 {
+  "ticket": "SP-045",
   "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
-  "verifiedRemoteMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
-  "live": "NOT_RUN",
-  "metaRequests": 0,
-  "externalWrites": 0,
-  "ticket": "SP-045",
   "sourceState": "SOURCE_COMMITTED",
-  "head": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
-  "sourceOverlaySha256": "52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56",
-  "sourceManifest": "docs/evidence/sp-045/production-v7-2026-12-08/source-manifest.json",
-  "sourcePatch": "docs/evidence/sp-045/production-v7-2026-12-08/source.patch",
-  "branch": "feat/sp-045-production-snapshots",
+  "head": "cc25866de2518acabdbc6c8c47ae0494d8ff8f5d",
+  "sourceOverlaySha256": "a0054f89f56bcd6b5dc671da85f1aa735ad31893596c322fd0291f3520cd11e6",
+  "sourceManifest": "docs/evidence/sp-045/capability-2026-12-08/source-manifest.json",
+  "sourcePatch": "docs/evidence/sp-045/capability-2026-12-08/source.patch",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "appDatabaseVersion": 7,
-  "schemaRegistered": true,
-  "productionBuilder": "AppDatabase.open()/builder; same socialpilot.db",
-  "productionOnMain": false,
-  "migration": "6->7",
-  "schemaExport": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/7.json",
-  "slotAck": "https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7489400830",
-  "exports1Through6Unchanged": true,
-  "oldRootsRetainedExactly": 14,
+  "schemaChanged": false,
+  "review": {
+    "pr119": "https://github.com/nigPeter2503/Social_Pilot/pull/119#pullrequestreview-6237101861",
+    "p3TitleBody": "FIXED_AND_GITHUB_READBACK_VERIFIED_ON_cc25866",
+    "pr127": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6237096602",
+    "pr127TwoP2": "PROMPT_CREATED_NOT_FIXED_THIS_CONTINUATION"
+  },
   "jvm": {
-    "suites": 50,
     "failures": 0,
+    "errors": 0,
     "skipped": 0,
-    "tests": 755,
-    "errors": 0
+    "suites": 50,
+    "tests": 755
   },
   "lint": {
     "errors": 0,
@@ -34,28 +29,36 @@
   },
   "devices": {
     "api23": {
+      "serial": "emulator-5590",
+      "productionRegressionPassed": 88,
+      "offlineProcessPhasesPassed": 2,
       "runs": [
-        77,
+        83,
         5,
         1,
         1
       ],
-      "tests": 84,
+      "qaInventoryHarnessPassed": 1,
+      "totalInvocations": 91,
       "provider": "FAKE/MO_PHONG",
       "metaRequests": 0,
-      "log": "docs/evidence/sp-045/production-v7-2026-12-08/api23.txt"
+      "log": "docs/evidence/sp-045/capability-2026-12-08/api23.txt"
     },
     "api36": {
+      "serial": "emulator-5582",
+      "productionRegressionPassed": 88,
+      "offlineProcessPhasesPassed": 2,
       "runs": [
-        77,
+        83,
         5,
         1,
         1
       ],
-      "tests": 84,
+      "qaInventoryHarnessPassed": 1,
+      "totalInvocations": 91,
       "provider": "FAKE/MO_PHONG",
       "metaRequests": 0,
-      "log": "docs/evidence/sp-045/production-v7-2026-12-08/api36.txt"
+      "log": "docs/evidence/sp-045/capability-2026-12-08/api36.txt"
     }
   },
   "validators": {
@@ -63,20 +66,60 @@
     "instagram": "PASS FAKE",
     "instagramSanitized": "PASS offline replay",
     "draft": "PASS fixture",
-    "schema": "PASS supplemental SQLite equivalence"
+    "schema": "14 exact roots and exports1-6 unchanged; DDL matches fresh7"
   },
-  "defaultCollector": "WIRED: follower requires current binding/capability/credential per request; no automatic schedule activated",
-  "postBinding": "CLOSED_PENDING_TARGET_QUERY_MEDIA_VERSION_GRANTS",
+  "followerVerification": {
+    "explicitOnly": true,
+    "ordinaryUnverifiedAdmissionStillBlocked": true,
+    "probeObservationIsNotT1": true,
+    "numericResponseAndCurrentRevisionRequired": true,
+    "concurrentPermissionDecisionPreserved": true,
+    "storageFailureDoesNotGrant": true,
+    "callbackAfterRoomTransaction": true,
+    "productionProbe": "NOT_RUN"
+  },
+  "liveHarness": {
+    "optIn": "sp045Live=true",
+    "phases": [
+      "inventory",
+      "verify",
+      "collect",
+      "readback"
+    ],
+    "wireRequiresPositiveAuthorizedBudget": true,
+    "wireAllowlist": "HTTPS GET graph.facebook.com only",
+    "collectionIdentityPersistedBeforeExecution": true,
+    "qaInventory": "PASS_NO_CHANNELS_NO_META_DO_NOT_TREAT_AS_REAL_INSTALL_GRANT",
+    "applicationStartupSideEffects": "NOT_VERIFIED_WITH_PENDING_PUBLISH_JOBS; audit onCreate/WorkManager before online live"
+  },
+  "realInstallPreflight": {
+    "detectedPackage": "com.socialpilot.app.manualqa",
+    "packageVersionName": "0.1.0",
+    "readOnlyAvd": true,
+    "guestTcpBlockedByUnreachableLocalProxy": true,
+    "metaRequests": 0,
+    "channelInventory": "NOT_RUN_PROCESS_CRASHED",
+    "currentCredentialStatus": "UNKNOWN_NO_READBACK",
+    "metaDeveloperPermissions": "USER_CONFIRMED_CONFIGURED_DO_NOT_REQUEST_DUPLICATE_ACK",
+    "originalAvdUserdataUnchanged": {
+      "length": 9103212544,
+      "lastWriteLocal": "2026-12-02 22:33:42"
+    }
+  },
+  "postBinding": "NOT_IMPLEMENTED_TARGET_BINDING_STILL_NULL_NOT_A_NEW_META_GRANT_REQUEST",
+  "T1": "NOT_RUN",
+  "T2": "NOT_RUN",
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ci": {
-    "previousPublishedHead": "131da6cdc599657f061a328e3963e87b45e2b187",
-    "previousChecks": "4/4 success on previous head",
-    "newHead": "PENDING_REMOTE_CHECK_AFTER_PUSH"
+    "previousPublishedHead": "cc25866de2518acabdbc6c8c47ae0494d8ff8f5d",
+    "previousChecks": "4/4 success",
+    "newHeadChecks": "PENDING_AFTER_PUSH"
   },
-  "sp046Gate": "WAIT_MAIN_V7; no v8 registration; candidate is separate",
   "ticketComplete": false,
-  "captureParentHead": "131da6cdc599657f061a328e3963e87b45e2b187",
-  "sourceCommit": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
-  "codeRevision": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "captureParentHead": "cc25866de2518acabdbc6c8c47ae0494d8ff8f5d",
+  "sourceCommit": "51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a",
+  "codeRevision": "51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a",
   "codeState": "SOURCE_COMMITTED",
-  "sourcePublication": "docs/evidence/sp-045/production-v7-2026-12-08/publication.json"
+  "publication": "docs/evidence/sp-045/capability-2026-12-08/publication.json",
+  "recheckPrompt": "docs/handoffs/sp-045-sp-046-dat-fix-prompt-2026-12-08.md"
 }

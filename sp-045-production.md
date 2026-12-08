@@ -1,3 +1,19 @@
+**Source committed:** 51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a. Prompt synchronized with actual implementation, test evidence and required follow-up checks. Capture-time overlay/results below remain historical.
+
+# Current continuation after Đạt review · 08/12/2026
+
+- [x] Read #119 review6237101861 and #127 review6237096602 + both inline P2; main still b5dc95f/v6.
+- [x] Create local fix prompt covering both PRs; #127 P2 remains UNFIXED in this SP-045 continuation.
+- [x] Update #119 title/body to production v7/6→7, source b339ba0/head cc25866; GitHub readback matched.
+- [x] Add explicit follower capability verification and opt-in inventory/verify/collect/readback harness on production shared DB.
+- [x] New build/JVM755/lint0 errors, app/test APK; API23/API36 each88+2 plus1 zero-request QA inventory PASS.
+- [ ] Actual manualqa inventory: attempted TCP-blocked/read-only, instrumentation Process crashed; no current Channel/credential readback. No Meta request or missing-grant claim.
+- [x] New source hashes/evidence/manifests/handoff; actual live T1/T2 remains NOT_RUN, no false AVAILABLE promotion.
+
+User confirms Meta Developers permissions already exist. Verify current app state rather than waiting for a duplicate grant ACK. POST binding remains separate unfinished integration; follower proceeds independently. Historical evidence below stays tied to its source SHA.
+
+---
+
 **Publication update:** source commit **b339ba01c586874d773b83dd944e5e71fb1ba0c9** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
 
 # Current local checklist · 08/12/2026

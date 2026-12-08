@@ -4,7 +4,7 @@
   "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
   "status": "NOT_RUN",
-  "codeRevision": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "codeRevision": "51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a",
   "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
   "appDatabaseVersion": 7,
@@ -23,7 +23,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "Production v7 persistence/readback locally verified. Await current READ_FOLLOWER_COUNT grant and separate live scope/request budget authorization. Independent of POST."
+      "reason": "Explicit probe + production collect/readback harness are implemented. User confirms Meta permissions configured. Actual install inventory crashed; current app credential/revision unknown. Real verification and T1/T2 not run; wire scope/budget must be authorized."
     },
     {
       "metric": "REACH_COUNT",
@@ -34,7 +34,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "Production v7 persistence/readback locally verified. Await current-install local post ownership and exact per-query/media/metric/version grants plus live authorization."
+      "reason": "POST binding implementation remains unfinished, separate from user-confirmed Meta configuration. Need exact current-install ownership and per-target/query/media/version binding before collection."
     },
     {
       "metric": "IMPRESSION_COUNT",
@@ -51,24 +51,24 @@
   "collectionIds": [],
   "readbackAt": null,
   "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
-  "actual": "Local production AppDatabase v7 persistence/readback verified with FAKE inputs on API23/API36. 0 Meta requests; no production live T1/T2 IDs.",
+  "actual": "New explicit follower verification + opt-in live harness implemented and tested with FAKE providers. Real manualqa package detected, but inventory instrumentation returned Process crashed; no current Channel/grant readback and 0 Meta requests.",
   "blockerOwners": [
-    "Minh: current Channel/revision/API version + READ_FOLLOWER_COUNT; POST also exact current-install ownership and per-metric/query/media/version grants",
-    "Owner/user: authorize live request scope and budget after persistence/readback",
-    "Nghị: collect real compatible T1 then T2 and record masked IDs/readback once authorized",
-    "Đạt/Thiện: review new local v7 source; after normal merge process provide exact main v7 SHA to SP-046"
+    "Nghị: diagnose actual manualqa inventory process crash and pin current install Channel/revision/API version/credential state; do not infer missing Meta permissions",
+    "Live test owner: authorize exact channel/metric/request budget before real verification/collections; user already confirms Meta Developers permissions configured",
+    "Nghị: complete POST target/query/media/version binding; current transport remains intentionally unavailable",
+    "Normal review/merge owners: production v7 main SHA after #119 for SP-046 7->8; no new slot ACK needed"
   ],
-  "evidence": "sp-045-production-v7-2026-12-08.md",
+  "evidence": "sp-045-capability-continuation-2026-12-08.md",
   "platformsInScope": [
     "FACEBOOK_PAGE",
     "INSTAGRAM_PROFESSIONAL"
   ],
-  "previousEvidence": "docs/evidence/sp-045/production-v7-2026-12-08/historical-2026-12-07-live-manifest.json",
+  "previousEvidence": "docs/evidence/sp-045/capability-2026-12-08/historical-live-before-capability-verification.json",
   "facebookFollower": {
     "status": "NOT_RUN",
     "T1": null,
     "T2": null,
-    "reason": "Production v7 persistence/readback locally verified. Await current READ_FOLLOWER_COUNT grant and separate live scope/request budget authorization. Independent of POST."
+    "reason": "Explicit probe + production collect/readback harness are implemented. User confirms Meta permissions configured. Actual install inventory crashed; current app credential/revision unknown. Real verification and T1/T2 not run; wire scope/budget must be authorized."
   },
   "codeState": "SOURCE_COMMITTED",
   "publishedPostProduction": {
@@ -77,10 +77,11 @@
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "AVAILABLE_ON_MAIN_V6"
   },
-  "validationBasis": "New production Room builder/device evidence uses FAKE provider only, including API_THAT namespace fixtures. No current grants/credentials inspected, no Meta request.",
-  "sourceOverlaySha256": "52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56",
-  "captureParentHead": "131da6cdc599657f061a328e3963e87b45e2b187",
-  "sourceCommit": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "validationBasis": "FAKE regression is separate from actual install preflight. No Meta request, no credential/token values printed, original AVD data retained. No current runtime grant conclusion is claimed.",
+  "sourceOverlaySha256": "a0054f89f56bcd6b5dc671da85f1aa735ad31893596c322fd0291f3520cd11e6",
+  "captureParentHead": "cc25866de2518acabdbc6c8c47ae0494d8ff8f5d",
   "sourceState": "SOURCE_COMMITTED",
-  "sourcePublication": "docs/evidence/sp-045/production-v7-2026-12-08/publication.json"
+  "sourceCommit": "51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a",
+  "publication": "docs/evidence/sp-045/capability-2026-12-08/publication.json",
+  "recheckPrompt": "docs/handoffs/sp-045-sp-046-dat-fix-prompt-2026-12-08.md"
 }

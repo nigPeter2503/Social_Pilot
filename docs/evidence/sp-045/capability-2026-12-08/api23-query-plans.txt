@@ -1,0 +1,13 @@
+--------- beginning of system
+
+--------- beginning of main
+
+12-08 16:33:37.025  2426  2441 I SP045_QUERY_PLAN: SEARCH TABLE snapshots USING INDEX index_snapshots_channelId_connectionRevision_source (channelId=? AND connectionRevision=? AND source=?)
+
+12-08 16:33:37.025  2426  2441 I SP045_QUERY_PLAN: USE TEMP B-TREE FOR ORDER BY
+
+12-08 16:33:37.026  2426  2441 I SP045_QUERY_PLAN: SEARCH TABLE metric_collection_attempts USING INDEX index_metric_collection_attempts_channelId_connectionRevision_source_completedAt (channelId=? AND connectionRevision=? AND source=? AND completedAt<?)
+
+12-08 16:33:37.026  2426  2441 I SP045_QUERY_PLAN: USE TEMP B-TREE FOR RIGHT PART OF ORDER BY
+
+12-08 16:33:37.525  2426  2441 I SP045_QUERY_PLAN: SEARCH TABLE metric_samples USING INDEX sqlite_autoindex_metric_samples_1 (snapshotId=?)
