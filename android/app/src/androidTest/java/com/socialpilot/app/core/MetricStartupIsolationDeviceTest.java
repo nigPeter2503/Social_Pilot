@@ -30,7 +30,11 @@ public final class MetricStartupIsolationDeviceTest {
         } finally { db.close(); }
         WorkManager.getInstance(context).enqueue(new OneTimeWorkRequest.Builder(Marker.class).addTag(TAG)
                 .setInitialDelay(1, TimeUnit.DAYS).build()).getResult().get(10, TimeUnit.SECONDS);
-        assertEquals(1, WorkManager.getInstance(context).getWorkInfosByTag(TAG).get().size());
+        int unfinished = 0;
+        for (WorkInfo work : WorkManager.getInstance(context).getWorkInfosByTag(TAG).get())
+            if (!work.getState().isFinished()) unfinished++;
+        // Canceled historical records remain until normal WorkManager retention; never prune them for a PASS.
+        assertEquals(1, unfinished);
     }
     @Test public void inspect() throws Exception {
         Context context = qa();
