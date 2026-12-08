@@ -82,6 +82,7 @@ public final class EditorPreviewInstrumentedTest {
                     text.setText("Unsaved change");
                     assertFalse(publish.isEnabled());
                     text.setText(caption);
+                    assertEquals(View.VISIBLE, publish.getVisibility());
                     assertTrue(publish.isEnabled());
                     assertTrue(publish.performClick());
                 });
@@ -146,7 +147,7 @@ public final class EditorPreviewInstrumentedTest {
             await(activity, true);
             if (retry) {
                 activity.onActivity(screen -> {
-                    assertFalse(screen.findViewById(R.id.publishVersion).isEnabled());
+                    assertEquals(View.GONE, screen.findViewById(R.id.publishVersion).getVisibility());
                     TextView status = screen.findViewById(R.id.publishStatus);
                     assertEquals(screen.getString(R.string.editor_publish_instagram_url),
                             status.getText().toString());
@@ -154,12 +155,13 @@ public final class EditorPreviewInstrumentedTest {
                 });
                 await(activity, true);
             }
-            int action = retry ? R.string.editor_publish_retry : R.string.editor_publish_button;
             boolean[] actionReady = new boolean[1];
             for (int i = 0; i < 100 && !actionReady[0]; i++) {
                 activity.onActivity(screen -> {
                     TextView button = screen.findViewById(R.id.publishVersion);
-                    actionReady[0] = button.isEnabled() && screen.getString(action).contentEquals(button.getText());
+                    String label = retry ? screen.getString(R.string.editor_publish_retry)
+                            : screen.getString(R.string.sp_editor_queue_version, 1);
+                    actionReady[0] = button.isEnabled() && label.contentEquals(button.getText());
                 });
                 if (!actionReady[0]) Thread.sleep(25);
             }
@@ -181,7 +183,7 @@ public final class EditorPreviewInstrumentedTest {
                     throw new AssertionError("Publish confirmation dialog was not shown");
                 });
             } else {
-                onView(withId(android.R.id.button1)).perform(click());
+                onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click());
             }
             boolean rejected = false;
             for (int i = 0; i < 100 && !rejected; i++) {
@@ -245,7 +247,7 @@ public final class EditorPreviewInstrumentedTest {
             await(activity, true);
             activity.onActivity(screen -> screen.findViewById(R.id.approveVersion).performClick());
             assertTrue(app.container().imageStore.delete(imageRef));
-            onView(withId(android.R.id.button1)).perform(click());
+            onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click());
             awaitImageWarning(activity);
             assertNull(app.container().database.editor().link(briefId, channelId).approvedVersionId);
             assertEquals(0, app.container().database.editor().approvalCount(versionId));
@@ -518,7 +520,7 @@ public final class EditorPreviewInstrumentedTest {
             await(activity, true);
             activity.onActivity(screen -> assertTrue(screen.findViewById(R.id.approveVersion).isEnabled()));
             activity.onActivity(screen -> screen.findViewById(R.id.approveVersion).performClick());
-            onView(withId(android.R.id.button1)).perform(click());
+            onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click());
             awaitApproved(app, briefId, channelId, firstId);
             await(activity, true);
             activity.onActivity(screen -> {
