@@ -11,4 +11,8 @@ public interface ProjectionQueries {
     @Query("SELECT * FROM analytics_projection_commits WHERE commitId = :id")
     ProjectionCommit byId(String id);
     @Insert long insert(ProjectionCommit row);
+    @Query("SELECT * FROM analytics_projection_commits ORDER BY sequence")
+    java.util.List<ProjectionCommit> all();
+    @Query("DELETE FROM analytics_projection_commits WHERE commitId = :id")
+    void delete(String id);
 }

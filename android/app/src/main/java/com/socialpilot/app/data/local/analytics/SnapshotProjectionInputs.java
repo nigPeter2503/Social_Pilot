@@ -8,6 +8,8 @@ import com.socialpilot.app.data.local.snapshot.*;
 import com.socialpilot.app.data.remote.social.FollowerRequest;
 import com.socialpilot.app.data.remote.social.PostRequest;
 import com.socialpilot.app.data.remote.social.FollowerResult.Source;
+import com.socialpilot.app.data.repository.metrics.FrozenMetricCollection;
+import com.socialpilot.app.data.repository.metrics.MetricJob;
 import com.socialpilot.app.domain.analytics.AnalyticsSource.*;
 import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
 import com.socialpilot.app.domain.contract.analytics.DashboardData.PostMetadata;
@@ -28,12 +30,20 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
     private final Map<String, Definition> definitions = new LinkedHashMap<>();
     private final Map<ChannelScope, String> followerDefinitions;
     private final Alignment alignment;
+    private final DurableProjectionPlanner planner;
     private final Gson json = new Gson();
 
     public SnapshotProjectionInputs(AppDatabase db, SnapshotDao snapshots, PublishedPostRepository posts,
             Source source, List<MetricDefinition> registry, List<Definition> derived,
             Map<ChannelScope, String> followerDefinitions, Alignment alignment) {
+        this(db, snapshots, posts, source, registry, derived, followerDefinitions, alignment, null);
+    }
+
+    public SnapshotProjectionInputs(AppDatabase db, SnapshotDao snapshots, PublishedPostRepository posts,
+            Source source, List<MetricDefinition> registry, List<Definition> derived,
+            Map<ChannelScope, String> followerDefinitions, Alignment alignment, DurableProjectionPlanner planner) {
         this.db = db; this.snapshots = snapshots; this.posts = posts; this.source = source;
+        this.planner = planner;
         if (source != Source.API_THAT && source != Source.MO_PHONG) throw new IllegalArgumentException("namespace");
         for (MetricDefinition entry : registry) {
             if (this.registry.put(entry.definitionId(), entry) != null) throw new IllegalArgumentException("duplicate definition");
@@ -69,7 +79,22 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
     }
 
     @Override public RoomAnalyticsSource.Captured read(DashboardQuery query) {
+        return readFrozen(query, null);
+    }
+
+    @Override public RoomAnalyticsSource.Captured read(DashboardQuery query, String executionId) {
         if (!db.inTransaction()) throw new IllegalStateException("Shared transaction required");
+        DurableProjectionPlanner.Plan plan = planner == null ? null : planner.find(query, executionId);
+        return readFrozen(query, plan == null ? null : plan.request());
+    }
+
+    private RoomAnalyticsSource.Captured readFrozen(DashboardQuery query, FrozenMetricCollection.Request frozen) {
+        if (!db.inTransaction()) throw new IllegalStateException("Shared transaction required");
+        if (frozen != null) {
+            if (!frozen.query().equals(query) || frozen.source() != source) throw new IllegalStateException("Frozen query mismatch");
+            for (MetricDefinition definition : frozen.definitions())
+                if (!definition.equals(registry.get(definition.definitionId()))) throw new IllegalStateException("Frozen registry changed");
+        }
         Set<String> selected = new LinkedHashSet<>();
         include(query.metricDefinitionId(), selected);
         for (ChannelScope scope : query.scopes()) {
@@ -124,6 +149,20 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
             }
             List<CollectionAttempt> attempts = new ArrayList<>(history.attempts());
             if (history.lastAttempt() != null) attempts.add(history.lastAttempt());
+            if (frozen != null) {
+                // Exact subject/collection lookups run in this materialization transaction, including
+                // attempts after requestedEnd. Historical sample reads retain their original bounds.
+                for (MetricJob job : frozen.jobs()) if (job.scope().equals(scope)) {
+                    if (job.follower()) attempts.addAll(exactAttempts(scope,
+                            new Snapshot.Key(scope.channelId(), Snapshot.Subject.CHANNEL, scope.channelId(), job.collectionId())));
+                    for (MetricJob.PostTarget post : job.posts()) {
+                        String local = snapshots.transaction(tx -> tx.localPostId(scope, post.postId()));
+                        if (local == null || !owned.contains(local)) throw new IllegalStateException("Frozen post ownership changed");
+                        attempts.addAll(exactAttempts(scope,
+                                new Snapshot.Key(scope.channelId(), Snapshot.Subject.POST, local, job.collectionId())));
+                    }
+                }
+            }
             Map<String, CollectionAttempt> latest = new LinkedHashMap<>();
             for (CollectionAttempt attempt : attempts) {
                 if (attempt.scope().equals(scope) && attempt.source() == source
@@ -169,8 +208,7 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
             throw new IllegalStateException("Damaged registry or namespace");
         if (sample.observedAt() > query.requestedEnd()
                 || key.subjectType() == Snapshot.Subject.POST && sample.observedAt() < query.requestedStart()) return false;
-        if (sample.requestedPeriodStart() != null && (!Objects.equals(sample.requestedPeriodStart(), query.requestedStart())
-                || !Objects.equals(sample.requestedPeriodEnd(), query.requestedEnd()))) return false;
+        // A provider's business period is independent of the historical observation window.
         Definition definition = definitions.get(sample.definition().definitionId());
         if (!definition.subject().name().equals(key.subjectType().name())) throw new IllegalStateException("Subject mismatch");
         String ref = json.toJson(Arrays.asList("sample", snapshotId, key, sample.definition().definitionId(),
@@ -190,6 +228,15 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
     private static boolean subject(Snapshot.Key key, Snapshot.Scope scope, Set<String> owned) {
         return key.channelId().equals(scope.channelId()) && (key.subjectType() == Snapshot.Subject.CHANNEL
                 ? key.subjectId().equals(scope.channelId()) : owned.contains(key.subjectId()));
+    }
+    private List<CollectionAttempt> exactAttempts(Snapshot.Scope scope, Snapshot.Key key) {
+        return snapshots.transaction(tx -> {
+            List<CollectionAttempt> attempts = tx.attemptsForCollection(key);
+            for (CollectionAttempt attempt : attempts)
+                if (!attempt.scope().equals(scope) || attempt.source() != source || !attempt.key().equals(key))
+                    throw new IllegalStateException("Exact attempt reference mismatch");
+            return attempts;
+        });
     }
     private void include(String id, Set<String> selected) {
         Definition definition = definitions.get(id);

@@ -9,6 +9,7 @@ import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
 import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
 import com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope;
 import com.socialpilot.app.domain.contract.social.SocialError;
+import com.socialpilot.app.data.repository.metrics.MetricJob;
 import java.util.*;
 
 /** Uses the caller's shared Room database; never opens a file or installs a schema. IO only. */
@@ -19,9 +20,20 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
         boolean run(List<ChannelScope> scopes, Runnable action);
     }
     /** Executes inside the encompassing Room transaction, including all scopes and local posts. */
-    public interface Inputs { Captured read(DashboardQuery query); }
+    public interface Inputs {
+        Captured read(DashboardQuery query);
+        default Captured read(DashboardQuery query, String executionId) { return read(query); }
+    }
     /** SP-045 owns all network, collection identities and retry policy; no provider code here. */
     public interface Collector { Refresh collect(DashboardQuery query) throws SourceFailure; }
+    public interface DurableCollector extends Collector {
+        String prepare(DashboardQuery query);
+        String prepareMaterialization(DashboardQuery query, String previousId, MetricJob committed);
+        Refresh collect(DashboardQuery query, String executionId) throws SourceFailure;
+        @Override default Refresh collect(DashboardQuery query) throws SourceFailure {
+            return collect(query, prepare(query));
+        }
+    }
     public record Refresh(Long attemptedAt, boolean offline, List<DashboardError> errors) {
         public Refresh { errors = List.copyOf(errors); }
     }
@@ -84,6 +96,10 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
     }
 
     @Override public Batch refreshProjection(DashboardQuery query) throws SourceFailure {
+        if (collector instanceof DurableCollector durable) {
+            try { return resumeProjection(query, durable.prepare(query)); }
+            catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }
+        }
         // Query execution ID is independent of every collection/subject execution ID.
         String commitId = UUID.randomUUID().toString();
         long attemptedAt = System.currentTimeMillis();
@@ -91,6 +107,20 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
         try { refresh = collector.collect(query); }
         catch (SourceFailure failure) { refresh = new Refresh(attemptedAt, failure.offline, failure.errors); }
         return commit(query, commitId, refresh);
+    }
+
+    /** Redelivery uses the UUID and immutable request persisted before any provider IO. */
+    public Batch resumeProjection(DashboardQuery query, String executionId) throws SourceFailure {
+        if (!(collector instanceof DurableCollector durable)) throw failure(LocalFailure.CACHE_WRITE_FAILED);
+        try {
+            // Completed replay performs no collection and never inserts a newer sequence.
+            if (db.runInTransaction(() -> queries.byId(executionId)) != null)
+                return commit(query, executionId, new Refresh(null, false, List.of()));
+            Refresh refresh;
+            try { refresh = durable.collect(query, executionId); }
+            catch (SourceFailure failure) { refresh = new Refresh(System.currentTimeMillis(), failure.offline, failure.errors); }
+            return commit(query, executionId, refresh);
+        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }
     }
 
     /** SP-045 delivery/recovery entry point. Persist the UUID in its durable request before delivery.
@@ -102,7 +132,7 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
             boolean current = publication.run(query.scopes(), () -> result[0] = db.runInTransaction(() -> {
                 ProjectionCommit replay = queries.byId(commitId);
                 if (replay != null) return decode(replay, query).batch();
-                Captured captured = inputs.read(query);
+                Captured captured = inputs.read(query, commitId);
                 List<DashboardError> errors = mergeErrors(captured.errors(), refresh.errors());
                 Batch batch = new Batch(true, namespace, captured.definitions(), captured.channels(),
                         captured.posts(), captured.samples(), new Attempt(commitId, captured.lastSuccessAt(),
@@ -171,6 +201,64 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
         if (a == null) return b;
         if (b == null) return a;
         return Math.max(a, b);
+    }
+
+    /** Collection/metadata adapters invoke this after their source transaction has committed. */
+    public void materializeAffected(ChannelScope scope) throws SourceFailure {
+        materializeAffected(scope, null);
+    }
+
+    public void materializeAffected(ChannelScope scope, MetricJob committed) throws SourceFailure {
+        if (db.inTransaction()) throw new IllegalStateException("After-commit hook required");
+        if (committed != null && (!scope.channelId().equals(committed.scope().channelId())
+                || scope.platform() != committed.scope().platform()
+                || scope.connectionRevision() != committed.scope().connectionRevision()))
+            throw new IllegalArgumentException("Committed job scope mismatch");
+        Map<String, ProjectionCommit> registered = db.runInTransaction(() -> {
+            Map<String, ProjectionCommit> result = new LinkedHashMap<>();
+            for (ProjectionCommit row : queries.all()) {
+                Stored stored = json.fromJson(row.payload, Stored.class);
+                if (stored.batch().source() == namespace && stored.query().scopes().contains(scope))
+                    result.put(row.queryKey, row);
+            }
+            return result;
+        });
+        for (ProjectionCommit previous : registered.values()) {
+            DashboardQuery query = json.fromJson(previous.payload, Stored.class).query();
+            String id = collector instanceof DurableCollector durable
+                    ? durable.prepareMaterialization(query, previous.commitId, committed) : UUID.randomUUID().toString();
+            commit(query, id, new Refresh(null, false, List.of()));
+        }
+    }
+
+    /** Call inside the SAME transaction as Snapshot cleanup. Every namespace and multi-channel
+     * projection referencing the retired query scope is removed; Room notifies after commit. */
+    public void retireInputs(ChannelScope scope, Runnable cleanup) {
+        db.runInTransaction(() -> {
+            for (ProjectionCommit row : queries.all()) {
+                Stored stored = json.fromJson(row.payload, Stored.class);
+                if (stored.query().scopes().contains(scope)) queries.delete(row.commitId);
+            }
+            if (db instanceof DurableProjectionPlanner.Schema schema) {
+                ProjectionExecutionQueries executions = schema.analyticsExecutions();
+                for (ProjectionExecution row : executions.all()) {
+                    DurableProjectionPlanner.Plan plan = json.fromJson(row.payload, DurableProjectionPlanner.Plan.class);
+                    if (plan.request().query().scopes().contains(scope)) executions.delete(row.commitId);
+                }
+            }
+            cleanup.run();
+        });
+    }
+
+    /** Periodic retention is conservative: skip deletion while any immutable payload uses this
+     * exact reference. Caller checks and deletes under the same encompassing Room transaction. */
+    public boolean retainsInput(String reference) {
+        if (!db.inTransaction()) throw new IllegalStateException("Shared retention transaction required");
+        for (ProjectionCommit row : queries.all()) {
+            Stored stored = json.fromJson(row.payload, Stored.class);
+            if (stored.inputReferences().contains(reference)) return true;
+        }
+        return false;
     }
 
     @Override public Cancelable watch(Runnable invalidated) {

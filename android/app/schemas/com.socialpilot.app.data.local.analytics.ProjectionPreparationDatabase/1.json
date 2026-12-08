@@ -1,0 +1,1236 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "43fc4ba25676be4635acec9d6c5682a6",
+    "entities": [
+      {
+        "tableName": "drafts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `topic` TEXT, `createdAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "topic",
+            "columnName": "topic",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "channels",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`channelId` TEXT NOT NULL, `platform` TEXT NOT NULL, `accountType` TEXT NOT NULL, `externalAccountId` TEXT NOT NULL, `displayName` TEXT NOT NULL, `status` TEXT NOT NULL, `sessionId` TEXT NOT NULL, `tokenType` TEXT NOT NULL, `scopesJson` TEXT NOT NULL, `capabilitiesJson` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `selected` INTEGER NOT NULL, `credentialRef` TEXT, `credentialRevision` TEXT, `linkedPageId` TEXT, `graphApiVersion` TEXT, `tokenExpiresAtMillis` INTEGER, `dataAccessExpiresAtMillis` INTEGER, `effectiveExpiresAtMillis` INTEGER, PRIMARY KEY(`channelId`))",
+        "fields": [
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accountType",
+            "columnName": "accountType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "externalAccountId",
+            "columnName": "externalAccountId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "displayName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "sessionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tokenType",
+            "columnName": "tokenType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scopesJson",
+            "columnName": "scopesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capabilitiesJson",
+            "columnName": "capabilitiesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "connectionRevision",
+            "columnName": "connectionRevision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "selected",
+            "columnName": "selected",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "credentialRef",
+            "columnName": "credentialRef",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "credentialRevision",
+            "columnName": "credentialRevision",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "linkedPageId",
+            "columnName": "linkedPageId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "graphApiVersion",
+            "columnName": "graphApiVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tokenExpiresAtMillis",
+            "columnName": "tokenExpiresAtMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dataAccessExpiresAtMillis",
+            "columnName": "dataAccessExpiresAtMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "effectiveExpiresAtMillis",
+            "columnName": "effectiveExpiresAtMillis",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "channelId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_channels_platform_accountType_externalAccountId",
+            "unique": true,
+            "columnNames": [
+              "platform",
+              "accountType",
+              "externalAccountId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_channels_platform_accountType_externalAccountId` ON `${TABLE_NAME}` (`platform`, `accountType`, `externalAccountId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "channel_secret_cleanup",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`credentialRef` TEXT NOT NULL, PRIMARY KEY(`credentialRef`))",
+        "fields": [
+          {
+            "fieldPath": "credentialRef",
+            "columnName": "credentialRef",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "credentialRef"
+          ]
+        }
+      },
+      {
+        "tableName": "briefs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`briefId` TEXT NOT NULL, `legacyDraftId` INTEGER, `topic` TEXT NOT NULL, `goal` TEXT NOT NULL, `audience` TEXT NOT NULL, `tone` TEXT NOT NULL, `contentLanguage` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`briefId`))",
+        "fields": [
+          {
+            "fieldPath": "briefId",
+            "columnName": "briefId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "legacyDraftId",
+            "columnName": "legacyDraftId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "topic",
+            "columnName": "topic",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "goal",
+            "columnName": "goal",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "audience",
+            "columnName": "audience",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tone",
+            "columnName": "tone",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentLanguage",
+            "columnName": "contentLanguage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "briefId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_briefs_legacyDraftId",
+            "unique": true,
+            "columnNames": [
+              "legacyDraftId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_briefs_legacyDraftId` ON `${TABLE_NAME}` (`legacyDraftId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "brief_sources",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sourceId` TEXT NOT NULL, `briefId` TEXT NOT NULL, `kind` TEXT NOT NULL, `value` TEXT NOT NULL, `position` INTEGER NOT NULL, PRIMARY KEY(`sourceId`), FOREIGN KEY(`briefId`) REFERENCES `briefs`(`briefId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "briefId",
+            "columnName": "briefId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "sourceId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_brief_sources_briefId",
+            "unique": false,
+            "columnNames": [
+              "briefId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_brief_sources_briefId` ON `${TABLE_NAME}` (`briefId`)"
+          },
+          {
+            "name": "index_brief_sources_briefId_position",
+            "unique": true,
+            "columnNames": [
+              "briefId",
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_brief_sources_briefId_position` ON `${TABLE_NAME}` (`briefId`, `position`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "briefs",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "briefId"
+            ],
+            "referencedColumns": [
+              "briefId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "brief_targets",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`briefId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `platform` TEXT NOT NULL, `currentVersionId` TEXT, `approvedVersionId` TEXT, PRIMARY KEY(`briefId`, `channelId`), FOREIGN KEY(`briefId`) REFERENCES `briefs`(`briefId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "briefId",
+            "columnName": "briefId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentVersionId",
+            "columnName": "currentVersionId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "approvedVersionId",
+            "columnName": "approvedVersionId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "briefId",
+            "channelId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_brief_targets_briefId_platform",
+            "unique": true,
+            "columnNames": [
+              "briefId",
+              "platform"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_brief_targets_briefId_platform` ON `${TABLE_NAME}` (`briefId`, `platform`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "briefs",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "briefId"
+            ],
+            "referencedColumns": [
+              "briefId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "content_versions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`versionId` TEXT NOT NULL, `briefId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `parentVersionId` TEXT, `text` TEXT NOT NULL, `imageReference` TEXT, `briefUpdatedAt` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`versionId`), FOREIGN KEY(`briefId`, `channelId`) REFERENCES `brief_targets`(`briefId`, `channelId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "versionId",
+            "columnName": "versionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "briefId",
+            "columnName": "briefId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parentVersionId",
+            "columnName": "parentVersionId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "imageReference",
+            "columnName": "imageReference",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "briefUpdatedAt",
+            "columnName": "briefUpdatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "versionId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_content_versions_briefId_channelId",
+            "unique": false,
+            "columnNames": [
+              "briefId",
+              "channelId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_content_versions_briefId_channelId` ON `${TABLE_NAME}` (`briefId`, `channelId`)"
+          },
+          {
+            "name": "index_content_versions_briefId_channelId_createdAt",
+            "unique": false,
+            "columnNames": [
+              "briefId",
+              "channelId",
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_content_versions_briefId_channelId_createdAt` ON `${TABLE_NAME}` (`briefId`, `channelId`, `createdAt`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "brief_targets",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "briefId",
+              "channelId"
+            ],
+            "referencedColumns": [
+              "briefId",
+              "channelId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "version_approvals",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`versionId` TEXT NOT NULL, `approvedAt` INTEGER NOT NULL, PRIMARY KEY(`versionId`), FOREIGN KEY(`versionId`) REFERENCES `content_versions`(`versionId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "versionId",
+            "columnName": "versionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "approvedAt",
+            "columnName": "approvedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "versionId"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "content_versions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "versionId"
+            ],
+            "referencedColumns": [
+              "versionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "published_posts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `channelId` TEXT NOT NULL, `externalPostId` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`channelId`) REFERENCES `channels`(`channelId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "externalPostId",
+            "columnName": "externalPostId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_published_posts_channelId_externalPostId",
+            "unique": true,
+            "columnNames": [
+              "channelId",
+              "externalPostId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_published_posts_channelId_externalPostId` ON `${TABLE_NAME}` (`channelId`, `externalPostId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "channels",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "channelId"
+            ],
+            "referencedColumns": [
+              "channelId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "comments",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`platform` TEXT NOT NULL, `channelId` TEXT NOT NULL, `commentId` TEXT NOT NULL, `localPostId` TEXT NOT NULL, `revision` INTEGER NOT NULL, `handled` INTEGER NOT NULL, `createdAt` INTEGER, `payload` TEXT NOT NULL, PRIMARY KEY(`platform`, `channelId`, `commentId`), FOREIGN KEY(`localPostId`) REFERENCES `published_posts`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "commentId",
+            "columnName": "commentId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localPostId",
+            "columnName": "localPostId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "handled",
+            "columnName": "handled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "platform",
+            "channelId",
+            "commentId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_comments_localPostId",
+            "unique": false,
+            "columnNames": [
+              "localPostId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_comments_localPostId` ON `${TABLE_NAME}` (`localPostId`)"
+          },
+          {
+            "name": "index_comments_channelId_revision",
+            "unique": false,
+            "columnNames": [
+              "channelId",
+              "revision"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_comments_channelId_revision` ON `${TABLE_NAME}` (`channelId`, `revision`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "published_posts",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "localPostId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "comment_queries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fingerprint` TEXT NOT NULL, `localPostId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `revision` INTEGER NOT NULL, `definition` TEXT NOT NULL, `checkpoint` TEXT, `attempt` TEXT, `rateLimitedUntil` INTEGER, PRIMARY KEY(`fingerprint`), FOREIGN KEY(`localPostId`) REFERENCES `published_posts`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "fingerprint",
+            "columnName": "fingerprint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localPostId",
+            "columnName": "localPostId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "definition",
+            "columnName": "definition",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "checkpoint",
+            "columnName": "checkpoint",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "attempt",
+            "columnName": "attempt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rateLimitedUntil",
+            "columnName": "rateLimitedUntil",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "fingerprint"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_comment_queries_localPostId",
+            "unique": false,
+            "columnNames": [
+              "localPostId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_comment_queries_localPostId` ON `${TABLE_NAME}` (`localPostId`)"
+          },
+          {
+            "name": "index_comment_queries_channelId_revision",
+            "unique": false,
+            "columnNames": [
+              "channelId",
+              "revision"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_comment_queries_channelId_revision` ON `${TABLE_NAME}` (`channelId`, `revision`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "published_posts",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "localPostId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "comment_membership",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fingerprint` TEXT NOT NULL, `commentId` TEXT NOT NULL, PRIMARY KEY(`fingerprint`, `commentId`), FOREIGN KEY(`fingerprint`) REFERENCES `comment_queries`(`fingerprint`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "fingerprint",
+            "columnName": "fingerprint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "commentId",
+            "columnName": "commentId",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "fingerprint",
+            "commentId"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "comment_queries",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "fingerprint"
+            ],
+            "referencedColumns": [
+              "fingerprint"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "metric_definitions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`definitionId` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`definitionId`))",
+        "fields": [
+          {
+            "fieldPath": "definitionId",
+            "columnName": "definitionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "definitionId"
+          ]
+        }
+      },
+      {
+        "tableName": "snapshots",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`snapshotId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `source` TEXT NOT NULL, `subjectType` TEXT NOT NULL, `subjectId` TEXT NOT NULL, `collectionId` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`snapshotId`), FOREIGN KEY(`channelId`) REFERENCES `channels`(`channelId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "snapshotId",
+            "columnName": "snapshotId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "connectionRevision",
+            "columnName": "connectionRevision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectType",
+            "columnName": "subjectType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectId",
+            "columnName": "subjectId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "collectionId",
+            "columnName": "collectionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "snapshotId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_snapshots_source_channelId_subjectType_subjectId_collectionId",
+            "unique": true,
+            "columnNames": [
+              "source",
+              "channelId",
+              "subjectType",
+              "subjectId",
+              "collectionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_snapshots_source_channelId_subjectType_subjectId_collectionId` ON `${TABLE_NAME}` (`source`, `channelId`, `subjectType`, `subjectId`, `collectionId`)"
+          },
+          {
+            "name": "index_snapshots_channelId_connectionRevision_source",
+            "unique": false,
+            "columnNames": [
+              "channelId",
+              "connectionRevision",
+              "source"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_snapshots_channelId_connectionRevision_source` ON `${TABLE_NAME}` (`channelId`, `connectionRevision`, `source`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "channels",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "channelId"
+            ],
+            "referencedColumns": [
+              "channelId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "metric_samples",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`snapshotId` TEXT NOT NULL, `definitionId` TEXT NOT NULL, `periodKey` TEXT NOT NULL, `observedAt` INTEGER NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`snapshotId`, `definitionId`, `periodKey`), FOREIGN KEY(`snapshotId`) REFERENCES `snapshots`(`snapshotId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`definitionId`) REFERENCES `metric_definitions`(`definitionId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "snapshotId",
+            "columnName": "snapshotId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "definitionId",
+            "columnName": "definitionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "periodKey",
+            "columnName": "periodKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedAt",
+            "columnName": "observedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "snapshotId",
+            "definitionId",
+            "periodKey"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_metric_samples_definitionId",
+            "unique": false,
+            "columnNames": [
+              "definitionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_metric_samples_definitionId` ON `${TABLE_NAME}` (`definitionId`)"
+          },
+          {
+            "name": "index_metric_samples_snapshotId_observedAt",
+            "unique": false,
+            "columnNames": [
+              "snapshotId",
+              "observedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_metric_samples_snapshotId_observedAt` ON `${TABLE_NAME}` (`snapshotId`, `observedAt`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "snapshots",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "snapshotId"
+            ],
+            "referencedColumns": [
+              "snapshotId"
+            ]
+          },
+          {
+            "table": "metric_definitions",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "definitionId"
+            ],
+            "referencedColumns": [
+              "definitionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "metric_collection_attempts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`source` TEXT NOT NULL, `channelId` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `subjectType` TEXT NOT NULL, `subjectId` TEXT NOT NULL, `collectionId` TEXT NOT NULL, `attemptId` TEXT NOT NULL, `completedAt` INTEGER NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`source`, `channelId`, `subjectType`, `subjectId`, `collectionId`, `attemptId`), FOREIGN KEY(`channelId`) REFERENCES `channels`(`channelId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "connectionRevision",
+            "columnName": "connectionRevision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectType",
+            "columnName": "subjectType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectId",
+            "columnName": "subjectId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "collectionId",
+            "columnName": "collectionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptId",
+            "columnName": "attemptId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completedAt",
+            "columnName": "completedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "source",
+            "channelId",
+            "subjectType",
+            "subjectId",
+            "collectionId",
+            "attemptId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_metric_collection_attempts_channelId_connectionRevision_source_completedAt",
+            "unique": false,
+            "columnNames": [
+              "channelId",
+              "connectionRevision",
+              "source",
+              "completedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_metric_collection_attempts_channelId_connectionRevision_source_completedAt` ON `${TABLE_NAME}` (`channelId`, `connectionRevision`, `source`, `completedAt`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "channels",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "channelId"
+            ],
+            "referencedColumns": [
+              "channelId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "analytics_projection_commits",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sequence` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `commitId` TEXT NOT NULL, `queryKey` TEXT NOT NULL, `payload` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "sequence",
+            "columnName": "sequence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "commitId",
+            "columnName": "commitId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "queryKey",
+            "columnName": "queryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "sequence"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_analytics_projection_commits_commitId",
+            "unique": true,
+            "columnNames": [
+              "commitId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_analytics_projection_commits_commitId` ON `${TABLE_NAME}` (`commitId`)"
+          },
+          {
+            "name": "index_analytics_projection_commits_queryKey_sequence",
+            "unique": false,
+            "columnNames": [
+              "queryKey",
+              "sequence"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_analytics_projection_commits_queryKey_sequence` ON `${TABLE_NAME}` (`queryKey`, `sequence`)"
+          }
+        ]
+      },
+      {
+        "tableName": "analytics_projection_executions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`commitId` TEXT NOT NULL, `queryKey` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`commitId`))",
+        "fields": [
+          {
+            "fieldPath": "commitId",
+            "columnName": "commitId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "queryKey",
+            "columnName": "queryKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "commitId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_analytics_projection_executions_queryKey",
+            "unique": false,
+            "columnNames": [
+              "queryKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_analytics_projection_executions_queryKey` ON `${TABLE_NAME}` (`queryKey`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '43fc4ba25676be4635acec9d6c5682a6')"
+    ]
+  }
+}
