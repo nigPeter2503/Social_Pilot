@@ -1,3 +1,21 @@
+**Publication update:** source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+## Hiện hành · 08/12/2026 · candidate trước gate main v7
+
+SP-046/#127 nhận7→8 sau main có production v7 của#119; ACK đã có, không xin lại slot. Main remoteb5dc95fee71c52e07222c64a8a8c05cc401e19b1
+vẫnv6; checkout#127 giữ production v5/exports, chưa8.json, factory DEPENDENCIES_UNAVAILABLE.
+Source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e**, capture-time overlay **943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e**.
+[Evidence mới](../sp-046-preparation-2026-12-08.md), [manifest](../sp-046-current-verification.json).
+
+Candidate đã có durable frozen request/UUID, bridge coordinator/store chung, exact refs đọc trong transaction,
+fresh subject attempts sau requestedEnd, callable hooks collection/metadata và atomic cleanup/retention;
+API23/API36 mỗi API27+6 PASS FAKE. Production adapters/builder7→8 và mọi 1–7→8 **NOT_RUN_GATE_CLOSED**.
+DTO/query 0.1.0 và fix repository/identity#89 giữ nguyên; không thêm SP-048 goal-write, SP-047 UI hoặc báo cáo AI.
+Thiện cần ACK source/binding production mới sau v8 và đối soát T1/T2 thật; ACK cũ không thay nghiệm thu mới.
+Các mục dưới đây là lịch sử theo ngày/SHA.
+
+---
+
 # SP-046 · Query và DTO dashboard cho Thiện/SP-047
 
 ## Hiện hành · 01/12/2026

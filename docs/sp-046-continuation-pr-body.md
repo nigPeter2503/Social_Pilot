@@ -1,3 +1,35 @@
+**Publication update:** source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+# Draft cập nhật #127 và bàn giao · 08/12/2026 · CHƯA GỬI
+
+Tiêu đề đề xuất: **feat(analytics): prepare durable frozen projection before v8 integration [SP-046]**
+
+Refs#48. ACK đã cấp7→8 sau main v7 SHA; mainb5dc95fee71c52e07222c64a8a8c05cc401e19b1 vẫnv6 nên production AppDatabase/exports của nhánh chưa đổi.
+Candidate thêm durable request/UUID, canonical jobs/definitions, exact refs đọc trong materialize transaction, shared
+SP-045 collector/store và callable hooks/atomic cleanup/retention. DTO/query 0.1.0 + fix #89 giữ nguyên; không goal-write/UI/AI.
+
+Source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e**, capture-time overlay **943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e**;
+[source files/patch](evidence/sp-046/preparation-2026-12-08/source-manifest.json). New build/JVM 735/lint 0 errors / 8 warnings,
+API23/API36 mỗi 27+6 PASS FAKE, analytics75. Historical published-headCI4/4 không xác nhận cây mới.
+[Evidence](sp-046-preparation-2026-12-08.md). No production8.json, no production1–7→8 claim, T1/T2 NOT_RUN.
+
+## Draft comment Đạt/Thiện
+
+@dat532006 @PhuocThien06: candidate đã chuẩn bị độc lập theo thứ tự ACK. UUID whole-query tách collection/subject attempt;
+post-window attempts không mở sample window; metadata/background hooks giữ actual frozen identities. Nhờ đối chiếu candidate
+diff/schema executionPK/queryKey index và immutable references/retention. Khi#119 vào main, Nghị pinSHA rồi tích hợp7→8,
+wire production Worker/metadata/disconnect adapters và kiểm fresh/all 1–7→8 trước khi giao bindingREADY. Thiện ACK source/binding
+mới sau kiểm production; ACK consumer cũ không là nghiệm thu mới. SP-048 write/UI nằm ngoài phạm vi này.
+
+## Draft comment Minh
+
+T1/T2 chưa chạy; sau grant hiện hành và lượt thử được phép, Nghị thu cặp thật compatible rồi tính expected/actual/coverage/
+excluded reasons theo exact IDs và bàn giao Thiện. Không dùng Explorer/fixture hoặc READ_COMMENTS thay grant metric.
+
+Chưa push/comment/request review/merge/đóng issue. Body01/12 bên dưới là lịch sử.
+
+---
+
 Task: **SP-046** · Tô Lãng Nghị (TV4)
 Ticket: #48 · Related merged PRs: #89 (`8ca0a07`), #87 (`8af857a`).
 Yêu cầu: F7.B1/B2/B3/N1. Đây là **Draft PR tiếp nối**, chưa nghiệm thu toàn ticket.

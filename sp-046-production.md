@@ -1,3 +1,18 @@
+**Publication update:** source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+# Current local checklist · 08/12/2026
+
+- [x] Verify ACK 7→8 after main v7 SHA; do not activate production migration while gate is closed.
+- [x] Compile/test candidate durable planner, exact subject refs, shared store/collector and callable lifecycle/retention.
+- [x] New build/JVM 735/lint 0 errors, API23/API36 each27+6 and analytics75.
+- [x] Source overlay/patch, evidence, live NOT_RUN, consumer contract and unsent PR/handoff drafts.
+- [ ] WAIT_MAIN_V7_SHA: rebase onto exact v7 main, register7→8/export v8 and wire production adapters.
+- [ ] Verify production fresh/all 1–7→8 and new consumer binding; authorized real T1/T2 reconciliation.
+
+[Evidence](docs/sp-046-preparation-2026-12-08.md). Earlier combined-slot statements below are historical.
+
+---
+
 # SP-046 production continuation · 01/12/2026
 
 Base fetched/remote verified: `8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`.

@@ -1,105 +1,53 @@
 {
-  "ticket": "SP-046",
-  "assessmentDate": "2026-12-01",
+  "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
-  "owner": "Tô Lãng Nghị",
+  "verifiedRemoteMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "live": "NOT_RUN",
+  "metaRequests": 0,
+  "externalWrites": 0,
+  "ticket": "SP-046",
   "status": "NOT_RUN",
-  "codeRevision": "f02fdc2948a9e83299374d29f8a6f673ae06244e",
-  "partialFixRevision": "0573ca9126a9bb22ad333996d75afc4ffdfa2bb1",
-  "verifiedMain": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
-  "mergeBase": "1bbf86b1e61c4060ada05f47f54021a12f2053f7",
+  "codeRevision": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
+  "codeState": "SOURCE_COMMITTED",
+  "sourceOverlaySha256": "943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e",
   "consumerContractRevision": "0.1.0",
-  "analyticsContractRevision": "draft-4",
   "appDatabaseVersion": 5,
-  "inputRevision": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
-  "inputManifest": "../../Social_Pilot-SP045-production/docs/sp-045-current-verification.json",
-  "apiMappingEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
-  "source": null,
-  "scope": null,
-  "entityId": null,
-  "definitionId": null,
-  "apiVersion": null,
-  "requestedBounds": null,
-  "actualBounds": null,
+  "productionGate": "WAIT_MAIN_V7_SHA_THEN_7_TO_8",
   "T1": null,
   "T2": null,
   "snapshotIds": [],
   "collectionIds": [],
-  "observedAtBasis": null,
-  "collectedAt": null,
-  "readback": null,
   "expected": null,
   "actual": null,
   "coverage": null,
   "excludedSamples": [],
-  "reason": "No SP-045 app production T1/T2. Channel and PublishedPost production are merged on main v5. Combined Snapshot/projection slot, production DAO/collector/lifecycle bridge and actual metric grants remain pending. Room projection fixture is not live reconciliation.",
-  "requiredSampleFields": [
-    "snapshotId",
-    "collectionId",
-    "platform",
-    "channelId",
-    "connectionRevision",
-    "entityType",
-    "entityId",
-    "definitionId",
-    "source",
-    "sourceRef",
-    "observedAt",
-    "observedAtBasis",
-    "collectedAt",
-    "providerApiVersion",
-    "providerPeriodStart",
-    "providerPeriodEnd",
-    "alignmentEvidence",
-    "readback"
-  ],
-  "checks": {
-    "productionDaoTransactionRollbackReplay": "NOT_RUN",
-    "roomRestartReadback": "NOT_RUN",
-    "queryPlan": "NOT_RUN",
-    "freshInstallAndMigrationApi23And36": "NOT_RUN",
-    "liveCompatiblePairReconciliation": "NOT_RUN",
-    "consumerFixture": "MO_PHONG",
-    "projectionCandidateApi23And36": "PASS_16_ROOM_PLUS_2_OFFLINE_PROCESS_DEATH_INVOCATIONS_PER_API",
-    "projectionCandidateLatestQueryPlan": "PASS_COMPOSITE_QUERYKEY_SEQUENCE_INDEX",
-    "snapshotDaoHistoryInMapperTest": "MO_PHONG_NOT_THE_UNMERGED_ROOM_ADAPTER",
-    "jvm": "PASS_735_TESTS_49_SUITES",
-    "lint": "0_ERRORS_9_WARNINGS"
-  },
+  "reason": "No real app T1/T2. Local SP-045 production v7 has FAKE persistence proof; main remains v6. Candidate Snapshot/plan/projection evidence is separate from production v8/live.",
   "blockers": [
     {
-      "owner": "Đạt/Thiện",
-      "required": "Assign combined Snapshot/projection schema slot with source-target/base/order; integrate on shared AppDatabase."
+      "owner": "Normal #119 review/merge owners",
+      "required": "Publish/review v7 under separate authorization; exact main v7 SHA after merge; agent did not push/merge"
     },
     {
-      "owner": "Nghị/SP-045",
-      "required": "Deliver shared Room DAO, exact-query coordinator bridge, background/metadata materialization and scoped cleanup; collect real compatible T1/T2."
+      "owner": "Nghị",
+      "required": "Rebase #127 onto that v7 SHA, register 7->8, integrate production callback hooks and cleanup, run fresh/all 1–7 upgrades and production consumer tests"
     },
     {
-      "owner": "Minh",
-      "required": "Verify app READ_FOLLOWER_COUNT and READ_POST_METRICS per Channel/revision/query/media/version; READ_COMMENTS is separate."
+      "owner": "Minh + live test owner",
+      "required": "Current per-operation/metric/query/media/version grants plus explicit live scope/request budget"
     },
     {
-      "owner": "Thiện/SP-047",
-      "required": "ACK new source/binding revision and compare production consumer once inputs are accepted."
+      "owner": "Thiện",
+      "required": "ACK new source/binding revision after production integration; old ACK is historical"
     }
   ],
+  "candidateVerification": "sp-046-current-verification.json",
+  "historicalManifest": "docs/evidence/sp-046/preparation-2026-12-08/historical-2026-12-01-reconciliation.json",
   "consumerAck": {
-    "status": "HISTORICAL_ACK_NOT_PRODUCTION_ACCEPTANCE",
-    "handoffRevision": "2012752ef4a5ddf6a098e93be9e1338f5a05d50f",
-    "codeRevision": "c2da6480f151b1799bd461b311adbbe53774a382",
-    "url": "https://github.com/nigPeter2503/Social_Pilot/pull/89#issuecomment-7094996411",
-    "currentPartialRevisionAck": "PENDING",
-    "productionAcceptance": "NOT_RUN"
+    "status": "HISTORICAL_NOT_PRODUCTION_ACCEPTANCE",
+    "newRevisionAck": "PENDING"
   },
-  "workingTreeChanges": true,
-  "revisionBasis": "codeRevision pins the validated source commit; workingTreeChanges retains capture-time provenance, not publication status",
-  "mergedPRs": {
-    "sp041": "8af857a400346f888b7c985c9653edb3dfc51b47",
-    "sp046": "8ca0a07b3e57a186a022eacb21c81d994a04b367"
-  },
-  "historicalManifest": "https://github.com/nigPeter2503/Social_Pilot/blob/8f1438f8a1a861d5bfd79a92b260ddc2e581ede5/docs/sp-046-reconciliation-manifest.json",
-  "productionBinding": "DEPENDENCIES_UNAVAILABLE",
-  "candidateComparedUnmerged": "bfa61be799ef96a1c4543c50c407d470c8405c94",
-  "inputSourceStatus": "MAIN_PRODUCTION_SNAPSHOT_ABSENT_CANDIDATE_COMPARED_ONLY_NOT_MERGED"
+  "captureParentHead": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
+  "sourceCommit": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
+  "sourceState": "SOURCE_COMMITTED",
+  "sourcePublication": "docs/evidence/sp-046/preparation-2026-12-08/publication.json"
 }
