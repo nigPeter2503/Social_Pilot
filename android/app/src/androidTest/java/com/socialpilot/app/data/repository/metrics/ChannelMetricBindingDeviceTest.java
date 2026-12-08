@@ -47,7 +47,7 @@ public class ChannelMetricBindingDeviceTest {
         channels = new ChannelRepository(database, secrets);
         connected = channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(), "INSTAGRAM", "17841459976957663",
                 "PROFESSIONAL", "MO_PHONG", "FAKE-NOT-A-CREDENTIAL", null, "bearer", null, "1234567890",
-                Collections.singletonList("instagram_basic"), "v27.0"));
+                Arrays.asList("instagram_basic", "instagram_manage_insights"), "v27.0"));
         scope = new Snapshot.Scope(Platform.INSTAGRAM, FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
                 connected.info.channelId, connected.info.externalAccountId, connected.info.connectionRevision);
         calls = new AtomicInteger(); responseCode = 200;
@@ -156,5 +156,76 @@ public class ChannelMetricBindingDeviceTest {
         assertEquals(MetricCollectionCoordinator.State.COMPLETE, collector.run(MetricJob.fresh(System.currentTimeMillis(),
                 pageScope, "v27.0", true, Collections.emptyList()), 0, new MetricCollectionCoordinator.Control()).state());
         assertEquals(1, pageCalls.get());
+    }
+
+    private ChannelMetricProvider.FollowerVerification verify(ChannelMetricProvider access, FollowerRequest request) throws Exception {
+        CountDownLatch completed = new CountDownLatch(1);
+        java.util.concurrent.atomic.AtomicReference<ChannelMetricProvider.FollowerVerification> result = new java.util.concurrent.atomic.AtomicReference<>();
+        access.verifyFollower(request, value -> {
+            assertFalse(database.inTransaction()); result.set(value); completed.countDown();
+        });
+        assertTrue("Verification callback missing", completed.await(10, TimeUnit.SECONDS));
+        return result.get();
+    }
+
+    @Test public void explicitNumericProbePersistsCapabilityThenNormalCollectionAndReplayUseSharedStore() throws Exception {
+        assertTrue(verify(provider, job().followerRequest()).verified());
+        assertEquals(1, calls.get());
+        assertEquals(CapabilityAvailability.AVAILABLE, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertTrue(store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).snapshots().isEmpty());
+        MetricJob first = job();
+        assertEquals(MetricCollectionCoordinator.State.COMPLETE, collector().run(first, 0, new MetricCollectionCoordinator.Control()).state());
+        assertEquals(MetricCollectionCoordinator.State.COMPLETE, collector().run(first, 0, new MetricCollectionCoordinator.Control()).state());
+        assertEquals(2, calls.get());
+        assertEquals(Long.valueOf(0), store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).lastGood().get(0).sample().value());
+    }
+
+    @Test public void failedOrOmittedProbeDoesNotPromoteCapability() throws Exception {
+        responseCode = 403; body = "{\"error\":{\"code\":200}}";
+        assertFalse(verify(provider, job().followerRequest()).verified());
+        responseCode = 200; body = "{\"id\":\"17841459976957663\"}";
+        assertFalse(verify(provider, job().followerRequest()).verified());
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        collector().run(job(), 0, new MetricCollectionCoordinator.Control()); assertEquals(2, calls.get());
+    }
+
+    @Test public void probeVersionScopeAndMetadataRejectBeforeHttp() throws Exception {
+        MetricJob wrong = MetricJob.fresh(System.currentTimeMillis(), scope, "v26.0", true, Collections.emptyList());
+        assertFalse(verify(provider, wrong.followerRequest()).verified()); assertEquals(0, calls.get());
+        database.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET scopesJson='[]'");
+        assertFalse(verify(provider, job().followerRequest()).verified()); assertEquals(0, calls.get());
+    }
+
+    @Test public void staleProbeCannotOverwriteNewPermissionDecision() throws Exception {
+        ChannelMetricProvider access = new ChannelMetricProvider(channels, new OkHttpClient.Builder().addInterceptor(chain -> {
+            calls.incrementAndGet();
+            assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                    CapabilityAvailability.PERMISSION_REQUIRED, "NEWER_CHECK", "2026-12-08T00:00:00Z")));
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("FAKE")
+                    .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
+        }).build());
+        assertFalse(verify(access, job().followerRequest()).verified()); assertEquals(1, calls.get());
+        assertEquals(CapabilityAvailability.PERMISSION_REQUIRED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+    }
+
+    @Test public void retiredProbeCannotGrantNextRevisionOrOtherOperation() throws Exception {
+        ChannelMetricProvider access = new ChannelMetricProvider(channels, new OkHttpClient.Builder().addInterceptor(chain -> {
+            calls.incrementAndGet();
+            database.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET connectionRevision=connectionRevision+1");
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("FAKE")
+                    .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
+        }).build());
+        assertFalse(verify(access, job().followerRequest()).verified()); assertEquals(1, calls.get());
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_POST_METRICS).availability);
+    }
+
+    @Test public void capabilityStorageFailureReturnsUnverifiedAndPreservesOtherCapabilities() throws Exception {
+        assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
+                CapabilityAvailability.AVAILABLE, "FAKE", "2026-12-08T00:00:00Z")));
+        database.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER fail_capability BEFORE UPDATE OF capabilitiesJson ON channels BEGIN SELECT RAISE(ABORT,'FAKE'); END");
+        assertFalse(verify(provider, job().followerRequest()).verified()); assertEquals(1, calls.get());
+        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+        assertEquals(CapabilityAvailability.AVAILABLE, channels.find(scope.channelId()).capability(SocialOperation.READ_COMMENTS).availability);
     }
 }

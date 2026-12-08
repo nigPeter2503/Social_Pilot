@@ -65,8 +65,9 @@ public final class AppContainer {
     public final DraftRepository drafts;
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
-    /** Unavailable until the shared database registers the assigned Snapshot schema slot. */
+    /** Shared production v7 store; provider requests still require current scoped capabilities. */
     public final RoomSnapshotDao snapshots;
+    public final ChannelMetricProvider metricAccess;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
@@ -173,11 +174,11 @@ public final class AppContainer {
             }
         });
         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
+        metricAccess = new ChannelMetricProvider(channels);
         MetricCollectionCoordinator metricCollector = collector;
         if (metricCollector == null && snapshots != null) {
-            ChannelMetricProvider provider = new ChannelMetricProvider(channels);
             metricCollector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
-                    provider, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, provider::afterCommit);
+                    metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,

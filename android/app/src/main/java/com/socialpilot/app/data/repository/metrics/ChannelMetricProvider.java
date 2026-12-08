@@ -15,14 +15,16 @@ public final class ChannelMetricProvider implements MetricProvider {
     private final ChannelRepository channels;
     private final FollowerMetricAdapter followers;
     private final PostMetricAdapter unavailablePosts;
+    private final OkHttpClient client;
 
     public ChannelMetricProvider(ChannelRepository channels) {
         this(channels, new OkHttpClient());
     }
 
-    ChannelMetricProvider(ChannelRepository channels, OkHttpClient transport) {
+    /** Caller may supply a constrained transport for an explicit read-only verification session. */
+    public ChannelMetricProvider(ChannelRepository channels, OkHttpClient transport) {
         this.channels = Objects.requireNonNull(channels);
-        OkHttpClient client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
+        client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS).build();
         followers = new FollowerMetricAdapter(client, this::binding, this::credential,
                 System::currentTimeMillis, "SP-045:app-follower-v1");
@@ -37,13 +39,90 @@ public final class ChannelMetricProvider implements MetricProvider {
         FollowerRequest.Account account = account(current.info);
         if (account == null) return null;
         // SP-022 legacy Page grants omit the version; their verified Page client is v27.0.
-        String version = current.graphApiVersion;
-        if (version == null && account == FollowerRequest.Account.FACEBOOK_PAGE) version = "v27.0";
+        String version = version(current);
         if (version == null) return null;
         FollowerRequest scope = new FollowerRequest(account, current.info.channelId, current.info.connectionRevision,
                 current.info.externalAccountId, version, "binding-only");
         return new FollowerMetricAdapter.Binding(current.info, scope,
                 current.capability(SocialOperation.READ_FOLLOWER_COUNT), null);
+    }
+
+    /** Explicit capability probe. The observation is NOT a persisted T1/T2 collection.
+     * Ordinary read()/Worker admission remains closed until a valid probe has committed capability.
+     * Callback runs on the adapter thread, after all capability/Room transactions have ended. */
+    public record FollowerVerification(boolean verified, FollowerResult observation) {}
+    public interface VerificationCallback { void complete(FollowerVerification result); }
+
+    public Cancelable verifyFollower(FollowerRequest request, VerificationCallback callback) {
+        Objects.requireNonNull(request);
+        Objects.requireNonNull(callback);
+        ChannelRepository.Snapshot expected = channels.find(request.channelId);
+        ChannelCapability previous = storedFollower(expected);
+        FollowerMetricAdapter probe = new FollowerMetricAdapter(client,
+                id -> probeBinding(request, expected, previous), this::credential,
+                System::currentTimeMillis, "SP-045:app-follower-capability-probe");
+        return probe.read(request, result -> {
+            boolean verified = false;
+            if (result.status == FollowerResult.Status.SUCCESS && result.sample != null
+                    && result.sample.value != null && result.sample.source == FollowerResult.Source.API_THAT) {
+                try {
+                    synchronized (channels) {
+                        ChannelRepository.Snapshot current = channels.find(request.channelId);
+                        if (probeBinding(request, expected, previous) != null
+                                && sameCapability(previous, storedFollower(current))) {
+                            java.text.SimpleDateFormat utc = new java.text.SimpleDateFormat(
+                                    "yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.ROOT);
+                            utc.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+                            verified = channels.recordCapability(current.scope, previous,
+                                    new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                                            CapabilityAvailability.AVAILABLE, "SP045_FOLLOWER_PROBE",
+                                            utc.format(new java.util.Date(result.sample.collectedAt))));
+                        }
+                    }
+                } catch (RuntimeException storageFailure) {
+                    verified = false;
+                }
+            }
+            callback.complete(new FollowerVerification(verified, result));
+        });
+    }
+
+    private FollowerMetricAdapter.Binding probeBinding(FollowerRequest request,
+            ChannelRepository.Snapshot expected, ChannelCapability previous) {
+        ChannelRepository.Snapshot current = channels.find(request.channelId);
+        if (expected == null || current == null || !request.matches(current.info) || !current.connected()
+                || !request.matches(expected.info) || !request.apiVersion.equals(version(current))
+                || !Objects.equals(expected.info.tokenReference, current.info.tokenReference)
+                || !sameCapability(previous, storedFollower(current)) || !probeScopes(current)) return null;
+        // This temporary grant is confined to an explicitly requested, current-scope verification GET.
+        // It never enters the repository before a successful normalized numeric response.
+        return new FollowerMetricAdapter.Binding(current.info, request,
+                new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT, CapabilityAvailability.AVAILABLE,
+                        "SP045_PROBE_ONLY", "1970-01-01T00:00:00Z"), null);
+    }
+
+    private static boolean probeScopes(ChannelRepository.Snapshot current) {
+        return current.info.platform == Platform.FACEBOOK
+                ? current.grantedScopes.contains("pages_read_engagement")
+                : current.info.platform == Platform.INSTAGRAM && current.grantedScopes.contains("instagram_basic")
+                        && current.grantedScopes.contains("instagram_manage_insights");
+    }
+
+    private static String version(ChannelRepository.Snapshot current) {
+        return current.graphApiVersion == null && current.info.platform == Platform.FACEBOOK
+                ? "v27.0" : current.graphApiVersion;
+    }
+
+    private static ChannelCapability storedFollower(ChannelRepository.Snapshot current) {
+        if (current != null) for (ChannelCapability capability : current.capabilities)
+            if (capability.operation == SocialOperation.READ_FOLLOWER_COUNT) return capability;
+        return null;
+    }
+
+    private static boolean sameCapability(ChannelCapability left, ChannelCapability right) {
+        if (left == null || right == null) return left == right;
+        return left.operation == right.operation && left.availability == right.availability
+                && Objects.equals(left.reasonCode, right.reasonCode) && Objects.equals(left.verifiedAt, right.verifiedAt);
     }
 
     public static FollowerRequest.Account account(ChannelInfo info) {
