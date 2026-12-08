@@ -21,6 +21,7 @@ public final class Sp045ProjectionCollector implements RoomAnalyticsSource.Durab
         this.planner = Objects.requireNonNull(planner);
     }
     @Override public String prepare(DashboardQuery query) { return planner.prepare(query).commitId(); }
+    @Override public void validate(DashboardQuery query, String executionId) { planner.restore(query, executionId); }
 
     @Override public String prepareMaterialization(DashboardQuery query, String previousId,
             com.socialpilot.app.data.repository.metrics.MetricJob committed) {
@@ -30,8 +31,9 @@ public final class Sp045ProjectionCollector implements RoomAnalyticsSource.Durab
     @Override public RoomAnalyticsSource.Refresh collect(DashboardQuery query, String executionId) throws AnalyticsSource.SourceFailure {
         long attempted = System.currentTimeMillis();
         FrozenMetricCollection.Collected collected;
+        // Missing/corrupt execution identity is a storage failure, never a provider refresh outcome.
+        FrozenMetricCollection.Request request = planner.restore(query, executionId).request();
         try {
-            FrozenMetricCollection.Request request = planner.restore(query, executionId).request();
             if (!query.equals(request.query())) throw new IllegalArgumentException("changed frozen query");
             collected = bridge.collect(request, new MetricCollectionCoordinator.Control());
         } catch (RuntimeException failure) {

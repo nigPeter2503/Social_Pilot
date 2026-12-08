@@ -9,4 +9,13 @@ public final class ProjectionFollowerFixture {
                 new FollowerResult.MetricSample(request, definition, value, null, at,
                         FollowerResult.Source.MO_PHONG, "FAKE"), null, null, null);
     }
+    public static FollowerResult networkFailure(FollowerRequest request, long at) {
+        FollowerResult.MetricDefinition definition = new FollowerResult.MetricDefinition(request);
+        return new FollowerResult(FollowerResult.Status.FAILURE, definition,
+                new FollowerResult.MetricSample(request, definition, null, FollowerResult.MissingReason.NETWORK_ERROR,
+                        at, FollowerResult.Source.MO_PHONG, "FAKE"), FollowerResult.Failure.NETWORK_ERROR,
+                new com.socialpilot.app.domain.contract.social.SocialError(
+                        com.socialpilot.app.domain.contract.social.SocialError.Code.NETWORK_ERROR,
+                        com.socialpilot.app.domain.contract.social.SocialError.NextAction.RETRY_WHEN_SAFE), null);
+    }
 }

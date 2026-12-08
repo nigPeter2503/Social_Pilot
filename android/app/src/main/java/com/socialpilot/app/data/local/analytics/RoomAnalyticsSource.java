@@ -27,7 +27,9 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
     /** SP-045 owns all network, collection identities and retry policy; no provider code here. */
     public interface Collector { Refresh collect(DashboardQuery query) throws SourceFailure; }
     public interface DurableCollector extends Collector {
+        void validate(DashboardQuery query, String executionId);
         String prepare(DashboardQuery query);
+        /** Null when the committed job has no target relevant to this query. */
         String prepareMaterialization(DashboardQuery query, String previousId, MetricJob committed);
         Refresh collect(DashboardQuery query, String executionId) throws SourceFailure;
         @Override default Refresh collect(DashboardQuery query) throws SourceFailure {
@@ -78,7 +80,7 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
         try {
             if (!publication.run(query.scopes(), () -> db.runInTransaction(() -> {
                 if (queries.latest(key(query)) == null) {
-                    try { commit(query, UUID.randomUUID().toString(), new Refresh(null, false, List.of())); }
+                    try { commit(query, UUID.randomUUID().toString(), new Refresh(null, false, List.of()), true); }
                     catch (SourceFailure failure) { throw new IllegalStateException("Cannot register cached query"); }
                 }
             }))) throw new IllegalStateException("Retired query registration");
@@ -116,6 +118,7 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
             // Completed replay performs no collection and never inserts a newer sequence.
             if (db.runInTransaction(() -> queries.byId(executionId)) != null)
                 return commit(query, executionId, new Refresh(null, false, List.of()));
+            durable.validate(query, executionId);
             Refresh refresh;
             try { refresh = durable.collect(query, executionId); }
             catch (SourceFailure failure) { refresh = new Refresh(System.currentTimeMillis(), failure.offline, failure.errors); }
@@ -126,13 +129,19 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
     /** SP-045 delivery/recovery entry point. Persist the UUID in its durable request before delivery.
      * Replaying an older commit returns that commit and never promotes it over a newer commit. */
     public Batch commit(DashboardQuery query, String commitId, Refresh refresh) throws SourceFailure {
+        return commit(query, commitId, refresh, false);
+    }
+
+    private Batch commit(DashboardQuery query, String commitId, Refresh refresh, boolean cacheRegistration) throws SourceFailure {
         try {
             UUID.fromString(commitId);
             Batch[] result = new Batch[1];
             boolean current = publication.run(query.scopes(), () -> result[0] = db.runInTransaction(() -> {
                 ProjectionCommit replay = queries.byId(commitId);
                 if (replay != null) return decode(replay, query).batch();
-                Captured captured = inputs.read(query, commitId);
+                if (!cacheRegistration && collector instanceof DurableCollector durable) durable.validate(query, commitId);
+                Captured captured = !cacheRegistration && collector instanceof DurableCollector
+                        ? inputs.read(query, commitId) : inputs.read(query);
                 List<DashboardError> errors = mergeErrors(captured.errors(), refresh.errors());
                 Batch batch = new Batch(true, namespace, captured.definitions(), captured.channels(),
                         captured.posts(), captured.samples(), new Attempt(commitId, captured.lastSuccessAt(),
@@ -223,12 +232,21 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
             }
             return result;
         });
+        SourceFailure firstFailure = null;
         for (ProjectionCommit previous : registered.values()) {
             DashboardQuery query = json.fromJson(previous.payload, Stored.class).query();
-            String id = collector instanceof DurableCollector durable
-                    ? durable.prepareMaterialization(query, previous.commitId, committed) : UUID.randomUUID().toString();
-            commit(query, id, new Refresh(null, false, List.of()));
+            try {
+                String id = collector instanceof DurableCollector durable
+                        ? durable.prepareMaterialization(query, previous.commitId, committed) : UUID.randomUUID().toString();
+                if (id == null) continue; // No target from this job belongs to this registered query.
+                commit(query, id, new Refresh(null, false, List.of()));
+            } catch (SourceFailure failed) {
+                if (firstFailure == null) firstFailure = failed;
+            } catch (RuntimeException failed) {
+                if (firstFailure == null) firstFailure = failure(LocalFailure.CACHE_WRITE_FAILED);
+            }
         }
+        if (firstFailure != null) throw firstFailure;
     }
 
     /** Call inside the SAME transaction as Snapshot cleanup. Every namespace and multi-channel

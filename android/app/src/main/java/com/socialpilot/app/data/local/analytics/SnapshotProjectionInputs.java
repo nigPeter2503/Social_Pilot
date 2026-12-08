@@ -84,8 +84,8 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
 
     @Override public RoomAnalyticsSource.Captured read(DashboardQuery query, String executionId) {
         if (!db.inTransaction()) throw new IllegalStateException("Shared transaction required");
-        DurableProjectionPlanner.Plan plan = planner == null ? null : planner.find(query, executionId);
-        return readFrozen(query, plan == null ? null : plan.request());
+        if (planner == null) throw new IllegalStateException("Durable materialization requires a bound planner");
+        return readFrozen(query, planner.restore(query, executionId).request());
     }
 
     private RoomAnalyticsSource.Captured readFrozen(DashboardQuery query, FrozenMetricCollection.Request frozen) {
