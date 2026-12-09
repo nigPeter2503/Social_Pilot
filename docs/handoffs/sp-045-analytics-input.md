@@ -1,3 +1,8 @@
+<!-- post-binding-2026-12-09 -->
+## POST binding hiện hành · 09/12/2026
+
+Source 325297dec1fcb129661b231fe9a2f14ecc7af502. [Contract/evidence](../sp-045-post-binding-2026-12-09.md). Current ownership/target port wired; production evidence UNVERIFIED, durable verification producer và POST live còn thiếu. Mỗi API112 invocations FAKE; không thêm Meta GET. Live follower source076a16f vẫn là capture lịch sử riêng. Các mục bên dưới giữ theo revision cũ.
+
 <!-- recheck-2026-12-08 -->
 ## Hiện hành: real follower và recheck
 

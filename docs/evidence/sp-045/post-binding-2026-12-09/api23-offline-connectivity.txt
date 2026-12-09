@@ -1,0 +1,49 @@
+NetworkFactories for: Telephony WIFI_UT WIFI
+
+
+
+Active default network: none
+
+
+
+Current Networks:
+
+
+
+Network Requests:
+
+  Listen from uid/pid:10014/1679 for NetworkRequest [ id=3, legacyType=-1, [] ]
+
+  Request from uid/pid:1000/1567 for NetworkRequest [ id=1, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+
+
+
+mLegacyTypeTracker:
+
+  Supported types: 0 1 2 3 5 10 11 12 13 14 15 17
+
+  Current state:
+
+
+
+mNetTransitionWakeLock: currently not held, last requested never
+
+
+
+Tethering:
+
+  mUpstreamIfaceTypes: MOBILE WIFI MOBILE_HIPRI BLUETOOTH ETHERNET
+
+  Tether state:
+
+
+
+mValidationLogs (most recent first):
+
+
+
+mNetworkRequestInfoLogs (most recent first):
+
+  12-09 11:18:54.931 - REGISTER Listen from uid/pid:10014/1679 for NetworkRequest [ id=3, legacyType=-1, [] ]
+
+  12-09 11:18:50.602 - REGISTER Request from uid/pid:1000/1567 for NetworkRequest [ id=1, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]

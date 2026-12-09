@@ -3,8 +3,8 @@
   "owner": "Tô Lãng Nghị",
   "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
-  "status": "FOLLOWER_PASS_ON_AUTHORIZED_CLONE_POST_NOT_RUN",
-  "codeRevision": "6557ed5c77d278b6fcf3c87085f6d0a39becbb5e",
+  "status": "CURRENT_BINDING_FAKE_PASS_HISTORICAL_FOLLOWER_CLONE_PASS",
+  "codeRevision": "325297dec1fcb129661b231fe9a2f14ecc7af502",
   "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "apiEvidenceRevision": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "appDatabaseVersion": 7,
@@ -34,7 +34,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "POST binding implementation remains unfinished, separate from user-confirmed Meta configuration. Need exact current-install ownership and per-target/query/media/version binding before collection."
+      "reason": "PublishedPost ownership/target binding is wired; production evidence remains UNVERIFIED until a durable exact-target verification producer is implemented. POST live NOT_RUN; no generic Meta ACK blocker."
     },
     {
       "metric": "IMPRESSION_COUNT",
@@ -66,12 +66,12 @@
     "Nghị: implement POST target binding with exact current PublishedPost ownership and per-metric/query/media/version evidence; no generic grant promotion",
     "Normal review/merge owners: main v7 SHA after #119 before production 7->8; no self merge or new slot ACK required"
   ],
-  "evidence": "sp-045-recheck-live-2026-12-08.md",
+  "evidence": "sp-045-post-binding-2026-12-09.md",
   "platformsInScope": [
     "FACEBOOK_PAGE",
     "INSTAGRAM_PROFESSIONAL"
   ],
-  "previousEvidence": "docs/evidence/sp-045/recheck-2026-12-08/historical-live-before-recheck.json",
+  "previousEvidence": "docs/evidence/sp-045/post-binding-2026-12-09/historical-sp-045-live-manifest.json",
   "facebookFollower": {
     "status": "PASS_AUTHORIZED_CLONE",
     "platform": "FACEBOOK",
@@ -120,15 +120,15 @@
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "HISTORICAL_MAPPING_NOT_REVALIDATED_THIS_RUN"
   },
-  "validationBasis": "Six real Meta GET (2 probes, 4 measurements) kept separate from FAKE API23/36 regressions. Full original AVD userdata size/mtime retained; no token/Keystore export. Projection v8 consumer NOT_RUN.",
-  "sourceOverlaySha256": "55e27a23e9f9d0fc9a67d280bd53c5c29049b2a5eada813b09dc231839221ea4",
-  "captureParentHead": "16844251ac6e97a88d75d3ec305c36830658d53c",
+  "validationBasis": "Current POST binding tests are FAKE/zero Meta. Six follower GET remain historical capture pinned to source076a16f; no new live acceptance.",
+  "sourceOverlaySha256": "016fb406273e7f8d302c981c399565c95eb94aeb0305f11cdae3f7eb62de58a9",
+  "captureParentHead": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
   "sourceState": "SOURCE_COMMITTED",
-  "sourceCommit": "6557ed5c77d278b6fcf3c87085f6d0a39becbb5e",
-  "publication": "docs/evidence/sp-045/recheck-2026-12-08/publication.json",
-  "recheckPrompt": "docs/sp-045-recheck-live-2026-12-08.md",
+  "sourceCommit": "325297dec1fcb129661b231fe9a2f14ecc7af502",
+  "publication": "docs/evidence/sp-045/post-binding-2026-12-09/publication.json",
+  "recheckPrompt": "docs/sp-045-post-binding-2026-12-09.md",
   "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
-  "sourceManifest": "docs/evidence/sp-045/recheck-2026-12-08/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-045/post-binding-2026-12-09/source-manifest.json",
   "followerLive": {
     "status": "PASS_AUTHORIZED_CLONE",
     "metaGetRequests": 6,
@@ -143,7 +143,8 @@
     "expectedActual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
     "projectionV8Consumer": "NOT_RUN_WAIT_MAIN_V7; actual arithmetic is existing compiled AnalyticsCalculator JVM replay",
     "remainingAuthorizedRequests": 0,
-    "proxyAndCloneStopped": true
+    "proxyAndCloneStopped": true,
+    "scope": "HISTORICAL_CAPTURE_SOURCE_076a16f_NOT_RERUN_ON_NEW_SOURCE"
   },
   "compared": [
     {
@@ -227,5 +228,17 @@
       "calendarHistoryBeforeT1": "NOT_AVAILABLE_NOT_BACKFILLED"
     }
   ],
-  "publicationAssessmentDate": "2026-12-09"
+  "publicationAssessmentDate": "2026-12-09",
+  "postBinding": {
+    "ownership": "CURRENT_LOCAL_PUBLISHEDPOST_AND_SCOPE",
+    "target": "EXACT_QUERY_VERSION_PERIOD_MEDIA_DECISION_AND_GRANT_PIN",
+    "defaultEvidence": "UNVERIFIED_NO_AUTO_PROMOTION",
+    "durableVerificationProducer": "NOT_IMPLEMENTED",
+    "live": "NOT_RUN",
+    "roomCollection": "PASS_FAKE_EXACT_LOCAL_ID_ZERO_RETAINED_GOOD_401_BEFORE_RECONNECT",
+    "concurrentAndLateResponses": "PASS_FAKE",
+    "storageFailure": "PASS_LOCAL_ERROR_NO_HTTP"
+  },
+  "metaRequestsThisContinuation": 0,
+  "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY"
 }

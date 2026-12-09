@@ -1,21 +1,19 @@
 {
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị (TV4)",
-  "assessmentDate": "2026-12-08",
-  "timezone": "Asia/Saigon",
-  "sourceCommit": "6557ed5c77d278b6fcf3c87085f6d0a39becbb5e",
-  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
-  "sourceManifest": "docs/evidence/sp-045/recheck-2026-12-08/source-manifest.json",
-  "appDatabaseVersion": 7,
+  "assessmentDate": "2026-12-09",
+  "sourceCommit": "325297dec1fcb129661b231fe9a2f14ecc7af502",
+  "sourceOverlaySha256": "016fb406273e7f8d302c981c399565c95eb94aeb0305f11cdae3f7eb62de58a9",
+  "sourceManifest": "docs/evidence/sp-045/post-binding-2026-12-09/source-manifest.json",
   "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
-  "mainDatabaseVersion": 6,
-  "schemaChangedByThisRecheck": false,
+  "appDatabaseVersion": 7,
+  "schemaChanged": false,
   "jvm": {
     "tests": 759,
-    "suites": 50,
     "failures": 0,
     "errors": 0,
-    "skipped": 0
+    "skipped": 0,
+    "suites": 50
   },
   "lint": {
     "errors": 0,
@@ -23,43 +21,43 @@
   },
   "devices": {
     "api23": {
-      "runs": [
+      "focusedPostCases": 12,
+      "productionRuns": [
         89,
         5,
         1,
         1
       ],
-      "productionRegressionPassed": 94,
-      "offlineRestartPhases": 2,
       "startupInventoryInvocations": 4,
-      "totalInvocations": 100,
-      "provider": "FAKE/MO_PHONG including API_THAT fixtures",
-      "metaRequests": 0,
-      "log": "docs/evidence/sp-045/recheck-2026-12-08/api23.txt"
+      "totalInvocations": 112,
+      "provider": "FAKE/MO_PHONG even API_THAT namespace",
+      "metaRequests": 0
     },
     "api36": {
-      "runs": [
+      "focusedPostCases": 12,
+      "productionRuns": [
         89,
         5,
         1,
         1
       ],
-      "productionRegressionPassed": 94,
-      "offlineRestartPhases": 2,
       "startupInventoryInvocations": 4,
-      "totalInvocations": 100,
-      "provider": "FAKE/MO_PHONG including API_THAT fixtures",
-      "metaRequests": 0,
-      "log": "docs/evidence/sp-045/recheck-2026-12-08/api36.txt"
+      "totalInvocations": 112,
+      "provider": "FAKE/MO_PHONG even API_THAT namespace",
+      "metaRequests": 0
     }
   },
-  "validators": {
-    "analytics": "75/75 PASS",
-    "instagram": "PASS FAKE",
-    "instagramSanitized": "PASS FAKE",
-    "draft": "PASS FAKE",
-    "schema": "14 roots/exports1-6 unchanged; v7 DDL equals fresh"
+  "postBinding": {
+    "ownership": "CURRENT_LOCAL_PUBLISHEDPOST_AND_SCOPE",
+    "target": "EXACT_QUERY_VERSION_PERIOD_MEDIA_DECISION_AND_GRANT_PIN",
+    "defaultEvidence": "UNVERIFIED_NO_AUTO_PROMOTION",
+    "durableVerificationProducer": "NOT_IMPLEMENTED",
+    "live": "NOT_RUN",
+    "roomCollection": "PASS_FAKE_EXACT_LOCAL_ID_ZERO_RETAINED_GOOD_401_BEFORE_RECONNECT",
+    "concurrentAndLateResponses": "PASS_FAKE",
+    "storageFailure": "PASS_LOCAL_ERROR_NO_HTTP"
   },
+  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "followerLive": {
     "status": "PASS_AUTHORIZED_CLONE",
     "metaGetRequests": 6,
@@ -74,7 +72,8 @@
     "expectedActual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
     "projectionV8Consumer": "NOT_RUN_WAIT_MAIN_V7; actual arithmetic is existing compiled AnalyticsCalculator JVM replay",
     "remainingAuthorizedRequests": 0,
-    "proxyAndCloneStopped": true
+    "proxyAndCloneStopped": true,
+    "scope": "HISTORICAL_AUTHORIZED_CLONE_CAPTURE_2026_12_08_NOT_RERUN_ON_NEW_SOURCE"
   },
   "coverage": {
     "initialDatabaseFailure": "PASS_CALLBACK_LOCAL_ERROR_NO_HTTP",
@@ -91,18 +90,21 @@
     "fullDisconnectReconnectWhileGetWithSeededB": "NOT_RUN_AS_ONE_COMBINED_CASE; repository/snapshot B/r+1 regressions passed",
     "wireTargetBudgetRedirect503": "PASS_4_NEW_JVM_MOCKWEBSERVER_CASES",
     "startupWithPendingPublishAndDiskWork": "PASS_BOTH_APIS_FOUR_CHECKSUMS_UNCHANGED",
-    "journalProcessRestartT2NewLabelReplay": "PASS_REAL_CLONE_EXACT_IDS_ZERO_HTTP_REPLAY",
+    "journalProcessRestartT2NewLabelReplay": "PASS_HISTORICAL_REAL_CLONE_SOURCE076a16f; current FAKE restart regressions PASS, current-source live NOT_RUN",
     "journalConcurrentSameLabelBeforeFirstCommit": "NOT_RUN",
     "realCredentialRotationAnd401PermissionNetworkStorageFaultInjection": "NOT_RUN_REAL_PROVIDER; FAKE/JVM/Room coverage only",
-    "postTargetBinding": "NOT_IMPLEMENTED_NOT_A_DUPLICATE_META_GRANT_ACK"
+    "postTargetBinding": "PASS_OWNERSHIP_AND_EXACT_TARGET_PORT_FAKE; durable verification producer and POST live NOT_RUN",
+    "postFullDisconnectReconnectExpiryCombinations": "NOT_RUN_AS_ADDITIONAL_POST_INTEGRATION_CASES"
   },
+  "fullUiInstrumentation": "NOT_RUN",
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
-  "postBinding": "NULL_UNFINISHED_TARGET_QUERY_MEDIA_VERSION_BINDING_NOT_USER_META_PERMISSION_BLOCKER",
-  "oldHumanReview": "cc25866 migration-v7 scope only; does not review new provider/harness code",
   "ticketComplete": false,
-  "publication": "docs/evidence/sp-045/recheck-2026-12-08/publication.json",
-  "headSemantics": "sourceCommit pins tested source, liveSourceCommit pins exact live APK. Current publication HEAD must be read from git/PR API, never inferred from old capture head.",
-  "sourceOverlaySha256": "55e27a23e9f9d0fc9a67d280bd53c5c29049b2a5eada813b09dc231839221ea4",
-  "publicationAssessmentDate": "2026-12-09",
-  "fullUiInstrumentation": "NOT_RUN"
+  "priorCapabilityPresenceGuard": {
+    "red": "prior-guard-red-api36.txt: expected REJECTED, actual SUCCESS",
+    "redCodeCommit": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
+    "redSource": "prior-guard-red-source.json",
+    "green": "12 focused cases passed on each API including absent versus explicit UNVERIFIED"
+  },
+  "historicalIterations": "fixture-invalid-id-api23.txt failed setup/cleanup, not a business regression or PASS. before-collection logs are prior test iteration; before-prior-guard logs are source908ca1a. All excluded from current-source counts.",
+  "metaRequestsThisContinuation": 0
 }
