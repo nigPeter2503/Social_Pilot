@@ -214,6 +214,21 @@ public class PublishedPostMetricBindingDeviceTest {
                 channels.find(connected.info.channelId).capability(SocialOperation.READ_POST_METRICS).availability);
     }
 
+    @Test public void explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability() throws Exception {
+        assertFalse(hasPostDecision());
+        bind(); duringGet = () -> assertTrue(channels.recordCapability(connected.scope,
+                new ChannelCapability(SocialOperation.READ_POST_METRICS,
+                        CapabilityAvailability.UNVERIFIED, "NOT_CHECKED", null)));
+        rejected(read(provider(), request())); assertEquals(1, requests.get());
+        assertTrue(hasPostDecision());
+    }
+
+    private boolean hasPostDecision() {
+        for (ChannelCapability value : channels.find(connected.info.channelId).capabilities)
+            if (value.operation == SocialOperation.READ_POST_METRICS) return true;
+        return false;
+    }
+
     @Test public void evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse() throws Exception {
         bind(); PublishedPostMetricBindings.Evidence valid = proof.get();
         duringGet = () -> proof.set(new PublishedPostMetricBindings.Evidence(valid.target, valid.localPostId,

@@ -83,8 +83,7 @@ public final class PublishedPostMetricBindings {
                 if (current == null || !current.connected() || !request.matches(current.info)
                         || !request.apiVersion.equals(ChannelMetricProvider.version(current))) return null;
                 if (initialized && (!pinned.sameGrant(current)
-                        || !sameCapability(pinned.capability(SocialOperation.READ_POST_METRICS),
-                                current.capability(SocialOperation.READ_POST_METRICS)))) return null;
+                        || !sameCapability(storedPostDecision(pinned), storedPostDecision(current)))) return null;
                 PublishedPostRepository.LookupResult lookup = posts.lookupByExternalId(
                         PublishedPostScope.from(current.info), request.postId);
                 if (lookup.status == PublishedPostRepository.Status.STORAGE_ERROR)
@@ -100,8 +99,7 @@ public final class PublishedPostMetricBindings {
                 if (!request.sameTarget(proof.target) || !lookup.post.id.equals(proof.localPostId)
                         || !lookup.post.ownershipEvidenceRef.equals(proof.ownershipEvidenceRef)
                         || !proof.verifiedGrant.sameGrant(current)
-                        || !sameCapability(proof.verifiedGrant.capability(SocialOperation.READ_POST_METRICS),
-                                current.capability(SocialOperation.READ_POST_METRICS))) return null;
+                        || !sameCapability(storedPostDecision(proof.verifiedGrant), storedPostDecision(current))) return null;
                 return new PostMetricAdapter.Binding(current.info, proof.target, proof.operation, null, proof.metrics);
             }
         };
@@ -121,7 +119,14 @@ public final class PublishedPostMetricBindings {
     }
 
     private static boolean sameCapability(ChannelCapability left, ChannelCapability right) {
+        if (left == null || right == null) return left == right;
         return left.operation == right.operation && left.availability == right.availability
                 && Objects.equals(left.reasonCode, right.reasonCode) && Objects.equals(left.verifiedAt, right.verifiedAt);
+    }
+
+    private static ChannelCapability storedPostDecision(ChannelRepository.Snapshot grant) {
+        for (ChannelCapability value : grant.capabilities)
+            if (value.operation == SocialOperation.READ_POST_METRICS) return value;
+        return null; // Presence is part of identity; Snapshot.capability() synthesizes a default.
     }
 }
