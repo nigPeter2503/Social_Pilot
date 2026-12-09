@@ -3,8 +3,8 @@
   "owner": "Tô Lãng Nghị",
   "assessmentDate": "2026-12-09",
   "timezone": "Asia/Saigon",
-  "status": "DURABLE_POST_VERIFICATION_FAKE_PASS_HISTORICAL_FOLLOWER_ONLY",
-  "codeRevision": "1a03b72b560ad54270ac86217bdc780d05e09b8a",
+  "status": "SP045_OFFLINE_CONTINUATION_PASS_LIVE_POST_NOT_RUN",
+  "codeRevision": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
   "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "apiEvidenceRevision": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "appDatabaseVersion": 7,
@@ -63,15 +63,15 @@
   "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
   "actual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
   "blockerOwners": [
-    "Nghị: remaining focused race/media and POST live harness/acceptance; no generic Meta ACK blocker",
+    "Nghị: independent media readback and POST live T1/T2 require a new explicit budget",
     "Reviewers: shared capability JSON format and source; main v7 SHA gates SP-046 production7->8"
   ],
-  "evidence": "sp-045-post-verification-2026-12-09.md",
+  "evidence": "sp-045-remaining-offline-2026-12-09.md",
   "platformsInScope": [
     "FACEBOOK_PAGE",
     "INSTAGRAM_PROFESSIONAL"
   ],
-  "previousEvidence": "docs/evidence/sp-045/post-verification-2026-12-09/historical-sp-045-live-manifest.json",
+  "previousEvidence": "docs/sp-045-post-verification-2026-12-09.md",
   "facebookFollower": {
     "status": "PASS_AUTHORIZED_CLONE",
     "platform": "FACEBOOK",
@@ -120,15 +120,15 @@
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "HISTORICAL_MAPPING_NOT_REVALIDATED_THIS_RUN"
   },
-  "validationBasis": "Durable POST producer and verification PASS offline FAKE on this source. Six follower GET remain historical source076a16f; no new live acceptance.",
-  "sourceOverlaySha256": "3dfddfdc624e2c303a9df7ac0154cb79ac6fa2ffb50c5a9e3983de1e59ae38c3",
+  "validationBasis": "API37 offline fake and isolated inventory only; six follower GET remain historical source076a16f.",
+  "sourceOverlaySha256": "703a386ea8b22c32128d328fc39eedc6dda0818b7bef0cfc4f6bd0815c38ce22",
   "captureParentHead": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
   "sourceState": "SOURCE_COMMITTED",
-  "sourceCommit": "1a03b72b560ad54270ac86217bdc780d05e09b8a",
+  "sourceCommit": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
   "publication": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
   "recheckPrompt": "docs/sp-045-post-verification-2026-12-09.md",
   "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
-  "sourceManifest": "docs/evidence/sp-045/post-verification-2026-12-09/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-045/remaining-offline-2026-12-09/source-manifest.json",
   "followerLive": {
     "status": "PASS_AUTHORIZED_CLONE",
     "metaGetRequests": 6,
@@ -231,13 +231,13 @@
   "publicationAssessmentDate": "2026-12-09",
   "postBinding": {
     "ownership": "CURRENT_LOCAL_PUBLISHEDPOST_AND_SCOPE",
-    "target": "EXACT_QUERY_VERSION_PERIOD_MEDIA_DECISION_AND_GRANT_PIN",
-    "defaultEvidence": "UNVERIFIED_NO_AUTO_PROMOTION",
-    "durableVerificationProducer": "NOT_IMPLEMENTED",
-    "live": "NOT_RUN",
-    "roomCollection": "PASS_FAKE_EXACT_LOCAL_ID_ZERO_RETAINED_GOOD_401_BEFORE_RECONNECT",
-    "concurrentAndLateResponses": "PASS_FAKE",
-    "storageFailure": "PASS_LOCAL_ERROR_NO_HTTP"
+    "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
+    "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
+    "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
+    "live": "NOT_RUN_BUDGET_ZERO",
+    "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING",
+    "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
+    "harness": "IG_REACH_EXACT_HTTPS_GET_ALLOWLIST_POSITIVE_BUDGET_ONLY"
   },
   "metaRequestsThisContinuation": 0,
   "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY",
