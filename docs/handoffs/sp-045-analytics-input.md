@@ -1,3 +1,8 @@
+<!-- recheck-2026-12-08 -->
+## Hiện hành: hai P2 candidate
+
+Source 71845d6981fa81daf0ef58b606de9ff2718c2267; [evidence](../sp-046-p2-continuation-2026-12-08.md).37+6/API23/36 PASS FAKE, missing-plan và cohort guards đã sửa; production8 NOT_RUN_WAIT_MAIN_V7. Real follower input SP-045 source076a16f706350ea03e9b0a220d0380f521fe172c có cặp thật trong authorized clone, originalv6 giữ nguyên; không tự coi calculator replay là shared projection consumer acceptance. Các mốc dưới giữ lịch sử.
+
 # SP-045 — Đầu vào analytics cho SP-046 và SP-047
 
 ## Đối chiếu tích hợp SP-046 · 01/12/2026

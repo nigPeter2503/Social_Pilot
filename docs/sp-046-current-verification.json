@@ -1,96 +1,71 @@
 {
+  "ticket": "SP-046",
+  "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-08",
   "timezone": "Asia/Saigon",
-  "verifiedRemoteMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
-  "live": "NOT_RUN",
-  "metaRequests": 0,
-  "externalWrites": 0,
-  "ticket": "SP-046",
-  "sourceState": "SOURCE_COMMITTED",
-  "head": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
-  "sourceOverlaySha256": "943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e",
-  "sourceManifest": "docs/evidence/sp-046/preparation-2026-12-08/source-manifest.json",
-  "sourcePatch": "docs/evidence/sp-046/preparation-2026-12-08/source.patch",
-  "branch": "feat/sp-046-production-projection",
-  "appDatabaseVersion": 5,
-  "productionSchemaChanged": false,
-  "productionBinding": "DEPENDENCIES_UNAVAILABLE",
-  "productionGate": "WAIT_MAIN_V7_SHA",
-  "plannedMigration": "7->8 AFTER #119 production v7 is merged into main",
-  "exportV8": "NOT_CREATED_GATE_CLOSED",
-  "consumerContract": "0.1.0 unchanged",
-  "candidate": {
-    "database": "ProjectionPreparationDatabase",
-    "version": 1,
-    "rootBasis": "12 v5 tables from #127; NOT production v7; no queue upgrade claim",
-    "tables": 18,
-    "snapshotInputStore": "REAL_ROOM_SAME_DB",
-    "provider": "FAKE/MO_PHONG",
-    "durablePlanner": true,
-    "exactRefsReadInsideMaterialization": true,
-    "freshAttemptsAfterRequestedEnd": true,
-    "lifecycleHooks": "CALLABLE_AND_DEVICE_TESTED; production AppContainer/Worker/metadata wiring NOT_DONE_UNTIL_MAIN_V7",
-    "cleanup": "same-transaction source/projection removal across namespace + multi-scope; preserves B/r+1",
-    "retention": "conservative exact reference scan under same transaction; no new TTL",
-    "secondAnalyticsRuntimeDatabaseOpened": false
-  },
+  "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "productionDatabaseVersion": 5,
+  "mainDatabaseVersion": 6,
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
+  "production8Registered": false,
   "jvm": {
     "tests": 735,
-    "skipped": 0,
     "suites": 49,
+    "failures": 0,
     "errors": 0,
-    "failures": 0
+    "skipped": 0
   },
   "lint": {
     "errors": 0,
     "warnings": 8
   },
+  "analytics": "75/75 PASS",
   "devices": {
     "api23": {
-      "runs": [
-        27,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "tests": 33,
+      "cases": 37,
+      "offlineRestartPhases": 6,
+      "totalInvocations": 43,
       "provider": "FAKE/MO_PHONG",
       "metaRequests": 0,
-      "log": "docs/evidence/sp-046/preparation-2026-12-08/api23.txt"
+      "log": "docs/evidence/sp-046/p2-2026-12-08/api23.txt"
     },
     "api36": {
-      "runs": [
-        27,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "tests": 33,
+      "cases": 37,
+      "offlineRestartPhases": 6,
+      "totalInvocations": 43,
       "provider": "FAKE/MO_PHONG",
       "metaRequests": 0,
-      "log": "docs/evidence/sp-046/preparation-2026-12-08/api36.txt"
+      "log": "docs/evidence/sp-046/p2-2026-12-08/api36.txt"
     }
   },
-  "validators": {
-    "analytics": "75/75 PASS new run"
+  "findings": {
+    "missingDurablePlan": "FIXED_CANDIDATE_RED_TO_GREEN",
+    "mixedJobOutsideCohort": "FIXED_CANDIDATE_RED_TO_GREEN"
   },
-  "productionFreshAndAllUpgradesToV8": "NOT_RUN_GATE_CLOSED",
-  "productionConsumerAcceptance": "NOT_RUN",
-  "ci": {
-    "previousPublishedHead": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
-    "previousChecks": "4/4 success on previous head",
-    "newHead": "PENDING_REMOTE_CHECK_AFTER_PUSH"
+  "regressionCases": [
+    "missing/deleted/malformed plan preserves previous sequence/payload with no provider call",
+    "plan deleted after collect cannot materialize",
+    "unbound mapper cannot use cache path for durable UUID",
+    "committed replay needs no finished plan and never promotes old commit",
+    "valid-plan provider failure commits errors plus retained good",
+    "mixed follower/post empty cohort keeps follower",
+    "two cohorts filter exact owned targets with collection/startedAt/scope/version intact",
+    "irrelevant/foreign/missing/stale targets create no empty plan/commit",
+    "one query commit failure does not block another cohort",
+    "historical registry API version is not relevance to a currently pinned query/scope",
+    "existing post-window attempts, metadata hooks, B/r+1, rollback, cleanup, retention, restart"
+  ],
+  "productionFreshAnd1Through7To8": "NOT_RUN_GATE_CLOSED",
+  "combinedAppContainerAndHandoffConflicts": "NOT_RESOLVED_BEFORE_GATE",
+  "followerInputs": {
+    "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
+    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+    "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
   },
   "ticketComplete": false,
-  "captureParentHead": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
-  "sourceCommit": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
-  "codeRevision": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
-  "codeState": "SOURCE_COMMITTED",
-  "sourcePublication": "docs/evidence/sp-046/preparation-2026-12-08/publication.json"
+  "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
+  "publicationAssessmentDate": "2026-12-09",
+  "fullUiInstrumentation": "NOT_RUN"
 }
