@@ -1,10 +1,10 @@
 {
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị",
-  "assessmentDate": "2026-12-08",
+  "assessmentDate": "2026-12-09",
   "timezone": "Asia/Saigon",
-  "status": "CURRENT_BINDING_FAKE_PASS_HISTORICAL_FOLLOWER_CLONE_PASS",
-  "codeRevision": "325297dec1fcb129661b231fe9a2f14ecc7af502",
+  "status": "DURABLE_POST_VERIFICATION_FAKE_PASS_HISTORICAL_FOLLOWER_ONLY",
+  "codeRevision": "1a03b72b560ad54270ac86217bdc780d05e09b8a",
   "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "apiEvidenceRevision": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "appDatabaseVersion": 7,
@@ -34,7 +34,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "PublishedPost ownership/target binding is wired; production evidence remains UNVERIFIED until a durable exact-target verification producer is implemented. POST live NOT_RUN; no generic Meta ACK blocker."
+      "reason": "Exact-target durable producer and explicit POST verification implemented/tested FAKE; live T1/T2 NOT_RUN with remaining budget0."
     },
     {
       "metric": "IMPRESSION_COUNT",
@@ -63,15 +63,15 @@
   "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
   "actual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
   "blockerOwners": [
-    "Nghị: implement POST target binding with exact current PublishedPost ownership and per-metric/query/media/version evidence; no generic grant promotion",
-    "Normal review/merge owners: main v7 SHA after #119 before production 7->8; no self merge or new slot ACK required"
+    "Nghị: remaining focused race/media and POST live harness/acceptance; no generic Meta ACK blocker",
+    "Reviewers: shared capability JSON format and source; main v7 SHA gates SP-046 production7->8"
   ],
-  "evidence": "sp-045-post-binding-2026-12-09.md",
+  "evidence": "sp-045-post-verification-2026-12-09.md",
   "platformsInScope": [
     "FACEBOOK_PAGE",
     "INSTAGRAM_PROFESSIONAL"
   ],
-  "previousEvidence": "docs/evidence/sp-045/post-binding-2026-12-09/historical-sp-045-live-manifest.json",
+  "previousEvidence": "docs/evidence/sp-045/post-verification-2026-12-09/historical-sp-045-live-manifest.json",
   "facebookFollower": {
     "status": "PASS_AUTHORIZED_CLONE",
     "platform": "FACEBOOK",
@@ -120,15 +120,15 @@
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "HISTORICAL_MAPPING_NOT_REVALIDATED_THIS_RUN"
   },
-  "validationBasis": "Current POST binding tests are FAKE/zero Meta. Six follower GET remain historical capture pinned to source076a16f; no new live acceptance.",
-  "sourceOverlaySha256": "016fb406273e7f8d302c981c399565c95eb94aeb0305f11cdae3f7eb62de58a9",
+  "validationBasis": "Durable POST producer and verification PASS offline FAKE on this source. Six follower GET remain historical source076a16f; no new live acceptance.",
+  "sourceOverlaySha256": "3dfddfdc624e2c303a9df7ac0154cb79ac6fa2ffb50c5a9e3983de1e59ae38c3",
   "captureParentHead": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
   "sourceState": "SOURCE_COMMITTED",
-  "sourceCommit": "325297dec1fcb129661b231fe9a2f14ecc7af502",
-  "publication": "docs/evidence/sp-045/post-binding-2026-12-09/publication.json",
-  "recheckPrompt": "docs/sp-045-post-binding-2026-12-09.md",
+  "sourceCommit": "1a03b72b560ad54270ac86217bdc780d05e09b8a",
+  "publication": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+  "recheckPrompt": "docs/sp-045-post-verification-2026-12-09.md",
   "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
-  "sourceManifest": "docs/evidence/sp-045/post-binding-2026-12-09/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-045/post-verification-2026-12-09/source-manifest.json",
   "followerLive": {
     "status": "PASS_AUTHORIZED_CLONE",
     "metaGetRequests": 6,
@@ -240,5 +240,6 @@
     "storageFailure": "PASS_LOCAL_ERROR_NO_HTTP"
   },
   "metaRequestsThisContinuation": 0,
-  "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY"
+  "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY",
+  "publicationReceipt": "D:/CNTT/mobile/SP045-SP046-PUBLICATION-2026-12-09.json"
 }

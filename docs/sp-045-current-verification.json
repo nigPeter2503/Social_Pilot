@@ -2,26 +2,29 @@
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-09",
-  "sourceCommit": "325297dec1fcb129661b231fe9a2f14ecc7af502",
-  "sourceOverlaySha256": "016fb406273e7f8d302c981c399565c95eb94aeb0305f11cdae3f7eb62de58a9",
-  "sourceManifest": "docs/evidence/sp-045/post-binding-2026-12-09/source-manifest.json",
+  "sourceCommit": "1a03b72b560ad54270ac86217bdc780d05e09b8a",
+  "changeBase": "e3ab52fbf61d6bd422b755a248d41629756bf0d6",
+  "sourceOverlaySha256": "3dfddfdc624e2c303a9df7ac0154cb79ac6fa2ffb50c5a9e3983de1e59ae38c3",
+  "sourceManifest": "docs/evidence/sp-045/post-verification-2026-12-09/source-manifest.json",
   "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "appDatabaseVersion": 7,
   "schemaChanged": false,
+  "capabilityJsonFormat": "v1 envelope; legacy arrays readable; decision event UUID; independent POST journal; older binaries cannot read envelope",
   "jvm": {
-    "tests": 759,
+    "tests": 771,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "suites": 50
+    "suites": 52
   },
   "lint": {
     "errors": 0,
-    "warnings": 73
+    "warnings": 74
   },
   "devices": {
     "api23": {
-      "focusedPostCases": 12,
+      "focusedPostCases": 35,
+      "newPostVerificationCases": 23,
       "productionRuns": [
         89,
         5,
@@ -29,12 +32,16 @@
         1
       ],
       "startupInventoryInvocations": 4,
-      "totalInvocations": 112,
-      "provider": "FAKE/MO_PHONG even API_THAT namespace",
-      "metaRequests": 0
+      "postProcessRestartInvocations": 2,
+      "totalInvocations": 137,
+      "provider": "FAKE/MO_PHONG including API_THAT namespace",
+      "metaRequests": 0,
+      "startupFourChecksums": "PASS_UNCHANGED",
+      "postRestart": "PASS_DIFFERENT_PID_ORIGINAL_JOURNAL_ZERO_COLLECTIONS"
     },
     "api36": {
-      "focusedPostCases": 12,
+      "focusedPostCases": 35,
+      "newPostVerificationCases": 23,
       "productionRuns": [
         89,
         5,
@@ -42,20 +49,46 @@
         1
       ],
       "startupInventoryInvocations": 4,
-      "totalInvocations": 112,
-      "provider": "FAKE/MO_PHONG even API_THAT namespace",
-      "metaRequests": 0
+      "postProcessRestartInvocations": 2,
+      "totalInvocations": 137,
+      "provider": "FAKE/MO_PHONG including API_THAT namespace",
+      "metaRequests": 0,
+      "startupFourChecksums": "PASS_UNCHANGED",
+      "postRestart": "PASS_DIFFERENT_PID_ORIGINAL_JOURNAL_ZERO_COLLECTIONS"
     }
   },
   "postBinding": {
     "ownership": "CURRENT_LOCAL_PUBLISHEDPOST_AND_SCOPE",
-    "target": "EXACT_QUERY_VERSION_PERIOD_MEDIA_DECISION_AND_GRANT_PIN",
-    "defaultEvidence": "UNVERIFIED_NO_AUTO_PROMOTION",
-    "durableVerificationProducer": "NOT_IMPLEMENTED",
+    "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
+    "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
+    "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
     "live": "NOT_RUN",
-    "roomCollection": "PASS_FAKE_EXACT_LOCAL_ID_ZERO_RETAINED_GOOD_401_BEFORE_RECONNECT",
-    "concurrentAndLateResponses": "PASS_FAKE",
-    "storageFailure": "PASS_LOCAL_ERROR_NO_HTTP"
+    "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING"
+  },
+  "coverage": {
+    "durableRestore": "PASS_ORIGINAL_IDENTITY_NO_SNAPSHOT_REPIN",
+    "absentVersusExplicitDecision": "PASS",
+    "equalValueNewDecision": "PASS_RED_TO_GREEN_API23_THEN_BOTH_APIS",
+    "credentialRevision": "PASS",
+    "credentialReferenceOnly": "PASS_ONLY_REFERENCE_CHANGED",
+    "threeExpiryComponentsIndividually": "PASS",
+    "cancelBeforeAdmission": "PASS_ZERO_HTTP_AND_CALLBACK",
+    "cancelDuringGet": "PASS_LATE_RESPONSE_NO_CALLBACK_NO_JOURNAL",
+    "concurrentVerification": "PASS_ONE_CAS_WINNER_TWO_GET",
+    "disconnectReconnect": "PASS_A_R_PLUS_1_B_JOURNAL_RETAINED",
+    "storageFailure": "PASS_TRANSACTION_ROLLBACK_RETAINED_GOOD_JOURNAL",
+    "malformedJournal": "PASS_LOCAL_ERROR_ZERO_HTTP",
+    "queryPostVersionOwnership": "PASS",
+    "journalIdentity": "PASS_ORIGINAL_UUID_TARGET_DEFINITIONS_GRANT_AND_RESTART",
+    "production401": "PASS_DIAGNOSTIC_COMMITTED_BEFORE_RECONNECT_LAST_GOOD_RETAINED",
+    "cancelAtExactCommitBoundary": "NOT_RUN_SEPARATE_BOUNDARY_RACE; Pending monitor linearizes delivery/commit with cancel",
+    "sameLabelFollowerHarnessConcurrentBeforeFirstCommit": "NOT_RUN_SEPARATE_EXISTING_FOLLOWER_HARNESS_CASE",
+    "mediaDiscovery": "NOT_RUN_NO_SEPARATE_MEDIA_METADATA_PROBE; media is explicit verification input",
+    "linkedInExplicitVerification": "NOT_IMPLEMENTED_THIS_INCREMENT",
+    "realProviderFaultInjection": "NOT_RUN",
+    "fullUiInstrumentation": "NOT_RUN",
+    "postLive": "NOT_RUN_BUDGET_ZERO",
+    "productionV8Consumer": "NOT_RUN_WAIT_MAIN_V7_SHA"
   },
   "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "followerLive": {
@@ -75,36 +108,16 @@
     "proxyAndCloneStopped": true,
     "scope": "HISTORICAL_AUTHORIZED_CLONE_CAPTURE_2026_12_08_NOT_RERUN_ON_NEW_SOURCE"
   },
-  "coverage": {
-    "initialDatabaseFailure": "PASS_CALLBACK_LOCAL_ERROR_NO_HTTP",
-    "ioAndCancelBeforeExecution": "PASS_MAIN_CALL_RETURNS_CANCELABLE_NO_DB_OR_HTTP",
-    "cancelDuringGet": "PASS_LATE_CALLBACK_AND_CAPABILITY_WRITE_SUPPRESSED",
-    "callbackOutsideRoomTransaction": "PASS",
-    "concurrentProbes": "PASS_COMPARE_AND_SET_ONE_GRANT",
-    "sameReferenceNewCredentialRevision": "PASS_OLD_RESPONSE_REJECTED",
-    "sessionAndExpiryChangedTogether": "PASS",
-    "newPermissionDecision": "PASS",
-    "retiredRevision": "PASS",
-    "cancelDuringCapabilityCommitExactBoundary": "NOT_RUN_SEPARATE_RACE_CASE; linearization documented by adapter Pending monitor",
-    "credentialReferenceOnlyRotationAndExpiryOnly": "NOT_RUN_AS_SEPARATE_PROVIDER_INTEGRATION_CASES",
-    "fullDisconnectReconnectWhileGetWithSeededB": "NOT_RUN_AS_ONE_COMBINED_CASE; repository/snapshot B/r+1 regressions passed",
-    "wireTargetBudgetRedirect503": "PASS_4_NEW_JVM_MOCKWEBSERVER_CASES",
-    "startupWithPendingPublishAndDiskWork": "PASS_BOTH_APIS_FOUR_CHECKSUMS_UNCHANGED",
-    "journalProcessRestartT2NewLabelReplay": "PASS_HISTORICAL_REAL_CLONE_SOURCE076a16f; current FAKE restart regressions PASS, current-source live NOT_RUN",
-    "journalConcurrentSameLabelBeforeFirstCommit": "NOT_RUN",
-    "realCredentialRotationAnd401PermissionNetworkStorageFaultInjection": "NOT_RUN_REAL_PROVIDER; FAKE/JVM/Room coverage only",
-    "postTargetBinding": "PASS_OWNERSHIP_AND_EXACT_TARGET_PORT_FAKE; durable verification producer and POST live NOT_RUN",
-    "postFullDisconnectReconnectExpiryCombinations": "NOT_RUN_AS_ADDITIONAL_POST_INTEGRATION_CASES"
-  },
-  "fullUiInstrumentation": "NOT_RUN",
+  "metaRequestsThisContinuation": 0,
+  "remainingAuthorizedMetaRequests": 0,
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ticketComplete": false,
-  "priorCapabilityPresenceGuard": {
-    "red": "prior-guard-red-api36.txt: expected REJECTED, actual SUCCESS",
-    "redCodeCommit": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
-    "redSource": "prior-guard-red-source.json",
-    "green": "12 focused cases passed on each API including absent versus explicit UNVERIFIED"
+  "mergeOrIssueClose": false,
+  "sourceState": "SOURCE_COMMITTED",
+  "equalValueDecisionRegression": {
+    "red": "decision-red-api23.txt: expected verified=false; actual true",
+    "redSource": "ChannelRepository-red.txt; canonical/raw hashes in decision-red-source.json",
+    "green": "35 focused tests each API include regression"
   },
-  "historicalIterations": "fixture-invalid-id-api23.txt failed setup/cleanup, not a business regression or PASS. before-collection logs are prior test iteration; before-prior-guard logs are source908ca1a. All excluded from current-source counts.",
-  "metaRequestsThisContinuation": 0
+  "historicalIterations": "JDK25 configuration failure, checked-exception fixture compilation failure and unquoted Gradle property are retained as setup/build iterations; none counted as passing tests. Baseline capture remains separate."
 }
