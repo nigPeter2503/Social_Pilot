@@ -1,3 +1,8 @@
+<!-- recheck-2026-12-08 -->
+## Hiện hành: real follower và recheck
+
+Source live 076a16f706350ea03e9b0a220d0380f521fe172c; QA 6557ed5c77d278b6fcf3c87085f6d0a39becbb5e. [Evidence](../sp-045-recheck-live-2026-12-08.md). Real clone6 GET, r1/v27.0 cảFB/IG, T1/T2=1→1, exact IDs/restart/replay PASS; original installv6 giữ nguyên, không backfill clone data vào app gốc. Existing calculator replay delta0/growth0%, input2/2 mỗi kênh. Productionv8 consumer NOT_RUN; POST target binding còn null. Hai P2 candidate #127 source71845d6981fa81daf0ef58b606de9ff2718c2267; gate vẫnmainv7 SHA. Các mốc phía dưới là lịch sử theo source/ngày.
+
 **Source committed:** 51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a. Prompt synchronized with actual implementation, test evidence and required follow-up checks. Capture-time overlay/results below remain historical.
 
 ## Continuation after Đạt review · 08/12/2026

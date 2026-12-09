@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "metaGetRequests": 6,
+  "provider": "REAL_META_THROUGH_APP",
+  "environment": "Authorized read-only AVD clone upgraded in place to v7; original AVD remains unchanged at v6",
+  "compared": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "T1": {
+        "value": 1,
+        "collectionId": "d9aab481-47b9-4697-99c2-8ad30cbaf74b",
+        "snapshotId": "523114fa-e073-4f7b-9302-ad53361505d8",
+        "observedAt": 1796739286419,
+        "attemptId": "784f477d-3c36-459a-9fc1-adb75ded4f5b"
+      },
+      "T2": {
+        "value": 1,
+        "collectionId": "c41a691f-1453-4ba5-807a-ae6f3d4fd2e8",
+        "snapshotId": "0198a0d3-e7e1-4fb5-a99e-ec0e9fb93a34",
+        "observedAt": 1796739475963,
+        "attemptId": "14d293a5-d7ac-41dc-8cff-40cf30e5a2e0"
+      },
+      "expected": {
+        "delta": "0",
+        "growthNumerator": "0",
+        "growthDenominator": "1",
+        "growth": 0,
+        "growthReason": null
+      },
+      "actual": {
+        "delta": 0,
+        "growth": 0,
+        "growthReason": null
+      },
+      "inputCoverage": {
+        "included": 2,
+        "total": 2,
+        "excluded": []
+      },
+      "intervalMillis": 189544,
+      "productionV8Projection": "NOT_RUN_WAIT_MAIN_V7",
+      "calendarHistoryBeforeT1": "NOT_AVAILABLE_NOT_BACKFILLED"
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "T1": {
+        "value": 1,
+        "collectionId": "20adc456-4ddf-412e-b55d-b5358cf371ba",
+        "snapshotId": "dbf51d7c-3830-4541-9ea2-1636a1dc0650",
+        "observedAt": 1796739292166,
+        "attemptId": "5a9eb9e1-d61c-4954-88d9-88c7fee7bc34"
+      },
+      "T2": {
+        "value": 1,
+        "collectionId": "3e628c94-2f3d-4238-8b85-c85d482179e2",
+        "snapshotId": "b83cf6fd-a3d4-4be4-acea-2b907c828c6f",
+        "observedAt": 1796739482218,
+        "attemptId": "28b54870-8664-4581-9a97-84ac668295d0"
+      },
+      "expected": {
+        "delta": "0",
+        "growthNumerator": "0",
+        "growthDenominator": "1",
+        "growth": 0,
+        "growthReason": null
+      },
+      "actual": {
+        "delta": 0,
+        "growth": 0,
+        "growthReason": null
+      },
+      "inputCoverage": {
+        "included": 2,
+        "total": 2,
+        "excluded": []
+      },
+      "intervalMillis": 190052,
+      "productionV8Projection": "NOT_RUN_WAIT_MAIN_V7",
+      "calendarHistoryBeforeT1": "NOT_AVAILABLE_NOT_BACKFILLED"
+    }
+  ]
+}
