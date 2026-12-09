@@ -18,6 +18,8 @@ public final class ChannelMetricProvider implements MetricProvider {
     private final PostMetricAdapter unavailablePosts;
     private final OkHttpClient client;
     private final PublishedPostMetricBindings postBindings;
+    private final PublishedPostRepository posts;
+    private final PostVerificationJournal postJournal;
 
     public ChannelMetricProvider(ChannelRepository channels) {
         this(channels, new OkHttpClient());
@@ -29,12 +31,18 @@ public final class ChannelMetricProvider implements MetricProvider {
     }
 
     public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts) {
-        this(channels, posts, PublishedPostMetricBindings.EvidenceSource.UNVERIFIED, new OkHttpClient());
+        this(channels, posts, new PostVerificationJournal(channels), new OkHttpClient());
+    }
+
+    public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts, OkHttpClient transport) {
+        this(channels, posts, new PostVerificationJournal(channels), transport);
     }
 
     public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
             PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport) {
         this.channels = Objects.requireNonNull(channels);
+        this.posts = posts;
+        this.postJournal = new PostVerificationJournal(channels);
         postBindings = posts == null ? null : new PublishedPostMetricBindings(channels, posts, evidence);
         client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS).build();
@@ -128,6 +136,30 @@ public final class ChannelMetricProvider implements MetricProvider {
                 ? current.grantedScopes.contains("pages_read_engagement")
                 : current.info.platform == Platform.INSTAGRAM && current.grantedScopes.contains("instagram_basic")
                         && current.grantedScopes.contains("instagram_manage_insights");
+    }
+
+    public enum PostVerificationStatus { VERIFIED, NOT_VERIFIED, LOCAL_ERROR }
+    public record PostVerification(PostVerificationStatus status, PostResult observation) {
+        public boolean verified() { return status == PostVerificationStatus.VERIFIED; }
+    }
+    public interface PostVerificationCallback { void complete(PostVerification result); }
+
+    /** Explicit GET only. Never writes Snapshot/sample/attempt or a generic operation grant.
+     * Cancel and the entire local CAS commit linearize at PostMetricAdapter.Pending.deliver. */
+    public Cancelable verifyPost(PostRequest request, PublishedPostMetricBindings.MediaType media,
+            PostVerificationCallback callback) {
+        Objects.requireNonNull(request); Objects.requireNonNull(callback);
+        if (posts == null) return unavailablePosts.read(request,
+                result -> callback.complete(new PostVerification(PostVerificationStatus.NOT_VERIFIED, result)));
+        PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media);
+        return new PostMetricAdapter(client, session, this::credential, System::currentTimeMillis,
+                "SP-045:app-post-capability-probe").read(request, result -> {
+            PostVerificationStatus status;
+            try { status = result.failure == PostResult.Failure.LOCAL_ERROR ? PostVerificationStatus.LOCAL_ERROR
+                    : session.commit(result) ? PostVerificationStatus.VERIFIED : PostVerificationStatus.NOT_VERIFIED; }
+            catch (RuntimeException storageFailure) { status = PostVerificationStatus.LOCAL_ERROR; }
+            callback.complete(new PostVerification(status, result));
+        });
     }
 
     static String version(ChannelRepository.Snapshot current) {

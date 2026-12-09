@@ -13,7 +13,7 @@ import java.util.Objects;
 public final class PublishedPostMetricBindings {
     /** Trusted verification port: return only provider-verified, exact-target evidence.
      * No implementation is inferred from Channel metadata, comment grants or fixtures.
-     * Production remains UNVERIFIED until a durable verification producer is supplied. */
+     * Production reads its journal; absent evidence remains UNVERIFIED. */
     public interface EvidenceSource {
         Evidence find(PostRequest request, PublishedPost post);
         EvidenceSource UNVERIFIED = (request, post) -> null;
@@ -31,18 +31,34 @@ public final class PublishedPostMetricBindings {
         public final MediaType mediaType;
         public final String decisionRef;
         public final ChannelRepository.Snapshot verifiedGrant;
+        public final String grantIdentity;
+        public final ChannelCapability priorDecision;
         public final ChannelCapability operation;
         public final Map<PostResult.Metric, ChannelCapability> metrics;
 
         public Evidence(PostRequest target, String localPostId, String ownershipEvidenceRef,
                 MediaType mediaType, String decisionRef, ChannelRepository.Snapshot verifiedGrant,
                 ChannelCapability operation, Map<PostResult.Metric, ChannelCapability> metrics) {
+            this(target, localPostId, ownershipEvidenceRef, mediaType, decisionRef,
+                    Objects.requireNonNull(verifiedGrant).verificationIdentity(),
+                    ChannelRepository.storedPostDecision(verifiedGrant), verifiedGrant, operation, metrics);
+        }
+
+        /** Restore ORIGINAL identity from the journal, never from a current Snapshot. */
+        Evidence(PostRequest target, String localPostId, String ownershipEvidenceRef, MediaType mediaType,
+                String decisionRef, String grantIdentity, ChannelCapability priorDecision,
+                ChannelRepository.Snapshot verifiedGrant, ChannelCapability operation,
+                Map<PostResult.Metric, ChannelCapability> metrics) {
             this.target = Objects.requireNonNull(target);
             this.localPostId = reference(localPostId);
             this.ownershipEvidenceRef = reference(ownershipEvidenceRef);
             this.mediaType = Objects.requireNonNull(mediaType);
             this.decisionRef = reference(decisionRef);
-            this.verifiedGrant = Objects.requireNonNull(verifiedGrant);
+            this.verifiedGrant = verifiedGrant;
+            if (grantIdentity == null || !grantIdentity.matches("[a-f0-9]{64}"))
+                throw new IllegalArgumentException("grant identity");
+            this.grantIdentity = grantIdentity;
+            this.priorDecision = priorDecision;
             this.operation = Objects.requireNonNull(operation);
             EnumMap<PostResult.Metric, ChannelCapability> copy = new EnumMap<>(PostResult.Metric.class);
             copy.putAll(Objects.requireNonNull(metrics));
@@ -83,6 +99,7 @@ public final class PublishedPostMetricBindings {
                 if (current == null || !current.connected() || !request.matches(current.info)
                         || !request.apiVersion.equals(ChannelMetricProvider.version(current))) return null;
                 if (initialized && (!pinned.sameGrant(current)
+                        || !pinned.verificationIdentity().equals(current.verificationIdentity())
                         || !sameCapability(storedPostDecision(pinned), storedPostDecision(current)))) return null;
                 PublishedPostRepository.LookupResult lookup = posts.lookupByExternalId(
                         PublishedPostScope.from(current.info), request.postId);
@@ -98,8 +115,8 @@ public final class PublishedPostMetricBindings {
                         null, Collections.emptyMap());
                 if (!request.sameTarget(proof.target) || !lookup.post.id.equals(proof.localPostId)
                         || !lookup.post.ownershipEvidenceRef.equals(proof.ownershipEvidenceRef)
-                        || !proof.verifiedGrant.sameGrant(current)
-                        || !sameCapability(storedPostDecision(proof.verifiedGrant), storedPostDecision(current))) return null;
+                        || !proof.grantIdentity.equals(current.verificationIdentity())
+                        || !sameCapability(proof.priorDecision, storedPostDecision(current))) return null;
                 return new PostMetricAdapter.Binding(current.info, proof.target, proof.operation, null, proof.metrics);
             }
         };
@@ -110,7 +127,8 @@ public final class PublishedPostMetricBindings {
         if (!left.target.sameTarget(right.target) || !left.localPostId.equals(right.localPostId)
                 || !left.ownershipEvidenceRef.equals(right.ownershipEvidenceRef)
                 || left.mediaType != right.mediaType || !left.decisionRef.equals(right.decisionRef)
-                || !left.verifiedGrant.sameGrant(right.verifiedGrant)
+                || !left.grantIdentity.equals(right.grantIdentity)
+                || !sameCapability(left.priorDecision, right.priorDecision)
                 || !sameCapability(left.operation, right.operation)
                 || !left.metrics.keySet().equals(right.metrics.keySet())) return false;
         for (PostResult.Metric key : left.metrics.keySet())

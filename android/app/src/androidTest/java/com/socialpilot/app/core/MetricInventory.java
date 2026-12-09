@@ -32,7 +32,10 @@ final class MetricInventory {
                     row.addProperty("expiresAtMillis", expiry);
                     row.add("grantedScopes", JsonParser.parseString(c.getString(6)));
                     // Capability reason text is deliberately excluded from the report.
-                    for (JsonElement element : JsonParser.parseString(c.getString(7)).getAsJsonArray()) {
+                    JsonElement capabilityPayload = JsonParser.parseString(c.getString(7));
+                    JsonArray capabilityValues = capabilityPayload.isJsonArray() ? capabilityPayload.getAsJsonArray()
+                            : capabilityPayload.getAsJsonObject().getAsJsonArray("capabilities");
+                    for (JsonElement element : capabilityValues) {
                         JsonObject cap = element.getAsJsonObject();
                         String operation = cap.get("operation").getAsString();
                         if ("READ_FOLLOWER_COUNT".equals(operation) || "READ_POST_METRICS".equals(operation))
