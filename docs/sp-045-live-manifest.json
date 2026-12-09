@@ -34,7 +34,7 @@
       "status": "NOT_RUN",
       "T1": null,
       "T2": null,
-      "reason": "Exact-target durable producer and explicit POST verification implemented/tested FAKE; live T1/T2 NOT_RUN with remaining budget0."
+      "reason": "Exact-target producer tested FAKE; later exact-post approval stopped at local preflight because the candidate post is absent. Live T1/T2 NOT_RUN; 0 new Meta GET."
     },
     {
       "metric": "IMPRESSION_COUNT",
@@ -234,12 +234,20 @@
     "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
     "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
     "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
-    "live": "NOT_RUN_BUDGET_ZERO",
+    "live": "NOT_RUN_APPROVED_EXACT_TARGET_ABSENT_PREFLIGHT_ZERO_META_GET",
     "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING",
     "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
     "harness": "IG_REACH_EXACT_HTTPS_GET_ALLOWLIST_POSITIVE_BUDGET_ONLY"
   },
   "metaRequestsThisContinuation": 0,
+  "postLivePreflight": {
+    "status": "STOP_TARGET_ABSENT",
+    "approvedMaximumGet": 3,
+    "sentGet": 0,
+    "candidatePostId": "18111630677338097",
+    "evidence": "docs/evidence/sp-045/post-live-preflight-2026-12-09/preflight.json",
+    "approvalTransferableToAnotherPost": false
+  },
   "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY",
   "publicationReceipt": "D:/CNTT/mobile/SP045-SP046-PUBLICATION-2026-12-09.json"
 }

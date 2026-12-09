@@ -71,3 +71,14 @@ are the only green device counts.
 The older binary cannot read the v1 capability envelope after a POST decision/verification;
 this shared format still requires Channel/OAuth consumer review and two member approvals.
 No issue was closed, reviewer contacted, or live budget spent in this continuation.
+
+## Approved POST live preflight · 09/12/2026
+
+A later approval allowed at most three GETs to the exact IG reach URL for post
+`18111630677338097` on a read-only clone. The local Room preflight found **zero** rows
+for that post. The handoff's channel `32808a5f-58b6-4e7b-8a0a-15de158490c4` is also
+absent from the current install, which has a different IG channel ID. The clone was
+stopped before any live phase: **0 Meta GETs**, no proxy arm, no POST verify/T1/T2.
+The original AVD userdata size and modification time remained unchanged; temporary
+database copies were removed. The approval is bound to that exact post/URL and cannot
+be reused for another target. [Preflight evidence](evidence/sp-045/post-live-preflight-2026-12-09/preflight.json).
