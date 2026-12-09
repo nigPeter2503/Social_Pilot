@@ -2,6 +2,7 @@ package com.socialpilot.app.data.repository.metrics;
 
 import com.socialpilot.app.data.remote.social.*;
 import com.socialpilot.app.data.repository.ChannelRepository;
+import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
 import com.socialpilot.app.domain.contract.Cancelable;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import com.socialpilot.app.domain.contract.social.*;
@@ -10,12 +11,13 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import okhttp3.OkHttpClient;
 
-/** Production follower binding. POST wire admission still requires target-specific metric grants. */
+/** Production bindings. POST wire admission requires independently verified target-specific grants. */
 public final class ChannelMetricProvider implements MetricProvider {
     private final ChannelRepository channels;
     private final FollowerMetricAdapter followers;
     private final PostMetricAdapter unavailablePosts;
     private final OkHttpClient client;
+    private final PublishedPostMetricBindings postBindings;
 
     public ChannelMetricProvider(ChannelRepository channels) {
         this(channels, new OkHttpClient());
@@ -23,12 +25,22 @@ public final class ChannelMetricProvider implements MetricProvider {
 
     /** Caller may supply a constrained transport for an explicit read-only verification session. */
     public ChannelMetricProvider(ChannelRepository channels, OkHttpClient transport) {
+        this(channels, null, PublishedPostMetricBindings.EvidenceSource.UNVERIFIED, transport);
+    }
+
+    public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts) {
+        this(channels, posts, PublishedPostMetricBindings.EvidenceSource.UNVERIFIED, new OkHttpClient());
+    }
+
+    public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
+            PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport) {
         this.channels = Objects.requireNonNull(channels);
+        postBindings = posts == null ? null : new PublishedPostMetricBindings(channels, posts, evidence);
         client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS).build();
         followers = new FollowerMetricAdapter(client, this::binding, this::credential,
                 System::currentTimeMillis, "SP-045:app-follower-v1");
-        // A null binding rejects before credential access/HTTP. No fixture or generic grant can open POST.
+        // Compatibility path for callers without PublishedPost ownership. Production supplies posts.
         unavailablePosts = new PostMetricAdapter(client, id -> null, info -> null,
                 System::currentTimeMillis, "SP-045:post-dependencies-unavailable");
     }
@@ -118,7 +130,7 @@ public final class ChannelMetricProvider implements MetricProvider {
                         && current.grantedScopes.contains("instagram_manage_insights");
     }
 
-    private static String version(ChannelRepository.Snapshot current) {
+    static String version(ChannelRepository.Snapshot current) {
         return current.graphApiVersion == null && current.info.platform == Platform.FACEBOOK
                 ? "v27.0" : current.graphApiVersion;
     }
@@ -156,7 +168,9 @@ public final class ChannelMetricProvider implements MetricProvider {
     }
 
     @Override public Cancelable read(PostRequest request, PostMetricAdapter.ResultCallback callback) {
-        return unavailablePosts.read(request, callback);
+        if (postBindings == null) return unavailablePosts.read(request, callback);
+        return new PostMetricAdapter(client, postBindings.forRequest(request), this::credential,
+                System::currentTimeMillis, "SP-045:app-post-v1").read(request, callback);
     }
 
     /** Run only after the diagnostic attempt commits; invalidating auth earlier would reject that commit. */

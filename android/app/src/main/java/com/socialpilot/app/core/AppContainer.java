@@ -174,7 +174,7 @@ public final class AppContainer {
             }
         });
         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
-        metricAccess = new ChannelMetricProvider(channels);
+        metricAccess = new ChannelMetricProvider(channels, publishedPosts);
         MetricCollectionCoordinator metricCollector = collector;
         if (metricCollector == null && snapshots != null) {
             metricCollector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
