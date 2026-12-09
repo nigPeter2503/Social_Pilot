@@ -82,3 +82,19 @@ stopped before any live phase: **0 Meta GETs**, no proxy arm, no POST verify/T1/
 The original AVD userdata size and modification time remained unchanged; temporary
 database copies were removed. The approval is bound to that exact post/URL and cannot
 be reused for another target. [Preflight evidence](evidence/sp-045/post-live-preflight-2026-12-09/preflight.json).
+
+## Current-install POST inventory · 09/12/2026
+
+A separate local-only inventory on the read-only clone found one Channel for the current
+Instagram identity but **zero** `published_posts` rows under that Channel. The v6 Room
+database contains one local post in total, so there is no current-install Instagram
+post target for the proposed IG reach harness. The earlier approved post is still
+absent. No test instrumentation or provider operation ran, and **0 SP-045 Meta GETs**
+were sent. The clone was stopped, temporary Room copies removed, and the original AVD
+userdata size/mtime remained unchanged. [Sanitized inventory](evidence/sp-045/post-local-inventory-2026-12-09/inventory.json).
+
+The next dependency is a PublishedPost root actually owned by the current Instagram
+Channel, with its exact external ID and ownership evidence reconciled. The historical
+handoff cannot be re-bound to the new Channel by assumption. A later live proposal must
+name the new exact URL and request budget; the previous approval covered only the absent
+post.

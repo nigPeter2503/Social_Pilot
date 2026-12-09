@@ -94,6 +94,14 @@
     "evidence": "docs/evidence/sp-045/post-live-preflight-2026-12-09/preflight.json",
     "approvalTransferableToAnotherPost": false
   },
+  "postLocalInventory": {
+    "status": "NO_CURRENT_INSTALL_INSTAGRAM_POST_TARGET",
+    "currentInstagramChannelRows": 1,
+    "currentInstagramPostCount": 0,
+    "allLocalPostCount": 1,
+    "sp045MetaGetRequests": 0,
+    "evidence": "docs/evidence/sp-045/post-local-inventory-2026-12-09/inventory.json"
+  },
   "remainingAuthorizedMetaRequests": 0,
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ticketComplete": false,

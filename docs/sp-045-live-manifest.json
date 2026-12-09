@@ -248,6 +248,14 @@
     "evidence": "docs/evidence/sp-045/post-live-preflight-2026-12-09/preflight.json",
     "approvalTransferableToAnotherPost": false
   },
+  "postLocalInventory": {
+    "status": "NO_CURRENT_INSTALL_INSTAGRAM_POST_TARGET",
+    "currentInstagramChannelRows": 1,
+    "currentInstagramPostCount": 0,
+    "allLocalPostCount": 1,
+    "sp045MetaGetRequests": 0,
+    "evidence": "docs/evidence/sp-045/post-local-inventory-2026-12-09/inventory.json"
+  },
   "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY",
   "publicationReceipt": "D:/CNTT/mobile/SP045-SP046-PUBLICATION-2026-12-09.json"
 }
