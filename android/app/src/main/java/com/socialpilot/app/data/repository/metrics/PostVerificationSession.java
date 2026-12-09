@@ -13,6 +13,7 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
     private final PostVerificationJournal journal;
     private final PostRequest request;
     private final PublishedPostMetricBindings.MediaType media;
+    private final Runnable beforeJournalWrite;
     private ChannelRepository.Snapshot grant;
     private PublishedPost root;
     private String priorJournal;
@@ -20,8 +21,15 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
 
     PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
             PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media) {
+        this(channels, posts, journal, request, media, () -> {});
+    }
+
+    PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
+            PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media,
+            Runnable beforeJournalWrite) {
         this.channels = channels; this.posts = posts; this.journal = journal;
         this.request = request; this.media = Objects.requireNonNull(media);
+        this.beforeJournalWrite = Objects.requireNonNull(beforeJournalWrite);
     }
 
     @Override public PostMetricAdapter.Binding current(String channelId) {
@@ -68,6 +76,7 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
                 available("SP045_POST_PROBE"), verified);
         String next = journal.append(priorJournal, evidence);
         return channels.recordPostMetricEvidence(grant, priorJournal, next, () -> {
+            beforeJournalWrite.run();
             PublishedPost now = owned(grant);
             return now != null && root.id.equals(now.id)
                     && root.ownershipEvidenceRef.equals(now.ownershipEvidenceRef);

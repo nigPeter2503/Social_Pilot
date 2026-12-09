@@ -7,6 +7,8 @@ import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
 import com.socialpilot.app.domain.contract.secret.SecretNamespace;
 import com.socialpilot.app.data.local.snapshot.*;
+import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
+import com.socialpilot.app.data.local.publishedpost.*;
 import com.socialpilot.app.data.remote.social.*;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.repository.metrics.*;
@@ -46,6 +48,10 @@ public class MetricLiveInstrumentedTest {
             report.addProperty("status", "INVENTORY_ONLY"); save(context, report); return;
         }
         assertEquals("Wire/readback phases require the verified production v7 builder", 7, versionOnDevice);
+        if (phase.startsWith("post")) {
+            postSession(context, args, report, phase);
+            return;
+        }
         assertTrue("Unknown phase", Arrays.asList("verify", "collect", "readback").contains(phase));
         int limit = "readback".equals(phase) ? 0 : Integer.parseInt(args.getString("metricRequestBudget", "0"));
         assertTrue("A positive approved request budget is required", "readback".equals(phase) || limit > 0);
@@ -60,24 +66,16 @@ public class MetricLiveInstrumentedTest {
         report.addProperty("channelId", id); report.addProperty("revision", channel.info.connectionRevision);
         String label = args.getString("metricLabel", "T1");
         assertTrue("Simple stable label required", label.matches("[A-Za-z0-9_-]{1,40}"));
-        String key = json.toJson(Arrays.asList(id, channel.info.connectionRevision, label));
-        var journal = context.getSharedPreferences("sp045_live_follower_requests", Context.MODE_PRIVATE);
-        String stored = journal.getString(key, null);
-        MetricJob job;
-        if (stored != null) job = json.fromJson(stored, MetricJob.class);
-        else {
-            assertFalse("No persisted collection for readback", "readback".equals(phase));
-            assertTrue("Current app credential requires reconnect", channel.connected());
-            FollowerRequest.Account account = ChannelMetricProvider.account(channel.info);
-            assertNotNull(account);
-            String version = channel.graphApiVersion;
-            if (version == null && channel.info.platform == Platform.FACEBOOK) version = "v27.0";
-            Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, account, id,
-                    channel.info.externalAccountId, channel.info.connectionRevision);
-            job = MetricJob.fresh(System.currentTimeMillis(), scope, version, true, Collections.emptyList());
-            // Verification has no collection receipt; only collect persists a frozen execution identity.
-            if ("collect".equals(phase)) assertTrue(journal.edit().putString(key, json.toJson(job)).commit());
-        }
+        if (!"readback".equals(phase)) assertTrue("Current app credential requires reconnect", channel.connected());
+        FollowerRequest.Account account = ChannelMetricProvider.account(channel.info);
+        assertNotNull(account);
+        String version = channel.graphApiVersion;
+        if (version == null && channel.info.platform == Platform.FACEBOOK) version = "v27.0";
+        Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, account, id,
+                channel.info.externalAccountId, channel.info.connectionRevision);
+        MetricJob job = new FollowerLiveJobJournal(context.getSharedPreferences(
+                "sp045_live_follower_requests", Context.MODE_PRIVATE)).job(phase, label, scope, version,
+                channel.verificationIdentity(), System.currentTimeMillis());
         assertTrue("Persisted collection must match current scope/revision", job.scope().matches(channel.info));
         String currentVersion = channel.graphApiVersion == null && channel.info.platform == Platform.FACEBOOK ? "v27.0" : channel.graphApiVersion;
         assertEquals("API version changed: choose a new label/collection", currentVersion, job.apiVersion());
@@ -138,6 +136,100 @@ public class MetricLiveInstrumentedTest {
             if ("readback".equals(phase)) report.addProperty("status", "READBACK_ONLY");
         }
         save(context, report);
+        } finally { database.close(); }
+    }
+
+    /** Explicit single-target IG reach session. Media is recorded as caller input, never verified by metric GET. */
+    private static void postSession(Context context, android.os.Bundle args, JsonObject report, String phase) throws Exception {
+        assertTrue("Unknown POST phase", Arrays.asList("postVerify", "postCollect", "postReadback").contains(phase));
+        String id = args.getString("metricChannel"), postId = args.getString("metricPostId");
+        assertNotNull("Choose a channel from inventory", id);
+        assertNotNull("Choose an owned post from inventory", postId);
+        assertTrue("Exact IG media ID required", postId.matches("[0-9]{5,30}"));
+        String label = args.getString("metricLabel", "T1");
+        assertTrue("Simple stable label required", label.matches("[A-Za-z0-9_-]{1,40}"));
+        PublishedPostMetricBindings.MediaType media = PublishedPostMetricBindings.MediaType.valueOf(
+                args.getString("metricMedia", ""));
+        assertTrue("Only IG media categories are admitted", Arrays.asList(
+                PublishedPostMetricBindings.MediaType.IMAGE, PublishedPostMetricBindings.MediaType.VIDEO,
+                PublishedPostMetricBindings.MediaType.CAROUSEL).contains(media));
+        int limit = "postReadback".equals(phase) ? 0 : Integer.parseInt(args.getString("metricRequestBudget", "0"));
+        assertTrue("A positive approved POST request budget is required", "postReadback".equals(phase) || limit > 0);
+        AppDatabase database = AppDatabase.open(context);
+        try {
+            ChannelRepository channels = new ChannelRepository(database,
+                    new EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN));
+            ChannelRepository.Snapshot channel = channels.find(id);
+            assertNotNull("Current Channel required", channel);
+            if (!"postReadback".equals(phase)) assertTrue("Current credential required", channel.connected());
+            assertEquals(Platform.INSTAGRAM, channel.info.platform);
+            assertEquals(FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, ChannelMetricProvider.account(channel.info));
+            String version = channel.graphApiVersion;
+            assertNotNull("Pinned IG API version required", version);
+            Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
+                    id, channel.info.externalAccountId, channel.info.connectionRevision);
+            PublishedPostRepository posts = PublishedPostRepository.forProduction(new CommentRoomStore(database).posts);
+            PublishedPostRepository.LookupResult owned = posts.lookupByExternalId(PublishedPostScope.from(channel.info), postId);
+            assertEquals("Exact local PublishedPost ownership required", PublishedPostRepository.Status.FOUND, owned.status);
+            report.addProperty("channelId", id);
+            report.addProperty("revision", scope.connectionRevision());
+            report.addProperty("postId", postId);
+            report.addProperty("localPostId", owned.post.id);
+            report.addProperty("mediaInput", media.name());
+            report.addProperty("mediaVerification", "UNVERIFIED_CALLER_INPUT");
+            MetricJob job = new PostLiveJobJournal(context.getSharedPreferences(
+                    "sp045_live_post_requests", Context.MODE_PRIVATE)).job(phase, label, scope, version,
+                    postId, owned.post.id, owned.post.ownershipEvidenceRef, media,
+                    channel.verificationIdentity(), System.currentTimeMillis());
+            MetricWireBudget budget = null;
+            if (!"postReadback".equals(phase)) {
+                okhttp3.HttpUrl approved = new okhttp3.HttpUrl.Builder().scheme("https").host("graph.facebook.com")
+                        .addPathSegment(version).addPathSegment(postId).addPathSegment("insights")
+                        .addQueryParameter("metric", "reach").build();
+                budget = new MetricWireBudget(limit, approved);
+                ChannelMetricProvider provider = new ChannelMetricProvider(channels, posts, budget.client());
+                awaitWireArm(context, report, args.getString("metricWireNonce"), limit);
+                if ("postVerify".equals(phase)) {
+                    PostRequest target = new PostRequest(FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
+                            id, scope.connectionRevision(), scope.externalAccountId(), postId, version,
+                            job.collectionId(), PostRequest.Query.IG_REACH, null);
+                    CountDownLatch done = new CountDownLatch(1);
+                    AtomicReference<ChannelMetricProvider.PostVerification> observed = new AtomicReference<>();
+                    var handle = provider.verifyPost(target, media, value -> { observed.set(value); done.countDown(); });
+                    try { assertTrue("POST verification timed out", done.await(25, TimeUnit.SECONDS)); }
+                    finally { handle.cancel(); }
+                    report.addProperty("metricVerified", observed.get().verified());
+                    report.addProperty("adapterStatus", observed.get().observation().status.name());
+                    report.addProperty("status", observed.get().verified()
+                            ? "POST_METRIC_VERIFIED_MEDIA_UNVERIFIED_NO_T1" : "POST_NOT_VERIFIED");
+                } else {
+                    RoomSnapshotDao snapshots = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
+                            new RoomPostOwnership(database, FollowerResult.Source.API_THAT));
+                    MetricCollectionCoordinator collector = new MetricCollectionCoordinator(snapshots,
+                            FollowerResult.Source.API_THAT, provider, System::currentTimeMillis, () -> true,
+                            provider::afterCommit);
+                    MetricCollectionCoordinator.Result result = collector.run(job, 0, new MetricCollectionCoordinator.Control());
+                    report.addProperty("collectionState", result.state().name());
+                    report.addProperty("status", "POST_COLLECTION_ATTEMPT_FINISHED");
+                }
+            }
+            report.addProperty("admittedOperations", budget == null ? 0 : budget.admittedOperations.get());
+            report.addProperty("networkAttempts", budget == null ? 0 : budget.networkAttempts.get());
+            report.addProperty("sentRequests", budget == null ? 0 : budget.sentRequests.get());
+            if (!"postVerify".equals(phase)) {
+                RoomSnapshotDao snapshots = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
+                        new RoomPostOwnership(database, FollowerResult.Source.API_THAT));
+                Snapshot.Key subject = new Snapshot.Key(id, Snapshot.Subject.POST, owned.post.id, job.collectionId());
+                Snapshot saved = snapshots.transaction(tx -> tx.snapshot(subject));
+                report.addProperty("label", label);
+                report.addProperty("collectionId", job.collectionId());
+                report.addProperty("collectionStartedAt", job.collectionStartedAt());
+                report.addProperty("measurementSaved", saved != null);
+                if (saved != null) { report.addProperty("snapshotId", saved.snapshotId()); report.add("samples", new Gson().toJsonTree(saved.samples())); }
+                report.add("attempts", new Gson().toJsonTree(snapshots.transaction(tx -> tx.attemptsForCollection(subject))));
+                if ("postReadback".equals(phase)) report.addProperty("status", "POST_READBACK_ONLY");
+            }
+            save(context, report);
         } finally { database.close(); }
     }
 

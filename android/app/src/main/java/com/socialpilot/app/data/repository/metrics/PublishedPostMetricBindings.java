@@ -20,6 +20,8 @@ public final class PublishedPostMetricBindings {
     }
 
     public enum MediaType { TEXT, LINK, IMAGE, VIDEO, CAROUSEL, ARTICLE }
+    /** A verified state needs a separate provider readback contract and cannot be minted here. */
+    public enum MediaVerification { UNVERIFIED_CALLER_INPUT }
 
     /** Credential-free evidence descriptor. verifiedGrant stays in memory; never serialize it.
      * A durable producer must restore its original grant identity, not re-pin an old decision
@@ -29,6 +31,8 @@ public final class PublishedPostMetricBindings {
         public final String localPostId;
         public final String ownershipEvidenceRef;
         public final MediaType mediaType;
+        /** Metric GET does not classify media. Caller input remains explicitly unverified. */
+        public final MediaVerification mediaVerification;
         public final String decisionRef;
         public final ChannelRepository.Snapshot verifiedGrant;
         public final String grantIdentity;
@@ -41,7 +45,8 @@ public final class PublishedPostMetricBindings {
                 ChannelCapability operation, Map<PostResult.Metric, ChannelCapability> metrics) {
             this(target, localPostId, ownershipEvidenceRef, mediaType, decisionRef,
                     Objects.requireNonNull(verifiedGrant).verificationIdentity(),
-                    ChannelRepository.storedPostDecision(verifiedGrant), verifiedGrant, operation, metrics);
+                    ChannelRepository.storedPostDecision(verifiedGrant), verifiedGrant, operation, metrics,
+                    MediaVerification.UNVERIFIED_CALLER_INPUT);
         }
 
         /** Restore ORIGINAL identity from the journal, never from a current Snapshot. */
@@ -49,10 +54,19 @@ public final class PublishedPostMetricBindings {
                 String decisionRef, String grantIdentity, ChannelCapability priorDecision,
                 ChannelRepository.Snapshot verifiedGrant, ChannelCapability operation,
                 Map<PostResult.Metric, ChannelCapability> metrics) {
+            this(target, localPostId, ownershipEvidenceRef, mediaType, decisionRef, grantIdentity,
+                    priorDecision, verifiedGrant, operation, metrics, MediaVerification.UNVERIFIED_CALLER_INPUT);
+        }
+
+        Evidence(PostRequest target, String localPostId, String ownershipEvidenceRef, MediaType mediaType,
+                String decisionRef, String grantIdentity, ChannelCapability priorDecision,
+                ChannelRepository.Snapshot verifiedGrant, ChannelCapability operation,
+                Map<PostResult.Metric, ChannelCapability> metrics, MediaVerification mediaVerification) {
             this.target = Objects.requireNonNull(target);
             this.localPostId = reference(localPostId);
             this.ownershipEvidenceRef = reference(ownershipEvidenceRef);
             this.mediaType = Objects.requireNonNull(mediaType);
+            this.mediaVerification = Objects.requireNonNull(mediaVerification);
             this.decisionRef = reference(decisionRef);
             this.verifiedGrant = verifiedGrant;
             if (grantIdentity == null || !grantIdentity.matches("[a-f0-9]{64}"))
@@ -126,7 +140,8 @@ public final class PublishedPostMetricBindings {
         if (left == null || right == null) return left == right;
         if (!left.target.sameTarget(right.target) || !left.localPostId.equals(right.localPostId)
                 || !left.ownershipEvidenceRef.equals(right.ownershipEvidenceRef)
-                || left.mediaType != right.mediaType || !left.decisionRef.equals(right.decisionRef)
+                || left.mediaType != right.mediaType || left.mediaVerification != right.mediaVerification
+                || !left.decisionRef.equals(right.decisionRef)
                 || !left.grantIdentity.equals(right.grantIdentity)
                 || !sameCapability(left.priorDecision, right.priorDecision)
                 || !sameCapability(left.operation, right.operation)

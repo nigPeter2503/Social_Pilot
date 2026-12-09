@@ -20,6 +20,7 @@ public final class ChannelMetricProvider implements MetricProvider {
     private final PublishedPostMetricBindings postBindings;
     private final PublishedPostRepository posts;
     private final PostVerificationJournal postJournal;
+    private final Runnable beforePostJournalWrite;
 
     public ChannelMetricProvider(ChannelRepository channels) {
         this(channels, new OkHttpClient());
@@ -40,9 +41,17 @@ public final class ChannelMetricProvider implements MetricProvider {
 
     public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
             PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport) {
+        this(channels, posts, evidence, transport, () -> {});
+    }
+
+    /** Package-scoped commit boundary seam for deterministic Room/cancel regressions. */
+    ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
+            PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport,
+            Runnable beforePostJournalWrite) {
         this.channels = Objects.requireNonNull(channels);
         this.posts = posts;
         this.postJournal = new PostVerificationJournal(channels);
+        this.beforePostJournalWrite = Objects.requireNonNull(beforePostJournalWrite);
         postBindings = posts == null ? null : new PublishedPostMetricBindings(channels, posts, evidence);
         client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS).build();
@@ -151,7 +160,8 @@ public final class ChannelMetricProvider implements MetricProvider {
         Objects.requireNonNull(request); Objects.requireNonNull(callback);
         if (posts == null) return unavailablePosts.read(request,
                 result -> callback.complete(new PostVerification(PostVerificationStatus.NOT_VERIFIED, result)));
-        PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media);
+        PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media,
+                beforePostJournalWrite);
         return new PostMetricAdapter(client, session, this::credential, System::currentTimeMillis,
                 "SP-045:app-post-capability-probe").read(request, result -> {
             PostVerificationStatus status;

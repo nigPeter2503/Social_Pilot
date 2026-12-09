@@ -57,6 +57,7 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
         String startDate, endDate, zoneId, periodEvidence;
         String localPostId, ownershipEvidenceRef, decisionRef, grantIdentity;
         PublishedPostMetricBindings.MediaType mediaType;
+        PublishedPostMetricBindings.MediaVerification mediaVerification;
         ChannelCapability priorDecision, operation;
         Map<PostResult.Metric, ChannelCapability> metrics;
         String definitions;
@@ -71,6 +72,7 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
             }
             localPostId = value.localPostId; ownershipEvidenceRef = value.ownershipEvidenceRef;
             decisionRef = value.decisionRef; grantIdentity = value.grantIdentity; mediaType = value.mediaType;
+            mediaVerification = value.mediaVerification;
             priorDecision = value.priorDecision; operation = value.operation; metrics = value.metrics;
             definitions = new Gson().toJson(PostMetricAdapter.definitions(r));
         }
@@ -88,7 +90,9 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
                 restored.put(entry.getKey(), Objects.requireNonNull(checked(entry.getValue())));
             return new PublishedPostMetricBindings.Evidence(target, localPostId, ownershipEvidenceRef,
                     mediaType, decisionRef, grantIdentity, checked(priorDecision), null,
-                    Objects.requireNonNull(checked(operation)), restored);
+                    Objects.requireNonNull(checked(operation)), restored,
+                    mediaVerification == null ? PublishedPostMetricBindings.MediaVerification.UNVERIFIED_CALLER_INPUT
+                            : mediaVerification);
         }
     }
 }

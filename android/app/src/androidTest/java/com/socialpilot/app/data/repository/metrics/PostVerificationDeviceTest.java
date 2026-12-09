@@ -151,6 +151,7 @@ public class PostVerificationDeviceTest {
         assertNull(ChannelRepository.storedPostDecision(channels.find(connected.info.channelId)));
         String saved = journal();
         assertTrue(saved.contains(post.id)); assertTrue(saved.contains(post.ownershipEvidenceRef));
+        assertTrue(saved.contains("UNVERIFIED_CALLER_INPUT"));
         assertTrue(saved.contains(connected.verificationIdentity()));
         for (String forbidden : Arrays.asList("FAKE-credential", "accessToken", "refreshToken", "verifiedGrant", "collectionId", "tokenReference", connected.info.tokenReference))
             assertFalse(forbidden, saved.contains(forbidden));
@@ -307,6 +308,41 @@ public class PostVerificationDeviceTest {
             executor.submit(() -> {}).get(10,TimeUnit.SECONDS);
             assertEquals(0,callbacks.get()); assertEquals("[]",journal()); noCollections();
         } finally { release.countDown(); executor.shutdownNow(); }
+    }
+
+    @Test public void cancelAtJournalCommitBoundaryWaitsForOneAtomicWinner() throws Exception {
+        CountDownLatch atCommit = new CountDownLatch(1), releaseCommit = new CountDownLatch(1);
+        CountDownLatch callbackDone = new CountDownLatch(1), cancelDone = new CountDownLatch(1);
+        AtomicInteger callbacks = new AtomicInteger();
+        AtomicReference<ChannelMetricProvider.PostVerification> observed = new AtomicReference<>();
+        ChannelMetricProvider access = new ChannelMetricProvider(channels, posts,
+                PublishedPostMetricBindings.EvidenceSource.UNVERIFIED, client, () -> {
+                    assertTrue(db.inTransaction());
+                    atCommit.countDown();
+                    try { assertTrue(releaseCommit.await(10, TimeUnit.SECONDS)); }
+                    catch (InterruptedException e) { throw new AssertionError(e); }
+                });
+        var handle = access.verifyPost(request(), PublishedPostMetricBindings.MediaType.IMAGE, result -> {
+            assertFalse(db.inTransaction());
+            callbacks.incrementAndGet(); observed.set(result); callbackDone.countDown();
+        });
+        Thread cancelling = new Thread(() -> { handle.cancel(); cancelDone.countDown(); }, "cancel-at-post-commit");
+        try {
+            assertTrue(atCommit.await(10, TimeUnit.SECONDS));
+            cancelling.start();
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+            while (cancelling.getState() != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield();
+            assertEquals("Cancel must wait on Pending delivery monitor while Room commits",
+                    Thread.State.BLOCKED, cancelling.getState());
+            assertEquals(1, cancelDone.getCount());
+            releaseCommit.countDown();
+            assertTrue(callbackDone.await(10, TimeUnit.SECONDS));
+            assertTrue(cancelDone.await(10, TimeUnit.SECONDS));
+            assertTrue(observed.get().verified());
+            assertEquals(1, callbacks.get());
+            assertEquals(1, com.google.gson.JsonParser.parseString(journal()).getAsJsonArray().size());
+            assertEquals(1, requests.get()); noCollections();
+        } finally { releaseCommit.countDown(); cancelling.join(10000); }
     }
 
     @Test public void cancellationBeforeExecutorAdmissionDoesNoIo() throws Exception {
