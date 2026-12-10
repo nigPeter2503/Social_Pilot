@@ -2341,5 +2341,15 @@
     "productionDiffFromLive": "NONE",
     "humanConsumerReview": "PENDING",
     "ticketComplete": false
+  },
+  "currentUiBackFix": {
+    "sourceCommit": "73901b48a1a533fef9cc3531d3aee9454cd46b4b",
+    "status": "TARGET_BACK_NAVIGATION_TEST_FIXED",
+    "evidence": "docs/evidence/sp-045/ui-back-fix-2026-12-11/results.json",
+    "api23": "navigation5/5 +language1/1 separate-process PASS; combined shortcut limitation",
+    "api36": "combined6/6 PASS",
+    "newMetaGet": 0,
+    "productionDiff": "NONE",
+    "fullUi": "INCOMPLETE_NOT_FULL_UI_PASS"
   }
 }

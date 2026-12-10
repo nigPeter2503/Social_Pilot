@@ -1,3 +1,5 @@
+> Cập nhật tiếp 11/12: [sửa test Back/IME và việc còn lại](docs/sp-045-ui-back-fix-2026-12-11.md). Ca Back cũ đã xử lý; các kết quả/hạn chế dưới đây giữ theo capture trước.
+
 # Pre-review continuation · 11/12/2026
 
 [Source-pinned review packet and remaining gates](docs/sp-045-pre-review-2026-12-11.md). Source6e84b6f final consumer1/API; broad QA067df37 111+4restart+4ChannelUI/API. UI clone PASS; no new Meta GET; full UI has an unresolved AI navigation failure outside SP-045 diff.

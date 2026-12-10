@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "source": "1a517dc5577d8383a8cb939debcd095d6fbac4f4",
+    "test": "opensAiKeysFromTheSameHomeScreen",
+    "api23": "FAIL_NO_MATCHING_openAiKeysButton_AFTER_BACK"
+  },
+  "observedDiagnostic": {
+    "api": 23,
+    "before": {
+      "activity": "AiKeysActivity",
+      "rootHeight": 1280,
+      "visibleBottom": 834
+    },
+    "after": {
+      "activity": "AiKeysActivity",
+      "rootHeight": 1280,
+      "visibleBottom": 1280
+    },
+    "observation": "Original Back stayed in AiKeysActivity and removed IME occlusion; logcat filtered System.out SP045_BACK; no input values logged"
+  },
+  "rootCause": "Test assumed first Back navigates even while IME is open; Android consumes it to hide keyboard",
+  "fix": "Espresso.closeSoftKeyboard before pressBack in navigation test; production unchanged",
+  "discardedExtraTest": {
+    "status": "REMOVED_FROM_FINAL_DIFF",
+    "reason": "A separate IME/two-Back experiment introduced unrelated scroll/viewport setup failures; no unstable test retained",
+    "iterations": [
+      "API23 title assertion failed because title was outside viewport after scrolling",
+      "API36 scrollTo dailyLimitInput failed with IME open; closing first did not resolve scroll setup"
+    ]
+  },
+  "combinedApi23Iteration": {
+    "status": "5_OF_6; NOT_COUNTED_AS_PASS",
+    "failedTest": "connectionShortcutsReachTheirProvidersWithoutLaunchingOAuthOnRecreation",
+    "observation": "connectPanel GONE at first Instagram shortcut assertion",
+    "rootCause": "NOT_ESTABLISHED; cross-test/language-recreation interaction suspected, not proven",
+    "separateProcessResults": "navigation5/5 and language1/1 PASS; do not claim all-UI or combined-run reliability"
+  }
+}

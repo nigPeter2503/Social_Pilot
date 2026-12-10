@@ -80,7 +80,7 @@
     "mediaDiscovery": "NOT_RUN_NO_INDEPENDENT_PROVIDER_READBACK; caller input explicitly UNVERIFIED",
     "postLive": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
     "realProviderFaultInjection": "NOT_RUN",
-    "fullUiInstrumentation": "PARTIAL_CHANNEL_UI_PASS; AI_NAVIGATION_FAILED; FULL_UI_NOT_COMPLETE",
+    "fullUiInstrumentation": "TARGET_BACK_TEST_FIXED; NAV5+LANG1_API23_SEPARATE_API36_COMBINED_PASS; FULL_UI_INCOMPLETE",
     "productionV8Consumer": "NOT_RUN_WAIT_MAIN_V7_SHA",
     "api23Api36CurrentSource": "PASS_SOURCE_SPECIFIC_FOCUSED_SUITES_AND_FINAL_CONSUMER_DELTA"
   },
@@ -230,5 +230,15 @@
     "productionDiffFromLive": "NONE",
     "humanConsumerReview": "PENDING",
     "ticketComplete": false
+  },
+  "currentUiBackFix": {
+    "sourceCommit": "73901b48a1a533fef9cc3531d3aee9454cd46b4b",
+    "status": "TARGET_BACK_NAVIGATION_TEST_FIXED",
+    "evidence": "docs/evidence/sp-045/ui-back-fix-2026-12-11/results.json",
+    "api23": "navigation5/5 +language1/1 separate-process PASS; combined shortcut limitation",
+    "api36": "combined6/6 PASS",
+    "newMetaGet": 0,
+    "productionDiff": "NONE",
+    "fullUi": "INCOMPLETE_NOT_FULL_UI_PASS"
   }
 }
