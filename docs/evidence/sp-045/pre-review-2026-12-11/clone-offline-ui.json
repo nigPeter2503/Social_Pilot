@@ -1,0 +1,10 @@
+{
+  "pid": 3385,
+  "package": "com.socialpilot.app.manualqa",
+  "offline": true,
+  "cachedChannels": 2,
+  "activityRecreation": "PASS",
+  "genericPostCapability": "UNVERIFIED_BOTH_CHANNELS",
+  "metricUi": "ABSENT_NOT_IN_SP045_SCOPE",
+  "status": "PASS_OFFLINE_CHANNEL_UI"
+}

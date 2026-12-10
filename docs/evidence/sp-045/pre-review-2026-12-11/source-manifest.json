@@ -1,0 +1,44 @@
+{
+  "reviewSource": "6e84b6f922c4c9a55cd26035483960e0985253b5",
+  "broadSuiteSource": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+  "uiTestApkSource": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+  "productionTree": "09ecab13e740ec4fed5d8a4b56058eb274a37661",
+  "schemaTree": "d0073d1fc1db1ef784c8d2f5b67ccaa07d861dbe",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/remote/instagram/InstagramPostOwnershipAccessDeviceTest.java",
+      "sha256": "112bc5dd9be3e5f33a0c2f080418e7214b73120bca06331755a0e620950140f3"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java",
+      "sha256": "04d3988b196beaaa23b355260edf76731396439fb7d744b537117b9db4eda2e9"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/channels/MetricOfflineUiInstrumentedTest.java",
+      "sha256": "c0aa6044a3c45cee61037ac4b585db058f1246d77a5fb0cc8cb29cd011a69be6"
+    }
+  ],
+  "apks": [
+    {
+      "name": "review-app.apk",
+      "sha256": "de806650b0b575c87eb6425daf908e2cccfb4faa778d1068d6f2dddab57536c0"
+    },
+    {
+      "name": "review-test.apk",
+      "sha256": "331ba53a9e4a593d55ca2482ca097496bc6135dcec035d29286e53e23d9d9176"
+    },
+    {
+      "name": "review-app-final.apk",
+      "sha256": "de806650b0b575c87eb6425daf908e2cccfb4faa778d1068d6f2dddab57536c0"
+    },
+    {
+      "name": "review-test-final.apk",
+      "sha256": "53582fd5d7dd7826bcd598de9ba77cae38a2c763e42abbd90930081acb3dab29"
+    },
+    {
+      "name": "manualqa-ui-test.apk",
+      "sha256": "36f249f5c9f4d0316075e1d4a4373a867b36d91731b2f6d71402476812fa22b4"
+    }
+  ],
+  "uiTestSourceIdenticalFinal": true
+}

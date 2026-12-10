@@ -389,5 +389,18 @@
   },
   "provenanceNote": "currentLivePostSession is the 11/12 live run on source3117e35. Existing offline file lists, APK artifacts, source manifests, historical preflights and follower records retain their original source/date; they are not new test runs.",
   "historicalFollowerReadbackAt": "2026-12-08T14:19:24.427Z",
-  "currentGrantEvidenceRef": "docs/evidence/sp-045/live-2026-12-11/preflight.json; docs/evidence/sp-045/live-2026-12-11/journal-restart-readback.json"
+  "currentGrantEvidenceRef": "docs/evidence/sp-045/live-2026-12-11/preflight.json; docs/evidence/sp-045/live-2026-12-11/journal-restart-readback.json",
+  "currentPreReview": {
+    "reviewSource": "6e84b6f922c4c9a55cd26035483960e0985253b5",
+    "broadSuiteSource": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+    "evidence": "docs/evidence/sp-045/pre-review-2026-12-11/results.json",
+    "newMetaGet": 0,
+    "api23": "111 +4restart +4ChannelUI on067df37; final consumer1 on6e84b6f PASS",
+    "api36": "111 +4restart +4ChannelUI on067df37; final consumer1 on6e84b6f PASS",
+    "cloneUi": "PASS_CACHED_CHANNELS_RECREATION; LIVE_T1_T2_UNCHANGED",
+    "fullUi": "NOT_PASS_INCOMPLETE; AI_NAVIGATION_CASE_FAILED_API23",
+    "productionDiffFromLive": "NONE",
+    "humanConsumerReview": "PENDING",
+    "ticketComplete": false
+  }
 }

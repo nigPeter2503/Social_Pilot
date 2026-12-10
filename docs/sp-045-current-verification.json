@@ -24,12 +24,20 @@
   },
   "devices": {
     "api23": {
-      "status": "NOT_RUN_ON_THIS_SOURCE",
-      "previousSource": "1a03b72b560ad54270ac86217bdc780d05e09b8a"
+      "status": "PASS_FOCUSED_SOURCE067df37_AND_FINAL_DELTA6e84b6f",
+      "focused": 111,
+      "restartPhases": 4,
+      "channelUi": 4,
+      "finalConsumerDelta": 1,
+      "evidence": "docs/evidence/sp-045/pre-review-2026-12-11/results.json"
     },
     "api36": {
-      "status": "NOT_RUN_ON_THIS_SOURCE",
-      "previousSource": "1a03b72b560ad54270ac86217bdc780d05e09b8a"
+      "status": "PASS_FOCUSED_SOURCE067df37_AND_FINAL_DELTA6e84b6f",
+      "focused": 111,
+      "restartPhases": 4,
+      "channelUi": 4,
+      "finalConsumerDelta": 1,
+      "evidence": "docs/evidence/sp-045/pre-review-2026-12-11/results.json"
     },
     "api37": {
       "status": "PASS_OFFLINE_FAKE_SOURCE_8086308; CONTINUOUS_CLONE_PREFLIGHT_ON_HARNESS_EDIT",
@@ -72,9 +80,9 @@
     "mediaDiscovery": "NOT_RUN_NO_INDEPENDENT_PROVIDER_READBACK; caller input explicitly UNVERIFIED",
     "postLive": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
     "realProviderFaultInjection": "NOT_RUN",
-    "fullUiInstrumentation": "NOT_RUN",
+    "fullUiInstrumentation": "PARTIAL_CHANNEL_UI_PASS; AI_NAVIGATION_FAILED; FULL_UI_NOT_COMPLETE",
     "productionV8Consumer": "NOT_RUN_WAIT_MAIN_V7_SHA",
-    "api23Api36CurrentSource": "NOT_RUN_ONLY_API37_IMAGE_AVAILABLE"
+    "api23Api36CurrentSource": "PASS_SOURCE_SPECIFIC_FOCUSED_SUITES_AND_FINAL_CONSUMER_DELTA"
   },
   "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "followerLive": {
@@ -209,5 +217,18 @@
     "ticketComplete": false,
     "integrityEvidence": "docs/evidence/sp-045/live-2026-12-11/source-apk-integrity.json"
   },
-  "provenanceNote": "currentLivePostSession is the 11/12 live run on source3117e35. Existing offline file lists, APK artifacts, source manifests, historical preflights and follower records retain their original source/date; they are not new test runs."
+  "provenanceNote": "currentLivePostSession is the 11/12 live run on source3117e35. Existing offline file lists, APK artifacts, source manifests, historical preflights and follower records retain their original source/date; they are not new test runs.",
+  "currentPreReview": {
+    "reviewSource": "6e84b6f922c4c9a55cd26035483960e0985253b5",
+    "broadSuiteSource": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+    "evidence": "docs/evidence/sp-045/pre-review-2026-12-11/results.json",
+    "newMetaGet": 0,
+    "api23": "111 +4restart +4ChannelUI on067df37; final consumer1 on6e84b6f PASS",
+    "api36": "111 +4restart +4ChannelUI on067df37; final consumer1 on6e84b6f PASS",
+    "cloneUi": "PASS_CACHED_CHANNELS_RECREATION; LIVE_T1_T2_UNCHANGED",
+    "fullUi": "NOT_PASS_INCOMPLETE; AI_NAVIGATION_CASE_FAILED_API23",
+    "productionDiffFromLive": "NONE",
+    "humanConsumerReview": "PENDING",
+    "ticketComplete": false
+  }
 }

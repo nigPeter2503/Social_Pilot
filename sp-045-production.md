@@ -1,3 +1,13 @@
+# Pre-review continuation · 11/12/2026
+
+[Source-pinned review packet and remaining gates](docs/sp-045-pre-review-2026-12-11.md). Source6e84b6f final consumer1/API; broad QA067df37 111+4restart+4ChannelUI/API. UI clone PASS; no new Meta GET; full UI has an unresolved AI navigation failure outside SP-045 diff.
+
+- [x] Map all capability JSON consumers/writers and OAuth lifecycle; verify journal preservation/reset and UI projection.
+- [x] Self-review ownership, verify/collection separation, migration and worker identity; execute focused simulated regressions, fix only supported defects.
+- [x] Inspect offline Channel UI on retained clone without Meta calls; verify live collection IDs after UI/restart. Snapshot UI is outside scope if absent.
+- [x] Assess API23/36 image/storage feasibility and execute available checks without modifying original AVD/app.
+- [x] Prepare source-pinned review packet and manifests; publication head/CI/reviews are recorded after push in the workspace receipt. No review request or merge.
+
 # Current live continuation · 11/12/2026
 
 - [x] Exact remote/source/APK/signature/current grant/v7/14 roots/publish0 preflight and fresh closed/open probe.
