@@ -8,7 +8,7 @@ Publication head and exact-head CI readback are kept in the workspace `SP045-SP0
 
 The earlier disposable clone described below remains historical. A new persistent `SP045_Live` clone now holds the `manualqa` v6→v7 migration on D. The original userdata hash/size/mtime were verified unchanged; the clone has a restricted ACL and no copied snapshot. The isolated preflight checked both current provider account IDs and grant identity digests, kept 14/14 roots, found 0 pending publish jobs and 0 Instagram PublishedPost rows, then reopened Room twice before and after an emulator restart with 0 snapshots/attempts. Proxy `10.0.2.2:18888` failed closed; a 403-only host listener observed one `.invalid` CONNECT, 0 Graph CONNECTs and denied nine unrelated background connections. Probe counters were 1 admitted/0 network/0 sent. The listener is closed. [Full filtered preflight and exact APK hashes](sp-045-live-clone-preflight-2026-12-10.md).
 
-This new harness adds explicit account/credential/grant readback and the probe exception class. POST owner/verify/T1/T2 remain NOT_RUN, the proposed 4 GET are still **0 approved/0 used**, and the live gate must be repeated immediately before any approved request. CI 4/4 belongs to published head `291d538`, not to these local edits.
+This new harness adds explicit account/credential/grant readback and the probe exception class. POST owner/verify/T1/T2 remain NOT_RUN, the proposed 4 GET are still **0 approved/0 used**, and the live gate must be repeated immediately before any approved request. At initial preflight, CI 4/4 belonged to predecessor `291d538`; the workspace publication receipt records CI on the latest remote head.
 
 ## Issue #47 acceptance
 
