@@ -2,7 +2,9 @@ package com.socialpilot.app.ui.channels;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
+import static androidx.test.espresso.Espresso.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -42,20 +44,60 @@ public class MyChannelsNavigationTest {
 
     @Test public void opensAiKeysFromTheSameHomeScreen() {
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
-            home.onActivity(activity -> {
-                activity.findViewById(R.id.headerAction).performClick();
-                ScrollView root = activity.findViewById(R.id.root);
-                View button = activity.findViewById(R.id.openAiKeysButton);
-                Rect bounds = new Rect();
-                button.getDrawingRect(bounds);
-                root.offsetDescendantRectToMyCoords(button, bounds);
-                root.scrollTo(0, Math.max(0, bounds.centerY() - root.getHeight() / 2));
-            });
-            onView(withId(R.id.openAiKeysButton)).perform(click());
-            onView(withText(R.string.ai_keys_title)).check(matches(isDisplayed()));
+            openAiKeys(home);
+            // Back hides an open IME before navigating. This case tests the Activity transition.
+            closeSoftKeyboard();
             pressBack();
             onView(withId(R.id.openAiKeysButton)).check(matches(isDisplayed()));
         }
+    }
+
+    @Test public void backHidesAiKeyboardBeforeReturningToTheSameHomeScreen() throws Exception {
+        try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
+            openAiKeys(home);
+            onView(withId(R.id.dailyLimitInput)).perform(scrollTo(), click());
+            awaitAiKeyboard(true);
+            pressBack();
+            awaitAiKeyboard(false);
+            // Hiding the keyboard must keep the user in AI settings without saving anything.
+            onView(withId(R.id.dailyLimitInput)).check(matches(isDisplayed()));
+            pressBack();
+            onView(withId(R.id.openAiKeysButton)).check(matches(isDisplayed()));
+        }
+    }
+
+    private static void openAiKeys(ActivityScenario<MainActivity> home) {
+        home.onActivity(activity -> {
+            activity.findViewById(R.id.headerAction).performClick();
+            ScrollView root = activity.findViewById(R.id.root);
+            View button = activity.findViewById(R.id.openAiKeysButton);
+            Rect bounds = new Rect();
+            button.getDrawingRect(bounds);
+            root.offsetDescendantRectToMyCoords(button, bounds);
+            root.scrollTo(0, Math.max(0, bounds.centerY() - root.getHeight() / 2));
+        });
+        onView(withId(R.id.openAiKeysButton)).perform(click());
+        onView(withText(R.string.ai_keys_title)).check(matches(isDisplayed()));
+    }
+
+    private static void awaitAiKeyboard(boolean visible) throws Exception {
+        long deadline = android.os.SystemClock.elapsedRealtime() + 5_000;
+        java.util.concurrent.atomic.AtomicBoolean matched = new java.util.concurrent.atomic.AtomicBoolean();
+        do {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                for (android.app.Activity activity : androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+                        .getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED)) {
+                    if (!(activity instanceof com.socialpilot.app.ui.AiKeysActivity)) continue;
+                    View decor = activity.getWindow().getDecorView();
+                    boolean shown = androidx.core.view.ViewCompat.getRootWindowInsets(decor)
+                            .isVisible(androidx.core.view.WindowInsetsCompat.Type.ime());
+                    matched.set(shown == visible);
+                }
+            });
+            if (matched.get()) return;
+            Thread.sleep(100);
+        } while (android.os.SystemClock.elapsedRealtime() < deadline);
+        org.junit.Assert.fail("AI keyboard visibility did not become " + visible);
     }
 
     @Test public void connectionShortcutsReachTheirProvidersWithoutLaunchingOAuthOnRecreation() {
