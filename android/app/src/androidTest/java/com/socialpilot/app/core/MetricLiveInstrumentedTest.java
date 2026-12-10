@@ -57,6 +57,29 @@ public class MetricLiveInstrumentedTest {
             AppDatabase prepared = AppDatabase.open(context);
             try {
                 assertEquals(7, prepared.getOpenHelper().getReadableDatabase().getVersion());
+                ChannelRepository channels = new ChannelRepository(prepared,
+                        new EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN));
+                JsonArray grants = new JsonArray();
+                for (JsonElement element : inventory.getAsJsonArray("channels")) {
+                    JsonObject inventoried = element.getAsJsonObject();
+                    ChannelRepository.Snapshot channel = channels.find(inventoried.get("channelId").getAsString());
+                    assertNotNull("Inventoried Channel must survive migration", channel);
+                    assertTrue("Current grant must remain connected", channel.connected());
+                    var credential = channels.credential(channel.scope);
+                    assertNotNull("Current grant credential must remain readable", credential);
+                    assertEquals(channel.info.platform.name(), credential.provider);
+                    assertEquals(channel.info.accountType.name(), credential.accountType);
+                    assertEquals(channel.info.externalAccountId, credential.externalAccountId);
+                    assertEquals(channel.graphApiVersion, credential.graphApiVersion);
+                    JsonObject grant = new JsonObject();
+                    grant.addProperty("channelId", channel.info.channelId);
+                    grant.addProperty("providerAccountId", channel.info.externalAccountId);
+                    grant.addProperty("revision", channel.info.connectionRevision);
+                    grant.addProperty("apiVersion", channel.graphApiVersion);
+                    grant.addProperty("currentGrantSha256", channel.verificationIdentity());
+                    grants.add(grant);
+                }
+                report.add("currentGrants", grants);
             } finally { prepared.close(); }
             JsonObject after = MetricInventory.read(context);
             assertEquals(7, after.get("appDatabaseVersion").getAsInt());
@@ -194,6 +217,7 @@ public class MetricLiveInstrumentedTest {
             fail("Probe gate must reject CONNECT");
         } catch (IOException expectedRejection) {
             report.addProperty("status", "PROXY_PROBE_REJECTED");
+            report.addProperty("failureType", expectedRejection.getClass().getSimpleName());
         } finally {
             client.dispatcher().executorService().shutdownNow();
         }

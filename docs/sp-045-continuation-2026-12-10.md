@@ -4,6 +4,12 @@ Owner: Tô Lãng Nghị (TV4). Scope: Facebook Page and Instagram Professional o
 Issue: [#47](https://github.com/nigPeter2503/Social_Pilot/issues/47).
 Publication head and exact-head CI readback are kept in the workspace `SP045-SP046-PUBLICATION-2026-12-09.json` receipt; earlier CI is not evidence for this source.
 
+## New continuous-clone preflight on 10/12
+
+The earlier disposable clone described below remains historical. A new persistent `SP045_Live` clone now holds the `manualqa` v6→v7 migration on D. The original userdata hash/size/mtime were verified unchanged; the clone has a restricted ACL and no copied snapshot. The isolated preflight checked both current provider account IDs and grant identity digests, kept 14/14 roots, found 0 pending publish jobs and 0 Instagram PublishedPost rows, then reopened Room twice before and after an emulator restart with 0 snapshots/attempts. Proxy `10.0.2.2:18888` failed closed; a 403-only host listener observed one `.invalid` CONNECT, 0 Graph CONNECTs and denied nine unrelated background connections. Probe counters were 1 admitted/0 network/0 sent. The listener is closed. [Full filtered preflight and exact APK hashes](sp-045-live-clone-preflight-2026-12-10.md).
+
+This new harness adds explicit account/credential/grant readback and the probe exception class. POST owner/verify/T1/T2 remain NOT_RUN, the proposed 4 GET are still **0 approved/0 used**, and the live gate must be repeated immediately before any approved request. CI 4/4 belongs to published head `291d538`, not to these local edits.
+
 ## Issue #47 acceptance
 
 | Criterion | Evidence on this source | Remaining |
@@ -25,7 +31,7 @@ The `proxyProbe` phase tests Android's proxy selector against `10.0.2.2:18888` u
 - API 37 isolated owner test: **3/3 PASS** on the default-package test AVD with fixture HTTP; [log](evidence/sp-045/continuation-2026-12-10/owner-api37.txt).
 - API 37 comment tests with their required `CommentDeviceRunner`: **10/10 PASS**; [log](evidence/sp-045/continuation-2026-12-10/comment-api37.txt).
 - The first combined device run was **75/76** because one comment test requires `CommentDeviceRunner`, not `MetricLiveRunner`. It is not counted as a PASS run. A separate clean metric-only run is recorded in [focused log](evidence/sp-045/continuation-2026-12-10/focused-clean-api37.txt) after its clean 66/66 completion.
-- API 37 `manualqa` clone: inventory, migration, two reopen readbacks and closed/open proxy probe **PASS** with 0 Meta GET. This was a disposable copy; the new owner→verify→T1→T2 session still needs a continuous clone after approval.
+- API 37 original `manualqa` preflight: inventory, migration, two reopen readbacks and closed/open proxy probe **PASS** with 0 Meta GET on a disposable copy. The new persistent `SP045_Live` clone above repeats these checks with the updated harness and remains available for the approved owner→verify→T1→T2 session.
 - API 23/36, live Meta POST and full UI: **NOT_RUN**. The Android host only has an API 37 image.
 
 The first API 37 owner run had an assertion error: after grant rotation, lookup under the old scope correctly returns `SCOPE_MISMATCH`. The corrected test queries `published_posts` directly and proves zero rows. This failed iteration is excluded from PASS counts. An earlier normal-runner attempt was killed while the fresh Play Store AVD booted; it also counts zero tests.
@@ -34,7 +40,7 @@ The first API 37 owner run had an assertion error: after grant rotation, lookup 
 
 The prior owner GET allowance of 1/1 was exhausted on a stopped read-only clone. That clone's local PublishedPost UUID is not in the original `com.socialpilot.app.manualqa` installation. The earlier 3 insights GET allowance is not transferred to this proposal. Current new Meta budget: **0**.
 
-One continuous clone must retain the same Room root across owner import → POST verify → T1 → T2 → offline/restart readback. The disposable 0-GET preflight above established the current `manualqa` package, v6→v7 migration, Channel/revision/v27.0/credential status, zero pending publish jobs, local post row counts, in-memory WorkManager, Room readback and a controlled fail-closed proxy connection. Recheck the APK hashes, account/grant/expiry, migration and host gate on the actual live clone immediately before a newly approved GET. Stop on any mismatch, proxy failure, abnormal counter or owner/permission rejection.
+The persistent `SP045_Live` clone must retain the same Room root across owner import → POST verify → T1 → T2 → offline/restart readback. Its 0-GET preflight above established the current `manualqa` package, v6→v7 migration, Channel/revision/v27.0/credential status, zero pending publish jobs, local post row counts, in-memory WorkManager, Room readback and a controlled fail-closed proxy connection. Recheck the APK hashes, account/grant/expiry, Room state and host gate on that same clone immediately before a newly approved GET. Stop on any mismatch, proxy failure, abnormal counter or owner/permission rejection.
 
 | Phase | Exact method/URL | Maximum GET | Expected output |
 | --- | --- | ---: | --- |

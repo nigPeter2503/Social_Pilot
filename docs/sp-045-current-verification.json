@@ -32,9 +32,10 @@
       "previousSource": "1a03b72b560ad54270ac86217bdc780d05e09b8a"
     },
     "api37": {
-      "status": "PASS_OFFLINE_FAKE_CURRENT_SOURCE",
+      "status": "PASS_OFFLINE_FAKE_SOURCE_8086308; CONTINUOUS_CLONE_PREFLIGHT_ON_HARNESS_EDIT",
       "productionFocusedCases": 79,
-      "isolatedInventoryCases": 5,
+      "productionFocusedSourceCommit": "8086308e0bb2525298d5df681ed4fc20c3654d06",
+      "finalPreflightApkFocusedInvocations": 5,
       "provider": "FAKE/MO_PHONG including API_THAT namespace",
       "metaRequests": 0,
       "evidence": "docs/evidence/sp-045/continuation-2026-12-10/owner-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/focused-clean-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/comment-api37.txt"
@@ -108,7 +109,7 @@
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ticketComplete": false,
   "mergeOrIssueClose": false,
-  "sourceState": "SOURCE_COMMITTED_PREFLIGHT_PASS",
+  "sourceState": "SOURCE_8086308_PLUS_PREFLIGHT_HARNESS_CHANGE",
   "ownerImportCurrentSource": {
     "status": "PASS_API37_FAKE_3_OF_3",
     "completeGrantAndRootWrite": "SAME_ROOM_TRANSACTION",
@@ -120,5 +121,21 @@
   "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
   "priorVerification": "docs/evidence/sp-045/post-verification-2026-12-09/results.json",
   "manualqaPreflight": "API37 clone: v6→v7, 14/14 roots, two reopen readbacks, closed/open proxy gate PASS, 0 Meta GET; clone removed",
-  "manualqaPreflightEvidence": "docs/evidence/sp-045/continuation-2026-12-10/manualqa-preflight.json"
+  "manualqaPreflightEvidence": "docs/evidence/sp-045/continuation-2026-12-10/manualqa-preflight.json",
+  "continuousClonePreflight": {
+    "status": "PASS_ZERO_META_GET_RETAINED_CLONE",
+    "avd": "SP045_Live",
+    "dataPackage": "com.socialpilot.app.manualqa",
+    "databaseVersion": 7,
+    "rootsPreserved": "14/14",
+    "instagramPublishedPosts": 0,
+    "instagramProviderAccountId": "17841459976957663",
+    "proxyProbe": "CLOSED_FAIL_CLOSED_OPEN_ONE_PROBE_CONNECT_403; 9 BACKGROUND_DENIED",
+    "hostGateNow": "CLOSED",
+    "approvedMetaGet": 0,
+    "sentMetaGet": 0,
+    "livePostPhases": "NOT_RUN",
+    "harnessFileSha256": "A7AE4CD674DB517866B69F24E8BD4C5C05A86D0EF320CEB2D30A4EE6C257C69C",
+    "evidence": "docs/evidence/sp-045/continuation-2026-12-10/live-clone-preflight.json"
+  }
 }

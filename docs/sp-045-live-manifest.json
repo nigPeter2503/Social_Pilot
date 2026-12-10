@@ -259,5 +259,17 @@
   "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY",
   "publicationReceipt": "D:/CNTT/mobile/SP045-SP046-PUBLICATION-2026-12-09.json",
   "manualqaPreflight": "API37 clone v6→v7/readback/proxy gate PASS; 0 Meta GET; clone removed; new live approval required",
-  "manualqaPreflightEvidence": "docs/evidence/sp-045/continuation-2026-12-10/manualqa-preflight.json"
+  "manualqaPreflightEvidence": "docs/evidence/sp-045/continuation-2026-12-10/manualqa-preflight.json",
+  "continuousClonePreflight": {
+    "avd": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "status": "PASS_ZERO_META_GET_RETAINED_CLONE",
+    "version": 7,
+    "currentInstagramAccount": "17841459976957663",
+    "instagramPostRoot": "ABSENT_PENDING_OWNER_GET",
+    "proxyGate": "CLOSED_AFTER_ONE_PROBE_CONNECT_403; 9 BACKGROUND_DENIED",
+    "approvedGet": 0,
+    "sentGet": 0,
+    "evidence": "docs/evidence/sp-045/continuation-2026-12-10/live-clone-preflight.json"
+  }
 }
