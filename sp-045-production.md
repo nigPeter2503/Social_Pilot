@@ -1,3 +1,5 @@
+> Cập nhật cuối11/12: [UI/offline sẵn sàng review](docs/sp-045-ui-offline-ready-2026-12-11.md). CombinedUI đã kiểm3x11/API sau sửa locale radio; kết quả/lỗi phía dưới giữ đúng capture lịch sử. Meta7GET mới chỉ đề xuất, chưa duyệt/chưa gọi.
+
 > Cập nhật tiếp 11/12: [sửa test Back/IME và việc còn lại](docs/sp-045-ui-back-fix-2026-12-11.md). Ca Back cũ đã xử lý; các kết quả/hạn chế dưới đây giữ theo capture trước.
 
 # Pre-review continuation · 11/12/2026

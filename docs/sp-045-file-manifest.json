@@ -2351,5 +2351,20 @@
     "newMetaGet": 0,
     "productionDiff": "NONE",
     "fullUi": "INCOMPLETE_NOT_FULL_UI_PASS"
+  },
+  "currentUiOfflineReady": {
+    "sourceCommit": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+    "status": "READY_FOR_HUMAN_REVIEW_SCOPED_UI_OFFLINE_PASS",
+    "evidence": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/results.json",
+    "api23": "3x11/11 combined PASS",
+    "api36": "3x11/11 combined PASS",
+    "productionDelta": "activity_main.xml: saveEnabled=false on appLanguageGroup and its2 buttons; authoritative LocaleManager/AppCompat selection",
+    "metricJavaAndSchema": "UNCHANGED_FROM_LIVE3117e35",
+    "metaProposal": "docs/sp-045-meta-get-proposal-2026-12-11.md",
+    "proposedGet": 7,
+    "approvedGet": 0,
+    "newUsedGet": 0,
+    "fullUi": "SCOPED_CHANNEL_SETTINGS_COVERAGE; NOT_WHOLE_APP_UI",
+    "ticketComplete": false
   }
 }
