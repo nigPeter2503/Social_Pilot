@@ -2,7 +2,7 @@
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-10",
-  "sourceCommit": "24c11737772228ca1763bdbf1ecd0256fa8832b6",
+  "sourceCommit": "8086308e0bb2525298d5df681ed4fc20c3654d06",
   "changeBase": "1a0001c944c684580587b0a49f3bd66babf09c16",
   "sourceOverlaySha256": null,
   "sourceManifest": "docs/evidence/sp-045/continuation-2026-12-10/results.json",
@@ -34,7 +34,7 @@
     "api37": {
       "status": "PASS_OFFLINE_FAKE_CURRENT_SOURCE",
       "productionFocusedCases": 79,
-      "isolatedInventoryCases": 0,
+      "isolatedInventoryCases": 5,
       "provider": "FAKE/MO_PHONG including API_THAT namespace",
       "metaRequests": 0,
       "evidence": "docs/evidence/sp-045/continuation-2026-12-10/owner-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/focused-clean-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/comment-api37.txt"
@@ -108,7 +108,7 @@
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ticketComplete": false,
   "mergeOrIssueClose": false,
-  "sourceState": "SOURCE_COMMITTED",
+  "sourceState": "SOURCE_COMMITTED_PREFLIGHT_PASS",
   "ownerImportCurrentSource": {
     "status": "PASS_API37_FAKE_3_OF_3",
     "completeGrantAndRootWrite": "SAME_ROOM_TRANSACTION",
@@ -118,5 +118,7 @@
     "postLiveVerifyT1T2": "NOT_RUN_BUDGET_ZERO"
   },
   "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
-  "priorVerification": "docs/evidence/sp-045/post-verification-2026-12-09/results.json"
+  "priorVerification": "docs/evidence/sp-045/post-verification-2026-12-09/results.json",
+  "manualqaPreflight": "API37 clone: v6→v7, 14/14 roots, two reopen readbacks, closed/open proxy gate PASS, 0 Meta GET; clone removed",
+  "manualqaPreflightEvidence": "docs/evidence/sp-045/continuation-2026-12-10/manualqa-preflight.json"
 }

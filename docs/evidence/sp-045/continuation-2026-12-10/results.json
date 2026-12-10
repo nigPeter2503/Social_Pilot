@@ -2,7 +2,7 @@
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị (TV4)",
   "date": "2026-12-10",
-  "sourceCommit": "24c11737772228ca1763bdbf1ecd0256fa8832b6",
+  "sourceCommit": "8086308e0bb2525298d5df681ed4fc20c3654d06",
   "mainPreflight": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "sourcePackage": "com.socialpilot.app",
   "liveDataPackage": "com.socialpilot.app.manualqa",
@@ -11,14 +11,38 @@
   "commentRunnerTestApkSha256": "e36e07b3575a6c389af50bdfb06744d91e27eb72c40cc73ebb026ff748ce6ac0",
   "buildCommand": ".\\gradlew.bat --offline --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx512m -Dfile.encoding=UTF-8' :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
   "build": "PASS",
-  "jvm": {"tests": 774, "suites": 53, "failures": 0, "errors": 0, "skipped": 0},
-  "lint": {"errors": 0, "warnings": 74},
+  "jvm": {
+    "tests": 774,
+    "suites": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 74
+  },
   "device": {
     "api37": {
       "environment": "isolated SP045_Test AVD, fresh data, fixture HTTP, removed after testing",
-      "ownerImport": {"runner": "MetricLiveRunner", "tests": 3, "failures": 0, "log": "owner-api37.txt"},
-      "roomPostWorker": {"runner": "MetricLiveRunner", "tests": 66, "failures": 0, "log": "focused-clean-api37.txt"},
-      "commentCleanup": {"runner": "CommentDeviceRunner", "tests": 10, "failures": 0, "log": "comment-api37.txt"},
+      "ownerImport": {
+        "runner": "MetricLiveRunner",
+        "tests": 3,
+        "failures": 0,
+        "log": "owner-api37.txt"
+      },
+      "roomPostWorker": {
+        "runner": "MetricLiveRunner",
+        "tests": 66,
+        "failures": 0,
+        "log": "focused-clean-api37.txt"
+      },
+      "commentCleanup": {
+        "runner": "CommentDeviceRunner",
+        "tests": 10,
+        "failures": 0,
+        "log": "comment-api37.txt"
+      },
       "totalPassed": 79
     },
     "api23": "NOT_RUN_IMAGE_NOT_INSTALLED",
@@ -39,8 +63,10 @@
   "metaRequestsThisContinuation": 0,
   "historicalOwnerGet": "1/1 approved and sent on stopped read-only clone; root discarded; not rerun",
   "livePostVerifyT1T2": "NOT_RUN",
-  "hostProxyGate": "NOT_RUN_ON_CURRENT_MANUALQA_CLONE; previous owner GET bypassed host audit",
-  "manualqaMigrationAndReadbackOnCurrentSource": "NOT_RUN",
+  "hostProxyGate": "PASS_API37_MANUALQA_CLOSED_AND_OPEN_FINAL_TEST_APK_0_META_GET",
+  "manualqaMigrationAndReadbackOnCurrentSource": "PASS_API37_MANUALQA_V6_TO_V7_14_ROOTS_AND_TWO_REOPEN_READBACKS_0_META_GET",
   "mediaClassification": "UNVERIFIED_CALLER_INPUT",
-  "ticketComplete": false
+  "ticketComplete": false,
+  "manualqaPreflightEvidence": "manualqa-preflight.json; manualqa-migration-api37.txt; manualqa-proxy-preflight.json",
+  "finalBuildLog": "final-build.txt"
 }
