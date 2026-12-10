@@ -2380,5 +2380,21 @@
     "ticketComplete": false,
     "sourceIntegrity": "docs/evidence/sp-045/seven-get-2026-12-11/source-apk-integrity.json"
   },
-  "latestSession": "currentSevenGetSession"
+  "latestSession": "currentSevenGetResumeSession",
+  "currentSevenGetResumeSession": {
+    "status": "PASS_APPROVED7_EXACT_PHASES_OFFLINE_RESTART",
+    "androidSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+    "productionSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+    "evidence": "docs/evidence/sp-045/seven-get-resume-2026-12-11/results.json",
+    "sourceIntegrity": "docs/evidence/sp-045/seven-get-resume-2026-12-11/source-apk-integrity.json",
+    "approvedGet": 7,
+    "usedGet": 7,
+    "unusedGet": 0,
+    "sameBudgetAs": "currentSevenGetSession prior stop0/7",
+    "metadata": "EXACT_MEDIA_OWNER_IMAGE_FEED_REPORT_ONLY",
+    "follower": "FACEBOOK1→1 and INSTAGRAM1→1, distinct collections>=60s; exact offline restart readback",
+    "reach": "PRESERVED",
+    "humanConsumerReview": "PENDING",
+    "ticketComplete": false
+  }
 }

@@ -1,3 +1,5 @@
+> Kết quả tiếp tục11/12: proxy đã sửa, cùng ngân sách đã dùng7/7 đúngphase; metadata và followerT1/T2 PASS, offline restart exact readback PASS. [Báo cáo hiện tại](sp-045-seven-get-resume-2026-12-11.md). Nội dung dừng/đề xuất bên dưới giữ theo capture lịch sử.
+
 > Trạng thái mới11/12: người dùng đã duyệt đúng7 GET/3URL. Lượt thực thi dừng trướcM1 vì proxy probe mở chưa đạt; dùng0/còn7. [Báo cáo hiện tại](sp-045-seven-get-2026-12-11.md). Nội dung đề xuất/capture bên dưới là lịch sử trước phê duyệt.
 
 # SP-045 — ngân sách Meta GET đề nghị duyệt · 11/12/2026

@@ -1,3 +1,5 @@
+> Kết quả tiếp tục11/12: proxy đã sửa, cùng ngân sách đã dùng7/7 đúngphase; metadata và followerT1/T2 PASS, offline restart exact readback PASS. [Báo cáo hiện tại](docs/sp-045-seven-get-resume-2026-12-11.md). Nội dung dừng/đề xuất bên dưới giữ theo capture lịch sử.
+
 > Trạng thái mới11/12: người dùng đã duyệt đúng7 GET/3URL. Lượt thực thi dừng trướcM1 vì proxy probe mở chưa đạt; dùng0/còn7. [Báo cáo hiện tại](docs/sp-045-seven-get-2026-12-11.md). Nội dung đề xuất/capture bên dưới là lịch sử trước phê duyệt.
 
 > Cập nhật cuối11/12: [UI/offline sẵn sàng review](docs/sp-045-ui-offline-ready-2026-12-11.md). CombinedUI đã kiểm3x11/API sau sửa locale radio; kết quả/lỗi phía dưới giữ đúng capture lịch sử. Meta7GET mới chỉ đề xuất, chưa duyệt/chưa gọi.
