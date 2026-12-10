@@ -349,11 +349,15 @@ public final class MainViewModel extends AndroidViewModel {
 
     public void acknowledgeOAuth() { oauthState.setValue(new OAuthUiState(OAuthStatus.IDLE, null)); }
 
-    void approveInstagram(String caption, String image, String expectedChannelId) {
+    static boolean matchesInstagramTarget(String channelId, long revision, Scope scope) {
+        return channelId == null || (scope != null && channelId.equals(scope.channelId)
+                && revision == scope.connectionRevision);
+    }
+
+    void approveInstagram(String caption, String image, String expectedChannelId, long expectedRevision) {
         InstagramSession session = connections.instagramSession();
         if (session.sessionId == null) throw new IllegalStateException("Instagram connection required");
-        if (expectedChannelId != null
-                && (session.scope() == null || !expectedChannelId.equals(session.scope().channelId))) {
+        if (!matchesInstagramTarget(expectedChannelId, expectedRevision, session.scope())) {
             throw new IllegalStateException("Instagram target changed");
         }
         String text = caption.trim();

@@ -269,7 +269,7 @@
   <string name="editor_publish_image_required">Bản đăng cần ảnh hợp lệ trong phiên bản đã duyệt.</string>
   <string name="editor_publish_instagram_url">Dán URL HTTPS của ảnh JPEG và duyệt cùng caption trên màn đăng.</string>
   <string name="instagram_publish_target">Đăng lên %1$s</string>
-  <string name="instagram_publish_target_required">Kết nối đúng tài khoản Instagram của bản nháp để đăng.</string>
+  <string name="instagram_publish_target_required">Chọn tài khoản Instagram của bản nháp. Nếu vừa kết nối lại, hãy quay về bản xem trước và mở lại biểu mẫu đăng.</string>
   <string name="editor_publish_no_browser">Không tìm thấy ứng dụng mở bài gốc.</string>
   <string name="editor_approve_error">Không duyệt được. Phiên bản có thể đã thay đổi; hãy mở lại.</string>
     <string name="channel_disconnect">Ngắt kết nối</string>

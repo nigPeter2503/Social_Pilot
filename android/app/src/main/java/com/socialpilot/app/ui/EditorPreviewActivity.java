@@ -18,6 +18,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -84,6 +86,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean publishJobsLoaded;
     private boolean enqueueing;
     private int publishFeedback;
+    private final ActivityResultLauncher<Intent> instagramForm = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> load());
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -610,7 +614,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private void confirmPublish() {
         if (!binding.publishVersion.isEnabled() || current == null || target == null) return;
         if ("INSTAGRAM".equals(target.platform)) {
-            startActivity(MainActivity.instagramPublishIntent(this, channelId, current.text));
+            long revision = displayedAccount == null ? 0 : displayedAccount.scope.connectionRevision;
+            instagramForm.launch(MainActivity.instagramPublishIntent(this, channelId, revision, current.text));
             return;
         }
         if (displayedAccount == null) {

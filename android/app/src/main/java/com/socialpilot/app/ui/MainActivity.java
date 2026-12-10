@@ -69,6 +69,7 @@ public final class MainActivity extends AppCompatActivity {
     private static final String BRIEF_CONNECTION = "brief_connection";
     private static final String RETURN_TO_WELCOME = "return_to_welcome";
     private static final String INSTAGRAM_PUBLISH_CHANNEL = "instagram_publish_channel";
+    private static final String INSTAGRAM_PUBLISH_REVISION = "instagram_publish_revision";
     private static final String INSTAGRAM_PUBLISH_CAPTION = "instagram_publish_caption";
 
     enum Panel {
@@ -86,6 +87,7 @@ public final class MainActivity extends AppCompatActivity {
     private boolean returnToWelcome;
     private boolean returnToBrief;
     private String instagramPublishChannel;
+    private long instagramPublishRevision;
     private OnBackPressedCallback workspaceBack;
     private final Map<String, LinearLayout> draftCards = new HashMap<>();
     private boolean observingNetwork;
@@ -119,9 +121,10 @@ public final class MainActivity extends AppCompatActivity {
         return new Intent(context, MainActivity.class).putExtra(OPEN_PANEL, panel.name());
     }
 
-    static Intent instagramPublishIntent(Context context, String channelId, String caption) {
+    static Intent instagramPublishIntent(Context context, String channelId, long revision, String caption) {
         return workspaceIntent(context, Panel.SETTINGS)
                 .putExtra(INSTAGRAM_PUBLISH_CHANNEL, channelId)
+                .putExtra(INSTAGRAM_PUBLISH_REVISION, revision)
                 .putExtra(INSTAGRAM_PUBLISH_CAPTION, caption);
     }
 
@@ -141,6 +144,9 @@ public final class MainActivity extends AppCompatActivity {
         instagramPublishChannel = savedInstanceState == null
                 ? getIntent().getStringExtra(INSTAGRAM_PUBLISH_CHANNEL)
                 : savedInstanceState.getString(INSTAGRAM_PUBLISH_CHANNEL);
+        instagramPublishRevision = savedInstanceState == null
+                ? getIntent().getLongExtra(INSTAGRAM_PUBLISH_REVISION, 0)
+                : savedInstanceState.getLong(INSTAGRAM_PUBLISH_REVISION);
         setupWorkspace(savedInstanceState);
         setupHomeMarks();
         setBriefLanguageExpanded(savedInstanceState != null && savedInstanceState.getBoolean("languageExpanded"));
@@ -722,6 +728,7 @@ public final class MainActivity extends AppCompatActivity {
         outState.putBoolean(START_AFTER_SAVE, startAfterSave);
         outState.putBoolean(RETURN_TO_WELCOME, returnToWelcome);
         outState.putString(INSTAGRAM_PUBLISH_CHANNEL, instagramPublishChannel);
+        outState.putLong(INSTAGRAM_PUBLISH_REVISION, instagramPublishRevision);
         outState.putBoolean(BRIEF_CONNECTION, returnToBrief);
         outState.putBoolean("languageExpanded", binding.briefLanguageFields.getVisibility() == View.VISIBLE);
         outState.putString("choosingBriefId", choosingBriefId);
@@ -1213,7 +1220,8 @@ public final class MainActivity extends AppCompatActivity {
         binding.instagramApprove.setOnClickListener(view -> {
             try {
                 model.approveInstagram(String.valueOf(binding.instagramCaption.getText()),
-                        String.valueOf(binding.instagramImageUrl.getText()), instagramPublishChannel);
+                        String.valueOf(binding.instagramImageUrl.getText()), instagramPublishChannel,
+                        instagramPublishRevision);
             } catch (IllegalArgumentException | IllegalStateException failure) {
                 binding.instagramPublishStatus.setText(R.string.instagram_invalid_preview);
             }
@@ -1248,8 +1256,8 @@ public final class MainActivity extends AppCompatActivity {
         boolean busy = Boolean.TRUE.equals(model.instagramBusy().getValue());
         InstagramMetadata selected = model.selectedInstagramConnection();
         InstagramMetadata connection = selected != null && selected.connected ? selected : null;
-        boolean matchesTarget = instagramPublishChannel == null || (selected != null && selected.scope != null
-                && instagramPublishChannel.equals(selected.scope.channelId));
+        boolean matchesTarget = MainViewModel.matchesInstagramTarget(instagramPublishChannel,
+                instagramPublishRevision, selected == null ? null : selected.scope);
         boolean connected = connection != null;
         boolean canUsePublishForm = connected && matchesTarget;
         boolean approved = model.isInstagramApprovedFor(connection);

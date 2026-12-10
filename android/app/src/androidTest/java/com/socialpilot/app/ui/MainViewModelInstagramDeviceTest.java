@@ -39,6 +39,7 @@ import org.junit.runner.RunWith;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
@@ -47,6 +48,42 @@ public final class MainViewModelInstagramDeviceTest {
     private static final String ACCOUNT_B = "2222222222";
     private static final String LINK_A = "https://www.instagram.com/p/post-a/";
     private static final String LINK_B = "https://www.instagram.com/p/post-b/";
+
+    @Test public void editorApprovalRequiresTheConnectionRevisionShownInPreview() {
+        Instrumentation device = InstrumentationRegistry.getInstrumentation();
+        Application app = (Application) device.getTargetContext().getApplicationContext();
+        String prefix = "sp025_revision_" + UUID.randomUUID() + "_";
+        Context isolated = new ContextWrapper(app) {
+            @Override public Context getApplicationContext() { return this; }
+            @Override public SharedPreferences getSharedPreferences(String name, int mode) {
+                return super.getSharedPreferences(prefix + name, mode);
+            }
+        };
+        AppDatabase db = Room.inMemoryDatabaseBuilder(app, AppDatabase.class).build();
+        try {
+            ChannelRepository channels = ControlledInstagramPublishRepository.channels(db,
+                    new EncryptedSecretStore(isolated, SecretNamespace.SOCIAL_TOKEN), chain -> {
+                        throw new AssertionError("Approval must stay on device");
+                    });
+            EncryptedOAuthStore store = new EncryptedOAuthStore(isolated, channels);
+            MainViewModel model = new MainViewModel(app, null, null, store, null, Runnable::run, channels);
+            var original = channels.save(connection("first", ACCOUNT_A)).scope;
+            var current = channels.save(connection("second", ACCOUNT_A)).scope;
+            assertEquals(original.channelId, current.channelId);
+            assertTrue(current.connectionRevision > original.connectionRevision);
+            device.runOnMainSync(() -> {
+                String image = "https://example.test/approved.jpg";
+                assertThrows(IllegalStateException.class, () -> model.approveInstagram(
+                        "Fixture", image, original.channelId, original.connectionRevision));
+                assertFalse(Boolean.TRUE.equals(model.instagramApproved().getValue()));
+                model.approveInstagram("Fixture", image, current.channelId, current.connectionRevision);
+                assertTrue(model.isInstagramApprovedFor(model.instagramConnection()));
+            });
+        } finally {
+            db.close();
+            isolated.getSharedPreferences("secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+        }
+    }
 
     @Test public void pageVerificationCannotFollowACommittedReconnect() throws Exception {
         Instrumentation device = InstrumentationRegistry.getInstrumentation();
