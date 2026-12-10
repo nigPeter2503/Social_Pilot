@@ -15,4 +15,8 @@ public abstract class CommentCandidateDatabase extends AppDatabase implements Co
     @Override public final PublishJobDao publishJobs() {
         throw new UnsupportedOperationException("Comment fixture has no publish queue");
     }
+
+    @Override public final com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries snapshotQueries() {
+        throw new UnsupportedOperationException("Historical comment fixture has no Snapshot tables");
+    }
 }
