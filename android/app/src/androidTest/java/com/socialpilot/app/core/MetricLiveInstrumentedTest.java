@@ -106,6 +106,10 @@ public class MetricLiveInstrumentedTest {
             postImport(context, args, report);
             return;
         }
+        if ("metadata".equals(phase)) {
+            metadata(context, args, report, inventory);
+            return;
+        }
         if (phase.startsWith("post")) {
             postSession(context, args, report, phase);
             return;
@@ -229,6 +233,56 @@ public class MetricLiveInstrumentedTest {
         assertEquals(1, budget.admittedOperations.get());
         assertEquals(0, budget.sentRequests.get());
         save(context, report);
+    }
+
+    /** One independent metadata GET; existing roots, grants and samples remain untouched. */
+    private static void metadata(Context context, android.os.Bundle args, JsonObject report, JsonObject before) throws Exception {
+        assertEquals(0, before.get("pendingPublishJobs").getAsInt());
+        assertEquals("38f06776-583a-44d1-8c70-1ef90b264a90", args.getString("metricChannel"));
+        assertEquals("1", args.getString("metricRequestBudget"));
+        AppDatabase database = AppDatabase.open(context);
+        try {
+            ChannelRepository channels = new ChannelRepository(database,
+                    new EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN));
+            ChannelRepository.Snapshot channel = channels.find(args.getString("metricChannel"));
+            assertNotNull(channel);
+            assertTrue(channel.connected());
+            assertEquals(Platform.INSTAGRAM, channel.info.platform);
+            assertEquals(AccountType.PROFESSIONAL, channel.info.accountType);
+            assertEquals("17841459976957663", channel.info.externalAccountId);
+            assertEquals(1, channel.info.connectionRevision);
+            assertEquals("v27.0", channel.graphApiVersion);
+            assertEquals("210863fc6c222fbb02ba3046550eb29590a991386aa090233bfba77b3d31082e", channel.verificationIdentity());
+            var credential = channels.credential(channel.scope);
+            assertNotNull(credential);
+            assertEquals("INSTAGRAM", credential.provider);
+            assertEquals("PROFESSIONAL", credential.accountType);
+            assertEquals(channel.info.externalAccountId, credential.externalAccountId);
+            assertEquals(channel.graphApiVersion, credential.graphApiVersion);
+            report.addProperty("channelId", channel.info.channelId);
+            report.addProperty("revision", channel.info.connectionRevision);
+            report.addProperty("currentGrantSha256", channel.verificationIdentity());
+            MetricWireBudget budget = new MetricWireBudget(1, okhttp3.HttpUrl.get(MetricMediaMetadata.URL));
+            OkHttpClient client = budget.client();
+            awaitWireArm(context, report, args.getString("metricWireNonce"), 1);
+            assertEquals(channel.verificationIdentity(), channels.find(channel.info.channelId).verificationIdentity());
+            try {
+                report.add("metadata", MetricMediaMetadata.read(client, credential.accessToken));
+                report.addProperty("status", report.getAsJsonObject("metadata").get("status").getAsString());
+            } catch (IOException failure) {
+                report.addProperty("status", "METADATA_TRANSPORT_FAILURE_STOP");
+            } finally {
+                client.dispatcher().executorService().shutdownNow();
+                client.connectionPool().evictAll();
+            }
+            assertEquals(channel.verificationIdentity(), channels.find(channel.info.channelId).verificationIdentity());
+            report.addProperty("admittedOperations", budget.admittedOperations.get());
+            report.addProperty("networkAttempts", budget.networkAttempts.get());
+            report.addProperty("sentRequests", budget.sentRequests.get());
+            report.addProperty("productionMediaVerification", "UNVERIFIED_CALLER_INPUT");
+            assertEquals(before, MetricInventory.read(context));
+            save(context, report);
+        } finally { database.close(); }
     }
 
     /** A separate approved owner GET creates the current-install root; no comment grant is inferred. */
