@@ -60,6 +60,26 @@ final class MetricInventory {
                 }
             }
             report.add("channels", rows);
+            JsonObject roots = new JsonObject();
+            for (String table : new String[] {"drafts", "channels", "channel_secret_cleanup", "briefs",
+                    "brief_sources", "brief_targets", "content_versions", "version_approvals",
+                    "published_posts", "comments", "comment_queries", "comment_membership",
+                    "publish_jobs", "publish_request_keys"}) {
+                try (Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + table, null)) {
+                    c.moveToFirst(); roots.addProperty(table, c.getLong(0));
+                }
+            }
+            report.add("rootCounts", roots);
+            JsonArray postsByChannel = new JsonArray();
+            try (Cursor c = db.rawQuery("SELECT channelId, COUNT(*) FROM published_posts GROUP BY channelId", null)) {
+                while (c.moveToNext()) {
+                    JsonObject row = new JsonObject();
+                    row.addProperty("channelId", c.getString(0));
+                    row.addProperty("posts", c.getLong(1));
+                    postsByChannel.add(row);
+                }
+            }
+            report.add("publishedPostsByChannel", postsByChannel);
             try (Cursor c = db.rawQuery("SELECT count(*) FROM publish_jobs WHERE state IN ('QUEUED','DISPATCHING','PUBLISHED_URL_PENDING')", null)) {
                 c.moveToFirst(); report.addProperty("pendingPublishJobs", c.getInt(0));
             }

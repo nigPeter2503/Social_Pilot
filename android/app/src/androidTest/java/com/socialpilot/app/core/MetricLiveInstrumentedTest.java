@@ -60,15 +60,25 @@ public class MetricLiveInstrumentedTest {
             } finally { prepared.close(); }
             JsonObject after = MetricInventory.read(context);
             assertEquals(7, after.get("appDatabaseVersion").getAsInt());
+            assertEquals("v6 roots must survive migration", inventory.get("rootCounts"), after.get("rootCounts"));
+            assertEquals("PublishedPost Channel ownership must survive migration",
+                    inventory.get("publishedPostsByChannel"), after.get("publishedPostsByChannel"));
             report.addProperty("databaseVersionBefore", versionOnDevice);
             report.addProperty("appDatabaseVersion", 7);
             report.add("channelsAfter", after.get("channels"));
+            report.add("rootCountsBefore", inventory.get("rootCounts"));
+            report.add("rootCountsAfter", after.get("rootCounts"));
+            report.add("publishedPostsByChannel", after.get("publishedPostsByChannel"));
             report.addProperty("sentRequests", 0);
             report.addProperty("status", "POST_PREPARED_LOCAL_ONLY");
             save(context, report);
             return;
         }
         assertEquals("Wire/readback phases require the verified production v7 builder", 7, versionOnDevice);
+        if ("proxyProbe".equals(phase)) {
+            proxyProbe(context, report);
+            return;
+        }
         if ("postImport".equals(phase)) {
             postImport(context, args, report);
             return;
@@ -162,6 +172,39 @@ public class MetricLiveInstrumentedTest {
         }
         save(context, report);
         } finally { database.close(); }
+    }
+
+    /** Local gate test only: a .invalid host can never be a Meta/provider request. */
+    private static void proxyProbe(Context context, JsonObject report) throws Exception {
+        okhttp3.HttpUrl target = new okhttp3.HttpUrl.Builder().scheme("https")
+                .host("sp045-probe.invalid").build();
+        java.util.List<java.net.Proxy> proxies = java.net.ProxySelector.getDefault()
+                .select(target.uri());
+        assertEquals("One explicit Android proxy is required", 1, proxies.size());
+        java.net.Proxy proxy = proxies.get(0);
+        assertEquals(java.net.Proxy.Type.HTTP, proxy.type());
+        assertTrue(proxy.address() instanceof java.net.InetSocketAddress);
+        java.net.InetSocketAddress address = (java.net.InetSocketAddress) proxy.address();
+        assertEquals("10.0.2.2", address.getHostString());
+        assertEquals(18888, address.getPort());
+        MetricWireBudget budget = new MetricWireBudget(1, target);
+        okhttp3.OkHttpClient client = budget.client().newBuilder()
+                .connectTimeout(3, TimeUnit.SECONDS).readTimeout(3, TimeUnit.SECONDS).build();
+        try (okhttp3.Response ignored = client.newCall(new okhttp3.Request.Builder().url(target).build()).execute()) {
+            fail("Probe gate must reject CONNECT");
+        } catch (IOException expectedRejection) {
+            report.addProperty("status", "PROXY_PROBE_REJECTED");
+        } finally {
+            client.dispatcher().executorService().shutdownNow();
+        }
+        report.addProperty("proxy", "10.0.2.2:18888");
+        report.addProperty("probeHost", "sp045-probe.invalid");
+        report.addProperty("admittedOperations", budget.admittedOperations.get());
+        report.addProperty("networkAttempts", budget.networkAttempts.get());
+        report.addProperty("sentRequests", budget.sentRequests.get());
+        assertEquals(1, budget.admittedOperations.get());
+        assertEquals(0, budget.sentRequests.get());
+        save(context, report);
     }
 
     /** A separate approved owner GET creates the current-install root; no comment grant is inferred. */
