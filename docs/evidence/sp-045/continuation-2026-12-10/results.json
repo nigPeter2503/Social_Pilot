@@ -7,7 +7,7 @@
   "sourcePackage": "com.socialpilot.app",
   "liveDataPackage": "com.socialpilot.app.manualqa",
   "appApkSha256": "caa990a3da4009d46b92fe2d7848d519824e8bb6be9fb6c2d108917b493eec0b",
-  "metricLiveRunnerTestApkSha256": "8d2f05390facf2415f9fac37494d0b533cd5ff708ba87f117b5a2dbf8cafffcc",
+  "metricLiveRunnerTestApkSha256": "974A3D8CA3FC0E62022370ED89065D8293E7F2D622C1D791785F442F7B66B310",
   "commentRunnerTestApkSha256": "e36e07b3575a6c389af50bdfb06744d91e27eb72c40cc73ebb026ff748ce6ac0",
   "buildCommand": ".\\gradlew.bat --offline --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx512m -Dfile.encoding=UTF-8' :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
   "build": "PASS",
@@ -68,5 +68,7 @@
   "mediaClassification": "UNVERIFIED_CALLER_INPUT",
   "ticketComplete": false,
   "manualqaPreflightEvidence": "manualqa-preflight.json; manualqa-migration-api37.txt; manualqa-proxy-preflight.json",
-  "finalBuildLog": "final-build.txt"
+  "finalBuildLog": "final-build.txt",
+  "manualqaTestApkSha256": "C2D07386044664F356F837292622732C078B254095430B34466C07486541DCEF",
+  "manualqaAppApkSha256": "EB3DFD4106F9B8E84D66C32D0205EAA4210B19E0E5EC0265C0B47068D937C55E"
 }
