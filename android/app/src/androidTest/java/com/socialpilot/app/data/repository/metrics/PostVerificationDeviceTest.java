@@ -199,6 +199,7 @@ public class PostVerificationDeviceTest {
         posts = PublishedPostRepository.forProduction(new CommentRoomStore(db).posts);
         // The consumer's legacy preferences are isolated from the installed app's OAuth records.
         Context isolated = new android.content.ContextWrapper(target) {
+            @Override public Context getApplicationContext() { return this; }
             @Override public android.content.SharedPreferences getSharedPreferences(String name, int mode) {
                 return super.getSharedPreferences("sp045-consumer-empty-" + name, mode);
             }
