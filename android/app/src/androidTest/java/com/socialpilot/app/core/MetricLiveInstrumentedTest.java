@@ -9,6 +9,7 @@ import com.socialpilot.app.domain.contract.secret.SecretNamespace;
 import com.socialpilot.app.data.local.snapshot.*;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
 import com.socialpilot.app.data.local.publishedpost.*;
+import com.socialpilot.app.data.remote.instagram.InstagramPostOwnershipAccess;
 import com.socialpilot.app.data.remote.social.*;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.repository.metrics.*;
@@ -47,7 +48,31 @@ public class MetricLiveInstrumentedTest {
             report.addProperty("startup", "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER");
             report.addProperty("status", "INVENTORY_ONLY"); save(context, report); return;
         }
+        if ("postPrepare".equals(phase)) {
+            assertTrue("Only the existing production v6/v7 database may be prepared",
+                    versionOnDevice == 6 || versionOnDevice == 7);
+            assertEquals("Pending publication prevents isolated preparation", 0,
+                    inventory.get("pendingPublishJobs").getAsInt());
+            report.add("channelsBefore", inventory.get("channels"));
+            AppDatabase prepared = AppDatabase.open(context);
+            try {
+                assertEquals(7, prepared.getOpenHelper().getReadableDatabase().getVersion());
+            } finally { prepared.close(); }
+            JsonObject after = MetricInventory.read(context);
+            assertEquals(7, after.get("appDatabaseVersion").getAsInt());
+            report.addProperty("databaseVersionBefore", versionOnDevice);
+            report.addProperty("appDatabaseVersion", 7);
+            report.add("channelsAfter", after.get("channels"));
+            report.addProperty("sentRequests", 0);
+            report.addProperty("status", "POST_PREPARED_LOCAL_ONLY");
+            save(context, report);
+            return;
+        }
         assertEquals("Wire/readback phases require the verified production v7 builder", 7, versionOnDevice);
+        if ("postImport".equals(phase)) {
+            postImport(context, args, report);
+            return;
+        }
         if (phase.startsWith("post")) {
             postSession(context, args, report, phase);
             return;
@@ -136,6 +161,51 @@ public class MetricLiveInstrumentedTest {
             if ("readback".equals(phase)) report.addProperty("status", "READBACK_ONLY");
         }
         save(context, report);
+        } finally { database.close(); }
+    }
+
+    /** A separate approved owner GET creates the current-install root; no comment grant is inferred. */
+    private static void postImport(Context context, android.os.Bundle args, JsonObject report) throws Exception {
+        String id = args.getString("metricChannel"), postId = args.getString("metricPostId");
+        assertNotNull("Choose a current Channel from inventory", id);
+        assertNotNull("Choose one Instagram media ID", postId);
+        assertTrue("Exact IG media ID required", postId.matches("[0-9]{5,30}"));
+        int limit = Integer.parseInt(args.getString("metricRequestBudget", "0"));
+        assertEquals("One owner GET needs its own approval", 1, limit);
+        AppDatabase database = AppDatabase.open(context);
+        try {
+            ChannelRepository channels = new ChannelRepository(database,
+                    new EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN));
+            ChannelRepository.Snapshot channel = channels.find(id);
+            assertNotNull("Current Channel required", channel);
+            assertTrue("Current credential required", channel.connected());
+            assertEquals(Platform.INSTAGRAM, channel.info.platform);
+            assertEquals(AccountType.PROFESSIONAL, channel.info.accountType);
+            assertEquals("v27.0", channel.graphApiVersion);
+            report.addProperty("channelId", id);
+            report.addProperty("revision", channel.info.connectionRevision);
+            report.addProperty("postId", postId);
+            okhttp3.HttpUrl approved = new okhttp3.HttpUrl.Builder().scheme("https").host("graph.facebook.com")
+                    .addPathSegment("v27.0").addPathSegment(postId)
+                    .addQueryParameter("fields", "id,owner{id}").build();
+            MetricWireBudget budget = new MetricWireBudget(limit, approved);
+            PublishedPostRepository posts = PublishedPostRepository.forProduction(new CommentRoomStore(database).posts);
+            awaitWireArm(context, report, args.getString("metricWireNonce"), limit);
+            try {
+                var result = new InstagramPostOwnershipAccess(channels, budget.client()).importPost(
+                        posts, PublishedPostScope.from(channel.info), postId);
+                report.addProperty("importStatus", result.status.name());
+                report.addProperty("status", result.status == PublishedPostRepository.Status.COMMITTED
+                        ? "OWNER_VERIFIED_ROOT_COMMITTED" : "ROOT_NOT_COMMITTED");
+                if (result.status == PublishedPostRepository.Status.COMMITTED && !result.entries.isEmpty())
+                    report.addProperty("localPostId", result.entries.get(0).post.id);
+            } catch (IOException ownerFailure) {
+                report.addProperty("status", "OWNER_NOT_VERIFIED");
+            }
+            report.addProperty("admittedOperations", budget.admittedOperations.get());
+            report.addProperty("networkAttempts", budget.networkAttempts.get());
+            report.addProperty("sentRequests", budget.sentRequests.get());
+            save(context, report);
         } finally { database.close(); }
     }
 

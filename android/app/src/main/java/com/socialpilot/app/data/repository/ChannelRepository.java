@@ -129,6 +129,19 @@ public final class ChannelRepository {
         return usable(row) && readCredential(row) != null;
     }
 
+    /** Recheck the complete grant and perform a local write in the same Room transaction.
+     * A concurrent Channel rotation cannot slip between this check and the write. */
+    public synchronized <T> T writeIfCurrentGrant(Snapshot expected, Supplier<T> write) {
+        return database.runInTransaction(() -> {
+            ChannelEntity row = current(expected.scope);
+            if (!usable(row) || readCredential(row) == null) return null;
+            Snapshot now = snapshot(row);
+            if (!expected.sameGrant(now)
+                    || !expected.verificationIdentity().equals(now.verificationIdentity())) return null;
+            return write.get();
+        });
+    }
+
     /** Claims a result under the same lock as disconnect and reconnect. Runs only local state changes. */
     public synchronized <T> T claimIfConnectedRevision(String channelId, long revision, Supplier<T> claim) {
         return channels.isConnectedRevision(channelId, revision, System.currentTimeMillis()) ? claim.get() : null;

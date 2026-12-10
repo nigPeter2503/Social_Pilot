@@ -8,6 +8,26 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class MetricWireBudgetTest {
+    @Test public void ownerImportHasOneExactGetAndNoInsightOrSecondOwnerRequest() throws Exception {
+        try (MockWebServer server = new MockWebServer()) {
+            server.start();
+            HttpUrl owner = server.url("/v27.0/18111630677338097").newBuilder()
+                    .addQueryParameter("fields", "id,owner{id}").build();
+            MetricWireBudget budget = new MetricWireBudget(1, owner);
+            Request insights = new Request.Builder().url(server.url(
+                    "/v27.0/18111630677338097/insights?metric=reach")).build();
+            assertThrows(IOException.class, () -> budget.client().newCall(insights).execute());
+            server.enqueue(new MockResponse().setBody("{\"id\":\"18111630677338097\"}"));
+            Request exact = new Request.Builder().url(owner).build();
+            try (Response response = budget.client().newCall(exact).execute()) {
+                assertEquals(200, response.code());
+            }
+            assertThrows(IOException.class, () -> budget.client().newCall(exact).execute());
+            assertEquals(1, server.getRequestCount());
+            assertEquals(1, budget.sentRequests.get());
+        }
+    }
+
     @Test public void zeroBudgetAndDifferentEndpointFailClosed() throws Exception {
         try (MockWebServer server = new MockWebServer()) {
             server.start();
