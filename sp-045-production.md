@@ -1,3 +1,5 @@
+> Trạng thái mới11/12: người dùng đã duyệt đúng7 GET/3URL. Lượt thực thi dừng trướcM1 vì proxy probe mở chưa đạt; dùng0/còn7. [Báo cáo hiện tại](docs/sp-045-seven-get-2026-12-11.md). Nội dung đề xuất/capture bên dưới là lịch sử trước phê duyệt.
+
 > Cập nhật cuối11/12: [UI/offline sẵn sàng review](docs/sp-045-ui-offline-ready-2026-12-11.md). CombinedUI đã kiểm3x11/API sau sửa locale radio; kết quả/lỗi phía dưới giữ đúng capture lịch sử. Meta7GET mới chỉ đề xuất, chưa duyệt/chưa gọi.
 
 > Cập nhật tiếp 11/12: [sửa test Back/IME và việc còn lại](docs/sp-045-ui-back-fix-2026-12-11.md). Ca Back cũ đã xử lý; các kết quả/hạn chế dưới đây giữ theo capture trước.

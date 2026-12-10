@@ -1,3 +1,5 @@
+> Trạng thái mới11/12: người dùng đã duyệt đúng7 GET/3URL. Lượt thực thi dừng trướcM1 vì proxy probe mở chưa đạt; dùng0/còn7. [Báo cáo hiện tại](sp-045-seven-get-2026-12-11.md). Nội dung đề xuất/capture bên dưới là lịch sử trước phê duyệt.
+
 # SP-045 — ngân sách Meta GET đề nghị duyệt · 11/12/2026
 
 **Đề xuất mới: tối đa 7 GET, 0 được duyệt, 0 đã dùng.** Đây là đề nghị để người dùng duyệt sau lượt UI/offline; không phải quyền thực thi. Ngân sách 4 GET owner→reach verify→T1→T2 trước đó đã dùng hết và không chuyển sang đề xuất này. Không retry, redirect, pagination, batch, fallback, `/me`, debug-token, refresh-token hay GET ngầm khác.

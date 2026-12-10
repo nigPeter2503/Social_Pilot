@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "productionSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "productionDiffFromProductionSource": "NONE",
+  "productionDeltaFromOldLive": "activity_main.xml locale radio saveEnabled=false only; metric Java/schema unchanged",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java",
+      "sha256": "06a59cb13b11d3ec178c30a3570b45e952a84bd2ebd491a578fb4071e74c29c2",
+      "gitBlob": "ca266bf554a7d6485abf1c59af56b022964c8340"
+    },
+    {
+      "path": "android/app/src/metricTest/java/com/socialpilot/app/core/MetricMediaMetadata.java",
+      "sha256": "731ac1883e3a9488ac9ef660fa6dcfeb2fdceb2fa54d71925bc1718eed32451e",
+      "gitBlob": "051652c66d39b0068952269aeb445f697780d400"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/core/MetricMediaMetadataTest.java",
+      "sha256": "ae43f47c43cd7e168ca78417ad8c860885c9f3fa960ec2f724031fe5173d1dae",
+      "gitBlob": "d4b8fd54439dceba18aa82aa798babc6b2c94b12"
+    }
+  ],
+  "apk": {
+    "oldApp": "323242efb9ace5e41809e27eb24facb50ef515621211344ccf21c6a0a884e7d0",
+    "oldTest": "a0457481f771b75174fd5dffc254adc5d6b4252d610a3dd7780642439aa99f6f",
+    "app": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+    "test": "eb56d50ef671e13a80120416b24d4928b497ce617940f7ced1bb8cac9a65149f",
+    "installedHashMatches": true,
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "currentArtifactLocation": "D:/CNTT/mobile/SP045-Live-AVD/sp045-seven-manualqa-{app,test}.apk",
+    "baselineArtifactLocation": "D:/CNTT/mobile/SP045-Live-AVD/sp045-manualqa-{app,test}.apk",
+    "install": "-r; no clear/reset; old artifacts retained"
+  },
+  "originalAvdBooted": false
+}

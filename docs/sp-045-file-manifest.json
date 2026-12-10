@@ -2365,6 +2365,20 @@
     "approvedGet": 0,
     "newUsedGet": 0,
     "fullUi": "SCOPED_CHANNEL_SETTINGS_COVERAGE; NOT_WHOLE_APP_UI",
-    "ticketComplete": false
-  }
+    "ticketComplete": false,
+    "authorizationAsOfOriginalCapture": "Historical pre-approval UI/offline capture; latest approved7 budget is currentSevenGetSession"
+  },
+  "currentSevenGetSession": {
+    "sourceCommit": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+    "productionSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+    "status": "STOPPED_BEFORE_M1_OPEN_PROXY_PROBE_NOT_PROVEN",
+    "evidence": "docs/evidence/sp-045/seven-get-2026-12-11/results.json",
+    "approvedGet": 7,
+    "usedGet": 0,
+    "unusedGet": 7,
+    "restartReadback": "PASS_OFFLINE_REBOOT_EXACT_ROOT_GRANT_REACH_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS",
+    "ticketComplete": false,
+    "sourceIntegrity": "docs/evidence/sp-045/seven-get-2026-12-11/source-apk-integrity.json"
+  },
+  "latestSession": "currentSevenGetSession"
 }
