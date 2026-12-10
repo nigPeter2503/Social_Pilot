@@ -2264,5 +2264,69 @@
       "sha256": "3ea08d2c2d95dc2f71f47aad589a5050fa6edd7517a85aa2287afbb257d35b9a"
     }
   ],
-  "historicalManifest": "evidence/sp-045/post-verification-2026-12-09/historical-sp-045-file-manifest.json"
+  "historicalManifest": "evidence/sp-045/post-verification-2026-12-09/historical-sp-045-file-manifest.json",
+  "assessmentDate": "2026-12-11",
+  "currentLivePostSession": {
+    "status": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
+    "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+    "evidence": "docs/evidence/sp-045/live-2026-12-11/results.json",
+    "approvedGet": 4,
+    "sentGet": 4,
+    "remainingGet": 0,
+    "cloneOnly": true,
+    "localPostId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+    "T1": {
+      "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+      "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+      "attemptId": "35c6738f-ba6d-4c29-8ccb-c676bd766a82",
+      "collectionStartedAt": 1796922644661,
+      "observedAt": 1796922646307,
+      "observedAtLocal": "2026-12-11T00:10:46.307+07:00",
+      "value": 0,
+      "source": "API_THAT",
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "status": "SUCCESS"
+    },
+    "T2": {
+      "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+      "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+      "attemptId": "43466e99-dc8c-4ef0-b34e-90d06b1985d9",
+      "collectionStartedAt": 1796922658752,
+      "observedAt": 1796922661128,
+      "observedAtLocal": "2026-12-11T00:11:01.128+07:00",
+      "value": 0,
+      "source": "API_THAT",
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "status": "SUCCESS"
+    },
+    "readback": "PASS_EXACT_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_NEW_PIDS",
+    "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+    "ticketComplete": false,
+    "integrityEvidence": "docs/evidence/sp-045/live-2026-12-11/source-apk-integrity.json"
+  },
+  "provenanceNote": "currentLivePostSession is the 11/12 live run on source3117e35. Existing offline file lists, APK artifacts, source manifests, historical preflights and follower records retain their original source/date; they are not new test runs."
 }

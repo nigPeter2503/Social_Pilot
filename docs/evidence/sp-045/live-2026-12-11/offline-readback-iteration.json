@@ -1,0 +1,18 @@
+{
+  "initialT1": "PASS_NEW_PID_2825",
+  "initialT2": {
+    "instrumentation": "INSTRUMENTATION_RESULT: shortMsg=Process crashed.",
+    "staleReportLabel": "LIVE_20261211_T1",
+    "accepted": false
+  },
+  "events": [
+    "am_kill: PID2825 stop com.socialpilot.app.manualqa due to finished inst",
+    "am_proc_died: PID3505 com.socialpilot.app.manualqa"
+  ],
+  "cause": "NOT_ESTABLISHED",
+  "rerunT2": {
+    "pid": 4318,
+    "status": "PASS_CORRECT_T2_LABEL_AFTER_EXPLICIT_FORCE_STOP",
+    "metaGet": 0
+  }
+}

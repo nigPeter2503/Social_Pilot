@@ -1,3 +1,14 @@
+# Current live continuation · 11/12/2026
+
+- [x] Exact remote/source/APK/signature/current grant/v7/14 roots/publish0 preflight and fresh closed/open probe.
+- [x] User-approved 4/4 GET: owner → verify → two real reach collections 0→0 on same SP045_Live. No follower GET.
+- [x] Offline/reboot exact Room readback; gate/clone stopped; clone-only data retained.
+- [ ] Publication head CI/readback and remaining Channel/OAuth consumer review + 2 human approvals; integrated app acceptance and normal merge/tracker remain open.
+
+[Results and Issue #47 criteria](docs/sp-045-live-2026-12-11.md). Source `3117e35cc1dd02ce9f66855da32f3e683dcbff24`; no code edit. Media remains UNVERIFIED_CALLER_INPUT. Prior checklists below are historical.
+
+---
+
 **Source committed:** 51dc09ff48d1691fe2b2fb7ba1b211a046f3df9a. Prompt synchronized with actual implementation, test evidence and required follow-up checks. Capture-time overlay/results below remain historical.
 
 # Current continuation after Đạt review · 08/12/2026

@@ -1,7 +1,7 @@
 {
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị (TV4)",
-  "assessmentDate": "2026-12-10",
+  "assessmentDate": "2026-12-11",
   "sourceCommit": "8086308e0bb2525298d5df681ed4fc20c3654d06",
   "changeBase": "1a0001c944c684580587b0a49f3bd66babf09c16",
   "sourceOverlaySha256": null,
@@ -38,7 +38,13 @@
       "finalPreflightApkFocusedInvocations": 5,
       "provider": "FAKE/MO_PHONG including API_THAT namespace",
       "metaRequests": 0,
-      "evidence": "docs/evidence/sp-045/continuation-2026-12-10/owner-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/focused-clean-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/comment-api37.txt"
+      "evidence": "docs/evidence/sp-045/continuation-2026-12-10/owner-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/focused-clean-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/comment-api37.txt",
+      "currentLiveSession": {
+        "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+        "provider": "META_REAL",
+        "metaRequests": 4,
+        "evidence": "docs/evidence/sp-045/live-2026-12-11/results.json"
+      }
     }
   },
   "postBinding": {
@@ -46,7 +52,7 @@
     "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
     "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
     "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
-    "live": "NOT_RUN_OWNER_ROOT_EPHEMERAL_BUDGET_ZERO",
+    "live": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
     "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING",
     "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
     "harness": "IG_REACH_EXACT_HTTPS_GET_ALLOWLIST_POSITIVE_BUDGET_ONLY"
@@ -62,9 +68,9 @@
     "production401": "PASS_API37_DIAGNOSTIC_BEFORE_RECONNECT_LAST_GOOD_RETAINED",
     "cancelAtExactCommitBoundary": "PASS_API37_ROOM_TRANSACTION_BARRIER_ONE_COMMIT_ONE_CALLBACK",
     "sameLabelFollowerHarnessConcurrentBeforeFirstCommit": "PASS_API37_OLD_RACE_REPRODUCED_NEW_WRITER_ATOMIC_REPLAY",
-    "constrainedPostHarness": "COMPILED_OFFLINE_BUDGET_ALLOWLIST_REDIRECT_RETRY_AND_JOB_IDENTITY_TESTED; LIVE_NOT_RUN",
+    "constrainedPostHarness": "PASS_CURRENT_SOURCE_4_AUTHORIZED_GET",
     "mediaDiscovery": "NOT_RUN_NO_INDEPENDENT_PROVIDER_READBACK; caller input explicitly UNVERIFIED",
-    "postLive": "NOT_RUN_OWNER_ROOT_EPHEMERAL_BUDGET_ZERO",
+    "postLive": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
     "realProviderFaultInjection": "NOT_RUN",
     "fullUiInstrumentation": "NOT_RUN",
     "productionV8Consumer": "NOT_RUN_WAIT_MAIN_V7_SHA",
@@ -88,14 +94,15 @@
     "proxyAndCloneStopped": true,
     "scope": "HISTORICAL_AUTHORIZED_CLONE_CAPTURE_2026_12_08_NOT_RERUN_ON_NEW_SOURCE"
   },
-  "metaRequestsThisContinuation": 0,
+  "metaRequestsThisContinuation": 4,
   "postLivePreflight": {
     "status": "STOP_TARGET_ABSENT",
     "approvedMaximumGet": 3,
     "sentGet": 0,
     "candidatePostId": "18111630677338097",
     "evidence": "docs/evidence/sp-045/post-live-preflight-2026-12-09/preflight.json",
-    "approvalTransferableToAnotherPost": false
+    "approvalTransferableToAnotherPost": false,
+    "historicalCapture": true
   },
   "postLocalInventory": {
     "status": "NO_CURRENT_INSTALL_INSTAGRAM_POST_TARGET",
@@ -103,7 +110,8 @@
     "currentInstagramPostCount": 0,
     "allLocalPostCount": 1,
     "sp045MetaGetRequests": 0,
-    "evidence": "docs/evidence/sp-045/post-local-inventory-2026-12-09/inventory.json"
+    "evidence": "docs/evidence/sp-045/post-local-inventory-2026-12-09/inventory.json",
+    "historicalCapture": true
   },
   "remainingAuthorizedMetaRequests": 0,
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
@@ -114,9 +122,9 @@
     "status": "PASS_API37_FAKE_3_OF_3",
     "completeGrantAndRootWrite": "SAME_ROOM_TRANSACTION",
     "wrongOwnerAndRotatedGrant": "ZERO_POST_ROWS",
-    "liveOwnerGet": "HISTORICAL_1_OF_1_ON_STOPPED_CLONE_ONLY",
+    "liveOwnerGet": "PASS_1_OF_1_SP045_LIVE_20261211",
     "integratedAppRoot": "ABSENT",
-    "postLiveVerifyT1T2": "NOT_RUN_BUDGET_ZERO"
+    "postLiveVerifyT1T2": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE"
   },
   "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
   "priorVerification": "docs/evidence/sp-045/post-verification-2026-12-09/results.json",
@@ -136,6 +144,70 @@
     "sentMetaGet": 0,
     "livePostPhases": "NOT_RUN",
     "harnessFileSha256": "A7AE4CD674DB517866B69F24E8BD4C5C05A86D0EF320CEB2D30A4EE6C257C69C",
-    "evidence": "docs/evidence/sp-045/continuation-2026-12-10/live-clone-preflight.json"
-  }
+    "evidence": "docs/evidence/sp-045/continuation-2026-12-10/live-clone-preflight.json",
+    "historicalCapture": true
+  },
+  "currentLivePostSession": {
+    "status": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
+    "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+    "evidence": "docs/evidence/sp-045/live-2026-12-11/results.json",
+    "approvedGet": 4,
+    "sentGet": 4,
+    "remainingGet": 0,
+    "cloneOnly": true,
+    "localPostId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+    "T1": {
+      "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+      "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+      "attemptId": "35c6738f-ba6d-4c29-8ccb-c676bd766a82",
+      "collectionStartedAt": 1796922644661,
+      "observedAt": 1796922646307,
+      "observedAtLocal": "2026-12-11T00:10:46.307+07:00",
+      "value": 0,
+      "source": "API_THAT",
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "status": "SUCCESS"
+    },
+    "T2": {
+      "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+      "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+      "attemptId": "43466e99-dc8c-4ef0-b34e-90d06b1985d9",
+      "collectionStartedAt": 1796922658752,
+      "observedAt": 1796922661128,
+      "observedAtLocal": "2026-12-11T00:11:01.128+07:00",
+      "value": 0,
+      "source": "API_THAT",
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "status": "SUCCESS"
+    },
+    "readback": "PASS_EXACT_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_NEW_PIDS",
+    "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+    "ticketComplete": false,
+    "integrityEvidence": "docs/evidence/sp-045/live-2026-12-11/source-apk-integrity.json"
+  },
+  "provenanceNote": "currentLivePostSession is the 11/12 live run on source3117e35. Existing offline file lists, APK artifacts, source manifests, historical preflights and follower records retain their original source/date; they are not new test runs."
 }

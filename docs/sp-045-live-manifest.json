@@ -1,17 +1,17 @@
 {
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị",
-  "assessmentDate": "2026-12-10",
+  "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "status": "SP045_OWNER_IMPORT_OFFLINE_PASS_LIVE_POST_NOT_RUN",
+  "status": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
   "codeRevision": "8086308e0bb2525298d5df681ed4fc20c3654d06",
   "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "apiEvidenceRevision": "076a16f706350ea03e9b0a220d0380f521fe172c",
   "appDatabaseVersion": 7,
-  "platform": null,
-  "channelId": null,
-  "connectionRevision": null,
-  "publishedPostLocalId": null,
+  "platform": "INSTAGRAM",
+  "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+  "connectionRevision": 1,
+  "publishedPostLocalId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
   "grantEvidenceRef": "docs/evidence/sp-045/recheck-2026-12-08/live/FACEBOOK-verify-VERIFY.json; docs/evidence/sp-045/recheck-2026-12-08/live/INSTAGRAM-verify-VERIFY.json",
   "metrics": [
     {
@@ -31,10 +31,56 @@
       "providerMetric": "reach",
       "window": "LIFETIME",
       "operation": "READ_POST_METRICS",
-      "status": "NOT_RUN",
-      "T1": null,
-      "T2": null,
-      "reason": "Exact-target producer tested FAKE; later exact-post approval stopped at local preflight because the candidate post is absent. Live T1/T2 NOT_RUN; 0 new Meta GET."
+      "status": "PASS_REAL_CONTINUOUS_CLONE",
+      "T1": {
+        "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+        "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+        "attemptId": "35c6738f-ba6d-4c29-8ccb-c676bd766a82",
+        "collectionStartedAt": 1796922644661,
+        "observedAt": 1796922646307,
+        "observedAtLocal": "2026-12-11T00:10:46.307+07:00",
+        "value": 0,
+        "source": "API_THAT",
+        "definition": {
+          "aggregation": "DISTINCT_TOTAL",
+          "componentDefinitionIds": [],
+          "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+          "entityType": "POST",
+          "measurementKind": "CUMULATIVE",
+          "measurementWindow": "LIFETIME",
+          "metricKey": "REACH_COUNT",
+          "permitsNegative": false,
+          "providerFilter": "period=lifetime",
+          "providerMetricName": "reach",
+          "unit": "COUNT"
+        },
+        "status": "SUCCESS"
+      },
+      "T2": {
+        "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+        "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+        "attemptId": "43466e99-dc8c-4ef0-b34e-90d06b1985d9",
+        "collectionStartedAt": 1796922658752,
+        "observedAt": 1796922661128,
+        "observedAtLocal": "2026-12-11T00:11:01.128+07:00",
+        "value": 0,
+        "source": "API_THAT",
+        "definition": {
+          "aggregation": "DISTINCT_TOTAL",
+          "componentDefinitionIds": [],
+          "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+          "entityType": "POST",
+          "measurementKind": "CUMULATIVE",
+          "measurementWindow": "LIFETIME",
+          "metricKey": "REACH_COUNT",
+          "permitsNegative": false,
+          "providerFilter": "period=lifetime",
+          "providerMetricName": "reach",
+          "unit": "COUNT"
+        },
+        "status": "SUCCESS"
+      },
+      "reason": "Two authorized real collections; exact offline/restart Room readback; clone only"
     },
     {
       "metric": "IMPRESSION_COUNT",
@@ -51,22 +97,26 @@
     "523114fa-e073-4f7b-9302-ad53361505d8",
     "0198a0d3-e7e1-4fb5-a99e-ec0e9fb93a34",
     "dbf51d7c-3830-4541-9ea2-1636a1dc0650",
-    "b83cf6fd-a3d4-4be4-acea-2b907c828c6f"
+    "b83cf6fd-a3d4-4be4-acea-2b907c828c6f",
+    "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+    "b3e5aa30-0bb9-483a-8c5d-f5f67037691d"
   ],
   "collectionIds": [
     "d9aab481-47b9-4697-99c2-8ad30cbaf74b",
     "c41a691f-1453-4ba5-807a-ae6f3d4fd2e8",
     "20adc456-4ddf-412e-b55d-b5358cf371ba",
-    "3e628c94-2f3d-4238-8b85-c85d482179e2"
+    "3e628c94-2f3d-4238-8b85-c85d482179e2",
+    "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+    "e64bdef6-ff0f-4592-952f-4294d8fcad19"
   ],
-  "readbackAt": "2026-12-08T14:19:24.427Z",
+  "readbackAt": "2026-12-10T17:13:46.967Z",
   "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
-  "actual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
+  "actual": "Current IG reach 0→0 over 14821ms, exact offline/reboot Room readback; historical follower comparison remains in followerLive/compared.",
   "blockerOwners": [
-    "Nghị: independent media readback and POST live T1/T2 require a new explicit budget",
-    "Reviewers: shared capability JSON format and source; main v7 SHA gates SP-046 production7->8"
+    "Reviewers: Channel/OAuth envelope consumer review and 2 approvals",
+    "Owner: independent media classification, real failure evidence, API23/36/full UI and integrated acceptance remain open"
   ],
-  "evidence": "sp-045-remaining-offline-2026-12-09.md",
+  "evidence": "sp-045-live-2026-12-11.md",
   "platformsInScope": [
     "FACEBOOK_PAGE",
     "INSTAGRAM_PROFESSIONAL"
@@ -120,7 +170,7 @@
     "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
     "status": "HISTORICAL_MAPPING_NOT_REVALIDATED_THIS_RUN"
   },
-  "validationBasis": "API37 offline fake 79 cases, manualqa clone migration/reopen/proxy 5 cases on source8086308; six follower GET remain historical source076a16f; POST live NOT_RUN, budget zero.",
+  "validationBasis": "Current real IG reach uses source3117e35, 4 authorized GET; prior offline and follower evidence remains source-specific historical.",
   "sourceOverlaySha256": "703a386ea8b22c32128d328fc39eedc6dda0818b7bef0cfc4f6bd0815c38ce22",
   "captureParentHead": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
   "sourceState": "SOURCE_COMMITTED",
@@ -234,19 +284,20 @@
     "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
     "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
     "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
-    "live": "NOT_RUN_OWNER_ROOT_EPHEMERAL_BUDGET_ZERO",
+    "live": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
     "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING",
     "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
     "harness": "IG_REACH_EXACT_HTTPS_GET_ALLOWLIST_POSITIVE_BUDGET_ONLY"
   },
-  "metaRequestsThisContinuation": 0,
+  "metaRequestsThisContinuation": 4,
   "postLivePreflight": {
     "status": "STOP_TARGET_ABSENT",
     "approvedMaximumGet": 3,
     "sentGet": 0,
     "candidatePostId": "18111630677338097",
     "evidence": "docs/evidence/sp-045/post-live-preflight-2026-12-09/preflight.json",
-    "approvalTransferableToAnotherPost": false
+    "approvalTransferableToAnotherPost": false,
+    "historicalCapture": true
   },
   "postLocalInventory": {
     "status": "NO_CURRENT_INSTALL_INSTAGRAM_POST_TARGET",
@@ -254,9 +305,10 @@
     "currentInstagramPostCount": 0,
     "allLocalPostCount": 1,
     "sp045MetaGetRequests": 0,
-    "evidence": "docs/evidence/sp-045/post-local-inventory-2026-12-09/inventory.json"
+    "evidence": "docs/evidence/sp-045/post-local-inventory-2026-12-09/inventory.json",
+    "historicalCapture": true
   },
-  "apiEvidenceScope": "HISTORICAL_LIVE_FOLLOWER_SOURCE076a16f_ONLY",
+  "apiEvidenceScope": "CURRENT_IG_REACH_SOURCE3117e35_AND_HISTORICAL_FOLLOWER_SOURCE076a16f",
   "publicationReceipt": "D:/CNTT/mobile/SP045-SP046-PUBLICATION-2026-12-09.json",
   "manualqaPreflight": "API37 clone v6→v7/readback/proxy gate PASS; 0 Meta GET; clone removed; new live approval required",
   "manualqaPreflightEvidence": "docs/evidence/sp-045/continuation-2026-12-10/manualqa-preflight.json",
@@ -270,6 +322,72 @@
     "proxyGate": "CLOSED_AFTER_ONE_PROBE_CONNECT_403; 9 BACKGROUND_DENIED",
     "approvedGet": 0,
     "sentGet": 0,
-    "evidence": "docs/evidence/sp-045/continuation-2026-12-10/live-clone-preflight.json"
-  }
+    "evidence": "docs/evidence/sp-045/continuation-2026-12-10/live-clone-preflight.json",
+    "historicalCapture": true
+  },
+  "currentLivePostSession": {
+    "status": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
+    "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+    "evidence": "docs/evidence/sp-045/live-2026-12-11/results.json",
+    "approvedGet": 4,
+    "sentGet": 4,
+    "remainingGet": 0,
+    "cloneOnly": true,
+    "localPostId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+    "T1": {
+      "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+      "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+      "attemptId": "35c6738f-ba6d-4c29-8ccb-c676bd766a82",
+      "collectionStartedAt": 1796922644661,
+      "observedAt": 1796922646307,
+      "observedAtLocal": "2026-12-11T00:10:46.307+07:00",
+      "value": 0,
+      "source": "API_THAT",
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "status": "SUCCESS"
+    },
+    "T2": {
+      "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+      "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+      "attemptId": "43466e99-dc8c-4ef0-b34e-90d06b1985d9",
+      "collectionStartedAt": 1796922658752,
+      "observedAt": 1796922661128,
+      "observedAtLocal": "2026-12-11T00:11:01.128+07:00",
+      "value": 0,
+      "source": "API_THAT",
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "status": "SUCCESS"
+    },
+    "readback": "PASS_EXACT_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_NEW_PIDS",
+    "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+    "ticketComplete": false,
+    "integrityEvidence": "docs/evidence/sp-045/live-2026-12-11/source-apk-integrity.json"
+  },
+  "provenanceNote": "currentLivePostSession is the 11/12 live run on source3117e35. Existing offline file lists, APK artifacts, source manifests, historical preflights and follower records retain their original source/date; they are not new test runs.",
+  "historicalFollowerReadbackAt": "2026-12-08T14:19:24.427Z",
+  "currentGrantEvidenceRef": "docs/evidence/sp-045/live-2026-12-11/preflight.json; docs/evidence/sp-045/live-2026-12-11/journal-restart-readback.json"
 }
