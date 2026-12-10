@@ -1,0 +1,19 @@
+INSTRUMENTATION_STATUS: id=ActivityManagerService
+
+INSTRUMENTATION_STATUS: Error=Unable to find instrumentation info for: ComponentInfo{com.socialpilot.app.sp045review.test/com.socialpilot.app.core.MetricLiveRunner}
+
+INSTRUMENTATION_STATUS_CODE: -1
+
+android.util.AndroidException: INSTRUMENTATION_FAILED: com.socialpilot.app.sp045review.test/com.socialpilot.app.core.MetricLiveRunner
+
+	at com.android.commands.am.Am.runInstrument(Am.java:1093)
+
+	at com.android.commands.am.Am.onRun(Am.java:371)
+
+	at com.android.internal.os.BaseCommand.run(BaseCommand.java:47)
+
+	at com.android.commands.am.Am.main(Am.java:100)
+
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:251)

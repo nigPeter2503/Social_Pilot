@@ -1,5 +1,7 @@
 # SP-045 · Đối chiếu SP-066 và gate snapshot production
 
+**Trạng thái hiện hành 30/11/2026:** xem [evidence tiếp nối](sp-045-production-continuation-2026-11-30.md). Main `81b46d0` đã có Channel/SP-024/SP-066 và AppDatabase v4. Có Room candidate/binding follower mới ở `23cf3c6`, chưa có slot Snapshot/đăng ký production; T1/T2 vẫn NOT_RUN. Các kết quả và blocker theo SHA/ngày bên dưới là lịch sử, không dùng thay trạng thái hiện hành.
+
 Owner Tô Lãng Nghị · 23/11/2026, Asia/Saigon · giờ công thực tế: —.
 **Đã kiểm phần độc lập; chưa có snapshot T1/T2 production.**
 

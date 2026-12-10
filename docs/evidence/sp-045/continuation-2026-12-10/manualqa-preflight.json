@@ -1,0 +1,82 @@
+{
+  "scope": "SP-045 zero-Meta-GET clone preflight",
+  "date": "2026-12-10",
+  "package": "com.socialpilot.app.manualqa",
+  "clone": "SP045_ManualQA on D, source userdata copy SHA256 D38F10A6082D61C4ABBB2E415071CED4E221DEEB25CA5FE3F007695874E970F5",
+  "appApkSha256": "EB3DFD4106F9B8E84D66C32D0205EAA4210B19E0E5EC0265C0B47068D937C55E",
+  "testApkSha256": "C2D07386044664F356F837292622732C078B254095430B34466C07486541DCEF",
+  "runner": "MetricLiveRunner.IsolatedApplication + in-memory WorkManager",
+  "databaseVersionBefore": 6,
+  "databaseVersionAfter": 7,
+  "channels": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "platform": "FACEBOOK",
+      "revision": 1,
+      "connectionStatus": "CONNECTED",
+      "apiVersion": "v27.0",
+      "credentialStatus": "SUCCESS",
+      "connected": true,
+      "expiresAtMillis": 1804000072000
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "platform": "INSTAGRAM",
+      "revision": 1,
+      "connectionStatus": "CONNECTED",
+      "apiVersion": "v27.0",
+      "credentialStatus": "SUCCESS",
+      "connected": true,
+      "expiresAtMillis": 1804000084000
+    }
+  ],
+  "pendingPublishJobsBefore": 0,
+  "rootCountsBefore": {
+    "drafts": 0,
+    "channels": 2,
+    "channel_secret_cleanup": 0,
+    "briefs": 1,
+    "brief_sources": 0,
+    "brief_targets": 2,
+    "content_versions": 4,
+    "version_approvals": 2,
+    "published_posts": 1,
+    "comments": 0,
+    "comment_queries": 0,
+    "comment_membership": 0,
+    "publish_jobs": 1,
+    "publish_request_keys": 1
+  },
+  "rootCountsAfter": {
+    "drafts": 0,
+    "channels": 2,
+    "channel_secret_cleanup": 0,
+    "briefs": 1,
+    "brief_sources": 0,
+    "brief_targets": 2,
+    "content_versions": 4,
+    "version_approvals": 2,
+    "published_posts": 1,
+    "comments": 0,
+    "comment_queries": 0,
+    "comment_membership": 0,
+    "publish_jobs": 1,
+    "publish_request_keys": 1
+  },
+  "publishedPostsByChannel": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "posts": 1
+    }
+  ],
+  "instagramPublishedPostRows": 0,
+  "sentRequests": 0,
+  "inventoryAndPrepareTests": "2/2 PASS",
+  "rootCountEquality": "PASS 14/14",
+  "originalUserdataSize": 9702211584,
+  "originalUserdataMtimeUtc": "2026-12-09T10:44:22.921436Z",
+  "postVerifyT1T2": "NOT_RUN",
+  "postMigrationReopen": "PASS 1/1; production v7 builder reopened twice; 0 snapshots/attempts for both channels; 0 sent requests",
+  "cloneRemoved": true,
+  "sourceCommit": "8086308e0bb2525298d5df681ed4fc20c3654d06"
+}

@@ -1,0 +1,10 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-02 22:05:41.921
+  package: com.socialpilot.app.manualqa
+    Historical Process Exit for uid=10243
+        ApplicationExitInfo #0:
+          timestamp=2026-12-08 20:15:27.358 pid=3380 realUid=10243 packageUid=10243 definingUid=10243 user=0 startSeq=47
+          process=com.socialpilot.app.manualqa reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=138MB state=empty trace=null
+          description=null
+          anrInfo=null

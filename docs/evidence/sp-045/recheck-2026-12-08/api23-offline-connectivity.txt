@@ -1,0 +1,55 @@
+NetworkFactories for: Telephony WIFI WIFI_UT
+
+
+
+Active default network: none
+
+
+
+Current Networks:
+
+
+
+Network Requests:
+
+  Listen from uid/pid:10014/1688 for NetworkRequest [ id=3, legacyType=-1, [] ]
+
+  Request from uid/pid:1000/1571 for NetworkRequest [ id=1, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+
+
+
+mLegacyTypeTracker:
+
+  Supported types: 0 1 2 3 5 10 11 12 13 14 15 17
+
+  Current state:
+
+
+
+mNetTransitionWakeLock: currently held, last requested for NetworkAgentInfo [MOBILE (LTE) - 100]
+
+
+
+Tethering:
+
+  mUpstreamIfaceTypes: MOBILE WIFI MOBILE_HIPRI BLUETOOTH ETHERNET
+
+  Tether state:
+
+
+
+mValidationLogs (most recent first):
+
+100
+
+  12-08 21:40:44.366 - Checking http://connectivitycheck.gstatic.com/generate_204 on epc.tmobile.com, connectivitycheck.gstatic.com=142.251.150.120,2001:4860:4826:7800::
+
+  12-08 21:40:44.430 - isCaptivePortal: ret=204 headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 08 Dec 2026 14:40:44 GMT], X-Android-Received-Millis=[1796740844427], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796740844402]}
+
+
+
+mNetworkRequestInfoLogs (most recent first):
+
+  12-08 21:40:37.618 - REGISTER Listen from uid/pid:10014/1688 for NetworkRequest [ id=3, legacyType=-1, [] ]
+
+  12-08 21:40:34.960 - REGISTER Request from uid/pid:1000/1571 for NetworkRequest [ id=1, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]

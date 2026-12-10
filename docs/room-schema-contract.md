@@ -1,5 +1,15 @@
 # SP-012 — Hợp đồng dữ liệu Room
 
+
+## Đối chiếu SP-045 ngày07/12/2026
+
+Main đã fetch b5dc95fee71c52e07222c64a8a8c05cc401e19b1 có production v6, chain1→2→3→4→5→6,
+exports 1–6;5→6 thuộc SP-026/#126. Snapshot candidate 7 giữ toàn14 roots v6 và đề xuất6→7 trong androidTest.
+Đây **không phải ACK cấp slot**, combined Snapshot/projection chưa kiểm. Đạt cần pin base/owner/source-target/
+tables/order và combined hay sequential trước đổi AppDatabase production.
+[Proposal07/12](sp-045-sp-046-integration-proposal-2026-12-07.md),
+[Thiện xác nhận root v6](https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7474215326).
+
 Issue [#14](https://github.com/nigPeter2503/Social_Pilot/issues/14) · INFRA, F9.B2 · Điều phối Nguyễn Đức Đạt (TV2).
 
 Hợp đồng này mô tả mô hình logic và kế hoạch migration để module owner triển khai trong PR riêng. Tên bảng/cột hiện hữu được giữ theo schema v1. Tên các thực thể còn lại trong tài liệu là tên logic.
@@ -95,12 +105,12 @@ Các điều kiện chờ slot trước đó đã được giải quyết. PR #8
 | 4→5 | Nghị/SP-041, #87 | Tạo published_posts trước comments, comment_queries, comment_membership; không thêm Snapshot/MetricSample hoặc publish queue |
 | 5→6 | Minh/SP-026, #126 | Thêm `publish_jobs` và `publish_request_keys`. Giữ bảng bài đăng, comment và editor, cùng toàn bộ đường nâng cấp từ v1. |
 
-`AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ bốn migration.
+`AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ năm migration 1→2→3→4→5→6.
 `PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
 Comment/query FK đến local post; membership FK query với cascade. Scope platform/channel/revision/post được writer kiểm trong cùng transaction với page/membership/checkpoint/attempt.
 Luồng nhập bài có sẵn không cần PublishJob. CommentRoomStore dùng chính AppDatabase; candidate chỉ còn là fixture độc lập. PrototypeDatabase và LedgerDatabase có chuỗi version riêng. Bốn bảng mới rỗng sau upgrade, dữ liệu cũ được giữ.
 Sau reconnect hoặc đổi grant, nhập lại cùng bài bằng ownership GET mới rồi gọi `revalidateOwnership` trong transaction. Chỉ cùng owner và revision hiện hành lớn hơn được gắn lại root, giữ local ID và metadata. `upsert`/lookup không tự promote revision. Query/comment/attempt giữ revision riêng; cleanup r không được xóa dữ liệu r+1. [Handoff và regression reconnect](handoffs/sp-041-published-post-input.md#reconnect-cùng-bài--01122026).
-Schema exports v1–v4 giữ nguyên; Room processor tạo `5.json`.
+Schema exports v1–v5 giữ nguyên; Room processor tạo `6.json` cho SP-026.
 [Ma trận production API 23/36 và gate live](sp-041-production-v5-verification-2026-11-30.md).
 
 Mỗi lượt schema có một owner sửa khai báo database, version và chuỗi migration chung. Chủ module đưa entity/DAO, migration, schema export và kiểm thử vào cùng PR. Đạt đối chiếu các đường từ mọi version được hỗ trợ, thứ tự merge và schema mới trên fresh install. Migration cần backfill, đổi ràng buộc hay chuyển ownership dùng migration tường minh. Cấm destructive fallback và xóa database để vượt qua kiểm thử.

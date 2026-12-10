@@ -1,0 +1,296 @@
+[
+  {
+    "id": 6134477672,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbaSzaA",
+    "user": {
+      "login": "bob35306",
+      "id": 176480359,
+      "node_id": "U_kgDOCoTgZw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/176480359?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bob35306",
+      "html_url": "https://github.com/bob35306",
+      "followers_url": "https://api.github.com/users/bob35306/followers",
+      "following_url": "https://api.github.com/users/bob35306/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bob35306/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bob35306/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bob35306/subscriptions",
+      "organizations_url": "https://api.github.com/users/bob35306/orgs",
+      "repos_url": "https://api.github.com/users/bob35306/repos",
+      "events_url": "https://api.github.com/users/bob35306/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bob35306/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Mình đề xuất **`REQUEST CHANGES`** cho head `200e95a` của `feat/sp-026-publish-queue`.\n\n1. **[CHẶN][P2] Một lần từ chối trước khi gửi khóa vĩnh viễn bản đã duyệt.** Khi bốn lượt GET kiểm tra Page đều lỗi mạng, Worker đánh dấu `REJECTED/NETWORK_ERROR` dù chưa claim dispatch và chưa POST. Sau khi mạng phục hồi, editor vẫn khóa nút Đăng; kể cả gọi admission bằng request ID mới, DAO luôn trả job `REJECTED` cũ và `claimForDispatch` trả `null`. Cấp lại quyền/kết nối lại cũng trả job thuộc revision cũ, bị editor từ chối. Fixture Room tái hiện cả retry cùng revision và sau đổi revision trên API 23/36; đường Worker và điều kiện khóa nút được đối chiếu source. Cần cho phép người dùng thử lại rõ ràng khi đã chắc chắn chưa tạo bài, kiểm lại approval/quyền/revision và xử lý khóa phiên bản cho trường hợp này; vẫn giữ chống gửi lại với `UNKNOWN`, `PUBLISHED_URL_PENDING` và `SUCCESS`. Ca kiểm lại: sau lỗi GET trước dispatch rồi phục hồi mạng, cùng phiên bản đã duyệt có thể được người dùng xếp lại và chỉ tạo một POST. [Worker](https://github.com/nigPeter2503/Social_Pilot/blob/200e95a2e3f49ba0cb26e763dce375616354f493/android/app/src/main/java/com/socialpilot/app/core/PublishJobWorker.java#L89-L105) · [Admission](https://github.com/nigPeter2503/Social_Pilot/blob/200e95a2e3f49ba0cb26e763dce375616354f493/android/app/src/main/java/com/socialpilot/app/data/local/PublishJobDao.java#L180-L195) · [Editor](https://github.com/nigPeter2503/Social_Pilot/blob/200e95a2e3f49ba0cb26e763dce375616354f493/android/app/src/main/java/com/socialpilot/app/ui/EditorPreviewActivity.java#L224-L230) · [Đối chiếu revision](https://github.com/nigPeter2503/Social_Pilot/blob/200e95a2e3f49ba0cb26e763dce375616354f493/android/app/src/main/java/com/socialpilot/app/ui/EditorPreviewActivity.java#L290-L297) · [Hợp đồng dedupe](https://github.com/nigPeter2503/Social_Pilot/blob/200e95a2e3f49ba0cb26e763dce375616354f493/docs/social-contract.md#L163-L170)\n\n**Kiểm chứng độc lập.** `assembleDebug`, `testDebugUnitTest` (**735/735**), `lintDebug` (0 lỗi, 9 cảnh báo), `assembleDebugAndroidTest` offline đạt với JDK 21. APK QA có applicationId riêng: API 36 đạt **14/14** ca (11 ca có sẵn và 3 probe); API 23 đạt **12/12** ca migration/queue/probe. Các probe bổ sung xác nhận hành vi lỗi nêu trên và việc kết quả hoàn tất ngược thứ tự không ghi chéo job, không xóa post ID đã biết. Test probe đạt vì assertions ghi nhận hành vi hiện tại, không có nghĩa lỗi retry đã được sửa.\n\n**Phạm vi.** Review correctness so với merge-base `8f1438f` của `origin/main` (`7702fe8`) và head trên; lần theo editor → admission → WorkManager → adapter → PublishedPost. Đã phân biệt adapter #125 (`18f6326`) và phần SP-026. Migration chỉ thêm hai bảng; 12 bảng v5 giữ nguyên trong schema v6. Các ca nâng cấp v1–v5 → v6, rollback ghi PublishedPost/job và wiring comment production đạt trong phạm vi đã chạy. Không có finding được chứng minh thêm ở phần migration và tương quan kết quả đã kiểm.\n\n**Điều kiện còn mở theo PR body.** Merge #125 trước, đồng bộ main vào #126 rồi kiểm lại diff và chạy regression. Chưa kiểm đăng thật, chưa chạy trọn bộ editor mở rộng, chưa xác minh đối soát provider hoặc cleanup SP-024; Instagram từ editor còn cần URL HTTPS của đúng JPEG đã duyệt. Các mục đã công bố này không được tính thành finding mới trong review này.\n\nKhông sửa source được Git theo dõi, không commit/push hoặc gửi review lên GitHub. Chi tiết fixture và log: [bằng chứng review](.reviews/sp026-review-evidence.md).\n",
+    "state": "CHANGES_REQUESTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6134477672",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6134477672"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-01T15:33:26Z",
+    "commit_id": "200e95a2e3f49ba0cb26e763dce375616354f493"
+  },
+  {
+    "id": 6134688292,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbafqJA",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Tôi đã review luồng editor → DAO → WorkManager trên 200e95a. Claim dispatch bền, guard current/approval và giữ UNKNOWN khi mất kết quả là đúng hướng. Tôi có một P2 về khả năng thử lại trước POST cần sửa, ghi tại inline. CI 4/4 xanh; lượt này tôi đối chiếu code và các ca Room đã có, chưa tự chạy instrumentation hay đăng thật. Phần migration cần Đạt/Nghị xác nhận theo lượt schema và thứ tự #125 trước #126. Không chặn vì các ca API thật đã được ghi rõ còn mở trong PR.",
+    "state": "CHANGES_REQUESTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6134688292",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6134688292"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-01T15:45:05Z",
+    "commit_id": "200e95a2e3f49ba0cb26e763dce375616354f493"
+  },
+  {
+    "id": 6135187327,
+    "node_id": "PRR_kwDOVe8iEM8AAAABba-Hfw",
+    "user": {
+      "login": "bob35306",
+      "id": 176480359,
+      "node_id": "U_kgDOCoTgZw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/176480359?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bob35306",
+      "html_url": "https://github.com/bob35306",
+      "followers_url": "https://api.github.com/users/bob35306/followers",
+      "following_url": "https://api.github.com/users/bob35306/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bob35306/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bob35306/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bob35306/subscriptions",
+      "organizations_url": "https://api.github.com/users/bob35306/orgs",
+      "repos_url": "https://api.github.com/users/bob35306/repos",
+      "events_url": "https://api.github.com/users/bob35306/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bob35306/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "**APPROVE cho head `2be8470`.** Đã đối chiếu [P2 mới nhất của Thiện](https://github.com/nigPeter2503/Social_Pilot/pull/126#discussion_r4756740501): lỗi khóa vĩnh viễn bản đã duyệt sau rejection trước POST đã được sửa. Không còn blocker được chứng minh trong phạm vi review migration Room 5→6 và editor → WorkManager cho ảnh Facebook đã duyệt.\n\nRetry cần xác nhận rõ ràng, kiểm lại current/approval/revision, thay bằng job ID mới trong transaction và giữ request key idempotent. Worker vẫn kiểm quyền trước gửi. Job đã có dấu dispatch, UNKNOWN hoặc đã biết kết quả đăng tiếp tục bị chặn gửi lại.\n\n**Kiểm chứng độc lập:** bốn lệnh Android offline đạt, 735/735 JVM; bộ queue/editor/probe đạt 11/11 ca API 36 và 9/9 ca API 23. Kiểm bổ sung đúng yêu cầu Thiện bằng Worker, adapter và Room production với Graph bị chặn hoàn toàn bằng interceptor giả: 3/3 ca trên mỗi API 23/36. Thiếu quyền → cấp quyền/reconnect → cùng version đã duyệt tạo đúng 1 POST, ghi SUCCESS cùng PublishedPost; lỗi GET trước dispatch → retry tường minh tạo đúng 1 POST; UNKNOWN và SUCCESS không tạo POST mới. Các probe trước đó cũng kiểm retry đồng thời chỉ tạo một job, rollback khi chuyển request key lỗi và chặn approval/revision cũ. CI hiện 4/4 check thành công.\n\nGiữ thứ tự tích hợp đã ghi trong PR: merge #125 trước, đồng bộ main vào #126 rồi kiểm lại diff/regression. Đăng thật, editor mở rộng, Instagram editor, đối soát provider và cleanup SP-024 vẫn là các mục còn mở đã công bố; fixture không thay cho bằng chứng đăng thật. PR body nên cập nhật SHA đã kiểm từ `200e95a` sang `2be8470`.\n",
+    "state": "DISMISSED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6135187327",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6135187327"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-01T16:12:49Z",
+    "commit_id": "2be847076942a8028d61f61307626c40818740f0"
+  },
+  {
+    "id": 6135323927,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbbGdFw",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "@nigPeter2503 Mình kiểm độc lập head `2be8470`. Android build, 735 unit test, lint và APK test đạt. Emulator API 37 đạt 15/15 ca có sẵn về Room 1–5 → 6, queue, editor enqueue và retry trước POST. Ca bổ sung phát hiện job đã có ID bài bị bỏ qua khi khôi phục sau khi người dùng đổi phiên bản. Mình tái hiện trên đúng head và kiểm đề xuất sửa trên worktree riêng.\n\nP2 trước của Thiện về retry trước dispatch qua trên các ca hiện có. P2 mới ở dòng query startup. Giữ thứ tự #125 trước, sau đó đồng bộ main vào #126 và kiểm lại diff. Đăng thật hai đích chưa được chạy.",
+    "state": "DISMISSED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6135323927",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6135323927"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-01T16:20:32Z",
+    "commit_id": "2be847076942a8028d61f61307626c40818740f0"
+  },
+  {
+    "id": 6136488302,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbcNhbg",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Đã kiểm lại head `5bba359`. Hai P2 trước đã có kiểm thử đạt. Mở lại Room sau khi lưu v2 vẫn tìm được job v1 có post ID. Job đó không thể claim để POST lại, revision cũ không được ghi kết quả, còn đúng revision có thể hoàn tất cùng `PublishedPost`. Ca retry tường minh sau lỗi trước dispatch của editor cũng đạt.\n\nAndroid build, 735/735 unit test, lint và APK test đạt trên Windows/JDK 21. Emulator API 37 đạt 16/16 ca về queue, migration 1–5 → 6 và editor/Worker. CI đạt 4/4. Chưa đăng thật.\n\n@nigPeter2503 Nhờ cập nhật #126 từ `main` sau khi #125 được merge, để diff chỉ còn SP-026 và nhánh nhận bản sửa permalink Instagram ở `bd4dc7f`. Head hiện tại vẫn chứa bản adapter trước bản sửa đó. Mình sẽ xét approval trên bản đã đồng bộ.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6136488302",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6136488302"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-01T17:30:05Z",
+    "commit_id": "5bba359a752b2971260866740ae546cddf728311"
+  },
+  {
+    "id": 6144388339,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbjvs8w",
+    "user": {
+      "login": "bob35306",
+      "id": 176480359,
+      "node_id": "U_kgDOCoTgZw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/176480359?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bob35306",
+      "html_url": "https://github.com/bob35306",
+      "followers_url": "https://api.github.com/users/bob35306/followers",
+      "following_url": "https://api.github.com/users/bob35306/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bob35306/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bob35306/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bob35306/subscriptions",
+      "organizations_url": "https://api.github.com/users/bob35306/orgs",
+      "repos_url": "https://api.github.com/users/bob35306/repos",
+      "events_url": "https://api.github.com/users/bob35306/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bob35306/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6144388339",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6144388339"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-02T03:41:52Z",
+    "commit_id": "006005b5309820d15359fbe9dfab31e44d39a783"
+  },
+  {
+    "id": 6144747452,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbkFnvA",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Tôi đã kiểm lại head 006005b và diff sửa hai P2. retryBeforeDispatch chỉ thay job chắc chắn chưa gửi, tạo jobId mới và kiểm lại current/approval/revision; job đã dispatch, UNKNOWN hoặc có postId vẫn bị chặn. Query startup đã giữ PUBLISHED_URL_PENDING để tiếp tục GET/ownership sau khi lưu version mới. Các hồi quy Room bao phủ retry, reconnect, giữ khóa chống gửi lại và hoàn tất PublishedPost; nhánh đã nhận main sau #125 và sửa permalink. CI 4/4 xanh. Tôi approve phạm vi queue Facebook/editor và migration của PR. Lượt này tôi đọc code/test và hồ sơ 16/16 ca của tác giả, chưa tự chạy lại thiết bị hay đăng thật. Instagram JPEG/HTTPS, cleanup disconnect và đối soát provider còn theo phần nghiệm thu đã ghi.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6144747452",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#pullrequestreview-6144747452"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "submitted_at": "2026-12-02T04:25:55Z",
+    "commit_id": "006005b5309820d15359fbe9dfab31e44d39a783"
+  }
+]

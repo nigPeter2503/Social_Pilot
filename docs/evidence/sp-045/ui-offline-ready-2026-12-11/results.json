@@ -1,0 +1,97 @@
+{
+  "ticket": "SP-045",
+  "date": "2026-12-11",
+  "status": "READY_FOR_HUMAN_REVIEW_SCOPED_UI_OFFLINE_PASS",
+  "sourceCommit": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "initialTestSource": "af550813cb3cebb3ccbab6ccae84e21d2748353f",
+  "productionChange": "activity_main.xml: saveEnabled=false on appLanguageGroup and its2 buttons; authoritative LocaleManager/AppCompat selection",
+  "metricJavaAndSchemaDiffFromLive3117e35": "NONE",
+  "fixes": [
+    {
+      "problem": "Immediate shortcut assertion can precede asynchronous route delivery",
+      "evidence": "SP045_ROUTE_REQUEST visibleBeforeDelivery=false, then SP045_ROUTE_READY; bounded destination-state wait",
+      "limit": "Repeated passing tests and asynchronous protocol established; not proof of every historical intermittent failure mechanism"
+    },
+    {
+      "problem": "Framework locale change undone by restored RadioButton state/listener",
+      "red": "API36 requested en; observed resources vi and appLocales vi; regression1/1 FAILED before XML fix",
+      "green": "Same regression included in every11-case run, both APIs3/3 runs PASS",
+      "fix": "Do not persist derived locale-selection widgets independently of LocaleManager"
+    },
+    {
+      "problem": "Locale fixture API33+ setup/cleanup outside Activity lifecycle",
+      "fix": "Set and restore locale while Activity delegate exists; await actual resource configuration, not only requested tags",
+      "reference": "https://developer.android.com/reference/androidx/appcompat/app/AppCompatDelegate"
+    }
+  ],
+  "uiCoverage": {
+    "navigation": 5,
+    "language": 2,
+    "explicitLocaleOrdering": 2,
+    "channelStatesViEn": 2,
+    "totalCasesPerRun": 11,
+    "api23": {
+      "runs": 3,
+      "passedPerRun": 11,
+      "failed": 0
+    },
+    "api36": {
+      "runs": 3,
+      "passedPerRun": 11,
+      "failed": 0
+    },
+    "totalExecutedFinal": 66,
+    "rendererFixtures": [
+      "loading",
+      "ready-empty",
+      "offline-empty",
+      "error-empty",
+      "offline-cached",
+      "error-cached",
+      "PERMISSION_REQUIRED",
+      "UNSUPPORTED",
+      "UNVERIFIED",
+      "AVAILABLE",
+      "platform filter",
+      "localized strings"
+    ],
+    "realRepositoryPath": "Empty offline state and Activity recreation; synthetic projection fixtures never persisted",
+    "renderMethod": "Reflection invokes private renderer after actual ViewModel load settles; status/error/permission fixtures are simulated, not real network/storage failure injection",
+    "cachedRealCloneUi": "Historical PASS source067df37; not rerun this turn",
+    "scopeLimit": "Scoped SP045 Channel/settings/navigation only; no claim whole-app UI/visual audit or SP047 snapshot renderer"
+  },
+  "checks": {
+    "build": "PASS assembleDebug,testDebugUnitTest,lintDebug,assembleDebugAndroidTest JDK21 offline",
+    "jvm": "774/774 in53 suites; UP-TO-DATE cache reused for unchanged JVM inputs, not774 new executions",
+    "lint": "0 errors/74 warnings",
+    "newDiffCheck": "PASS",
+    "wholePrDiffCheck": "Historical capture whitespace retained; new changes checked separately"
+  },
+  "meta": {
+    "newApproved": 0,
+    "newUsed": 0,
+    "oldBudgetRemaining": 0,
+    "proposalGet": 7,
+    "proposalStatus": "NOT_APPROVED_NOT_RUN",
+    "proposal": "docs/sp-045-meta-get-proposal-2026-12-11.md"
+  },
+  "cloneLive": "NOT_BOOTED_OR_MODIFIED_THIS_TURN; old reach data retained on SP045_Live",
+  "originalApp": "NOT_BOOTED_OR_MODIFIED",
+  "qa": "Existing isolated SP045_Review23/36, com.socialpilot.app.sp045review; only syntheticQA package cleared; WiFi/data off/dead proxy18898; own emulators stopped after tests",
+  "liveEvidenceSource": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+  "followerHistoricalSource": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "notRun": [
+    "new metadata/follower Meta proposal pending approval",
+    "real-provider permission/failure/missed-schedule scenarios",
+    "integrated app acceptance/mainv7 merge",
+    "SP046 production7to8 consumer",
+    "whole-app UI and absent snapshot renderer"
+  ],
+  "reviewGates": [
+    "Channel/OAuth human consumer confirmation",
+    "2 human approvals on final publication head",
+    "green exact-publication-head CI",
+    "normal merge/tracker separately authorized"
+  ],
+  "ticketComplete": false
+}

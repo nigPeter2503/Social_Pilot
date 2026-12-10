@@ -1,0 +1,714 @@
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournal.java b/android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournal.java
+new file mode 100644
+index 0000000..d22cbaa
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournal.java
+@@ -0,0 +1,46 @@
++package com.socialpilot.app.core;
++
++import android.content.SharedPreferences;
++import com.google.gson.Gson;
++import com.socialpilot.app.data.local.snapshot.Snapshot;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
++import java.util.Collections;
++
++/** Isolated live harness receipt. One label has one frozen collection identity per process/restart. */
++final class FollowerLiveJobJournal {
++    private static final Object WRITER = new Object();
++    private final SharedPreferences preferences;
++    private final Gson json = new Gson();
++
++    FollowerLiveJobJournal(SharedPreferences preferences) { this.preferences = preferences; }
++
++    MetricJob job(String phase, String label, Snapshot.Scope scope, String version,
++            String grantIdentity, long now) {
++        String key = json.toJson(new Object[] {scope.channelId(), scope.connectionRevision(), label});
++        synchronized (WRITER) {
++            String saved = preferences.getString(key, null);
++            if (saved != null) {
++                Receipt receipt = json.fromJson(saved, Receipt.class);
++                if (receipt == null || receipt.job == null || receipt.grantIdentity == null
++                        || !receipt.grantIdentity.equals(grantIdentity)
++                        || !scope.equals(receipt.job.scope()) || !version.equals(receipt.job.apiVersion())
++                        || !receipt.job.follower() || !receipt.job.posts().isEmpty())
++                    throw new IllegalStateException("Stale or malformed follower collection receipt");
++                return receipt.job;
++            }
++            if ("readback".equals(phase)) throw new IllegalStateException("No persisted collection for readback");
++            MetricJob created = MetricJob.fresh(now, scope, version, true, Collections.emptyList());
++            // A verify has no collection receipt and cannot create T1/T2.
++            if ("collect".equals(phase) && !preferences.edit()
++                    .putString(key, json.toJson(new Receipt(created, grantIdentity))).commit())
++                throw new IllegalStateException("Follower collection receipt was not committed");
++            return created;
++        }
++    }
++
++    private static final class Receipt {
++        final MetricJob job;
++        final String grantIdentity;
++        Receipt(MetricJob job, String grantIdentity) { this.job = job; this.grantIdentity = grantIdentity; }
++    }
++}
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournalDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournalDeviceTest.java
+new file mode 100644
+index 0000000..1f8da47
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournalDeviceTest.java
+@@ -0,0 +1,86 @@
++package com.socialpilot.app.core;
++
++import android.content.Context;
++import android.content.SharedPreferences;
++import androidx.test.platform.app.InstrumentationRegistry;
++import com.socialpilot.app.data.local.snapshot.Snapshot;
++import com.socialpilot.app.data.remote.social.FollowerRequest;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
++import com.socialpilot.app.domain.contract.social.Platform;
++import java.util.concurrent.*;
++import org.junit.Test;
++import static org.junit.Assert.*;
++
++/** No provider, app startup, collection, or wire access. */
++public class FollowerLiveJobJournalDeviceTest {
++    private static final Snapshot.Scope SCOPE = new Snapshot.Scope(Platform.INSTAGRAM,
++            FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, "fake-channel", "999000000000001", 7);
++
++    @Test public void oldReadThenWriteSequenceCanOrphanOneSameLabelIdentity() throws Exception {
++        SharedPreferences preferences = fresh();
++        String key = new com.google.gson.Gson().toJson(new Object[] {SCOPE.channelId(), SCOPE.connectionRevision(), "T1"});
++        CountDownLatch bothReadMissing = new CountDownLatch(2), write = new CountDownLatch(1);
++        ExecutorService threads = Executors.newFixedThreadPool(2);
++        try {
++            Callable<String> oldWriter = () -> {
++                assertNull(preferences.getString(key, null));
++                bothReadMissing.countDown();
++                assertTrue(write.await(10, TimeUnit.SECONDS));
++                MetricJob created = MetricJob.fresh(100, SCOPE, "v27.0", true, java.util.Collections.emptyList());
++                assertTrue(preferences.edit().putString(key, new com.google.gson.Gson().toJson(created)).commit());
++                return created.collectionId();
++            };
++            Future<String> a = threads.submit(oldWriter), b = threads.submit(oldWriter);
++            assertTrue(bothReadMissing.await(10, TimeUnit.SECONDS));
++            write.countDown();
++            String first = a.get(10, TimeUnit.SECONDS), second = b.get(10, TimeUnit.SECONDS);
++            assertNotEquals(first, second);
++            String retained = preferences.getString(key, null);
++            assertTrue(retained.contains(first) ^ retained.contains(second));
++        } finally { write.countDown(); threads.shutdownNow(); }
++    }
++
++    @Test public void concurrentSameLabelBeforeFirstCommitKeepsOneIdentityAndRestartReplay() throws Exception {
++        SharedPreferences preferences = fresh();
++        FollowerLiveJobJournal first = new FollowerLiveJobJournal(preferences);
++        CountDownLatch start = new CountDownLatch(1);
++        ExecutorService threads = Executors.newFixedThreadPool(2);
++        try {
++            Future<MetricJob> a = threads.submit(() -> { start.await(); return first.job("collect", "T1", SCOPE, "v27.0", "grant-A", 100); });
++            Future<MetricJob> b = threads.submit(() -> { start.await(); return first.job("collect", "T1", SCOPE, "v27.0", "grant-A", 200); });
++            start.countDown();
++            MetricJob left = a.get(10, TimeUnit.SECONDS), right = b.get(10, TimeUnit.SECONDS);
++            assertEquals(left.collectionId(), right.collectionId());
++            assertEquals(left.collectionStartedAt(), right.collectionStartedAt());
++            assertEquals(left.collectionId(), new FollowerLiveJobJournal(preferences)
++                    .job("readback", "T1", SCOPE, "v27.0", "grant-A", 300).collectionId());
++            assertNotEquals(left.collectionId(), first.job("collect", "T2", SCOPE, "v27.0", "grant-A", 400).collectionId());
++            assertEquals(2, preferences.getAll().size());
++        } finally { threads.shutdownNow(); }
++    }
++
++    @Test public void verificationWritesNoReceiptAndStaleIdentityFailsClosed() {
++        SharedPreferences preferences = fresh();
++        FollowerLiveJobJournal journal = new FollowerLiveJobJournal(preferences);
++        journal.job("verify", "T1", SCOPE, "v27.0", "grant-A", 100);
++        assertTrue(preferences.getAll().isEmpty());
++        MetricJob committed = journal.job("collect", "T1", SCOPE, "v27.0", "grant-A", 200);
++        assertThrows(IllegalStateException.class, () -> journal.job("collect", "T1", SCOPE, "v28.0", "grant-A", 300));
++        assertThrows(IllegalStateException.class, () -> journal.job("collect", "T1", SCOPE, "v27.0", "grant-B", 300));
++        Snapshot.Scope otherAccount = new Snapshot.Scope(Platform.INSTAGRAM,
++                FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, SCOPE.channelId(), "999000000000002", 7);
++        assertThrows(IllegalStateException.class, () -> journal.job("collect", "T1", otherAccount, "v27.0", "grant-A", 300));
++        Snapshot.Scope otherRevision = new Snapshot.Scope(Platform.INSTAGRAM,
++                FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, SCOPE.channelId(), SCOPE.externalAccountId(), 8);
++        assertThrows(IllegalStateException.class, () -> journal.job("readback", "T1", otherRevision, "v27.0", "grant-A", 300));
++        assertEquals(committed.collectionId(), journal.job("collect", "T1", SCOPE, "v27.0", "grant-A", 400).collectionId());
++        assertEquals(1, preferences.getAll().size());
++    }
++
++    private static SharedPreferences fresh() {
++        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
++        SharedPreferences preferences = context.getSharedPreferences("sp045-follower-journal-test", Context.MODE_PRIVATE);
++        assertTrue(preferences.edit().clear().commit());
++        return preferences;
++    }
++}
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java b/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java
+index 82e2c46..41e9aed 100644
+--- a/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java
+@@ -7,6 +7,8 @@ import com.socialpilot.app.data.local.AppDatabase;
+ import com.socialpilot.app.data.security.EncryptedSecretStore;
+ import com.socialpilot.app.domain.contract.secret.SecretNamespace;
+ import com.socialpilot.app.data.local.snapshot.*;
++import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
++import com.socialpilot.app.data.local.publishedpost.*;
+ import com.socialpilot.app.data.remote.social.*;
+ import com.socialpilot.app.data.repository.ChannelRepository;
+ import com.socialpilot.app.data.repository.metrics.*;
+@@ -46,6 +48,10 @@ public class MetricLiveInstrumentedTest {
+             report.addProperty("status", "INVENTORY_ONLY"); save(context, report); return;
+         }
+         assertEquals("Wire/readback phases require the verified production v7 builder", 7, versionOnDevice);
++        if (phase.startsWith("post")) {
++            postSession(context, args, report, phase);
++            return;
++        }
+         assertTrue("Unknown phase", Arrays.asList("verify", "collect", "readback").contains(phase));
+         int limit = "readback".equals(phase) ? 0 : Integer.parseInt(args.getString("metricRequestBudget", "0"));
+         assertTrue("A positive approved request budget is required", "readback".equals(phase) || limit > 0);
+@@ -60,24 +66,16 @@ public class MetricLiveInstrumentedTest {
+         report.addProperty("channelId", id); report.addProperty("revision", channel.info.connectionRevision);
+         String label = args.getString("metricLabel", "T1");
+         assertTrue("Simple stable label required", label.matches("[A-Za-z0-9_-]{1,40}"));
+-        String key = json.toJson(Arrays.asList(id, channel.info.connectionRevision, label));
+-        var journal = context.getSharedPreferences("sp045_live_follower_requests", Context.MODE_PRIVATE);
+-        String stored = journal.getString(key, null);
+-        MetricJob job;
+-        if (stored != null) job = json.fromJson(stored, MetricJob.class);
+-        else {
+-            assertFalse("No persisted collection for readback", "readback".equals(phase));
+-            assertTrue("Current app credential requires reconnect", channel.connected());
+-            FollowerRequest.Account account = ChannelMetricProvider.account(channel.info);
+-            assertNotNull(account);
+-            String version = channel.graphApiVersion;
+-            if (version == null && channel.info.platform == Platform.FACEBOOK) version = "v27.0";
+-            Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, account, id,
+-                    channel.info.externalAccountId, channel.info.connectionRevision);
+-            job = MetricJob.fresh(System.currentTimeMillis(), scope, version, true, Collections.emptyList());
+-            // Verification has no collection receipt; only collect persists a frozen execution identity.
+-            if ("collect".equals(phase)) assertTrue(journal.edit().putString(key, json.toJson(job)).commit());
+-        }
++        if (!"readback".equals(phase)) assertTrue("Current app credential requires reconnect", channel.connected());
++        FollowerRequest.Account account = ChannelMetricProvider.account(channel.info);
++        assertNotNull(account);
++        String version = channel.graphApiVersion;
++        if (version == null && channel.info.platform == Platform.FACEBOOK) version = "v27.0";
++        Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, account, id,
++                channel.info.externalAccountId, channel.info.connectionRevision);
++        MetricJob job = new FollowerLiveJobJournal(context.getSharedPreferences(
++                "sp045_live_follower_requests", Context.MODE_PRIVATE)).job(phase, label, scope, version,
++                channel.verificationIdentity(), System.currentTimeMillis());
+         assertTrue("Persisted collection must match current scope/revision", job.scope().matches(channel.info));
+         String currentVersion = channel.graphApiVersion == null && channel.info.platform == Platform.FACEBOOK ? "v27.0" : channel.graphApiVersion;
+         assertEquals("API version changed: choose a new label/collection", currentVersion, job.apiVersion());
+@@ -141,6 +139,100 @@ public class MetricLiveInstrumentedTest {
+         } finally { database.close(); }
+     }
+ 
++    /** Explicit single-target IG reach session. Media is recorded as caller input, never verified by metric GET. */
++    private static void postSession(Context context, android.os.Bundle args, JsonObject report, String phase) throws Exception {
++        assertTrue("Unknown POST phase", Arrays.asList("postVerify", "postCollect", "postReadback").contains(phase));
++        String id = args.getString("metricChannel"), postId = args.getString("metricPostId");
++        assertNotNull("Choose a channel from inventory", id);
++        assertNotNull("Choose an owned post from inventory", postId);
++        assertTrue("Exact IG media ID required", postId.matches("[0-9]{5,30}"));
++        String label = args.getString("metricLabel", "T1");
++        assertTrue("Simple stable label required", label.matches("[A-Za-z0-9_-]{1,40}"));
++        PublishedPostMetricBindings.MediaType media = PublishedPostMetricBindings.MediaType.valueOf(
++                args.getString("metricMedia", ""));
++        assertTrue("Only IG media categories are admitted", Arrays.asList(
++                PublishedPostMetricBindings.MediaType.IMAGE, PublishedPostMetricBindings.MediaType.VIDEO,
++                PublishedPostMetricBindings.MediaType.CAROUSEL).contains(media));
++        int limit = "postReadback".equals(phase) ? 0 : Integer.parseInt(args.getString("metricRequestBudget", "0"));
++        assertTrue("A positive approved POST request budget is required", "postReadback".equals(phase) || limit > 0);
++        AppDatabase database = AppDatabase.open(context);
++        try {
++            ChannelRepository channels = new ChannelRepository(database,
++                    new EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN));
++            ChannelRepository.Snapshot channel = channels.find(id);
++            assertNotNull("Current Channel required", channel);
++            if (!"postReadback".equals(phase)) assertTrue("Current credential required", channel.connected());
++            assertEquals(Platform.INSTAGRAM, channel.info.platform);
++            assertEquals(FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, ChannelMetricProvider.account(channel.info));
++            String version = channel.graphApiVersion;
++            assertNotNull("Pinned IG API version required", version);
++            Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
++                    id, channel.info.externalAccountId, channel.info.connectionRevision);
++            PublishedPostRepository posts = PublishedPostRepository.forProduction(new CommentRoomStore(database).posts);
++            PublishedPostRepository.LookupResult owned = posts.lookupByExternalId(PublishedPostScope.from(channel.info), postId);
++            assertEquals("Exact local PublishedPost ownership required", PublishedPostRepository.Status.FOUND, owned.status);
++            report.addProperty("channelId", id);
++            report.addProperty("revision", scope.connectionRevision());
++            report.addProperty("postId", postId);
++            report.addProperty("localPostId", owned.post.id);
++            report.addProperty("mediaInput", media.name());
++            report.addProperty("mediaVerification", "UNVERIFIED_CALLER_INPUT");
++            MetricJob job = new PostLiveJobJournal(context.getSharedPreferences(
++                    "sp045_live_post_requests", Context.MODE_PRIVATE)).job(phase, label, scope, version,
++                    postId, owned.post.id, owned.post.ownershipEvidenceRef, media,
++                    channel.verificationIdentity(), System.currentTimeMillis());
++            MetricWireBudget budget = null;
++            if (!"postReadback".equals(phase)) {
++                okhttp3.HttpUrl approved = new okhttp3.HttpUrl.Builder().scheme("https").host("graph.facebook.com")
++                        .addPathSegment(version).addPathSegment(postId).addPathSegment("insights")
++                        .addQueryParameter("metric", "reach").build();
++                budget = new MetricWireBudget(limit, approved);
++                ChannelMetricProvider provider = new ChannelMetricProvider(channels, posts, budget.client());
++                awaitWireArm(context, report, args.getString("metricWireNonce"), limit);
++                if ("postVerify".equals(phase)) {
++                    PostRequest target = new PostRequest(FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
++                            id, scope.connectionRevision(), scope.externalAccountId(), postId, version,
++                            job.collectionId(), PostRequest.Query.IG_REACH, null);
++                    CountDownLatch done = new CountDownLatch(1);
++                    AtomicReference<ChannelMetricProvider.PostVerification> observed = new AtomicReference<>();
++                    var handle = provider.verifyPost(target, media, value -> { observed.set(value); done.countDown(); });
++                    try { assertTrue("POST verification timed out", done.await(25, TimeUnit.SECONDS)); }
++                    finally { handle.cancel(); }
++                    report.addProperty("metricVerified", observed.get().verified());
++                    report.addProperty("adapterStatus", observed.get().observation().status.name());
++                    report.addProperty("status", observed.get().verified()
++                            ? "POST_METRIC_VERIFIED_MEDIA_UNVERIFIED_NO_T1" : "POST_NOT_VERIFIED");
++                } else {
++                    RoomSnapshotDao snapshots = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
++                            new RoomPostOwnership(database, FollowerResult.Source.API_THAT));
++                    MetricCollectionCoordinator collector = new MetricCollectionCoordinator(snapshots,
++                            FollowerResult.Source.API_THAT, provider, System::currentTimeMillis, () -> true,
++                            provider::afterCommit);
++                    MetricCollectionCoordinator.Result result = collector.run(job, 0, new MetricCollectionCoordinator.Control());
++                    report.addProperty("collectionState", result.state().name());
++                    report.addProperty("status", "POST_COLLECTION_ATTEMPT_FINISHED");
++                }
++            }
++            report.addProperty("admittedOperations", budget == null ? 0 : budget.admittedOperations.get());
++            report.addProperty("networkAttempts", budget == null ? 0 : budget.networkAttempts.get());
++            report.addProperty("sentRequests", budget == null ? 0 : budget.sentRequests.get());
++            if (!"postVerify".equals(phase)) {
++                RoomSnapshotDao snapshots = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
++                        new RoomPostOwnership(database, FollowerResult.Source.API_THAT));
++                Snapshot.Key subject = new Snapshot.Key(id, Snapshot.Subject.POST, owned.post.id, job.collectionId());
++                Snapshot saved = snapshots.transaction(tx -> tx.snapshot(subject));
++                report.addProperty("label", label);
++                report.addProperty("collectionId", job.collectionId());
++                report.addProperty("collectionStartedAt", job.collectionStartedAt());
++                report.addProperty("measurementSaved", saved != null);
++                if (saved != null) { report.addProperty("snapshotId", saved.snapshotId()); report.add("samples", new Gson().toJsonTree(saved.samples())); }
++                report.add("attempts", new Gson().toJsonTree(snapshots.transaction(tx -> tx.attemptsForCollection(subject))));
++                if ("postReadback".equals(phase)) report.addProperty("status", "POST_READBACK_ONLY");
++            }
++            save(context, report);
++        } finally { database.close(); }
++    }
++
+     /** Host opens its SNI allowlist for one request only after observing this isolated ready receipt. */
+     private static void awaitWireArm(Context context, JsonObject report, String nonce, int limit) throws Exception {
+         assertNotNull("Explicit per-invocation wire nonce required", nonce);
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournal.java b/android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournal.java
+new file mode 100644
+index 0000000..7f4eeb6
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournal.java
+@@ -0,0 +1,61 @@
++package com.socialpilot.app.core;
++
++import android.content.SharedPreferences;
++import com.google.gson.Gson;
++import com.socialpilot.app.data.local.snapshot.Snapshot;
++import com.socialpilot.app.data.remote.social.PostRequest;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
++import com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindings.MediaType;
++import java.util.Collections;
++
++/** Frozen, restart-safe identity for one explicitly approved POST collection label. */
++final class PostLiveJobJournal {
++    private static final Object WRITER = new Object();
++    private final SharedPreferences preferences;
++    private final Gson json = new Gson();
++
++    PostLiveJobJournal(SharedPreferences preferences) { this.preferences = preferences; }
++
++    MetricJob job(String phase, String label, Snapshot.Scope scope, String version, String postId,
++            String localPostId, String ownershipEvidenceRef, MediaType media, String grantIdentity, long now) {
++        String key = json.toJson(new Object[] {scope.channelId(), scope.connectionRevision(), label});
++        synchronized (WRITER) {
++            String saved = preferences.getString(key, null);
++            if (saved != null) {
++                Receipt receipt = json.fromJson(saved, Receipt.class);
++                if (receipt == null || receipt.job == null || !grantIdentity.equals(receipt.grantIdentity)
++                        || receipt.media != media || !localPostId.equals(receipt.localPostId)
++                        || !ownershipEvidenceRef.equals(receipt.ownershipEvidenceRef)
++                        || !scope.equals(receipt.job.scope())
++                        || !version.equals(receipt.job.apiVersion()) || receipt.job.follower()
++                        || receipt.job.posts().size() != 1
++                        || !postId.equals(receipt.job.posts().get(0).postId())
++                        || receipt.job.posts().get(0).query() != PostRequest.Query.IG_REACH
++                        || receipt.job.posts().get(0).period() != null)
++                    throw new IllegalStateException("Stale or malformed POST collection receipt");
++                return receipt.job;
++            }
++            if ("postReadback".equals(phase)) throw new IllegalStateException("No POST collection receipt");
++            MetricJob created = MetricJob.fresh(now, scope, version, false,
++                    Collections.singletonList(new MetricJob.PostTarget(postId, PostRequest.Query.IG_REACH, null)));
++            if ("postCollect".equals(phase) && !preferences.edit()
++                    .putString(key, json.toJson(new Receipt(created, localPostId,
++                            ownershipEvidenceRef, media, grantIdentity))).commit())
++                throw new IllegalStateException("POST collection receipt was not committed");
++            return created;
++        }
++    }
++
++    private static final class Receipt {
++        final MetricJob job;
++        final String localPostId;
++        final String ownershipEvidenceRef;
++        final MediaType media;
++        final String grantIdentity;
++        Receipt(MetricJob job, String localPostId, String ownershipEvidenceRef, MediaType media,
++                String grantIdentity) {
++            this.job = job; this.localPostId = localPostId; this.ownershipEvidenceRef = ownershipEvidenceRef;
++            this.media = media; this.grantIdentity = grantIdentity;
++        }
++    }
++}
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournalDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournalDeviceTest.java
+new file mode 100644
+index 0000000..cb4dd53
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournalDeviceTest.java
+@@ -0,0 +1,68 @@
++package com.socialpilot.app.core;
++
++import android.content.Context;
++import android.content.SharedPreferences;
++import androidx.test.platform.app.InstrumentationRegistry;
++import com.socialpilot.app.data.local.snapshot.Snapshot;
++import com.socialpilot.app.data.remote.social.FollowerRequest;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
++import com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindings.MediaType;
++import com.socialpilot.app.domain.contract.social.Platform;
++import java.util.concurrent.*;
++import org.junit.Test;
++import static org.junit.Assert.*;
++
++public class PostLiveJobJournalDeviceTest {
++    private static final Snapshot.Scope SCOPE = new Snapshot.Scope(Platform.INSTAGRAM,
++            FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, "fake-channel", "999000000000001", 7);
++
++    @Test public void sameLabelIsAtomicAndReadbackKeepsFrozenPostIdentity() throws Exception {
++        SharedPreferences preferences = fresh();
++        PostLiveJobJournal journal = new PostLiveJobJournal(preferences);
++        CountDownLatch start = new CountDownLatch(1);
++        ExecutorService threads = Executors.newFixedThreadPool(2);
++        try {
++            Future<MetricJob> a = threads.submit(() -> { start.await(); return journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 100); });
++            Future<MetricJob> b = threads.submit(() -> { start.await(); return journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 200); });
++            start.countDown();
++            MetricJob left = a.get(10, TimeUnit.SECONDS), right = b.get(10, TimeUnit.SECONDS);
++            assertEquals(left.collectionId(), right.collectionId());
++            assertEquals(left.collectionStartedAt(), right.collectionStartedAt());
++            assertEquals(left.collectionId(), new PostLiveJobJournal(preferences).job("postReadback", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 300).collectionId());
++            assertNotEquals(left.collectionId(), journal.job("postCollect", "T2", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 400).collectionId());
++            assertThrows(IllegalStateException.class, () -> journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000102", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 500));
++            assertThrows(IllegalStateException.class, () -> journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.VIDEO, "grant-A", 500));
++            assertThrows(IllegalStateException.class, () -> journal.job("postCollect", "T1", SCOPE,
++                    "v28.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 500));
++            assertThrows(IllegalStateException.class, () -> journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-B", 500));
++            assertThrows(IllegalStateException.class, () -> journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-2", "ownership-1", MediaType.IMAGE, "grant-A", 500));
++            assertThrows(IllegalStateException.class, () -> journal.job("postCollect", "T1", SCOPE,
++                    "v27.0", "999000000000101", "local-1", "ownership-2", MediaType.IMAGE, "grant-A", 500));
++            assertEquals(2, preferences.getAll().size());
++        } finally { threads.shutdownNow(); }
++    }
++
++    @Test public void probeDoesNotCreateCollectionReceipt() {
++        SharedPreferences preferences = fresh();
++        PostLiveJobJournal journal = new PostLiveJobJournal(preferences);
++        journal.job("postVerify", "T1", SCOPE, "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 100);
++        assertTrue(preferences.getAll().isEmpty());
++        assertThrows(IllegalStateException.class, () -> journal.job("postReadback", "T1", SCOPE,
++                "v27.0", "999000000000101", "local-1", "ownership-1", MediaType.IMAGE, "grant-A", 200));
++    }
++
++    private static SharedPreferences fresh() {
++        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
++        SharedPreferences preferences = context.getSharedPreferences("sp045-post-journal-test", Context.MODE_PRIVATE);
++        assertTrue(preferences.edit().clear().commit());
++        return preferences;
++    }
++}
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java
+index f49ce65..f390c10 100644
+--- a/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java
+@@ -151,6 +151,7 @@ public class PostVerificationDeviceTest {
+         assertNull(ChannelRepository.storedPostDecision(channels.find(connected.info.channelId)));
+         String saved = journal();
+         assertTrue(saved.contains(post.id)); assertTrue(saved.contains(post.ownershipEvidenceRef));
++        assertTrue(saved.contains("UNVERIFIED_CALLER_INPUT"));
+         assertTrue(saved.contains(connected.verificationIdentity()));
+         for (String forbidden : Arrays.asList("FAKE-credential", "accessToken", "refreshToken", "verifiedGrant", "collectionId", "tokenReference", connected.info.tokenReference))
+             assertFalse(forbidden, saved.contains(forbidden));
+@@ -309,6 +310,41 @@ public class PostVerificationDeviceTest {
+         } finally { release.countDown(); executor.shutdownNow(); }
+     }
+ 
++    @Test public void cancelAtJournalCommitBoundaryWaitsForOneAtomicWinner() throws Exception {
++        CountDownLatch atCommit = new CountDownLatch(1), releaseCommit = new CountDownLatch(1);
++        CountDownLatch callbackDone = new CountDownLatch(1), cancelDone = new CountDownLatch(1);
++        AtomicInteger callbacks = new AtomicInteger();
++        AtomicReference<ChannelMetricProvider.PostVerification> observed = new AtomicReference<>();
++        ChannelMetricProvider access = new ChannelMetricProvider(channels, posts,
++                PublishedPostMetricBindings.EvidenceSource.UNVERIFIED, client, () -> {
++                    assertTrue(db.inTransaction());
++                    atCommit.countDown();
++                    try { assertTrue(releaseCommit.await(10, TimeUnit.SECONDS)); }
++                    catch (InterruptedException e) { throw new AssertionError(e); }
++                });
++        var handle = access.verifyPost(request(), PublishedPostMetricBindings.MediaType.IMAGE, result -> {
++            assertFalse(db.inTransaction());
++            callbacks.incrementAndGet(); observed.set(result); callbackDone.countDown();
++        });
++        Thread cancelling = new Thread(() -> { handle.cancel(); cancelDone.countDown(); }, "cancel-at-post-commit");
++        try {
++            assertTrue(atCommit.await(10, TimeUnit.SECONDS));
++            cancelling.start();
++            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
++            while (cancelling.getState() != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield();
++            assertEquals("Cancel must wait on Pending delivery monitor while Room commits",
++                    Thread.State.BLOCKED, cancelling.getState());
++            assertEquals(1, cancelDone.getCount());
++            releaseCommit.countDown();
++            assertTrue(callbackDone.await(10, TimeUnit.SECONDS));
++            assertTrue(cancelDone.await(10, TimeUnit.SECONDS));
++            assertTrue(observed.get().verified());
++            assertEquals(1, callbacks.get());
++            assertEquals(1, com.google.gson.JsonParser.parseString(journal()).getAsJsonArray().size());
++            assertEquals(1, requests.get()); noCollections();
++        } finally { releaseCommit.countDown(); cancelling.join(10000); }
++    }
++
+     @Test public void cancellationBeforeExecutorAdmissionDoesNoIo() throws Exception {
+         ExecutorService executor=Executors.newSingleThreadExecutor(); CountDownLatch release=new CountDownLatch(1);
+         executor.submit(() -> { try { release.await(); } catch(InterruptedException e) { Thread.currentThread().interrupt(); } });
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
+index a2b4874..5b72e40 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
+@@ -20,6 +20,7 @@ public final class ChannelMetricProvider implements MetricProvider {
+     private final PublishedPostMetricBindings postBindings;
+     private final PublishedPostRepository posts;
+     private final PostVerificationJournal postJournal;
++    private final Runnable beforePostJournalWrite;
+ 
+     public ChannelMetricProvider(ChannelRepository channels) {
+         this(channels, new OkHttpClient());
+@@ -40,9 +41,17 @@ public final class ChannelMetricProvider implements MetricProvider {
+ 
+     public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
+             PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport) {
++        this(channels, posts, evidence, transport, () -> {});
++    }
++
++    /** Package-scoped commit boundary seam for deterministic Room/cancel regressions. */
++    ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
++            PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport,
++            Runnable beforePostJournalWrite) {
+         this.channels = Objects.requireNonNull(channels);
+         this.posts = posts;
+         this.postJournal = new PostVerificationJournal(channels);
++        this.beforePostJournalWrite = Objects.requireNonNull(beforePostJournalWrite);
+         postBindings = posts == null ? null : new PublishedPostMetricBindings(channels, posts, evidence);
+         client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
+                 .readTimeout(10, TimeUnit.SECONDS).build();
+@@ -151,7 +160,8 @@ public final class ChannelMetricProvider implements MetricProvider {
+         Objects.requireNonNull(request); Objects.requireNonNull(callback);
+         if (posts == null) return unavailablePosts.read(request,
+                 result -> callback.complete(new PostVerification(PostVerificationStatus.NOT_VERIFIED, result)));
+-        PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media);
++        PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media,
++                beforePostJournalWrite);
+         return new PostMetricAdapter(client, session, this::credential, System::currentTimeMillis,
+                 "SP-045:app-post-capability-probe").read(request, result -> {
+             PostVerificationStatus status;
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java
+index 669ff42..3683a72 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java
+@@ -57,6 +57,7 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
+         String startDate, endDate, zoneId, periodEvidence;
+         String localPostId, ownershipEvidenceRef, decisionRef, grantIdentity;
+         PublishedPostMetricBindings.MediaType mediaType;
++        PublishedPostMetricBindings.MediaVerification mediaVerification;
+         ChannelCapability priorDecision, operation;
+         Map<PostResult.Metric, ChannelCapability> metrics;
+         String definitions;
+@@ -71,6 +72,7 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
+             }
+             localPostId = value.localPostId; ownershipEvidenceRef = value.ownershipEvidenceRef;
+             decisionRef = value.decisionRef; grantIdentity = value.grantIdentity; mediaType = value.mediaType;
++            mediaVerification = value.mediaVerification;
+             priorDecision = value.priorDecision; operation = value.operation; metrics = value.metrics;
+             definitions = new Gson().toJson(PostMetricAdapter.definitions(r));
+         }
+@@ -88,7 +90,9 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
+                 restored.put(entry.getKey(), Objects.requireNonNull(checked(entry.getValue())));
+             return new PublishedPostMetricBindings.Evidence(target, localPostId, ownershipEvidenceRef,
+                     mediaType, decisionRef, grantIdentity, checked(priorDecision), null,
+-                    Objects.requireNonNull(checked(operation)), restored);
++                    Objects.requireNonNull(checked(operation)), restored,
++                    mediaVerification == null ? PublishedPostMetricBindings.MediaVerification.UNVERIFIED_CALLER_INPUT
++                            : mediaVerification);
+         }
+     }
+ }
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java
+index 468b6c1..b35d094 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java
+@@ -13,6 +13,7 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
+     private final PostVerificationJournal journal;
+     private final PostRequest request;
+     private final PublishedPostMetricBindings.MediaType media;
++    private final Runnable beforeJournalWrite;
+     private ChannelRepository.Snapshot grant;
+     private PublishedPost root;
+     private String priorJournal;
+@@ -20,8 +21,15 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
+ 
+     PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
+             PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media) {
++        this(channels, posts, journal, request, media, () -> {});
++    }
++
++    PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
++            PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media,
++            Runnable beforeJournalWrite) {
+         this.channels = channels; this.posts = posts; this.journal = journal;
+         this.request = request; this.media = Objects.requireNonNull(media);
++        this.beforeJournalWrite = Objects.requireNonNull(beforeJournalWrite);
+     }
+ 
+     @Override public PostMetricAdapter.Binding current(String channelId) {
+@@ -68,6 +76,7 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
+                 available("SP045_POST_PROBE"), verified);
+         String next = journal.append(priorJournal, evidence);
+         return channels.recordPostMetricEvidence(grant, priorJournal, next, () -> {
++            beforeJournalWrite.run();
+             PublishedPost now = owned(grant);
+             return now != null && root.id.equals(now.id)
+                     && root.ownershipEvidenceRef.equals(now.ownershipEvidenceRef);
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java
+index d5820fc..7fc4169 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java
+@@ -20,6 +20,8 @@ public final class PublishedPostMetricBindings {
+     }
+ 
+     public enum MediaType { TEXT, LINK, IMAGE, VIDEO, CAROUSEL, ARTICLE }
++    /** A verified state needs a separate provider readback contract and cannot be minted here. */
++    public enum MediaVerification { UNVERIFIED_CALLER_INPUT }
+ 
+     /** Credential-free evidence descriptor. verifiedGrant stays in memory; never serialize it.
+      * A durable producer must restore its original grant identity, not re-pin an old decision
+@@ -29,6 +31,8 @@ public final class PublishedPostMetricBindings {
+         public final String localPostId;
+         public final String ownershipEvidenceRef;
+         public final MediaType mediaType;
++        /** Metric GET does not classify media. Caller input remains explicitly unverified. */
++        public final MediaVerification mediaVerification;
+         public final String decisionRef;
+         public final ChannelRepository.Snapshot verifiedGrant;
+         public final String grantIdentity;
+@@ -41,7 +45,8 @@ public final class PublishedPostMetricBindings {
+                 ChannelCapability operation, Map<PostResult.Metric, ChannelCapability> metrics) {
+             this(target, localPostId, ownershipEvidenceRef, mediaType, decisionRef,
+                     Objects.requireNonNull(verifiedGrant).verificationIdentity(),
+-                    ChannelRepository.storedPostDecision(verifiedGrant), verifiedGrant, operation, metrics);
++                    ChannelRepository.storedPostDecision(verifiedGrant), verifiedGrant, operation, metrics,
++                    MediaVerification.UNVERIFIED_CALLER_INPUT);
+         }
+ 
+         /** Restore ORIGINAL identity from the journal, never from a current Snapshot. */
+@@ -49,10 +54,19 @@ public final class PublishedPostMetricBindings {
+                 String decisionRef, String grantIdentity, ChannelCapability priorDecision,
+                 ChannelRepository.Snapshot verifiedGrant, ChannelCapability operation,
+                 Map<PostResult.Metric, ChannelCapability> metrics) {
++            this(target, localPostId, ownershipEvidenceRef, mediaType, decisionRef, grantIdentity,
++                    priorDecision, verifiedGrant, operation, metrics, MediaVerification.UNVERIFIED_CALLER_INPUT);
++        }
++
++        Evidence(PostRequest target, String localPostId, String ownershipEvidenceRef, MediaType mediaType,
++                String decisionRef, String grantIdentity, ChannelCapability priorDecision,
++                ChannelRepository.Snapshot verifiedGrant, ChannelCapability operation,
++                Map<PostResult.Metric, ChannelCapability> metrics, MediaVerification mediaVerification) {
+             this.target = Objects.requireNonNull(target);
+             this.localPostId = reference(localPostId);
+             this.ownershipEvidenceRef = reference(ownershipEvidenceRef);
+             this.mediaType = Objects.requireNonNull(mediaType);
++            this.mediaVerification = Objects.requireNonNull(mediaVerification);
+             this.decisionRef = reference(decisionRef);
+             this.verifiedGrant = verifiedGrant;
+             if (grantIdentity == null || !grantIdentity.matches("[a-f0-9]{64}"))
+@@ -126,7 +140,8 @@ public final class PublishedPostMetricBindings {
+         if (left == null || right == null) return left == right;
+         if (!left.target.sameTarget(right.target) || !left.localPostId.equals(right.localPostId)
+                 || !left.ownershipEvidenceRef.equals(right.ownershipEvidenceRef)
+-                || left.mediaType != right.mediaType || !left.decisionRef.equals(right.decisionRef)
++                || left.mediaType != right.mediaType || left.mediaVerification != right.mediaVerification
++                || !left.decisionRef.equals(right.decisionRef)
+                 || !left.grantIdentity.equals(right.grantIdentity)
+                 || !sameCapability(left.priorDecision, right.priorDecision)
+                 || !sameCapability(left.operation, right.operation)
+diff --git a/android/app/src/test/java/com/socialpilot/app/core/MetricWireBudgetTest.java b/android/app/src/test/java/com/socialpilot/app/core/MetricWireBudgetTest.java
+new file mode 100644
+index 0000000..fac07e9
+--- /dev/null
++++ b/android/app/src/test/java/com/socialpilot/app/core/MetricWireBudgetTest.java
+@@ -0,0 +1,40 @@
++package com.socialpilot.app.core;
++
++import java.io.IOException;
++import okhttp3.*;
++import okhttp3.mockwebserver.MockResponse;
++import okhttp3.mockwebserver.MockWebServer;
++import org.junit.Test;
++import static org.junit.Assert.*;
++
++public class MetricWireBudgetTest {
++    @Test public void zeroBudgetAndDifferentEndpointFailClosed() throws Exception {
++        try (MockWebServer server = new MockWebServer()) {
++            server.start();
++            HttpUrl approved = server.url("/v27.0/999000000000101/insights?metric=reach");
++            assertThrows(IllegalArgumentException.class, () -> new MetricWireBudget(0, approved));
++            MetricWireBudget budget = new MetricWireBudget(1, approved);
++            Request wrong = new Request.Builder().url(server.url("/v27.0/999000000000102/insights?metric=reach")).build();
++            assertThrows(IOException.class, () -> budget.client().newCall(wrong).execute());
++            assertEquals(0, budget.admittedOperations.get());
++            assertEquals(0, budget.networkAttempts.get());
++            assertEquals(0, server.getRequestCount());
++        }
++    }
++
++    @Test public void redirectAndRetryCannotSpendOutsideOneApprovedRequest() throws Exception {
++        try (MockWebServer server = new MockWebServer()) {
++            server.start();
++            HttpUrl approved = server.url("/v27.0/999000000000101/insights?metric=reach");
++            server.enqueue(new MockResponse().setResponseCode(302).addHeader("Location", "/other"));
++            MetricWireBudget budget = new MetricWireBudget(1, approved);
++            Request request = new Request.Builder().url(approved).build();
++            try (Response response = budget.client().newCall(request).execute()) { assertEquals(302, response.code()); }
++            assertThrows(IOException.class, () -> budget.client().newCall(request).execute());
++            assertEquals(1, server.getRequestCount());
++            assertEquals(1, budget.admittedOperations.get());
++            assertEquals(1, budget.networkAttempts.get());
++            assertEquals(1, budget.sentRequests.get());
++        }
++    }
++}

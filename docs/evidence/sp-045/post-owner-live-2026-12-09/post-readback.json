@@ -1,0 +1,23 @@
+{
+  "databaseVersion": 7,
+  "channel": {
+    "platform": "INSTAGRAM",
+    "accountType": "PROFESSIONAL",
+    "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+    "externalAccountId": "17841459976957663",
+    "connectionRevision": 1,
+    "status": "CONNECTED",
+    "graphApiVersion": "v27.0"
+  },
+  "capabilities": [],
+  "postRows": 1,
+  "ownedPost": {
+    "id": "677a4911-da51-41fb-8e9d-9d9189b378fc",
+    "externalPostId": "18111630677338097",
+    "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+    "connectionRevision": 1,
+    "externalAccountId": "17841459976957663",
+    "source": "API_THAT",
+    "ownershipEvidenceRef": "ig-media-owner"
+  }
+}

@@ -1,0 +1,7 @@
+{"at":"2026-12-08T14:08:44.326Z","event":"LISTENING_CLOSED_BY_DEFAULT","connections":0,"rejected":0}
+{"at":"2026-12-08T14:13:24.093Z","event":"GRAPH_TLS_RESERVED","nonce":"aca6ddb5e81849119dbbcb9395644140","connections":1,"rejected":656}
+{"at":"2026-12-08T14:13:30.337Z","event":"GRAPH_TLS_RESERVED","nonce":"91046272a37040e6aa1c3fab19a0cb34","connections":2,"rejected":659}
+{"at":"2026-12-08T14:14:45.804Z","event":"GRAPH_TLS_RESERVED","nonce":"4b727ebfbae0483c8a939b89cddcb04e","connections":3,"rejected":667}
+{"at":"2026-12-08T14:14:51.577Z","event":"GRAPH_TLS_RESERVED","nonce":"da7c119418d64e9aa6fd2611676e855b","connections":4,"rejected":671}
+{"at":"2026-12-08T14:17:55.416Z","event":"GRAPH_TLS_RESERVED","nonce":"829144ea31334556b3f4f54f703efc78","connections":5,"rejected":682}
+{"at":"2026-12-08T14:18:01.832Z","event":"GRAPH_TLS_RESERVED","nonce":"1c9e129620aa48dcbaf790b8ca20e631","connections":6,"rejected":682}
