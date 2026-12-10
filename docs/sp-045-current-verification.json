@@ -1,17 +1,18 @@
 {
   "ticket": "SP-045",
   "owner": "Tô Lãng Nghị (TV4)",
-  "assessmentDate": "2026-12-09",
-  "sourceCommit": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
+  "assessmentDate": "2026-12-10",
+  "sourceCommit": "24c11737772228ca1763bdbf1ecd0256fa8832b6",
   "changeBase": "1a0001c944c684580587b0a49f3bd66babf09c16",
-  "sourceOverlaySha256": "703a386ea8b22c32128d328fc39eedc6dda0818b7bef0cfc4f6bd0815c38ce22",
-  "sourceManifest": "docs/evidence/sp-045/remaining-offline-2026-12-09/source-manifest.json",
+  "sourceOverlaySha256": null,
+  "sourceManifest": "docs/evidence/sp-045/continuation-2026-12-10/results.json",
+  "previousSourceOverlaySha256": "703a386ea8b22c32128d328fc39eedc6dda0818b7bef0cfc4f6bd0815c38ce22",
   "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
   "appDatabaseVersion": 7,
   "schemaChanged": false,
   "capabilityJsonFormat": "v1 envelope; legacy arrays readable; decision event UUID; independent POST journal; older binaries cannot read envelope",
   "jvm": {
-    "tests": 773,
+    "tests": 774,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
@@ -31,11 +32,12 @@
       "previousSource": "1a03b72b560ad54270ac86217bdc780d05e09b8a"
     },
     "api37": {
-      "status": "PASS_OFFLINE_FAKE",
-      "productionFocusedCases": 72,
-      "isolatedInventoryCases": 1,
+      "status": "PASS_OFFLINE_FAKE_CURRENT_SOURCE",
+      "productionFocusedCases": 79,
+      "isolatedInventoryCases": 0,
       "provider": "FAKE/MO_PHONG including API_THAT namespace",
-      "metaRequests": 0
+      "metaRequests": 0,
+      "evidence": "docs/evidence/sp-045/continuation-2026-12-10/owner-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/focused-clean-api37.txt; docs/evidence/sp-045/continuation-2026-12-10/comment-api37.txt"
     }
   },
   "postBinding": {
@@ -43,7 +45,7 @@
     "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
     "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
     "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
-    "live": "NOT_RUN_APPROVED_EXACT_TARGET_ABSENT_PREFLIGHT_ZERO_META_GET",
+    "live": "NOT_RUN_OWNER_ROOT_EPHEMERAL_BUDGET_ZERO",
     "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING",
     "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
     "harness": "IG_REACH_EXACT_HTTPS_GET_ALLOWLIST_POSITIVE_BUDGET_ONLY"
@@ -61,7 +63,7 @@
     "sameLabelFollowerHarnessConcurrentBeforeFirstCommit": "PASS_API37_OLD_RACE_REPRODUCED_NEW_WRITER_ATOMIC_REPLAY",
     "constrainedPostHarness": "COMPILED_OFFLINE_BUDGET_ALLOWLIST_REDIRECT_RETRY_AND_JOB_IDENTITY_TESTED; LIVE_NOT_RUN",
     "mediaDiscovery": "NOT_RUN_NO_INDEPENDENT_PROVIDER_READBACK; caller input explicitly UNVERIFIED",
-    "postLive": "NOT_RUN_APPROVED_EXACT_TARGET_ABSENT_PREFLIGHT_ZERO_META_GET",
+    "postLive": "NOT_RUN_OWNER_ROOT_EPHEMERAL_BUDGET_ZERO",
     "realProviderFaultInjection": "NOT_RUN",
     "fullUiInstrumentation": "NOT_RUN",
     "productionV8Consumer": "NOT_RUN_WAIT_MAIN_V7_SHA",
@@ -106,7 +108,15 @@
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ticketComplete": false,
   "mergeOrIssueClose": false,
-  "sourceState": "SOURCE_COMMITTED",
+  "sourceState": "SOURCE_COMMITTED_DOCS_PENDING_PUBLICATION",
+  "ownerImportCurrentSource": {
+    "status": "PASS_API37_FAKE_3_OF_3",
+    "completeGrantAndRootWrite": "SAME_ROOM_TRANSACTION",
+    "wrongOwnerAndRotatedGrant": "ZERO_POST_ROWS",
+    "liveOwnerGet": "HISTORICAL_1_OF_1_ON_STOPPED_CLONE_ONLY",
+    "integratedAppRoot": "ABSENT",
+    "postLiveVerifyT1T2": "NOT_RUN_BUDGET_ZERO"
+  },
   "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
   "priorVerification": "docs/evidence/sp-045/post-verification-2026-12-09/results.json"
 }

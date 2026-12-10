@@ -1,0 +1,26 @@
+[
+  {
+    "sha256": "91b6528f5b4750b74cb1a3567edc5783cab4849d70abb44b88b2dec081cb2783",
+    "path": "android/app/src/main/java/com/socialpilot/app/data/remote/instagram/InstagramPostOwnershipAccess.java"
+  },
+  {
+    "sha256": "15b69e29d65a64e63c204ccd8e682c9c815fa95a14f490b55eac5e6fa0c2f0ed",
+    "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java"
+  },
+  {
+    "sha256": "969cb23f2f151b995798dd19b0f8e1ef4add0771b33ee54cd42478128fc18208",
+    "path": "android/app/src/androidTest/java/com/socialpilot/app/core/CommentRoomDeviceTest.java"
+  },
+  {
+    "sha256": "f3dbe27966758b80dfa050c0c2d7e208769c7ff36adf25deddc3c8f6f921a473",
+    "path": "android/app/src/test/java/com/socialpilot/app/core/MetricWireBudgetTest.java"
+  },
+  {
+    "sha256": "e8bf425fe2892b214ad57755af05014ffd73a8b6060c13d08a2cd502dd4cc7f4",
+    "path": "android/app/build/outputs/apk/debug/app-debug.apk"
+  },
+  {
+    "sha256": "39612113574c630aa0c6cf5842f5981642b52e9665af7eac3dc464fab7087d6e",
+    "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+  }
+]

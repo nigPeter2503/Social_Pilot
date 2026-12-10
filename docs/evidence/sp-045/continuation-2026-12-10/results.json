@@ -1,0 +1,46 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị (TV4)",
+  "date": "2026-12-10",
+  "sourceCommit": "24c11737772228ca1763bdbf1ecd0256fa8832b6",
+  "mainPreflight": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "sourcePackage": "com.socialpilot.app",
+  "liveDataPackage": "com.socialpilot.app.manualqa",
+  "appApkSha256": "caa990a3da4009d46b92fe2d7848d519824e8bb6be9fb6c2d108917b493eec0b",
+  "metricLiveRunnerTestApkSha256": "8d2f05390facf2415f9fac37494d0b533cd5ff708ba87f117b5a2dbf8cafffcc",
+  "commentRunnerTestApkSha256": "e36e07b3575a6c389af50bdfb06744d91e27eb72c40cc73ebb026ff748ce6ac0",
+  "buildCommand": ".\\gradlew.bat --offline --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx512m -Dfile.encoding=UTF-8' :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "build": "PASS",
+  "jvm": {"tests": 774, "suites": 53, "failures": 0, "errors": 0, "skipped": 0},
+  "lint": {"errors": 0, "warnings": 74},
+  "device": {
+    "api37": {
+      "environment": "isolated SP045_Test AVD, fresh data, fixture HTTP, removed after testing",
+      "ownerImport": {"runner": "MetricLiveRunner", "tests": 3, "failures": 0, "log": "owner-api37.txt"},
+      "roomPostWorker": {"runner": "MetricLiveRunner", "tests": 66, "failures": 0, "log": "focused-clean-api37.txt"},
+      "commentCleanup": {"runner": "CommentDeviceRunner", "tests": 10, "failures": 0, "log": "comment-api37.txt"},
+      "totalPassed": 79
+    },
+    "api23": "NOT_RUN_IMAGE_NOT_INSTALLED",
+    "api36": "NOT_RUN_IMAGE_NOT_INSTALLED"
+  },
+  "fixtureValidators": [
+    "facebook verify-fixtures.cjs: 55 checks PASS",
+    "instagram verify-fixtures.cjs: PASS",
+    "instagram verify-api-fixtures.cjs: PASS",
+    "draft verify-sp-045-draft-fixture.cjs: PASS",
+    "production v7 verify-schema.cjs: 14 roots, 18 tables, exports 1-6 PASS"
+  ],
+  "excludedRuns": [
+    "normal-runner owner instrumentation crashed while fresh Play Store AVD was booting: 0 tests counted",
+    "first owner run 2/3 due stale-scope lookup expectation; corrected to direct zero-row assertion",
+    "combined MetricLiveRunner run 75/76: one CommentRoomDeviceTest required CommentDeviceRunner; clean 66/66 and 10/10 runs supersede it"
+  ],
+  "metaRequestsThisContinuation": 0,
+  "historicalOwnerGet": "1/1 approved and sent on stopped read-only clone; root discarded; not rerun",
+  "livePostVerifyT1T2": "NOT_RUN",
+  "hostProxyGate": "NOT_RUN_ON_CURRENT_MANUALQA_CLONE; previous owner GET bypassed host audit",
+  "manualqaMigrationAndReadbackOnCurrentSource": "NOT_RUN",
+  "mediaClassification": "UNVERIFIED_CALLER_INPUT",
+  "ticketComplete": false
+}

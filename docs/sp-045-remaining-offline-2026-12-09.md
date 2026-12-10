@@ -98,3 +98,13 @@ Channel, with its exact external ID and ownership evidence reconciled. The histo
 handoff cannot be re-bound to the new Channel by assumption. A later live proposal must
 name the new exact URL and request budget; the previous approval covered only the absent
 post.
+
+## Later owner/root continuation on read-only clone · 09/12/2026
+
+After a separate approval for one exact ownership GET, the current `manualqa` Channel was
+verified on an isolated v6→v7 clone. The owner GET used **1/1** app-counted request and
+created a correct PublishedPost root in that clone; Room readback confirmed the new local
+ID, Channel/revision and owner. The original installation was unchanged. The clone was
+stopped, so its root is ephemeral. POST insights/T1/T2 remain **NOT_RUN**. The host proxy
+did not record the connection; the app's exact-URL budget is the request-count evidence.
+[Full evidence and limits](sp-045-post-owner-live-2026-12-09.md).
