@@ -108,7 +108,7 @@
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
   "ticketComplete": false,
   "mergeOrIssueClose": false,
-  "sourceState": "SOURCE_COMMITTED_DOCS_PENDING_PUBLICATION",
+  "sourceState": "SOURCE_COMMITTED",
   "ownerImportCurrentSource": {
     "status": "PASS_API37_FAKE_3_OF_3",
     "completeGrantAndRootWrite": "SAME_ROOM_TRANSACTION",

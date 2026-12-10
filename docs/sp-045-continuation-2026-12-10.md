@@ -2,7 +2,7 @@
 
 Owner: Tô Lãng Nghị (TV4). Scope: Facebook Page and Instagram Professional only.
 Issue: [#47](https://github.com/nigPeter2503/Social_Pilot/issues/47).
-The publication SHA and exact-head CI must be filled after publication; earlier CI is not evidence for this source.
+Publication head and exact-head CI readback are kept in the workspace `SP045-SP046-PUBLICATION-2026-12-09.json` receipt; earlier CI is not evidence for this source.
 
 ## Issue #47 acceptance
 
