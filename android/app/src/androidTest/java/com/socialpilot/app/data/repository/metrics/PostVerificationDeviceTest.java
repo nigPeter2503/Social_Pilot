@@ -12,6 +12,9 @@ import com.socialpilot.app.data.local.snapshot.Snapshot;
 import com.socialpilot.app.data.local.snapshot.SnapshotDao;
 import com.socialpilot.app.data.remote.social.*;
 import com.socialpilot.app.data.repository.ChannelRepository;
+import com.socialpilot.app.data.repository.ChannelDirectory;
+import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
+import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import com.socialpilot.app.domain.contract.secret.*;
 import com.socialpilot.app.domain.contract.social.*;
@@ -182,6 +185,46 @@ public class PostVerificationDeviceTest {
         assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
                 CapabilityAvailability.AVAILABLE, "FAKE-comment", "2026-12-09T00:00:00Z")));
         assertEquals(saved, journal()); assertEquals(PostResult.Status.SUCCESS, read(provider(), request()).status);
+    }
+
+    @Test public void oauthRestoreAndDirectoryPreserveExactProofWithoutPromotingChannelPermission() throws Exception {
+        assertTrue(verify().verified());
+        String saved = journal();
+        assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
+                CapabilityAvailability.AVAILABLE, "FAKE-comment", "2026-12-09T00:00:00Z")));
+        db.close();
+        Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        db = AppDatabase.open(target, "sp045-post-verification.db");
+        channels = new ChannelRepository(db, secrets);
+        posts = PublishedPostRepository.forProduction(new CommentRoomStore(db).posts);
+        // The consumer's legacy preferences are isolated from the installed app's OAuth records.
+        Context isolated = new android.content.ContextWrapper(target) {
+            @Override public android.content.SharedPreferences getSharedPreferences(String name, int mode) {
+                return super.getSharedPreferences("sp045-consumer-empty-" + name, mode);
+            }
+        };
+        AtomicReference<List<ChannelDirectory.Channel>> loaded = new AtomicReference<>();
+        CountDownLatch done = new CountDownLatch(1);
+        new ChannelDirectoryRepository(isolated, channels, new EncryptedOAuthStore(isolated, channels), Runnable::run)
+                .load(new ChannelDirectoryRepository.Callback() {
+                    @Override public void onLoaded(List<ChannelDirectory.Channel> rows, boolean online) {
+                        loaded.set(rows); done.countDown();
+                    }
+                    @Override public void onFailure() { done.countDown(); }
+                });
+        assertTrue(done.await(10, TimeUnit.SECONDS));
+        assertNotNull(loaded.get());
+        assertEquals(1, loaded.get().size());
+        ChannelDirectory.Channel visible = loaded.get().get(0);
+        assertEquals(connected.info.externalAccountId, visible.externalAccountId);
+        assertEquals(CapabilityAvailability.UNVERIFIED,
+                visible.capability(SocialOperation.READ_POST_METRICS).availability);
+        assertEquals(CapabilityAvailability.AVAILABLE,
+                visible.capability(SocialOperation.READ_COMMENTS).availability);
+        assertEquals(saved, journal());
+        assertEquals(connected.verificationIdentity(), channels.selected(Platform.INSTAGRAM).verificationIdentity());
+        assertEquals(Long.valueOf(0), read(provider(), request()).samples.get(0).value);
+        noCollections();
     }
 
     @Test public void newerExplicitUnverifiedBlocksOldJournalAndOldProbe() throws Exception {

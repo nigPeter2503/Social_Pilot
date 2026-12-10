@@ -43,7 +43,8 @@ public class InstagramPostOwnershipAccessDeviceTest {
             return revision;
         }
         @Override public SecretRead read(SecretRef ref) {
-            return values.getOrDefault(ref, SecretRead.missing());
+            SecretRead value = values.get(ref);
+            return value == null ? SecretRead.missing() : value;
         }
         @Override public void delete(SecretRef ref) { values.remove(ref); }
     }
