@@ -2,8 +2,8 @@
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
   "verifiedRemoteMain": "6939a62afb22adf01c04f87620819b6afd7c9537",
-  "live": "STOPPED_L1_SHARES_ABSENT_USER_CONFIRMED_NUMERIC_TARGET",
-  "metaRequests": 6,
+  "live": "STOPPED_CONFIRMED_TARGET_NEW_VS_SHARES_ABSENT",
+  "metaRequests": 7,
   "externalWrites": 0,
   "ticket": "SP-046",
   "status": "PASS_OFFLINE_DEFAULT_PRODUCTION_BINDING",
@@ -21,7 +21,7 @@
   "actual": null,
   "coverage": null,
   "excludedSamples": [],
-  "reason": "Share prescreen missing; targeted verify/raw require new explicit approval. Numeric engagement/rate alignment and impression remain blocked.",
+  "reason": "Provider share omission remains unproven; no blind repeat. Numeric real E/ER requires provider count, independent compatible alignment and equivalent supported impression.",
   "blockers": [
     {
       "owner": "Nghị",
@@ -53,7 +53,7 @@
   "followerInputEvidencePR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
   "productionProjectionReconciliation": "PASS_LOCAL_FORMULA_BINDING_AND_EXISTING_FOLLOWER_REPLAY_NUMERIC_REAL_E_ER_NOT_RUN",
   "candidateP2Evidence": "docs/evidence/sp-046/p2-2026-12-08/results.json",
-  "note": "L1 one GET returned exact owner/numeric permalink but shares ABSENT. User confirmed returned numeric target, no count/grant/root/collection created. Existing root retained; old six collection slots frozen.",
+  "note": "Current nine-GET proposal authorized by user; NEW_VS used one GET on confirmed existing target, HTTP200 exact ID/shares ABSENT. Stop, eight new and six old slots frozen; all14 roots and old history exact.",
   "publicationAssessmentDate": "2026-12-11",
   "scope": "PRODUCTION_V8_PROJECTION_RECONCILIATION_ONLY; separate SP045 follower input evidence below",
   "followerInputMetaRequests": 7,
@@ -65,7 +65,7 @@
     "reconciliation": "https://github.com/nigPeter2503/Social_Pilot/blob/feat/sp-045-production-snapshots/docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json"
   },
   "offlineCalculatorReplay": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
-  "newMetaRequests20261211": 6,
+  "newMetaRequests20261211": 7,
   "reviewAssessmentDate": "2026-12-11",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
@@ -172,25 +172,27 @@
     "originalApproved": 10,
     "vs2Approved": 1,
     "resolveL1Approved": 1,
-    "approved": 12,
-    "priorUsed": 5,
+    "confirmedTargetApproved": 9,
+    "approved": 21,
+    "priorUsed": 6,
     "newUsed": 1,
-    "used": 6,
-    "unusedOldCollectionSlots": 6,
-    "status": "STOPPED_L1_SHARES_ABSENT_USER_CONFIRMED_NUMERIC_TARGET",
-    "phaseLedger": "docs/evidence/sp-046/resolve-l1-2026-12-11/phase-ledger.json",
-    "approvalReceipt": "docs/evidence/sp-046/resolve-l1-2026-12-11/approval.json",
+    "used": 7,
+    "unusedOldSlotsFrozen": 6,
+    "unusedNewSlotsFrozen": 8,
+    "status": "STOPPED_CONFIRMED_TARGET_NEW_VS_SHARES_ABSENT",
+    "phaseLedger": "docs/evidence/sp-046/confirmed-target-2026-12-11/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/confirmed-target-2026-12-11/approval.json",
     "automaticResume": false,
     "retryAllowed": false,
     "budgetReset": false,
-    "blockedBy": "L1_SHARES_ABSENT_NEXT_BUDGET_UNAPPROVED"
+    "blockedBy": "NEW_VS_SHARES_ABSENT_NO_LATER_PHASE"
   },
   "live10Owner20261211": {
     "report": "docs/sp-046-live10-owner-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
     "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
   },
-  "sourceManifest": "docs/evidence/sp-046/resolve-l1-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/confirmed-target-2026-12-11/source-manifest.json",
   "live10ProxyResume20261211": {
     "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
@@ -231,5 +233,15 @@
     "nextProposal": "docs/contracts/sp046-confirmed-target-collection-proposal.json",
     "requestedNextGet": 9,
     "approvedNextGet": 0
+  },
+  "confirmedTarget20261211": {
+    "sourceCommit": "33beea61d74c4eb4b88d95c994da302466ae671c",
+    "report": "docs/sp-046-confirmed-target-2026-12-11.md",
+    "results": "docs/evidence/sp-046/confirmed-target-2026-12-11/results.json",
+    "newMetaGet": 1,
+    "approvedNewGet": 9,
+    "unusedNewSlotsFrozen": 8,
+    "shareCountVerified": false,
+    "ticketComplete": false
   }
 }

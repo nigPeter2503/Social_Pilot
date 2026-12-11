@@ -1,0 +1,7 @@
+{
+  "nonce": "7fe15f5354914c00b6a133143a8596b4",
+  "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+  "phase": "NEW_VS",
+  "noRetry": true,
+  "priorUsedGet": 6
+}

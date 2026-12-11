@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "currentGraphTlsReservations": 1,
+  "currentUpstreamConnections": 1,
+  "priorUsed": 6,
+  "cumulativeUsed": 7,
+  "client": {
+    "admitted": 1,
+    "network": 1,
+    "sent": 1
+  },
+  "wholeAppZeroIoClaim": false,
+  "encryptedPath": "HOST_CONNECT_SNI_ONLY_EXACT_METHOD_URL_BY_CLIENT_AND_PHASE_ARM",
+  "clockDomains": "HOST_AUDIT_UTC_AND_ANDROID_RECEIVED_AT_RECORDED_SEPARATELY_NO_CLOCK_REWRITE"
+}

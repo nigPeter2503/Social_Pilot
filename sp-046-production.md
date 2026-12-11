@@ -1,3 +1,22 @@
+## Hoàn tất phần có thể làm ngay · 11/12/2026
+
+Mục tiêu: thực thi đúng ngân sách hiện hành và chuẩn bị bằng chứng review; không hạ tiêu chí numeric thật hoặc ghi Done khi chưa đủ đầu vào.
+
+- [x] Pin branch/head f7b741b, main6939a62/v7, dữ liệu và receipt; giữ nguyên SP045/SP047/SP048.
+- [x] Bind approval chat mới cho9GET/3URL/target1427548503779474_122117042619532657, NEW_VS trước; tests chống retry/budget transfer/clock giả.
+- [x] Build/lint/test; pin source/APK/signer, clonev7/grant/14root/Room/pending0; listener→boot→closed/open403 probe.
+- [x] Chạy từng phase đã duyệt, mỗi phase1GET; thiếu/null/mismatch/quyền/proxy bất thường thì dừng; không tiêu phase sau khi fail.
+- [x] Offline/restart readback, bảo toàn dữ liệu, restore test APK, tắt clone/gate; lưu ledger/audit đã lọc.
+- [x] Tự review correctness Provider→journal→collector→projection→DTO với baseline main6939a62; xác minh counterargument trước khi sửa lỗi.
+- [x] Hoàn tất phần offline/research không cần GET còn khả thi; đối chiếu riêng ba tiêu chí Issue48, follower history, numeric alignment/impression và consumer ACK.
+- [x] JSON/link/secret scan, diff check và chuẩn bị publication chỉ SP046. Trạng thái push/PR127/body/CI/reviews cuối được ghi ở receipt/master workspace sau publication; không comment/requestreview/merge/đóngIssue/Done.
+
+Kết quả hiện hành: **NEW_VS HTTP200 exact ID/shares ABSENT → stop sau1/9GET; tổng7/21,14slots khóa.** Không retry hoặc chạy tám phase còn lại. Không xác lập thêm production defect trong phạm vi review. JVM828/61, harness806/59, Node26/26, loopback6/6, fixture75 và replay follower2account PASS. Clone/AVD gốc giữ nguyên; clone/gate đã tắt. [Báo cáo và đầu vào còn thiếu](docs/sp-046-confirmed-target-2026-12-11.md). Numeric E/ER và consumer ACK còn blocked, chưa Done.
+
+Các mốc bên dưới là lịch sử; trạng thái ngân sách hiện hành trước lượt này ở [L1](docs/sp-046-resolve-l1-2026-12-11.md).
+
+---
+
 **Publication update:** source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
 
 # Current local checklist · 08/12/2026

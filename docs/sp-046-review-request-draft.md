@@ -1,13 +1,13 @@
 # SP-046 review draft · chưa gửi
 
-Production source `458ac4477fe74f64993f90589f0427e6452bbc71`: schema8/migration7→8 đã implement/QA, main6939a62/v7; default Provider/registry/shared Snapshot/store/planner, durable query UUID/cohort/replay/cleanup, DTO/query0.1.0 giữ nguyên.
+Production source458ac44: schema8/migration7→8 từ main6939a62/v7, default Provider/registry/shared store/planner, durable UUID/cohort/replay/cleanup và DTO/query0.1.0 đã implement/QA. Hai P2 cũ (missing frozen plan và mixed job/cohort) đã có guards/regression; human re-review còn chờ.
 
-Live clonev7 dùng6/12GET. L1 HTTP200 exact owner/numeric permalink nhưng shares ABSENT → stop; user xác nhận numeric target1427548503779474_122117042619532657 đúng bài. Provider pfbid mapping/count chưa có. Rootabbd6400 đã tồn tại, không import/grant/sample/attempt/T1 mới; sáu slots cũ frozen. Không chuyển verify receipt/UI count thành measurement/AVAILABLE. Offline process mới readback14tables mọi cột, hai journal và6snapshot/6attempt cũ exact; baseline test restore, clone/gate tắt, original AVD không boot.
+User duyệt budget hiện hành9GET/3URL. Test-only source33beea6 chạy NEW_VS trước: HTTP200 exact target1427548503779474_122117042619532657 nhưng shares ABSENT→PARTIAL/PROVIDER_OMITTED, verifiedfalse và dừng sau1/9GET. Tổng7/21,8phase mới và6slots cũ frozen; không retry/redirect hoặc chuyển slot. Rootabbd6400, grant, journal và lịch sử exact, không import/grant/sample/attempt/T1 mới. Clone/gate tắt, test baseline restored, originalAVD không boot.
 
-Test-only sourceaebc31c: build app/test, JVM823/60, harnessv7 801/58, lint0error/74warning, Node22/22, loopback6/6 PASS. Preflight/probes/L1/offline readback thực chạy source mới. API23/36 88+6/API là history458ac44, không gọi là rerun. Production/formula/DTO không đổi.
+Build app/test, JVM828/61, harnessv7 806/59, lint0error/74warning, Node26/26, loopback6/6 PASS. Fixture75 MO_PHONG và replay follower thật2account chạy mới PASS. Preflight/probes/NEW_VS/offline restart thực chạy source33beea6; API23/36 88+6/API là history458ac44, không rerun source mới. Không suy metric counters thành0IO toàn app.
 
-Phần cần review khi được phép gửi: migration/preservation; Provider discovery trênIO và grant/query boundaries; durable lifecycle/cancel/cache/cleanup; missing/0/unsupported/definition policies; independent alignment giữ null và provenance thật; live evidence/counters/budget không reset. Thiện cần consumer ACK binding458ac44/filter/formula/null/freshness/lifecycle. Hai human approvals và CI đúng publication head theo quy trình riêng.
+Phần cần review khi được phép gửi: migration/preservation, Provider/current-grant/registry, durable UUID/cohort/replay/atomic cleanup, missing/zero/definition và independent alignment/null, provenance/clock giữ nguyên, queued callback cancellation và actual live evidence/budget. Thiện cần consumerACK binding458ac44/filter/formula/null/freshness/lifecycle; human re-review haiP2 và haiapproval đúnghead theo quy trình riêng.
 
-Còn kỹ thuật: provider shares/compatible rawT1/T2; independent observedAt/basis/bounds alignment; equivalent supported impression hoặc định nghĩa rate mới được chấp thuận. [Ba URL/9GET đề xuất, NEW_VS chạy trước](sp-046-resolve-l1-2026-12-11.md) chưa được duyệt, không bảo đảm numericE/ER. [Bảng đầu vào](sp-046-completion-inputs-2026-12-11.md).
+Chưa đủ nghiệm thu numeric real E/ER: provider share omission chưa rõ; cần compatible rawT1T2+independent observedAt/basis/bounds và equivalent supported impression/definition mới được chấp thuận. [Báo cáo/Issue48](sp-046-confirmed-target-2026-12-11.md) · [Provider inputs/escalation draft](sp-046-provider-inputs-2026-12-11.md). Không đề xuất GET lặp lại khi đầu vào chưa đổi.
 
-Chỉ là file nháp, không comment/requestreview/merge/Issueclose/Done. SP047/048 ngoài phạm vi.
+Chỉ là draft chưa gửi. Giữ PR127 Draft/chưaDone, không comment/requestreview/merge/đóngIssue, không SP047/048.

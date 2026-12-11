@@ -1,5 +1,15 @@
 # SP-046: xử lý shares thiếu và đầu vào để hoàn tất
 
+## Hiện hành sau approval9GET và NEW_VS
+
+User đã duyệt ngân sách hiện hành9GET/3URL. **NEW_VS đã dùng1GET, HTTP200 exact ID nhưng shares ABSENT → PARTIAL/PROVIDER_OMITTED, dừng**. Tổng7/21,8phase mới và6slots cũ khóa; không retry hoặc tự dùng tiếp. Root/grant/journal/history giữ nguyên, không sample/attempt/T1 mới; clone offline/tắt và test baseline restored.
+
+[Báo cáo hiện hành và đối chiếu Issue48](sp-046-confirmed-target-2026-12-11.md) · [Provider inputs/escalation draft chưa gửi](sp-046-provider-inputs-2026-12-11.md) · [Results](evidence/sp-046/confirmed-target-2026-12-11/results.json). Phần không cần GET đã làm: build/JVM828/61, harness806/59, lint0/74, Node26/26, loopback6/6, fixture75 và replay2account; tự review correctness, packet đã lọc. Chưa xác lập production bug mới cần sửa trong phạm vi rà.
+
+Còn đầu vào Provider cho share omission/count, independent compatible alignment, equivalent supported impression/định nghĩa mới và ACK Thiện. Nghị sở hữu kỹ thuật; Minh xác nhận metadata/config OAuth khi cần, không tự reconnect; user không cần gửi token hoặc tự tạo proof. **Không đề xuất GET lặp lại khi đầu vào chưa đổi.** Chưa đủ nghiệm thu numeric real E/ER, PR127 giữ Draft/chưaDone.
+
+**Toàn bộ các trạng thái “hiện hành” bên dưới là capture trước NEW_VS.** Proposal9GET “chưa duyệt” ở các capture cũ đã được approval receipt mới thay thế; kết quả thực tế là dùng1/9 rồi dừng.
+
 ## Hiện hành sau RESOLVE_L1 và xác nhận target
 
 **Đã dùng1/1 GET L1 được duyệt, tổng6/12; sáu slots cũ frozen.** HTTP200, owner đúng, candidate `1427548503779474_122117042619532657`, permalink numeric, **shares ABSENT** nên L1 failed và đã dừng. User sau đó xác nhận **“Đúng bài tôi đã gửi”**; mapping chọn target đã có xác nhận user, chưa có provider pfbid proof/count. Root `abbd6400-7e2c-414a-9158-568b230f9f76` đã tồn tại, không import; không grant/journal/sample/attempt/T1 mới. Clone offline/restart readback exact, baseline test restore và clone/gate đã tắt.
