@@ -2,23 +2,34 @@ package com.socialpilot.app.data.ai.pipeline;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeTrue;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteException;
+import android.graphics.BitmapFactory;
+import android.os.Bundle;
+import android.os.Process;
 import androidx.room.Room;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.data.ai.image.BitmapTemplateRenderer;
+import com.socialpilot.app.data.ai.image.ImageService;
+import com.socialpilot.app.data.ai.image.ImageStore;
 import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.domain.agent.ChannelBranch;
+import com.socialpilot.app.domain.agent.ChannelPackage;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
 import com.socialpilot.app.domain.agent.CheckpointPolicy.Write;
+import com.socialpilot.app.domain.agent.ImageAsset;
+import com.socialpilot.app.domain.agent.ImageSpec;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.agent.PipelineStage;
@@ -31,10 +42,13 @@ import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
 import com.socialpilot.app.domain.contract.ai.AttemptLedger;
 import com.socialpilot.app.domain.contract.ai.UsageRecord;
+import java.io.File;
 import java.math.BigDecimal;
+import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Currency;
+import java.util.Deque;
 import java.util.EnumMap;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -44,6 +58,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -178,6 +193,154 @@ public final class RoomCheckpointDeviceTest {
             ledgerDatabase.close();
             context.deleteDatabase(ledgerName);
         }
+    }
+
+    @Test public void restorePackageAndUncertainAttemptAcrossProcesses() {
+        Bundle args = InstrumentationRegistry.getArguments();
+        String phase = args.getString("sp033Phase");
+        assumeTrue("Run with separate seed and recover instrumentation commands", phase != null);
+        assertTrue("Expected seed or recover", "seed".equals(phase) || "recover".equals(phase));
+        String fixture = "sp033-restart-" + UUID.fromString(args.getString("sp033Fixture"));
+        String checkpointName = fixture + ".db";
+        String ledgerName = fixture + "-ledger.db";
+        File directory = new File(context.getFilesDir(), fixture);
+        CheckpointTestDatabase checkpointDb = Room.databaseBuilder(context, CheckpointTestDatabase.class,
+                checkpointName).build();
+        LedgerDatabase ledgerDb = LedgerDatabase.open(context, ledgerName);
+        boolean preserve = true;
+        try {
+            RoomFixtureCheckpointStore checkpoint = new RoomFixtureCheckpointStore(checkpointDb);
+            BudgetLedger ledger = new BudgetLedger(ledgerDb.store(), () -> 50);
+            PipelineInput input = input("Weekend book swap", FB, IG);
+            AiRequest request = new AiRequest(fixture, FB.channelId, FB.connectionRevision,
+                    PipelineStage.DRAFT.stepId, "fixture-attempt", AiRequest.Provider.OPENAI,
+                    "fixture-model", AiRequest.Task.TEXT, "fixture prompt", 50);
+            ImageStore images = new ImageStore(directory);
+            AtomicInteger selections = new AtomicInteger();
+            AiGateway.Selections locked = task -> {
+                selections.incrementAndGet();
+                return null;
+            };
+            ImageService templates = new ImageService(locked, Collections.emptyMap(), provider -> false, null,
+                    images, new BitmapTemplateRenderer(), ImageService.CALLER_REVISION, Runnable::run, () -> 50);
+            if ("seed".equals(phase)) {
+                assertNull(checkpoint.load(fixture));
+                preserve = false;
+                seedProcessCheckpoint(checkpoint, ledger, input, request, templates);
+                preserve = true;
+            } else {
+                int previousPid = Integer.parseInt(args.getString("sp033SeedPid"));
+                assertTrue(previousPid > 0);
+                assertNotEquals(previousPid, Process.myPid());
+                PipelineSnapshot stored = checkpoint.load(fixture);
+                assertNotNull(stored);
+                preserve = false;
+                assertEquals(ChannelBranch.Status.RUNNING, stored.branch(FB.channelId).status);
+                assertEquals(1, ledger.recoverInterrupted());
+                Deque<Runnable> tasks = new ArrayDeque<>();
+                AtomicReference<PipelineSnapshot> observed = new AtomicReference<>();
+                AiGateway gateway = new AiGateway(locked, new EnumMap<>(AiRequest.Provider.class),
+                        provider -> false, ledger, Runnable::run, () -> 50);
+                ChannelPipeline runtime = new ChannelPipeline(gateway, tasks::addLast, () -> 50, checkpoint, templates);
+                PipelineSnapshot recovered = runtime.restore(input, stored, observed::set).snapshot();
+                assertEquals("Only snapshot delivery may be scheduled on restore", 1, tasks.size());
+                tasks.removeFirst().run();
+                assertNotNull(observed.get());
+                assertEquals(recovered.revision, observed.get().revision);
+                assertTrue(tasks.isEmpty());
+                assertEquals(0, selections.get());
+                assertEquals(4, recovered.revision);
+                assertEquals(4, checkpoint.load(fixture).revision);
+                assertEquals(Write.STALE, checkpoint.save(stored));
+                verifyRecoveredPackage(recovered, input, request, ledger, images);
+            }
+            Bundle evidence = new Bundle();
+            evidence.putInt("sp033Pid", Process.myPid());
+            InstrumentationRegistry.getInstrumentation().sendStatus(2, evidence);
+        } finally {
+            ledgerDb.close();
+            checkpointDb.close();
+            if (!preserve) {
+                context.deleteDatabase(ledgerName);
+                context.deleteDatabase(checkpointName);
+                new ImageStore(directory).cleanup(Collections.emptySet());
+                directory.delete();
+            }
+        }
+    }
+
+    private static void seedProcessCheckpoint(RoomFixtureCheckpointStore checkpoint, BudgetLedger ledger,
+                                              PipelineInput input, AiRequest request, ImageService templates) {
+        ledger.setLimits(new AttemptLedger.Limits("USD", 100, 1_000, "UTC"));
+        AiCostEstimate cost = AiCostEstimate.text(25, 0, 0, BigDecimal.ONE, BigDecimal.ONE,
+                BigDecimal.ONE, Currency.getInstance("USD"), "fixture-price");
+        assertEquals(Admission.RESERVED, ledger.reserve(request, AiTaskType.CONTENT_TEXT, cost));
+        assertTrue(ledger.claimDispatch(request.requestId));
+        ChannelBranch active = ChannelBranch.initial(FB, true)
+                .withStage(completed(PipelineStage.OUTLINE, "fb-outline", "Facebook outline"));
+        active = active.withStage(active.stage(PipelineStage.DRAFT).running(2, 31)
+                .accepted(request.requestId).streaming("Facebook partial"));
+
+        AtomicReference<ImageService.Result> rendered = new AtomicReference<>();
+        templates.template(new ImageService.Request(request.sessionId, IG, PipelineStage.IMAGE.stepId,
+                ImageSpec.defaults(IG.platform), "Book swap poster", "Book swap", "Saturday"), rendered::set);
+        ImageService.Result image = rendered.get();
+        assertNotNull(image);
+        assertEquals(ImageService.Result.Status.READY, image.status);
+        StageResult draft = completed(PipelineStage.DRAFT, "ig-draft", "Instagram caption");
+        String review = "VERDICT: PASS";
+        ChannelBranch sibling = ChannelBranch.initial(IG, true)
+                .withStage(completed(PipelineStage.OUTLINE, "ig-outline", "Instagram outline"))
+                .withStage(draft)
+                .withRuleCheck(completed(PipelineStage.RULE_CHECK, "ig-rule", review),
+                        RuleCheck.of(review, draft.text, Collections.emptyList()))
+                .withStage(completed(PipelineStage.IMAGE_PROMPT, "ig-prompt", "Book swap poster"))
+                .withStage(StageResult.initial(PipelineStage.IMAGE).running(1, 12)
+                        .imageFinished(StageResult.Status.COMPLETED, null, image.asset, image.reason,
+                                null, null, null, false, false, 20))
+                .withStatus(completed(PipelineStage.PACKAGE, null, ""), ChannelBranch.Status.COMPLETE, null);
+        PipelineSnapshot snapshot = snapshot(request.sessionId, input, 3, active, sibling);
+        assertNotNull(ChannelPackage.of(snapshot, IG.channelId));
+        assertEquals(Write.ACCEPTED, checkpoint.save(snapshot));
+    }
+
+    private static void verifyRecoveredPackage(PipelineSnapshot recovered, PipelineInput input, AiRequest request,
+                                               BudgetLedger ledger, ImageStore images) {
+        assertEquals(request.sessionId, recovered.sessionId);
+        ChannelBranch interrupted = recovered.branch(FB.channelId);
+        assertEquals(ChannelBranch.Status.INTERRUPTED, interrupted.status);
+        assertEquals(PipelineStage.DRAFT, interrupted.resumeStage());
+        StageResult draft = interrupted.stage(PipelineStage.DRAFT);
+        assertEquals(StageResult.Status.INTERRUPTED, draft.status);
+        assertEquals(2, draft.attempt);
+        assertEquals("Facebook partial", draft.text);
+        assertEquals(request.requestId, draft.requestId);
+        assertNull(ChannelPackage.of(recovered, FB.channelId));
+        assertEquals(1, ledger.forMonth("1970-01").size());
+        UsageRecord usage = ledger.forMonth("1970-01").get(0);
+        assertEquals(request.sessionId, usage.sessionId);
+        assertEquals(draft.requestId, usage.requestId);
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, usage.settlement);
+        assertEquals(25, ledger.currentSpend().dayMicros);
+
+        ChannelPackage sibling = ChannelPackage.of(recovered, IG.channelId);
+        assertNotNull(sibling);
+        assertTrue(sibling.matchesCurrentInput(input));
+        assertEquals("Instagram caption", sibling.draft);
+        assertEquals("Book swap poster", sibling.imagePrompt);
+        assertEquals(ImageAsset.Kind.TEMPLATE, sibling.image.kind);
+        assertEquals("image/png", sibling.image.mimeType);
+        assertNotNull(sibling.image.templateId);
+        File png = images.file(sibling.image.ref);
+        assertNotNull(png);
+        assertEquals(sibling.image.byteSize, png.length());
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(png.getAbsolutePath(), bounds);
+        assertEquals(1080, bounds.outWidth);
+        assertEquals(1350, bounds.outHeight);
+        assertEquals(bounds.outWidth, sibling.image.widthPx);
+        assertEquals(bounds.outHeight, sibling.image.heightPx);
     }
 
     @Test public void concurrentClaimsOnTwoDatabaseHandlesHaveOneWinner() throws Exception {

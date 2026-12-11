@@ -2,7 +2,7 @@
 
 Issue [#35](https://github.com/nigPeter2503/Social_Pilot/issues/35) · F2.B4/B5 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-031 ([pipeline văn bản](agent-pipeline-text-stages.md)), SP-029 ([ledger](ai-budget-ledger-contract.md)). Người cần chốt cùng: Thiện (schema/boundary), Minh (sự kiện ngắt kênh).
 
-> **Trạng thái: PARTIAL.** Đã có policy, giữ phiên qua tạo lại Activity và kiểm chứng checkpoint trên Room thử nghiệm. Store Room production, khôi phục UI sau process death và ca phục hồi xuyên sáu bước còn mở trong #35.
+> **Trạng thái: PARTIAL.** Đã có policy, giữ phiên qua tạo lại Activity và kiểm chứng Room thử qua hai tiến trình, gồm gói sáu bước của nhánh đã hoàn tất. Store Room production, khôi phục UI sau process death và thử tiếp tục phiên từ ứng dụng còn mở trong #35.
 
 ## 1. Đã làm trong 2h
 
@@ -64,7 +64,7 @@ Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log 
 
 ## 7. Đề xuất schema Room — CHƯA ÁP DỤNG, cần chốt với Thiện
 
-Đề xuất lưu checkpoint trong `socialpilot.db` của editor để đối chiếu scope và áp dụng version cùng transaction. `main` đang ở v4 và slot `4 → 5` đã bàn giao cho SP-041. Checkpoint chờ lượt schema riêng. [Bàn giao cho Nghị](https://github.com/nigPeter2503/Social_Pilot/pull/87#issuecomment-7283247653)
+Đề xuất lưu checkpoint trong `socialpilot.db` của editor để đối chiếu scope và áp dụng version cùng transaction. `main` tại `b5dc95fe` ở v6. Lượt `4 → 5` đã vào main qua SP-041 và `5 → 6` qua SP-026. Checkpoint chờ lượt schema riêng sau hai lượt bàn giao cho Nghị. [Thứ tự analytics](https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7489400830)
 
 | Bảng | Cột chính | Khóa |
 |---|---|---|
@@ -95,6 +95,7 @@ Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log 
 | Checkpoint ở thay đổi cấu trúc, không ở delta; revision tăng dần | PASS (unit) | `ChannelPipelineTest.structuralChangesAreCheckpointedButStreamedDeltasAreNot` |
 | Restore không gửi, không reserve; retry dùng requestId mới, giữ outline | PASS (unit, fake provider qua gateway thật) | `ChannelPipelineTest.restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest` |
 | Store Room thử: ghi/đọc/guard và rollback trong transaction | PASS (emulator) | `RoomCheckpointDeviceTest`, DB file riêng thuộc APK test |
+| Đọc lại DB thử và gói sáu bước sau khi dừng tiến trình | PASS (emulator, fixture) | `restorePackageAndUncertainAttemptAcrossProcesses` có lượt seed, `am force-stop` và lượt recover với PID khác. |
 | Process death thật (`am kill` khi đang stream) rồi mở lại app | NOT_RUN | Chưa nối store/UI |
 | Tạo lại Activity khi hai nhánh còn chờ xử lý giữ cùng session | PASS (emulator, fixture) | `AgentRunLifecycleDeviceTest` kiểm tra cùng ViewModel, sessionId và số tác vụ đã xếp hàng, rồi hủy và thử lại riêng Facebook. Xoay khi provider thật đang stream còn NOT_RUN. |
 | Ledger `UNCERTAIN` khớp stage `INTERRUPTED` cùng requestId sau mở lại DB | PASS (emulator, hai DB thử) | `reopenedCheckpointAndLedgerCorrelateTheSameInterruptedAttempt`. Ca production khi app khởi động lại còn NOT_RUN. |
@@ -105,7 +106,7 @@ Không dùng evidence prototype SP-017 thay cho các ca NOT_RUN.
 
 ## 9. Ngoài phạm vi 2h (10h còn lại của #35)
 
-Store Room và migration, khôi phục lúc khởi động, ca process death thật và kiểm thử xuyên đủ sáu bước vẫn thuộc phần tiếp theo của #35. Runtime hiện tại dùng kiểm tra revision hiện có khi hiển thị và khi thao tác từng nhánh.
+Store Room production và migration, khôi phục lúc khởi động và kiểm thử xuyên sáu bước qua UI sau process death vẫn thuộc phần tiếp theo của #35. Runtime hiện tại dùng kiểm tra revision hiện có khi hiển thị và khi thao tác từng nhánh.
 
 ## 10. Giữ phiên khi tạo lại Activity
 
@@ -133,3 +134,23 @@ Store thử chạy I/O đồng bộ trên worker của phép thử. Khi nối pr
 Review trên #120 chỉ ra rằng ViewModel đọc lại snapshot mới nhất cho mỗi callback. Khi chunk và terminal cùng nằm trong hàng đợi main thread, UI có thể bỏ qua snapshot RUNNING. ViewModel nhận đúng dữ liệu của từng revision theo thứ tự, đồng thời kiểm lại các kênh còn hiệu lực trước khi render. Mỗi kênh hiển thị tên bước hiện tại hoặc bước đã lỗi bằng tài nguyên VI/EN.
 
 `AgentRunLifecycleDeviceTest.renderedStreamSurvivesRecreationAndQueuedTerminalDoesNotSkipRunningText` tái hiện trên `cf44962`: ca test thấy đoạn đầu trước khi kết thúc, nhưng thiếu trạng thái RUNNING chứa cả hai đoạn khi worker đã phát terminal. Trên bản sửa, ca test thấy cả hai cập nhật đúng thứ tự, tạo lại Activity giữa stream vẫn giữ sessionId và chỉ có một dispatch fixture. Chạy cùng lớp Room checkpoint trên emulator API 37, Windows 11 build 26200, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và compile SDK 36. Stream đi qua gateway và ledger thật trên DB thử, với provider điều khiển trong test.
+
+## 13. Phục hồi gói và ledger qua hai tiến trình thử
+
+Ngày 08/12/2026, Đạt kiểm trên cây SP-033 từ [`b5dc95fe`](https://github.com/nigPeter2503/Social_Pilot/commit/b5dc95fee71c52e07222c64a8a8c05cc401e19b1). Windows 11 build 26300, JDK 21.0.10, Gradle 8.13, AGP 8.13.2, compile SDK 36 và Room 2.8.5. Bốn tác vụ Gradle ở mục 11 đạt, gồm 749 unit test và lint 0 lỗi, 73 cảnh báo. Trên emulator SocialPilotUiSmoke API 37 x86_64, 7 ca Room thông thường và 2 ca tái tạo Activity đạt. Hai ca SP-031 bàn giao gói sang DAO cũng đạt riêng.
+
+Lượt `seed` lưu checkpoint sáu bước, ledger giữ 25 micros cho `DRAFT` Facebook đã đánh dấu dispatch, và PNG template Instagram đã hoàn tất. Lượt `recover` đọc hai file Room sau khi `am force-stop` package thử. Runner ghi PID `10091` và `10142` từ hai lượt đạt. Facebook giữ đúng `requestId`, attempt và partial text, chuyển sang `INTERRUPTED`. Ledger có một dòng `UNCERTAIN`, giữ nguyên 25 micros. Snapshot tăng revision, lần ghi từ revision cũ bị từ chối. Instagram vẫn có gói cùng scope với caption và PNG đọc được ở 1080×1350. Executor thử chỉ xếp một tác vụ báo snapshot cho observer. Tác vụ AI và lựa chọn provider đều bằng 0. Executor ứng dụng gốc ở `AppContainer.io` có bốn luồng.
+
+Sau khi cài hai APK như mục 11, chạy trên emulator thử. Hai lượt dùng chung UUID, chỉ chạy `recover` sau khi `seed` báo `OK (1 test)`. Lấy PID từ dòng `sp033Pid=` của lượt `seed`.
+
+```powershell
+$case = 'com.socialpilot.app.data.ai.pipeline.RoomCheckpointDeviceTest#restorePackageAndUncertainAttemptAcrossProcesses'
+$runner = 'com.socialpilot.app.test/androidx.test.runner.AndroidJUnitRunner'
+$fixture = [Guid]::NewGuid().ToString()
+adb -s emulator-5564 shell am instrument -w -e class $case -e sp033Phase seed -e sp033Fixture $fixture $runner
+$seedPid = Read-Host 'PID sp033Pid tu luot seed'
+adb -s emulator-5564 shell am force-stop com.socialpilot.app
+adb -s emulator-5564 shell am instrument -w -e class $case -e sp033Phase recover -e sp033Fixture $fixture -e sp033SeedPid $seedPid $runner
+```
+
+Ca trên tạo snapshot thử với Facebook còn `RUNNING` và Instagram đã hoàn tất trước khi tiến trình dừng. Chạy restore trực tiếp qua service và adapter thử. Các mục `NOT_RUN` ở production gồm migration, load/claim khi khởi động UI, kill giữa stream thật và retry hai kênh qua UI sau restore. Các mục này cần nối store production, giữ lượt schema analytics đã giao và kiểm lại trên revision tích hợp.
