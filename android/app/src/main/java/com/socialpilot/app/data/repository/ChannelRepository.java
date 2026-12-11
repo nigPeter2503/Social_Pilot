@@ -316,6 +316,7 @@ public final class ChannelRepository {
             row.dataAccessExpiresAtMillis = null;
             row.effectiveExpiresAtMillis = System.currentTimeMillis(); // The grant ended at disconnect.
             channels.save(row);
+            database.publishJobs().deleteUnsentJobs(scope.channelId, scope.connectionRevision);
             return row;
         });
     }

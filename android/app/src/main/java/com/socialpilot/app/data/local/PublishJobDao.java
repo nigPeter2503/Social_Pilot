@@ -39,6 +39,12 @@ public abstract class PublishJobDao {
     @Query("SELECT * FROM publish_jobs WHERE jobId = :jobId")
     public abstract PublishJobEntity job(String jobId);
 
+    /** Only remove jobs that never obtained a dispatch claim. Request keys cascade with the job. */
+    @Query("DELETE FROM publish_jobs WHERE channelId = :channelId AND connectionRevision <= :revision "
+            + "AND state IN ('QUEUED', 'REJECTED') AND dispatchId IS NULL AND containerId IS NULL "
+            + "AND postId IS NULL AND permalink IS NULL AND localPostId IS NULL")
+    public abstract void deleteUnsentJobs(String channelId, long revision);
+
     @Query("SELECT j.* FROM publish_jobs j JOIN channels c ON c.channelId = j.channelId "
             + "AND c.connectionRevision = j.connectionRevision WHERE j.briefId = :briefId "
             + "AND j.channelId = :channelId AND c.status != 'DISCONNECTED'")
