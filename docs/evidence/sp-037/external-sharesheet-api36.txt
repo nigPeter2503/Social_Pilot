@@ -1,0 +1,8 @@
+
+com.socialpilot.app.ui.ExternalShareDeviceTest:...
+
+Time: 32.547
+
+OK (3 tests)
+
+
