@@ -174,6 +174,19 @@ requestId không mặc định là idempotency key của Facebook/Instagram.
 SP-025 cung cấp `MetaPublishAdapter` cho Worker qua `AppContainer`. Worker truyền
 credential đúng kênh/revision sau khi kiểm phiên bản đã duyệt và giữ claim của job.
 Facebook Page gửi JPEG/PNG cục bộ qua multipart và nhận `post_id` của bài Page.
+Worker đọc MIME từ nội dung tệp private của version đã duyệt trước khi claim dispatch.
+Tên tham chiếu trong ImageStore có thể kết thúc bằng .png cho cả JPEG.
+Trên AVD API 36, FacebookPhotoWorkerDeviceTest đã duyệt version trong Room và
+đối chiếu multipart tại HTTPS mock server với cùng caption hai dòng (VI và emoji).
+
+| Fixture | Byte | Content-Type của source | SHA-256 của bytes đã duyệt và bytes nhận |
+|---|---:|---|---|
+| approved.jpg | 5.050 | image/jpeg | af29d1b6271ce443646b47ca9bb00894c3c19dc992def9d8fe65d325d2e2aa6a |
+| approved.png | 3.156 | image/png | f0bf94e598b8941b9461ed8438aae8709932cde903f6c5573ee660cf1a23a15f |
+
+Hai job hợp lệ đạt SUCCESS qua phản hồi fixture. Ca bytes không nhận diện được
+trả INVALID_CONTENT và mock server nhận 0 request. [Contract SP-025/SP-036](https://github.com/nigPeter2503/Social_Pilot/issues/38#issuecomment-7615763317)
+
 Instagram chuẩn bị container bằng URL ảnh HTTPS. Worker lưu container ID trước lệnh
 publish để có thể tra lại trạng thái khi mất phản hồi.
 
