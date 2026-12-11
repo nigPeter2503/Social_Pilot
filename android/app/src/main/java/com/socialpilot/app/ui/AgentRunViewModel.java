@@ -11,6 +11,7 @@ import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.local.BriefDao.BriefSnapshot;
 import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.data.repository.BriefRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.ChannelPackage;
@@ -33,16 +34,6 @@ import java.util.concurrent.Executor;
 /** Owns one explicit run for the lifetime of the preview screen's ViewModel. */
 public final class AgentRunViewModel extends ViewModel {
     enum State { READY, LOADING, RUNNING, INVALID_INPUT }
-    static final class Handoff {
-        final String channelId;
-        final boolean saved;
-
-        Handoff(String channelId, boolean saved) {
-            this.channelId = channelId;
-            this.saved = saved;
-        }
-    }
-
     private static final class RunInput {
         final PipelineInput input;
         final long briefRevision;
@@ -62,15 +53,21 @@ public final class AgentRunViewModel extends ViewModel {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<State> state = new MutableLiveData<>(State.READY);
     private final MutableLiveData<PipelineSnapshot> snapshots = new MutableLiveData<>();
-    private final MutableLiveData<Handoff> handoff = new MutableLiveData<>();
+    private final MutableLiveData<String> handoff = new MutableLiveData<>();
     private ChannelPipeline.Session session;
     private RunInput runInput;
-    private boolean savingPackage;
+    enum PackageState { SAVING, SAVED, FAILED }
+    private final Map<String, PackageState> packageStates = new HashMap<>();
+    private final MutableLiveData<Integer> packageChanges = new MutableLiveData<>(0);
+    private AppContainer persistence;
+    private boolean stopped;
     private boolean cleared;
 
     LiveData<State> state() { return state; }
     LiveData<PipelineSnapshot> snapshots() { return snapshots; }
-    LiveData<Handoff> handoff() { return handoff; }
+    LiveData<String> handoff() { return handoff; }
+    LiveData<Integer> packageChanges() { return packageChanges; }
+    PackageState packageState(String channelId) { return packageStates.get(channelId); }
 
     void acknowledgeHandoff() { handoff.setValue(null); }
 
@@ -78,12 +75,14 @@ public final class AgentRunViewModel extends ViewModel {
         return runInput == null ? null : runInput.accounts.get(channelId);
     }
 
-    boolean canOpen(ChannelPackage draft) {
+    private boolean canSave(ChannelPackage draft) {
         return draft != null && runInput != null && runInput.baseVersions.containsKey(draft.target.channelId);
     }
 
     @MainThread
     void startForBrief(AppContainer app, String briefId, ChannelPipeline pipeline) {
+        if (session != null || state.getValue() == State.LOADING) return;
+        persistence = app;
         startPrepared(app.io, () -> prepare(app, briefId), pipeline);
     }
 
@@ -94,7 +93,7 @@ public final class AgentRunViewModel extends ViewModel {
     }
 
     private void startPrepared(Executor reader, Callable<RunInput> load, ChannelPipeline pipeline) {
-        if (cleared || session != null || state.getValue() == State.LOADING) return;
+        if (cleared || stopped || session != null || state.getValue() == State.LOADING) return;
         state.setValue(State.LOADING);
         try {
             reader.execute(() -> {
@@ -103,7 +102,7 @@ public final class AgentRunViewModel extends ViewModel {
                     main.post(() -> begin(input, pipeline));
                 } catch (Exception ignored) {
                     main.post(() -> {
-                        if (!cleared) state.setValue(State.INVALID_INPUT);
+                        if (!cleared && !stopped) state.setValue(State.INVALID_INPUT);
                     });
                 }
             });
@@ -114,7 +113,7 @@ public final class AgentRunViewModel extends ViewModel {
 
     private static RunInput prepare(AppContainer app, String briefId) {
         BriefSnapshot stored = app.database.briefs().snapshot(briefId);
-        Brief brief = app.briefs.loadValidated(briefId);
+        Brief brief = BriefRepository.validated(stored);
         if (stored == null || brief == null) return null;
         Map<String, String> bases = new HashMap<>();
         for (BriefTargetEntity target : stored.targets) bases.put(target.channelId, target.currentVersionId);
@@ -132,7 +131,7 @@ public final class AgentRunViewModel extends ViewModel {
     }
 
     private void begin(RunInput prepared, ChannelPipeline pipeline) {
-        if (cleared) return;
+        if (cleared || stopped) return;
         if (prepared == null || prepared.input == null) {
             state.setValue(State.INVALID_INPUT);
             return;
@@ -143,29 +142,49 @@ public final class AgentRunViewModel extends ViewModel {
     }
 
     @MainThread
-    void openDraft(AppContainer app, String channelId) {
-        if (cleared || session == null || savingPackage) return;
-        ChannelPackage draft = ChannelPackage.of(session.snapshot(), channelId);
-        if (!canOpen(draft)) return;
-        RunInput original = runInput;
-        savingPackage = true;
-        try {
-            app.io.execute(() -> {
-                boolean saved;
-                try {
-                    saved = saveDraft(app, original, draft);
-                } catch (RuntimeException ignored) {
-                    saved = false;
-                }
-                Handoff result = new Handoff(channelId, saved);
-                main.post(() -> {
-                    savingPackage = false;
-                    if (!cleared) handoff.setValue(result);
+    void openDraft(String channelId) {
+        if (!cleared && packageState(channelId) == PackageState.SAVED && handoff.getValue() == null) {
+            handoff.setValue(channelId);
+        }
+    }
+
+    boolean workInProgress() {
+        if (state.getValue() == State.LOADING) return true;
+        if (session != null) {
+            for (ChannelBranch branch : session.snapshot().branches) {
+                if (branch.status == ChannelBranch.Status.RUNNING) return true;
+            }
+        }
+        return false;
+    }
+
+    private void persistCompleted(PipelineSnapshot snapshot) {
+        if (persistence == null) return;
+        for (ChannelBranch branch : snapshot.branches) {
+            String channelId = branch.target.channelId;
+            ChannelPackage draft = ChannelPackage.of(snapshot, channelId);
+            if (!canSave(draft) || packageStates.containsKey(channelId)) continue;
+            packageStates.put(channelId, PackageState.SAVING);
+            RunInput original = runInput;
+            AppContainer app = persistence;
+            try {
+                app.io.execute(() -> {
+                    boolean saved;
+                    try {
+                        saved = saveDraft(app, original, draft);
+                    } catch (RuntimeException failure) {
+                        saved = false;
+                    }
+                    PackageState outcome = saved ? PackageState.SAVED : PackageState.FAILED;
+                    main.post(() -> {
+                        if (cleared) return;
+                        packageStates.put(channelId, outcome);
+                        packageChanges.setValue(packageChanges.getValue() + 1);
+                    });
                 });
-            });
-        } catch (RuntimeException ignored) {
-            savingPackage = false;
-            handoff.setValue(new Handoff(channelId, false));
+            } catch (RuntimeException failure) {
+                packageStates.put(channelId, PackageState.FAILED);
+            }
         }
     }
 
@@ -209,6 +228,7 @@ public final class AgentRunViewModel extends ViewModel {
         // Recheck visibility on the main thread after a possible disconnect, while preserving
         // text and status from this revision so queued deltas are delivered before the terminal.
         PipelineSnapshot current = session.snapshot();
+        persistCompleted(current);
         List<ChannelBranch> visible = new ArrayList<>();
         for (ChannelBranch branch : offered.branches) {
             if (current.branch(branch.target.channelId) != null) visible.add(branch);
@@ -235,9 +255,19 @@ public final class AgentRunViewModel extends ViewModel {
         }
     }
 
+    @MainThread
+    void stop() {
+        if (stopped) return;
+        stopped = true;
+        if (session != null) {
+            session.cancel();
+            persistCompleted(session.snapshot());
+        }
+    }
+
     @Override protected void onCleared() {
         cleared = true;
-        if (session != null) session.cancel();
+        stop();
         main.removeCallbacksAndMessages(null);
     }
 }

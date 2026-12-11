@@ -31,6 +31,69 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class EditorHistoryInstrumentedTest {
+    @Test public void missingSourceImageDoesNotReplaceApprovedCurrentVersion() throws Exception {
+        missingImage(false);
+    }
+
+    @Test public void imageRemovedDuringConfirmationDoesNotInvalidateCurrentApproval() throws Exception {
+        missingImage(true);
+    }
+
+    private void missingImage(boolean removeWhileDialogOpen) throws Exception {
+        SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
+                .getInstrumentation().getTargetContext().getApplicationContext();
+        AppDatabase db = app.container().database;
+        String brief = UUID.randomUUID().toString(), channel = UUID.randomUUID().toString();
+        String first = UUID.randomUUID().toString(), second = UUID.randomUUID().toString();
+        byte[] png = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ"
+                + "AAAADUlEQVQIHWP4z8DwHwAFgAI/ScL/nwAAAABJRU5ErkJggg==", Base64.DEFAULT);
+        String oldImage = app.container().imageStore.save(png).ref;
+        String currentImage = app.container().imageStore.save(png).ref;
+        long now = System.currentTimeMillis();
+        db.briefs().insert(new com.socialpilot.app.data.local.BriefEntity(brief, null, "Image history",
+                "Goal", "Audience", "Tone", "vi", now, now), java.util.Collections.emptyList(),
+                java.util.Collections.singletonList(new BriefTargetEntity(brief, channel, "FACEBOOK")));
+        try {
+            db.editor().saveVersion(new ContentVersion(first, brief, channel, null, "Old", oldImage, now), null, now);
+            db.editor().saveVersion(new ContentVersion(second, brief, channel, first, "Current", currentImage, now + 1), first, now);
+            db.editor().approve(brief, channel, second, now + 2);
+            if (!removeWhileDialogOpen) app.container().imageStore.delete(oldImage);
+            try (ActivityScenario<EditorHistoryActivity> activity = ActivityScenario.launch(
+                    new Intent(app, EditorHistoryActivity.class).putExtra(EditorHistoryActivity.BRIEF_ID, brief)
+                            .putExtra(EditorHistoryActivity.CHANNEL_ID, channel))) {
+                Button[] button = {null};
+                for (int i = 0; i < 200 && button[0] == null; i++) {
+                    activity.onActivity(screen -> button[0] = findRestore(screen, first));
+                    if (button[0] == null) Thread.sleep(20);
+                }
+                assertNotNull(button[0]);
+                if (removeWhileDialogOpen) {
+                    activity.onActivity(screen -> assertTrue(findRestore(screen, first).performClick()));
+                    app.container().imageStore.delete(oldImage);
+                    onView(withText(R.string.history_restore)).inRoot(isDialog()).perform(click());
+                    java.lang.reflect.Field saving = EditorHistoryActivity.class.getDeclaredField("restoring");
+                    saving.setAccessible(true);
+                    boolean[] blocked = {false};
+                    for (int i = 0; i < 200 && !blocked[0]; i++) {
+                        activity.onActivity(screen -> {
+                            Button restore = findRestore(screen, first);
+                            try { blocked[0] = !saving.getBoolean(screen) && restore != null && !restore.isEnabled(); }
+                            catch (IllegalAccessException error) { throw new AssertionError(error); }
+                        });
+                        if (!blocked[0]) Thread.sleep(20);
+                    }
+                    assertTrue(blocked[0]);
+                } else activity.onActivity(screen -> org.junit.Assert.assertFalse(findRestore(screen, first).isEnabled()));
+                assertEquals(2, db.editor().history(brief, channel).size());
+                assertEquals(second, db.editor().link(brief, channel).currentVersionId);
+                assertEquals(second, db.editor().link(brief, channel).approvedVersionId);
+                assertNotNull(app.container().imageStore.file(currentImage));
+            }
+        } finally {
+            db.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM briefs WHERE briefId = ?", new Object[]{brief});
+            app.container().imageStore.delete(oldImage); app.container().imageStore.delete(currentImage);
+        }
+    }
     @Test public void restoreFromHistoryKeepsOldVersionsAndImageWithoutApproval()
             throws Exception {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry

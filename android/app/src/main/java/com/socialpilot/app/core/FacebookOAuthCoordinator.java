@@ -34,6 +34,7 @@ public final class FacebookOAuthCoordinator {
         void onAuthorizationUrl(String url);
         void onConnected(String provider, String displayName, String accountId, String sessionId);
         void onFailure(String code);
+        default void onFailure(String provider, String code) { onFailure(code); }
     }
 
     private final OAuthApi api;
@@ -72,7 +73,7 @@ public final class FacebookOAuthCoordinator {
         try { challenge = Base64.encodeToString(
                 MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII)),
                 Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP); }
-        catch (Exception exception) { starting.set(false); postFailure(listener, "PROVIDER_ERROR"); return; }
+        catch (Exception exception) { starting.set(false); postFailure(listener, provider, "PROVIDER_ERROR"); return; }
         io.execute(() -> {
             try {
                 long generation = store.authorizationGeneration(provider);
@@ -89,8 +90,7 @@ public final class FacebookOAuthCoordinator {
                 store.savePending(result.sessionId, verifier, provider, generation);
                 main.post(() -> { starting.set(false); listener.onAuthorizationUrl(result.authorizationUrl); });
             } catch (Exception exception) {
-                starting.set(false); postFailure(listener, exception instanceof OAuthRequestException
-                        ? ((OAuthRequestException) exception).code : "PROVIDER_ERROR");
+                starting.set(false); postFailure(listener, provider, failureCode(exception));
             }
         });
     }
@@ -98,15 +98,17 @@ public final class FacebookOAuthCoordinator {
     public void handleCallback(Uri callback, Listener listener) {
         if (callback == null || !"socialpilot".equals(callback.getScheme())
                 || !"oauth".equals(callback.getHost()) || !"/callback".equals(callback.getPath())) {
-            postFailure(listener, "INVALID_REDIRECT"); return;
+            postFailure(listener, null, "INVALID_REDIRECT"); return;
         }
         String sessionId = callback.getQueryParameter("sessionId");
         String error = callback.getQueryParameter("error");
         String handoff = callback.getQueryParameter("handoffCode");
         io.execute(() -> {
+            String provider = null;
             try {
                 Pending pending = store.takePending(sessionId);
                 if (pending == null) throw new OAuthRequestException("INVALID_SESSION");
+                provider = pending.provider;
                 if (error != null) throw new OAuthRequestException(allowedError(error));
                 if (handoff == null || !handoff.matches("[A-Za-z0-9_-]{43}")) {
                     throw new OAuthRequestException("INVALID_SESSION");
@@ -120,10 +122,9 @@ public final class FacebookOAuthCoordinator {
                 main.post(() -> listener.onConnected(result.provider, result.displayName,
                         result.externalAccountId, result.sessionId));
             } catch (ExpiredGrantException expired) {
-                postFailure(listener, GRANT_EXPIRED);
+                postFailure(listener, provider, GRANT_EXPIRED);
             } catch (Exception exception) {
-                postFailure(listener, exception instanceof OAuthRequestException
-                        ? ((OAuthRequestException) exception).code : "PROVIDER_ERROR");
+                postFailure(listener, provider, failureCode(exception));
             }
         });
     }
@@ -154,7 +155,15 @@ public final class FacebookOAuthCoordinator {
         catch (IllegalArgumentException ignored) { return "PROVIDER_ERROR"; }
     }
 
-    private void postFailure(Listener listener, String code) { main.post(() -> listener.onFailure(code)); }
+    private static String failureCode(Exception exception) {
+        if (exception instanceof OAuthRequestException) return ((OAuthRequestException) exception).code;
+        if (exception instanceof java.io.IOException) return "NETWORK_ERROR";
+        return "PROVIDER_ERROR";
+    }
+
+    private void postFailure(Listener listener, String provider, String code) {
+        main.post(() -> listener.onFailure(provider, code));
+    }
 
     private static final class OAuthRequestException extends Exception {
         private final String code;

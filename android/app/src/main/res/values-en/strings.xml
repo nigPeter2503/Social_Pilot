@@ -12,7 +12,7 @@
   <string name="language_en">English</string>
   <string name="source_hint">Source (optional)</string>
   <string name="sources_title">Source</string>
-  <string name="source_is_url">Source is a URL</string>
+  <string name="source_is_url">Source is a link</string>
   <string name="source_url_invalid">Enter a valid http or https URL.</string>
   <string name="offline_draft_ready">Offline: you can still save and read briefs on this device; network actions are unavailable.</string>
   <string name="online_draft_ready">Online: briefs are saved on this device. Content creation needs an available channel.</string>
@@ -266,7 +266,7 @@
   <string name="editor_unapproved">Current version not approved.</string>
   <string name="editor_text_required">Enter text before saving.</string>
   <string name="editor_save_version">Save new version</string>
-  <string name="editor_save_error">Could not save. The brief or version may have changed; reopen this screen.</string>
+  <string name="editor_save_error">Could not save. Your caption is still in the editor. Try saving again.</string>
   <string name="editor_approve_title">Approve current version?</string>
   <string name="editor_approve_message">This approves only the local preview. Publishing still needs capability and queue checks.</string>
   <string name="editor_approve_button">Approve version</string>
@@ -276,10 +276,10 @@
   <string name="editor_publish_retry">Try again</string>
   <string name="editor_publish_network_before_send">The connection failed while checking the Facebook Page. The post was not sent.</string>
   <string name="editor_publish_open">Open original post</string>
-  <string name="editor_publish_queued">Queued. The post will be sent when online.</string>
-  <string name="editor_publish_sending">Sending approved post…</string>
-  <string name="editor_publish_unknown">The result is unclear. Check the post on Facebook Page.</string>
-  <string name="editor_publish_link_pending">Post ID saved. Waiting to verify the original link.</string>
+  <string name="editor_publish_queued">Waiting to send. The post will be sent when online if the version is still approved.</string>
+  <string name="editor_publish_sending">Sending…</string>
+  <string name="editor_publish_unknown">Publish result unclear. Check the Facebook Page before sending again.</string>
+  <string name="editor_publish_link_pending">Post ID received. Waiting to verify the link.</string>
   <string name="editor_publish_success">Published.</string>
   <string name="editor_publish_failed">Publishing could not be completed. Check the connection and post status.</string>
   <string name="editor_publish_connection_required">Check publishing permissions or reconnect the channel.</string>

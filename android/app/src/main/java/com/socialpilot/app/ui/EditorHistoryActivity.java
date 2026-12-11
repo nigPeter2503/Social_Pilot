@@ -37,6 +37,7 @@ public final class EditorHistoryActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_editor_history);
+        PrototypeChrome.applyInsets(getWindow(), findViewById(android.R.id.content));
         status = findViewById(R.id.historyStatus);
         entries = findViewById(R.id.historyEntries);
         briefId = getIntent().getStringExtra(BRIEF_ID);
@@ -118,7 +119,7 @@ public final class EditorHistoryActivity extends AppCompatActivity {
                 restore.setText(R.string.history_restore);
                 restore.setContentDescription(getString(R.string.history_restore) + " "
                         + version.versionId);
-                restore.setEnabled(!restoring);
+                restore.setEnabled(!restoring && (version.imageReference == null || imageFile != null));
                 restore.setOnClickListener(view -> new AlertDialog.Builder(this)
                         .setMessage(R.string.history_restore_confirm)
                         .setPositiveButton(R.string.history_restore, (dialog, which) ->
@@ -165,10 +166,18 @@ public final class EditorHistoryActivity extends AppCompatActivity {
         app.container().io.execute(() -> {
             int result;
             try {
+                ContentVersionEntity source = app.container().database.editor().version(sourceVersionId);
+                if (source == null) throw new IllegalStateException("History source changed");
+                // Recheck on the worker after confirmation: cleanup may remove the file
+                // while the dialog is open. Keep the current version and approval intact.
+                if (source.imageReference != null && app.container().imageStore.file(source.imageReference) == null) {
+                    result = R.string.history_image_missing;
+                } else {
                 app.container().database.editor().restoreVersion(briefId, channelId,
                         sourceVersionId, UUID.randomUUID().toString(), expectedCurrentVersionId,
                         expectedBriefUpdatedAt, System.currentTimeMillis());
                 result = R.string.history_restored;
+                }
             } catch (IllegalStateException stale) {
                 result = R.string.history_stale;
             } catch (RuntimeException error) {
