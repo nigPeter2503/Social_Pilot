@@ -1,5 +1,25 @@
 # SP-046: xử lý shares thiếu và đầu vào để hoàn tất
 
+## Hiện hành sau RESOLVE_L1 và xác nhận target
+
+**Đã dùng1/1 GET L1 được duyệt, tổng6/12; sáu slots cũ frozen.** HTTP200, owner đúng, candidate `1427548503779474_122117042619532657`, permalink numeric, **shares ABSENT** nên L1 failed và đã dừng. User sau đó xác nhận **“Đúng bài tôi đã gửi”**; mapping chọn target đã có xác nhận user, chưa có provider pfbid proof/count. Root `abbd6400-7e2c-414a-9158-568b230f9f76` đã tồn tại, không import; không grant/journal/sample/attempt/T1 mới. Clone offline/restart readback exact, baseline test restore và clone/gate đã tắt.
+
+[Báo cáo hiện hành, ba URL exact và thứ tự chín phase](sp-046-resolve-l1-2026-12-11.md) · [Proposal9GET chưa duyệt](contracts/sp046-confirmed-target-collection-proposal.json) · [Results/source](evidence/sp-046/resolve-l1-2026-12-11/results.json). Đề xuất **NEW_VS chạy trước**, đạt mới NEW_VR/VC rồi sáu T1/T2; thiếu/null/mismatch/quyền/proxy bất thường thì dừng. Approved0/used0 cho9GET này. Không gọi thêm bằng quyền L1 hoặc chuyển sáu slots cũ.
+
+| Ai / SP | Đầu vào còn cần để hoàn thành |
+|---|---|
+| Bạn — chọn target/budget SP018/045/046 | Đã xác nhận đúng numeric target. Còn quyết định budget mới tối đa9GET/3URL; không cần token hoặc import root. |
+| Nghị — SP018/045/046 | Provider count hợp lệ của đúng bài, verify rồi rawT1/T2 và readback sau restart. Shares omission chưa có nguyên nhân xác minh. |
+| Nghị — SP020/046 | Independent proof và compatible observedAt/basis/bounds; không sửa clock/tag của các GET tuần tự. |
+| Nghị; Minh nếu cần OAuth — SP018/066/020 | Equivalent supported impression hoặc định nghĩa rate mới được chấp thuận. Không alias views/reach; Insights cần kiểm quyền/task riêng. |
+| Thiện — SP020/046 consumer | ACK binding production458ac44/DTO0.1.0, filter/formula/null/freshness/cancel/lifecycle. |
+
+Source test-only `aebc31c`: JVM823/60, harnessv7 801/58, lint0error/74warning, Node22/22 và proxyloopback6/6 PASS. Source mới thực chạy preflight/probes/L1/offline restart; production458ac44 không đổi, API23/36 88+6/API vẫn là lịch sử source đó. Numeric real E/ER chưa đạt; chínGET không bảo đảm alignment/impression. Chi tiết ba tiêu chí Issue48 và follower evidence riêng ở báo cáo hiện hành. Chưa Done, không gửi review/merge/đóngIssue.
+
+## Lịch sử trước khi L1 được duyệt và thực thi
+
+Phần dưới giữ nguyên proposal/đánh giá tại thời điểm trước L1; mọi “chưa GET”, “5/11”, “xin duyệt1GET” hoặc “chưa resolve numeric ID” bên dưới đã được thay bằng trạng thái hiện hành ở trên.
+
 **Không sửa missing thành0 và không lặp thêm VS trên bài cũ.** VS/VS2 đã chứng minh provider không cung cấp `shares`; chưa chứng minh được nguyên nhân hoặc số share thật. Giữ null/gap, không AVAILABLE, không sample giả. Hướng tiếp theo là ánh xạ đúng bài mới bạn đã chọn rồi verify riêng trên target đó. Chưa gọi Meta GET mới trong lượt này; vẫn **5/11 đã dùng**, sáu slots cũ bị khóa trên bài cũ.
 
 ## Đầu vào bạn đã cung cấp

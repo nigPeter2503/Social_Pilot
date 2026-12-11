@@ -1,0 +1,50 @@
+{
+  "phase": "RESOLVE_L1",
+  "pid": 5735,
+  "at": 1797006096007,
+  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+  "providerAccountId": "1427548503779474",
+  "revision": 1,
+  "ownerImportAuthorized": false,
+  "resolveApproval": "SP046_RESOLVE_L1_20261211_ONE",
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER",
+  "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+  "ownedTargetStatus": "FOUND",
+  "ownershipEvidenceRef": "sp046-fb-owner-readback-O1",
+  "phaseReceipts": {
+    "used": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": true,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": true,
+      "RESOLVE_L1": false
+    },
+    "passed": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": false,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": false,
+      "RESOLVE_L1": false
+    }
+  },
+  "anchorPostId": "1427548503779474_122109617565532657",
+  "anchorLocalPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+  "targetPfbid": "pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql",
+  "approvedUrl": "https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1",
+  "nonce": "f9819cc033f4432c95f1fef079c9e0dc",
+  "limit": 1
+}

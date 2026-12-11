@@ -3,15 +3,15 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
+  "sourceCommit": "aebc31cca30a44aa96c79f8fdfee7f06a11e3a7e",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 817,
-    "suites": 59,
+    "tests": 823,
+    "suites": 60,
     "failures": 0,
     "errors": 0
   },
@@ -163,7 +163,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/resolution-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/resolve-l1-2026-12-11/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -636,19 +636,20 @@
   },
   "activeMetaBudget": {
     "originalApproved": 10,
-    "newApproved": 1,
-    "approved": 11,
-    "priorUsed": 4,
+    "vs2Approved": 1,
+    "resolveL1Approved": 1,
+    "approved": 12,
+    "priorUsed": 5,
     "newUsed": 1,
-    "used": 5,
+    "used": 6,
     "unusedOldCollectionSlots": 6,
-    "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED",
-    "phaseLedger": "docs/evidence/sp-046/vs2-2026-12-11/phase-ledger.json",
-    "approvalReceipt": "docs/evidence/sp-046/vs2-2026-12-11/approval.json",
+    "status": "STOPPED_L1_SHARES_ABSENT_USER_CONFIRMED_NUMERIC_TARGET",
+    "phaseLedger": "docs/evidence/sp-046/resolve-l1-2026-12-11/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/resolve-l1-2026-12-11/approval.json",
     "automaticResume": false,
     "retryAllowed": false,
     "budgetReset": false,
-    "blockedBy": "VS2_SHARES_ABSENT_NO_AVAILABLE"
+    "blockedBy": "L1_SHARES_ABSENT_NEXT_BUDGET_UNAPPROVED"
   },
   "live1020261211": {
     "report": "docs/sp-046-live10-2026-12-11.md",
@@ -688,5 +689,17 @@
     "proposal": "docs/contracts/sp046-replacement-target-proposal.json",
     "requestedGet": 1,
     "approvedGet": 0
+  },
+  "resolveL120261211": {
+    "sourceCommit": "aebc31cca30a44aa96c79f8fdfee7f06a11e3a7e",
+    "report": "docs/sp-046-resolve-l1-2026-12-11.md",
+    "results": "docs/evidence/sp-046/resolve-l1-2026-12-11/results.json",
+    "newMetaGet": 1,
+    "providerPfbidMappingVerified": false,
+    "userTargetConfirmed": true,
+    "shareCountVerified": false,
+    "nextProposal": "docs/contracts/sp046-confirmed-target-collection-proposal.json",
+    "requestedNextGet": 9,
+    "approvedNextGet": 0
   }
 }

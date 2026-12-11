@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "currentGraphTlsReservations": 1,
+  "currentUpstreamConnections": 1,
+  "priorUsed": 5,
+  "cumulativeUsed": 6,
+  "client": {
+    "admitted": 1,
+    "network": 1,
+    "sent": 1
+  },
+  "wholeAppZeroIoClaim": false,
+  "encryptedPath": "HOST_SNI_ONLY_EXACT_METHOD_URL_ENFORCED_BY_CLIENT_AND_PHASE_ARM"
+}

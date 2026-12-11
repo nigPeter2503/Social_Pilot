@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "aebc31cca30a44aa96c79f8fdfee7f06a11e3a7e",
+  "current": {
+    "tests": 823,
+    "suites": 60,
+    "failures": 0,
+    "errors": 0,
+    "lintErrors": 0,
+    "lintWarnings": 74,
+    "assembleDebug": true,
+    "assembleDebugAndroidTest": true
+  },
+  "pinnedV7": {
+    "tests": 801,
+    "suites": 58,
+    "failures": 0,
+    "errors": 0,
+    "lintErrors": 0,
+    "lintWarnings": 74,
+    "assembleDebugAndroidTest": true
+  },
+  "node": "22/22_PASS",
+  "loopback": "6/6_PASS_ONLY_LOOPBACK_NO_UPSTREAM",
+  "live": "PREFLIGHT_PROBES_ONE_L1_GET_OFFLINE_DISTINCT_PROCESS_ROOM_READBACK",
+  "historicalApi23And36": "88+6_PER_API_ON_458AC44_NOT_RERUN_ON_NEW_SOURCE"
+}

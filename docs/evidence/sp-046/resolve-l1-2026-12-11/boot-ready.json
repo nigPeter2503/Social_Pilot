@@ -1,0 +1,12 @@
+{
+  "policyRoute": "default via 10.0.2.2 dev wlan0",
+  "priorUsedGet": 5,
+  "activeNetwork": "Active default network: 101",
+  "boot": "READY",
+  "bootProxyIgnored": false,
+  "graphArm": "{}",
+  "avd": "SP045_Live",
+  "newUsedGet": 0,
+  "bootDelay": "WAITED_FOR_BOOT_AND_DHCP_BEFORE_ANY_PROBE_OR_GRAPH",
+  "proxy": "10.0.2.2:18888"
+}
