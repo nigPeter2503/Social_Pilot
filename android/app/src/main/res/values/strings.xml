@@ -12,7 +12,7 @@
   <string name="language_en">Tiếng Anh</string>
   <string name="source_hint">Nguồn (không bắt buộc)</string>
   <string name="sources_title">Nguồn</string>
-  <string name="source_is_url">Nguồn là URL</string>
+  <string name="source_is_url">Nguồn là đường dẫn</string>
   <string name="source_url_invalid">Nhập URL http hoặc https hợp lệ.</string>
   <string name="share_invalid_type">Chỉ nhận liên kết dạng văn bản.</string>
   <string name="share_invalid_url">Không tìm thấy URL http/https hợp lệ. Bạn vẫn có thể nhập tay.</string>
@@ -270,7 +270,7 @@
   <string name="editor_unapproved">Phiên bản hiện tại chưa duyệt.</string>
   <string name="editor_text_required">Nhập nội dung trước khi lưu.</string>
   <string name="editor_save_version">Lưu phiên bản mới</string>
-  <string name="editor_save_error">Không lưu được. Brief hoặc phiên bản có thể đã thay đổi; hãy mở lại.</string>
+  <string name="editor_save_error">Không lưu được. Caption vẫn còn trong Editor. Hãy thử lưu lại.</string>
   <string name="editor_approve_title">Duyệt phiên bản hiện tại?</string>
   <string name="editor_approve_message">Chỉ duyệt bản xem trước cục bộ này. Đăng bài còn cần kiểm tra capability và queue riêng.</string>
   <string name="editor_approve_button">Duyệt phiên bản</string>
@@ -280,10 +280,10 @@
   <string name="editor_publish_retry">Thử lại</string>
   <string name="editor_publish_network_before_send">Mất kết nối khi kiểm tra Facebook Page. Bài chưa được gửi.</string>
   <string name="editor_publish_open">Mở bài gốc</string>
-  <string name="editor_publish_queued">Đã xếp hàng. Bài sẽ được gửi khi có mạng.</string>
-  <string name="editor_publish_sending">Đang gửi bài đã duyệt…</string>
-  <string name="editor_publish_unknown">Kết quả gửi chưa rõ. Hãy kiểm tra bài trên Facebook Page.</string>
-  <string name="editor_publish_link_pending">Đã có ID bài. Đang chờ xác nhận liên kết bài gốc.</string>
+  <string name="editor_publish_queued">Đang chờ gửi. Bài sẽ được gửi khi có mạng và phiên bản còn được duyệt.</string>
+  <string name="editor_publish_sending">Đang gửi…</string>
+  <string name="editor_publish_unknown">Chưa rõ kết quả. Kiểm tra Trang Facebook trước khi gửi lại.</string>
+  <string name="editor_publish_link_pending">Đã nhận ID bài. Đang chờ xác minh liên kết bài đăng.</string>
   <string name="editor_publish_success">Đã đăng bài.</string>
   <string name="editor_publish_failed">Không thể hoàn tất việc đăng. Hãy kiểm tra kết nối và trạng thái bài.</string>
   <string name="editor_publish_connection_required">Kiểm tra quyền đăng hoặc kết nối lại kênh.</string>

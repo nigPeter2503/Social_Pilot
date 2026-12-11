@@ -6,6 +6,13 @@ import static org.junit.Assert.assertNull;
 import org.junit.Test;
 
 public final class SharedUrlParserTest {
+    @Test public void keepsBalancedParenthesesAndBareUrlPunctuation() {
+        String url = "https://en.wikipedia.org/wiki/Java_(programming_language)";
+        assertEquals(url, SharedUrlParser.firstPublicWebUrl(url));
+        assertEquals(url, SharedUrlParser.firstPublicWebUrl("Read (" + url + ")."));
+        assertEquals("https://example.com/a?value=!", SharedUrlParser.firstPublicWebUrl(
+                "https://example.com/a?value=!"));
+    }
     @Test public void extractsLinkFromShareTextWithoutTrailingPunctuation() {
         assertEquals("https://example.com/article?q=1",
                 SharedUrlParser.firstPublicWebUrl("Read this (https://example.com/article?q=1)."));

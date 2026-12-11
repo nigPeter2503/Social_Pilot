@@ -17,8 +17,15 @@ public final class SharedUrlParser {
         Matcher matcher = WEB_URL.matcher(sharedText);
         while (matcher.find()) {
             String candidate = matcher.group();
-            while (!candidate.isEmpty() && ".,;:!?)]}".indexOf(
-                    candidate.charAt(candidate.length() - 1)) >= 0) {
+            while (!candidate.isEmpty()) {
+                char last = candidate.charAt(candidate.length() - 1);
+                int closing = ")]}".indexOf(last);
+                boolean unmatched = closing >= 0
+                        && count(candidate, last) > count(candidate, "([{"
+                                .charAt(closing));
+                // Punctuation is ambiguous in a bare URL: preserve it. In prose, trim
+                // sentence punctuation and only excess closing brackets, never balanced URL syntax.
+                if (!unmatched && !(matcher.start() > 0 && ".,;:!?".indexOf(last) >= 0)) break;
                 candidate = candidate.substring(0, candidate.length() - 1);
             }
             if (candidate.length() > 2048) continue;
@@ -35,5 +42,11 @@ public final class SharedUrlParser {
             }
         }
         return null;
+    }
+
+    private static int count(String text, char symbol) {
+        int count = 0;
+        for (int i = 0; i < text.length(); i++) if (text.charAt(i) == symbol) count++;
+        return count;
     }
 }
