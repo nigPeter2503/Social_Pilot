@@ -20,6 +20,10 @@ public final class Sp045ProjectionCollector implements RoomAnalyticsSource.Durab
         this.bridge = Objects.requireNonNull(bridge);
         this.planner = Objects.requireNonNull(planner);
     }
+    public DurableProjectionPlanner planner() { return planner; }
+    public boolean usesStore(com.socialpilot.app.data.local.snapshot.SnapshotDao store) {
+        return bridge.usesStore(store);
+    }
     @Override public String prepare(DashboardQuery query) { return planner.prepare(query).commitId(); }
     @Override public void validate(DashboardQuery query, String executionId) { planner.restore(query, executionId); }
 

@@ -1,0 +1,1080 @@
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventory.java b/android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventory.java
+index 645d444..9d1d8d4 100644
+--- a/android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventory.java
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventory.java
+@@ -32,7 +32,10 @@ final class MetricInventory {
+                     row.addProperty("expiresAtMillis", expiry);
+                     row.add("grantedScopes", JsonParser.parseString(c.getString(6)));
+                     // Capability reason text is deliberately excluded from the report.
+-                    for (JsonElement element : JsonParser.parseString(c.getString(7)).getAsJsonArray()) {
++                    JsonElement capabilityPayload = JsonParser.parseString(c.getString(7));
++                    JsonArray capabilityValues = capabilityPayload.isJsonArray() ? capabilityPayload.getAsJsonArray()
++                            : capabilityPayload.getAsJsonObject().getAsJsonArray("capabilities");
++                    for (JsonElement element : capabilityValues) {
+                         JsonObject cap = element.getAsJsonObject();
+                         String operation = cap.get("operation").getAsString();
+                         if ("READ_FOLLOWER_COUNT".equals(operation) || "READ_POST_METRICS".equals(operation))
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java
+new file mode 100644
+index 0000000..f49ce65
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java
+@@ -0,0 +1,428 @@
++package com.socialpilot.app.data.repository.metrics;
++
++import android.content.Context;
++import androidx.test.platform.app.InstrumentationRegistry;
++import com.socialpilot.app.data.local.AppDatabase;
++import com.socialpilot.app.data.local.ChannelEntity;
++import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
++import com.socialpilot.app.data.local.publishedpost.*;
++import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
++import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
++import com.socialpilot.app.data.local.snapshot.Snapshot;
++import com.socialpilot.app.data.local.snapshot.SnapshotDao;
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.data.repository.ChannelRepository;
++import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
++import com.socialpilot.app.domain.contract.secret.*;
++import com.socialpilot.app.domain.contract.social.*;
++import java.util.*;
++import java.util.concurrent.*;
++import java.util.concurrent.atomic.*;
++import okhttp3.*;
++import org.junit.*;
++import static org.junit.Assert.*;
++
++/** Real production Room/ownership binding, FAKE transport/evidence only. Zero Meta requests. */
++public class PostVerificationDeviceTest {
++    private AppDatabase db;
++    private ChannelRepository channels;
++    private ChannelRepository.Snapshot connected;
++    private PublishedPostRepository posts;
++    private PublishedPost post;
++    private OkHttpClient client;
++    private final AtomicInteger requests = new AtomicInteger();
++    private final AtomicReference<PublishedPostMetricBindings.Evidence> proof = new AtomicReference<>();
++    private Runnable duringGet = () -> {};
++    private int responseCode = 200;
++    private SecretStore secrets;
++    private String responseBody;
++
++    private static final class MemorySecrets implements SecretStore {
++        final Map<SecretRef, SecretRead> values = new HashMap<>();
++        @Override public SecretNamespace namespace() { return SecretNamespace.SOCIAL_TOKEN; }
++        @Override public String write(SecretRef ref, String value) {
++            String revision=UUID.randomUUID().toString(); values.put(ref,SecretRead.success(value,revision)); return revision;
++        }
++        @Override public SecretRead read(SecretRef ref) {
++            SecretRead value=values.get(ref); return value==null ? SecretRead.missing() : value;
++        }
++        @Override public void delete(SecretRef ref) { values.remove(ref); }
++    }
++
++    @Before public void setup() {
++        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
++        String phase = InstrumentationRegistry.getArguments().getString("postPhase");
++        if (!"resume".equals(phase)) context.deleteDatabase("sp045-post-verification.db");
++        db = AppDatabase.open(context, "sp045-post-verification.db");
++        secrets = new MemorySecrets();
++        if (phase != null) secrets = new com.socialpilot.app.data.security.EncryptedSecretStore(context, SecretNamespace.SOCIAL_TOKEN);
++        channels = new ChannelRepository(db, secrets);
++        if (!"resume".equals(phase)) connected = channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(), "INSTAGRAM", "999000000000001",
++                "PROFESSIONAL", "MO_PHONG", "FAKE-credential", null, "bearer", null, "999000000000002",
++                Arrays.asList("instagram_basic", "instagram_manage_insights"), "v27.0"));
++        posts = PublishedPostRepository.forProduction(new CommentRoomStore(db).posts);
++        if ("resume".equals(phase)) {
++            connected = channels.list().get(0);
++            post = posts.lookupByExternalId(PublishedPostScope.from(connected.info), "FAKE-media").post;
++        } else post = importPost("FAKE-media");
++        client = new OkHttpClient.Builder().addInterceptor(chain -> {
++            assertFalse(db.inTransaction());
++            requests.incrementAndGet();
++            assertEquals("GET", chain.request().method());
++            assertEquals("/v27.0/FAKE-media/insights", chain.request().url().encodedPath());
++            assertEquals("reach", chain.request().url().queryParameter("metric"));
++            duringGet.run();
++            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
++                    .code(responseCode).message("MO_PHONG").body(ResponseBody.create(responseBody != null ? responseBody : responseCode == 401
++                            ? "{\"error\":{\"code\":190}}"
++                            : "{\"data\":[{\"id\":\"FAKE-media/insights/reach/lifetime\",\"period\":\"lifetime\","
++                            + "\"name\":\"reach\",\"values\":[{\"value\":0}]}]}", MediaType.get("application/json"))).build();
++        }).build();
++    }
++
++    @After public void close() {
++        if (db != null) db.close();
++        if (client != null) client.dispatcher().executorService().shutdownNow();
++    }
++
++    private PublishedPost importPost(String externalId) {
++        PublishedPostScope scope = PublishedPostScope.from(connected.info);
++        PublishedPostInput input = new PublishedPostInput(scope, externalId,
++                new PublishedPostInput.Ownership(scope, externalId, "MO_PHONG-ownership"), null, null,
++                null, null, System.currentTimeMillis(), PublishedPostInput.Source.API_THAT, "MO_PHONG-metadata");
++        PublishedPostRepository.WriteResult result = posts.upsert(input);
++        assertEquals(PublishedPostRepository.Status.COMMITTED, result.status);
++        return result.entries.get(0).post;
++    }
++
++    private PostRequest request(String postId, PostRequest.Query query, String version) {
++        return new PostRequest(FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, connected.info.channelId,
++                connected.info.connectionRevision, connected.info.externalAccountId, postId, version,
++                UUID.randomUUID().toString(), query, null);
++    }
++
++    private PostRequest request() { return request(post.externalPostId, PostRequest.Query.IG_REACH, "v27.0"); }
++    private ChannelCapability capability(CapabilityAvailability status) {
++        return new ChannelCapability(SocialOperation.READ_POST_METRICS, status, "MO_PHONG-decision", "2026-12-09T00:00:00Z");
++    }
++    private ChannelMetricProvider provider() {
++        return new ChannelMetricProvider(channels, posts, client);
++    }
++    private PostResult read(ChannelMetricProvider provider, PostRequest request) throws Exception {
++        AtomicReference<PostResult> result = new AtomicReference<>(); CountDownLatch done = new CountDownLatch(1);
++        provider.read(request, value -> { assertFalse(db.inTransaction()); result.set(value); done.countDown(); });
++        assertTrue("post callback missing", done.await(10, TimeUnit.SECONDS)); return result.get();
++    }
++    private void rejected(PostResult result) {
++        assertEquals(PostResult.Status.REJECTED, result.status);
++        assertEquals(PostResult.Failure.SCOPE_MISMATCH, result.failure);
++        assertTrue(result.samples.isEmpty());
++    }
++
++    private ChannelMetricProvider.PostVerification verify() throws Exception {
++        AtomicReference<ChannelMetricProvider.PostVerification> result = new AtomicReference<>();
++        CountDownLatch done = new CountDownLatch(1);
++        provider().verifyPost(request(), PublishedPostMetricBindings.MediaType.IMAGE, value -> {
++            assertFalse(db.inTransaction()); result.set(value); done.countDown();
++        });
++        assertTrue("verification callback missing", done.await(10, TimeUnit.SECONDS));
++        return result.get();
++    }
++    private String journal() { return channels.postMetricEvidence(connected.info.channelId); }
++    private void noCollections() {
++        for (String table : Arrays.asList("metric_collection_attempts", "snapshots", "metric_samples")) {
++            try (android.database.Cursor rows = db.getOpenHelper().getReadableDatabase().query("SELECT COUNT(*) FROM " + table)) {
++                assertTrue(rows.moveToFirst()); assertEquals(table, 0, rows.getInt(0));
++            }
++        }
++    }
++    private void mutate(String column, Object value) {
++        db.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET " + column + "=? WHERE channelId=?",
++                new Object[] {value, connected.info.channelId});
++    }
++    private void assertNotVerified() throws Exception {
++        assertFalse(verify().verified()); assertEquals("[]", journal()); noCollections();
++    }
++
++    @Test public void verifyPersistsOriginalIdentityWithoutPromotingGenericDecisionOrCollecting() throws Exception {
++        assertEquals(PostResult.MissingReason.UNVERIFIED, read(provider(), request()).samples.get(0).missingReason);
++        assertEquals(0, requests.get());
++        assertTrue(verify().verified()); assertEquals(1, requests.get()); noCollections();
++        assertNull(ChannelRepository.storedPostDecision(channels.find(connected.info.channelId)));
++        String saved = journal();
++        assertTrue(saved.contains(post.id)); assertTrue(saved.contains(post.ownershipEvidenceRef));
++        assertTrue(saved.contains(connected.verificationIdentity()));
++        for (String forbidden : Arrays.asList("FAKE-credential", "accessToken", "refreshToken", "verifiedGrant", "collectionId", "tokenReference", connected.info.tokenReference))
++            assertFalse(forbidden, saved.contains(forbidden));
++        assertEquals(Long.valueOf(0), read(provider(), request()).samples.get(0).value);
++        assertEquals(2, requests.get()); noCollections();
++    }
++
++    @Test public void reopenDatabaseAndRecreateRepositoriesRestoresOriginalEvidence() throws Exception {
++        assertTrue(verify().verified()); String saved = journal();
++        db.close();
++        db = AppDatabase.open(InstrumentationRegistry.getInstrumentation().getTargetContext(), "sp045-post-verification.db");
++        channels = new ChannelRepository(db, secrets);
++        posts = PublishedPostRepository.forProduction(new CommentRoomStore(db).posts);
++        assertEquals(saved, journal());
++        assertEquals(Long.valueOf(0), read(provider(), request()).samples.get(0).value); noCollections();
++    }
++
++    @Test public void genericAndCommentGrantsCannotCreateJournal() throws Exception {
++        for (SocialOperation operation : Arrays.asList(SocialOperation.READ_COMMENTS, SocialOperation.READ_POST_METRICS))
++            assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(operation,
++                    CapabilityAvailability.AVAILABLE, "FAKE-generic", "2026-12-09T00:00:00Z")));
++        assertEquals(PostResult.MissingReason.UNVERIFIED, read(provider(), request()).samples.get(0).missingReason);
++        assertEquals("[]", journal()); assertEquals(0, requests.get());
++    }
++
++    @Test public void journalSurvivesUnrelatedCapabilityWrite() throws Exception {
++        assertTrue(verify().verified()); String saved = journal();
++        assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
++                CapabilityAvailability.AVAILABLE, "FAKE-comment", "2026-12-09T00:00:00Z")));
++        assertEquals(saved, journal()); assertEquals(PostResult.Status.SUCCESS, read(provider(), request()).status);
++    }
++
++    @Test public void newerExplicitUnverifiedBlocksOldJournalAndOldProbe() throws Exception {
++        duringGet = () -> assertTrue(channels.recordCapability(connected.scope,
++                new ChannelCapability(SocialOperation.READ_POST_METRICS, CapabilityAvailability.UNVERIFIED, "NOT_CHECKED", null)));
++        assertNotVerified(); assertNotNull(ChannelRepository.storedPostDecision(channels.find(connected.info.channelId)));
++        duringGet = () -> {}; assertTrue(verify().verified());
++        assertTrue(channels.recordCapability(connected.scope, capability(CapabilityAvailability.PERMISSION_REQUIRED)));
++        rejected(read(provider(), request())); assertEquals(2, requests.get());
++    }
++
++    @Test public void equalValueNewDecisionCannotReviveStaleVerification() throws Exception {
++        ChannelCapability decision=capability(CapabilityAvailability.UNVERIFIED);
++        assertTrue(channels.recordCapability(connected.scope,decision));
++        String original=channels.find(connected.info.channelId).verificationIdentity();
++        duringGet=() -> assertTrue(channels.recordCapability(connected.scope,decision));
++        assertNotVerified();
++        assertNotEquals(original,channels.find(connected.info.channelId).verificationIdentity());
++    }
++
++    @Test public void referenceOnlyRotationRejectsProbeAndRestoredEvidence() throws Exception {
++        assertTrue(verify().verified()); String saved = journal();
++        SecretRef next = new SecretRef(SecretNamespace.SOCIAL_TOKEN, UUID.randomUUID().toString());
++        // Change ONLY the opaque reference; the readable credential and its revision stay identical.
++        ((MemorySecrets)secrets).values.put(next,secrets.read(SecretRef.parse(connected.info.tokenReference)));
++        duringGet = () -> mutate("credentialRef", next.opaque());
++        assertFalse(verify().verified()); assertEquals(saved, journal());
++        rejected(read(provider(), request())); assertEquals(2, requests.get());
++    }
++
++    @Test public void sameReferenceNewCredentialRevisionRejectsProbe() throws Exception {
++        duringGet = () -> {
++            SecretRef ref = SecretRef.parse(connected.info.tokenReference);
++            try {
++                String revision = secrets.write(ref, secrets.read(ref).value.replace("FAKE-credential", "FAKE-rotated"));
++                mutate("credentialRevision", revision);
++            } catch (SecretStoreException failure) { throw new AssertionError(failure); }
++        };
++        assertNotVerified(); assertTrue(channels.find(connected.info.channelId).connected());
++    }
++
++    @Test public void expiryOnlyRotationsAreIndependentIdentityChanges() throws Exception {
++        for (String column : Arrays.asList("tokenExpiresAtMillis", "dataAccessExpiresAtMillis", "effectiveExpiresAtMillis")) {
++            duringGet = () -> mutate(column, System.currentTimeMillis() + 600000);
++            assertNotVerified(); mutate(column, null);
++        }
++        assertEquals(3, requests.get());
++    }
++
++    @Test public void expiredCredentialCannotRestoreAvailableProof() throws Exception {
++        assertTrue(verify().verified()); mutate("effectiveExpiresAtMillis", 1L);
++        rejected(read(provider(), request())); assertEquals(1, requests.get()); noCollections();
++    }
++
++    @Test public void missingOwnershipAndWrongVersionSpendNoRequest() throws Exception {
++        CountDownLatch done = new CountDownLatch(2); AtomicInteger verified = new AtomicInteger();
++        ChannelMetricProvider access = provider();
++        for (PostRequest target : Arrays.asList(request("FAKE-missing", PostRequest.Query.IG_REACH, "v27.0"),
++                request(post.externalPostId, PostRequest.Query.IG_REACH, "v26.0")))
++            access.verifyPost(target, PublishedPostMetricBindings.MediaType.IMAGE, value -> { if(value.verified()) verified.incrementAndGet(); done.countDown(); });
++        assertTrue(done.await(10, TimeUnit.SECONDS)); assertEquals(0, verified.get()); assertEquals(0, requests.get());
++        assertEquals("[]", journal());
++    }
++
++    @Test public void wrongQueryPostAndVersionCannotReuseJournal() throws Exception {
++        assertTrue(verify().verified()); importPost("FAKE-other");
++        assertEquals(PostResult.MissingReason.UNVERIFIED,
++                read(provider(), request("FAKE-other", PostRequest.Query.IG_REACH, "v27.0")).samples.get(0).missingReason);
++        assertEquals(PostResult.MissingReason.UNVERIFIED,
++                read(provider(), request(post.externalPostId, PostRequest.Query.IG_LIKES, "v27.0")).samples.get(0).missingReason);
++        rejected(read(provider(), request(post.externalPostId, PostRequest.Query.IG_REACH, "v26.0")));
++        assertEquals(1, requests.get());
++    }
++
++    @Test public void storageCommitFailureRollsBackJournalAndKeepsLastGoodDecision() throws Exception {
++        assertTrue(verify().verified()); String saved = journal();
++        db.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER fail_post_evidence BEFORE UPDATE OF capabilitiesJson ON channels BEGIN SELECT RAISE(ABORT,'FAKE'); END");
++        assertEquals(ChannelMetricProvider.PostVerificationStatus.LOCAL_ERROR, verify().status());
++        assertEquals(saved, journal()); assertEquals(PostResult.Status.SUCCESS, read(provider(), request()).status); noCollections();
++    }
++
++    @Test public void malformedJournalIsLocalErrorBeforeHttp() throws Exception {
++        mutate("capabilitiesJson", "{\"formatVersion\":1,\"capabilities\":[],\"postMetricEvidence\":[{}]}");
++        ChannelMetricProvider.PostVerification result = verify();
++        assertFalse(result.verified()); assertEquals(PostResult.Failure.LOCAL_ERROR, result.observation().failure);
++        assertEquals(0, requests.get());
++    }
++
++    @Test public void invalidNumericAnd401ResponsesDoNotAuthorizeOrCreateAttempts() throws Exception {
++        responseBody = "{\"data\":[]}"; assertNotVerified();
++        responseBody = null; responseCode = 401;
++        ChannelMetricProvider.PostVerification denied = verify();
++        assertFalse(denied.verified()); assertEquals(SocialError.Code.AUTH_REQUIRED, denied.observation().error.code);
++        assertEquals(PostResult.MissingReason.AUTH_REQUIRED, denied.observation().samples.get(0).missingReason);
++        assertNull(denied.observation().samples.get(0).value);
++        assertEquals(ConnectionStatus.CONNECTED, channels.find(connected.info.channelId).info.connectionStatus);
++        assertEquals("[]", journal()); noCollections();
++    }
++
++    @Test public void concurrentVerificationsCommitOneJournalIdentity() throws Exception {
++        CountDownLatch entered = new CountDownLatch(2), release = new CountDownLatch(1), done = new CountDownLatch(2);
++        AtomicInteger verified = new AtomicInteger();
++        duringGet = () -> { entered.countDown(); try { assertTrue(release.await(10, TimeUnit.SECONDS)); } catch(InterruptedException e) { throw new AssertionError(e); } };
++        ChannelMetricProvider access = provider();
++        for (int i=0;i<2;i++) access.verifyPost(request(), PublishedPostMetricBindings.MediaType.IMAGE, value -> {
++            assertFalse(db.inTransaction()); if(value.verified()) verified.incrementAndGet(); done.countDown();
++        });
++        try {
++            assertTrue(entered.await(10, TimeUnit.SECONDS)); release.countDown(); assertTrue(done.await(10, TimeUnit.SECONDS));
++            assertEquals(1, verified.get()); assertEquals(2, requests.get());
++            assertEquals(1, com.google.gson.JsonParser.parseString(journal()).getAsJsonArray().size()); noCollections();
++        } finally { release.countDown(); }
++    }
++
++    @Test public void cancelDuringGetSuppressesLateCallbackAndJournalWrite() throws Exception {
++        CountDownLatch entered = new CountDownLatch(1), release = new CountDownLatch(1);
++        AtomicInteger callbacks = new AtomicInteger(); ExecutorService executor = Executors.newSingleThreadExecutor();
++        duringGet = () -> { entered.countDown(); try { assertTrue(release.await(10,TimeUnit.SECONDS)); } catch(InterruptedException e) { throw new AssertionError(e); } };
++        OkHttpClient gated = client.newBuilder().dispatcher(new Dispatcher(executor)).build();
++        var handle = new ChannelMetricProvider(channels, posts, gated).verifyPost(request(), PublishedPostMetricBindings.MediaType.IMAGE,
++                value -> callbacks.incrementAndGet());
++        try {
++            assertTrue(entered.await(10,TimeUnit.SECONDS)); handle.cancel(); release.countDown();
++            executor.submit(() -> {}).get(10,TimeUnit.SECONDS);
++            assertEquals(0,callbacks.get()); assertEquals("[]",journal()); noCollections();
++        } finally { release.countDown(); executor.shutdownNow(); }
++    }
++
++    @Test public void cancellationBeforeExecutorAdmissionDoesNoIo() throws Exception {
++        ExecutorService executor=Executors.newSingleThreadExecutor(); CountDownLatch release=new CountDownLatch(1);
++        executor.submit(() -> { try { release.await(); } catch(InterruptedException e) { Thread.currentThread().interrupt(); } });
++        AtomicInteger callbacks=new AtomicInteger();
++        OkHttpClient gated=client.newBuilder().dispatcher(new Dispatcher(executor)).build();
++        try {
++            new ChannelMetricProvider(channels,posts,gated).verifyPost(request(),PublishedPostMetricBindings.MediaType.IMAGE,
++                    value -> callbacks.incrementAndGet()).cancel();
++            release.countDown(); executor.submit(() -> {}).get(10,TimeUnit.SECONDS);
++            assertEquals(0,callbacks.get()); assertEquals(0,requests.get()); assertEquals("[]",journal());
++        } finally { release.countDown(); executor.shutdownNow(); }
++    }
++
++    @Test public void changedOwnershipDuringProbeCannotAuthorizeResponse() throws Exception {
++        duringGet=() -> db.getOpenHelper().getWritableDatabase().execSQL(
++                "UPDATE published_posts SET payload=replace(payload,'MO_PHONG-ownership','MO_PHONG-new-owner') WHERE id=?",new Object[]{post.id});
++        assertNotVerified(); assertEquals(1,requests.get());
++    }
++
++    @Test public void disconnectReconnectAndChannelBRetainIndependentEvidence() throws Exception {
++        assertTrue(verify().verified());
++        ChannelRepository.Snapshot a = connected; PublishedPost aPost = post;
++        ChannelRepository.Snapshot b = channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(), "INSTAGRAM", "999000000000003",
++                "PROFESSIONAL", "MO_PHONG-B", "FAKE-B", null, "bearer", null, "999000000000002",
++                Arrays.asList("instagram_basic", "instagram_manage_insights"), "v27.0"));
++        connected = b; post = importPost("FAKE-media"); assertTrue(verify().verified()); String bJournal = journal();
++        connected = a; post = aPost;
++        duringGet = () -> {
++            assertEquals(ChannelRepository.DisconnectResult.DISCONNECTED, channels.disconnect(a.scope));
++            connected = channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(), "INSTAGRAM", a.info.externalAccountId,
++                    "PROFESSIONAL", "MO_PHONG-A-new", "FAKE-A-new", null, "bearer", null, "999000000000002",
++                    Arrays.asList("instagram_basic", "instagram_manage_insights"), "v27.0"));
++        };
++        assertFalse(verify().verified());
++        assertEquals(a.info.connectionRevision+1, connected.info.connectionRevision); assertEquals("[]",journal());
++        assertEquals(bJournal,channels.postMetricEvidence(b.info.channelId));
++        duringGet = () -> {}; connected=b;
++        assertEquals(PostResult.Status.SUCCESS,read(provider(),request()).status); noCollections();
++    }
++
++    @Test public void processRestartRestoresOriginalJournal() throws Exception {
++        String phase = InstrumentationRegistry.getArguments().getString("postPhase");
++        if (phase == null) { assertTrue(verify().verified()); noCollections(); return; }
++        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
++        android.content.SharedPreferences state = context.getSharedPreferences("sp045-post-restart", 0);
++        if ("seed".equals(phase)) {
++            assertTrue(verify().verified()); noCollections();
++            assertTrue(state.edit().putString("journal", journal()).putInt("pid", android.os.Process.myPid()).commit());
++        } else {
++            assertEquals("resume", phase); assertNotEquals(state.getInt("pid", -1), android.os.Process.myPid());
++            String original = state.getString("journal", null); assertNotNull(original); assertEquals(original, journal());
++            assertEquals(0, requests.get());
++            assertEquals(PostResult.Status.SUCCESS, read(provider(), request()).status);
++            assertEquals(original, journal()); assertEquals(1, requests.get()); noCollections();
++            channels.disconnect(connected.scope);
++        }
++    }
++
++    @Test public void productionCollectionRetainsLastGoodAndCommits401BeforeReconnect() throws Exception {
++        assertTrue(verify().verified()); noCollections(); ChannelMetricProvider access = provider();
++        Snapshot.Scope scope = new Snapshot.Scope(Platform.INSTAGRAM, FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
++                connected.info.channelId, connected.info.externalAccountId, connected.info.connectionRevision);
++        RoomSnapshotDao snapshots = new RoomSnapshotDao(db, FollowerResult.Source.API_THAT,
++                new RoomPostOwnership(db, FollowerResult.Source.API_THAT));
++        AtomicInteger diagnosticBeforeReconnect = new AtomicInteger();
++        MetricCollectionCoordinator collector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
++                access, System::currentTimeMillis, () -> true, (s, outcomes) -> {
++                    if (outcomes.get(0).error() != null) {
++                        assertEquals(ConnectionStatus.CONNECTED, channels.find(scope.channelId()).info.connectionStatus);
++                        assertEquals(SocialError.Code.AUTH_REQUIRED, snapshots.read(scope,FollowerResult.Source.API_THAT,0,Long.MAX_VALUE)
++                                .lastAttempt().outcomes().get(0).error().code);
++                        diagnosticBeforeReconnect.incrementAndGet();
++                    }
++                    access.afterCommit(s,outcomes);
++                });
++        List<MetricJob.PostTarget> targets = Collections.singletonList(new MetricJob.PostTarget(post.externalPostId, PostRequest.Query.IG_REACH, null));
++        MetricJob job = MetricJob.fresh(System.currentTimeMillis(),scope,"v27.0",false,targets);
++        collector.run(job,0,new MetricCollectionCoordinator.Control());
++        SnapshotDao.History good = snapshots.read(scope,FollowerResult.Source.API_THAT,0,Long.MAX_VALUE);
++        assertEquals(post.id,good.lastGood().get(0).key().subjectId());
++        assertEquals(job.collectionId(),good.lastGood().get(0).key().collectionId());
++        assertEquals(Long.valueOf(0),good.lastGood().get(0).sample().value());
++        responseCode=401;
++        collector.run(MetricJob.fresh(System.currentTimeMillis(),scope,"v27.0",false,targets),0,new MetricCollectionCoordinator.Control());
++        SnapshotDao.History failed=snapshots.read(scope,FollowerResult.Source.API_THAT,0,Long.MAX_VALUE);
++        assertEquals(good.lastGood().get(0).snapshotId(),failed.lastGood().get(0).snapshotId());
++        assertEquals(1,diagnosticBeforeReconnect.get());
++        assertEquals(ConnectionStatus.REAUTH_REQUIRED,channels.find(scope.channelId()).info.connectionStatus);
++    }
++
++    @Test public void facebookExactReactionProbePersistsIndependentMetricGrant() throws Exception {
++        connected=channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(),"FACEBOOK","999000000000004",
++                "PAGE","MO_PHONG-FB","FAKE-FB",null,"bearer",null,null,
++                Arrays.asList("pages_read_engagement","pages_read_user_content"),"v27.0"));
++        post=importPost("999000000000004_101");
++        PostRequest target=new PostRequest(FollowerRequest.Account.FACEBOOK_PAGE,connected.info.channelId,
++                connected.info.connectionRevision,connected.info.externalAccountId,post.externalPostId,"v27.0","FAKE-probe",
++                PostRequest.Query.FB_REACTIONS,null);
++        OkHttpClient facebook=new OkHttpClient.Builder().addInterceptor(chain -> {
++            requests.incrementAndGet(); assertFalse(db.inTransaction());
++            assertEquals("GET",chain.request().method());
++            assertEquals("/v27.0/999000000000004_101/reactions",chain.request().url().encodedPath());
++            assertEquals("true",chain.request().url().queryParameter("summary"));
++            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("MO_PHONG")
++                    .body(ResponseBody.create("{\"summary\":{\"total_count\":0}}",MediaType.get("application/json"))).build();
++        }).build();
++        try {
++            ChannelMetricProvider access=new ChannelMetricProvider(channels,posts,facebook);
++            CountDownLatch done=new CountDownLatch(1); AtomicReference<ChannelMetricProvider.PostVerification> verified=new AtomicReference<>();
++            access.verifyPost(target,PublishedPostMetricBindings.MediaType.TEXT,value -> {verified.set(value);done.countDown();});
++            assertTrue(done.await(10,TimeUnit.SECONDS)); assertTrue(verified.get().verified()); noCollections();
++            PostResult result=read(access,target); assertEquals(Long.valueOf(0),result.samples.get(0).value);
++            assertEquals(PostResult.Metric.REACTION_COUNT,result.definitions.get(0).metricKey);
++            assertEquals(2,requests.get());
++        } finally {facebook.dispatcher().executorService().shutdownNow();}
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/remote/social/PostMetricAdapter.java b/android/app/src/main/java/com/socialpilot/app/data/remote/social/PostMetricAdapter.java
+index 72edffe..db48a79 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/remote/social/PostMetricAdapter.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/remote/social/PostMetricAdapter.java
+@@ -29,6 +29,11 @@ public final class PostMetricAdapter {
+     public interface Clock { long nowMillis(); }
+     public interface ResultCallback { void complete(PostResult result); }
+ 
++    /** Stable mapping contract used by durable verification to reject changed metric definitions. */
++    public static List<MetricDefinition> definitions(PostRequest request) {
++        return Collections.unmodifiableList(PostMetricMapping.definitions(request));
++    }
++
+     /** Caller supplies verified post ownership, operation capability and independent submetric
+      * grants for capabilityScope's exact account/post/query/version/revision. No global grant.
+      */
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelCapabilityState.java b/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelCapabilityState.java
+new file mode 100644
+index 0000000..f8c11cf
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelCapabilityState.java
+@@ -0,0 +1,45 @@
++package com.socialpilot.app.data.repository;
++
++import com.google.gson.*;
++import com.socialpilot.app.domain.contract.social.ChannelCapability;
++import java.util.*;
++
++/** Versioned payload in the existing Channel column; legacy capability arrays remain readable.
++ * The journal is independent of operation presence and is preserved by ordinary capability writes. */
++final class ChannelCapabilityState {
++    private final Gson gson = new Gson();
++    final List<ChannelCapability> capabilities;
++    String postEvidence;
++    String postDecisionRef;
++
++    ChannelCapabilityState(String json) {
++        JsonElement root = JsonParser.parseString(json);
++        JsonArray values;
++        if (root.isJsonArray()) {
++            values = root.getAsJsonArray();
++            postEvidence = "[]";
++        } else {
++            JsonObject envelope = root.getAsJsonObject();
++            if (envelope.get("formatVersion").getAsInt() != 1)
++                throw new IllegalStateException("Unsupported capability payload");
++            values = envelope.getAsJsonArray("capabilities");
++            postEvidence = envelope.getAsJsonArray("postMetricEvidence").toString();
++            postDecisionRef = envelope.has("postDecisionRef") ? envelope.get("postDecisionRef").getAsString() : null;
++        }
++        capabilities = new ArrayList<>();
++        for (JsonElement value : values) {
++            ChannelCapability item = gson.fromJson(value, ChannelCapability.class);
++            capabilities.add(new ChannelCapability(item.operation, item.availability, item.reasonCode, item.verifiedAt));
++        }
++    }
++
++    String encode() {
++        if ("[]".equals(postEvidence) && postDecisionRef == null) return gson.toJson(capabilities);
++        JsonObject envelope = new JsonObject();
++        envelope.addProperty("formatVersion", 1);
++        envelope.add("capabilities", gson.toJsonTree(capabilities));
++        envelope.add("postMetricEvidence", JsonParser.parseString(postEvidence).getAsJsonArray());
++        if (postDecisionRef != null) envelope.addProperty("postDecisionRef", postDecisionRef);
++        return envelope.toString();
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelRepository.java b/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelRepository.java
+index 4196d0b..a607bee 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelRepository.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/ChannelRepository.java
+@@ -379,8 +379,13 @@ public final class ChannelRepository {
+                     || !java.util.Objects.equals(expected.reasonCode, prior.reasonCode)
+                     || !java.util.Objects.equals(expected.verifiedAt, prior.verifiedAt))) return false;
+             updated.put(capability.operation, capability);
++            ChannelCapabilityState state = new ChannelCapabilityState(row.capabilitiesJson);
++            state.capabilities.clear();
++            state.capabilities.addAll(updated.values());
++            // Decision event identity prevents equal-value/ABA permission writes reviving old probes.
++            if (capability.operation == SocialOperation.READ_POST_METRICS) state.postDecisionRef = UUID.randomUUID().toString();
+             return channels.saveCapabilities(scope.channelId, scope.platform, scope.connectionRevision,
+-                    gson.toJson(updated.values())) != 0;
++                    state.encode()) != 0;
+         });
+         if (changed) refreshSelected(Platform.valueOf(scope.platform));
+         return changed;
+@@ -390,6 +395,42 @@ public final class ChannelRepository {
+         boolean apply();
+     }
+ 
++    /** Local journal only. No token, Snapshot, Keystore material, sample or collection attempt. */
++    public synchronized String postMetricEvidence(String channelId) {
++        ChannelEntity row = channels.find(channelId);
++        return row == null ? "[]" : new ChannelCapabilityState(row.capabilitiesJson).postEvidence;
++    }
++
++    /** CAS and ownership validation share the Channel/PublishedPost database transaction.
++     * The caller supplies only an already normalized verification result; never performs HTTP here. */
++    public synchronized boolean recordPostMetricEvidence(Snapshot expected, String priorJournal,
++            String nextJournal, Supplier<Boolean> ownershipStillCurrent) {
++        return database.runInTransaction(() -> {
++            ChannelEntity row = current(expected.scope);
++            if (!usable(row) || readCredential(row) == null) return false;
++            Snapshot now = snapshot(row);
++            if (!expected.sameGrant(now) || !expected.verificationIdentity().equals(now.verificationIdentity())
++                    || !samePostDecision(expected, now)) return false;
++            ChannelCapabilityState state = new ChannelCapabilityState(row.capabilitiesJson);
++            if (!state.postEvidence.equals(priorJournal) || !ownershipStillCurrent.get()) return false;
++            state.postEvidence = nextJournal;
++            return channels.saveCapabilities(row.channelId, row.platform, row.connectionRevision, state.encode()) != 0;
++        });
++    }
++
++    private static boolean samePostDecision(Snapshot left, Snapshot right) {
++        ChannelCapability a = storedPostDecision(left), b = storedPostDecision(right);
++        return a == null || b == null ? a == b : a.availability == b.availability
++                && java.util.Objects.equals(a.reasonCode, b.reasonCode)
++                && java.util.Objects.equals(a.verifiedAt, b.verifiedAt);
++    }
++
++    public static ChannelCapability storedPostDecision(Snapshot value) {
++        if (value != null) for (ChannelCapability capability : value.capabilities)
++            if (capability.operation == SocialOperation.READ_POST_METRICS) return capability;
++        return null;
++    }
++
+     /** Serializes an attempt write with disconnect and promotion for the same durable identity. */
+     public synchronized boolean updatePublishAttempt(Scope scope, String accountId,
+                                                      AttemptUpdate update) {
+@@ -468,7 +509,7 @@ public final class ChannelRepository {
+ 
+     private EnumMap<SocialOperation, ChannelCapability> capabilities(ChannelEntity row) {
+         EnumMap<SocialOperation, ChannelCapability> result = new EnumMap<>(SocialOperation.class);
+-        for (ChannelCapability capability : gson.fromJson(row.capabilitiesJson, ChannelCapability[].class)) {
++        for (ChannelCapability capability : new ChannelCapabilityState(row.capabilitiesJson).capabilities) {
+             result.put(capability.operation, capability);
+         }
+         return result;
+@@ -525,6 +566,9 @@ public final class ChannelRepository {
+         public final SecretRead.Status credentialStatus;
+         public final String credentialRevision;
+         private final Long expiryMillis;
++        private final Long tokenExpiryMillis;
++        private final Long dataExpiryMillis;
++        private final String postDecisionRef;
+ 
+         private Snapshot(ChannelInfo info, ChannelEntity row, SecretRead.Status credentialStatus, List<String> scopes,
+                 List<ChannelCapability> capabilities) {
+@@ -537,6 +581,9 @@ public final class ChannelRepository {
+             graphApiVersion = row.graphApiVersion;
+             expiresAt = utc(row.effectiveExpiresAtMillis);
+             expiryMillis = row.effectiveExpiresAtMillis;
++            tokenExpiryMillis = row.tokenExpiresAtMillis;
++            dataExpiryMillis = row.dataAccessExpiresAtMillis;
++            postDecisionRef = new ChannelCapabilityState(row.capabilitiesJson).postDecisionRef;
+             grantedScopes = Collections.unmodifiableList(scopes);
+             this.capabilities = Collections.unmodifiableList(capabilities);
+         }
+@@ -558,6 +605,21 @@ public final class ChannelRepository {
+                     && java.util.Objects.equals(expiryMillis, other.expiryMillis) && grantedScopes.equals(other.grantedScopes);
+         }
+ 
++        /** Stable, non-secret identity of the ORIGINAL grant. Never serialize this Snapshot.
++         * Length-safe JSON encoding includes all expiry components and opaque credential revision/ref. */
++        public String verificationIdentity() {
++            String identity = new Gson().toJson(Arrays.asList("sp045-grant-v1", info.platform, info.accountType,
++                    info.channelId, info.externalAccountId, info.connectionRevision, info.connectionStatus,
++                    info.tokenReference, credentialRevision, credentialStatus, sessionId, linkedPageId,
++                    graphApiVersion, expiryMillis, tokenExpiryMillis, dataExpiryMillis, grantedScopes, postDecisionRef));
++            try {
++                byte[] digest = MessageDigest.getInstance("SHA-256").digest(identity.getBytes(StandardCharsets.UTF_8));
++                StringBuilder hex = new StringBuilder();
++                for (byte value : digest) hex.append(String.format(Locale.ROOT, "%02x", value & 255));
++                return hex.toString();
++            } catch (NoSuchAlgorithmException failure) { throw new IllegalStateException("SHA-256 unavailable", failure); }
++        }
++
+         public ChannelCapability capability(SocialOperation operation) {
+             for (ChannelCapability capability : capabilities) {
+                 if (capability.operation == operation) return capability;
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
+index fb04ee0..a2b4874 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
+@@ -18,6 +18,8 @@ public final class ChannelMetricProvider implements MetricProvider {
+     private final PostMetricAdapter unavailablePosts;
+     private final OkHttpClient client;
+     private final PublishedPostMetricBindings postBindings;
++    private final PublishedPostRepository posts;
++    private final PostVerificationJournal postJournal;
+ 
+     public ChannelMetricProvider(ChannelRepository channels) {
+         this(channels, new OkHttpClient());
+@@ -29,12 +31,18 @@ public final class ChannelMetricProvider implements MetricProvider {
+     }
+ 
+     public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts) {
+-        this(channels, posts, PublishedPostMetricBindings.EvidenceSource.UNVERIFIED, new OkHttpClient());
++        this(channels, posts, new PostVerificationJournal(channels), new OkHttpClient());
++    }
++
++    public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts, OkHttpClient transport) {
++        this(channels, posts, new PostVerificationJournal(channels), transport);
+     }
+ 
+     public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts,
+             PublishedPostMetricBindings.EvidenceSource evidence, OkHttpClient transport) {
+         this.channels = Objects.requireNonNull(channels);
++        this.posts = posts;
++        this.postJournal = new PostVerificationJournal(channels);
+         postBindings = posts == null ? null : new PublishedPostMetricBindings(channels, posts, evidence);
+         client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
+                 .readTimeout(10, TimeUnit.SECONDS).build();
+@@ -130,6 +138,30 @@ public final class ChannelMetricProvider implements MetricProvider {
+                         && current.grantedScopes.contains("instagram_manage_insights");
+     }
+ 
++    public enum PostVerificationStatus { VERIFIED, NOT_VERIFIED, LOCAL_ERROR }
++    public record PostVerification(PostVerificationStatus status, PostResult observation) {
++        public boolean verified() { return status == PostVerificationStatus.VERIFIED; }
++    }
++    public interface PostVerificationCallback { void complete(PostVerification result); }
++
++    /** Explicit GET only. Never writes Snapshot/sample/attempt or a generic operation grant.
++     * Cancel and the entire local CAS commit linearize at PostMetricAdapter.Pending.deliver. */
++    public Cancelable verifyPost(PostRequest request, PublishedPostMetricBindings.MediaType media,
++            PostVerificationCallback callback) {
++        Objects.requireNonNull(request); Objects.requireNonNull(callback);
++        if (posts == null) return unavailablePosts.read(request,
++                result -> callback.complete(new PostVerification(PostVerificationStatus.NOT_VERIFIED, result)));
++        PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media);
++        return new PostMetricAdapter(client, session, this::credential, System::currentTimeMillis,
++                "SP-045:app-post-capability-probe").read(request, result -> {
++            PostVerificationStatus status;
++            try { status = result.failure == PostResult.Failure.LOCAL_ERROR ? PostVerificationStatus.LOCAL_ERROR
++                    : session.commit(result) ? PostVerificationStatus.VERIFIED : PostVerificationStatus.NOT_VERIFIED; }
++            catch (RuntimeException storageFailure) { status = PostVerificationStatus.LOCAL_ERROR; }
++            callback.complete(new PostVerification(status, result));
++        });
++    }
++
+     static String version(ChannelRepository.Snapshot current) {
+         return current.graphApiVersion == null && current.info.platform == Platform.FACEBOOK
+                 ? "v27.0" : current.graphApiVersion;
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java
+new file mode 100644
+index 0000000..669ff42
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java
+@@ -0,0 +1,94 @@
++package com.socialpilot.app.data.repository.metrics;
++
++import com.google.gson.*;
++import com.socialpilot.app.data.local.publishedpost.*;
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.data.repository.ChannelRepository;
++import com.socialpilot.app.domain.contract.social.*;
++import java.util.*;
++
++/** Durable exact-target verification descriptors in the existing Channel JSON column.
++ * No serialized Snapshot, credential, numeric observation, collection ID or temporary authorization. */
++final class PostVerificationJournal implements PublishedPostMetricBindings.EvidenceSource {
++    private final ChannelRepository channels;
++    private final Gson gson = new Gson();
++
++    PostVerificationJournal(ChannelRepository channels) { this.channels = channels; }
++
++    @Override public PublishedPostMetricBindings.Evidence find(PostRequest request, PublishedPost post) {
++        return find(channels.postMetricEvidence(request.channelId), request);
++    }
++
++    PublishedPostMetricBindings.Evidence find(String journal, PostRequest request) {
++        PublishedPostMetricBindings.Evidence found = null;
++        for (JsonElement element : JsonParser.parseString(journal).getAsJsonArray()) {
++            Record record = gson.fromJson(element, Record.class);
++            PublishedPostMetricBindings.Evidence evidence = record.restore();
++            if (request.sameTarget(evidence.target)) {
++                if (found != null) throw new IllegalStateException("Duplicate post verification target");
++                found = evidence;
++            }
++        }
++        return found;
++    }
++
++    String append(String journal, PublishedPostMetricBindings.Evidence evidence) {
++        JsonArray next = new JsonArray();
++        for (JsonElement element : JsonParser.parseString(journal).getAsJsonArray()) {
++            Record old = gson.fromJson(element, Record.class);
++            if (!evidence.target.sameTarget(old.restore().target)) next.add(element);
++        }
++        next.add(gson.toJsonTree(new Record(evidence)));
++        return next.toString();
++    }
++
++    private static ChannelCapability checked(ChannelCapability value) {
++        return value == null ? null : new ChannelCapability(value.operation, value.availability,
++                value.reasonCode, value.verifiedAt);
++    }
++
++    /** Flat target descriptor deliberately omits PostRequest.accountScope and collectionId. */
++    private static final class Record {
++        int formatVersion = 1;
++        FollowerRequest.Account account;
++        String channelId, externalAccountId, postId, apiVersion;
++        long connectionRevision;
++        PostRequest.Query query;
++        String startDate, endDate, zoneId, periodEvidence;
++        String localPostId, ownershipEvidenceRef, decisionRef, grantIdentity;
++        PublishedPostMetricBindings.MediaType mediaType;
++        ChannelCapability priorDecision, operation;
++        Map<PostResult.Metric, ChannelCapability> metrics;
++        String definitions;
++
++        Record(PublishedPostMetricBindings.Evidence value) {
++            PostRequest r = value.target;
++            account = r.account; channelId = r.channelId; externalAccountId = r.externalAccountId;
++            connectionRevision = r.connectionRevision; postId = r.postId; apiVersion = r.apiVersion; query = r.query;
++            if (r.period != null) {
++                startDate = r.period.startDate; endDate = r.period.endDate;
++                zoneId = r.period.verifiedZoneId; periodEvidence = r.period.evidenceRef;
++            }
++            localPostId = value.localPostId; ownershipEvidenceRef = value.ownershipEvidenceRef;
++            decisionRef = value.decisionRef; grantIdentity = value.grantIdentity; mediaType = value.mediaType;
++            priorDecision = value.priorDecision; operation = value.operation; metrics = value.metrics;
++            definitions = new Gson().toJson(PostMetricAdapter.definitions(r));
++        }
++
++        PublishedPostMetricBindings.Evidence restore() {
++            if (formatVersion != 1) throw new IllegalStateException("Unsupported post evidence format");
++            boolean hasPeriod = startDate != null || endDate != null || zoneId != null || periodEvidence != null;
++            PostRequest target = new PostRequest(account, channelId, connectionRevision, externalAccountId,
++                    postId, apiVersion, "restored-verification-only", query,
++                    hasPeriod ? new PostRequest.Period(startDate, endDate, zoneId, periodEvidence) : null);
++            if (!Objects.equals(definitions, new Gson().toJson(PostMetricAdapter.definitions(target))))
++                throw new IllegalStateException("Post metric definition changed");
++            EnumMap<PostResult.Metric, ChannelCapability> restored = new EnumMap<>(PostResult.Metric.class);
++            for (Map.Entry<PostResult.Metric, ChannelCapability> entry : metrics.entrySet())
++                restored.put(entry.getKey(), Objects.requireNonNull(checked(entry.getValue())));
++            return new PublishedPostMetricBindings.Evidence(target, localPostId, ownershipEvidenceRef,
++                    mediaType, decisionRef, grantIdentity, checked(priorDecision), null,
++                    Objects.requireNonNull(checked(operation)), restored);
++        }
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java
+new file mode 100644
+index 0000000..468b6c1
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java
+@@ -0,0 +1,102 @@
++package com.socialpilot.app.data.repository.metrics;
++
++import com.socialpilot.app.data.local.publishedpost.*;
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.data.repository.ChannelRepository;
++import com.socialpilot.app.domain.contract.social.*;
++import java.util.*;
++
++/** One explicit verification, called only on the adapter executor. Temporary grants never escape. */
++final class PostVerificationSession implements PostMetricAdapter.ConnectionSource {
++    private final ChannelRepository channels;
++    private final PublishedPostRepository posts;
++    private final PostVerificationJournal journal;
++    private final PostRequest request;
++    private final PublishedPostMetricBindings.MediaType media;
++    private ChannelRepository.Snapshot grant;
++    private PublishedPost root;
++    private String priorJournal;
++    private boolean initialized;
++
++    PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
++            PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media) {
++        this.channels = channels; this.posts = posts; this.journal = journal;
++        this.request = request; this.media = Objects.requireNonNull(media);
++    }
++
++    @Override public PostMetricAdapter.Binding current(String channelId) {
++        ChannelRepository.Snapshot now = channels.find(channelId);
++        if (now == null || !request.channelId.equals(channelId) || !now.connected()
++                || !request.matches(now.info) || !request.apiVersion.equals(ChannelMetricProvider.version(now))
++                || !scopes(now)) return null;
++        PublishedPost currentPost = owned(now);
++        if (currentPost == null) return null;
++        String currentJournal = channels.postMetricEvidence(channelId);
++        if (!initialized) {
++            // Validate the journal before spending even a verification request.
++            journal.find(currentJournal, request);
++            grant = now; root = currentPost; priorJournal = currentJournal; initialized = true;
++        }
++        if (!grant.verificationIdentity().equals(now.verificationIdentity())
++                || !sameDecision(ChannelRepository.storedPostDecision(grant), ChannelRepository.storedPostDecision(now))
++                || !root.id.equals(currentPost.id)
++                || !root.ownershipEvidenceRef.equals(currentPost.ownershipEvidenceRef)
++                || !priorJournal.equals(currentJournal)) return null;
++        EnumMap<PostResult.Metric, ChannelCapability> temporary = new EnumMap<>(PostResult.Metric.class);
++        for (PostResult.MetricDefinition definition : PostMetricAdapter.definitions(request)) {
++            if (definition.providerMetricName != null) temporary.put(definition.metricKey, available("SP045_PROBE_ONLY"));
++        }
++        if (temporary.isEmpty()) return null;
++        return new PostMetricAdapter.Binding(now.info, request, available("SP045_PROBE_ONLY"), null, temporary);
++    }
++
++    boolean commit(PostResult result) {
++        if (!initialized || result.status != PostResult.Status.SUCCESS || result.samples.isEmpty()) return false;
++        EnumMap<PostResult.Metric, ChannelCapability> verified = new EnumMap<>(PostResult.Metric.class);
++        for (PostResult.MetricDefinition definition : result.definitions) {
++            PostResult.MetricSample sample = null;
++            for (PostResult.MetricSample value : result.samples)
++                if (value.definitionId.equals(definition.definitionId)) sample = value;
++            if (definition.providerMetricName == null || sample == null || sample.value == null
++                    || sample.source != FollowerResult.Source.API_THAT
++                    || !sample.entityId.equals(request.postId) || !sample.collectionId.equals(request.collectionId)) return false;
++            verified.put(definition.metricKey, available("SP045_POST_PROBE"));
++        }
++        if (verified.isEmpty()) return false;
++        PublishedPostMetricBindings.Evidence evidence = new PublishedPostMetricBindings.Evidence(request,
++                root.id, root.ownershipEvidenceRef, media, UUID.randomUUID().toString(), grant,
++                available("SP045_POST_PROBE"), verified);
++        String next = journal.append(priorJournal, evidence);
++        return channels.recordPostMetricEvidence(grant, priorJournal, next, () -> {
++            PublishedPost now = owned(grant);
++            return now != null && root.id.equals(now.id)
++                    && root.ownershipEvidenceRef.equals(now.ownershipEvidenceRef);
++        });
++    }
++
++    private PublishedPost owned(ChannelRepository.Snapshot now) {
++        PublishedPostRepository.LookupResult value = posts.lookupByExternalId(PublishedPostScope.from(now.info), request.postId);
++        if (value.status == PublishedPostRepository.Status.STORAGE_ERROR)
++            throw new IllegalStateException("Post ownership storage unavailable");
++        return value.status == PublishedPostRepository.Status.FOUND ? value.post : null;
++    }
++
++    private boolean scopes(ChannelRepository.Snapshot now) {
++        return request.platform == Platform.INSTAGRAM && request.query == PostRequest.Query.IG_REACH
++                && now.grantedScopes.contains("instagram_basic") && now.grantedScopes.contains("instagram_manage_insights")
++                || request.platform == Platform.FACEBOOK && now.grantedScopes.contains("pages_read_engagement")
++                && now.grantedScopes.contains("pages_read_user_content");
++    }
++
++    private static ChannelCapability available(String reason) {
++        java.text.SimpleDateFormat utc = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.ROOT);
++        utc.setTimeZone(TimeZone.getTimeZone("UTC"));
++        return new ChannelCapability(SocialOperation.READ_POST_METRICS, CapabilityAvailability.AVAILABLE,
++                reason, utc.format(new Date()));
++    }
++
++    private static boolean sameDecision(ChannelCapability a, ChannelCapability b) {
++        return a == null || b == null ? a == b : a.operation == b.operation && a.availability == b.availability
++                && Objects.equals(a.reasonCode, b.reasonCode) && Objects.equals(a.verifiedAt, b.verifiedAt);
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java
+index 1a8d86d..d5820fc 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java
+@@ -13,7 +13,7 @@ import java.util.Objects;
+ public final class PublishedPostMetricBindings {
+     /** Trusted verification port: return only provider-verified, exact-target evidence.
+      * No implementation is inferred from Channel metadata, comment grants or fixtures.
+-     * Production remains UNVERIFIED until a durable verification producer is supplied. */
++     * Production reads its journal; absent evidence remains UNVERIFIED. */
+     public interface EvidenceSource {
+         Evidence find(PostRequest request, PublishedPost post);
+         EvidenceSource UNVERIFIED = (request, post) -> null;
+@@ -31,18 +31,34 @@ public final class PublishedPostMetricBindings {
+         public final MediaType mediaType;
+         public final String decisionRef;
+         public final ChannelRepository.Snapshot verifiedGrant;
++        public final String grantIdentity;
++        public final ChannelCapability priorDecision;
+         public final ChannelCapability operation;
+         public final Map<PostResult.Metric, ChannelCapability> metrics;
+ 
+         public Evidence(PostRequest target, String localPostId, String ownershipEvidenceRef,
+                 MediaType mediaType, String decisionRef, ChannelRepository.Snapshot verifiedGrant,
+                 ChannelCapability operation, Map<PostResult.Metric, ChannelCapability> metrics) {
++            this(target, localPostId, ownershipEvidenceRef, mediaType, decisionRef,
++                    Objects.requireNonNull(verifiedGrant).verificationIdentity(),
++                    ChannelRepository.storedPostDecision(verifiedGrant), verifiedGrant, operation, metrics);
++        }
++
++        /** Restore ORIGINAL identity from the journal, never from a current Snapshot. */
++        Evidence(PostRequest target, String localPostId, String ownershipEvidenceRef, MediaType mediaType,
++                String decisionRef, String grantIdentity, ChannelCapability priorDecision,
++                ChannelRepository.Snapshot verifiedGrant, ChannelCapability operation,
++                Map<PostResult.Metric, ChannelCapability> metrics) {
+             this.target = Objects.requireNonNull(target);
+             this.localPostId = reference(localPostId);
+             this.ownershipEvidenceRef = reference(ownershipEvidenceRef);
+             this.mediaType = Objects.requireNonNull(mediaType);
+             this.decisionRef = reference(decisionRef);
+-            this.verifiedGrant = Objects.requireNonNull(verifiedGrant);
++            this.verifiedGrant = verifiedGrant;
++            if (grantIdentity == null || !grantIdentity.matches("[a-f0-9]{64}"))
++                throw new IllegalArgumentException("grant identity");
++            this.grantIdentity = grantIdentity;
++            this.priorDecision = priorDecision;
+             this.operation = Objects.requireNonNull(operation);
+             EnumMap<PostResult.Metric, ChannelCapability> copy = new EnumMap<>(PostResult.Metric.class);
+             copy.putAll(Objects.requireNonNull(metrics));
+@@ -83,6 +99,7 @@ public final class PublishedPostMetricBindings {
+                 if (current == null || !current.connected() || !request.matches(current.info)
+                         || !request.apiVersion.equals(ChannelMetricProvider.version(current))) return null;
+                 if (initialized && (!pinned.sameGrant(current)
++                        || !pinned.verificationIdentity().equals(current.verificationIdentity())
+                         || !sameCapability(storedPostDecision(pinned), storedPostDecision(current)))) return null;
+                 PublishedPostRepository.LookupResult lookup = posts.lookupByExternalId(
+                         PublishedPostScope.from(current.info), request.postId);
+@@ -98,8 +115,8 @@ public final class PublishedPostMetricBindings {
+                         null, Collections.emptyMap());
+                 if (!request.sameTarget(proof.target) || !lookup.post.id.equals(proof.localPostId)
+                         || !lookup.post.ownershipEvidenceRef.equals(proof.ownershipEvidenceRef)
+-                        || !proof.verifiedGrant.sameGrant(current)
+-                        || !sameCapability(storedPostDecision(proof.verifiedGrant), storedPostDecision(current))) return null;
++                        || !proof.grantIdentity.equals(current.verificationIdentity())
++                        || !sameCapability(proof.priorDecision, storedPostDecision(current))) return null;
+                 return new PostMetricAdapter.Binding(current.info, proof.target, proof.operation, null, proof.metrics);
+             }
+         };
+@@ -110,7 +127,8 @@ public final class PublishedPostMetricBindings {
+         if (!left.target.sameTarget(right.target) || !left.localPostId.equals(right.localPostId)
+                 || !left.ownershipEvidenceRef.equals(right.ownershipEvidenceRef)
+                 || left.mediaType != right.mediaType || !left.decisionRef.equals(right.decisionRef)
+-                || !left.verifiedGrant.sameGrant(right.verifiedGrant)
++                || !left.grantIdentity.equals(right.grantIdentity)
++                || !sameCapability(left.priorDecision, right.priorDecision)
+                 || !sameCapability(left.operation, right.operation)
+                 || !left.metrics.keySet().equals(right.metrics.keySet())) return false;
+         for (PostResult.Metric key : left.metrics.keySet())
+diff --git a/android/app/src/test/java/com/socialpilot/app/data/repository/ChannelCapabilityStateTest.java b/android/app/src/test/java/com/socialpilot/app/data/repository/ChannelCapabilityStateTest.java
+new file mode 100644
+index 0000000..8c807ed
+--- /dev/null
++++ b/android/app/src/test/java/com/socialpilot/app/data/repository/ChannelCapabilityStateTest.java
+@@ -0,0 +1,37 @@
++package com.socialpilot.app.data.repository;
++
++import com.socialpilot.app.domain.contract.social.*;
++import org.junit.Test;
++import static org.junit.Assert.*;
++
++public class ChannelCapabilityStateTest {
++    @Test public void legacyEmptyPreservesAbsentAfterRoundtrip() {
++        ChannelCapabilityState state = new ChannelCapabilityState("[]");
++        state.postEvidence = "[{\"decisionRef\":\"proof-A\"}]";
++        ChannelCapabilityState restored = new ChannelCapabilityState(state.encode());
++        assertTrue(restored.capabilities.isEmpty());
++        assertEquals(state.postEvidence, restored.postEvidence);
++    }
++    @Test public void explicitUnverifiedIsNotAbsent() {
++        ChannelCapabilityState state = new ChannelCapabilityState("[]");
++        state.capabilities.add(new ChannelCapability(SocialOperation.READ_POST_METRICS,
++                CapabilityAvailability.UNVERIFIED, "NOT_CHECKED", null));
++        assertEquals(1, new ChannelCapabilityState(state.encode()).capabilities.size());
++    }
++    @Test public void unrelatedDecisionKeepsIndependentJournal() {
++        ChannelCapabilityState state = new ChannelCapabilityState("[]");
++        state.postEvidence = "[{\"decisionRef\":\"proof-A\"}]";
++        state.capabilities.add(new ChannelCapability(SocialOperation.READ_COMMENTS,
++                CapabilityAvailability.AVAILABLE, "MO_PHONG", "2026-12-09T00:00:00Z"));
++        assertEquals(state.postEvidence, new ChannelCapabilityState(state.encode()).postEvidence);
++    }
++    @Test(expected = RuntimeException.class) public void unknownFormatFailsClosed() {
++        new ChannelCapabilityState("{\"formatVersion\":2,\"capabilities\":[],\"postMetricEvidence\":[]}");
++    }
++    @Test(expected = RuntimeException.class) public void missingJournalDoesNotBecomeEmpty() {
++        new ChannelCapabilityState("{\"formatVersion\":1,\"capabilities\":[]}");
++    }
++    @Test(expected = RuntimeException.class) public void invalidCapabilityIsRejected() {
++        new ChannelCapabilityState("[{\"operation\":\"READ_POST_METRICS\",\"availability\":\"AVAILABLE\"}]");
++    }
++}
+diff --git a/android/app/src/test/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournalTest.java b/android/app/src/test/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournalTest.java
+new file mode 100644
+index 0000000..37d46e5
+--- /dev/null
++++ b/android/app/src/test/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournalTest.java
+@@ -0,0 +1,51 @@
++package com.socialpilot.app.data.repository.metrics;
++
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.domain.contract.social.*;
++import java.util.*;
++import org.junit.Test;
++import static org.junit.Assert.*;
++
++public class PostVerificationJournalTest {
++    private final PostVerificationJournal journal = new PostVerificationJournal(null);
++    private PostRequest request(String collection) {
++        return new PostRequest(FollowerRequest.Account.INSTAGRAM_PROFESSIONAL, "channel-A", 7,
++                "999000000000001", "media-A", "v27.0", collection, PostRequest.Query.IG_REACH, null);
++    }
++    private PublishedPostMetricBindings.Evidence evidence() {
++        ChannelCapability available = new ChannelCapability(SocialOperation.READ_POST_METRICS,
++                CapabilityAvailability.AVAILABLE,"MO_PHONG","2026-12-09T00:00:00Z");
++        return new PublishedPostMetricBindings.Evidence(request("probe-only"),"local-A","owner-A",
++                PublishedPostMetricBindings.MediaType.IMAGE,"decision-A",
++                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",null,null,available,
++                Collections.singletonMap(PostResult.Metric.REACH_COUNT,available));
++    }
++    @Test public void restoreRetainsOriginalIdentityWithoutSnapshotOrCollection() {
++        String serialized=journal.append("[]",evidence());
++        var restored=journal.find(serialized,request("T2"));
++        assertNotNull(restored); assertNull(restored.verifiedGrant); assertNull(restored.priorDecision);
++        assertEquals(evidence().grantIdentity,restored.grantIdentity);
++        assertEquals("local-A",restored.localPostId); assertEquals("owner-A",restored.ownershipEvidenceRef);
++        assertEquals("decision-A",restored.decisionRef); assertEquals(PublishedPostMetricBindings.MediaType.IMAGE,restored.mediaType);
++        for(String forbidden:Arrays.asList("probe-only","collectionId","verifiedGrant","accessToken","tokenReference"))
++            assertFalse(forbidden,serialized.contains(forbidden));
++    }
++    @Test public void replacementRetainsExactlyOneTargetRecord() {
++        String first=journal.append("[]",evidence());
++        assertEquals(first,journal.append(first,evidence()));
++        assertNotNull(journal.find(first,request("other-label")));
++    }
++    @Test(expected=RuntimeException.class) public void duplicateTargetFailsClosed() {
++        String value=journal.append("[]",evidence());
++        journal.find(value.substring(0,value.length()-1)+","+value.substring(1),request("T2"));
++    }
++    @Test(expected=RuntimeException.class) public void missingIdentityNeverRePins() {
++        journal.find(journal.append("[]",evidence()).replace(evidence().grantIdentity,""),request("T2"));
++    }
++    @Test(expected=RuntimeException.class) public void changedDefinitionCannotUseOldProof() {
++        journal.find(journal.append("[]",evidence()).replace("LIFETIME","ROLLING_12_MONTHS"),request("T2"));
++    }
++    @Test(expected=RuntimeException.class) public void unknownRecordVersionIsRejected() {
++        journal.find(journal.append("[]",evidence()).replace("\"formatVersion\":1","\"formatVersion\":2"),request("T2"));
++    }
++}

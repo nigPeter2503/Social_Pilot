@@ -1,0 +1,82 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị",
+  "assessmentDate": "2026-12-01",
+  "timezone": "Asia/Saigon",
+  "status": "NOT_RUN",
+  "codeRevision": "438fa9b106bde7d9132917bf7ab4c13eec4c9993",
+  "baseRevision": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
+  "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
+  "appDatabaseVersion": 5,
+  "platform": "INSTAGRAM",
+  "channelId": null,
+  "connectionRevision": null,
+  "publishedPostLocalId": null,
+  "grantEvidenceRef": null,
+  "metrics": [
+    {
+      "metric": "FOLLOWER_COUNT",
+      "subject": "CHANNEL",
+      "providerMetric": "followers_count",
+      "window": "GAUGE",
+      "operation": "READ_FOLLOWER_COUNT",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "Await assigned Snapshot slot after v5, production registration/readback and app READ_FOLLOWER_COUNT grant on current scope/revision/version. PublishedPost is not a dependency for follower."
+    },
+    {
+      "metric": "REACH_COUNT",
+      "subject": "POST",
+      "providerMetric": "reach",
+      "window": "LIFETIME",
+      "operation": "READ_POST_METRICS",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "PublishedPost production exists on main v5. Resolve/import/revalidate on current install/scope; await Snapshot slot/registration and exact operation plus metric/query/media/version grants and post wire binding."
+    },
+    {
+      "metric": "IMPRESSION_COUNT",
+      "status": "NOT_RUN",
+      "eligibleForCollection": false,
+      "value": null,
+      "missingReason": "UNSUPPORTED",
+      "evidenceRef": "SP-066/IG-11",
+      "appCapabilityBound": false,
+      "reason": "Unsupported for the IG-11 media/version; no reach/views substitution"
+    }
+  ],
+  "snapshotIds": [],
+  "collectionIds": [],
+  "readbackAt": null,
+  "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
+  "actual": "0 Meta requests in this session; no SP-045 production T1/T2 IDs. Room candidate/FAKE provider checks are separate from API_THAT history.",
+  "blockerOwners": [
+    "Đạt/Thiện: assign Snapshot source-target/base/order after v5",
+    "Nghị: production Snapshot registration and readback after slot",
+    "Minh: verify app operation grants on current Channel/revision/version",
+    "Nghị: exact post target ownership/import and per-metric grant binding",
+    "Nghị/Thiện/SP-046: separate whole-query projection commit"
+  ],
+  "evidence": "sp-045-production-continuation-2026-12-01.md",
+  "platformsInScope": [
+    "FACEBOOK_PAGE",
+    "INSTAGRAM_PROFESSIONAL"
+  ],
+  "previousEvidence": "evidence/sp-045/live-manifest-2026-11-30.json",
+  "facebookFollower": {
+    "status": "NOT_RUN",
+    "T1": null,
+    "T2": null,
+    "reason": "Await Snapshot production slot/registration/readback and app READ_FOLLOWER_COUNT evidence. Legacy Page graph version uses verified v27.0 when omitted."
+  },
+  "codeState": "SOURCE_COMMITTED",
+  "publishedPostProduction": {
+    "installBound": true,
+    "mapping": "handoffs/sp-041-production-posts-2026-12-01.json",
+    "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
+    "status": "AVAILABLE_ON_MAIN_V5"
+  },
+  "validationBasis": "Source committed after verification; reviewed tree preserved exactly through main ancestry integration. Evidence results retain capture-time provenance."
+}

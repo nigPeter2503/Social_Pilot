@@ -1,5 +1,15 @@
 # SP-012 — Hợp đồng dữ liệu Room
 
+
+## Đối chiếu SP-045 ngày07/12/2026
+
+Main đã fetch b5dc95fee71c52e07222c64a8a8c05cc401e19b1 có production v6, chain1→2→3→4→5→6,
+exports 1–6;5→6 thuộc SP-026/#126. Snapshot candidate 7 giữ toàn14 roots v6 và đề xuất6→7 trong androidTest.
+Đây **không phải ACK cấp slot**, combined Snapshot/projection chưa kiểm. Đạt cần pin base/owner/source-target/
+tables/order và combined hay sequential trước đổi AppDatabase production.
+[Proposal07/12](sp-045-sp-046-integration-proposal-2026-12-07.md),
+[Thiện xác nhận root v6](https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7474215326).
+
 Issue [#14](https://github.com/nigPeter2503/Social_Pilot/issues/14) · INFRA, F9.B2 · Điều phối Nguyễn Đức Đạt (TV2).
 
 Hợp đồng này mô tả mô hình logic và kế hoạch migration để module owner triển khai trong PR riêng. Tên bảng/cột hiện hữu được giữ theo schema v1. Tên các thực thể còn lại trong tài liệu là tên logic.
@@ -93,13 +103,14 @@ Các điều kiện chờ slot trước đó đã được giải quyết. PR #8
 | 2→3 | Thiện/SP-035, #82 đã vào main | Brief, sources, targets |
 | 3→4 | Thiện/SP-036, qua #82 | Content version, current/approved pointers và approval history |
 | 4→5 | Nghị/SP-041, #87 | Tạo published_posts trước comments, comment_queries, comment_membership; không thêm Snapshot/MetricSample hoặc publish queue |
+| 5→6 | Minh/SP-026, #126 | Thêm `publish_jobs` và `publish_request_keys`. Giữ bảng bài đăng, comment và editor, cùng toàn bộ đường nâng cấp từ v1. |
 
-`AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ bốn migration.
+`AppDatabase.open()` là builder production cho `socialpilot.db`, đăng ký đủ năm migration 1→2→3→4→5→6.
 `PublishedPost` là root local chung, unique `(channelId, externalPostId)`, FK Channel.
 Comment/query FK đến local post; membership FK query với cascade. Scope platform/channel/revision/post được writer kiểm trong cùng transaction với page/membership/checkpoint/attempt.
 Luồng nhập bài có sẵn không cần PublishJob. CommentRoomStore dùng chính AppDatabase; candidate chỉ còn là fixture độc lập. PrototypeDatabase và LedgerDatabase có chuỗi version riêng. Bốn bảng mới rỗng sau upgrade, dữ liệu cũ được giữ.
 Sau reconnect hoặc đổi grant, nhập lại cùng bài bằng ownership GET mới rồi gọi `revalidateOwnership` trong transaction. Chỉ cùng owner và revision hiện hành lớn hơn được gắn lại root, giữ local ID và metadata. `upsert`/lookup không tự promote revision. Query/comment/attempt giữ revision riêng; cleanup r không được xóa dữ liệu r+1. [Handoff và regression reconnect](handoffs/sp-041-published-post-input.md#reconnect-cùng-bài--01122026).
-Schema exports v1–v4 giữ nguyên; Room processor tạo `5.json`.
+Schema exports v1–v5 giữ nguyên; Room processor tạo `6.json` cho SP-026.
 [Ma trận production API 23/36 và gate live](sp-041-production-v5-verification-2026-11-30.md).
 
 Mỗi lượt schema có một owner sửa khai báo database, version và chuỗi migration chung. Chủ module đưa entity/DAO, migration, schema export và kiểm thử vào cùng PR. Đạt đối chiếu các đường từ mọi version được hỗ trợ, thứ tự merge và schema mới trên fresh install. Migration cần backfill, đổi ràng buộc hay chuyển ownership dùng migration tường minh. Cấm destructive fallback và xóa database để vượt qua kiểm thử.
@@ -115,6 +126,71 @@ Mỗi lượt schema có một owner sửa khai báo database, version và chu�
 Đóng gói schema exports vào assets của instrumentation test khi thêm migration test đầu tiên. Chạy trên API 23 và 36 với revision cố định. PR SP-012 chỉ kiểm nội dung, liên kết, diff và walkthrough thiết kế. Các ca thực thi trong bảng mang trạng thái `NOT_RUN` tại thời điểm bàn giao hợp đồng.
 
 ## 7. Bàn giao và quyết định còn mở
+
+### SP-045 và SP-046 · Lượt Snapshot và projection ngày 07/12/2026
+
+Đạt xác nhận thứ tự trên `main` `b5dc95fee71c52e07222c64a8a8c05cc401e19b1`. `AppDatabase` production đang ở v6. Lượt 4→5 thuộc SP-041/#87 và 5→6 thuộc SP-026/#126. Hai lượt tiếp theo dùng cùng `socialpilot.db` và cùng Room builder production.
+
+| Lượt | Owner và nơi triển khai | Base và phạm vi |
+| --- | --- | --- |
+| **6→7** | Nghị (`@bob35306`), SP-045 trong [#119](https://github.com/nigPeter2503/Social_Pilot/pull/119) | Base v6 đã xác minh tại `b5dc95f`. Đăng ký production bốn bảng Snapshot, DAO, migration, builder và export `AppDatabase/7.json`. Giữ 14 bảng v6 và exports v1–v6. |
+| **7→8** | Nghị (`@bob35306`), SP-046 trong [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127) | Giữ lượt tiếp theo cho projection. Base phải là SHA `main` có production v7 sau #119. Đồng bộ #127 lên SHA đó trước khi triển khai migration và export `AppDatabase/8.json`. |
+
+Chọn hai lượt nối tiếp vì [candidate #119](https://github.com/nigPeter2503/Social_Pilot/tree/131da6cdc599657f061a328e3963e87b45e2b187) đã có export v7 gồm đủ root v6 và Snapshot. [Candidate #127](https://github.com/nigPeter2503/Social_Pilot/tree/bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4) còn dựa trên base production v5 và cần tích hợp exact references cùng cleanup trước khi bind. Nghị là người sửa chuỗi migration cho cả hai lượt, theo thứ tự #119 → #127. Lượt checkpoint/log AI thuộc quyết định riêng sau khi đối chiếu version đã tích hợp.
+
+**Phạm vi FK và index của 6→7.** `metric_definitions` giữ `definitionId` làm khóa chính. `snapshots` tham chiếu `channels` với cascade khi xóa vật lý, unique theo `(source, channelId, subjectType, subjectId, collectionId)` và index tra cứu `(channelId, connectionRevision, source)`. `metric_samples` khóa `(snapshotId, definitionId, periodKey)`, cascade từ `snapshots`, khóa ngoại đến `metric_definitions` giữ `NO ACTION`, index theo `definitionId` và `(snapshotId, observedAt)`. `metric_collection_attempts` tham chiếu `channels` với cascade khi xóa vật lý, khóa `(source, channelId, subjectType, subjectId, collectionId, attemptId)` và index `(channelId, connectionRevision, source, completedAt)`. Đối chiếu trực tiếp DDL và cột với export v7. POST dùng local PublishedPost và xác minh ownership trong cùng giao dịch ghi. Giá trị `subjectId` dùng chung cho CHANNEL và POST, nên giữ kiểm ownership theo loại subject tại DAO. Dùng collection ID mới khi bắt đầu lượt mới ở revision mới và kiểm scope của exact references khi projection đọc lại.
+
+**Phạm vi 7→8.** `analytics_projection_commits` giữ sequence để chọn bản mới nhất, unique `commitId` và index `(queryKey, sequence)`. UUID commit là của toàn frozen query, độc lập với execution/attempt của từng subject. Nghị chốt cách lưu query và tham chiếu chính xác cùng cách tìm các projection phụ thuộc trong cùng Room transaction. Nếu cần bảng chỉ mục tham chiếu riêng, ghi FK, unique key và index trong diff schema #127 trước khi yêu cầu review.
+
+**Retention và cleanup.** Disconnect kênh A tại revision r làm sạch snapshot/attempt của chính `(A, r)` ở mọi namespace. Cascade dọn samples, giữ definitions dùng chung, kênh B và revision r+1. Chặn ghi lại từ job đã retire và chạy lại cleanup an toàn sau restart. Khi #127 có mặt, vô hiệu hóa hoặc xóa toàn projection có tham chiếu `(A, r)` trong cùng transaction với cleanup của nguồn, gồm cả projection nhiều kênh. Publish invalidation sau commit. Chỉ materialize lại từ scope hiện hành đã xác minh. Cleanup định kỳ phải giữ input còn được projection hiệu lực tham chiếu, hoặc vô hiệu hóa projection trong cùng transaction. Chưa thêm TTL mới vào migration. Reconnect giữ định danh root phù hợp, yêu cầu xác minh ownership hiện hành trước khi thu POST và chặn đọc lại projection từ revision cũ.
+
+**Bằng chứng và điều kiện bàn giao.** Đã đối chiếu exports production v1–v6, đủ 14 root của candidate v7 và chạy DDL candidate trên SQLite fixture. Kết quả đạt khi so cấu trúc với fresh export, kiểm FK, dedupe, rollback và dọn revision r mà vẫn giữ B/r+1. File `SnapshotCandidateDatabase/6.json` là export lịch sử có Snapshot nhưng thiếu hai bảng queue. Dùng `AppDatabase/6.json` làm nguồn upgrade. Lượt này chưa chạy migration Room production trên thiết bị. Trong #119, kiểm fresh install, mọi đường 1–6→7, qua `AppDatabase.open()` với dữ liệu editor, publish queue, post/comment, FK, rollback, restart và readback. Trong #127, lặp các đường 1–7→8 sau khi pin SHA v7, kiểm UUID replay, invalidation, retention và cleanup nhiều scope. Thiện kiểm phần consumer và bảo toàn editor/queue. Collector production và T1/T2 tiếp tục chờ persistence, quyền hiện hành và lượt thử được cho phép riêng.
+
+### SP-026 · Nhận job và giữ dấu bắt đầu gửi
+
+`PublishJobDao.admit` dùng dữ liệu Channel và editor trong cùng transaction để
+kiểm phiên bản hiện hành đã duyệt và revision còn kết nối. Một bộ
+`(channelId, briefId, approvedVersionId)` chỉ có một job. Bảng
+`publish_request_keys` giữ từng request ID, kể cả lần bấm lại trỏ về job cũ.
+Nếu request ID đã dùng cho đầu vào khác, DAO trả `REQUEST_CONFLICT`.
+
+Người dùng có thể xác nhận thử lại lỗi mạng, xác thực hoặc quyền đã dừng
+trước dispatch trong cùng revision. Trong một giao dịch Room, DAO kiểm lại
+approval, revision và ID job bị từ chối, thay job đó bằng job `QUEUED` có ID
+mới rồi gắn lại các request ID cũ để phát lại request vẫn idempotent. WorkManager
+dùng ID mới để xếp lượt chạy và khôi phục sau khi mở lại app. Sau reconnect,
+admission chỉ thay job cũ trước dispatch khi người dùng xác nhận đăng mới.
+Job đã có dấu dispatch hoặc kết quả đăng vẫn giữ khóa chống trùng.
+
+`claimForDispatch` kiểm lại điều kiện ngay trước lệnh có thể tạo bài, rồi
+chuyển nguyên tử `QUEUED` sang `DISPATCHING`. Nó lưu ID của lần gửi và
+container Instagram đã chuẩn bị, sau đó trả `PublishRequest` cho adapter.
+Sau khi biết Worker cũ đã dừng, gọi `markInterrupted` để chuyển lần gửi
+dang dở sang `UNKNOWN`. Job này chỉ được đối soát.
+
+`recordResult` kiểm ID lần gửi, kênh và revision còn hiệu lực trước khi ghi.
+Khi có ID bài, lưu `PUBLISHED_URL_PENDING` trước khi tra permalink. Lỗi đọc
+link giữ nguyên ID. Khi mở lại app, WorkManager tiếp tục đọc permalink và xác
+minh ownership theo revision đã lưu, kể cả khi editor đang ở phiên bản mới.
+Chỉ chuyển sang `SUCCESS` khi link khớp ID bài đã lưu.
+Sau #87, `PublishJobDao.complete` dùng `PublishedPostRepository` trên cùng
+Room để upsert bài và đánh dấu `SUCCESS` trong một transaction. Job chỉ nhận
+đầu vào đã xác minh ownership từ adapter. Job giữ `localPostId` do repository
+trả về. Ca fixture chèn lỗi lúc cập nhật job để kiểm rollback cả bản ghi
+`PublishedPost`. Dấu vết tối thiểu của revision đã ngắt thuộc SP-024.
+
+Minh nhận lượt 5→6 cho SP-026 theo quyết định ngày 01/12/2026. Hai bảng và
+DAO được đăng ký trong `AppDatabase`. Ca kiểm chuyển trạng thái và rollback
+dùng schema production v6 trên dữ liệu thử. Ca migration kiểm từ v1–v5,
+giữ dữ liệu editor và comment.
+
+Editor xếp hàng bản ảnh Facebook đã duyệt và theo dõi kết quả riêng từng
+kênh. WorkManager giữ một việc cho mỗi job và chờ có mạng. Worker kiểm bản
+duyệt, revision, ảnh và quyền Page trước lệnh tạo bài. Nếu mở lại app sau
+khi đã ghi dấu gửi mà chưa biết kết quả, job đi vào `UNKNOWN`. Khi có post
+ID, mọi lượt thử tiếp theo chỉ đọc và xác minh permalink. Instagram từ
+editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #125 là
+đầu vào của đường gửi trong bản tích hợp.
 
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|

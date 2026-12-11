@@ -1,5 +1,7 @@
 # SP-045 (disconnect/recovery) · Ngắt kênh và bảo vệ lần ghi snapshot
 
+**Trạng thái hiện hành 30/11/2026:** xem [evidence tiếp nối](sp-045-production-continuation-2026-11-30.md). Main `81b46d0` đã có Channel/SP-024/SP-066 và AppDatabase v4. Có Room candidate/binding follower mới ở `23cf3c6`, chưa có slot Snapshot/đăng ký production; T1/T2 vẫn NOT_RUN. Các kết quả và blocker theo SHA/ngày bên dưới là lịch sử, không dùng thay trạng thái hiện hành.
+
 **Chờ phụ thuộc** · Nghị · 19/11/2026 22:23 Asia/Saigon. Trên dữ liệu `MO_PHONG`, hủy A7 dừng HTTP và Worker, callback cũ bị loại ở điểm ghi, cache B7 vẫn đọc được. WorkManager khôi phục job A7 qua force-stop và từ chối chạy khi A đã reconnect ở A9. Cleanup vật lý và giao dịch liên module trên Room production còn chờ Minh và Đạt. Tất cả lượt dưới đây dùng kênh test, với 0 request đến Facebook/LinkedIn thật.
 
 ## Base và bàn giao đã kiểm

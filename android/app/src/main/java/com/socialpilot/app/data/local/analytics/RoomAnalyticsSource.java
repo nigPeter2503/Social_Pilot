@@ -251,7 +251,24 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
 
     /** Call inside the SAME transaction as Snapshot cleanup. Every namespace and multi-channel
      * projection referencing the retired query scope is removed; Room notifies after commit. */
+    public void materializePostMetadata() throws SourceFailure {
+        Set<ChannelScope> scopes = db.runInTransaction(() -> {
+            Set<ChannelScope> selected = new LinkedHashSet<>();
+            for (ProjectionCommit row : queries.all())
+                selected.addAll(json.fromJson(row.payload, Stored.class).query().scopes());
+            return selected;
+        });
+        for (ChannelScope scope : scopes) materializeAffected(scope);
+    }
+
     public void retireInputs(ChannelScope scope, Runnable cleanup) {
+        retireShared(db, scope, cleanup);
+    }
+
+    /** Also runs before a UI consumer has supplied its reviewed query registry. */
+    public static void retireShared(RoomDatabase db, ChannelScope scope, Runnable cleanup) {
+        ProjectionQueries queries = ((Schema) db).analyticsProjections();
+        Gson json = new Gson();
         db.runInTransaction(() -> {
             for (ProjectionCommit row : queries.all()) {
                 Stored stored = json.fromJson(row.payload, Stored.class);

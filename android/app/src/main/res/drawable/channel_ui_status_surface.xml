@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+  <solid android:color="@color/channel_ui_raised" />
+  <corners android:radius="@dimen/channel_ui_corner_control" />
+</shape>

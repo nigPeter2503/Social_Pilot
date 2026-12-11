@@ -1,0 +1,7 @@
+{
+  "sourceCommit": "73901b48a1a533fef9cc3531d3aee9454cd46b4b",
+  "testFile": "android/app/src/androidTest/java/com/socialpilot/app/ui/channels/MyChannelsNavigationTest.java",
+  "testFileSha256": "6ffdd88f1d20cc3f841bf6f21cae4c9f0dc0638973b56e670504ad88c630204c",
+  "testApkSha256": "257a89866ef3b38e27e87b618bd2313bd6f6b57adf19c8c1b58435598f3132e3",
+  "productionDiff": "NONE"
+}

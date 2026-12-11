@@ -3,12 +3,18 @@ package com.socialpilot.app.data.ai.pipeline;
 import static com.socialpilot.app.domain.contract.ai.ModelCapabilities.Support.*;
 import static org.junit.Assert.*;
 
+import androidx.core.util.Supplier;
 import com.socialpilot.app.data.ai.AiGateway;
 import com.socialpilot.app.data.ai.ModelSelectionStore;
+import com.socialpilot.app.data.ai.image.ImageService;
+import com.socialpilot.app.data.ai.image.ImageStore;
+import com.socialpilot.app.data.ai.image.TemplateRenderer;
 import com.socialpilot.app.domain.agent.ChannelBranch;
+import com.socialpilot.app.domain.agent.ChannelPackage;
 import com.socialpilot.app.domain.agent.CheckpointPolicy;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.ImageAsset;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.agent.PipelineStage;
@@ -28,9 +34,16 @@ import com.socialpilot.app.domain.contract.ai.ModelRegistry;
 import com.socialpilot.app.domain.contract.ai.PriceSheet;
 import com.socialpilot.app.domain.contract.ai.UsageRecord;
 import com.socialpilot.app.domain.editor.Brief;
+import com.socialpilot.app.domain.editor.ContentVersion;
+import com.socialpilot.app.domain.editor.VersionApprovalState;
 import com.socialpilot.app.testing.MemoryPreferences;
 import com.socialpilot.app.testing.RecordingBudget;
+import java.io.File;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,10 +66,14 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 /** Fake providers (labelled fixtures) through the real gateway and a recording budget. */
 public final class ChannelPipelineTest {
@@ -67,6 +84,7 @@ public final class ChannelPipelineTest {
     private final Executor inline = Runnable::run;
     private final AtomicLong clock = new AtomicLong(1_000);
     private final List<ExecutorService> pools = new ArrayList<>();
+    @Rule public final TemporaryFolder folder = new TemporaryFolder();
     private RecordingBudget budget;
     private Scripted provider;
     private ModelSelectionStore selections;
@@ -104,10 +122,27 @@ public final class ChannelPipelineTest {
     }
 
     private ChannelPipeline pipeline(Executor workers, AiGateway.KeyGate keys, CheckpointStore store) {
+        return pipeline(workers, keys, store, null);
+    }
+
+    private ChannelPipeline pipeline(Executor workers, AiGateway.KeyGate keys, CheckpointStore store,
+                                     ImageService images) {
         Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
         providers.put(AiRequest.Provider.OPENAI, provider);
         AiGateway gateway = new AiGateway(selections, providers, keys, budget, workers, clock::get);
-        return new ChannelPipeline(gateway, workers, clock::incrementAndGet, store);
+        return new ChannelPipeline(gateway, workers, clock::incrementAndGet, store, images);
+    }
+
+    private ImageService images(Executor workers, ImageStore store, TemplateRenderer renderer,
+                                ImageService.RevisionCheck revisions) {
+        return new ImageService(selections, Collections.emptyMap(), p -> true, budget, store, renderer,
+                revisions, workers, clock::get);
+    }
+
+    /** Header-only image fixture. Android instrumented tests exercise real PNG rendering and decoding. */
+    private static byte[] pngHeader(int width, int height) {
+        return ByteBuffer.allocate(24).putInt(0x89504e47).putInt(0x0d0a1a0a).putInt(13)
+                .putInt(0x49484452).putInt(width).putInt(height).array();
     }
 
     private static PipelineInput input(ChannelTarget... targets) {
@@ -133,6 +168,326 @@ public final class ChannelPipelineTest {
         }
     }
 
+    @Test public void selectedChannelCompletesAllSixStages() throws Exception {
+        ImageStore store = new ImageStore(folder.newFolder());
+        ImageService images = images(inline, store, (spec, title, footer) -> pngHeader(spec.widthPx, spec.heightPx),
+                ImageService.CALLER_REVISION);
+        ChannelPipeline full = pipeline(inline, p -> true, CheckpointStore.NONE, images);
+        for (ChannelTarget target : Arrays.asList(FACEBOOK, INSTAGRAM)) {
+            provider.prepared.clear();
+            PipelineInput input = input(target);
+            PipelineSnapshot snapshot = full.start(input, current -> {}).snapshot();
+            assertEquals(1, snapshot.branches.size());
+            ChannelBranch branch = snapshot.branch(target.channelId);
+            long previousFinishedAt = 0L;
+            for (PipelineStage stage : PipelineStage.values()) {
+                StageResult result = branch.stage(stage);
+                assertEquals(stage.stepId, StageResult.Status.COMPLETED, result.status);
+                assertTrue(result.startedAtMillis > previousFinishedAt);
+                previousFinishedAt = result.finishedAtMillis;
+            }
+            ChannelPackage output = ChannelPackage.of(snapshot, target.channelId);
+            assertNotNull(output);
+            assertEquals(snapshot.sessionId, output.sessionId);
+            assertEquals(input.briefFingerprint, output.briefFingerprint);
+            assertEquals("post for " + target.channelId, output.draft);
+            assertEquals("image for " + target.channelId, output.imagePrompt);
+            assertEquals(target.channelId, output.image.channelId);
+            assertEquals(target.connectionRevision, output.image.connectionRevision);
+            assertEquals(ImageAsset.Kind.TEMPLATE, output.image.kind);
+            assertEquals("NO_MODEL_SELECTED", output.image.fallbackReason);
+            assertFalse(output.image.specVerified);
+            assertNull(output.image.requestId);
+            assertNotNull(store.file(output.image.ref));
+            assertEquals(4, provider.prepared.size());
+            for (AiRequest request : provider.prepared) assertEquals(target.channelId, request.channelId);
+            assertEquals("image-prompt", provider.prepared.get(3).stepId);
+            assertTrue(provider.prepared.get(3).prompt.contains("post for " + target.channelId));
+        }
+        assertEquals(8, budget.count("reserve:"));
+    }
+
+    @Test public void imageFailureKeepsDraftAndDoesNotAffectTheOtherPackage() throws Exception {
+        ExecutorService workers = pool();
+        ImageStore store = new ImageStore(folder.newFolder());
+        provider.barrier = new CyclicBarrier(2);
+        ImageService images = images(workers, store,
+                (spec, title, footer) -> spec.platform == ChannelPlatform.INSTAGRAM
+                        ? new byte[0] : pngHeader(spec.widthPx, spec.heightPx),
+                ImageService.CALLER_REVISION);
+        Recorder recorder = new Recorder();
+        pipeline(workers, p -> true, CheckpointStore.NONE, images).start(input(FACEBOOK, INSTAGRAM), recorder);
+        assertTrue(recorder.settled.await(5, TimeUnit.SECONDS));
+        PipelineSnapshot done = recorder.last();
+        ChannelBranch facebook = done.branch(FACEBOOK.channelId);
+        ChannelBranch instagram = done.branch(INSTAGRAM.channelId);
+        assertTrue(Math.max(facebook.stage(PipelineStage.OUTLINE).startedAtMillis,
+                instagram.stage(PipelineStage.OUTLINE).startedAtMillis)
+                < Math.min(facebook.stage(PipelineStage.OUTLINE).finishedAtMillis,
+                        instagram.stage(PipelineStage.OUTLINE).finishedAtMillis));
+        assertEquals(PipelineStage.IMAGE, instagram.failedStage);
+        assertEquals("INVALID_IMAGE", instagram.stage(PipelineStage.IMAGE).imageReason);
+        assertEquals("post for ig-1", TextStageOutput.of(done, INSTAGRAM.channelId, "vi").draft);
+        assertNull(ChannelPackage.of(done, INSTAGRAM.channelId));
+        ChannelPackage other = ChannelPackage.of(done, FACEBOOK.channelId);
+        assertEquals("post for page-1", other.draft);
+        assertNotNull(store.file(other.image.ref));
+    }
+
+    @Test public void twentyBriefFixtureChecksDispatchOverlapAndHandoff() throws Exception {
+        ExecutorService workers = pool();
+        ImageStore store = new ImageStore(folder.newFolder());
+        int vietnamese = 0;
+        int english = 0;
+        Set<String> briefs = new HashSet<>();
+        try (BufferedReader csv = new BufferedReader(new InputStreamReader(
+                getClass().getResourceAsStream("/sp031/briefs.tsv"), StandardCharsets.UTF_8))) {
+            assertEquals("id\tlang\ttargets\tinjectedError\ttopic\tgoal\taudience\ttone", csv.readLine());
+            String line;
+            while ((line = csv.readLine()) != null) {
+                String[] values = line.split("\t", -1);
+                assertEquals(8, values.length);
+                String id = values[0];
+                String lang = values[1];
+                assertTrue(id, briefs.add(id));
+                if ("vi".equals(lang)) vietnamese++;
+                if ("en".equals(lang)) english++;
+                assertTrue(id, Arrays.asList("FB", "IG", "BOTH").contains(values[2]));
+                assertTrue(id, Arrays.asList("-", "IG_IMAGE").contains(values[3]));
+                boolean both = "BOTH".equals(values[2]);
+                boolean failImage = "IG_IMAGE".equals(values[3]);
+                assertFalse(id, failImage && !both);
+                List<ChannelTarget> targets = both ? Arrays.asList(FACEBOOK, INSTAGRAM)
+                        : Collections.singletonList("FB".equals(values[2]) ? FACEBOOK : INSTAGRAM);
+                PipelineInput sample = new PipelineInput(id, values[4], values[5], values[6],
+                        values[7], lang, Collections.emptyList(), targets);
+                ImageService images = images(workers, store, (spec, title, footer) ->
+                        failImage && spec.platform == ChannelPlatform.INSTAGRAM
+                                ? new byte[0] : pngHeader(spec.widthPx, spec.heightPx),
+                        ImageService.CALLER_REVISION);
+                provider.prepared.clear();
+                provider.barrier = both ? new CyclicBarrier(2) : null;
+                Recorder recorder = new Recorder();
+                pipeline(workers, p -> true, CheckpointStore.NONE, images).start(sample, recorder);
+                assertTrue(id, recorder.settled.await(10, TimeUnit.SECONDS));
+                PipelineSnapshot done = recorder.last();
+                assertEquals(id, targets.size(), done.branches.size());
+                assertEquals(id, 4 * targets.size(), provider.prepared.size());
+                for (AiRequest request : provider.prepared) {
+                    assertNotNull(id, done.branch(request.channelId));
+                    assertTrue(id, request.prompt.contains("vi".equals(lang)
+                            ? "Write in Vietnamese." : "Write in English."));
+                    assertTrue(id, request.prompt.contains(sample.topic));
+                }
+                Set<String> imageRefs = new HashSet<>();
+                for (ChannelTarget target : targets) {
+                    ChannelBranch branch = done.branch(target.channelId);
+                    ChannelPackage output = ChannelPackage.of(done, target.channelId);
+                    int completed = 0;
+                    StringBuilder trace = new StringBuilder();
+                    for (PipelineStage step : PipelineStage.values()) {
+                        StageResult result = branch.stage(step);
+                        if (result.status == StageResult.Status.COMPLETED) completed++;
+                        if (trace.length() > 0) trace.append(',');
+                        trace.append(step.stepId).append('=').append(result.startedAtMillis)
+                                .append('-').append(result.finishedAtMillis);
+                    }
+                    if (failImage && target == INSTAGRAM) {
+                        assertNull(id, output);
+                        assertEquals(id, PipelineStage.IMAGE, branch.failedStage);
+                        assertEquals(id, "INVALID_IMAGE", branch.stage(PipelineStage.IMAGE).imageReason);
+                        assertEquals(id, "post for ig-1", branch.stage(PipelineStage.DRAFT).text);
+                        assertEquals(id, 4, completed);
+                    } else {
+                        assertNotNull(id, output);
+                        assertEquals(id, 6, completed);
+                        assertEquals(id, done.sessionId, output.sessionId);
+                        assertEquals(id, sample.briefFingerprint, output.briefFingerprint);
+                        assertEquals(id, target.channelId, output.image.channelId);
+                        assertEquals(id, target.connectionRevision, output.image.connectionRevision);
+                        assertEquals(id, "post for " + target.channelId, output.draft);
+                        assertTrue(id, imageRefs.add(output.image.ref));
+                    }
+                    System.out.printf("SP031 %s %s %s %s %d/6 %s%n", id, done.sessionId,
+                            target.channelId, branch.status, completed, trace);
+                }
+                if (both) {
+                    StageResult fb = done.branch(FACEBOOK.channelId).stage(PipelineStage.OUTLINE);
+                    StageResult ig = done.branch(INSTAGRAM.channelId).stage(PipelineStage.OUTLINE);
+                    assertTrue(id, Math.max(fb.startedAtMillis, ig.startedAtMillis)
+                            < Math.min(fb.finishedAtMillis, ig.finishedAtMillis));
+                }
+            }
+        }
+        assertEquals(10, vietnamese);
+        assertEquals(10, english);
+    }
+
+    @Test public void twoPackagesMapToDistinctUnapprovedVersions() throws Exception {
+        ImageStore store = new ImageStore(folder.newFolder());
+        ImageService images = images(inline, store, (spec, title, footer) -> pngHeader(spec.widthPx, spec.heightPx),
+                ImageService.CALLER_REVISION);
+        PipelineInput input = input(FACEBOOK, INSTAGRAM);
+        PipelineSnapshot done = pipeline(inline, p -> true, CheckpointStore.NONE, images)
+                .start(input, snapshot -> {}).snapshot();
+        Brief brief = new Brief(input.briefId, input.topic, input.goal, input.audience, input.tone, input.language,
+                Arrays.asList(new Brief.Target(FACEBOOK.channelId, "FACEBOOK"),
+                        new Brief.Target(INSTAGRAM.channelId, "INSTAGRAM")), Collections.emptyList());
+        VersionApprovalState editor = new VersionApprovalState(brief);
+        for (ChannelTarget target : input.targets) {
+            String id = target.channelId;
+            ContentVersion prior = new ContentVersion(id + "-v1", input.briefId, id, null, "Manually approved", null, 1);
+            editor.saveVersion(prior, null);
+            editor.approve(id, prior.versionId());
+        }
+        ChannelPackage facebook = ChannelPackage.of(done, FACEBOOK.channelId);
+        ChannelPackage instagram = ChannelPackage.of(done, INSTAGRAM.channelId);
+        assertNotNull(facebook);
+        assertNotNull(instagram);
+        assertNotEquals(facebook.image.ref, instagram.image.ref);
+        for (ChannelPackage output : Arrays.asList(facebook, instagram)) {
+            String id = output.target.channelId;
+            ContentVersion version = new ContentVersion(id + "-v2", output.briefId, id, id + "-v1",
+                    output.draft, output.image.ref, 2);
+            editor.saveVersion(version, id + "-v1");
+            assertEquals(id + "-v2", editor.currentVersionId(id));
+            assertNull(editor.approvedVersionId(id));
+            assertThrows(IllegalStateException.class, () -> editor.requireEnqueueable(id, version.versionId()));
+            if (id.equals(FACEBOOK.channelId)) assertEquals("ig-1-v1", editor.approvedVersionId(INSTAGRAM.channelId));
+        }
+    }
+
+    @Test public void cancelImageAndRetryOnlyThatImageWhileKeepingCompletedSibling() throws Exception {
+        ExecutorService workers = pool();
+        File directory = folder.newFolder();
+        ImageStore store = new ImageStore(directory);
+        CountDownLatch rendering = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        AtomicBoolean first = new AtomicBoolean(true);
+        ImageService images = images(workers, store, (spec, title, footer) -> {
+            if (spec.platform == ChannelPlatform.INSTAGRAM && first.getAndSet(false)) {
+                rendering.countDown();
+                Scripted.await(release);
+            }
+            return pngHeader(spec.widthPx, spec.heightPx);
+        }, ImageService.CALLER_REVISION);
+        CountDownLatch facebookDone = new CountDownLatch(1);
+        CountDownLatch cancelled = new CountDownLatch(1);
+        CountDownLatch retried = new CountDownLatch(1);
+        ChannelPipeline.Session session = pipeline(workers, p -> true, CheckpointStore.NONE, images)
+                .start(input(FACEBOOK, INSTAGRAM), snapshot -> {
+                    if (ChannelPackage.of(snapshot, FACEBOOK.channelId) != null) facebookDone.countDown();
+                    ChannelBranch branch = snapshot.branch(INSTAGRAM.channelId);
+                    if (branch.status == ChannelBranch.Status.CANCELLED) cancelled.countDown();
+                    if (branch.status == ChannelBranch.Status.COMPLETE) retried.countDown();
+                });
+        try {
+            assertTrue(rendering.await(5, TimeUnit.SECONDS));
+            assertTrue(facebookDone.await(5, TimeUnit.SECONDS));
+            assertTrue(session.cancelBranch(INSTAGRAM.channelId));
+        } finally {
+            release.countDown();
+        }
+        assertTrue(cancelled.await(5, TimeUnit.SECONDS));
+        PipelineSnapshot stopped = session.snapshot();
+        ChannelBranch unaffected = stopped.branch(FACEBOOK.channelId);
+        ChannelBranch interrupted = stopped.branch(INSTAGRAM.channelId);
+        assertNull(interrupted.stage(PipelineStage.IMAGE).image);
+        assertEquals(PipelineStage.IMAGE, interrupted.resumeStage());
+        assertEquals(1, directory.list().length);
+        assertTrue(session.retry(INSTAGRAM.channelId));
+        assertTrue(retried.await(5, TimeUnit.SECONDS));
+        PipelineSnapshot complete = session.snapshot();
+        assertSame(unaffected, complete.branch(FACEBOOK.channelId));
+        assertEquals(2, complete.branch(INSTAGRAM.channelId).stage(PipelineStage.IMAGE).attempt);
+        assertEquals(8, budget.count("reserve:"));
+    }
+
+    @Test public void staleImageCannotReachPackaging() throws Exception {
+        ImageStore store = new ImageStore(folder.newFolder());
+        AtomicBoolean current = new AtomicBoolean(true);
+        ImageService images = images(inline, store, (spec, title, footer) -> {
+            current.set(false);
+            return pngHeader(spec.widthPx, spec.heightPx);
+        }, (id, revision) -> current.get());
+        PipelineSnapshot stopped = pipeline(inline, p -> true, CheckpointStore.NONE, images)
+                .start(input(FACEBOOK), snapshot -> {}).snapshot();
+        ChannelBranch branch = stopped.branch(FACEBOOK.channelId);
+        assertEquals(PipelineStage.IMAGE, branch.failedStage);
+        assertEquals("STALE_CHANNEL", branch.stage(PipelineStage.IMAGE).imageReason);
+        assertEquals(StageResult.Status.NOT_STARTED, branch.stage(PipelineStage.PACKAGE).status);
+        assertNull(ChannelPackage.of(stopped, FACEBOOK.channelId));
+    }
+
+    @Test public void retiredConnectionAtImageHandoffDiscardsOnlyItsUnsharedFile() throws Exception {
+        File directory = folder.newFolder();
+        ImageStore store = new ImageStore(directory);
+        AtomicBoolean retired = new AtomicBoolean();
+        AiGateway.ConnectionCheck isRetired = (id, revision) ->
+                FACEBOOK.channelId.equals(id) && FACEBOOK.connectionRevision == revision && retired.get();
+        ImageService images = images(inline, store,
+                (spec, title, footer) -> pngHeader(spec.widthPx, spec.heightPx),
+                new ImageService.RevisionCheck() {
+                    @Override public boolean current(String id, long revision) {
+                        return !isRetired.matches(id, revision);
+                    }
+
+                    @Override public ImageService.Result claimIfCurrent(String id, long revision,
+                            Supplier<ImageService.Result> claim) {
+                        ImageService.Result ready = ImageService.RevisionCheck.super.claimIfCurrent(id, revision, claim);
+                        if (FACEBOOK.channelId.equals(id)) {
+                            assertNotNull(ready);
+                            assertTrue(store.file(ready.asset.ref).isFile());
+                            // Disconnect after the service claims delivery and before the pipeline receives it.
+                            retired.set(true);
+                        }
+                        return ready;
+                    }
+                });
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        AiGateway gateway = new AiGateway(selections, providers, p -> true, budget, inline, clock::get,
+                (id, revision) -> !isRetired.matches(id, revision));
+        ChannelPipeline full = new ChannelPipeline(gateway, inline, clock::incrementAndGet,
+                CheckpointStore.NONE, images, isRetired);
+        PipelineSnapshot snapshot = full.start(input(FACEBOOK, INSTAGRAM), value -> {}).snapshot();
+        assertNull(snapshot.branch(FACEBOOK.channelId));
+        assertNull(ChannelPackage.of(snapshot, FACEBOOK.channelId));
+        ChannelPackage other = ChannelPackage.of(snapshot, INSTAGRAM.channelId);
+        assertNotNull(other);
+        assertTrue(store.file(other.image.ref).isFile());
+        assertEquals(1, directory.list().length);
+    }
+
+    @Test public void retryAfterCheckpointBetweenImageAndPackagingReusesTheImage() throws Exception {
+        ImageStore store = new ImageStore(folder.newFolder());
+        ImageService images = images(inline, store, (spec, title, footer) -> pngHeader(spec.widthPx, spec.heightPx),
+                ImageService.CALLER_REVISION);
+        PipelineInput input = input(FACEBOOK);
+        AtomicReference<PipelineSnapshot> boundary = new AtomicReference<>();
+        pipeline(inline, p -> true, CheckpointStore.NONE, images).start(input, snapshot -> {
+            ChannelBranch branch = snapshot.branch(FACEBOOK.channelId);
+            if (branch.stage(PipelineStage.IMAGE).status == StageResult.Status.COMPLETED
+                    && branch.stage(PipelineStage.PACKAGE).status == StageResult.Status.NOT_STARTED) {
+                boundary.set(snapshot);
+            }
+        });
+        PipelineSnapshot checkpoint = boundary.get();
+        assertNotNull(checkpoint);
+        ImageAsset saved = checkpoint.branch(FACEBOOK.channelId).stage(PipelineStage.IMAGE).image;
+        MemoryCheckpointStore recovery = new MemoryCheckpointStore();
+        recovery.save(checkpoint);
+        assertThrows(IllegalArgumentException.class,
+                () -> pipeline(inline, recovery).restore(input, checkpoint, snapshot -> {}));
+        ChannelPipeline.Session restored = pipeline(inline, p -> true, recovery, images)
+                .restore(input, checkpoint, snapshot -> {});
+        assertEquals(PipelineStage.PACKAGE, restored.snapshot().branch(FACEBOOK.channelId).resumeStage());
+        assertNull(ChannelPackage.of(restored.snapshot(), FACEBOOK.channelId));
+        assertTrue(restored.retry(FACEBOOK.channelId));
+        assertSame(saved, ChannelPackage.of(restored.snapshot(), FACEBOOK.channelId).image);
+        assertEquals(4, budget.count("reserve:"));
+    }
+
     @Test public void retiredChannelDropsLateContentBeforeCancellationAndKeepsOtherBranch() throws Exception {
         java.util.concurrent.atomic.AtomicBoolean retired = new java.util.concurrent.atomic.AtomicBoolean();
         Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
@@ -150,6 +505,8 @@ public final class ChannelPipelineTest {
         retired.set(true);
         assertNull(session.snapshot().branch("page-1"));
         provider.releaseHang.run();
+        // The observer can report a settled snapshot while the hidden branch is still finishing.
+        assertTrue("Retired provider attempt did not finish", provider.hungAttemptFinished.await(5, TimeUnit.SECONDS));
         assertTrue(recorder.settled.await(5, TimeUnit.SECONDS));
         assertNull(recorder.last().branch("page-1"));
         assertEquals(ChannelBranch.Status.TEXT_READY, recorder.last().branch("ig-1").status);
@@ -710,6 +1067,7 @@ public final class ChannelPipelineTest {
         final List<AiRequest> prepared = new CopyOnWriteArrayList<>();
         final List<Listener> listeners = new CopyOnWriteArrayList<>();
         final CountDownLatch hanging = new CountDownLatch(1);
+        final CountDownLatch hungAttemptFinished = new CountDownLatch(1);
         volatile CyclicBarrier barrier;
         volatile String failStep;
         volatile String failPrepareStep;
@@ -743,14 +1101,18 @@ public final class ChannelPipelineTest {
                         releaseHang = cancelled::countDown;
                         hanging.countDown();
                         await(cancelled);
-                        if (completeAfterCancel) {
-                            listener.onEvent(AiEvent.text(request, 3, " late result"));
-                            listener.onEvent(AiEvent.terminal(request, 4, AiEvent.Type.COMPLETED, null,
-                                    new AiUsage(10L, 5L, 15L, 0L, null), false, true));
-                            return;
+                        try {
+                            if (completeAfterCancel) {
+                                listener.onEvent(AiEvent.text(request, 3, " late result"));
+                                listener.onEvent(AiEvent.terminal(request, 4, AiEvent.Type.COMPLETED, null,
+                                        new AiUsage(10L, 5L, 15L, 0L, null), false, true));
+                            } else {
+                                listener.onEvent(AiEvent.terminal(request, 3, AiEvent.Type.CANCELLED, null,
+                                        AiUsage.MISSING, false, true));
+                            }
+                        } finally {
+                            hungAttemptFinished.countDown();
                         }
-                        listener.onEvent(AiEvent.terminal(request, 3, AiEvent.Type.CANCELLED, null,
-                                AiUsage.MISSING, false, true));
                         return;
                     }
                     CyclicBarrier both = barrier;
@@ -778,6 +1140,7 @@ public final class ChannelPipelineTest {
             switch (request.stepId) {
                 case "outline": return "outline for " + request.channelId;
                 case "draft": return "post for " + request.channelId;
+                case "image-prompt": return "image for " + request.channelId;
                 default: return "VERDICT: PASS";
             }
         }

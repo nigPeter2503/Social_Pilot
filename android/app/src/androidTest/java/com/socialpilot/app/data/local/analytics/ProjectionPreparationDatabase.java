@@ -20,4 +20,6 @@ public abstract class ProjectionPreparationDatabase extends AppDatabase implemen
     @Override public abstract SnapshotRoomQueries snapshotQueries();
     @Override public abstract ProjectionQueries analyticsProjections();
     @Override public abstract ProjectionExecutionQueries analyticsExecutions();
+
+    @Override public final com.socialpilot.app.data.local.PublishJobDao publishJobs() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
 }

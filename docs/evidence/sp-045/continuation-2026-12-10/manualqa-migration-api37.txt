@@ -1,0 +1,22 @@
+
+com.socialpilot.app.core.MetricLiveInstrumentedTest:.
+
+Time: 0,057
+
+OK (1 test)
+
+
+
+com.socialpilot.app.core.MetricLiveInstrumentedTest:.
+
+Time: 0,101
+
+OK (1 test)
+
+
+
+com.socialpilot.app.core.MetricPreparationInstrumentedTest:.
+
+Time: 0,156
+
+OK (1 test)

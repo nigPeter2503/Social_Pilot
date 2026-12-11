@@ -46,8 +46,16 @@ public abstract class EditorDao {
             + "ORDER BY createdAt, versionId")
     public abstract List<ContentVersionEntity> history(String briefId, String channelId);
 
+    @Query("SELECT v.versionId FROM content_versions v JOIN version_approvals a ON v.versionId = a.versionId "
+            + "WHERE v.briefId = :briefId AND v.channelId = :channelId")
+    public abstract List<String> approvedHistory(String briefId, String channelId);
+
     @Query("SELECT COUNT(*) FROM version_approvals WHERE versionId = :versionId")
     public abstract int approvalCount(String versionId);
+
+    @Query("SELECT COUNT(*) FROM version_approvals a JOIN content_versions v ON a.versionId = v.versionId "
+            + "WHERE v.briefId = :briefId AND v.channelId = :channelId")
+    public abstract int approvalCountForChannel(String briefId, String channelId);
 
     /** Manual edits are tied to brief and current version, including offline drafts. */
     @Transaction

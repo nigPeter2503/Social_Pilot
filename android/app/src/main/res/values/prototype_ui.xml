@@ -1,0 +1,160 @@
+<resources>
+  <color name="sp_paper">#F8F6F1</color>
+  <color name="sp_surface">#FFFDFA</color>
+  <color name="sp_ink">#231B32</color>
+  <color name="sp_muted">#5E556C</color>
+  <color name="sp_border">#DED7E3</color>
+  <color name="sp_inset_surface">#EEE7FA</color>
+  <color name="sp_control">#8A7E99</color>
+  <color name="sp_accent">#51288F</color>
+  <color name="sp_on_accent">#FFFFFF</color>
+  <color name="sp_brand">#51288F</color>
+  <color name="sp_brand_pressed">#402071</color>
+  <color name="sp_on_brand">#FFFFFF</color>
+  <color name="sp_hero">#EAE1F8</color>
+  <color name="sp_hero_ink">#2B1944</color>
+  <color name="sp_hero_muted">#524269</color>
+  <color name="sp_lime">#E8F6AE</color>
+  <color name="sp_lime_ink">#303713</color>
+  <color name="sp_hero_instagram">#54348A</color>
+  <color name="sp_success">#225833</color>
+  <color name="sp_success_surface">#E3F2E3</color>
+  <color name="sp_warning">#833C2C</color>
+  <color name="sp_warning_surface">#FAE9DE</color>
+  <color name="sp_error">#833C2C</color>
+  <color name="sp_error_surface">#FAE9DE</color>
+  <color name="sp_link">#51288F</color>
+  <color name="sp_facebook_tile">#E8EDFD</color>
+  <color name="sp_facebook_mark">#24468C</color>
+  <color name="sp_instagram_tile">#F7E6EF</color>
+  <color name="sp_instagram_mark">#87395D</color>
+  <bool name="sp_light_bars">true</bool>
+  <dimen name="sp_page_gutter">15dp</dimen>
+  <dimen name="sp_space">12dp</dimen>
+  <dimen name="sp_radius">16dp</dimen>
+
+  <style name="TextAppearance.SocialPilot.Title" parent="TextAppearance.MaterialComponents.Headline5">
+    <item name="android:fontFamily">@font/be_vietnam_extrabold</item>
+    <item name="fontFamily">@font/be_vietnam_extrabold</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:textColor">@color/sp_ink</item>
+    <item name="android:textSize">31sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">-0.04</item>
+  </style>
+  <style name="TextAppearance.SocialPilot.Section" parent="TextAppearance.MaterialComponents.Subtitle1">
+    <item name="android:fontFamily">@font/be_vietnam_extrabold</item>
+    <item name="fontFamily">@font/be_vietnam_extrabold</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:textColor">@color/sp_ink</item>
+    <item name="android:textSize">18sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">-0.025</item>
+  </style>
+  <style name="TextAppearance.SocialPilot.Body" parent="TextAppearance.MaterialComponents.Body1">
+    <item name="android:fontFamily">@font/be_vietnam_regular</item>
+    <item name="fontFamily">@font/be_vietnam_regular</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:textColor">@color/sp_ink</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:letterSpacing">0</item>
+  </style>
+  <style name="TextAppearance.SocialPilot.Support" parent="TextAppearance.MaterialComponents.Body2">
+    <item name="android:fontFamily">@font/be_vietnam_regular</item>
+    <item name="fontFamily">@font/be_vietnam_regular</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:textColor">@color/sp_muted</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:letterSpacing">0</item>
+  </style>
+  <style name="TextAppearance.SocialPilot.Intro" parent="TextAppearance.SocialPilot.Title">
+    <item name="android:textSize">35sp</item>
+    <item name="android:letterSpacing">-0.045</item>
+  </style>
+  <style name="TextAppearance.SocialPilot.Label" parent="TextAppearance.SocialPilot.Body">
+    <item name="android:fontFamily">@font/be_vietnam_bold</item>
+    <item name="fontFamily">@font/be_vietnam_bold</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="TextAppearance.SocialPilot.Lead" parent="TextAppearance.SocialPilot.Body">
+    <item name="android:textColor">@color/sp_muted</item>
+    <item name="android:lineSpacingExtra">3dp</item>
+  </style>
+  <style name="Widget.SocialPilot.Button" parent="Widget.MaterialComponents.Button">
+    <item name="android:minHeight">48dp</item>
+    <item name="android:fontFamily">@font/be_vietnam_bold</item>
+    <item name="fontFamily">@font/be_vietnam_bold</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:stateListAnimator">@null</item>
+    <item name="android:paddingTop">10dp</item>
+    <item name="android:paddingBottom">10dp</item>
+    <item name="cornerRadius">10dp</item>
+    <item name="backgroundTint">@color/sp_button_fill</item>
+    <item name="android:textColor">@color/sp_button_text</item>
+    <item name="iconTint">@color/sp_button_text</item>
+  </style>
+  <style name="Widget.SocialPilot.Outline" parent="Widget.MaterialComponents.Button.OutlinedButton">
+    <item name="android:minHeight">48dp</item>
+    <item name="android:fontFamily">@font/be_vietnam_bold</item>
+    <item name="fontFamily">@font/be_vietnam_bold</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="cornerRadius">10dp</item>
+    <item name="strokeColor">@color/sp_control</item>
+    <item name="backgroundTint">@color/sp_surface</item>
+    <item name="android:textColor">@color/sp_control_text</item>
+    <item name="iconTint">@color/sp_control_text</item>
+  </style>
+  <style name="Widget.SocialPilot.TextButton" parent="Widget.MaterialComponents.Button.TextButton">
+    <item name="android:minHeight">48dp</item>
+    <item name="android:minWidth">48dp</item>
+    <item name="android:fontFamily">@font/be_vietnam_bold</item>
+    <item name="fontFamily">@font/be_vietnam_bold</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:textColor">@color/sp_control_text</item>
+    <item name="iconTint">@color/sp_control_text</item>
+  </style>
+  <style name="Widget.SocialPilot.Nav" parent="Widget.SocialPilot.TextButton">
+    <item name="android:paddingStart">4dp</item>
+    <item name="android:paddingEnd">4dp</item>
+    <item name="android:paddingTop">6dp</item>
+    <item name="android:paddingBottom">6dp</item>
+    <item name="android:textSize">13sp</item>
+    <item name="backgroundTint">@color/sp_nav_surface</item>
+    <item name="android:textColor">@color/sp_tab_text</item>
+    <item name="cornerRadius">10dp</item>
+  </style>
+  <style name="Widget.SocialPilot.Segment" parent="Widget.SocialPilot.Nav">
+    <item name="backgroundTint">@color/sp_segment_fill</item>
+    <item name="strokeColor">@color/sp_segment_stroke</item>
+    <item name="strokeWidth">1dp</item>
+    <item name="cornerRadius">8dp</item>
+    <item name="iconTint">@color/sp_tab_text</item>
+    <item name="iconSize">16dp</item>
+    <item name="iconPadding">5dp</item>
+    <item name="iconGravity">textStart</item>
+  </style>
+  <style name="Widget.SocialPilot.Field" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+    <item name="boxStrokeColor">@color/sp_field_stroke</item>
+    <item name="boxStrokeErrorColor">@color/sp_error</item>
+    <item name="errorTextColor">@color/sp_error</item>
+    <item name="errorIconTint">@color/sp_error</item>
+    <item name="boxBackgroundColor">@color/sp_surface</item>
+    <item name="boxCornerRadiusTopStart">10dp</item>
+    <item name="boxCornerRadiusTopEnd">10dp</item>
+    <item name="boxCornerRadiusBottomStart">10dp</item>
+    <item name="boxCornerRadiusBottomEnd">10dp</item>
+  </style>
+</resources>

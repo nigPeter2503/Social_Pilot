@@ -32,7 +32,7 @@ public class RoomAnalyticsSourceDeviceTest {
     private static final ChannelScope B = new ChannelScope(Platform.INSTAGRAM, "B", 1);
     private static final Definition FOLLOWER = new Definition("follower-v1", Key.FOLLOWER, Kind.GAUGE, Subject.CHANNEL, "COUNT", List.of());
     private Context context;
-    private ProjectionCandidateDatabase db;
+    private AppDatabase db;
     private ChannelRepository channels;
     private ChannelAnalyticsPublication publication;
     private RoomAnalyticsSource source;
@@ -50,7 +50,7 @@ public class RoomAnalyticsSourceDeviceTest {
         source = source();
     }
     private void reopen() {
-        db = Room.databaseBuilder(context, ProjectionCandidateDatabase.class, FILE).build();
+        db = AppDatabase.open(context, FILE);
         channels = new ChannelRepository(db, null);
         publication = new ChannelAnalyticsPublication(db, channels);
     }
@@ -174,10 +174,10 @@ public class RoomAnalyticsSourceDeviceTest {
         } finally { worker.shutdownNow(); }
     }
 
-    @Test public void productionBuilderRemainsV5AndFactoryHasNoMemoryFallback() {
+    @Test public void productionBuilderUsesV8AndFactoryHasNoMemoryFallback() {
         AppDatabase production = AppDatabase.open(context);
         try {
-            assertEquals(5, production.getOpenHelper().getReadableDatabase().getVersion());
+            assertEquals(8, production.getOpenHelper().getReadableDatabase().getVersion());
             assertEquals(AnalyticsProductionFactory.Status.DEPENDENCIES_UNAVAILABLE,
                     AnalyticsProductionFactory.bind(production, new ChannelRepository(production, null), null, 1000,
                             Runnable::run, Runnable::run).status());
@@ -259,7 +259,7 @@ public class RoomAnalyticsSourceDeviceTest {
         }
     }
 
-    @Test public void proposalMigrationPreservesV5DraftChannelAndPublishedPost() {
+    @Test public void productionReopenPreservesDraftChannelAndPublishedPost() {
         db.close(); context.deleteDatabase(FILE);
         AppDatabase v5 = AppDatabase.open(context, FILE);
         v5.channels().save(channel(A));
@@ -269,9 +269,8 @@ public class RoomAnalyticsSourceDeviceTest {
         String localId = posts.upsert(new PublishedPostInput(scope, "native-post", new PublishedPostInput.Ownership(scope, "native-post", "fixture"),
                 "title", null, 120L, null, 140, PublishedPostInput.Source.MO_PHONG, "fixture")).entries.get(0).post.id;
         v5.close();
-        db = Room.databaseBuilder(context, ProjectionCandidateDatabase.class, FILE)
-                .addMigrations(ProjectionCandidateDatabase.PROPOSED_5_6).build();
-        assertEquals(6, db.getOpenHelper().getReadableDatabase().getVersion());
+        db = AppDatabase.open(context, FILE);
+        assertEquals(8, db.getOpenHelper().getReadableDatabase().getVersion());
         assertEquals(1, db.channels().find("A").connectionRevision);
         assertEquals(localId, PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts).lookupByLocalId(scope, localId).post.id);
         try (android.database.Cursor rows = db.getOpenHelper().getReadableDatabase().query("SELECT topic, createdAt FROM drafts WHERE id=42")) {

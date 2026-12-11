@@ -19,4 +19,10 @@ public abstract class ProjectionCandidateDatabase extends AppDatabase implements
             db.execSQL("CREATE INDEX IF NOT EXISTS index_analytics_projection_commits_queryKey_sequence ON analytics_projection_commits(queryKey, sequence)");
         }
     };
+
+    @Override public final com.socialpilot.app.data.local.PublishJobDao publishJobs() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
+
+    @Override public final com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries snapshotQueries() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
+
+    @Override public final com.socialpilot.app.data.local.analytics.ProjectionExecutionQueries analyticsExecutions() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
 }

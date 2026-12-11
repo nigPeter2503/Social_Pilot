@@ -1,5 +1,7 @@
 # SP-045 (collector/Worker) · Thu snapshot từ manual refresh và WorkManager
 
+**Trạng thái hiện hành 30/11/2026:** xem [evidence tiếp nối](sp-045-production-continuation-2026-11-30.md). Main `81b46d0` đã có Channel/SP-024/SP-066 và AppDatabase v4. Có Room candidate/binding follower mới ở `23cf3c6`, chưa có slot Snapshot/đăng ký production; T1/T2 vẫn NOT_RUN. Các kết quả và blocker theo SHA/ngày bên dưới là lịch sử, không dùng thay trạng thái hiện hành.
+
 Nghị · 19/11/2026 21:44 Asia/Saigon · Issue SP-045 #47. Phần điều phối đã kiểm local, dữ liệu và credential của toàn bộ test mang nhãn **MO_PHONG**. Số lần gọi API thật bằng 0.
 
 ## Base và phụ thuộc

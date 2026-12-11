@@ -19,14 +19,14 @@ import java.util.*;
 import org.junit.*;
 import static org.junit.Assert.*;
 
-/** Shared real Room candidate; provider is FAKE, no credentials/Meta requests. */
+/** Shared production Room v8; provider is FAKE, no credentials/Meta requests. */
 public class ProjectionPreparationDeviceTest {
     private static final String FILE = "sp046-preparation-only.db";
     private static final Snapshot.Scope SCOPE = new Snapshot.Scope(Platform.FACEBOOK,
             FollowerRequest.Account.FACEBOOK_PAGE, "A", "external-A", 7);
     private static final DashboardQuery.ChannelScope A = new DashboardQuery.ChannelScope(Platform.FACEBOOK, "A", 7);
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    private ProjectionPreparationDatabase db;
+    private com.socialpilot.app.data.local.AppDatabase db;
     private RoomSnapshotDao snapshots;
     private DurableProjectionPlanner planner;
     private RoomAnalyticsSource source;
@@ -54,7 +54,7 @@ public class ProjectionPreparationDeviceTest {
         row.credentialRef = "fake-ref"; row.credentialRevision = "fake-revision"; db.channels().save(row);
     }
     private void open() {
-        db = Room.databaseBuilder(context, ProjectionPreparationDatabase.class, FILE).build();
+        db = com.socialpilot.app.data.local.AppDatabase.open(context, FILE);
         snapshots = new RoomSnapshotDao(db, FollowerResult.Source.MO_PHONG, RoomSnapshotDao.PostOwnership.UNAVAILABLE);
         FollowerRequest canonical = new FollowerRequest(SCOPE.account(), "A", 7, "external-A", "v27.0", "canonical");
         follower = SnapshotReading.expectedDefinitions(canonical).get(0);
@@ -377,6 +377,7 @@ public class ProjectionPreparationDeviceTest {
         boolean found = false;
         for (Sample sample : source.readCached(query()).samples()) if (Long.valueOf(12).equals(sample.value())) found = true;
         assertTrue(found); assertEquals(before, calls);
+        source.materializePostMetadata(); assertEquals(before, calls);
         assertThrows(IllegalStateException.class, () -> db.runInTransaction(() -> {
             try { source.materializeAffected(A); } catch (SourceFailure failure) { throw new AssertionError(failure); }
         }));

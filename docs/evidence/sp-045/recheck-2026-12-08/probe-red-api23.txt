@@ -1,0 +1,351 @@
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=initialStorageFailureIsReportedThroughCallback
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in initialStorageFailureIsReportedThroughCallback(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.IllegalStateException: Database is closed
+
+	at androidx.room.RoomDatabaseKt__RoomDatabaseKt.throwIfClosed(RoomDatabase.kt:618)
+
+	at androidx.room.RoomDatabaseKt.throwIfClosed(Unknown Source)
+
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:619)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invokeSuspend(DBUtil.android.kt:260)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:156)
+
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invokeSuspend(DBUtil.android.kt:72)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invokeSuspend(RunBlockingUninterruptible.android.kt:52)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startCoroutineUndispatched(Undispatched.kt:20)
+
+	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:360)
+
+	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+
+	at kotlinx.coroutines.BuildersKt.launch(Unknown Source)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1.invokeSuspend(RunBlockingUninterruptible.android.kt:51)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt.runBlockingUninterruptible(RunBlockingUninterruptible.android.kt:45)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt.performBlocking(DBUtil.android.kt:71)
+
+	at androidx.room.util.DBUtil.performBlocking(Unknown Source)
+
+	at com.socialpilot.app.data.local.ChannelDao_Impl.find(ChannelDao_Impl.java:272)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.find(ChannelRepository.java:123)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricProvider.verifyFollower(ChannelMetricProvider.java:59)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.verify(ChannelMetricBindingDeviceTest.java:164)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.initialStorageFailureIsReportedThroughCallback(ChannelMetricBindingDeviceTest.java:247)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=initialStorageFailureIsReportedThroughCallback
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Database is closed
+
+	at androidx.room.RoomDatabaseKt__RoomDatabaseKt.throwIfClosed(RoomDatabase.kt:618)
+
+	at androidx.room.RoomDatabaseKt.throwIfClosed(Unknown Source)
+
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:619)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invokeSuspend(DBUtil.android.kt:260)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:156)
+
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invokeSuspend(DBUtil.android.kt:72)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invokeSuspend(RunBlockingUninterruptible.android.kt:52)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startCoroutineUndispatched(Undispatched.kt:20)
+
+	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:360)
+
+	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+
+	at kotlinx.coroutines.BuildersKt.launch(Unknown Source)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1.invokeSuspend(RunBlockingUninterruptible.android.kt:51)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt.runBlockingUninterruptible(RunBlockingUninterruptible.android.kt:45)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt.performBlocking(DBUtil.android.kt:71)
+
+	at androidx.room.util.DBUtil.performBlocking(Unknown Source)
+
+	at com.socialpilot.app.data.local.ChannelDao_Impl.find(ChannelDao_Impl.java:272)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.find(ChannelRepository.java:123)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricProvider.verifyFollower(ChannelMetricProvider.java:59)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.verify(ChannelMetricBindingDeviceTest.java:164)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.initialStorageFailureIsReportedThroughCallback(ChannelMetricBindingDeviceTest.java:247)
+
+
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=credentialRevisionChangedDuringGetCannotPromoteOldProbe
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in credentialRevisionChangedDuringGetCannotPromoteOldProbe(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest):
+
+java.lang.AssertionError: A response sent under the old session cannot verify the new session
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.credentialRevisionChangedDuringGetCannotPromoteOldProbe(ChannelMetricBindingDeviceTest.java:239)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=credentialRevisionChangedDuringGetCannotPromoteOldProbe
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: A response sent under the old session cannot verify the new session
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.credentialRevisionChangedDuringGetCannotPromoteOldProbe(ChannelMetricBindingDeviceTest.java:239)
+
+
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.167
+
+There were 2 failures:
+
+1) initialStorageFailureIsReportedThroughCallback(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.IllegalStateException: Database is closed
+
+	at androidx.room.RoomDatabaseKt__RoomDatabaseKt.throwIfClosed(RoomDatabase.kt:618)
+
+	at androidx.room.RoomDatabaseKt.throwIfClosed(Unknown Source)
+
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:619)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invokeSuspend(DBUtil.android.kt:260)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:156)
+
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invokeSuspend(DBUtil.android.kt:72)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invokeSuspend(RunBlockingUninterruptible.android.kt:52)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startCoroutineUndispatched(Undispatched.kt:20)
+
+	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:360)
+
+	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+
+	at kotlinx.coroutines.BuildersKt.launch(Unknown Source)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1.invokeSuspend(RunBlockingUninterruptible.android.kt:51)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt.runBlockingUninterruptible(RunBlockingUninterruptible.android.kt:45)
+
+	at androidx.room.util.DBUtil__DBUtil_androidKt.performBlocking(DBUtil.android.kt:71)
+
+	at androidx.room.util.DBUtil.performBlocking(Unknown Source)
+
+	at com.socialpilot.app.data.local.ChannelDao_Impl.find(ChannelDao_Impl.java:272)
+
+	at com.socialpilot.app.data.repository.ChannelRepository.find(ChannelRepository.java:123)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricProvider.verifyFollower(ChannelMetricProvider.java:59)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.verify(ChannelMetricBindingDeviceTest.java:164)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.initialStorageFailureIsReportedThroughCallback(ChannelMetricBindingDeviceTest.java:247)
+
+2) credentialRevisionChangedDuringGetCannotPromoteOldProbe(com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest)
+
+java.lang.AssertionError: A response sent under the old session cannot verify the new session
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest.credentialRevisionChangedDuringGetCannotPromoteOldProbe(ChannelMetricBindingDeviceTest.java:239)
+
+
+
+FAILURES!!!
+
+Tests run: 2,  Failures: 2
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

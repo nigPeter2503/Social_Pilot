@@ -20,7 +20,12 @@ import com.socialpilot.app.data.ai.image.OpenAiImageProvider;
 import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
+import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
+import com.socialpilot.app.data.remote.social.FollowerResult;
+import com.socialpilot.app.data.repository.metrics.ChannelMetricProvider;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
 import com.socialpilot.app.data.remote.social.ChannelCommentAccess;
@@ -30,9 +35,11 @@ import okhttp3.OkHttpClient;
 import com.socialpilot.app.data.prototype.PrototypeDatabase;
 import com.socialpilot.app.data.prototype.SampleRepository;
 import com.socialpilot.app.data.repository.BriefRepository;
+import com.socialpilot.app.data.repository.ChannelDirectoryRepository;
 import com.socialpilot.app.data.repository.DraftRepository;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
+import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.repository.analytics.AnalyticsProductionFactory;
@@ -60,12 +67,17 @@ public final class AppContainer {
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
     public final AnalyticsProductionFactory.Binding analytics;
+    /** Shared production v7 store; provider requests still require current scoped capabilities. */
+    public final RoomSnapshotDao snapshots;
+    public final ChannelMetricProvider metricAccess;
     public final PrototypeDatabase prototypeDatabase;
     public final SampleRepository sampleResults;
     public final DemoStreamCoordinator sampleStreams;
     public final FacebookOAuthCoordinator facebookOAuth;
+    public final ChannelDirectoryRepository channelDirectory;
     public final EncryptedOAuthStore oauthStore;
     public final InstagramPublishRepository instagram;
+    public final MetaPublishAdapter metaPublish;
     /** Social-token namespace for SP-022; separate file and Keystore key from AI keys. */
     public final SecretStore socialSecrets;
     public final ChannelRepository channels;
@@ -80,7 +92,7 @@ public final class AppContainer {
     /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
     public final AttemptLedger ledger;
     public final AiGateway ai;
-    /** Week-3 text pipeline (SP-031); every stage goes through {@link #ai}. */
+    /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
@@ -99,8 +111,6 @@ public final class AppContainer {
         database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
         briefs = new BriefRepository(database.briefs(), io);
-        // Wire the production coordinator once the Channel and Snapshot Room ports are available.
-        metrics = new MetricCollectionWork(app, collector, System::currentTimeMillis);
         prototypeDatabase = Room.databaseBuilder(app, PrototypeDatabase.class, "socialpilot-prototype.db")
                 .addMigrations(PrototypeDatabase.MIGRATION_1_2,
                         PrototypeDatabase.MIGRATION_2_3,
@@ -115,6 +125,8 @@ public final class AppContainer {
         commentNetwork = NetworkStatus.of(app);
         commentStore = new CommentRoomStore(database);
         publishedPosts = PublishedPostRepository.forProduction(commentStore.posts);
+        snapshots = new RoomSnapshotDao(database, FollowerResult.Source.API_THAT,
+                new RoomPostOwnership(database, FollowerResult.Source.API_THAT));
         aiKeys = new AiKeyRepository(new EncryptedSecretStore(app, SecretNamespace.AI_PROVIDER),
                 app.getSharedPreferences("ai_key_status_v1", Context.MODE_PRIVATE),
                 new ByokKeyVerifier(), NetworkStatus.of(app), System::currentTimeMillis);
@@ -155,6 +167,7 @@ public final class AppContainer {
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }
+            retireMetrics(scope);
             CommentRepository repository = comments();
             if (repository != null) {
                 try {
@@ -168,16 +181,67 @@ public final class AppContainer {
             }
         });
         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
+        metricAccess = new ChannelMetricProvider(channels, publishedPosts);
+        MetricCollectionCoordinator metricCollector = collector;
+        if (metricCollector == null && snapshots != null) {
+            metricCollector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
+                    metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
+        }
+        metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
         analytics = AnalyticsProductionFactory.bind(database, channels,
                 analyticsProvider == null ? null : analyticsProvider.onDatabase(database),
                 java.util.concurrent.TimeUnit.HOURS.toMillis(48), io, io);
+        if (analytics.source() != null) {
+            database.getInvalidationTracker().addObserver(new androidx.room.InvalidationTracker.Observer("published_posts") {
+                @Override public void onInvalidated(java.util.Set<String> tables) {
+                    io.execute(() -> {
+                        try { analytics.source().materializePostMetadata(); }
+                        catch (com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure pending) {
+                            android.util.Log.w("SP046", "Metadata materialization pending");
+                        }
+                    });
+                }
+            });
+        }
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
-                com.socialpilot.app.data.ai.pipeline.CheckpointStore.NONE, channels::wasRetired);
+                CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
-        instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
+        instagram = new InstagramPublishRepository(app, oauthStore, graph, database.editor());
+        metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
+    }
+
+    private void retireMetrics(com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope scope) {
+        try {
+            metrics.cancel(scope.channelId, scope.connectionRevision).getResult().get(20, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("metric cancellation interrupted", interrupted);
+        } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException failed) {
+            throw new IllegalStateException("metric cancellation pending", failed);
+        }
+        metrics.forgetDaily(scope.channelId, scope.connectionRevision);
+        com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.retireShared(database,
+                new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                        com.socialpilot.app.domain.contract.social.Platform.valueOf(scope.platform),
+                        scope.channelId, scope.connectionRevision),
+                () -> snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision));
+    }
+
+    /** IO after the collection transaction; materialization never issues another provider read. */
+    void afterMetricCollection(com.socialpilot.app.data.repository.metrics.MetricJob job) {
+        if (analytics.source() == null) return;
+        try {
+            analytics.source().materializeAffected(
+                    new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                            job.scope().platform(), job.scope().channelId(), job.scope().connectionRevision()), job);
+        } catch (com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure failure) {
+            // The durable collection is already committed. Its replay can retry materialization.
+            throw new IllegalStateException("Projection materialization pending", failure);
+        }
     }
 
     /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */

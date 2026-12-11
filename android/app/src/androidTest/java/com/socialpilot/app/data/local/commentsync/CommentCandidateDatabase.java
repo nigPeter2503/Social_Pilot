@@ -11,4 +11,16 @@ import com.socialpilot.app.data.local.*;
         CommentTables.Membership.class}, version = 1, exportSchema = false)
 public abstract class CommentCandidateDatabase extends AppDatabase implements CommentRoomStore.Schema {
     @Override public abstract CommentSyncDao commentSync();
+
+    @Override public final PublishJobDao publishJobs() {
+        throw new UnsupportedOperationException("Comment fixture has no publish queue");
+    }
+
+    @Override public final com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries snapshotQueries() {
+        throw new UnsupportedOperationException("Historical comment fixture has no Snapshot tables");
+    }
+
+    @Override public final com.socialpilot.app.data.local.analytics.ProjectionQueries analyticsProjections() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
+
+    @Override public final com.socialpilot.app.data.local.analytics.ProjectionExecutionQueries analyticsExecutions() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
 }

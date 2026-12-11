@@ -19,7 +19,9 @@ import java.util.concurrent.Executor;
 public final class AnalyticsProductionFactory {
     private AnalyticsProductionFactory() {}
     public enum Status { READY, DEPENDENCIES_UNAVAILABLE }
-    public record Binding(Status status, DefaultAnalyticsRepository repository) {}
+    public record Binding(Status status, DefaultAnalyticsRepository repository, RoomAnalyticsSource source) {
+        public Binding(Status status, DefaultAnalyticsRepository repository) { this(status, repository, null); }
+    }
     public interface Provider { Dependencies onDatabase(AppDatabase database); }
     /** SP-045 must deliver a DAO on this exact shared database and a frozen-query collector bridge.
      * The bridge aggregates every subject result into normalized query errors, including offline. */
@@ -32,16 +34,20 @@ public final class AnalyticsProductionFactory {
     }
     public static Binding bind(AppDatabase db, ChannelRepository channels, Dependencies dependencies,
             long staleAfterMillis, Executor io, Executor callbacks) {
-        if (!(db instanceof RoomAnalyticsSource.Schema) || dependencies == null
-                || dependencies.database() != db || dependencies.snapshots() == null
-                || dependencies.collector() == null || dependencies.alignment() == null)
+        if (dependencies == null
+                || dependencies.database() != db
+                || !(dependencies.snapshots() instanceof com.socialpilot.app.data.local.snapshot.RoomSnapshotDao store)
+                || !store.belongsTo(db, Source.API_THAT)
+                || !(dependencies.collector() instanceof Sp045ProjectionCollector collector)
+                || !collector.planner().belongsTo(db) || !collector.usesStore(store) || dependencies.alignment() == null)
             return new Binding(Status.DEPENDENCIES_UNAVAILABLE, null);
         var posts = PublishedPostRepository.forProduction(new CommentRoomStore(db).posts);
         var inputs = new SnapshotProjectionInputs(db, dependencies.snapshots(), posts, Source.API_THAT,
-                dependencies.registry(), dependencies.derived(), dependencies.followers(), dependencies.alignment());
+                dependencies.registry(), dependencies.derived(), dependencies.followers(), dependencies.alignment(),
+                collector.planner());
         var source = new RoomAnalyticsSource(db, EvidenceSource.API_THAT, inputs, dependencies.collector(),
                 new ChannelAnalyticsPublication(db, channels));
         return new Binding(Status.READY, DefaultAnalyticsRepository.production(source, staleAfterMillis,
-                io, callbacks, System::currentTimeMillis));
+                io, callbacks, System::currentTimeMillis), source);
     }
 }

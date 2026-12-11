@@ -7,6 +7,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Intent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.lifecycle.ViewModelProvider;
@@ -98,8 +99,13 @@ public final class AgentRunLifecycleDeviceTest {
                 assertEquals(before[0].sessionId, model.snapshots().getValue().sessionId);
                 assertEquals(pending[0], work.size());
                 assertFalse(activity.findViewById(R.id.agentStart).isEnabled());
-                assertEquals(2, ((ViewGroup) activity.findViewById(R.id.agentBranches)).getChildCount());
-                model.cancelBranch("fb");
+                ViewGroup branches = activity.findViewById(R.id.agentBranches);
+                assertEquals(2, branches.getChildCount());
+                ArrayList<View> cancelButtons = new ArrayList<>();
+                branches.getChildAt(0).findViewsWithText(cancelButtons,
+                        activity.getString(R.string.sp_agent_stop_channel, activity.getString(R.string.agent_facebook)), View.FIND_VIEWS_WITH_TEXT);
+                assertEquals(1, cancelButtons.size());
+                assertTrue(cancelButtons.get(0).performClick());
                 drain(work);
             });
             instrumentation.waitForIdleSync();
@@ -182,7 +188,7 @@ public final class AgentRunLifecycleDeviceTest {
                     assertEquals("Đoạn một", branchText(activity));
                     assertEquals(activity.getString(R.string.agent_stage_status,
                             activity.getString(R.string.agent_running), activity.getString(R.string.agent_step_outline)),
-                            branchLabel(activity, 1));
+                            branchLabel(activity, R.id.agentBranchStatus));
                 });
                 scenario.recreate();
                 scenario.onActivity(activity -> {
@@ -234,13 +240,13 @@ public final class AgentRunLifecycleDeviceTest {
     }
 
     private static String branchText(AgentRunActivity activity) {
-        return branchLabel(activity, 2);
+        return branchLabel(activity, R.id.agentBranchContent);
     }
 
-    private static String branchLabel(AgentRunActivity activity, int child) {
+    private static String branchLabel(AgentRunActivity activity, int id) {
         ViewGroup branches = activity.findViewById(R.id.agentBranches);
         ViewGroup branch = (ViewGroup) branches.getChildAt(0);
-        return ((TextView) branch.getChildAt(child)).getText().toString();
+        return ((TextView) branch.findViewById(id)).getText().toString();
     }
 
     private static void await(CountDownLatch gate) {

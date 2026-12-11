@@ -27,8 +27,8 @@ SP-032 trong đợt này là **kiểm tra lại đầu ra tuần 2–3**, với 
 
 | Kênh | Số liệu và mẫu ảnh đã ghi trong dự án | Chuẩn nghiệm thu SP-032 |
 |---|---|---|
-| Facebook Page | PNG **1200 × 630 px**, nền xám nhạt, chữ “SocialPilot SP-010” căn giữa. Đây là tệp đầu vào của phép thử đăng ảnh. [Hồ sơ SP-010](../../evidence/sp-010-photo-alt-text-2026-11-12.md) | Đã có kích thước và mô tả mẫu để đối chiếu. Chờ Q1 xác nhận mẫu này có áp dụng cho SP-032 hay cung cấp cấu hình thay thế. |
-| Instagram Professional | SP-065 ghi ảnh **JPEG**, media nguồn `18028517477875672`, có ảnh chụp bài đăng để đối chiếu. Hồ sơ không ghi kích thước pixel của tệp gốc hoặc preset phong cách. [Hồ sơ SP-065 trên revision đã kiểm tra](https://github.com/nigPeter2503/Social_Pilot/blob/5ad8050ef6e619b59f98ceaf3a21951b5e2bb7b1/docs/sp-065-instagram-oauth-verification.md) | Chờ Q1 cung cấp chiều rộng × chiều cao và preset hoặc mẫu được duyệt. **1080 × 1080 px** là ví dụ khi soạn brief. |
+| Facebook Page | SP-010 đăng thử PNG **1200 × 630 px**. SP-032 có template PNG **1080 × 1080 px**, bố cục 1:1, nền xanh và điểm nhấn vàng. [Hồ sơ SP-010](../../evidence/sp-010-photo-alt-text-2026-11-12.md) · [Mẫu SP-032](../../evidence/sp-032-template-facebook-2026-11-23.png) | Đề xuất preset 1:1 và thử Flare ở **1024 × 1024 px**. Thiện đối chiếu bố cục và preset trong editor. F2.B3 chờ xác nhận. |
+| Instagram Professional | SP-065 đăng thử JPEG. SP-032 có template PNG **1080 × 1350 px**, bố cục 4:5, nền tím–cam và điểm nhấn trắng. [Hồ sơ SP-065](../../sp-065-instagram-oauth-verification.md) · [Mẫu SP-032](../../evidence/sp-032-template-instagram-2026-11-23.png) | Đề xuất preset 4:5 và thử Flare ở **1024 × 1280 px**. Thiện đối chiếu bố cục trong editor. Bản đăng dùng JPEG qua SP-025. F2.B3 chờ xác nhận. |
 
 ### 3. Tệp và module liên quan
 
@@ -75,9 +75,9 @@ SP-032 trong đợt này là **kiểm tra lại đầu ra tuần 2–3**, với 
 
 | Mã | Cần xác nhận | Người trả lời | Hạn trả lời | Trả lời / nguồn xác nhận |
 |---|---|---|---|---|
-| Q1 | Với từng kênh, kích thước pixel và preset hoặc mẫu phong cách nào đã được duyệt cho SP-032? | Đạt cung cấp cấu hình, Thiện đối chiếu mẫu trong editor | Trước khi giao bảng chuẩn cho reviewer | Chờ điền thông số của hai kênh và link cấu hình/mẫu đã duyệt. |
-| Q2 | Provider/model ảnh, quota, số lượt, trần chi và bảng giá nào áp dụng cho lần thử? | Đạt | Trước khi đối soát chi phí hoặc gọi bổ sung | Chờ điền model, giới hạn và nguồn giá áp dụng. |
-| Q3 | PR/SHA nào chứa adapter ảnh và hồ sơ thử API thật, template, hủy? | Đạt | Khi nhận đầu vào, trước bước 1 | Chờ điền PR/SHA, đường dẫn adapter và hồ sơ từng ca. |
+| Q1 | Với từng kênh, kích thước pixel và preset hoặc mẫu phong cách nào đã được duyệt cho SP-032? | Đạt cung cấp cấu hình, Thiện đối chiếu mẫu trong editor | Trước khi giao bảng chuẩn cho reviewer | Đã bổ sung cấu hình đề xuất và nguồn ở [hợp đồng ảnh](../../ai-channel-images-contract.md#cấu-hình-đề-xuất-để-thiện-đối-chiếu-với-editor). Chờ Thiện xác nhận từng kênh. |
+| Q2 | Provider/model ảnh, quota, số lượt, trần chi và bảng giá nào áp dụng cho lần thử? | Đạt | Trước khi đối soát chi phí hoặc gọi bổ sung | Ứng viên OpenAI `gpt-image-2.5-flare-2026-09-08`. Đã đối chiếu [bảng giá Standard theo token](../../ai-channel-images-contract.md#nguồn-giá-cho-gpt-image-25-flare). Chờ xác nhận tier/quota, số lượt, trần chi và cách reserve/settle theo token. |
+| Q3 | PR/SHA nào chứa adapter ảnh và hồ sơ thử API thật, template, hủy? | Đạt | Khi nhận đầu vào, trước bước 1 | Adapter ở [#107](https://github.com/nigPeter2503/Social_Pilot/pull/107), kiểm lại tại `5fec758`. [Hồ sơ template/hủy](../../evidence/sp-032-device-check-2026-11-23.md) · [PR bằng chứng](https://github.com/nigPeter2503/Social_Pilot/pull/122). API thật còn `NOT_RUN`. |
 
 <a id="sp-031"></a>
 
@@ -91,12 +91,12 @@ SP-032 trong đợt này là **kiểm tra lại đầu ra tuần 2–3**, với 
 
 ### 1. Mục tiêu
 
-Tại `c49676e` ([#107](https://github.com/nigPeter2503/Social_Pilot/pull/107)), pipeline chạy ba bước văn bản đến `RULE_CHECK`; `IMAGE_PROMPT` có trạng thái `NOT_IMPLEMENTED`. Review ghi [#112](https://github.com/nigPeter2503/Social_Pilot/pull/112) đang chờ duyệt. Đạt đối chiếu phần mô tả ảnh, nối ảnh từ SP-032 và đóng gói, rồi xác nhận với Thiện rằng bản đã merge bàn giao đủ sáu bước và mỗi nhánh tạo một phiên bản editor chưa duyệt.
+[#112](https://github.com/nigPeter2503/Social_Pilot/pull/112) đã đưa chuỗi sáu bước và gói chữ/ảnh theo từng kênh vào `main`. [#129](https://github.com/nigPeter2503/Social_Pilot/pull/129) đã đưa đường nhận gói vào màn Chạy AI và editor. Thiện đối chiếu việc lưu từng gói thành phiên bản chưa duyệt. Nghị nhận kết quả bộ 20 brief cho ma trận SP-056.
 
 ### 2. Phạm vi
 
 - **Kiểm tra** số nhánh, thời gian chạy chồng lấp, thứ tự các bước, lỗi theo bước và gói văn bản/ảnh theo kênh. SP-035 cung cấp brief, SP-014 cung cấp cơ chế điều phối, SP-028/029 kiểm soát các lệnh AI.
-- **Ranh giới bàn giao** — SP-032 cung cấp ảnh hoặc template. Đạt xác định phần cần bổ sung mã trong #112 và phần có thể chuyển sang review, merge và kiểm thử. Thiện xác nhận SHA của brief/editor theo [bảng đầu vào](week-4-5-taskbrief.md#dau-vao) và kiểm tra SP-036 nhận đúng gói để tạo phiên bản chưa duyệt. Phục hồi checkpoint thuộc SP-033, đăng bài thuộc SP-025.
+- **Ranh giới bàn giao** — SP-032 cung cấp ảnh hoặc template. Đạt cung cấp revision và gói đầu ra. Thiện đối chiếu brief/editor theo [bảng đầu vào](week-4-5-taskbrief.md#dau-vao) và kiểm tra SP-036 nhận đúng gói để tạo phiên bản chưa duyệt. Phục hồi checkpoint thuộc SP-033, đăng bài thuộc SP-025.
 
 ### 3. Tệp và module liên quan
 
@@ -137,8 +137,8 @@ Tại `c49676e` ([#107](https://github.com/nigPeter2503/Social_Pilot/pull/107)),
 
 | Mã | Cần xác nhận | Người trả lời | Hạn trả lời | Trả lời / nguồn xác nhận |
 |---|---|---|---|---|
-| Q1 | PR/SHA nào chứa pipeline đã tích hợp, kiểu dữ liệu của gói đầu ra và chỗ editor nhận gói? | Đạt cung cấp, Thiện đối chiếu | Khi nhận đầu vào | Chờ link PR/SHA và đường dẫn mã trên revision đó. |
-| Q2 | Bộ 20 brief và hồ sơ ca một kênh, hai kênh, lỗi theo bước được lưu ở đâu? | Đạt | Trước khi Thiện và Nghị đối chiếu DoD | Chờ link bộ mẫu, log và kết quả theo từng mẫu. |
+| Q1 | PR/SHA nào chứa pipeline đã tích hợp, kiểu dữ liệu của gói đầu ra và chỗ editor nhận gói? | Đạt cung cấp, Thiện đối chiếu | Khi nhận đầu vào | Pipeline ở [#112](https://github.com/nigPeter2503/Social_Pilot/pull/112), merge `7702fe8f`. Consumer ở [#129](https://github.com/nigPeter2503/Social_Pilot/pull/129), merge `8af40fb1`. [Chuỗi nhận gói trên `b5dc95fe`](../../evidence/sp-031-offline-briefs.md#main-recheck). |
+| Q2 | Bộ 20 brief và hồ sơ ca một kênh, hai kênh, lỗi theo bước được lưu ở đâu? | Đạt | Trước khi Thiện và Nghị đối chiếu DoD | [Bộ mẫu, lệnh, trace và kết quả SP-031](../../evidence/sp-031-offline-briefs.md). 20/20 mẫu offline đạt oracle trên `b5dc95fe`. |
 
 <a id="sp-033"></a>
 

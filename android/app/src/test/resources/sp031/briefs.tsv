@@ -1,0 +1,21 @@
+id	lang	targets	injectedError	topic	goal	audience	tone
+VI-01	vi	FB	-	Mở cửa hàng cây nhỏ	Mời khách tham quan	Người mới trồng cây	Gần gũi
+VI-02	vi	IG	-	Gốm thủ công	Giới thiệu bộ sưu tập	Người thích trang trí	Tinh tế
+VI-03	vi	BOTH	-	Đổi sách cuối tuần	Mời mang sách đến đổi	Cư dân địa phương	Thân thiện
+VI-04	vi	BOTH	IG_IMAGE	Tập huấn sửa xe	Thông báo lịch lớp	Sinh viên	Thực tế
+VI-05	vi	IG	-	Ảnh chim ven sông	Mời xem bộ ảnh	Người yêu thiên nhiên	Điềm đạm
+VI-06	vi	FB	-	Hội chợ đồ cũ	Mời đăng ký gian hàng	Hộ kinh doanh nhỏ	Rõ ràng
+VI-07	vi	BOTH	-	Trà quê	Giới thiệu cách pha	Người uống trà	Ấm áp
+VI-08	vi	FB	-	Lớp vẽ ký họa	Mời đăng ký buổi thử	Người học vẽ mới	Khích lệ
+VI-09	vi	IG	-	Hoa giấy đầu mùa	Gợi ý chủ đề ảnh	Người chụp bằng điện thoại	Nhẹ nhàng
+VI-10	vi	BOTH	-	Dọn rác bờ biển	Mời tham gia theo nhóm	Tình nguyện viên	Tích cực
+EN-01	en	FB	-	Neighborhood tool library	Invite new members	Apartment residents	Practical
+EN-02	en	IG	-	Rainy day street photography	Show a photo series	Mobile photographers	Reflective
+EN-03	en	BOTH	-	Accessible garden tour	Explain the visitor route	Local families	Welcoming
+EN-04	en	BOTH	IG_IMAGE	Community repair cafe	Invite repair volunteers	Retirees and students	Friendly
+EN-05	en	FB	-	Used bicycle swap	Explain the exchange process	Commuters	Clear
+EN-06	en	IG	-	Seasonal fruit illustration	Show an illustrated collection	Art students	Playful
+EN-07	en	BOTH	-	Wildflower walk	Encourage signups	Beginner naturalists	Curious
+EN-08	en	FB	-	Quiet reading hour	Invite readers to join	Library members	Calm
+EN-09	en	IG	-	Weekend bread workshop	Show a workshop preview	Home bakers	Inviting
+EN-10	en	BOTH	-	Repairing river trails	Explain the maintenance day	Local hikers	Direct

@@ -1,0 +1,9 @@
+// Local inventory build only. No repository build configuration changes.
+allprojects {
+    plugins.withId('com.android.application') {
+        androidComponents.finalizeDsl { androidDsl ->
+            androidDsl.defaultConfig.applicationId = 'com.socialpilot.app.manualqa'
+            androidDsl.defaultConfig.testApplicationId = 'com.socialpilot.app.manualqa.test'
+        }
+    }
+}

@@ -10,21 +10,34 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
 import com.socialpilot.app.data.local.commentsync.CommentSyncDao;
 import com.socialpilot.app.data.local.commentsync.CommentTables;
+import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
+import com.socialpilot.app.data.local.snapshot.SnapshotRows;
+import com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries;
+import com.socialpilot.app.data.local.snapshot.SnapshotSchema;
+import com.socialpilot.app.data.local.analytics.*;
 
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
         ContentVersionEntity.class, VersionApprovalEntity.class,
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
-        CommentTables.Membership.class}, version = 5, exportSchema = true)
-public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema {
+        CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
+        SnapshotRows.Definition.class, SnapshotRows.Header.class, SnapshotRows.Sample.class,
+        SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class}, version = 8, exportSchema = true)
+public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
+        RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema {
     public static final String FILE_NAME = "socialpilot.db";
 
     public static AppDatabase open(Context context) { return open(context, FILE_NAME); }
 
     /** Shared production migration chain; named files also allow isolated device verification. */
     public static AppDatabase open(Context context, String name) {
+        return builder(context, name).build();
+    }
+
+    public static RoomDatabase.Builder<AppDatabase> builder(Context context, String name) {
         return Room.databaseBuilder(context, AppDatabase.class, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build();
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
+                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8);
     }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -115,7 +128,44 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
         }
     };
 
+    public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE publish_jobs (jobId TEXT NOT NULL PRIMARY KEY, "
+                    + "channelId TEXT NOT NULL, briefId TEXT NOT NULL, approvedVersionId TEXT NOT NULL, "
+                    + "connectionRevision INTEGER NOT NULL, createdAt INTEGER NOT NULL, state TEXT NOT NULL, "
+                    + "dispatchId TEXT, containerId TEXT, postId TEXT, permalink TEXT, errorCode TEXT, "
+                    + "nextAction TEXT, localPostId TEXT)");
+            db.execSQL("CREATE UNIQUE INDEX index_publish_jobs_channelId_briefId_approvedVersionId "
+                    + "ON publish_jobs(channelId, briefId, approvedVersionId)");
+            db.execSQL("CREATE TABLE publish_request_keys (requestId TEXT NOT NULL PRIMARY KEY, "
+                    + "jobId TEXT NOT NULL, connectionRevision INTEGER NOT NULL, "
+                    + "FOREIGN KEY(jobId) REFERENCES publish_jobs(jobId) ON UPDATE NO ACTION ON DELETE CASCADE)");
+            db.execSQL("CREATE INDEX index_publish_request_keys_jobId ON publish_request_keys(jobId)");
+        }
+    };
+
+    /** SP-012 ACK: #119 owns 6->7; projection 7->8 follows main's production v7 SHA. */
+    public static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            SnapshotSchema.createTables(db);
+        }
+    };
+
+    @Override public ChannelDao snapshotChannels() { return channels(); }
+    @Override public abstract SnapshotRoomQueries snapshotQueries();
+    public static final Migration MIGRATION_7_8 = new Migration(7, 8) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE analytics_projection_commits (sequence INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, commitId TEXT NOT NULL, queryKey TEXT NOT NULL, payload TEXT NOT NULL)");
+            db.execSQL("CREATE UNIQUE INDEX index_analytics_projection_commits_commitId ON analytics_projection_commits(commitId)");
+            db.execSQL("CREATE INDEX index_analytics_projection_commits_queryKey_sequence ON analytics_projection_commits(queryKey, sequence)");
+            db.execSQL("CREATE TABLE analytics_projection_executions (commitId TEXT NOT NULL PRIMARY KEY, queryKey TEXT NOT NULL, payload TEXT NOT NULL)");
+            db.execSQL("CREATE INDEX index_analytics_projection_executions_queryKey ON analytics_projection_executions(queryKey)");
+        }
+    };
+    @Override public abstract ProjectionQueries analyticsProjections();
+    @Override public abstract ProjectionExecutionQueries analyticsExecutions();
     @Override public abstract CommentSyncDao commentSync();
+    public abstract PublishJobDao publishJobs();
     public abstract DraftDao drafts();
     public abstract ChannelDao channels();
     public abstract BriefDao briefs();

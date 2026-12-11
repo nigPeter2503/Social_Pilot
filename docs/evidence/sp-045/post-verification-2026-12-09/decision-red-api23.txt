@@ -1,0 +1,100 @@
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=equalValueNewDecisionCannotReviveStaleVerification
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in equalValueNewDecisionCannotReviveStaleVerification(com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest):
+
+java.lang.AssertionError
+
+	at org.junit.Assert.fail(Assert.java:87)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at org.junit.Assert.assertFalse(Assert.java:75)
+
+	at com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest.assertNotVerified(PostVerificationDeviceTest.java:143)
+
+	at com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest.equalValueNewDecisionCannotReviveStaleVerification(PostVerificationDeviceTest.java:199)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=equalValueNewDecisionCannotReviveStaleVerification
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+
+	at org.junit.Assert.fail(Assert.java:87)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at org.junit.Assert.assertFalse(Assert.java:75)
+
+	at com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest.assertNotVerified(PostVerificationDeviceTest.java:143)
+
+	at com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest.equalValueNewDecisionCannotReviveStaleVerification(PostVerificationDeviceTest.java:199)
+
+
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.352
+
+There was 1 failure:
+
+1) equalValueNewDecisionCannotReviveStaleVerification(com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest)
+
+java.lang.AssertionError
+
+	at org.junit.Assert.fail(Assert.java:87)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at org.junit.Assert.assertFalse(Assert.java:75)
+
+	at com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest.assertNotVerified(PostVerificationDeviceTest.java:143)
+
+	at com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest.equalValueNewDecisionCannotReviveStaleVerification(PostVerificationDeviceTest.java:199)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1
+

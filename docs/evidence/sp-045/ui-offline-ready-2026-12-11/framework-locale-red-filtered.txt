@@ -1,0 +1,14 @@
+INSTRUMENTATION_STATUS: test=frameworkLanguageChangeSurvivesOldRadioStateRestoration
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Activity resources did not switch to en; observed=vi; appLocales=vi
+	at com.socialpilot.app.ui.AppLanguageInstrumentedTest.awaitLanguage(AppLanguageInstrumentedTest.java:97)
+	at com.socialpilot.app.ui.AppLanguageInstrumentedTest.frameworkLanguageChangeSurvivesOldRadioStateRestoration(AppLanguageInstrumentedTest.java:30)
+Error in frameworkLanguageChangeSurvivesOldRadioStateRestoration(com.socialpilot.app.ui.AppLanguageInstrumentedTest):
+java.lang.AssertionError: Activity resources did not switch to en; observed=vi; appLocales=vi
+	at com.socialpilot.app.ui.AppLanguageInstrumentedTest.awaitLanguage(AppLanguageInstrumentedTest.java:97)
+	at com.socialpilot.app.ui.AppLanguageInstrumentedTest.frameworkLanguageChangeSurvivesOldRadioStateRestoration(AppLanguageInstrumentedTest.java:30)
+INSTRUMENTATION_STATUS: test=frameworkLanguageChangeSurvivesOldRadioStateRestoration
+1) frameworkLanguageChangeSurvivesOldRadioStateRestoration(com.socialpilot.app.ui.AppLanguageInstrumentedTest)
+java.lang.AssertionError: Activity resources did not switch to en; observed=vi; appLocales=vi
+	at com.socialpilot.app.ui.AppLanguageInstrumentedTest.awaitLanguage(AppLanguageInstrumentedTest.java:97)
+	at com.socialpilot.app.ui.AppLanguageInstrumentedTest.frameworkLanguageChangeSurvivesOldRadioStateRestoration(AppLanguageInstrumentedTest.java:30)
+Tests run: 1,  Failures: 1

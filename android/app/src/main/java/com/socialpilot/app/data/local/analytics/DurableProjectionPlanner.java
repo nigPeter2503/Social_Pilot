@@ -26,6 +26,7 @@ public final class DurableProjectionPlanner {
     private final Source source;
     private final Freeze freeze;
     private final Gson json = new Gson();
+    public boolean belongsTo(RoomDatabase database) { return db == database; }
 
     public DurableProjectionPlanner(RoomDatabase db, Source source, Freeze freeze) {
         if (!(db instanceof Schema) || !(db instanceof AppDatabase)) throw new IllegalArgumentException("Shared execution schema unavailable");
