@@ -9,6 +9,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -123,7 +124,7 @@ public final class MainActivityConnectionDeviceTest {
                 openInstagramDisconnectDialog(scenario);
                 onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click());
                 worker.submit(() -> {}).get(5, TimeUnit.SECONDS);
-                onView(withId(R.id.disconnectInstagramButton)).check(matches(withEffectiveVisibility(GONE)));
+                onView(withId(R.id.instagramConnectionDetails)).check(matches(withEffectiveVisibility(GONE)));
                 onView(withId(R.id.instagramAccountStatus)).check(matches(withText(R.string.instagram_not_connected)));
                 assertNull(channels.credential(instagram.scope));
                 assertEquals("fixture-token-fb", channels.credential(page.scope).accessToken);
@@ -134,9 +135,9 @@ public final class MainActivityConnectionDeviceTest {
             try (ActivityScenario<MainActivity> reopened = ActivityScenario.launch(MainActivity.workspaceIntent(
                     InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.Panel.CONNECT))) {
                 onView(withId(R.id.instagramAccountStatus)).check(matches(withText(R.string.instagram_not_connected)));
-                onView(withId(R.id.disconnectInstagramButton)).check(matches(withEffectiveVisibility(GONE)));
+                onView(withId(R.id.instagramConnectionDetails)).check(matches(withEffectiveVisibility(GONE)));
                 reopened.onActivity(activity ->
-                        assertEquals(View.VISIBLE, activity.findViewById(R.id.disconnectFacebookButton).getVisibility()));
+                        assertEquals(View.VISIBLE, activity.findViewById(R.id.facebookConnectionDetails).getVisibility()));
             }
         } finally {
             app.unregisterActivityLifecycleCallbacks(installModel);
@@ -214,10 +215,11 @@ public final class MainActivityConnectionDeviceTest {
 
     private static void openInstagramDisconnectDialog(ActivityScenario<MainActivity> scenario) {
         scenario.onActivity(activity -> {
-            View button = scrollToChannelControl(activity, R.id.disconnectInstagramButton);
+            View button = scrollToChannelControl(activity, R.id.instagramConnectionDetails);
             assertEquals(View.VISIBLE, button.getVisibility());
             assertTrue(button.performClick());
         });
+        onView(withText(R.string.channel_disconnect)).inRoot(isDialog()).perform(click());
     }
 
     private static View scrollToChannelControl(MainActivity activity, int viewId) {
@@ -283,11 +285,11 @@ public final class MainActivityConnectionDeviceTest {
             setTestLocale(app, locales, "vi");
             assertPermissionAfterApproval(worker, "Đã duyệt nội dung hiện tại. Chỉnh sửa sẽ hủy duyệt.",
                     "Thiếu quyền cho thao tác Instagram này. Kiểm tra quyền đã cấp cho ứng dụng.",
-                    "Cần kết nối lại Facebook Page Test Page (1234567890).");
+                    "Cần kết nối lại Facebook Page Test Page.");
             setTestLocale(app, locales, "en");
             assertPermissionAfterApproval(worker, "Current content approved. Editing it clears the approval.",
                     "Permission is required for this Instagram action. Review the access granted to the app.",
-                    "Reconnect Facebook Page Test Page (1234567890).");
+                    "Reconnect Facebook Page Test Page.");
             assertEquals(2, checks.get());
         } finally {
             app.unregisterActivityLifecycleCallbacks(installModel);
@@ -363,14 +365,14 @@ public final class MainActivityConnectionDeviceTest {
         LocaleList original = locales.getApplicationLocales();
         try {
             setTestLocale(app, locales, "vi");
-            assertInstagramState("Chưa kết nối Instagram.");
+            assertInstagramState("Chưa kết nối Instagram.", false);
             Snapshot expired = container.channels.importLegacy(connection("expired", "2020-01-01T00:00:00Z"));
-            assertInstagramState("Cần kết nối lại Instagram @fixture (" + ACCOUNT + ").");
+            assertInstagramState("Cần kết nối lại Instagram fixture.", true);
 
             Snapshot revoked = container.channels.save(connection("revoked", null));
             assertTrue(container.channels.requireReconnect(revoked.scope));
             setTestLocale(app, locales, "en");
-            assertInstagramState("Reconnect Instagram account @fixture (" + ACCOUNT + ").");
+            assertInstagramState("Reconnect Instagram account fixture.", true);
         } finally {
             Snapshot selected = container.channels.selected(Platform.INSTAGRAM);
             if (selected != null) {
@@ -383,7 +385,7 @@ public final class MainActivityConnectionDeviceTest {
         }
     }
 
-    private static void assertInstagramState(String expected) throws InterruptedException {
+    private static void assertInstagramState(String expected, boolean hasDetails) throws InterruptedException {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.workspaceIntent(
                 InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.Panel.CONNECT))) {
             AtomicReference<String> text = new AtomicReference<>();
@@ -396,6 +398,15 @@ public final class MainActivityConnectionDeviceTest {
             onView(withId(R.id.instagramAccountStatus)).check(matches(withText(expected)));
             onView(withId(R.id.instagramPublish)).check(matches(not(isEnabled())));
             onView(withId(R.id.connectInstagramButton)).check(matches(isEnabled()));
+            if (hasDetails) {
+                scenario.onActivity(activity -> {
+                    View button = activity.findViewById(R.id.instagramConnectionDetails);
+                    assertTrue(button.isShown());
+                    assertTrue(button.performClick());
+                });
+                onView(withText(containsString(ACCOUNT))).inRoot(isDialog())
+                        .check(matches(androidx.test.espresso.matcher.ViewMatchers.isDisplayed()));
+            }
         }
     }
 

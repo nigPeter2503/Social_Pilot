@@ -2,6 +2,8 @@ package com.socialpilot.app.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -39,7 +41,21 @@ public final class TopicSuggestionsActivity extends AppCompatActivity {
         cache = new FeedSuggestionCache(this);
         if (savedInstanceState == null) feedInput.setText(cache.lastFeedUrl());
         showCache();
+        feedInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence text, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable text) {
+                generation++;
+                refresh.setEnabled(true);
+                showCache();
+            }
+        });
         refresh.setOnClickListener(view -> refresh());
+    }
+
+    @Override protected void onRestoreInstanceState(Bundle state) {
+        super.onRestoreInstanceState(state);
+        showCache();
     }
 
     @Override protected void onDestroy() {
@@ -109,6 +125,7 @@ public final class TopicSuggestionsActivity extends AppCompatActivity {
                     + getString(R.string.suggestions_source, item.url));
             option.setContentDescription(getString(R.string.suggestions_use) + " " + item.title);
             option.setOnClickListener(view -> {
+                if (!item.feedUrl.equals(String.valueOf(feedInput.getText()).trim())) return;
                 setResult(RESULT_OK, new Intent().putExtra(TOPIC, item.title)
                         .putExtra(SOURCE_URL, item.url));
                 finish();

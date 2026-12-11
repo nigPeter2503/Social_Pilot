@@ -2,12 +2,12 @@ package com.socialpilot.app.data.repository;
 
 import com.socialpilot.app.domain.editor.SharedUrlParser;
 import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import okhttp3.Dns;
@@ -99,8 +99,9 @@ public final class PublicArticleRepository {
                         bytes.write(buffer, 0, read);
                     }
                 }
-                Charset charset = body.contentType().charset(StandardCharsets.UTF_8);
-                Document document = Jsoup.parse(bytes.toString(charset.name()), url.toString());
+                Charset charset = body.contentType().charset();
+                Document document = Jsoup.parse(new ByteArrayInputStream(bytes.toByteArray()),
+                        charset == null ? null : charset.name(), url.toString());
                 if (document.selectFirst("form input[type=password]") != null) {
                     return failed(input, Failure.LOGIN_REQUIRED);
                 }

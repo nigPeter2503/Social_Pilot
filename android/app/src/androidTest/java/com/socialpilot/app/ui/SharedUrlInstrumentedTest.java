@@ -26,7 +26,7 @@ public final class SharedUrlInstrumentedTest {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
                 .getInstrumentation().getTargetContext().getApplicationContext();
         String topic = "SP037 shared " + UUID.randomUUID();
-        String url = "https://example.com/story?source=sharesheet";
+        String url = "https://en.wikipedia.org/wiki/Java_(programming_language)";
         Intent share = new Intent(app, MainActivity.class);
         share.setAction(Intent.ACTION_SEND);
         share.setType("text/plain");
@@ -34,6 +34,8 @@ public final class SharedUrlInstrumentedTest {
         try {
             try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(share)) {
                 activity.onActivity(screen -> {
+                    assertEquals(android.view.View.VISIBLE,
+                            screen.findViewById(R.id.briefLanguageFields).getVisibility());
                     assertEquals(url, ((EditText) screen.findViewById(R.id.sourceInput))
                             .getText().toString());
                     ((EditText) screen.findViewById(R.id.topicInput)).setText(topic);

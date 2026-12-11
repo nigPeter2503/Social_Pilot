@@ -12,6 +12,28 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class PublicArticleRepositoryTest {
+    @Test public void readsHtmlCharsetHttpCharsetAndUtf8WithoutLosingAccents() throws Exception {
+        String html = "<html><head><meta charset='windows-1252'><title>Café</title>"
+                + "<meta name='description' content='Crème brûlée'></head></html>";
+        try (MockWebServer server = new MockWebServer()) {
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html")
+                    .setBody(new okio.Buffer().write(html.getBytes(java.nio.charset.Charset.forName("windows-1252")))));
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html; charset=utf-8")
+                    .setBody(html));
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html")
+                    .setBody(html.replace("windows-1252", "utf-8")));
+            server.start();
+            String input = server.url("/Java_(programming_language)").newBuilder()
+                    .host("example.com").build().toString();
+            for (int i = 0; i < 3; i++) {
+                PublicArticleRepository.Result result = repository().inspect(input);
+                assertTrue(result.isSuccess());
+                assertEquals(input, result.url);
+                assertEquals("Café", result.title);
+                assertEquals("Crème brûlée", result.description);
+            }
+        }
+    }
     @Test public void importsOnlyPublicHtmlMetadataAndKeepsFinalCitationUrl() throws Exception {
         try (MockWebServer server = new MockWebServer()) {
             server.enqueue(new MockResponse().setResponseCode(302)

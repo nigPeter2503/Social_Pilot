@@ -15,6 +15,38 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class FeedSuggestionRepositoryTest {
+    @Test public void truncatedXmlIsNotAnEmptyValidFeed() {
+        org.junit.Assert.assertNull(FeedSuggestionRepository.parse("https://news.example.com/feed.xml",
+                "<rss><channel>", 100));
+        assertTrue(FeedSuggestionRepository.parse("https://news.example.com/feed.xml",
+                "<rss><channel/></rss>", 100).isEmpty());
+    }
+
+    @Test public void atomPrefixAlternateXmlBaseAndOffsetArePreserved() {
+        String xml = "<a:feed xmlns:a='http://www.w3.org/2005/Atom' xml:base='https://publisher.example.org/'>"
+                + "<a:entry xml:base='posts/'><a:title>Article</a:title>"
+                + "<a:link rel='self' href='entry.xml'/><a:link rel='alternate' type='text/html' href='article'/>"
+                + "<a:published>2026-11-30T08:00:00.123456+05:30</a:published></a:entry></a:feed>";
+        java.util.List<FeedSuggestionRepository.Item> items = FeedSuggestionRepository.parse(
+                "https://news.example.com/feed.xml", xml, 100);
+        assertEquals(1, items.size());
+        assertEquals("https://publisher.example.org/posts/article", items.get(0).url);
+        assertEquals(java.time.Instant.parse("2026-11-30T02:30:00.123Z").toEpochMilli(), items.get(0).publishedAtMillis);
+        java.util.List<FeedSuggestionRepository.Item> defaults = FeedSuggestionRepository.parse(
+                "https://news.example.com/feed.xml", xml.replace("a:", "").replace("xmlns:a", "xmlns"), 100);
+        assertEquals(items.get(0).url, defaults.get(0).url);
+        assertEquals(items.get(0).publishedAtMillis, defaults.get(0).publishedAtMillis);
+    }
+
+    @Test public void atomDoesNotUseSelfWhenItPrecedesOrFollowsAlternate() {
+        for (String links : new String[]{
+                "<link rel='self' href='self.xml'/><link href='article' rel='alternate'/>",
+                "<link href='article' rel='alternate'/><link rel='self' href='self.xml'/>"}) {
+            assertEquals("https://example.com/article", FeedSuggestionRepository.parse(
+                    "https://example.com/feed.xml", "<feed><entry><title>A</title>" + links
+                            + "</entry></feed>", 100).get(0).url);
+        }
+    }
     @Test public void entriesWithoutArticleUrlNeverResolveToFeedUrl() {
         for (String xml : new String[] {
                 "<rss><channel><item><title>Missing</title></item>"

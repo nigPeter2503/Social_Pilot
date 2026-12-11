@@ -29,10 +29,7 @@ public final class WelcomeActivity extends AppCompatActivity {
         binding.header.headerBack.setVisibility(View.GONE);
         binding.header.headerLogo.setVisibility(View.VISIBLE);
         binding.header.headerTitle.setText(R.string.app_name);
-        binding.header.headerAction.setVisibility(View.VISIBLE);
-        binding.header.headerAction.setText(R.string.sp_intro_demo);
-        binding.header.headerAction.setOnClickListener(view ->
-                binding.welcomeScroll.smoothScrollTo(0, binding.welcomeDemo.getTop()));
+        PrototypeChrome.stackAtLargeText(binding.demoChannels);
         binding.demoFacebook.setOnClickListener(view -> showDemo(false));
         binding.demoInstagram.setOnClickListener(view -> showDemo(true));
         showDemo(state != null && state.getBoolean(DEMO_CHANNEL));
@@ -59,6 +56,9 @@ public final class WelcomeActivity extends AppCompatActivity {
         instagram = useInstagram;
         binding.demoFacebook.setSelected(!instagram);
         binding.demoInstagram.setSelected(instagram);
+        binding.demoAccount.setText(instagram ? R.string.sp_intro_demo_account_ig : R.string.sp_intro_demo_account);
+        PrototypeChrome.setChannelMark(binding.demoAccount, instagram);
+        binding.demoImage.setInstagram(instagram);
         binding.demoCaption.setText(instagram ? R.string.sp_intro_demo_caption_ig : R.string.sp_intro_demo_caption_fb);
     }
 

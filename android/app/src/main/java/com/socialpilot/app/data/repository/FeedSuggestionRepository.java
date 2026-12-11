@@ -7,7 +7,14 @@ import java.io.InputStream;
 import java.net.UnknownHostException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
+import java.text.ParsePosition;
+import java.io.StringReader;
+import java.net.URI;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
+import org.xml.sax.helpers.DefaultHandler;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -22,9 +29,10 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
-import org.jsoup.parser.Parser;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+
 
 /** Bounded reader of a user-selected public RSS/Atom feed. It never calls an AI provider. */
 public final class FeedSuggestionRepository {
@@ -134,43 +142,114 @@ public final class FeedSuggestionRepository {
         if (xml == null || xml.length() > MAX_BYTES || xml.toUpperCase(Locale.ROOT).contains("<!DOCTYPE")) {
             return null;
         }
-        Document document = Jsoup.parse(xml, "", Parser.xmlParser());
-        boolean rss = document.selectFirst("rss") != null;
-        boolean atom = document.selectFirst("feed") != null;
+        Document document;
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setNamespaceAware(true);
+            factory.setExpandEntityReferences(false);
+            javax.xml.parsers.DocumentBuilder builder = factory.newDocumentBuilder();
+            builder.setEntityResolver((publicId, systemId) -> { throw new SAXException("External entity rejected"); });
+            builder.setErrorHandler(new DefaultHandler() {
+                @Override public void error(SAXParseException error) throws SAXException { throw error; }
+                @Override public void fatalError(SAXParseException error) throws SAXException { throw error; }
+            });
+            document = builder.parse(new InputSource(new StringReader(xml)));
+        } catch (Exception malformed) { return null; }
+        Element root = document.getDocumentElement();
+        boolean rss = "rss".equals(local(root));
+        boolean atom = "feed".equals(local(root)) && (namespace(root).isEmpty()
+                || "http://www.w3.org/2005/Atom".equals(namespace(root)));
         if (!rss && !atom) return null;
+        Element container = rss ? first(root, "channel") : root;
+        if (container == null) return null;
         List<Item> items = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        for (Element entry : document.select(rss ? "item" : "entry")) {
+        for (Element entry : children(container, rss ? "item" : "entry")) {
             if (items.size() == 20) break;
-            Element titleNode = entry.selectFirst("title");
-            String title = titleNode == null ? "" : titleNode.text().trim();
-            Element linkNode = entry.selectFirst(rss ? "link" : "link[href]");
-            String link = linkNode == null ? "" : rss ? linkNode.text().trim()
-                    : linkNode.attr("href").trim();
+            Element titleNode = first(entry, "title");
+            String title = titleNode == null ? "" : Jsoup.parse(titleNode.getTextContent()).text().trim();
+            Element linkNode = rss ? first(entry, "link") : alternateLink(entry);
+            String link = linkNode == null ? "" : (rss ? linkNode.getTextContent()
+                    : linkNode.getAttribute("href")).trim();
             if (link.isEmpty()) continue;
-            HttpUrl base = HttpUrl.parse(feedUrl);
-            HttpUrl resolved = base == null ? null : base.resolve(link);
-            String url = resolved == null ? "" : resolved.toString();
+            String url = resolve(feedUrl, linkNode, link);
             if (title.isEmpty() || !publicUrl(url) || !seen.add(url)) continue;
-            Element dateNode = entry.selectFirst(rss ? "pubDate" : "published, updated");
-            long published = dateNode == null ? 0 : parseDate(dateNode.text(), rss);
+            Element dateNode = first(entry, rss ? "pubDate" : "published");
+            if (dateNode == null && !rss) dateNode = first(entry, "updated");
+            long published = dateNode == null ? 0 : parseDate(dateNode.getTextContent().trim(), rss);
             items.add(new Item(title.length() > 300 ? title.substring(0, 300) : title,
                     url, feedUrl, published, now));
         }
         return items;
     }
 
+    private static String local(Element element) {
+        return element.getLocalName() == null ? element.getTagName() : element.getLocalName();
+    }
+
+    private static String namespace(Element element) {
+        return element.getNamespaceURI() == null ? "" : element.getNamespaceURI();
+    }
+
+    private static List<Element> children(Element parent, String name) {
+        List<Element> result = new ArrayList<>();
+        for (Node child = parent.getFirstChild(); child != null; child = child.getNextSibling()) {
+            if (child instanceof Element && name.equals(local((Element) child))
+                    && namespace(parent).equals(namespace((Element) child))) result.add((Element) child);
+        }
+        return result;
+    }
+
+    private static Element first(Element parent, String name) {
+        List<Element> matches = children(parent, name);
+        return matches.isEmpty() ? null : matches.get(0);
+    }
+
+    private static Element alternateLink(Element entry) {
+        Element unspecified = null;
+        for (Element link : children(entry, "link")) {
+            String rel = link.getAttribute("rel").trim();
+            if ((!rel.isEmpty() && !"alternate".equals(rel)) || link.getAttribute("href").trim().isEmpty()) continue;
+            String type = link.getAttribute("type").trim().toLowerCase(Locale.ROOT);
+            if ("text/html".equals(type) || "application/xhtml+xml".equals(type)) return link;
+            if (type.isEmpty() && unspecified == null) unspecified = link;
+        }
+        return unspecified;
+    }
+
+    private static String resolve(String feedUrl, Element link, String value) {
+        try {
+            URI base = URI.create(feedUrl);
+            List<Element> ancestors = new ArrayList<>();
+            for (Node node = link; node instanceof Element; node = node.getParentNode()) ancestors.add((Element) node);
+            java.util.Collections.reverse(ancestors);
+            for (Element ancestor : ancestors) {
+                String xmlBase = ancestor.getAttributeNS("http://www.w3.org/XML/1998/namespace", "base");
+                if (!xmlBase.isEmpty()) base = base.resolve(xmlBase);
+            }
+            return base.resolve(value).toString();
+        } catch (IllegalArgumentException malformed) { return null; }
+    }
+
     private static long parseDate(String value, boolean rss) {
-        String[] formats = rss
-                ? new String[] {"EEE, dd MMM yyyy HH:mm:ss Z", "dd MMM yyyy HH:mm:ss Z"}
-                : new String[] {"yyyy-MM-dd'T'HH:mm:ssX", "yyyy-MM-dd'T'HH:mm:ss.SSSX"};
+        String input = value;
+        String[] formats;
+        if (rss) formats = new String[]{"EEE, dd MMM yyyy HH:mm:ss Z", "dd MMM yyyy HH:mm:ss Z"};
+        else {
+            java.util.regex.Matcher parts = java.util.regex.Pattern.compile(
+                    "^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2})(?:\\.(\\d+))?(Z|[+-]\\d{2}:\\d{2})$").matcher(value);
+            if (!parts.matches()) return 0;
+            String fraction = parts.group(2) == null ? "000" : (parts.group(2) + "000").substring(0, 3);
+            String offset = "Z".equals(parts.group(3)) ? "+0000" : parts.group(3).replace(":", "");
+            input = parts.group(1) + "." + fraction + offset;
+            formats = new String[]{"yyyy-MM-dd'T'HH:mm:ss.SSSZ"};
+        }
         for (String format : formats) {
-            try {
-                SimpleDateFormat parser = new SimpleDateFormat(format, Locale.US);
-                parser.setLenient(false);
-                Date date = parser.parse(value);
-                if (date != null) return date.getTime();
-            } catch (ParseException ignored) { }
+            SimpleDateFormat parser = new SimpleDateFormat(format, Locale.US);
+            parser.setLenient(false);
+            ParsePosition position = new ParsePosition(0);
+            Date date = parser.parse(input, position);
+            if (date != null && position.getIndex() == input.length()) return date.getTime();
         }
         return 0;
     }
