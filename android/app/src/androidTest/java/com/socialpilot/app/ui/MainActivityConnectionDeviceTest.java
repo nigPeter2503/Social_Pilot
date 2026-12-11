@@ -45,6 +45,8 @@ import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.AppContainer;
 import com.socialpilot.app.core.FacebookOAuthCoordinator;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.BriefEntity;
+import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.repository.ChannelRepository.Snapshot;
 import com.socialpilot.app.data.repository.BriefRepository;
@@ -57,6 +59,7 @@ import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResp
 import com.socialpilot.app.domain.contract.secret.SecretNamespace;
 import com.socialpilot.app.domain.contract.secret.SecretRef;
 import com.socialpilot.app.domain.contract.social.Platform;
+import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -241,6 +244,75 @@ public final class MainActivityConnectionDeviceTest {
             assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output));
         } finally {
             screenshot.recycle();
+        }
+    }
+
+    @Test public void recreatedEditorFormRejectsASupersededSource() throws Exception {
+        Application app = (Application) InstrumentationRegistry.getInstrumentation()
+                .getTargetContext().getApplicationContext();
+        assumeTrue(Build.VERSION.SDK_INT >= 29);
+        String prefix = "sp025_recreate_" + UUID.randomUUID() + "_";
+        Context isolated = new ContextWrapper(app) {
+            @Override public Context getApplicationContext() { return this; }
+            @Override public SharedPreferences getSharedPreferences(String name, int mode) {
+                return super.getSharedPreferences(prefix + name, mode);
+            }
+        };
+        AppDatabase db = Room.inMemoryDatabaseBuilder(app, AppDatabase.class).build();
+        ExecutorService worker = Executors.newSingleThreadExecutor();
+        ChannelRepository channels = new ChannelRepository(db,
+                new EncryptedSecretStore(isolated, SecretNamespace.SOCIAL_TOKEN));
+        EncryptedOAuthStore store = new EncryptedOAuthStore(isolated, channels);
+        AtomicInteger calls = new AtomicInteger();
+        InstagramPublishRepository publisher = ControlledInstagramPublishRepository.create(isolated, store, db, chain -> {
+            calls.incrementAndGet();
+            throw new AssertionError("A stale editor version must never reach Graph");
+        });
+        Application.ActivityLifecycleCallbacks callbacks = installMainViewModel(() -> new MainViewModel(app,
+                new DraftRepository(db.drafts(), worker), new BriefRepository(db.briefs(), worker),
+                new FacebookOAuthCoordinator(store, worker, "https://127.0.0.1/"), store, publisher, worker, channels));
+        app.registerActivityLifecycleCallbacks(callbacks);
+        try {
+            var scope = channels.save(connection("editor-source", null)).scope;
+            long now = System.currentTimeMillis();
+            db.briefs().insert(new BriefEntity("brief", null, "Topic", "Goal", "Audience", "Tone", "en", now, now),
+                    Collections.emptyList(),
+                    Collections.singletonList(new BriefTargetEntity("brief", scope.channelId, "INSTAGRAM")));
+            db.editor().saveVersion(new ContentVersion("v1", "brief", scope.channelId, null,
+                    "Approved v1", null, now), null, now);
+            db.editor().approve("brief", scope.channelId, "v1", now);
+            try (ActivityScenario<MainActivity> form = ActivityScenario.launch(MainActivity.instagramPublishIntent(
+                    app, scope.channelId, scope.connectionRevision, "brief", "v1", "Approved v1"))) {
+                form.onActivity(activity -> ((TextView) activity.findViewById(R.id.instagramImageUrl))
+                        .setText("https://example.test/photo.jpg"));
+                form.recreate();
+                form.onActivity(activity -> {
+                    TextView caption = activity.findViewById(R.id.instagramCaption);
+                    TextView url = activity.findViewById(R.id.instagramImageUrl);
+                    assertEquals("Approved v1", caption.getText().toString());
+                    assertEquals("https://example.test/photo.jpg", url.getText().toString());
+                });
+                db.editor().saveVersion(new ContentVersion("v2", "brief", scope.channelId, "v1",
+                        "Unapproved v2", null, now + 1), "v1", now);
+                form.onActivity(activity -> {
+                    View approve = activity.findViewById(R.id.instagramApprove);
+                    assertTrue(approve.isEnabled());
+                    assertTrue(approve.performClick());
+                });
+                worker.submit(() -> {}).get(5, TimeUnit.SECONDS);
+                form.onActivity(activity -> {
+                    TextView status = activity.findViewById(R.id.instagramPublishStatus);
+                    assertEquals(activity.getString(R.string.instagram_editor_version_stale), status.getText().toString());
+                    assertFalse(activity.findViewById(R.id.instagramPublish).isEnabled());
+                });
+                assertEquals(0, calls.get());
+            }
+        } finally {
+            app.unregisterActivityLifecycleCallbacks(callbacks);
+            worker.shutdownNow();
+            db.close();
+            app.deleteSharedPreferences(prefix + "secrets_social_v1");
+            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
         }
     }
 

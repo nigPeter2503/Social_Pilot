@@ -3,6 +3,8 @@ package com.socialpilot.app.data.repository;
 import android.content.Context;
 import android.content.SharedPreferences;
 import com.google.gson.Gson;
+import com.socialpilot.app.data.local.ContentVersionEntity;
+import com.socialpilot.app.data.local.EditorDao;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient.AuthorizationExpired;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient.PermissionDenied;
@@ -23,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 public final class InstagramPublishRepository {
     public enum Status { READY, PUBLISHED, CHECK_REQUIRED, PUBLISHED_ID_UNKNOWN, PROVEN_UNPUBLISHED,
         RECONNECT, PERMISSION_REQUIRED, PERMISSION_CHECK_REQUIRED, CONFIRM_PRIOR_POST, PRIOR_VERSION_BLOCKED,
-        CANCELLED, ERROR }
+        CANCELLED, STALE_EDITOR_VERSION, ERROR }
 
     private static final long RETENTION_MILLIS = TimeUnit.DAYS.toMillis(30);
     private static final String RETAINED = "retained:";
@@ -63,11 +65,16 @@ public final class InstagramPublishRepository {
     }
 
     private final EncryptedOAuthStore connections;
+    private final EditorDao editor;
     private final SharedPreferences attempts;
     private boolean evidenceWriteFailed;
     private final InstagramGraphClient graph;
     private final Clock clock;
     private final Gson gson = new Gson();
+
+    public static final class StaleEditorVersion extends IllegalStateException {
+        private StaleEditorVersion() { super("Instagram editor version is no longer current and approved"); }
+    }
 
     interface Clock {
         long nowMillis();
@@ -78,13 +85,24 @@ public final class InstagramPublishRepository {
     }
 
     public InstagramPublishRepository(Context context, EncryptedOAuthStore connections, InstagramGraphClient graph) {
-        this(context, connections, graph, System::currentTimeMillis);
+        this(context, connections, graph, System::currentTimeMillis, null);
+    }
+
+    public InstagramPublishRepository(Context context, EncryptedOAuthStore connections,
+            InstagramGraphClient graph, EditorDao editor) {
+        this(context, connections, graph, System::currentTimeMillis, editor);
     }
 
     InstagramPublishRepository(Context context, EncryptedOAuthStore connections, InstagramGraphClient graph, Clock clock) {
+        this(context, connections, graph, clock, null);
+    }
+
+    private InstagramPublishRepository(Context context, EncryptedOAuthStore connections,
+            InstagramGraphClient graph, Clock clock, EditorDao editor) {
         this.connections = connections;
         this.graph = graph;
         this.clock = clock;
+        this.editor = editor;
         attempts = preferences(context);
     }
 
@@ -211,12 +229,30 @@ public final class InstagramPublishRepository {
         }
     }
 
+    public ContentVersionEntity requireEditorVersion(String briefId, String channelId, String versionId) {
+        if (editor == null) throw new StaleEditorVersion();
+        try {
+            return editor.requireEnqueueable(briefId, channelId, versionId);
+        } catch (IllegalArgumentException | IllegalStateException failure) {
+            throw new StaleEditorVersion();
+        }
+    }
+
     public synchronized Result publish(ContentVersion version, InstagramSession session) {
+        return publish(version, session, false);
+    }
+
+    public synchronized Result publishFromEditor(ContentVersion version, InstagramSession session) {
+        return publish(version, session, true);
+    }
+
+    private Result publish(ContentVersion version, InstagramSession session, boolean fromEditor) {
         OAuthExchangeResponse connection = connections.instagramConnection(session);
         if (connection == null || !version.channelId().equals(session.accountId)) return cancelled(session);
         if (isExpired(connection)) return reconnect(session);
         String accountId = connection.externalAccountId;
         try {
+            if (fromEditor) requireEditorVersion(version.briefId(), session.scope().channelId, version.versionId());
             Attempt previous = load(accountId);
             if (previous != null) {
                 if (previous.permalink == null) return currentResult(session, result(session, Status.CHECK_REQUIRED));
@@ -229,13 +265,16 @@ public final class InstagramPublishRepository {
                 graph.validateConnection(connection);
                 if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
             }
+            if (fromEditor) requireEditorVersion(version.briefId(), session.scope().channelId, version.versionId());
             String container = graph.createContainer(connection, version.imageReference(), version.text());
             Attempt attempt = new Attempt(version.versionId(), container, null, null, false);
             synchronized (connections) {
                 if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
                 save(accountId, attempt);
             }
-            return publishSavedContainer(session, connection, attempt);
+            return publishSavedContainer(session, connection, attempt, fromEditor ? version.briefId() : null);
+        } catch (StaleEditorVersion failure) {
+            return currentResult(session, result(session, Status.STALE_EDITOR_VERSION));
         } catch (AuthorizationExpired failure) {
             return reconnect(session);
         } catch (PermissionDenied failure) {
@@ -286,12 +325,20 @@ public final class InstagramPublishRepository {
         }
     }
 
-    private Result publishSavedContainer(InstagramSession session, OAuthExchangeResponse connection, Attempt attempt) {
+    private Result publishSavedContainer(InstagramSession session, OAuthExchangeResponse connection,
+            Attempt attempt, String sourceBriefId) {
         try {
             synchronized (connections) {
                 if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
                 synchronized (attempts) {
                     Result blocked = publishBlock(session, attempt.versionId);
+                    if (blocked == null && sourceBriefId != null) {
+                        try {
+                            requireEditorVersion(sourceBriefId, session.scope().channelId, attempt.versionId);
+                        } catch (StaleEditorVersion failure) {
+                            blocked = result(session, Status.STALE_EDITOR_VERSION);
+                        }
+                    }
                     if (blocked != null) {
                         if (!attempts.edit().remove(session.accountId).commit()) return result(session, Status.ERROR);
                         return blocked;
