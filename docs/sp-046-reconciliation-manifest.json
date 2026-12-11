@@ -2,8 +2,8 @@
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
   "verifiedRemoteMain": "6939a62afb22adf01c04f87620819b6afd7c9537",
-  "live": "OWNER_IMPORT_AND_REACTION_COMMENT_VERIFY_PASS_SHARE_VERIFY_STOPPED_NO_T1_T2",
-  "metaRequests": 4,
+  "live": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED",
+  "metaRequests": 5,
   "externalWrites": 0,
   "ticket": "SP-046",
   "status": "PASS_OFFLINE_DEFAULT_PRODUCTION_BINDING",
@@ -21,7 +21,7 @@
   "actual": null,
   "coverage": null,
   "excludedSamples": [],
-  "reason": "Offline formula/null policy and historical follower replay remain verified. Current clone used four approved owner/verify GETs; share provider omitted, so no raw T1/T2. Numeric real engagement/rate still needs compatible components, verified denominator and independent alignment.",
+  "reason": "Live owner/reaction/comment verified, VS and VS2 omitted share data. Numeric real engagement/rate remain blocked; no missing-to-zero or AVAILABLE promotion.",
   "blockers": [
     {
       "owner": "Nghị",
@@ -53,7 +53,7 @@
   "followerInputEvidencePR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
   "productionProjectionReconciliation": "PASS_LOCAL_FORMULA_BINDING_AND_EXISTING_FOLLOWER_REPLAY_NUMERIC_REAL_E_ER_NOT_RUN",
   "candidateP2Evidence": "docs/evidence/sp-046/p2-2026-12-08/results.json",
-  "note": "Continuous live clone v7 retained authorized new owner root and two target-specific metric journal entries; old six snapshots/attempts exact. No raw collection; VS provider omitted. Separate production v8 QA unchanged.",
+  "note": "VS2 used one additional approved GET: HTTP200 exact post/no error/shares ABSENT, no share journal, no T1/T2. All14 root rows and old6 snapshots/attempts exact; continuous clonev7 separate from productionv8 QA.",
   "publicationAssessmentDate": "2026-12-11",
   "scope": "PRODUCTION_V8_PROJECTION_RECONCILIATION_ONLY; separate SP045 follower input evidence below",
   "followerInputMetaRequests": 7,
@@ -65,7 +65,7 @@
     "reconciliation": "https://github.com/nigPeter2503/Social_Pilot/blob/feat/sp-045-production-snapshots/docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json"
   },
   "offlineCalculatorReplay": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
-  "newMetaRequests20261211": 4,
+  "newMetaRequests20261211": 5,
   "reviewAssessmentDate": "2026-12-11",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
@@ -169,24 +169,27 @@
     "status": "STOPPED_PREFLIGHT_TARGET_MISSING"
   },
   "activeMetaBudget": {
-    "approved": 10,
-    "used": 4,
-    "unusedCeiling": 6,
-    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
-    "phaseLedger": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/phase-ledger.json",
+    "originalApproved": 10,
+    "newApproved": 1,
+    "approved": 11,
+    "priorUsed": 4,
+    "newUsed": 1,
+    "used": 5,
+    "unusedOldCollectionSlots": 6,
+    "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED",
+    "phaseLedger": "docs/evidence/sp-046/vs2-2026-12-11/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/vs2-2026-12-11/approval.json",
     "automaticResume": false,
-    "approvalReceipt": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/approval-continuation.json",
-    "ownerImportAuthorized": true,
-    "budgetReset": false,
     "retryAllowed": false,
-    "blockedBy": "VS_PROVIDER_OMITTED_NO_AVAILABLE"
+    "budgetReset": false,
+    "blockedBy": "VS2_SHARES_ABSENT_NO_AVAILABLE"
   },
   "live10Owner20261211": {
     "report": "docs/sp-046-live10-owner-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
     "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
   },
-  "sourceManifest": "docs/evidence/sp-046/shares-offline-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/vs2-2026-12-11/source-manifest.json",
   "live10ProxyResume20261211": {
     "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
@@ -200,5 +203,10 @@
     "newMetaGet": 0,
     "providerCause": "UNRESOLVED",
     "candidateHarnessInstalled": false
+  },
+  "vs220261211": {
+    "report": "docs/sp-046-vs2-2026-12-11.md",
+    "results": "docs/evidence/sp-046/vs2-2026-12-11/results.json",
+    "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED"
   }
 }

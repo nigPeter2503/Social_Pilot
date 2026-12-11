@@ -1,0 +1,17 @@
+{
+  "cloneOfflineRestored": true,
+  "priorUsedGet": 4,
+  "originalHashRecomputed": false,
+  "originalLastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+  "privateBackupsOutsideRepository": true,
+  "cloneStopped": true,
+  "baselineTestRestored": true,
+  "cumulativeUsedGet": 5,
+  "rootRetained": "60566544-6472-4283-a303-1b5b13f885fa",
+  "originalLengthAndMtimeUnchanged": true,
+  "gateClosed": true,
+  "originalFileLength": 9702211584,
+  "rootTablesAllColumnsPreserved": true,
+  "newUsedGet": 1,
+  "productionAppUnchanged": true
+}

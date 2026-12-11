@@ -3,15 +3,15 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "3217ed225356b55d0110b8cd2e55de3e23e2c845",
+  "sourceCommit": "b0ed3a7ae21d2c25797747fa4f998cda7f06a604",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 811,
-    "suites": 58,
+    "tests": 815,
+    "suites": 59,
     "failures": 0,
     "errors": 0
   },
@@ -163,7 +163,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/shares-offline-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/vs2-2026-12-11/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -635,17 +635,20 @@
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json"
   },
   "activeMetaBudget": {
-    "approved": 10,
-    "used": 4,
-    "unusedCeiling": 6,
-    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
-    "phaseLedger": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/phase-ledger.json",
+    "originalApproved": 10,
+    "newApproved": 1,
+    "approved": 11,
+    "priorUsed": 4,
+    "newUsed": 1,
+    "used": 5,
+    "unusedOldCollectionSlots": 6,
+    "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED",
+    "phaseLedger": "docs/evidence/sp-046/vs2-2026-12-11/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/vs2-2026-12-11/approval.json",
     "automaticResume": false,
-    "approvalReceipt": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/approval-continuation.json",
-    "ownerImportAuthorized": true,
-    "budgetReset": false,
     "retryAllowed": false,
-    "blockedBy": "VS_PROVIDER_OMITTED_NO_AVAILABLE"
+    "budgetReset": false,
+    "blockedBy": "VS2_SHARES_ABSENT_NO_AVAILABLE"
   },
   "live1020261211": {
     "report": "docs/sp-046-live10-2026-12-11.md",
@@ -670,5 +673,10 @@
     "newMetaGet": 0,
     "providerCause": "UNRESOLVED",
     "candidateHarnessInstalled": false
+  },
+  "vs220261211": {
+    "report": "docs/sp-046-vs2-2026-12-11.md",
+    "results": "docs/evidence/sp-046/vs2-2026-12-11/results.json",
+    "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED"
   }
 }
