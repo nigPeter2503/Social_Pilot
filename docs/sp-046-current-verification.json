@@ -3,32 +3,31 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+  "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 785,
+    "tests": 788,
     "suites": 55,
     "failures": 0,
-    "errors": 0,
-    "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
+    "errors": 0
   },
   "lint": {
     "errors": 0,
     "warnings": 74
   },
-  "analytics": "75/75 PASS",
+  "analytics": "84/84 PASS per API",
   "devices": {
     "api23": {
-      "suite": 75,
+      "suite": 84,
       "restartPhases": 6,
       "status": "PASS"
     },
     "api36": {
-      "suite": 75,
+      "suite": 84,
       "restartPhases": 6,
       "status": "PASS"
     }
@@ -58,7 +57,7 @@
     "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
     "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
     "mapping": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
-    "projectionConsumer": "PASS_FILTERED_EVIDENCE_PRODUCTION_FACTORY_REPOSITORY_DTO_QA_REOPEN",
+    "projectionConsumer": "PASS_DEFAULT_PROVIDER_FACTORY_REPOSITORY_DTO_QA_REOPEN",
     "previousInputReference": {
       "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
       "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
@@ -71,11 +70,11 @@
   "publicationAssessmentDate": "2026-12-09",
   "fullUiInstrumentation": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
   "reviewPreparation20261211": {
-    "report": "docs/sp-046-review-2026-12-11.md",
-    "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
-    "androidSourceUnchanged": true,
-    "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
-    "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+    "report": "docs/sp-046-default-binding-2026-12-11.md",
+    "receipt": "docs/evidence/sp-046/default-binding-2026-12-11/results.json",
+    "production": "PASS_DEFAULT_BINDING_ON_V8",
+    "androidSourceUnchanged": false,
+    "consumerAck": "PENDING_ON_DEFAULT_PROVIDER_REGISTRY_NULL_ALIGNMENT_AND_DTO_LIFECYCLE"
   },
   "historicalCandidate": {
     "ticket": "SP-046",
@@ -163,28 +162,20 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/production-v8-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/default-binding-2026-12-11/source-manifest.json",
   "currentProductionV8": {
-    "ticket": "SP-046",
-    "date": "2026-12-11",
+    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+    "evidence": "docs/evidence/sp-046/default-binding-2026-12-11/results.json",
+    "report": "docs/sp-046-default-binding-2026-12-11.md"
+  },
+  "previousProductionV8": {
     "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
-    "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
-    "sp045Merge": "4d195c07922073ea55d4f6d080983389716765e3",
-    "productionDatabaseVersion": 8,
-    "production8Registered": true,
-    "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA",
-    "newMetaRequests": 0,
-    "package": "com.socialpilot.app.sp046v8qa",
     "jvm": {
       "tests": 785,
       "suites": 55,
       "failures": 0,
       "errors": 0,
       "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
-    },
-    "lint": {
-      "errors": 0,
-      "warnings": 74
     },
     "devices": {
       "api23": {
@@ -198,16 +189,128 @@
         "status": "PASS"
       }
     },
-    "provider": "MO_PHONG and filtered API_THAT evidence offline replay; no real provider operation",
-    "migrations": "Fresh8 and each1–7→8 through production builder; v7 snapshot/attempt IDs preserved; injected7→8 DDL failure rolls back to7 and recovers",
-    "composition": "Shared AppDatabase/Snapshot store/planner guarded by identity and API_THAT namespace; durable mapper bound to collector planner",
-    "hooks": "Worker after-collection, post-metadata invalidation for configured source, and atomic projection/plan/Snapshot retirement",
-    "realEvidence": "FB andIG filtered four snapshots/attempts seeded into private schema7 QA DB, migrated8, production factory READY/cache/repository/typed DTO then reopen same projectionUUID; no collect/provider permitted",
-    "consumerLimit": "Provider must supply reviewed registry/alignment and dependencies. Default AppContainer without Provider deliberately remains DEPENDENCIES_UNAVAILABLE; no automatic dashboard binding/READY claim",
-    "fullUi": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
-    "humanConsumerAck": "PENDING_NEW_SOURCE_AND_BINDING",
+    "sourceManifest": "docs/evidence/sp-046/production-v8-2026-12-11/source-manifest.json",
+    "currentProductionV8": {
+      "ticket": "SP-046",
+      "date": "2026-12-11",
+      "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+      "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
+      "sp045Merge": "4d195c07922073ea55d4f6d080983389716765e3",
+      "productionDatabaseVersion": 8,
+      "production8Registered": true,
+      "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA",
+      "newMetaRequests": 0,
+      "package": "com.socialpilot.app.sp046v8qa",
+      "jvm": {
+        "tests": 785,
+        "suites": 55,
+        "failures": 0,
+        "errors": 0,
+        "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "devices": {
+        "api23": {
+          "suite": 75,
+          "restartPhases": 6,
+          "status": "PASS"
+        },
+        "api36": {
+          "suite": 75,
+          "restartPhases": 6,
+          "status": "PASS"
+        }
+      },
+      "provider": "MO_PHONG and filtered API_THAT evidence offline replay; no real provider operation",
+      "migrations": "Fresh8 and each1–7→8 through production builder; v7 snapshot/attempt IDs preserved; injected7→8 DDL failure rolls back to7 and recovers",
+      "composition": "Shared AppDatabase/Snapshot store/planner guarded by identity and API_THAT namespace; durable mapper bound to collector planner",
+      "hooks": "Worker after-collection, post-metadata invalidation for configured source, and atomic projection/plan/Snapshot retirement",
+      "realEvidence": "FB andIG filtered four snapshots/attempts seeded into private schema7 QA DB, migrated8, production factory READY/cache/repository/typed DTO then reopen same projectionUUID; no collect/provider permitted",
+      "consumerLimit": "Provider must supply reviewed registry/alignment and dependencies. Default AppContainer without Provider deliberately remains DEPENDENCIES_UNAVAILABLE; no automatic dashboard binding/READY claim",
+      "fullUi": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
+      "humanConsumerAck": "PENDING_NEW_SOURCE_AND_BINDING",
+      "ticketComplete": false,
+      "externalCommentsSent": 0,
+      "originalAppOrLiveCloneUsed": false
+    }
+  },
+  "defaultBinding": {
+    "ticket": "SP-046",
+    "assessmentDate": "2026-12-11",
+    "timezone": "Asia/Saigon",
+    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+    "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+    "databaseVersion": 8,
+    "defaultAppContainer": "READY_SHARED_PRODUCTION_RUNTIME_PORTS",
+    "registry": "LAZY_CANONICAL_FB_PAGE_IG_PROFESSIONAL_SCOPED_DISCOVERY_IO_ONLY",
+    "alignment": "UNVERIFIED_NULL_NO_INFERRED_PROOF",
+    "derivedDefinitions": "NOT_GUESSED_DEFAULT_PROVIDER_REJECTS_UNKNOWN_REFRESH",
+    "consumerContractRevision": "0.1.0_UNCHANGED",
+    "metaGet": 0,
+    "realNetworkCollection": "NOT_RUN",
+    "tests": {
+      "jvm": {
+        "tests": 788,
+        "suites": 55,
+        "failures": 0,
+        "errors": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "api23": {
+        "suite": 84,
+        "restartPhases": 6,
+        "status": "PASS"
+      },
+      "api36": {
+        "suite": 84,
+        "restartPhases": 6,
+        "status": "PASS"
+      }
+    },
+    "newBindingCases": 9,
+    "observerLifecycleJvmCases": 3,
+    "filteredEvidenceReplay": "FOUR_EXISTING_FOLLOWER_CAPTURES_SCHEMA7_TO8_DEFAULT_PROVIDER_FACTORY_REPOSITORY_DTO_REOPEN_NO_COLLECTION",
+    "originalAndLiveClone": "NOT_BOOTED_OR_WRITTEN",
+    "scope": "SYNTHETIC_OFFLINE_AND_EXISTING_FILTERED_EVIDENCE_REPLAY_ONLY",
+    "unrun": [
+      "Independent live provider alignment/period proof",
+      "Live permission/data failure and multi-day schedule",
+      "SP047 dashboard UI end-to-end"
+    ],
+    "remaining": [
+      "Consumer ACK on default registry, null alignment policy and typed DTO lifecycle",
+      "Two human approvals and exact final-head CI before normal merge/acceptance"
+    ],
     "ticketComplete": false,
-    "externalCommentsSent": 0,
-    "originalAppOrLiveCloneUsed": false
+    "logs": [
+      "build-sealed.txt",
+      "api23-suite.txt",
+      "api23-restart-queue.txt",
+      "api23-restart-resume.txt",
+      "api23-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-queue.txt",
+      "api23-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
+      "api23-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
+      "api23-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt",
+      "api36-suite.txt",
+      "api36-restart-queue.txt",
+      "api36-restart-resume.txt",
+      "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-queue.txt",
+      "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
+      "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
+      "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt"
+    ]
+  },
+  "previousReviewPreparation20261211": {
+    "report": "docs/sp-046-review-2026-12-11.md",
+    "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
+    "androidSourceUnchanged": true,
+    "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
+    "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
   }
 }

@@ -1,3 +1,5 @@
+> Bản ghi lịch sử của source 731c9a1 trước default Provider. Trạng thái binding hiện tại và kiểm chứng source mới: [Default binding](sp-046-default-binding-2026-12-11.md).
+
 # SP-046 — production v8 và hậu merge SP-045 · 11/12/2026
 
 Source **`731c9a1756733b0419fc88085a531f4a47716b3f`**, merge mainv7 **`6939a62afb22adf01c04f87620819b6afd7c9537`**. User đã ủy quyền production7→8 sau khi SP045 hậumerge đạt. **0 Meta GET mới**, không boot/ghi app gốc hoặc SP045_Live. [Results](evidence/sp-046/production-v8-2026-12-11/results.json) · [Source/APK/input hashes](evidence/sp-046/production-v8-2026-12-11/source-manifest.json).
