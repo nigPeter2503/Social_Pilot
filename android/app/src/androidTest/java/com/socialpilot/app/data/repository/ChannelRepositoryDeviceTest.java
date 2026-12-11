@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.core.util.Supplier;
@@ -26,8 +28,11 @@ import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.BriefEntity;
+import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.ChannelSecretCleanup;
 import com.socialpilot.app.data.local.DraftEntity;
+import com.socialpilot.app.data.local.EditorDao;
 import com.socialpilot.app.data.repository.ChannelRepository.ExpiredGrantException;
 import com.socialpilot.app.data.repository.ChannelRepository.DisconnectResult;
 import com.socialpilot.app.data.remote.instagram.ControlledInstagramGraph;
@@ -46,6 +51,7 @@ import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.SocialOperation;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -658,6 +664,23 @@ public class ChannelRepositoryDeviceTest {
         });
         ChannelRepository.Snapshot a = channels.save(instagram("ig-a", "instagram-fake"));
         ChannelRepository.Snapshot b = channels.save(page("fb-b", "facebook-fake"));
+        String briefId = "fixture-img-brief";
+        long briefUpdatedAt = 100;
+        String channelA = a.scope.channelId;
+        String channelB = b.scope.channelId;
+        database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal", "Audience",
+                "Tone", "vi", briefUpdatedAt, briefUpdatedAt), Collections.emptyList(), Arrays.asList(
+                new BriefTargetEntity(briefId, channelA, a.scope.platform),
+                new BriefTargetEntity(briefId, channelB, b.scope.platform)));
+        BitmapTemplateRenderer renderer = new BitmapTemplateRenderer();
+        ImageSpec siblingSpec = ImageSpec.defaults(ChannelPlatform.FACEBOOK);
+        String shared = images.save(renderer.render(siblingSpec, "Shared fixture", "")).ref;
+        EditorDao editor = database.editor();
+        editor.saveVersion(new ContentVersion("ig-current", briefId, channelA, null,
+                "Instagram", shared, 110), null, briefUpdatedAt);
+        editor.saveVersion(new ContentVersion("fb-current", briefId, channelB, null,
+                "Facebook", shared, 110), null, briefUpdatedAt);
+        editor.approve(briefId, channelB, "fb-current", 111);
         CountDownLatch readyToClaim = new CountDownLatch(1);
         CountDownLatch allowClaim = new CountDownLatch(1);
         AtomicReference<ImageService.Result> result = new AtomicReference<>();
@@ -681,7 +704,7 @@ public class ChannelRepositoryDeviceTest {
         };
         AtomicReference<Runnable> queued = new AtomicReference<>();
         ImageService service = new ImageService(task -> null, Collections.emptyMap(), provider -> false,
-                null, images, new BitmapTemplateRenderer(), revisions, queued::set, System::currentTimeMillis);
+                null, images, renderer, revisions, queued::set, System::currentTimeMillis);
         ChannelTarget target = new ChannelTarget(a.scope.channelId, ChannelPlatform.INSTAGRAM,
                 a.scope.connectionRevision);
         service.template(new ImageService.Request("fixture-img", target, "image",
@@ -693,14 +716,39 @@ public class ChannelRepositoryDeviceTest {
             assertTrue(readyToClaim.await(10, TimeUnit.SECONDS));
             String[] saved = files.list();
             assertNotNull(saved);
-            assertEquals(1, saved.length);
+            assertEquals(2, saved.length);
+            String late = saved[0].equals(shared) ? saved[1] : saved[0];
+            assertNotNull(images.file(late));
+            assertEquals(1, editor.history(briefId, channelA).size());
+            assertEquals(1, editor.history(briefId, channelB).size());
             assertEquals(DisconnectResult.CLEANUP_PENDING, channels.disconnect(a.scope));
             assertNotNull(channels.credential(b.scope));
             allowClaim.countDown();
             task.get(10, TimeUnit.SECONDS);
             assertEquals(ImageService.Result.Status.STALE, result.get().status);
             assertNull(result.get().asset);
-            assertNull(images.file(saved[0]));
+            assertNull(images.file(late));
+            assertArrayEquals(new String[] {shared}, files.list());
+            assertThrows(IllegalStateException.class, () -> editor.saveGeneratedVersion(
+                    new ContentVersion("ig-late", briefId, channelA, "ig-current", "Late",
+                            shared, 120), "ig-current", briefUpdatedAt, a.scope.connectionRevision));
+            assertNull(editor.version("ig-late"));
+            assertEquals(1, editor.history(briefId, channelA).size());
+            assertEquals(1, editor.history(briefId, channelB).size());
+            assertEquals(shared, editor.version("ig-current").imageReference);
+            assertEquals(shared, editor.version("fb-current").imageReference);
+            assertEquals("fb-current", editor.requireEnqueueable(briefId, channelB, "fb-current").versionId);
+
+            File siblingFile = images.file(shared);
+            assertNotNull(siblingFile);
+            Bitmap sibling = BitmapFactory.decodeFile(siblingFile.getAbsolutePath());
+            assertNotNull(sibling);
+            try {
+                assertEquals(siblingSpec.widthPx, sibling.getWidth());
+                assertEquals(siblingSpec.heightPx, sibling.getHeight());
+            } finally {
+                sibling.recycle();
+            }
         } finally {
             allowClaim.countDown();
             worker.join(10000);
