@@ -228,4 +228,14 @@ public final class AnalyticsProjectorTest {
         assertEquals(CalculationReason.MISSING_BASELINE, excluded.reason());
         assertTrue(excluded.missingDetails().contains(new MissingDetail(SHARE.id(), MissingReason.NOT_SYNCED)));
     }
+    @Test public void ownedPostWithoutRawCollectionsCannotPublishVerifiedQueryCountsAsMetrics() {
+        DashboardData d = project(query(ENGAGEMENT.id(), "local:00A"), one(List.of()));
+        assertTrue(d.topPosts().isEmpty());
+        ExcludedPost excluded = d.topPostExclusions().get(0);
+        assertEquals(CalculationReason.MISSING_BASELINE, excluded.reason());
+        for (Definition component : List.of(REACTION, COMMENT, SHARE))
+            assertTrue(excluded.missingDetails().contains(new MissingDetail(component.id(), MissingReason.NOT_SYNCED)));
+        assertTrue(d.weeklyEngagement().get(0).metric().sourceSnapshotIds().isEmpty());
+        assertNull(d.weeklyEngagement().get(0).metric().value());
+    }
 }
