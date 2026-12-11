@@ -71,7 +71,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.Supplier;
 import okhttp3.Protocol;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
@@ -146,9 +145,9 @@ public final class MainActivityConnectionDeviceTest {
             app.unregisterActivityLifecycleCallbacks(installModel);
             worker.shutdownNow();
             database.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
-            app.deleteSharedPreferences(prefix + "oauth_secure_v1");
-            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -210,9 +209,9 @@ public final class MainActivityConnectionDeviceTest {
             app.unregisterActivityLifecycleCallbacks(installModel);
             worker.shutdownNow();
             database.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
-            app.deleteSharedPreferences(prefix + "oauth_secure_v1");
-            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -311,8 +310,8 @@ public final class MainActivityConnectionDeviceTest {
             app.unregisterActivityLifecycleCallbacks(callbacks);
             worker.shutdownNow();
             db.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
-            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -343,7 +342,7 @@ public final class MainActivityConnectionDeviceTest {
                     .code(403).message("Fixture")
                     .body(ResponseBody.create("{\"error\":{\"code\":200}}", null)).build();
         });
-        Supplier<MainViewModel> createModel = () -> new MainViewModel(app,
+        ModelFactory createModel = () -> new MainViewModel(app,
                 new DraftRepository(database.drafts(), worker),
                 new BriefRepository(database.briefs(), worker),
                 new FacebookOAuthCoordinator(store, worker, "https://127.0.0.1/"),
@@ -368,7 +367,7 @@ public final class MainActivityConnectionDeviceTest {
             locales.setApplicationLocales(original);
             worker.shutdownNow();
             database.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -405,14 +404,18 @@ public final class MainActivityConnectionDeviceTest {
         assertEquals(language, app.getResources().getConfiguration().getLocales().get(0).getLanguage());
     }
 
-    private static Application.ActivityLifecycleCallbacks installMainViewModel(Supplier<MainViewModel> createModel) {
+    private interface ModelFactory {
+        MainViewModel create();
+    }
+
+    private static Application.ActivityLifecycleCallbacks installMainViewModel(ModelFactory createModel) {
         return new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityPreCreated(@NonNull Activity activity, Bundle state) {
                 if (!(activity instanceof MainActivity)) return;
                 MainActivity mainActivity = (MainActivity) activity;
                 new ViewModelProvider(mainActivity.getViewModelStore(), new ViewModelProvider.Factory() {
                     @NonNull @Override public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
-                        return modelClass.cast(createModel.get());
+                        return modelClass.cast(createModel.create());
                     }
                 }).get(MainViewModel.class);
             }

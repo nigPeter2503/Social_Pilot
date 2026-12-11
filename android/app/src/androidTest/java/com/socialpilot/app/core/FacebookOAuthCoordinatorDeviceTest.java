@@ -93,8 +93,8 @@ public class FacebookOAuthCoordinatorDeviceTest {
         } finally {
             io.shutdownNow();
             database.close();
-            target.deleteSharedPreferences(prefix + "oauth_secure_v1");
-            target.deleteSharedPreferences(prefix + "secrets_social_v1");
+            target.getSharedPreferences(prefix + "oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            target.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 }
