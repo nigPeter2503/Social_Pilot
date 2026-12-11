@@ -70,6 +70,8 @@ public final class MainActivity extends AppCompatActivity {
     private static final String RETURN_TO_WELCOME = "return_to_welcome";
     private static final String INSTAGRAM_PUBLISH_CHANNEL = "instagram_publish_channel";
     private static final String INSTAGRAM_PUBLISH_REVISION = "instagram_publish_revision";
+    private static final String INSTAGRAM_PUBLISH_BRIEF = "instagram_publish_brief";
+    private static final String INSTAGRAM_PUBLISH_VERSION = "instagram_publish_version";
     private static final String INSTAGRAM_PUBLISH_CAPTION = "instagram_publish_caption";
 
     enum Panel {
@@ -88,6 +90,8 @@ public final class MainActivity extends AppCompatActivity {
     private boolean returnToBrief;
     private String instagramPublishChannel;
     private long instagramPublishRevision;
+    private String instagramPublishBrief;
+    private String instagramPublishVersion;
     private OnBackPressedCallback workspaceBack;
     private final Map<String, LinearLayout> draftCards = new HashMap<>();
     private boolean observingNetwork;
@@ -121,10 +125,13 @@ public final class MainActivity extends AppCompatActivity {
         return new Intent(context, MainActivity.class).putExtra(OPEN_PANEL, panel.name());
     }
 
-    static Intent instagramPublishIntent(Context context, String channelId, long revision, String caption) {
+    static Intent instagramPublishIntent(Context context, String channelId, long revision,
+            String briefId, String versionId, String caption) {
         return workspaceIntent(context, Panel.SETTINGS)
                 .putExtra(INSTAGRAM_PUBLISH_CHANNEL, channelId)
                 .putExtra(INSTAGRAM_PUBLISH_REVISION, revision)
+                .putExtra(INSTAGRAM_PUBLISH_BRIEF, briefId)
+                .putExtra(INSTAGRAM_PUBLISH_VERSION, versionId)
                 .putExtra(INSTAGRAM_PUBLISH_CAPTION, caption);
     }
 
@@ -147,6 +154,12 @@ public final class MainActivity extends AppCompatActivity {
         instagramPublishRevision = savedInstanceState == null
                 ? getIntent().getLongExtra(INSTAGRAM_PUBLISH_REVISION, 0)
                 : savedInstanceState.getLong(INSTAGRAM_PUBLISH_REVISION);
+        instagramPublishBrief = savedInstanceState == null
+                ? getIntent().getStringExtra(INSTAGRAM_PUBLISH_BRIEF)
+                : savedInstanceState.getString(INSTAGRAM_PUBLISH_BRIEF);
+        instagramPublishVersion = savedInstanceState == null
+                ? getIntent().getStringExtra(INSTAGRAM_PUBLISH_VERSION)
+                : savedInstanceState.getString(INSTAGRAM_PUBLISH_VERSION);
         setupWorkspace(savedInstanceState);
         setupHomeMarks();
         setBriefLanguageExpanded(savedInstanceState != null && savedInstanceState.getBoolean("languageExpanded"));
@@ -729,6 +742,8 @@ public final class MainActivity extends AppCompatActivity {
         outState.putBoolean(RETURN_TO_WELCOME, returnToWelcome);
         outState.putString(INSTAGRAM_PUBLISH_CHANNEL, instagramPublishChannel);
         outState.putLong(INSTAGRAM_PUBLISH_REVISION, instagramPublishRevision);
+        outState.putString(INSTAGRAM_PUBLISH_BRIEF, instagramPublishBrief);
+        outState.putString(INSTAGRAM_PUBLISH_VERSION, instagramPublishVersion);
         outState.putBoolean(BRIEF_CONNECTION, returnToBrief);
         outState.putBoolean("languageExpanded", binding.briefLanguageFields.getVisibility() == View.VISIBLE);
         outState.putString("choosingBriefId", choosingBriefId);
@@ -1221,7 +1236,7 @@ public final class MainActivity extends AppCompatActivity {
             try {
                 model.approveInstagram(String.valueOf(binding.instagramCaption.getText()),
                         String.valueOf(binding.instagramImageUrl.getText()), instagramPublishChannel,
-                        instagramPublishRevision);
+                        instagramPublishRevision, instagramPublishBrief, instagramPublishVersion);
             } catch (IllegalArgumentException | IllegalStateException failure) {
                 binding.instagramPublishStatus.setText(R.string.instagram_invalid_preview);
             }
@@ -1246,6 +1261,7 @@ public final class MainActivity extends AppCompatActivity {
             }
         });
         model.instagramApproved().observe(this, approved -> renderInstagramControls());
+        model.instagramApprovalError().observe(this, error -> renderInstagramControls());
         model.instagramBusy().observe(this, busy -> renderInstagramControls());
         model.instagramResult().observe(this, result -> renderInstagramControls());
         renderInstagramControls();
@@ -1271,7 +1287,8 @@ public final class MainActivity extends AppCompatActivity {
         binding.connectFacebookButton.setEnabled(!disconnecting && !oauthBusy && !busy && !checkingPage);
         binding.connectInstagramButton.setEnabled(!disconnecting && !oauthBusy && !busy && !checkingPage);
         binding.instagramImageUrl.setEnabled(canUsePublishForm && !busy && !oauthBusy);
-        binding.instagramCaption.setEnabled(canUsePublishForm && !busy && !oauthBusy);
+        binding.instagramCaption.setEnabled(instagramPublishChannel == null
+                && canUsePublishForm && !busy && !oauthBusy);
         binding.instagramApprove.setEnabled(canUsePublishForm && !busy && !oauthBusy);
         binding.instagramPublish.setEnabled(canUsePublishForm && approved && !busy && !oauthBusy && !disconnecting);
         binding.instagramReconcile.setEnabled(canUsePublishForm && !busy && !oauthBusy && !disconnecting);
@@ -1302,7 +1319,9 @@ public final class MainActivity extends AppCompatActivity {
                 && instagramAccount != null && selectable(instagramAccount));
         if (!matchesTarget) binding.instagramPublishStatus.setText(R.string.instagram_publish_target_required);
         else if (busy) binding.instagramPublishStatus.setText(R.string.instagram_working);
-        else if (selected != null && !connected) binding.instagramPublishStatus.setText(R.string.instagram_reconnect);
+        else if (model.instagramApprovalError().getValue() != null) {
+            binding.instagramPublishStatus.setText(model.instagramApprovalError().getValue());
+        } else if (selected != null && !connected) binding.instagramPublishStatus.setText(R.string.instagram_reconnect);
         else if (result != null && (result.status == InstagramPublishRepository.Status.PERMISSION_REQUIRED
                 || result.status == InstagramPublishRepository.Status.PERMISSION_CHECK_REQUIRED)) {
             binding.instagramPublishStatus.setText(instagramStatusText(result.status));
@@ -1316,6 +1335,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private int instagramStatusText(InstagramPublishRepository.Status status) {
         switch (status) {
+            case STALE_EDITOR_VERSION: return R.string.instagram_editor_version_stale;
             case READY: return R.string.instagram_connection_verified;
             case CHECK_REQUIRED: return R.string.instagram_check_required;
             case PUBLISHED_ID_UNKNOWN: return R.string.instagram_published_id_unknown;

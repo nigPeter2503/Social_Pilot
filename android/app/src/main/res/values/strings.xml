@@ -132,6 +132,7 @@
   <string name="instagram_reconcile">Kiểm tra kết nối và đối soát</string>
   <string name="instagram_open">Mở bài gốc</string>
   <string name="instagram_publish_hint">Dùng tài khoản và nội dung thử dành riêng cho dự án.</string>
+  <string name="instagram_editor_version_stale">Phiên bản nguồn đã bị thay thế hoặc mất duyệt. Hãy quay lại trình chỉnh sửa và mở lại biểu mẫu đăng.</string>
   <string name="instagram_invalid_preview">Nhập URL ảnh HTTPS hợp lệ và caption từ 1 đến 2.200 ký tự.</string>
   <string name="instagram_working">Đang kiểm tra Instagram…</string>
   <string name="instagram_approved">Đã duyệt nội dung hiện tại. Chỉnh sửa sẽ hủy duyệt.</string>

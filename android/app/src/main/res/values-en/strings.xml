@@ -133,6 +133,7 @@
   <string name="instagram_reconcile">Check connection and post status</string>
   <string name="instagram_open">Open original post</string>
   <string name="instagram_publish_hint">Use a test account and test content reserved for the project.</string>
+  <string name="instagram_editor_version_stale">The source version was replaced or is no longer approved. Return to the editor and reopen the publish form.</string>
   <string name="instagram_invalid_preview">Enter a valid HTTPS image URL and a caption of 1 to 2,200 characters.</string>
   <string name="instagram_working">Checking Instagram…</string>
   <string name="instagram_approved">Current content approved. Editing it clears the approval.</string>

@@ -615,7 +615,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         if (!binding.publishVersion.isEnabled() || current == null || target == null) return;
         if ("INSTAGRAM".equals(target.platform)) {
             long revision = displayedAccount == null ? 0 : displayedAccount.scope.connectionRevision;
-            instagramForm.launch(MainActivity.instagramPublishIntent(this, channelId, revision, current.text));
+            instagramForm.launch(MainActivity.instagramPublishIntent(this, channelId, revision,
+                    briefId, current.versionId, current.text));
             return;
         }
         if (displayedAccount == null) {
