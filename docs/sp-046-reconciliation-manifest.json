@@ -186,10 +186,19 @@
     "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
     "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
   },
-  "sourceManifest": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/shares-offline-2026-12-11/source-manifest.json",
   "live10ProxyResume20261211": {
     "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
     "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED"
+  },
+  "sharesOffline20261211": {
+    "sourceCommit": "3217ed225356b55d0110b8cd2e55de3e23e2c845",
+    "report": "docs/sp-046-shares-investigation-2026-12-11.md",
+    "results": "docs/evidence/sp-046/shares-offline-2026-12-11/results.json",
+    "proposal": "docs/contracts/sp046-share-followup-proposal.json",
+    "newMetaGet": 0,
+    "providerCause": "UNRESOLVED",
+    "candidateHarnessInstalled": false
   }
 }
