@@ -33,6 +33,8 @@ import android.view.View;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
@@ -439,14 +441,14 @@ public final class MainActivityConnectionDeviceTest {
         LocaleManager locales = app.getSystemService(LocaleManager.class);
         LocaleList original = locales.getApplicationLocales();
         try {
-            setTestLocale(app, locales, "vi");
+            setLocaleFromActivity("vi");
             assertInstagramState("Chưa kết nối Instagram.", false);
             Snapshot expired = container.channels.importLegacy(connection("expired", "2020-01-01T00:00:00Z"));
             assertInstagramState("Cần kết nối lại Instagram fixture.", true);
 
             Snapshot revoked = container.channels.save(connection("revoked", null));
             assertTrue(container.channels.requireReconnect(revoked.scope));
-            setTestLocale(app, locales, "en");
+            setLocaleFromActivity("en");
             assertInstagramState("Reconnect Instagram account fixture.", true);
         } finally {
             Snapshot selected = container.channels.selected(Platform.INSTAGRAM);
@@ -457,6 +459,21 @@ public final class MainActivityConnectionDeviceTest {
                 container.channels.restore();
             }
             locales.setApplicationLocales(original);
+        }
+    }
+
+    private static void setLocaleFromActivity(String language) throws InterruptedException {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(language)));
+            AtomicReference<String> observed = new AtomicReference<>();
+            for (int attempt = 0; attempt < 60; attempt++) {
+                scenario.onActivity(activity -> observed.set(
+                        activity.getResources().getConfiguration().getLocales().get(0).getLanguage()));
+                if (language.equals(observed.get())) return;
+                Thread.sleep(50);
+            }
+            assertEquals(language, observed.get());
         }
     }
 

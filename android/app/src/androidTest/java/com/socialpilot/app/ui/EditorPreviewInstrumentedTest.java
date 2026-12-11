@@ -284,7 +284,7 @@ public final class EditorPreviewInstrumentedTest {
                     .setText("Unsaved edit"));
             for (int i = 0; i < 4; i++) blockers.add(app.container().io.submit(() -> {
                 started.countDown();
-                try { release.await(); }
+                try { release.await(10, TimeUnit.SECONDS); }
                 catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
             }));
             assertTrue(started.await(5, TimeUnit.SECONDS));
@@ -384,7 +384,7 @@ public final class EditorPreviewInstrumentedTest {
             activity.onActivity(screen -> ((EditText) screen.findViewById(R.id.editorText)).setText(""));
             for (int i = 0; i < 4; i++) blockers.add(app.container().io.submit(() -> {
                 started.countDown();
-                try { release.await(); }
+                try { release.await(10, TimeUnit.SECONDS); }
                 catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
             }));
             assertTrue(started.await(5, TimeUnit.SECONDS));
@@ -465,7 +465,7 @@ public final class EditorPreviewInstrumentedTest {
             for (int i = 0; i < 4; i++) {
                 blockers.add(app.container().io.submit(() -> {
                     started.countDown();
-                    try { release.await(); }
+                    try { release.await(30, TimeUnit.SECONDS); }
                     catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
                 }));
             }
