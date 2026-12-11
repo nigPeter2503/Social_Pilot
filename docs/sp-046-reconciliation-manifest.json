@@ -2,8 +2,8 @@
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
   "verifiedRemoteMain": "6939a62afb22adf01c04f87620819b6afd7c9537",
-  "live": "NOT_RUN",
-  "metaRequests": 0,
+  "live": "OWNER_IMPORT_AND_REACTION_COMMENT_VERIFY_PASS_SHARE_VERIFY_STOPPED_NO_T1_T2",
+  "metaRequests": 4,
   "externalWrites": 0,
   "ticket": "SP-046",
   "status": "PASS_OFFLINE_DEFAULT_PRODUCTION_BINDING",
@@ -21,8 +21,12 @@
   "actual": null,
   "coverage": null,
   "excludedSamples": [],
-  "reason": "Explicit local formula proposals and null/blocked behavior verified offline; no new Meta GET. Numeric real engagement/rate still requires compatible component inputs, verified denominator and independent alignment.",
+  "reason": "Offline formula/null policy and historical follower replay remain verified. Current clone used four approved owner/verify GETs; share provider omitted, so no raw T1/T2. Numeric real engagement/rate still needs compatible components, verified denominator and independent alignment.",
   "blockers": [
+    {
+      "owner": "Nghị",
+      "required": "Share verification returned PARTIAL/PROVIDER_OMITTED; no AVAILABLE or raw T1/T2. VS already consumed its single GET; no retry using six unused collection phases."
+    },
     {
       "required": "Consumer ACK on formula/filter selection, null policy and DTO lifecycle"
     },
@@ -49,7 +53,7 @@
   "followerInputEvidencePR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
   "productionProjectionReconciliation": "PASS_LOCAL_FORMULA_BINDING_AND_EXISTING_FOLLOWER_REPLAY_NUMERIC_REAL_E_ER_NOT_RUN",
   "candidateP2Evidence": "docs/evidence/sp-046/p2-2026-12-08/results.json",
-  "note": "Original installation unchanged; continuous SP045_Live remains v7. Current owner-import continuation stopped before Meta at failed open proxy probe; original six metric snapshots/attempts preserved. Production v8 QA is separate.",
+  "note": "Continuous live clone v7 retained authorized new owner root and two target-specific metric journal entries; old six snapshots/attempts exact. No raw collection; VS provider omitted. Separate production v8 QA unchanged.",
   "publicationAssessmentDate": "2026-12-11",
   "scope": "PRODUCTION_V8_PROJECTION_RECONCILIATION_ONLY; separate SP045 follower input evidence below",
   "followerInputMetaRequests": 7,
@@ -61,7 +65,7 @@
     "reconciliation": "https://github.com/nigPeter2503/Social_Pilot/blob/feat/sp-045-production-snapshots/docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json"
   },
   "offlineCalculatorReplay": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
-  "newMetaRequests20261211": 0,
+  "newMetaRequests20261211": 4,
   "reviewAssessmentDate": "2026-12-11",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
@@ -166,18 +170,26 @@
   },
   "activeMetaBudget": {
     "approved": 10,
-    "used": 0,
-    "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT",
-    "phaseLedger": "docs/evidence/sp-046/live10-owner-2026-12-11/phase-ledger.json",
+    "used": 4,
+    "unusedCeiling": 6,
+    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
+    "phaseLedger": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/phase-ledger.json",
     "automaticResume": false,
-    "approvalReceipt": "docs/evidence/sp-046/live10-owner-2026-12-11/approval-continuation.json",
+    "approvalReceipt": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/approval-continuation.json",
     "ownerImportAuthorized": true,
-    "budgetReset": false
+    "budgetReset": false,
+    "retryAllowed": false,
+    "blockedBy": "VS_PROVIDER_OMITTED_NO_AVAILABLE"
   },
   "live10Owner20261211": {
     "report": "docs/sp-046-live10-owner-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
     "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
   },
-  "sourceManifest": "docs/evidence/sp-046/live10-owner-2026-12-11/source-manifest.json"
+  "sourceManifest": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/source-manifest.json",
+  "live10ProxyResume20261211": {
+    "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
+    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED"
+  }
 }

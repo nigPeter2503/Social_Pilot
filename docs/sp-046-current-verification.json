@@ -163,7 +163,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/live10-owner-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -636,13 +636,16 @@
   },
   "activeMetaBudget": {
     "approved": 10,
-    "used": 0,
-    "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT",
-    "phaseLedger": "docs/evidence/sp-046/live10-owner-2026-12-11/phase-ledger.json",
+    "used": 4,
+    "unusedCeiling": 6,
+    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
+    "phaseLedger": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/phase-ledger.json",
     "automaticResume": false,
-    "approvalReceipt": "docs/evidence/sp-046/live10-owner-2026-12-11/approval-continuation.json",
+    "approvalReceipt": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/approval-continuation.json",
     "ownerImportAuthorized": true,
-    "budgetReset": false
+    "budgetReset": false,
+    "retryAllowed": false,
+    "blockedBy": "VS_PROVIDER_OMITTED_NO_AVAILABLE"
   },
   "live1020261211": {
     "report": "docs/sp-046-live10-2026-12-11.md",
@@ -653,5 +656,10 @@
     "report": "docs/sp-046-live10-owner-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
     "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
+  },
+  "live10ProxyResume20261211": {
+    "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
+    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED"
   }
 }
