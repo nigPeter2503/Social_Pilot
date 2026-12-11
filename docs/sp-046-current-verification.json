@@ -3,18 +3,17 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "sourceCommit": "ebe16a013b9aa88c6237d5a7af9bb46420a50593",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 798,
-    "suites": 56,
+    "tests": 800,
+    "suites": 57,
     "failures": 0,
-    "errors": 0,
-    "provenance": "EXECUTED_IN_FINAL_VERIFIED_BUILD"
+    "errors": 0
   },
   "lint": {
     "errors": 0,
@@ -31,7 +30,8 @@
       "suite": 88,
       "restartPhases": 6,
       "status": "PASS"
-    }
+    },
+    "provenance": "HISTORICAL_API23_API36_SOURCE_458AC44_NOT_RERUN_THIS_SESSION"
   },
   "findings": {
     "missingDurablePlan": "FIXED_CANDIDATE_RED_TO_GREEN",
@@ -163,7 +163,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/engagement-offline-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/live10-2026-12-11/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -629,5 +629,22 @@
     "proposal": "docs/contracts/sp046-meta-get-proposal.json",
     "newMetaGet": 0,
     "androidSourceChanged": false
+  },
+  "previousFormulaVerification": {
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+    "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json"
+  },
+  "activeMetaBudget": {
+    "approved": 10,
+    "used": 0,
+    "status": "STOPPED_PREFLIGHT_TARGET_MISSING",
+    "phaseLedger": "docs/evidence/sp-046/live10-2026-12-11/phase-ledger.json",
+    "automaticResume": false,
+    "approvalReceipt": "docs/evidence/sp-046/live10-2026-12-11/authorization.json"
+  },
+  "live1020261211": {
+    "report": "docs/sp-046-live10-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-2026-12-11/results.json",
+    "status": "STOPPED_PREFLIGHT_TARGET_MISSING"
   }
 }

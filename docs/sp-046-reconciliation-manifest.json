@@ -158,5 +158,18 @@
     "proposal": "docs/contracts/sp046-meta-get-proposal.json",
     "newMetaGet": 0,
     "androidSourceChanged": false
+  },
+  "live1020261211": {
+    "report": "docs/sp-046-live10-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-2026-12-11/results.json",
+    "status": "STOPPED_PREFLIGHT_TARGET_MISSING"
+  },
+  "activeMetaBudget": {
+    "approved": 10,
+    "used": 0,
+    "status": "STOPPED_PREFLIGHT_TARGET_MISSING",
+    "phaseLedger": "docs/evidence/sp-046/live10-2026-12-11/phase-ledger.json",
+    "automaticResume": false,
+    "approvalReceipt": "docs/evidence/sp-046/live10-2026-12-11/authorization.json"
   }
 }

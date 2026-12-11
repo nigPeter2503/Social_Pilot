@@ -1,3 +1,5 @@
+> Cập nhật sau duyệt10GET: phiên thực thi dừng ởpreflight do thiếu exact local post, used0/10. [Kết quả và gate hiện tại](sp-046-live10-2026-12-11.md). Các trạng thái proposal/approved0 bên dưới và trong fileđềxuất là capture trướcủyquyền; xem authorization của phiên mới.
+
 # SP-046 — phần Nghị đã làm và ngân sách GET đề nghị · 11/12/2026
 
 **Chưa gọi Meta GET mới; đề xuất này chưa được duyệt.** Source Android giữ `458ac4477fe74f64993f90589f0427e6452bbc71`, publication trước lượt này `a167f7ae1c385d06a753d30efd2278636bb2f9c2`. Các thay đổi lượt này là kiểm toán offline, công cụ kiểm đề xuất/ledger và tài liệu; không đổi Android/contract/schema/grant. [Đề xuất máy đọc được](contracts/sp046-meta-get-proposal.json) · [Audit](evidence/sp-046/readiness-2026-12-11/offline-audit.json) · [Kết quả](evidence/sp-046/readiness-2026-12-11/results.json).
