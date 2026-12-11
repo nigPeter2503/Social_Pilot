@@ -1,10 +1,31 @@
 package com.socialpilot.app.core;
 
 import java.util.*;
+import com.google.gson.JsonParser;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class Sp046FacebookPlanTest {
+    private boolean owner(int status, String json) {
+        return Sp046FacebookPlan.exactOwner(status, JsonParser.parseString(json).getAsJsonObject(), "1427548503779474");
+    }
+    @Test public void exactProviderOwnerCanAdmitOnlyThePinnedPost() {
+        assertTrue(owner(200, "{\"id\":\"1427548503779474_122109617565532657\",\"from\":{\"id\":\"1427548503779474\"}}"));
+        assertFalse(owner(200, "{\"id\":\"1427548503779474_122117042619532657\",\"from\":{\"id\":\"1427548503779474\"}}"));
+    }
+    @Test public void missingOrWrongOwnerNeverAuthorizesImport() {
+        assertFalse(owner(200, "{\"id\":\"1427548503779474_122109617565532657\"}"));
+        assertFalse(owner(200, "{\"id\":\"1427548503779474_122109617565532657\",\"from\":{\"id\":\"other-owner\"}}"));
+    }
+    @Test public void numericOrMalformedIdentityIsNotAnOwnerAttestation() {
+        assertFalse(owner(200, "{\"id\":\"1427548503779474_122109617565532657\",\"from\":{\"id\":1427548503779474}}"));
+        assertFalse(owner(200, "{\"id\":\"1427548503779474_122109617565532657\",\"from\":[]}"));
+    }
+    @Test public void errorOrNonSuccessResponseNeverAuthorizesImport() {
+        String exact = "{\"id\":\"1427548503779474_122109617565532657\",\"from\":{\"id\":\"1427548503779474\"}}";
+        assertFalse(owner(403, exact));
+        assertFalse(owner(200, "{\"id\":\"1427548503779474_122109617565532657\",\"from\":{\"id\":\"1427548503779474\"},\"error\":{\"code\":200}}"));
+    }
     @Test public void exactOrderHasOneOwnerAndThreeRequestsPerMetric() {
         assertEquals(List.of("O1","VR","VC","VS","T1R","T1C","T1S","T2R","T2C","T2S"), Sp046FacebookPlan.PHASES);
         Map<String,Integer> counts = new HashMap<>();

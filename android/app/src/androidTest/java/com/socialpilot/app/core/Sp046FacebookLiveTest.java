@@ -39,10 +39,12 @@ public final class Sp046FacebookLiveTest {
         assertEquals("com.socialpilot.app.manualqa", context.getPackageName());
         assertEquals(MetricLiveRunner.IsolatedApplication.class, context.getApplicationContext().getClass());
         String phase = args.getString("sp046Phase", "PREFLIGHT");
+        boolean ownerImportAuthorized = "true".equals(args.getString("sp046OwnerImport"));
         JsonObject report = new JsonObject(); report.addProperty("phase", phase);
         report.addProperty("pid", android.os.Process.myPid()); report.addProperty("at", System.currentTimeMillis());
         report.addProperty("channelId", CHANNEL); report.addProperty("providerAccountId", ACCOUNT);
         report.addProperty("postId", POST); report.addProperty("revision", 1);
+        report.addProperty("ownerImportAuthorized", ownerImportAuthorized);
         report.addProperty("startup", "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER");
         JsonObject before = MetricInventory.read(context); report.add("inventoryBefore", before);
         assertEquals("Do not silently migrate the live clone", 7, before.get("appDatabaseVersion").getAsInt());
@@ -85,11 +87,15 @@ public final class Sp046FacebookLiveTest {
                 }
                 report.add("roomHistory", history); report.addProperty("sentRequests", 0);
                 report.addProperty("admittedOperations", 0); report.addProperty("networkAttempts", 0);
-                report.addProperty("status", owned.status == PublishedPostRepository.Status.FOUND ? "LOCAL_PREFLIGHT_READY" : "OWNED_TARGET_MISMATCH_STOP");
+                report.addProperty("status", owned.status == PublishedPostRepository.Status.FOUND ? "LOCAL_PREFLIGHT_READY"
+                        : ownerImportAuthorized && owned.status == PublishedPostRepository.Status.MISSING
+                        ? "OWNER_IMPORT_PREFLIGHT_READY" : "OWNED_TARGET_MISMATCH_STOP");
                 save(context, report); return;
             }
-            assertEquals("Owned target mismatch: stop before GET", PublishedPostRepository.Status.FOUND, owned.status);
             int index = PHASES.indexOf(phase); assertTrue("Unknown approved phase", index >= 0);
+            assertTrue("Only the separately authorized owner phase can precede local root creation",
+                    owned.status == PublishedPostRepository.Status.FOUND || index == 0 && ownerImportAuthorized
+                            && owned.status == PublishedPostRepository.Status.MISSING);
             assertEquals("Exactly one approved request per phase", "1", args.getString("metricRequestBudget"));
             assertFalse("No retry or redelivery of a wire phase", prefs.getBoolean("used-" + phase, false));
             if (index > 0) assertTrue("Previous phase did not pass", prefs.getBoolean("ok-" + PHASES.get(index - 1), false));
@@ -103,6 +109,8 @@ public final class Sp046FacebookLiveTest {
             var current = channels.find(CHANNEL); assertTrue(pinned.sameGrant(current)); assertEquals(GRANT, current.verificationIdentity());
             boolean success;
             if (index == 0) {
+                var historyBeforeOwner = snapshots.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE);
+                String journalBeforeOwner = channels.postMetricEvidence(CHANNEL);
                 var credential = channels.credential(pinned.scope); assertNotNull(credential);
                 assertTrue(channels.isCurrentGrant(credential));
                 Request wire = new Request.Builder().url(url).get().header("Authorization", "Bearer " + credential.accessToken).build();
@@ -113,11 +121,36 @@ public final class Sp046FacebookLiveTest {
                         JsonObject error = body.getAsJsonObject("error");
                         if (error.has("code")) report.add("providerCode", error.get("code"));
                         success = false;
-                    } else success = response.code() == 200 && body.has("id") && POST.equals(body.get("id").getAsString())
-                            && body.has("from") && ACCOUNT.equals(body.getAsJsonObject("from").get("id").getAsString());
+                    } else success = Sp046FacebookPlan.exactOwner(response.code(), body, ACCOUNT);
                     assertTrue(channels.isCurrentGrant(credential));
                     report.addProperty("status", success ? "EXACT_POST_OWNER_READBACK" : "OWNER_RESPONSE_REJECTED_STOP");
                 }
+                if (success && owned.status == PublishedPostRepository.Status.MISSING) {
+                    assertTrue(ownerImportAuthorized);
+                    long ownerReceivedAt = System.currentTimeMillis();
+                    var imported = channels.writeIfCurrentGrant(pinned, () -> {
+                        var latest = posts.lookupByExternalId(PublishedPostScope.from(pinned.info), POST);
+                        assertEquals("Concurrent root change: stop", PublishedPostRepository.Status.MISSING, latest.status);
+                        return posts.revalidateOwnership(new PublishedPostInput.Ownership(PublishedPostScope.from(pinned.info),
+                                POST, "sp046-fb-owner-readback-O1"), ownerReceivedAt);
+                    });
+                    assertNotNull("Grant changed during owner read", imported);
+                    assertEquals(PublishedPostRepository.Status.COMMITTED, imported.status);
+                    assertEquals(1, imported.entries.size());
+                    assertEquals(PublishedPostRepository.Action.INSERTED, imported.entries.get(0).action);
+                    var local = posts.lookupByExternalId(PublishedPostScope.from(pinned.info), POST);
+                    assertEquals(PublishedPostRepository.Status.FOUND, local.status);
+                    assertEquals(imported.entries.get(0).post.id, local.post.id);
+                    report.addProperty("localPostId", local.post.id); report.addProperty("rootImported", true);
+                    report.addProperty("ownedTargetStatusAfter", local.status.name());
+                    report.addProperty("ownerReadbackReceivedAt", ownerReceivedAt);
+                    report.addProperty("ownershipEvidenceRef", local.post.ownershipEvidenceRef);
+                    report.addProperty("status", "EXACT_OWNER_ROOT_IMPORTED_NO_METRIC_GRANT");
+                }
+                assertEquals("Owner must not change the metric journal", journalBeforeOwner, channels.postMetricEvidence(CHANNEL));
+                assertEquals("Owner must not create a metric sample/attempt", json.toJson(historyBeforeOwner),
+                        json.toJson(snapshots.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE)));
+                report.addProperty("measurementCreated", false);
             } else {
                 PostRequest.Query query = Sp046FacebookPlan.query(phase);
                 String group = index < 4 ? phase : phase.substring(0, 2);
