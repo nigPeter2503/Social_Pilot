@@ -32,3 +32,5 @@ Các ca dùng provider giả và ledger/Room thật; không dùng key người d
 - Minh xác nhận capability/giới hạn alt text và payload đăng thật theo nền tảng; chưa có bàn giao này. Không gửi alt text giả định vào adapter.
 - Chưa thử provider AI BYOK thật, gửi alt text Meta thật, TalkBack hoặc toàn bộ biến thể cấu hình màn hình. Các kiểm tra fixture không thay cho các bằng chứng này.
 - Cần hai reviewer khác tác giả và xử lý review trước merge; issue #41 vẫn mở.
+
+Ngày 11/12/2026: đồng bộ main b5dc95f, giữ editor/preview/history/publish journal của redesign. Handle submit chỉ được nhận trên main thread khi generation còn hiện hành; lượt cũ tự hủy riêng, không ghi đè handle mới. Bắt lỗi admission/reservation để bỏ busy và mở điều khiển, giữ version/approval. Build/unit/lint/APK test đạt; API36 7/7 AiTextEditDeviceTest đạt, thêm hồi quy A chậm → hủy → B → A trả muộn → hủy B hoặc đóng màn, và ledger reserve ném lỗi với 0 dispatch. Alt text và provider thật vẫn còn mở như trên.

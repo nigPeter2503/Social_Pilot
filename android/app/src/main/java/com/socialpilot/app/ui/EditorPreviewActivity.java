@@ -14,7 +14,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
 import androidx.activity.result.ActivityResultLauncher;
@@ -35,7 +41,9 @@ import com.socialpilot.app.domain.editor.ContentVersion;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import java.io.File;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -63,6 +71,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private ContentVersionEntity current;
     private boolean busy;
     private int errorStatus;
+    private boolean saveFailed;
     private boolean loaded;
     private boolean userEdited;
     private boolean applyingLoadedText;
@@ -70,7 +79,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean imageMissing;
     private List<BriefTargetEntity> channels = Collections.emptyList();
     private List<ContentVersionEntity> versions = Collections.emptyList();
+    private Set<String> approvedHistory = Collections.emptySet();
     private boolean hasEarlierApproval;
+    private ChannelRepository.Snapshot displayedAccount;
+    private LiveData<List<PublishJobEntity>> observedPublishHistory;
+    private List<PublishJobEntity> publishHistory = Collections.emptyList();
     private boolean previewMode;
     private LiveData<List<PublishJobEntity>> observedPublishJobs;
     private List<PublishJobEntity> publishJobs = Collections.emptyList();
@@ -82,9 +95,16 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         super.onCreate(state);
         binding = ActivityEditorPreviewBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot(), this::updatePrimaryAction);
         binding.header.headerTitle.setText(R.string.sp_editor_heading);
-        binding.header.headerBack.setOnClickListener(view -> getOnBackPressedDispatcher().onBackPressed());
+        PrototypeChrome.stackAtLargeText(binding.editorChannels);
+        PrototypeChrome.stackAtLargeText(binding.editorModes);
+        binding.header.headerBack.setOnClickListener(view -> requestBack(false));
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { requestBack(true); }
+        });
+        binding.getRoot().addOnLayoutChangeListener((view, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> updatePrimaryAction());
         container = ((SocialPilotApplication) getApplication()).container();
         briefId = getIntent().getStringExtra(BRIEF_ID);
         channelId = state == null ? getIntent().getStringExtra(CHANNEL_ID) : state.getString(CHANNEL_ID);
@@ -110,6 +130,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.editorFacebook.setOnClickListener(view -> requestChannel("FACEBOOK"));
         binding.editorInstagram.setOnClickListener(view -> requestChannel("INSTAGRAM"));
         binding.editorEditMode.setOnClickListener(view -> showPreview(false));
+        binding.editorReturnToEdit.setOnClickListener(view -> showPreview(false));
         binding.editorPreviewMode.setOnClickListener(view -> showPreview(true));
         binding.editorHistory.setOnClickListener(view -> showHistory());
         binding.editorViewImage.setOnClickListener(view -> showImage());
@@ -118,7 +139,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
             if (binding.aiEditVersion.isEnabled()) aiEditor.launch(new Intent(this, AiTextEditActivity.class)
                     .putExtra(BRIEF_ID, briefId).putExtra(CHANNEL_ID, channelId));
         });
-        binding.openPublishedPost.setOnClickListener(view -> openPublishedPost());
+        binding.openPublishedPost.setOnClickListener(view -> openPublishedPost(publishHistory.isEmpty() ? null : publishHistory.get(0)));
         renderMode();
         observePublishJobs();
         load();
@@ -126,6 +147,13 @@ public final class EditorPreviewActivity extends AppCompatActivity {
 
     private void observePublishJobs() {
         if (observedPublishJobs != null) observedPublishJobs.removeObservers(this);
+        if (observedPublishHistory != null) observedPublishHistory.removeObservers(this);
+        publishHistory = Collections.emptyList();
+        observedPublishHistory = container.database.publishJobs().observeHistory(briefId, channelId);
+        observedPublishHistory.observe(this, jobs -> {
+            publishHistory = jobs == null ? Collections.emptyList() : jobs;
+            renderPreview();
+        });
         publishJobs = Collections.emptyList();
         publishJobsLoaded = false;
         observedPublishJobs = container.database.publishJobs().observeJobs(briefId, channelId);
@@ -172,8 +200,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                         : container.database.editor().version(foundTarget.currentVersionId);
                 List<ContentVersionEntity> foundHistory = foundVersion == null ? Collections.emptyList()
                         : container.database.editor().history(briefId, channelId);
-                boolean hadApproval = foundVersion != null
-                        && container.database.editor().approvalCountForChannel(briefId, channelId) > 0;
+                Set<String> approvals = new HashSet<>(
+                        container.database.editor().approvedHistory(briefId, channelId));
                 ChannelRepository.Snapshot account = container.channels.find(channelId);
                 String accountName = account == null ? null : account.info.displayName;
                 Bitmap foundImage = null;
@@ -198,13 +226,18 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     current = foundVersion;
                     channels = foundChannels;
                     versions = foundHistory;
-                    hasEarlierApproval = hadApproval;
+                    approvedHistory = approvals;
+                    hasEarlierApproval = !approvals.isEmpty();
+                    displayedAccount = account;
                     currentImage = previewImage;
                     imageMissing = previewMissing;
                     binding.editorImage.setImageBitmap(previewImage);
                     binding.editorTitle.setText(foundBrief.topic);
-                    binding.editorAccount.setText(accountName);
-                    binding.editorAccount.setVisibility(accountName == null ? View.GONE : View.VISIBLE);
+                    boolean instagram = "INSTAGRAM".equals(foundTarget.platform);
+                    binding.editorAccount.setText(accountName == null
+                            ? getString(instagram ? R.string.agent_instagram : R.string.agent_facebook) : accountName);
+                    PrototypeChrome.setChannelMark(binding.editorAccount, instagram);
+                    binding.editorImage.setInstagram(instagram);
                     boolean hasUnsavedDraft = restoredDraft != null;
                     String text = hasUnsavedDraft ? restoredDraft
                             : foundVersion == null ? "" : foundVersion.text;
@@ -258,10 +291,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
             binding.editorStatus.setText(errorStatus);
         } else if (brief != null && target != null) {
             binding.editorStatus.setText(draftConflict ? R.string.editor_draft_conflict
+                    : saveFailed ? R.string.editor_save_error
                     : changed ? R.string.editor_unsaved
                     : current == null ? R.string.editor_no_version
                     : current.versionId.equals(target.approvedVersionId)
-                    ? R.string.editor_approved : R.string.editor_unapproved);
+                    ? R.string.editor_approved : hasEarlierApproval ? R.string.sp_editor_reapproval : R.string.sp_editor_draft);
         }
         binding.editorText.setEnabled(!busy && errorStatus == 0 && brief != null && target != null);
         binding.saveVersion.setEnabled(!busy && errorStatus == 0 && brief != null && target != null
@@ -272,13 +306,65 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
         binding.aiEditVersion.setEnabled(loaded && !busy && !enqueueing && current != null
                 && !changed && !draftConflict && !imageMissing && errorStatus == 0);
+        boolean approved = current != null && target != null && current.versionId.equals(target.approvedVersionId);
+        boolean problem = changed || draftConflict || errorStatus != 0 || saveFailed;
+        int statusColor = problem ? R.color.sp_warning : approved ? R.color.sp_success : R.color.sp_muted;
+        binding.editorStatus.setTextColor(androidx.core.content.ContextCompat.getColor(this, statusColor));
+        PrototypeChrome.setStatusMark(binding.editorStatus, problem ? R.drawable.sp_warn
+                : approved ? R.drawable.sp_check : current == null ? 0 : R.drawable.sp_clock);
+        binding.saveVersion.setVisibility(changed || draftConflict ? View.VISIBLE : View.GONE);
+        binding.approveVersion.setVisibility(current != null && !approved && !changed
+                && !draftConflict && !imageMissing ? View.VISIBLE : View.GONE);
+        binding.editorReturnToEdit.setVisibility(previewMode && current != null && !changed
+                && (imageMissing || approved && target != null && "INSTAGRAM".equals(target.platform))
+                ? View.VISIBLE : View.GONE);
         renderScope();
         renderPublish(changed);
+        updatePrimaryAction();
+    }
+
+    private void updatePrimaryAction() {
+        View primary = binding.saveVersion.getVisibility() == View.VISIBLE ? binding.saveVersion
+                : binding.approveVersion.isEnabled() ? binding.approveVersion
+                : binding.publishVersion.isEnabled() ? binding.publishVersion
+                : binding.editorReturnToEdit.getVisibility() == View.VISIBLE ? binding.editorReturnToEdit : null;
+        if (!PrototypeChrome.canPinAction(binding.getRoot())) primary = null;
+        PrototypeChrome.placePrimaryAction(binding.editorActions, binding.editorFooter, primary);
+        binding.editorFooterDivider.setVisibility(primary == null ? View.GONE : View.VISIBLE);
+    }
+
+    private boolean hasUnsavedCaption() {
+        if (!loaded) return restoredDraft != null;
+        return draftConflict || !Objects.equals(current == null ? "" : current.text,
+                String.valueOf(binding.editorText.getText()));
+    }
+
+    private void requestBack(boolean systemBack) {
+        WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(binding.getRoot());
+        if (insets != null && insets.isVisible(WindowInsetsCompat.Type.ime())) {
+            androidx.core.view.WindowCompat.getInsetsController(getWindow(), binding.getRoot())
+                    .hide(WindowInsetsCompat.Type.ime());
+            if (systemBack) return;
+        }
+        if (busy || enqueueing) return;
+        if (!hasUnsavedCaption()) {
+            finish();
+            return;
+        }
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.editor_leave_title)
+                .setMessage(String.valueOf(binding.editorText.getText()).trim().isEmpty()
+                        ? R.string.editor_leave_empty : R.string.editor_leave_message)
+                .setNegativeButton(R.string.editor_keep_editing, null)
+                .setNeutralButton(R.string.editor_leave_discard, (window, action) -> finish());
+        if (binding.saveVersion.isEnabled() && !draftConflict) {
+            dialog.setPositiveButton(R.string.editor_save_and_leave, (window, action) -> save(true));
+        }
+        dialog.show();
     }
 
     private void renderScope() {
-        binding.header.headerSubtitle.setVisibility(target == null ? View.GONE : View.VISIBLE);
-        binding.editorChannels.setVisibility(channels.size() > 1 ? View.VISIBLE : View.GONE);
+        binding.editorChannels.setVisibility(!channels.isEmpty() ? View.VISIBLE : View.GONE);
         binding.editorFacebook.setVisibility(channelForPlatform("FACEBOOK") == null ? View.GONE : View.VISIBLE);
         binding.editorInstagram.setVisibility(channelForPlatform("INSTAGRAM") == null ? View.GONE : View.VISIBLE);
         binding.editorFacebook.setEnabled(!busy && !enqueueing);
@@ -287,25 +373,27 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.editorInstagram.setSelected(target != null && "INSTAGRAM".equals(target.platform));
         binding.editorHistory.setVisibility(versions.isEmpty() ? View.GONE : View.VISIBLE);
         binding.editorHistory.setEnabled(!busy);
+        binding.editorVersionBadge.setVisibility(current == null ? View.GONE : View.VISIBLE);
         if (target == null) return;
         String name = getString("INSTAGRAM".equals(target.platform) ? R.string.agent_instagram : R.string.agent_facebook);
         if (current == null) {
-            binding.header.headerSubtitle.setText(getString(R.string.sp_editor_no_version_scope, name));
             binding.approveVersion.setText(R.string.editor_approve_button);
             return;
         }
         boolean approved = current.versionId.equals(target.approvedVersionId);
         int number = versionNumber();
-        int status = approved ? R.string.sp_editor_approved
-                : hasEarlierApproval ? R.string.sp_editor_reapproval : R.string.sp_editor_draft;
-        binding.header.headerSubtitle.setText(getString(R.string.sp_editor_scope, name, number, getString(status)));
+        binding.editorVersionBadge.setText(getString(R.string.sp_editor_version, number));
         binding.approveVersion.setText(getString(!approved && hasEarlierApproval
                 ? R.string.sp_editor_approve_again : R.string.sp_editor_approve, name, number));
     }
 
     private int versionNumber() {
+        return versionNumber(current.versionId);
+    }
+
+    private int versionNumber(String versionId) {
         for (int index = 0; index < versions.size(); index++) {
-            if (versions.get(index).versionId.equals(current.versionId)) return index + 1;
+            if (versions.get(index).versionId.equals(versionId)) return index + 1;
         }
         return 1;
     }
@@ -327,8 +415,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private void requestChannel(String platform) {
         BriefTargetEntity selected = channelForPlatform(platform);
         if (busy || enqueueing || selected == null || selected.channelId.equals(channelId)) return;
-        String saved = current == null ? "" : current.text;
-        if (draftConflict || !saved.equals(String.valueOf(binding.editorText.getText()))) {
+        if (hasUnsavedCaption()) {
             String name = getString("INSTAGRAM".equals(platform) ? R.string.agent_instagram : R.string.agent_facebook);
             new AlertDialog.Builder(this).setTitle(getString(R.string.sp_editor_switch_title, name))
                     .setMessage(R.string.sp_editor_switch_message)
@@ -345,10 +432,12 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         target = null;
         current = null;
         versions = Collections.emptyList();
+        displayedAccount = null;
         restoredDraft = null;
+        draftConflict = false;
+        saveFailed = false;
         publishFeedback = 0;
         observePublishJobs();
-        binding.editorAccount.setVisibility(View.GONE);
         binding.editorStatus.setText(R.string.editor_loading);
         binding.editorText.setText("");
         load();
@@ -373,16 +462,60 @@ public final class EditorPreviewActivity extends AppCompatActivity {
 
     private void showHistory() {
         if (versions.isEmpty()) return;
-        CharSequence[] titles = new CharSequence[versions.size()];
-        java.text.DateFormat format = java.text.DateFormat.getDateTimeInstance();
+        List<ContentVersionEntity> history = versions;
+        CharSequence[] titles = new CharSequence[history.size()];
         for (int index = 0; index < titles.length; index++) {
-            ContentVersionEntity version = versions.get(index);
-            titles[index] = getString(R.string.sp_editor_history_entry, index + 1,
-                    format.format(new java.util.Date(version.createdAt)));
+            titles[index] = historyLabel(history.get(index));
         }
         new AlertDialog.Builder(this).setTitle(R.string.sp_editor_history)
-                .setItems(titles, null)
-                .setPositiveButton(android.R.string.ok, null).show();
+                .setItems(titles, (dialog, index) -> showHistoryPreview(history.get(index)))
+                .setPositiveButton(R.string.sp_editor_close_image, null).show();
+    }
+
+    private String historyLabel(ContentVersionEntity version) {
+        String channel = getString("INSTAGRAM".equals(target.platform)
+                ? R.string.agent_instagram : R.string.agent_facebook);
+        java.text.DateFormat format = android.text.format.DateFormat.getMediumDateFormat(this);
+        java.util.Date date = new java.util.Date(version.createdAt);
+        String timestamp = format.format(date) + " " + android.text.format.DateFormat.getTimeFormat(this).format(date);
+        return getString(R.string.editor_history_row, channel, versionNumber(version.versionId), timestamp,
+                getString(approvedHistory.contains(version.versionId)
+                        ? R.string.sp_editor_approved : R.string.editor_history_unapproved));
+    }
+
+    private void showHistoryPreview(ContentVersionEntity version) {
+        String title = historyLabel(version);
+        container.io.execute(() -> {
+            File file = version.imageReference == null ? null : container.imageStore.file(version.imageReference);
+            Bitmap bitmap = file == null ? null : decodePreview(file);
+            main.post(() -> {
+                if (isFinishing() || isDestroyed() || !version.channelId.equals(channelId)) return;
+                ScrollView scroll = new ScrollView(this);
+                LinearLayout content = new LinearLayout(this);
+                content.setOrientation(LinearLayout.VERTICAL);
+                int padding = PrototypeChrome.dp(this, 24);
+                content.setPadding(padding, padding / 2, padding, padding / 2);
+                TextView caption = new TextView(this);
+                caption.setTextAppearance(R.style.TextAppearance_SocialPilot_Body);
+                caption.setText(version.text);
+                caption.setTextIsSelectable(true);
+                content.addView(caption);
+                if (bitmap != null) {
+                    ImageView image = new ImageView(this);
+                    image.setImageBitmap(bitmap);
+                    image.setAdjustViewBounds(true);
+                    image.setContentDescription(getString(R.string.editor_image_preview));
+                    content.addView(image, new LinearLayout.LayoutParams(-1, -2));
+                } else if (version.imageReference != null) {
+                    TextView missing = new TextView(this);
+                    missing.setText(R.string.editor_image_missing);
+                    content.addView(missing);
+                }
+                scroll.addView(content);
+                new AlertDialog.Builder(this).setTitle(title).setView(scroll)
+                        .setPositiveButton(R.string.sp_editor_close_image, null).show();
+            });
+        });
     }
 
     private void showImage() {
@@ -415,33 +548,55 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 && "FACEBOOK".equals(target.platform) && current.imageReference != null;
         boolean canResume = job != null && ("QUEUED".equals(job.state) || "PUBLISHED_URL_PENDING".equals(job.state));
         boolean canRetry = job != null && job.canRetryBeforeDispatch();
+        boolean instagram = target != null && "INSTAGRAM".equals(target.platform);
+        binding.publishVersion.setVisibility(canSubmit && (job == null || canResume || canRetry) ? View.VISIBLE : View.GONE);
         binding.publishVersion.setEnabled(canSubmit && (job == null || canResume || canRetry));
         int publishAction = canRetry ? R.string.editor_publish_retry : canResume
                 ? R.string.editor_publish_resume : R.string.editor_publish_button;
-        binding.publishVersion.setText(publishAction);
-        binding.openPublishedPost.setVisibility(job != null && "SUCCESS".equals(job.state)
-                && job.permalink != null ? View.VISIBLE : View.GONE);
+        binding.publishVersion.setText(publishAction == R.string.editor_publish_button && current != null
+                ? getString(R.string.sp_editor_queue_version, versionNumber()) : getString(publishAction));
         int status = publishFeedback;
-        if (status == 0 && job != null) {
-            switch (job.state) {
-                case "QUEUED": status = R.string.editor_publish_queued; break;
-                case "DISPATCHING": status = R.string.editor_publish_sending; break;
-                case "UNKNOWN": status = R.string.editor_publish_unknown; break;
-                case "PUBLISHED_URL_PENDING": status = R.string.editor_publish_link_pending; break;
-                case "SUCCESS": status = R.string.editor_publish_success; break;
-                case "REJECTED":
-                    status = canRetry && "NETWORK_ERROR".equals(job.errorCode)
-                            ? R.string.editor_publish_network_before_send : publishRejection(job.errorCode);
-                    break;
-                default: break;
-            }
-        } else if (status == 0 && target != null && "INSTAGRAM".equals(target.platform)) {
-            status = R.string.editor_publish_instagram_pending;
-        } else if (status == 0 && current != null && current.imageReference == null) {
+        if (status == 0 && instagram) status = R.string.editor_instagram_scope;
+        else if (status == 0 && current != null && current.imageReference == null) {
             status = R.string.editor_publish_image_required;
         }
         binding.publishStatus.setVisibility(status == 0 ? View.GONE : View.VISIBLE);
         if (status != 0) binding.publishStatus.setText(status);
+
+        PublishJobEntity latest = target == null || publishHistory.isEmpty() ? null : publishHistory.get(0);
+        binding.latestPublish.setVisibility(latest == null ? View.GONE : View.VISIBLE);
+        if (latest == null) return;
+        boolean currentConnection = displayedAccount != null
+                && displayedAccount.scope.connectionRevision == latest.connectionRevision;
+        String name = getString(instagram ? R.string.agent_instagram : R.string.agent_facebook);
+        String account = displayedAccount == null ? latest.channelId : displayedAccount.info.displayName;
+        int number = versionNumber(latest.approvedVersionId);
+        binding.latestPublishScope.setText(getString(R.string.editor_publish_history_scope, name, account, number));
+        binding.latestPublishStatus.setText(publishHistoryStatus(latest, currentConnection));
+        int tone = "SUCCESS".equals(latest.state) ? R.color.sp_success
+                : "UNKNOWN".equals(latest.state) || "REJECTED".equals(latest.state) ? R.color.sp_warning : R.color.sp_muted;
+        binding.latestPublishStatus.setTextColor(androidx.core.content.ContextCompat.getColor(this, tone));
+        PrototypeChrome.setStatusMark(binding.latestPublishStatus, tone == R.color.sp_warning ? R.drawable.sp_warn
+                : tone == R.color.sp_success ? R.drawable.sp_check : R.drawable.sp_clock);
+        PrototypeChrome.setAccentedCard(binding.latestPublish, tone);
+        binding.latestPublishTime.setText(android.text.format.DateUtils.formatDateTime(this, latest.createdAt,
+                android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_SHOW_TIME));
+        binding.openPublishedPost.setVisibility("SUCCESS".equals(latest.state)
+                && latest.permalink != null ? View.VISIBLE : View.GONE);
+    }
+
+    private int publishHistoryStatus(PublishJobEntity job, boolean currentConnection) {
+        switch (job.state) {
+            case "QUEUED": return currentConnection
+                    ? R.string.editor_publish_queued : R.string.editor_publish_previous_connection;
+            case "DISPATCHING": return R.string.editor_publish_sending;
+            case "UNKNOWN": return R.string.editor_publish_unknown;
+            case "PUBLISHED_URL_PENDING": return R.string.editor_publish_link_pending;
+            case "SUCCESS": return R.string.editor_publish_success;
+            case "REJECTED": return job.canRetryBeforeDispatch() && "NETWORK_ERROR".equals(job.errorCode)
+                    ? R.string.editor_publish_network_before_send : publishRejection(job.errorCode);
+            default: return R.string.editor_publish_failed;
+        }
     }
 
     private static int publishRejection(String code) {
@@ -454,24 +609,31 @@ public final class EditorPreviewActivity extends AppCompatActivity {
 
     private void confirmPublish() {
         if (!binding.publishVersion.isEnabled() || current == null) return;
+        if (displayedAccount == null) {
+            publishFeedback = R.string.editor_publish_connection_required;
+            renderPreview();
+            return;
+        }
         String publishChannelId = channelId;
         String versionId = current.versionId;
+        long revision = displayedAccount.scope.connectionRevision;
         PublishJobEntity job = currentPublishJob();
         if (job != null && "PUBLISHED_URL_PENDING".equals(job.state)) {
-            enqueuePublish(publishChannelId, versionId, null);
+            enqueuePublish(publishChannelId, versionId, revision, null);
             return;
         }
         String rejectedJobId = job != null && job.canRetryBeforeDispatch() ? job.jobId : null;
         int action = rejectedJobId == null ? R.string.editor_publish_button : R.string.editor_publish_retry;
         new AlertDialog.Builder(this).setTitle(action)
-                .setMessage(R.string.editor_publish_confirm)
+                .setMessage(getString(R.string.editor_publish_confirm_scoped, versionNumber(),
+                        displayedAccount.info.displayName))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(action,
-                        (dialog, which) -> enqueuePublish(publishChannelId, versionId, rejectedJobId))
+                        (dialog, which) -> enqueuePublish(publishChannelId, versionId, revision, rejectedJobId))
                 .show();
     }
 
-    private void enqueuePublish(String publishChannelId, String versionId, String rejectedJobId) {
+    private void enqueuePublish(String publishChannelId, String versionId, long revision, String rejectedJobId) {
         if (!binding.publishVersion.isEnabled() || current == null
                 || !publishChannelId.equals(channelId) || !versionId.equals(current.versionId)) return;
         enqueueing = true;
@@ -481,7 +643,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
             int feedback = R.string.editor_publish_failed;
             try {
                 ChannelRepository.Snapshot channel = container.channels.find(publishChannelId);
-                if (channel != null && channel.connected()) {
+                if (channel != null && channel.connected() && channel.scope.connectionRevision == revision) {
                     PublishJobDao dao = container.database.publishJobs();
                     PublishRequest request = new PublishRequest(UUID.randomUUID().toString(),
                             publishChannelId, channel.scope.connectionRevision, versionId);
@@ -521,8 +683,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         });
     }
 
-    private void openPublishedPost() {
-        PublishJobEntity job = currentPublishJob();
+    private void openPublishedPost(PublishJobEntity job) {
         if (job == null || job.permalink == null || !"SUCCESS".equals(job.state)) return;
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(job.permalink)));
@@ -533,7 +694,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void save() {
-        if (busy || brief == null || target == null) return;
+        save(false);
+    }
+
+    private void save(boolean leaveAfterSave) {
+        if (busy || !loaded || brief == null || target == null) return;
         String text = binding.editorText.getText() == null
                 ? "" : binding.editorText.getText().toString().trim();
         if (text.isEmpty()) { binding.editorText.setError(getString(R.string.editor_text_required)); return; }
@@ -548,6 +713,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     }).show();
             return;
         }
+        saveFailed = false;
         String expectedId = draftBaseVersionId;
         String image = current == null ? null : current.imageReference;
         long briefRevision = draftBaseBriefRevision;
@@ -560,7 +726,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                         expectedId, briefRevision);
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
-                    load();
+                    if (leaveAfterSave) finish();
+                    else load();
                 });
             } catch (RuntimeException error) {
                 main.post(() -> {
@@ -581,6 +748,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private void keepDraftAndReload() {
         restoredDraft = String.valueOf(binding.editorText.getText());
         load();
+        saveFailed = true;
     }
 
     private void confirmApproval() {

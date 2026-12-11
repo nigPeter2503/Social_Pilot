@@ -86,6 +86,7 @@ public final class AiTextEditActivity extends AppCompatActivity {
         regenerate = button(column, R.string.ai_edit_image, this::regenerateImage);
         regenerate.setTag("aiEditImage");
         cancel = button(column, android.R.string.cancel, this::cancelGeneration);
+        cancel.setTag("aiEditCancel");
         suggestion = new TextView(this); column.addView(suggestion);
         imagePreview = new ImageView(this); imagePreview.setAdjustViewBounds(true);
         imagePreview.setContentDescription(getString(R.string.editor_image_preview)); column.addView(imagePreview);
@@ -154,6 +155,7 @@ public final class AiTextEditActivity extends AppCompatActivity {
         int token = ++generation; status.setText(R.string.ai_edit_running); render();
         app.io.execute(() -> {
             if (token != generation) return;
+            try {
             AiGateway.Submission submitted = app.ai.submit(new AiGateway.Call(UUID.randomUUID().toString(),
                     channelId, connectionRevision, threeHooks ? "editor-hooks" : "editor-rewrite",
                     AiTaskType.CONTENT_TEXT, prompt, 2048), new AiGateway.Callback() {
@@ -185,19 +187,28 @@ public final class AiTextEditActivity extends AppCompatActivity {
                     });
                 }
             });
-            pending = submitted;
-            if (token != generation) { submitted.cancel(); return; }
             main.post(() -> {
                 if (isDestroyed() || token != generation) { submitted.cancel(); return; }
+                // Publishing and cancelling the current handle both run on the main thread.
+                // An older submit may finish after the next generation has already started.
+                pending = submitted;
                 if (!submitted.accepted()) {
                     busy = false; status.setText(R.string.ai_edit_failed); render();
                 }
             });
+            } catch (RuntimeException admissionFailure) {
+                main.post(() -> {
+                    if (isDestroyed() || token != generation) return;
+                    pending = null; busy = false;
+                    status.setText(R.string.ai_edit_failed); render();
+                });
+            }
         });
     }
 
     private void cancelGeneration() {
         generation++; if (pending != null) pending.cancel();
+        pending = null;
         if (pendingImage != null) pendingImage.cancel();
         discardImage();
         busy = false; candidate = null; choices.removeAllViews(); suggestion.setText("");

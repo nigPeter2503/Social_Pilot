@@ -24,6 +24,8 @@ import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -34,8 +36,15 @@ public final class AiTextEditDeviceTest {
     @Test public void staleApprovedVersionCannotBeReplacedBySuggestion() throws Exception { exercise(true, false, false); }
     @Test public void insufficientBudgetSendsNoProviderRequestAndKeepsApproval() throws Exception { exercise(false, true, false); }
     @Test public void fallbackImageChangesOnlySelectedChannelsImageAndRequiresApproval() throws Exception { exercise(false, false, true); }
+    @Test public void delayedOldSubmitCannotHideNewHandleFromCancel() throws Exception { exercise(false, false, false, 1); }
+    @Test public void delayedOldSubmitCannotHideNewHandleFromDestroy() throws Exception { exercise(false, false, false, 2); }
+    @Test public void reservationExceptionUnlocksUiWithoutDispatchOrVersionChange() throws Exception { exercise(false, false, false, 3); }
 
     private void exercise(boolean stale, boolean budgetBlocked, boolean imageMode) throws Exception {
+        exercise(stale, budgetBlocked, imageMode, 0);
+    }
+
+    private void exercise(boolean stale, boolean budgetBlocked, boolean imageMode, int mode) throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         SocialPilotApplication app = (SocialPilotApplication) context.getApplicationContext();
         String brief = UUID.randomUUID().toString();
@@ -66,6 +75,10 @@ public final class AiTextEditDeviceTest {
         ledger.setLimits(new AttemptLedger.Limits("USD", budgetBlocked ? 1 : 1_000_000,
                 budgetBlocked ? 2 : 2_000_000, "UTC"));
         AtomicInteger dispatches = new AtomicInteger();
+        AtomicInteger prepares = new AtomicInteger();
+        CountDownLatch firstPreparing = new CountDownLatch(1), releaseFirst = new CountDownLatch(1);
+        CountDownLatch secondPreparing = new CountDownLatch(1), firstCancelled = new CountDownLatch(1);
+        CountDownLatch secondCancelled = new CountDownLatch(1), stopWorkers = new CountDownLatch(1);
         Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
         providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
             public void cancel() { }
@@ -76,8 +89,37 @@ public final class AiTextEditDeviceTest {
                         new AiUsage(5L, 5L, 10L, 0L, null), false, true));
             }
         });
+        if (mode == 1 || mode == 2) providers.put(AiRequest.Provider.OPENAI, (request, listener) -> {
+            int index = prepares.incrementAndGet();
+            if (index == 1) {
+                firstPreparing.countDown();
+                try { assertTrue(releaseFirst.await(10, TimeUnit.SECONDS)); }
+                catch (InterruptedException error) { throw new AssertionError(error); }
+            } else secondPreparing.countDown();
+            return new AiProvider.Attempt() {
+                public void cancel() {
+                    if (index == 1) firstCancelled.countDown();
+                    else secondCancelled.countDown();
+                    if (index == 2) stopWorkers.countDown();
+                }
+                public void run() {
+                    if (!listener.mayDispatch()) return;
+                    dispatches.incrementAndGet();
+                    try { stopWorkers.await(10, TimeUnit.SECONDS); }
+                    catch (InterruptedException error) { Thread.currentThread().interrupt(); }
+                }
+            };
+        });
+        AttemptLedger usedLedger = ledger;
+        if (mode == 3) usedLedger = (AttemptLedger) java.lang.reflect.Proxy.newProxyInstance(
+                AttemptLedger.class.getClassLoader(), new Class<?>[]{AttemptLedger.class},
+                (proxy, method, arguments) -> {
+                    if (method.getName().equals("reserve")) throw new IllegalStateException("fixture storage failure");
+                    try { return method.invoke(ledger, arguments); }
+                    catch (java.lang.reflect.InvocationTargetException error) { throw error.getCause(); }
+                });
         gatewayField.set(app.container(), new AiGateway(task -> model(), providers, provider -> true,
-                ledger, app.container().io, System::currentTimeMillis));
+                usedLedger, app.container().io, System::currentTimeMillis));
         imagesField.set(app.container(), new com.socialpilot.app.data.ai.image.ImageService(
                 task -> null, Collections.emptyMap(), provider -> false, ledger, app.container().imageStore,
                 new com.socialpilot.app.data.ai.image.BitmapTemplateRenderer(),
@@ -89,6 +131,37 @@ public final class AiTextEditDeviceTest {
             await(activity, "aiEditHooks", true);
             activity.onActivity(screen -> screen.getWindow().getDecorView()
                     .findViewWithTag(imageMode ? "aiEditImage" : "aiEditHooks").performClick());
+            if (mode == 1 || mode == 2) {
+                assertTrue(firstPreparing.await(5, TimeUnit.SECONDS));
+                activity.onActivity(screen -> screen.getWindow().getDecorView().findViewWithTag("aiEditCancel").performClick());
+                activity.onActivity(screen -> screen.getWindow().getDecorView().findViewWithTag("aiEditHooks").performClick());
+                assertTrue(secondPreparing.await(5, TimeUnit.SECONDS));
+                Field handle = AiTextEditActivity.class.getDeclaredField("pending"); handle.setAccessible(true);
+                boolean[] published = {false};
+                for (int i = 0; i < 200 && !published[0]; i++) {
+                    activity.onActivity(screen -> { try { published[0] = handle.get(screen) != null; }
+                        catch (IllegalAccessException error) { throw new AssertionError(error); } });
+                    if (!published[0]) Thread.sleep(25);
+                }
+                assertTrue("New generation must publish its handle", published[0]);
+                releaseFirst.countDown();
+                assertTrue(firstCancelled.await(5, TimeUnit.SECONDS));
+                if (mode == 2) activity.close();
+                else activity.onActivity(screen -> screen.getWindow().getDecorView().findViewWithTag("aiEditCancel").performClick());
+                assertTrue("Cancel must reach B after A returned late", secondCancelled.await(5, TimeUnit.SECONDS));
+                assertEquals(v1, app.container().database.editor().link(brief, channel).approvedVersionId);
+                assertEquals(1, app.container().database.editor().history(brief, channel).size());
+                return;
+            }
+            if (mode == 3) {
+                await(activity, "aiEditHooks", true);
+                activity.onActivity(screen -> assertEquals(screen.getString(com.socialpilot.app.R.string.ai_edit_failed),
+                        ((TextView) screen.getWindow().getDecorView().findViewWithTag("aiEditStatus")).getText().toString()));
+                assertEquals(0, dispatches.get());
+                assertEquals(v1, app.container().database.editor().link(brief, channel).approvedVersionId);
+                assertEquals(1, app.container().database.editor().history(brief, channel).size());
+                return;
+            }
             if (imageMode) {
                 await(activity, "aiEditApply", true);
                 capture(activity, context, "sp039-image-fixture.png");
@@ -156,6 +229,7 @@ public final class AiTextEditDeviceTest {
             }
             assertEquals(1, dispatches.get());
         } finally {
+            releaseFirst.countDown(); stopWorkers.countDown();
             gatewayField.set(app.container(), original); imagesField.set(app.container(), originalImages); db.close();
             app.container().database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM briefs WHERE briefId = ?", new Object[]{brief});
             app.container().database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId = ?", new Object[]{channel});
