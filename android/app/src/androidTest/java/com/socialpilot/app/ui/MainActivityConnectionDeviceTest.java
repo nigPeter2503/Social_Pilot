@@ -154,6 +154,8 @@ public final class MainActivityConnectionDeviceTest {
     }
 
     @Test public void openConfirmationCannotAcknowledgeAfterSessionChanges() throws Exception {
+        // The fixture installs its ViewModel via ActivityLifecycleCallbacks.onActivityPreCreated.
+        assumeTrue(Build.VERSION.SDK_INT >= 29);
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         String prefix = "sp024_ack_" + UUID.randomUUID() + "_";
@@ -355,11 +357,11 @@ public final class MainActivityConnectionDeviceTest {
             channels.save(connection("permission", null));
             channels.importLegacy(new OAuthExchangeResponse("expired-page", "FACEBOOK", "1234567890", "PAGE",
                     "Test Page", "expired-fake", null, "bearer", "2020-01-01T00:00:00Z"));
-            setTestLocale(app, locales, "vi");
+            setTestLocale(app, "vi");
             assertPermissionAfterApproval(worker, "Đã duyệt nội dung hiện tại. Chỉnh sửa sẽ hủy duyệt.",
                     "Thiếu quyền cho thao tác Instagram này. Kiểm tra quyền đã cấp cho ứng dụng.",
                     "Cần kết nối lại Facebook Page Test Page.");
-            setTestLocale(app, locales, "en");
+            setTestLocale(app, "en");
             assertPermissionAfterApproval(worker, "Current content approved. Editing it clears the approval.",
                     "Permission is required for this Instagram action. Review the access granted to the app.",
                     "Reconnect Facebook Page Test Page.");
@@ -395,9 +397,9 @@ public final class MainActivityConnectionDeviceTest {
         }
     }
 
-    private static void setTestLocale(Application app, LocaleManager locales, String language)
+    private static void setTestLocale(Application app, String language)
             throws InterruptedException {
-        locales.setApplicationLocales(LocaleList.forLanguageTags(language));
+        app.getSystemService(LocaleManager.class).setApplicationLocales(LocaleList.forLanguageTags(language));
         for (int i = 0; i < 60; i++) {
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             if (language.equals(app.getResources().getConfiguration().getLocales().get(0).getLanguage())) return;

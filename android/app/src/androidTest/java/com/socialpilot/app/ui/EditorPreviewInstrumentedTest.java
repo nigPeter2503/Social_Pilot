@@ -23,6 +23,9 @@ import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.runner.lifecycle.ActivityLifecycleCallback;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.lifecycle.Stage;
 import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.data.local.BriefEntity;
@@ -39,6 +42,7 @@ import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import java.io.ByteArrayOutputStream;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -461,6 +465,18 @@ public final class EditorPreviewInstrumentedTest {
         CountDownLatch started = new CountDownLatch(4);
         CountDownLatch release = new CountDownLatch(1);
         List<Future<?>> blockers = new ArrayList<>();
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        var lifecycle = ActivityLifecycleMonitorRegistry.getInstance();
+        var initialText = new AtomicReference<String>();
+        var initialEnabled = new AtomicReference<Boolean>();
+        ActivityLifecycleCallback captureInitialEditor = (screen, stage) -> {
+            if (!(screen instanceof EditorPreviewActivity) || stage != Stage.RESUMED
+                    || initialEnabled.get() != null) return;
+            EditText editor = screen.findViewById(R.id.editorText);
+            initialEnabled.set(editor.isEnabled());
+            initialText.set(editor.getText().toString());
+        };
+        instrumentation.runOnMainSync(() -> lifecycle.addLifecycleCallback(captureInitialEditor));
         try {
             for (int i = 0; i < 4; i++) {
                 blockers.add(app.container().io.submit(() -> {
@@ -474,11 +490,8 @@ public final class EditorPreviewInstrumentedTest {
                     .putExtra(EditorPreviewActivity.BRIEF_ID, briefId)
                     .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId);
             try (ActivityScenario<EditorPreviewActivity> activity = ActivityScenario.launch(intent)) {
-                activity.onActivity(screen -> {
-                    assertFalse(screen.findViewById(R.id.editorText).isEnabled());
-                    assertEquals("", ((EditText) screen.findViewById(R.id.editorText))
-                            .getText().toString());
-                });
+                assertEquals(Boolean.FALSE, initialEnabled.get());
+                assertEquals("", initialText.get());
                 activity.recreate();
                 release.countDown();
                 await(activity, true);
@@ -490,6 +503,7 @@ public final class EditorPreviewInstrumentedTest {
             }
         } finally {
             release.countDown();
+            instrumentation.runOnMainSync(() -> lifecycle.removeLifecycleCallback(captureInitialEditor));
             for (Future<?> blocker : blockers) blocker.get(10, TimeUnit.SECONDS);
             app.container().database.getOpenHelper().getWritableDatabase().execSQL(
                     "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
