@@ -1,0 +1,69 @@
+{
+  "productionVersion": 6,
+  "candidateVersion": 7,
+  "roots": [
+    {
+      "table": "drafts",
+      "unchanged": true
+    },
+    {
+      "table": "channels",
+      "unchanged": true
+    },
+    {
+      "table": "channel_secret_cleanup",
+      "unchanged": true
+    },
+    {
+      "table": "briefs",
+      "unchanged": true
+    },
+    {
+      "table": "brief_sources",
+      "unchanged": true
+    },
+    {
+      "table": "brief_targets",
+      "unchanged": true
+    },
+    {
+      "table": "content_versions",
+      "unchanged": true
+    },
+    {
+      "table": "version_approvals",
+      "unchanged": true
+    },
+    {
+      "table": "published_posts",
+      "unchanged": true
+    },
+    {
+      "table": "comments",
+      "unchanged": true
+    },
+    {
+      "table": "comment_queries",
+      "unchanged": true
+    },
+    {
+      "table": "comment_membership",
+      "unchanged": true
+    },
+    {
+      "table": "publish_jobs",
+      "unchanged": true
+    },
+    {
+      "table": "publish_request_keys",
+      "unchanged": true
+    }
+  ],
+  "extraCandidateTables": [
+    "metric_definitions",
+    "snapshots",
+    "metric_samples",
+    "metric_collection_attempts"
+  ],
+  "productionSnapshotRegistered": false
+}

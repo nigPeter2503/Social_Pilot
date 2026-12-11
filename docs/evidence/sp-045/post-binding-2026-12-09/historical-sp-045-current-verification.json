@@ -1,0 +1,108 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị (TV4)",
+  "assessmentDate": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "6557ed5c77d278b6fcf3c87085f6d0a39becbb5e",
+  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "sourceManifest": "docs/evidence/sp-045/recheck-2026-12-08/source-manifest.json",
+  "appDatabaseVersion": 7,
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "mainDatabaseVersion": 6,
+  "schemaChangedByThisRecheck": false,
+  "jvm": {
+    "tests": 759,
+    "suites": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "devices": {
+    "api23": {
+      "runs": [
+        89,
+        5,
+        1,
+        1
+      ],
+      "productionRegressionPassed": 94,
+      "offlineRestartPhases": 2,
+      "startupInventoryInvocations": 4,
+      "totalInvocations": 100,
+      "provider": "FAKE/MO_PHONG including API_THAT fixtures",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-045/recheck-2026-12-08/api23.txt"
+    },
+    "api36": {
+      "runs": [
+        89,
+        5,
+        1,
+        1
+      ],
+      "productionRegressionPassed": 94,
+      "offlineRestartPhases": 2,
+      "startupInventoryInvocations": 4,
+      "totalInvocations": 100,
+      "provider": "FAKE/MO_PHONG including API_THAT fixtures",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-045/recheck-2026-12-08/api36.txt"
+    }
+  },
+  "validators": {
+    "analytics": "75/75 PASS",
+    "instagram": "PASS FAKE",
+    "instagramSanitized": "PASS FAKE",
+    "draft": "PASS FAKE",
+    "schema": "14 roots/exports1-6 unchanged; v7 DDL equals fresh"
+  },
+  "followerLive": {
+    "status": "PASS_AUTHORIZED_CLONE",
+    "metaGetRequests": 6,
+    "perChannelRequests": 3,
+    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "reconciliation": "docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json",
+    "originalInstall": "com.socialpilot.app.manualqa / v6 / 0.1.0; not upgraded or cleared",
+    "clone": "Same-signature in-place v6->v7 on read-only AVD copy; real Room/Keystore/provider; process restarts verified",
+    "afterCloneStop": "Ephemeral clone data discarded; non-secret app reports retained. Original install has no imported/backfilled snapshots.",
+    "T1": "PASS_REAL_APP_BOTH_CHANNELS",
+    "T2": "PASS_REAL_APP_BOTH_CHANNELS",
+    "expectedActual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
+    "projectionV8Consumer": "NOT_RUN_WAIT_MAIN_V7; actual arithmetic is existing compiled AnalyticsCalculator JVM replay",
+    "remainingAuthorizedRequests": 0,
+    "proxyAndCloneStopped": true
+  },
+  "coverage": {
+    "initialDatabaseFailure": "PASS_CALLBACK_LOCAL_ERROR_NO_HTTP",
+    "ioAndCancelBeforeExecution": "PASS_MAIN_CALL_RETURNS_CANCELABLE_NO_DB_OR_HTTP",
+    "cancelDuringGet": "PASS_LATE_CALLBACK_AND_CAPABILITY_WRITE_SUPPRESSED",
+    "callbackOutsideRoomTransaction": "PASS",
+    "concurrentProbes": "PASS_COMPARE_AND_SET_ONE_GRANT",
+    "sameReferenceNewCredentialRevision": "PASS_OLD_RESPONSE_REJECTED",
+    "sessionAndExpiryChangedTogether": "PASS",
+    "newPermissionDecision": "PASS",
+    "retiredRevision": "PASS",
+    "cancelDuringCapabilityCommitExactBoundary": "NOT_RUN_SEPARATE_RACE_CASE; linearization documented by adapter Pending monitor",
+    "credentialReferenceOnlyRotationAndExpiryOnly": "NOT_RUN_AS_SEPARATE_PROVIDER_INTEGRATION_CASES",
+    "fullDisconnectReconnectWhileGetWithSeededB": "NOT_RUN_AS_ONE_COMBINED_CASE; repository/snapshot B/r+1 regressions passed",
+    "wireTargetBudgetRedirect503": "PASS_4_NEW_JVM_MOCKWEBSERVER_CASES",
+    "startupWithPendingPublishAndDiskWork": "PASS_BOTH_APIS_FOUR_CHECKSUMS_UNCHANGED",
+    "journalProcessRestartT2NewLabelReplay": "PASS_REAL_CLONE_EXACT_IDS_ZERO_HTTP_REPLAY",
+    "journalConcurrentSameLabelBeforeFirstCommit": "NOT_RUN",
+    "realCredentialRotationAnd401PermissionNetworkStorageFaultInjection": "NOT_RUN_REAL_PROVIDER; FAKE/JVM/Room coverage only",
+    "postTargetBinding": "NOT_IMPLEMENTED_NOT_A_DUPLICATE_META_GRANT_ACK"
+  },
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
+  "postBinding": "NULL_UNFINISHED_TARGET_QUERY_MEDIA_VERSION_BINDING_NOT_USER_META_PERMISSION_BLOCKER",
+  "oldHumanReview": "cc25866 migration-v7 scope only; does not review new provider/harness code",
+  "ticketComplete": false,
+  "publication": "docs/evidence/sp-045/recheck-2026-12-08/publication.json",
+  "headSemantics": "sourceCommit pins tested source, liveSourceCommit pins exact live APK. Current publication HEAD must be read from git/PR API, never inferred from old capture head.",
+  "sourceOverlaySha256": "55e27a23e9f9d0fc9a67d280bd53c5c29049b2a5eada813b09dc231839221ea4",
+  "publicationAssessmentDate": "2026-12-09",
+  "fullUiInstrumentation": "NOT_RUN"
+}

@@ -1,0 +1,81 @@
+
+
+com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest:..................
+
+com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest:.......
+
+com.socialpilot.app.core.MetricRoomWorkerDeviceTest:
+
+Error in recreatedWorkerReadsDurableAttemptAndDoesNotRepeatHttp(com.socialpilot.app.core.MetricRoomWorkerDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'void com.socialpilot.app.data.local.snapshot.SnapshotCandidateDatabase.close()' on a null object reference
+
+	at com.socialpilot.app.core.MetricRoomWorkerDeviceTest.close(MetricRoomWorkerDeviceTest.java:37)
+
+
+
+Error in offlineRetryKeepsCollectionIdentityAcrossRoomReopen(com.socialpilot.app.core.MetricRoomWorkerDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'void com.socialpilot.app.data.local.snapshot.SnapshotCandidateDatabase.close()' on a null object reference
+
+	at com.socialpilot.app.core.MetricRoomWorkerDeviceTest.close(MetricRoomWorkerDeviceTest.java:37)
+
+
+
+com.socialpilot.app.core.ProductionMetricWiringDeviceTest:.
+
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:.
+
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:.....
+
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.....
+
+com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest:....................
+
+
+
+Time: 14.603
+
+There were 4 failures:
+
+1) recreatedWorkerReadsDurableAttemptAndDoesNotRepeatHttp(com.socialpilot.app.core.MetricRoomWorkerDeviceTest)
+
+java.lang.NoClassDefFoundError: com.socialpilot.app.data.local.snapshot.SimulatedSnapshotDao$$ExternalSyntheticLambda2
+
+	at com.socialpilot.app.data.local.snapshot.SimulatedSnapshotDao.<clinit>(SimulatedSnapshotDao.java:18)
+
+	at com.socialpilot.app.data.remote.social.DeviceMetricFixture.<init>(DeviceMetricFixture.java:12)
+
+	at com.socialpilot.app.data.remote.social.DeviceMetricFixture.<init>(DeviceMetricFixture.java:17)
+
+	at com.socialpilot.app.core.MetricRoomWorkerDeviceTest.setup(MetricRoomWorkerDeviceTest.java:35)
+
+2) recreatedWorkerReadsDurableAttemptAndDoesNotRepeatHttp(com.socialpilot.app.core.MetricRoomWorkerDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'void com.socialpilot.app.data.local.snapshot.SnapshotCandidateDatabase.close()' on a null object reference
+
+	at com.socialpilot.app.core.MetricRoomWorkerDeviceTest.close(MetricRoomWorkerDeviceTest.java:37)
+
+3) offlineRetryKeepsCollectionIdentityAcrossRoomReopen(com.socialpilot.app.core.MetricRoomWorkerDeviceTest)
+
+java.lang.NoClassDefFoundError: com.socialpilot.app.data.local.snapshot.SimulatedSnapshotDao
+
+	at com.socialpilot.app.data.remote.social.DeviceMetricFixture.<init>(DeviceMetricFixture.java:12)
+
+	at com.socialpilot.app.data.remote.social.DeviceMetricFixture.<init>(DeviceMetricFixture.java:17)
+
+	at com.socialpilot.app.core.MetricRoomWorkerDeviceTest.setup(MetricRoomWorkerDeviceTest.java:35)
+
+4) offlineRetryKeepsCollectionIdentityAcrossRoomReopen(com.socialpilot.app.core.MetricRoomWorkerDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'void com.socialpilot.app.data.local.snapshot.SnapshotCandidateDatabase.close()' on a null object reference
+
+	at com.socialpilot.app.core.MetricRoomWorkerDeviceTest.close(MetricRoomWorkerDeviceTest.java:37)
+
+
+
+FAILURES!!!
+
+Tests run: 63,  Failures: 4

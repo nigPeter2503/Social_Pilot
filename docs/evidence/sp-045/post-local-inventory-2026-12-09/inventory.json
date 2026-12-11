@@ -1,0 +1,28 @@
+{
+  "ticket": "SP-045",
+  "observedAt": "2026-12-09T23:02:55+07:00",
+  "sourceCommit": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
+  "method": "read-only AVD clone; local Room SQLite inventory; no app instrumentation or provider operation",
+  "deviceApi": 37,
+  "installedPackage": "com.socialpilot.app.manualqa",
+  "installedDatabaseVersion": 6,
+  "currentInstagramChannelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+  "currentInstagramChannelRows": 1,
+  "currentInstagramPostCount": 0,
+  "allLocalPostCount": 1,
+  "approvedHistoricalCandidatePostId": "18111630677338097",
+  "approvedHistoricalCandidateRows": 0,
+  "result": "NO_CURRENT_INSTALL_INSTAGRAM_POST_TARGET",
+  "postVerify": "NOT_RUN",
+  "postCollectT1": "NOT_RUN",
+  "postCollectT2": "NOT_RUN",
+  "sp045MetaGetRequests": 0,
+  "proxyOpened": false,
+  "cleanup": {
+    "cloneStopped": true,
+    "temporaryRoomCopiesRemoved": true,
+    "originalUserdataSizeUnchanged": true,
+    "originalUserdataModifiedTimeUnchanged": true
+  },
+  "nextGate": "Reconcile or create a PublishedPost root for the actual current Instagram channel; then pin its exact post ID, owner and URL before any new live approval"
+}

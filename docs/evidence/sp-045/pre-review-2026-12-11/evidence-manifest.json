@@ -1,0 +1,129 @@
+{
+  "reviewSource": "6e84b6f922c4c9a55cd26035483960e0985253b5",
+  "files": [
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-channel-focused-ui.txt",
+      "sha256": "82b07bf02ebbf6f6d0ca94ec34c2dd5d69dc68f25d8c21769d85ac3ffc66e473"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-final-consumer.txt",
+      "sha256": "eec3fbfc6689d097bd18f9ca0864a1500329b886f96aeff6b9b80038dd30e9ea"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-focused.txt",
+      "sha256": "0eb86e74dbbf3ece86312e77d84f19e0cb0f2305d0154278a363a0d96e263b30"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-journal-resume.txt",
+      "sha256": "213c2e44450d950c8666df666bf0c160334510980a07ae2364f6ad9e5728a314"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-journal-seed.txt",
+      "sha256": "835ebd90cd051f2a507dfe23251b42c9fcc6d613855807df9749947ef237a03c"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-room-queue.txt",
+      "sha256": "60d885226806cb61bbeb8ed85677dde479f38b5fa3c3f4fc5997e3c35400909b"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-room-resume.txt",
+      "sha256": "79342b6fb5ca838b8ccfa579b486770d7b17066f6b5eb0c7dba7e87bab748148"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api23-runner-selection-failed.txt",
+      "sha256": "ab6720e9ddefb118b5476a20022f41d52888ed63d13859b73ebe441013a5b81b"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-channel-focused-ui.txt",
+      "sha256": "a80eb113a7caafd98f0a7cc8d17006395bf8ecca694071a145c111eb41c96928"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-final-consumer.txt",
+      "sha256": "7b892e697e02ba5d322f673b95d2abc84b0dc5a6ff441e5db55b69f2027bed62"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-focused.txt",
+      "sha256": "671d0bd36003231616fce253cdb801daf4a27081b6ecaff6dbb7be36a6ea6a48"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-journal-resume.txt",
+      "sha256": "bc763c926bd9e6e8b405dfca2990b4707b7f50e9479a6eadc62bf7d40cbb31a8"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-journal-seed.txt",
+      "sha256": "eba6404f8557d0b4f2a63dc1e9d2048a298e5e107c75665e654bce01714df265"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-room-queue.txt",
+      "sha256": "607c0771d580a6ac85e72d08494a4ab4ff3f362ec47d58133dab33a655c16349"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/api36-room-resume.txt",
+      "sha256": "cfc6f02b20461ce3deebd635a1de5726dad3cae080f053d25e9d239fbdfec42a"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/build-consumer-isolation.txt",
+      "sha256": "f036f4bdf8369510e583549faf51af89875ef037c0e991115c3f9f5426a071a0"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/build-final.txt",
+      "sha256": "2c8cb48d097ea1517f0391c25e949cf78549a5a76c751063fa22bbda7ff59455"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/build.txt",
+      "sha256": "96f12f1804a1ad9814d32c8330878b33d26bfe8a573dd0bde65412fecbd8faa8"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/clone-after-ui.json",
+      "sha256": "a3cb865ce9be4d0a904da022e7c638b15eba659461ccb0862cb8aff78736a0b8"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/clone-before-ui.json",
+      "sha256": "a3cb865ce9be4d0a904da022e7c638b15eba659461ccb0862cb8aff78736a0b8"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/clone-offline-ui.json",
+      "sha256": "5bd421eb8044b0d8005703a2ff640c9fe974aa6d84c5027593bbba9629954bf7"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/clone-T1-after-ui.json",
+      "sha256": "8d1ddf2294311e114624dd22dbeeb16b6121a6114278f4310b450d774bdbbe1d"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/clone-T2-after-ui.json",
+      "sha256": "91366fe5aeeaaf8820ce5d4bd4f2f694a2fdd9eb7e723c69fc35cc298fc8a786"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/failed-iterations.json",
+      "sha256": "e36465ae3d65b552f9e2a5a6ad542b3626e473e368a2321371fa927713ad2604"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/jvm-lint-summary.json",
+      "sha256": "e33c6830bd0b53b969b5bf5f412902ea07f11781ff4eadc0432d0fa05ac1a905"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/manualqa-test-final-build.txt",
+      "sha256": "44a0792e681b6ef7640de6512068811f395a8975e148a6809e6ba4fcb9c2a547"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/original-integrity.json",
+      "sha256": "ec0a280eff7e7e67127f7c842b4ad933978f49590639ddbb3d33e23f5e04aa47"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/owner-fixture-red-filtered.txt",
+      "sha256": "59249bfa1a7b4e79c5270f2bf8feac0575c870e91cb087e8e0b5934a67f944d5"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/results.json",
+      "sha256": "67d5e15dae5197a2fda8dd1d16a466a6637ec021e8e2a0a6d42637221584bbf5"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/shutdown.json",
+      "sha256": "918e5b06f84ba95c5a6ad72c90b5c44dea0be76dd7f28acb8f8c6121253e3237"
+    },
+    {
+      "path": "docs/evidence/sp-045/pre-review-2026-12-11/source-manifest.json",
+      "sha256": "45b9aa08c5f8b61fc0a401553ff152381586cbd8cd28db2e921714d7c5d90847"
+    }
+  ]
+}

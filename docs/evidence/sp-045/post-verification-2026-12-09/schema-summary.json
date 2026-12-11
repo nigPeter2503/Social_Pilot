@@ -1,0 +1,10 @@
+{
+  "baseline": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "productionVersion": 7,
+  "rootsRetainedExactly": 14,
+  "tableCount": 18,
+  "exports1Through6Unchanged": true,
+  "productionMigrationDdlEqualsFreshExport": true,
+  "fixtureOnly": true,
+  "deviceBuilderVerification": "See api23.txt and api36.txt; this SQLite check is supplementary."
+}

@@ -1,0 +1,96 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị (TV4)",
+  "assessmentDate": "2026-12-09",
+  "sourceCommit": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
+  "changeBase": "1a0001c944c684580587b0a49f3bd66babf09c16",
+  "sourceOverlaySha256": "703a386ea8b22c32128d328fc39eedc6dda0818b7bef0cfc4f6bd0815c38ce22",
+  "sourceManifest": "docs/evidence/sp-045/remaining-offline-2026-12-09/source-manifest.json",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "appDatabaseVersion": 7,
+  "schemaChanged": false,
+  "capabilityJsonFormat": "v1 envelope; legacy arrays readable; decision event UUID; independent POST journal; older binaries cannot read envelope",
+  "jvm": {
+    "tests": 773,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 53
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 74
+  },
+  "devices": {
+    "api23": {
+      "status": "NOT_RUN_ON_THIS_SOURCE",
+      "previousSource": "1a03b72b560ad54270ac86217bdc780d05e09b8a"
+    },
+    "api36": {
+      "status": "NOT_RUN_ON_THIS_SOURCE",
+      "previousSource": "1a03b72b560ad54270ac86217bdc780d05e09b8a"
+    },
+    "api37": {
+      "status": "PASS_OFFLINE_FAKE",
+      "productionFocusedCases": 72,
+      "isolatedInventoryCases": 1,
+      "provider": "FAKE/MO_PHONG including API_THAT namespace",
+      "metaRequests": 0
+    }
+  },
+  "postBinding": {
+    "ownership": "CURRENT_LOCAL_PUBLISHEDPOST_AND_SCOPE",
+    "target": "EXACT_QUERY_PERIOD_VERSION_MEDIA_ORIGINAL_GRANT_AND_DECISION",
+    "defaultEvidence": "UNVERIFIED_UNTIL_EXPLICIT_VERIFICATION",
+    "durableVerificationProducer": "IMPLEMENTED_OFFLINE_FAKE_PASS",
+    "live": "NOT_RUN_BUDGET_ZERO",
+    "roomCollection": "PASS_EXACT_LOCAL_AND_COLLECTION_ID_ZERO_LAST_GOOD_401_ORDERING",
+    "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
+    "harness": "IG_REACH_EXACT_HTTPS_GET_ALLOWLIST_POSITIVE_BUDGET_ONLY"
+  },
+  "coverage": {
+    "postJournalRestore": "PASS_API37_ORIGINAL_IDENTITY_AND_RESTART_FIXTURE",
+    "cancelBeforeAdmission": "PASS_API37_ZERO_HTTP_AND_CALLBACK",
+    "cancelDuringGet": "PASS_API37_NO_CALLBACK_NO_JOURNAL",
+    "concurrentVerification": "PASS_API37_ONE_CAS_WINNER",
+    "disconnectReconnect": "PASS_API37",
+    "storageFailure": "PASS_API37_TRANSACTION_ROLLBACK",
+    "malformedJournal": "PASS_API37_LOCAL_ERROR_ZERO_HTTP",
+    "production401": "PASS_API37_DIAGNOSTIC_BEFORE_RECONNECT_LAST_GOOD_RETAINED",
+    "cancelAtExactCommitBoundary": "PASS_API37_ROOM_TRANSACTION_BARRIER_ONE_COMMIT_ONE_CALLBACK",
+    "sameLabelFollowerHarnessConcurrentBeforeFirstCommit": "PASS_API37_OLD_RACE_REPRODUCED_NEW_WRITER_ATOMIC_REPLAY",
+    "constrainedPostHarness": "COMPILED_OFFLINE_BUDGET_ALLOWLIST_REDIRECT_RETRY_AND_JOB_IDENTITY_TESTED; LIVE_NOT_RUN",
+    "mediaDiscovery": "NOT_RUN_NO_INDEPENDENT_PROVIDER_READBACK; caller input explicitly UNVERIFIED",
+    "postLive": "NOT_RUN_BUDGET_ZERO",
+    "realProviderFaultInjection": "NOT_RUN",
+    "fullUiInstrumentation": "NOT_RUN",
+    "productionV8Consumer": "NOT_RUN_WAIT_MAIN_V7_SHA",
+    "api23Api36CurrentSource": "NOT_RUN_ONLY_API37_IMAGE_AVAILABLE"
+  },
+  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "followerLive": {
+    "status": "PASS_AUTHORIZED_CLONE",
+    "metaGetRequests": 6,
+    "perChannelRequests": 3,
+    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "reconciliation": "docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json",
+    "originalInstall": "com.socialpilot.app.manualqa / v6 / 0.1.0; not upgraded or cleared",
+    "clone": "Same-signature in-place v6->v7 on read-only AVD copy; real Room/Keystore/provider; process restarts verified",
+    "afterCloneStop": "Ephemeral clone data discarded; non-secret app reports retained. Original install has no imported/backfilled snapshots.",
+    "T1": "PASS_REAL_APP_BOTH_CHANNELS",
+    "T2": "PASS_REAL_APP_BOTH_CHANNELS",
+    "expectedActual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
+    "projectionV8Consumer": "NOT_RUN_WAIT_MAIN_V7; actual arithmetic is existing compiled AnalyticsCalculator JVM replay",
+    "remainingAuthorizedRequests": 0,
+    "proxyAndCloneStopped": true,
+    "scope": "HISTORICAL_AUTHORIZED_CLONE_CAPTURE_2026_12_08_NOT_RERUN_ON_NEW_SOURCE"
+  },
+  "metaRequestsThisContinuation": 0,
+  "remainingAuthorizedMetaRequests": 0,
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
+  "ticketComplete": false,
+  "mergeOrIssueClose": false,
+  "sourceState": "SOURCE_COMMITTED",
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT; metric GET does not verify media classification",
+  "priorVerification": "docs/evidence/sp-045/post-verification-2026-12-09/results.json"
+}

@@ -1,0 +1,7 @@
+d6e3880a821c1369566913be3c37a431  databases/socialpilot.db
+
+83ae9cdfba155e0230f4c8eda23c9940  databases/socialpilot.db-wal
+
+cd7f444599ad3a72f9339b0370826b6f  no_backup/androidx.work.workdb
+
+a7384dc9d9671e0080eec09174ba905c  no_backup/androidx.work.workdb-wal
