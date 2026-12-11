@@ -1,3 +1,5 @@
+> Hiện hành 11/12/2026: [gói candidate review](../sp-046-review-2026-12-11.md), source71845d6; mapping bộ7GET SP-045 mới và calculator replay offline. Production v8/consumer vẫn NOT_RUN_WAIT_MAIN_V7_SHA; ACK cũ không thay acceptance. Các mốc dưới đây là lịch sử.
+
 # SP-046 — Source port và query đề xuất
 
 ## Hiện hành · 01/12/2026 · continuation production

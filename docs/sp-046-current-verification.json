@@ -59,13 +59,28 @@
   "productionFreshAnd1Through7To8": "NOT_RUN_GATE_CLOSED",
   "combinedAppContainerAndHandoffConflicts": "NOT_RESOLVED_BEFORE_GATE",
   "followerInputs": {
-    "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
-    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "status": "FILTERED_REAL_EVIDENCE_AVAILABLE_OFFLINE_CALCULATOR_PASS",
+    "sourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
+    "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
     "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
-    "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
+    "mapping": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
+    "projectionConsumer": "NOT_RUN_PRODUCTION_V8",
+    "previousInputReference": {
+      "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
+      "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+      "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+      "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
+    }
   },
   "ticketComplete": false,
   "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
   "publicationAssessmentDate": "2026-12-09",
-  "fullUiInstrumentation": "NOT_RUN"
+  "fullUiInstrumentation": "NOT_RUN",
+  "reviewPreparation20261211": {
+    "report": "docs/sp-046-review-2026-12-11.md",
+    "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
+    "androidSourceUnchanged": true,
+    "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
+    "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+  }
 }

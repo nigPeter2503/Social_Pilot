@@ -1,0 +1,169 @@
+{
+  "sourceHead": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
+  "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "mode": "OFFLINE_REAL_EVIDENCE_CALCULATOR_REPLAY",
+  "newMetaRequests": 0,
+  "productionProjectionConsumer": "NOT_RUN_WAIT_MAIN_V7_SHA",
+  "sourceFiles": [
+    {
+      "path": "results.json",
+      "sha256": "bf13d552e2db4704d02c6a8cf38868e2f79fa6d81ba2b13fe2e087d30f5219e2"
+    },
+    {
+      "path": "follower-reconciliation.json",
+      "sha256": "bf3bd3df378c1f0743989152480a2402c6310671e6eeca3771dae3d9b5202dc8"
+    },
+    {
+      "path": "source-apk-integrity.json",
+      "sha256": "3d9e59b03b0c39d943dee6bacf19c94aa63f5c0e1fd1ac6f28f6d1d586471f19"
+    },
+    {
+      "path": "F2.json",
+      "sha256": "36235c8fb19345eb0d85438ab682ecb559c6a1b7a5eb31ac6977a5ba91556691"
+    },
+    {
+      "path": "F3.json",
+      "sha256": "b692132943f7adaf8251d75b94897c272ea9ea18796938aab89be9a162d63b49"
+    },
+    {
+      "path": "I2.json",
+      "sha256": "3707f500e5d4c37fe0613bb2c4d095f2e8370804fcb1bd0a75bf94b7e0efeff7"
+    },
+    {
+      "path": "I3.json",
+      "sha256": "33466cfbbf4201f3a67de4393fcce7d504089a20bcae83b46f67de7075e456f6"
+    },
+    {
+      "path": "restart-F2.json",
+      "sha256": "4e35cc7d1be6643c7569f4bd9cd8c13d563e310530396d183f299c493b7fe473"
+    },
+    {
+      "path": "restart-F3.json",
+      "sha256": "a70fb1a5596310c2dbe0f1c3730cd82d6480c0d8cfe2181acaac35d964555e23"
+    },
+    {
+      "path": "restart-I2.json",
+      "sha256": "df8a9d7c89787a6d8b80ced08b4a99de2b403f384b6eb2eec1b80ff63fd4b1ac"
+    },
+    {
+      "path": "restart-I3.json",
+      "sha256": "58b951b5e4ae3fae9ef992d4853b73d19fd6b4e1c4c7c3d612b3f73c77caecb2"
+    }
+  ],
+  "inputs": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "providerAccountId": "1427548503779474",
+      "definition": {
+        "aggregation": "LATEST",
+        "componentDefinitionIds": [],
+        "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+        "entityType": "CHANNEL",
+        "measurementKind": "GAUGE",
+        "metricKey": "FOLLOWER_COUNT",
+        "permitsNegative": false,
+        "providerMetricName": "followers_count",
+        "unit": "COUNT"
+      },
+      "source": "API_THAT",
+      "sourceRef": "SP-045:app-follower-v1",
+      "observedAtBasis": "COLLECTION",
+      "T1": {
+        "collectionId": "d855ff07-9891-4a1c-bf0e-b5e61a096722",
+        "snapshotId": "b91d4155-88db-4db0-a145-9cbd1d5530c9",
+        "attemptId": "3fabfe2f-5fae-4f19-920d-d7b238e3ad66",
+        "startedAt": 1796931004568,
+        "collectedAt": 1796931006328,
+        "observedAt": 1796931006328,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "T2": {
+        "collectionId": "d97deb19-aa49-4bd9-b223-f3b0d0fc531f",
+        "snapshotId": "83534a4c-d849-40a3-9bb8-2e1fe0d24316",
+        "attemptId": "0e878739-32b4-4498-b4fd-eb3f7c6f4d70",
+        "startedAt": 1796931101832,
+        "collectedAt": 1796931103145,
+        "observedAt": 1796931103145,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "spacingMs": 96817,
+      "arithmeticDelta": 0,
+      "gapReason": null,
+      "basis": "Scoped arithmetic reconciliation of exact Room readbacks; not a new AnalyticsCalculator execution or multi-day schedule history",
+      "connectionRevision": 1,
+      "apiVersion": "v27.0",
+      "phases": [
+        "F2",
+        "F3"
+      ],
+      "expectedDelta": 0,
+      "expectedGrowthPercent": 0,
+      "window": {
+        "start": 1796931006328,
+        "end": 1796931103145,
+        "zone": "Asia/Ho_Chi_Minh"
+      }
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "providerAccountId": "17841459976957663",
+      "definition": {
+        "aggregation": "LATEST",
+        "componentDefinitionIds": [],
+        "definitionId": "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1",
+        "entityType": "CHANNEL",
+        "measurementKind": "GAUGE",
+        "metricKey": "FOLLOWER_COUNT",
+        "permitsNegative": false,
+        "providerMetricName": "followers_count",
+        "unit": "COUNT"
+      },
+      "source": "API_THAT",
+      "sourceRef": "SP-045:app-follower-v1",
+      "observedAtBasis": "COLLECTION",
+      "T1": {
+        "collectionId": "9d937820-7a27-4378-bb3f-4bd8a9baeeeb",
+        "snapshotId": "2bd526a1-65d6-44d7-bbff-b59d8ed1f7a8",
+        "attemptId": "73ebaf96-d28a-44e2-b1ff-8a1e8a572ff8",
+        "startedAt": 1796931008511,
+        "collectedAt": 1796931010131,
+        "observedAt": 1796931010131,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "T2": {
+        "collectionId": "be4f3d75-b188-4fd0-a126-10ccec7226c8",
+        "snapshotId": "4c8dcd9e-c47d-4c87-8c93-afa3df5c2ae5",
+        "attemptId": "acdb05b8-ab43-436f-bf1d-7dc1014efe36",
+        "startedAt": 1796931105375,
+        "collectedAt": 1796931106705,
+        "observedAt": 1796931106705,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "spacingMs": 96574,
+      "arithmeticDelta": 0,
+      "gapReason": null,
+      "basis": "Scoped arithmetic reconciliation of exact Room readbacks; not a new AnalyticsCalculator execution or multi-day schedule history",
+      "connectionRevision": 1,
+      "apiVersion": "v27.0",
+      "phases": [
+        "I2",
+        "I3"
+      ],
+      "expectedDelta": 0,
+      "expectedGrowthPercent": 0,
+      "window": {
+        "start": 1796931010131,
+        "end": 1796931106705,
+        "zone": "Asia/Ho_Chi_Minh"
+      }
+    }
+  ],
+  "calculator": "PASS_TWO_ACCOUNTS_DELTA_GROWTH_PROVENANCE_WEEK",
+  "limits": "No Room mapper/repository/production v8 execution. Captured success only; no live null/error or multi-day history. Account verified at input mapping; DTO uses Channel/revision."
+}

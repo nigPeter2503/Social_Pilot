@@ -33,7 +33,7 @@
     },
     {
       "owner": "Nghị",
-      "required": "Implement POST target binding with current PublishedPost ownership and per-metric/query/media/version evidence. Follower credentials and six-GET scope already validated; budget exhausted, no additional requests authorized."
+      "required": "Integrate current PublishedPost ownership and per-metric/query/media/version evidence only after main v7 and separate production authorization. Seven-GET evidence available offline; budget exhausted. Metadata IMAGE/FEED remains report-only UNVERIFIED_CALLER_INPUT."
     },
     {
       "owner": "Thiện",
@@ -51,15 +51,23 @@
   "sourceState": "SOURCE_COMMITTED",
   "sourcePublication": "docs/evidence/sp-046/p2-2026-12-08/publication.json",
   "productionV8Gate": "WAIT_MAIN_V7_SHA",
-  "followerInputStatus": "REAL_TWO_POINTS_PER_CHANNEL_ON_AUTHORIZED_SP045_CLONE",
-  "followerInputSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "followerInputStatus": "SEVEN_GET_FILTERED_EVIDENCE_OFFLINE_CALCULATOR_PASS",
+  "followerInputSourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
   "followerInputEvidencePR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
-  "productionProjectionReconciliation": "NOT_RUN_GATE_CLOSED",
+  "productionProjectionReconciliation": "NOT_RUN_WAIT_MAIN_V7_SHA",
   "candidateP2Evidence": "docs/evidence/sp-046/p2-2026-12-08/results.json",
   "note": "Live arithmetic replay is not production v8 projection/builder acceptance; original install remains v6.",
   "publicationAssessmentDate": "2026-12-09",
   "scope": "PRODUCTION_V8_PROJECTION_RECONCILIATION_ONLY; separate SP045 follower input evidence below",
-  "followerInputMetaRequests": 6,
+  "followerInputMetaRequests": 7,
   "followerInputRemainingAuthorizedRequests": 0,
-  "followerInputReconciliation": "https://github.com/nigPeter2503/Social_Pilot/blob/feat/sp-045-production-snapshots/docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json"
+  "followerInputReconciliation": "https://github.com/nigPeter2503/Social_Pilot/blob/0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e/docs/evidence/sp-045/seven-get-resume-2026-12-11/follower-reconciliation.json",
+  "historicalFollowerInput": {
+    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "metaRequests": 6,
+    "reconciliation": "https://github.com/nigPeter2503/Social_Pilot/blob/feat/sp-045-production-snapshots/docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json"
+  },
+  "offlineCalculatorReplay": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
+  "newMetaRequests20261211": 0,
+  "reviewAssessmentDate": "2026-12-11"
 }
