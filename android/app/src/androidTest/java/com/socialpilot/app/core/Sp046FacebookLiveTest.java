@@ -40,11 +40,14 @@ public final class Sp046FacebookLiveTest {
         assertEquals(MetricLiveRunner.IsolatedApplication.class, context.getApplicationContext().getClass());
         String phase = args.getString("sp046Phase", "PREFLIGHT");
         boolean ownerImportAuthorized = "true".equals(args.getString("sp046OwnerImport"));
+        String followupApproval = args.getString("sp046ShareFollowup");
+        boolean followup = Sp046ShareFollowupPlan.APPROVAL.equals(followupApproval);
         JsonObject report = new JsonObject(); report.addProperty("phase", phase);
         report.addProperty("pid", android.os.Process.myPid()); report.addProperty("at", System.currentTimeMillis());
         report.addProperty("channelId", CHANNEL); report.addProperty("providerAccountId", ACCOUNT);
         report.addProperty("postId", POST); report.addProperty("revision", 1);
         report.addProperty("ownerImportAuthorized", ownerImportAuthorized);
+        if (followup) report.addProperty("followupApproval", followupApproval);
         report.addProperty("startup", "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER");
         JsonObject before = MetricInventory.read(context); report.add("inventoryBefore", before);
         assertEquals("Do not silently migrate the live clone", 7, before.get("appDatabaseVersion").getAsInt());
@@ -73,6 +76,13 @@ public final class Sp046FacebookLiveTest {
             }
             report.add("localRootIdentities", localRoots);
             var prefs = context.getSharedPreferences("sp046_approved_live10_20261211", Context.MODE_PRIVATE);
+            Map<String, Boolean> used = new LinkedHashMap<>(), passed = new LinkedHashMap<>();
+            List<String> receiptNames = new ArrayList<>(PHASES); receiptNames.add("VS2");
+            for (String receipt : receiptNames) {
+                used.put(receipt, prefs.getBoolean("used-" + receipt, false));
+                passed.put(receipt, prefs.getBoolean("ok-" + receipt, false));
+            }
+            report.add("phaseReceipts", json.toJsonTree(Map.of("used", used, "passed", passed)));
             RoomSnapshotDao snapshots = new RoomSnapshotDao(db, FollowerResult.Source.API_THAT, new RoomPostOwnership(db, FollowerResult.Source.API_THAT));
             Snapshot.Scope scope = new Snapshot.Scope(Platform.FACEBOOK, FollowerRequest.Account.FACEBOOK_PAGE, CHANNEL, ACCOUNT, 1);
             if ("PREFLIGHT".equals(phase) || "READBACK".equals(phase)) {
@@ -92,17 +102,24 @@ public final class Sp046FacebookLiveTest {
                         ? "OWNER_IMPORT_PREFLIGHT_READY" : "OWNED_TARGET_MISMATCH_STOP");
                 save(context, report); return;
             }
-            int index = PHASES.indexOf(phase); assertTrue("Unknown approved phase", index >= 0);
+            String originalPhase = followup ? Sp046ShareFollowupPlan.originalPhase(phase) : phase;
+            int index = PHASES.indexOf(originalPhase); assertTrue("Unknown approved phase", index >= 0);
+            if (followup) {
+                Sp046ShareFollowupPlan.requireReady(followupApproval, phase, used, passed);
+                assertEquals(PublishedPostRepository.Status.FOUND, owned.status);
+                assertEquals(Sp046ShareFollowupPlan.LOCAL_POST, owned.post.id);
+                assertEquals("sp046-fb-owner-readback-O1", owned.post.ownershipEvidenceRef);
+            }
             assertTrue("Only the separately authorized owner phase can precede local root creation",
                     owned.status == PublishedPostRepository.Status.FOUND || index == 0 && ownerImportAuthorized
                             && owned.status == PublishedPostRepository.Status.MISSING);
             assertEquals("Exactly one approved request per phase", "1", args.getString("metricRequestBudget"));
             assertFalse("No retry or redelivery of a wire phase", prefs.getBoolean("used-" + phase, false));
-            if (index > 0) assertTrue("Previous phase did not pass", prefs.getBoolean("ok-" + PHASES.get(index - 1), false));
-            if (index >= 4) for (String verify : new String[]{"VR","VC","VS"}) assertTrue(prefs.getBoolean("ok-" + verify, false));
+            if (!followup && index > 0) assertTrue("Previous phase did not pass", prefs.getBoolean("ok-" + PHASES.get(index - 1), false));
+            if (index >= 4) for (String verify : new String[]{"VR","VC",followup ? "VS2" : "VS"}) assertTrue(prefs.getBoolean("ok-" + verify, false));
             if (index >= 7) assertTrue("Real T2 must be later than matching T1", System.currentTimeMillis()
                     - prefs.getLong("received-" + PHASES.get(index - 3), Long.MAX_VALUE) >= 60000);
-            String url = Sp046FacebookPlan.url(phase); report.addProperty("approvedUrl", url);
+            String url = Sp046FacebookPlan.url(originalPhase); report.addProperty("approvedUrl", url);
             budget = new MetricWireBudget(1, HttpUrl.get(url));
             awaitArm(context, report, args.getString("metricWireNonce"));
             assertTrue("Persist phase consumption before provider IO", prefs.edit().putBoolean("used-" + phase, true).commit());
@@ -152,7 +169,7 @@ public final class Sp046FacebookLiveTest {
                         json.toJson(snapshots.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE)));
                 report.addProperty("measurementCreated", false);
             } else {
-                PostRequest.Query query = Sp046FacebookPlan.query(phase);
+                PostRequest.Query query = Sp046FacebookPlan.query(originalPhase);
                 String group = index < 4 ? phase : phase.substring(0, 2);
                 if (!prefs.contains("id-" + group)) assertTrue(prefs.edit().putString("id-" + group, UUID.randomUUID().toString())
                         .putLong("start-" + group, System.currentTimeMillis()).commit());
