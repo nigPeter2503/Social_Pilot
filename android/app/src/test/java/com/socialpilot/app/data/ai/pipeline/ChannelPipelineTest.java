@@ -505,6 +505,8 @@ public final class ChannelPipelineTest {
         retired.set(true);
         assertNull(session.snapshot().branch("page-1"));
         provider.releaseHang.run();
+        // The observer can report a settled snapshot while the hidden branch is still finishing.
+        assertTrue("Retired provider attempt did not finish", provider.hungAttemptFinished.await(5, TimeUnit.SECONDS));
         assertTrue(recorder.settled.await(5, TimeUnit.SECONDS));
         assertNull(recorder.last().branch("page-1"));
         assertEquals(ChannelBranch.Status.TEXT_READY, recorder.last().branch("ig-1").status);
@@ -1065,6 +1067,7 @@ public final class ChannelPipelineTest {
         final List<AiRequest> prepared = new CopyOnWriteArrayList<>();
         final List<Listener> listeners = new CopyOnWriteArrayList<>();
         final CountDownLatch hanging = new CountDownLatch(1);
+        final CountDownLatch hungAttemptFinished = new CountDownLatch(1);
         volatile CyclicBarrier barrier;
         volatile String failStep;
         volatile String failPrepareStep;
@@ -1098,14 +1101,18 @@ public final class ChannelPipelineTest {
                         releaseHang = cancelled::countDown;
                         hanging.countDown();
                         await(cancelled);
-                        if (completeAfterCancel) {
-                            listener.onEvent(AiEvent.text(request, 3, " late result"));
-                            listener.onEvent(AiEvent.terminal(request, 4, AiEvent.Type.COMPLETED, null,
-                                    new AiUsage(10L, 5L, 15L, 0L, null), false, true));
-                            return;
+                        try {
+                            if (completeAfterCancel) {
+                                listener.onEvent(AiEvent.text(request, 3, " late result"));
+                                listener.onEvent(AiEvent.terminal(request, 4, AiEvent.Type.COMPLETED, null,
+                                        new AiUsage(10L, 5L, 15L, 0L, null), false, true));
+                            } else {
+                                listener.onEvent(AiEvent.terminal(request, 3, AiEvent.Type.CANCELLED, null,
+                                        AiUsage.MISSING, false, true));
+                            }
+                        } finally {
+                            hungAttemptFinished.countDown();
                         }
-                        listener.onEvent(AiEvent.terminal(request, 3, AiEvent.Type.CANCELLED, null,
-                                AiUsage.MISSING, false, true));
                         return;
                     }
                     CyclicBarrier both = barrier;

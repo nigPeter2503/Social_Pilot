@@ -9,6 +9,7 @@ import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.MemoryLedgerStore;
 import com.socialpilot.app.domain.contract.BudgetManager;
 import com.socialpilot.app.domain.contract.ai.AiCostEstimate;
+import com.socialpilot.app.domain.contract.ai.AiError;
 import com.socialpilot.app.domain.contract.ai.AiEvent;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
@@ -30,6 +31,7 @@ import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
@@ -155,6 +157,139 @@ public final class AiGatewayTest {
         assertEquals("fixture-2026-11-23", record.priceRevision);
         assertEquals("Xin chào", collector.finished.get().text);
         assertEquals(AiEvent.Type.COMPLETED, collector.finished.get().terminal.type);
+    }
+
+    @Test public void fallbackFixtureUsesFreshReservationAndOneDeliveredResult() {
+        Scripted secondary = new Scripted();
+        secondary.usage = new AiUsage(10L, 5L, 15L, 0L, null);
+        providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.PROVIDER_UNAVAILABLE, false));
+        providers.put(AiRequest.Provider.GEMINI, secondary);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AiGateway.Call draft = call("draft");
+        Collector primary = new Collector();
+        AiGateway gateway = gateway(budget, manual);
+        AiGateway.Submission first = gateway.submit(draft, primary);
+        queued.remove(0).run();
+
+        Collector result = new Collector() {
+            @Override public void onFinished(AiGateway.Finished finished) {
+                assertNull("duplicate final result", this.finished.get());
+                super.onFinished(finished);
+            }
+        };
+        AiGateway.Submission alternate = fixtureFallback(draft, primary.finished.get(), false, gemini, result);
+        assertTrue(alternate.accepted());
+        queued.remove(0).run();
+        AiRequest request = secondary.prepared.get(0);
+        secondary.finishAgain(request);
+        assertNotEquals(first.requestId, request.requestId);
+        assertEquals(draft.sessionId, request.sessionId);
+        assertEquals(draft.channelId, request.channelId);
+        assertEquals(draft.connectionRevision, request.connectionRevision);
+        assertEquals(draft.stepId, request.stepId);
+        assertEquals(Arrays.asList("reserve:" + first.requestId, "release:" + first.requestId,
+                "reserve:" + alternate.requestId, "settle:" + alternate.requestId), budget.calls);
+        assertEquals(1, secondary.runs);
+        assertEquals("ok", result.finished.get().text);
+        assertEquals(Long.valueOf(30), result.finished.get().usage.estimateMicros);
+        assertSame(openAi, selections.selected(AiTaskType.CONTENT_TEXT));
+    }
+
+    @Test public void fallbackFixtureStopsAfterPossibleDispatchOrCancellation() {
+        Scripted secondary = new Scripted();
+        providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.PROVIDER_UNAVAILABLE, true));
+        providers.put(AiRequest.Provider.GEMINI, secondary);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AiGateway.Call draft = call("draft");
+        Collector primary = new Collector();
+        AiGateway.Submission first = gateway(budget, manual).submit(draft, primary);
+        queued.remove(0).run();
+        assertNull(fixtureFallback(draft, primary.finished.get(), false, gemini, new Collector()));
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, usage.records.get(first.requestId).settlement);
+
+        providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.CONNECTION_FAILED, false));
+        Collector beforeDispatch = new Collector();
+        gateway(budget, manual).submit(draft, beforeDispatch);
+        queued.remove(0).run();
+        assertNull(fixtureFallback(draft, beforeDispatch.finished.get(), true, gemini, new Collector()));
+        assertNull(fixtureFallback(call("other-step"), beforeDispatch.finished.get(),
+                false, gemini, new Collector()));
+        assertTrue(secondary.prepared.isEmpty());
+        assertEquals(2, budget.count("reserve:"));
+    }
+
+    @Test public void fallbackFixtureRespectsAlternateKeyModelCapAndBudget() {
+        Scripted secondary = new Scripted();
+        providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.CONNECTION_FAILED, false));
+        providers.put(AiRequest.Provider.GEMINI, secondary);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AiGateway.Call draft = call("draft");
+        Collector primary = new Collector();
+        gateway(budget, manual).submit(draft, primary);
+        queued.remove(0).run();
+
+        AiGateway.Finished failure = primary.finished.get();
+        usableKeys.remove(AiRequest.Provider.GEMINI);
+        assertEquals(AiGateway.Rejection.KEY_NOT_USABLE,
+                fixtureFallback(draft, failure, false, gemini, new Collector()).rejection);
+        usableKeys.add(AiRequest.Provider.GEMINI);
+        ModelEntry small = new ModelEntry(new ModelCapabilities(AiRequest.Provider.GEMINI,
+                "fixture-small", SUPPORTED, SUPPORTED, UNSUPPORTED, SUPPORTED, 50),
+                EnumSet.of(AiTaskType.CONTENT_TEXT), ModelEntry.Verification.VERIFIED, PRICE, "fixture");
+        assertEquals(ModelEntry.Block.OUTPUT_CAP_EXCEEDED,
+                fixtureFallback(draft, failure, false, small, new Collector()).block);
+        assertEquals(1, budget.count("reserve:"));
+        budget.next = BudgetManager.Admission.LIMIT_REACHED;
+        assertEquals(AiGateway.Rejection.BUDGET_LIMIT_REACHED,
+                fixtureFallback(draft, failure, false, gemini, new Collector()).rejection);
+        assertTrue(secondary.prepared.isEmpty());
+    }
+
+    @Test public void fallbackFixtureReportsSecondaryQuotaWithoutResultOrThirdAttempt() {
+        providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.CONNECTION_FAILED, false));
+        providers.put(AiRequest.Provider.GEMINI, failedAttempt(AiError.Code.QUOTA_EXHAUSTED, true));
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AiGateway.Call draft = call("draft");
+        Collector primary = new Collector();
+        gateway(budget, manual).submit(draft, primary);
+        queued.remove(0).run();
+        Collector secondary = new Collector();
+        assertTrue(fixtureFallback(draft, primary.finished.get(), false, gemini, secondary).accepted());
+        queued.remove(0).run();
+        assertEquals(AiError.Code.QUOTA_EXHAUSTED, secondary.finished.get().terminal.error.code);
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, secondary.finished.get().usage.settlement);
+        assertEquals("", secondary.finished.get().text);
+        assertTrue(queued.isEmpty());
+        assertEquals(2, budget.count("reserve:"));
+    }
+
+    /** Test-only proposed transition. An explicit attempt-scoped model never changes the saved selection. */
+    private AiGateway.Submission fixtureFallback(AiGateway.Call call, AiGateway.Finished first,
+                                                  boolean cancelled, ModelEntry alternate, Collector result) {
+        if (cancelled || first.budgetStopped || first.ledgerWriteFailed
+                || first.terminal.type != AiEvent.Type.FAILED || first.terminal.mayHaveDispatched
+                || first.terminal.partial || !first.text.isEmpty() || first.usage == null
+                || first.usage.settlement != UsageRecord.Settlement.RELEASED) return null;
+        AiRequest request = first.request;
+        if (!Objects.equals(call.sessionId, request.sessionId)
+                || !Objects.equals(call.channelId, request.channelId)
+                || !Objects.equals(call.connectionRevision, request.connectionRevision)
+                || !Objects.equals(call.stepId, request.stepId)) return null;
+        AiError.Code code = first.terminal.error.code;
+        if (code != AiError.Code.PROVIDER_UNAVAILABLE && code != AiError.Code.CONNECTION_FAILED) return null;
+        if (alternate.provider() == first.request.provider) return null;
+        return new AiGateway(task -> alternate, providers, usableKeys::contains, budget, manual, () -> now)
+                .submit(call, result);
+    }
+
+    private static AiProvider failedAttempt(AiError.Code code, boolean mayHaveDispatched) {
+        return (request, listener) -> new AiProvider.Attempt() {
+            @Override public void cancel() {}
+            @Override public void run() {
+                listener.onEvent(AiEvent.terminal(request, 1, AiEvent.Type.FAILED,
+                        new AiError(code, null), AiUsage.MISSING, false, mayHaveDispatched));
+            }
+        };
     }
 
     @Test public void dispatchedCallWithMissingOrPartialUsageStaysUncertain() {

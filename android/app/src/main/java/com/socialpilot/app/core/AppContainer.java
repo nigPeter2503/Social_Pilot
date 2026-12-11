@@ -170,7 +170,7 @@ public final class AppContainer {
                 CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
         channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
-        instagram = new InstagramPublishRepository(app, oauthStore, graph);
+        instagram = new InstagramPublishRepository(app, oauthStore, graph, database.editor());
         metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
