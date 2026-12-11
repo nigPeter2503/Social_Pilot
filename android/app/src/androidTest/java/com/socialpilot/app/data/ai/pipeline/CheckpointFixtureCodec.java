@@ -3,6 +3,7 @@ package com.socialpilot.app.data.ai.pipeline;
 import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
+import com.socialpilot.app.domain.agent.ImageAsset;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.agent.PipelineStage;
 import com.socialpilot.app.domain.agent.RuleCheck;
@@ -14,7 +15,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Versioned text checkpoint projection. Settlement is read separately from the ledger by requestId. */
+/** Versioned checkpoint projection for the Room fixture. The ledger owns cost and settlement. */
 final class CheckpointFixtureCodec {
     private static final int FORMAT = 1;
 
@@ -62,13 +63,18 @@ final class CheckpointFixtureCodec {
     }
 
     private static JSONObject encodeStage(StageResult stage) throws JSONException {
-        return new JSONObject().put("step", stage.stage.name()).put("status", stage.status.name())
+        JSONObject row = new JSONObject().put("step", stage.stage.name()).put("status", stage.status.name())
                 .put("attempt", stage.attempt).put("requestId", stage.requestId).put("text", stage.text)
                 .put("rejection", stage.rejection).put("block", stage.block)
                 .put("error", stage.error == null ? null : stage.error.code.name())
                 .put("retryAfter", stage.error == null ? null : stage.error.retryAfterSeconds)
                 .put("budgetStopped", stage.budgetStopped)
                 .put("startedAt", stage.startedAtMillis).put("finishedAt", stage.finishedAtMillis);
+        if (stage.stage == PipelineStage.IMAGE) {
+            row.put("imageReason", stage.imageReason).put("ledgerWriteFailed", stage.ledgerWriteFailed);
+            if (stage.image != null) row.put("image", encodeImage(stage.image));
+        }
+        return row;
     }
 
     private static ChannelBranch decodeBranch(JSONObject row) throws JSONException {
@@ -77,11 +83,14 @@ final class CheckpointFixtureCodec {
         JSONArray encoded = row.getJSONArray("stages");
         PipelineStage[] expected = PipelineStage.values();
         if (encoded.length() != expected.length) throw new JSONException("invalid stage count");
+        boolean includeImages = !StageResult.Status.NOT_IMPLEMENTED.name().equals(
+                encoded.getJSONObject(PipelineStage.IMAGE.ordinal()).getString("status"));
+        ChannelBranch initial = ChannelBranch.initial(target, includeImages);
         List<StageResult> stages = new ArrayList<>();
         for (int i = 0; i < expected.length; i++) {
             JSONObject stage = encoded.getJSONObject(i);
             if (!expected[i].name().equals(stage.getString("step"))) throw new JSONException("invalid stage order");
-            stages.add(decodeStage(expected[i], stage));
+            stages.add(decodeStage(initial.stage(expected[i]), stage));
         }
         String failed = optional(row, "failedStage");
         JSONObject rule = row.optJSONObject("ruleCheck");
@@ -89,8 +98,7 @@ final class CheckpointFixtureCodec {
                 failed == null ? null : PipelineStage.valueOf(failed), rule == null ? null : decodeRule(rule));
     }
 
-    private static StageResult decodeStage(PipelineStage step, JSONObject row) throws JSONException {
-        StageResult result = StageResult.initial(step);
+    private static StageResult decodeStage(StageResult result, JSONObject row) throws JSONException {
         StageResult.Status status = StageResult.Status.valueOf(row.getString("status"));
         if (status == result.status) return result;
         if (status == StageResult.Status.NOT_STARTED || status == StageResult.Status.NOT_IMPLEMENTED) {
@@ -108,7 +116,29 @@ final class CheckpointFixtureCodec {
         String code = optional(row, "error");
         Long retryAfter = row.isNull("retryAfter") ? null : row.getLong("retryAfter");
         AiError error = code == null ? null : new AiError(AiError.Code.valueOf(code), retryAfter);
+        if (result.stage == PipelineStage.IMAGE) {
+            JSONObject image = row.optJSONObject("image");
+            return active.imageFinished(status, requestId, image == null ? null : decodeImage(image),
+                    optional(row, "imageReason"), error, null, null, row.getBoolean("budgetStopped"),
+                    row.optBoolean("ledgerWriteFailed"), finishedAt);
+        }
         return active.finished(status, requestId, active.text, error, null, row.getBoolean("budgetStopped"), finishedAt);
+    }
+
+    private static JSONObject encodeImage(ImageAsset image) throws JSONException {
+        return new JSONObject().put("channelId", image.channelId).put("connectionRevision", image.connectionRevision)
+                .put("kind", image.kind.name()).put("ref", image.ref).put("mimeType", image.mimeType)
+                .put("widthPx", image.widthPx).put("heightPx", image.heightPx).put("byteSize", image.byteSize)
+                .put("sha256", image.sha256).put("specVerified", image.specVerified).put("requestId", image.requestId)
+                .put("templateId", image.templateId).put("fallbackReason", image.fallbackReason);
+    }
+
+    private static ImageAsset decodeImage(JSONObject image) throws JSONException {
+        return new ImageAsset(image.getString("channelId"), image.getLong("connectionRevision"),
+                ImageAsset.Kind.valueOf(image.getString("kind")), image.getString("ref"), image.getString("mimeType"),
+                image.getInt("widthPx"), image.getInt("heightPx"), image.getLong("byteSize"), image.getString("sha256"),
+                image.getBoolean("specVerified"), optional(image, "requestId"), optional(image, "templateId"),
+                optional(image, "fallbackReason"));
     }
 
     private static JSONObject encodeRule(RuleCheck rule) throws JSONException {

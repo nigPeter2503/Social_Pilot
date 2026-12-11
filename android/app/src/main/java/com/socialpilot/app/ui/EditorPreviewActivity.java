@@ -18,6 +18,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -90,6 +92,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean publishJobsLoaded;
     private boolean enqueueing;
     private int publishFeedback;
+    private final ActivityResultLauncher<Intent> instagramForm = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> load());
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -541,24 +545,36 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void renderPublish(boolean changed) {
-        PublishJobEntity job = currentPublishJob();
-        boolean canSubmit = loaded && publishJobsLoaded && !busy && !enqueueing
+        boolean canHandoff = loaded && !busy && !enqueueing
                 && !changed && !draftConflict && !imageMissing
-                && target != null && current != null && current.versionId.equals(target.approvedVersionId)
-                && "FACEBOOK".equals(target.platform) && current.imageReference != null;
-        boolean canResume = job != null && ("QUEUED".equals(job.state) || "PUBLISHED_URL_PENDING".equals(job.state));
-        boolean canRetry = job != null && job.canRetryBeforeDispatch();
+                && target != null && current != null && current.versionId.equals(target.approvedVersionId);
         boolean instagram = target != null && "INSTAGRAM".equals(target.platform);
-        binding.publishVersion.setVisibility(canSubmit && (job == null || canResume || canRetry) ? View.VISIBLE : View.GONE);
-        binding.publishVersion.setEnabled(canSubmit && (job == null || canResume || canRetry));
-        int publishAction = canRetry ? R.string.editor_publish_retry : canResume
-                ? R.string.editor_publish_resume : R.string.editor_publish_button;
-        binding.publishVersion.setText(publishAction == R.string.editor_publish_button && current != null
-                ? getString(R.string.sp_editor_queue_version, versionNumber()) : getString(publishAction));
         int status = publishFeedback;
-        if (status == 0 && instagram) status = R.string.editor_instagram_scope;
-        else if (status == 0 && current != null && current.imageReference == null) {
-            status = R.string.editor_publish_image_required;
+        if (instagram) {
+            binding.publishVersion.setVisibility(canHandoff ? View.VISIBLE : View.GONE);
+            binding.publishVersion.setEnabled(canHandoff);
+            binding.publishVersion.setText(R.string.instagram_publish);
+            status = R.string.editor_publish_instagram_url;
+        } else {
+            PublishJobEntity job = currentPublishJob();
+            boolean canSubmit = canHandoff && publishJobsLoaded
+                    && "FACEBOOK".equals(target.platform) && current.imageReference != null;
+            boolean canResume = job != null && ("QUEUED".equals(job.state)
+                    || "PUBLISHED_URL_PENDING".equals(job.state));
+            boolean canRetry = job != null && job.canRetryBeforeDispatch();
+            boolean showAction = canSubmit && (job == null || canResume || canRetry);
+            binding.publishVersion.setVisibility(showAction ? View.VISIBLE : View.GONE);
+            binding.publishVersion.setEnabled(showAction);
+            int publishAction = canRetry ? R.string.editor_publish_retry : canResume
+                    ? R.string.editor_publish_resume : R.string.editor_publish_button;
+            binding.publishVersion.setText(publishAction == R.string.editor_publish_button && current != null
+                    ? getString(R.string.sp_editor_queue_version, versionNumber()) : getString(publishAction));
+            if (status == 0 && job != null) {
+                status = publishHistoryStatus(job, displayedAccount != null
+                        && displayedAccount.scope.connectionRevision == job.connectionRevision);
+            } else if (status == 0 && current != null && current.imageReference == null) {
+                status = R.string.editor_publish_image_required;
+            }
         }
         binding.publishStatus.setVisibility(status == 0 ? View.GONE : View.VISIBLE);
         if (status != 0) binding.publishStatus.setText(status);
@@ -608,7 +624,13 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void confirmPublish() {
-        if (!binding.publishVersion.isEnabled() || current == null) return;
+        if (!binding.publishVersion.isEnabled() || current == null || target == null) return;
+        if ("INSTAGRAM".equals(target.platform)) {
+            long revision = displayedAccount == null ? 0 : displayedAccount.scope.connectionRevision;
+            instagramForm.launch(MainActivity.instagramPublishIntent(this, channelId, revision,
+                    briefId, current.versionId, current.text));
+            return;
+        }
         if (displayedAccount == null) {
             publishFeedback = R.string.editor_publish_connection_required;
             renderPreview();

@@ -11,6 +11,12 @@ import okhttp3.Interceptor;
 public final class ControlledInstagramPublishRepository {
     private ControlledInstagramPublishRepository() {}
 
+    public static InstagramPublishRepository create(Context context, EncryptedOAuthStore connections,
+            AppDatabase database, Interceptor interceptor) {
+        return new InstagramPublishRepository(context, connections,
+                ControlledInstagramGraph.withResponse(interceptor), database.editor());
+    }
+
     public static ChannelRepository channels(AppDatabase database, SecretStore secrets, Interceptor interceptor) {
         return new ChannelRepository(database, secrets, ControlledInstagramGraph.withResponse(interceptor));
     }
