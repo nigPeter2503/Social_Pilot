@@ -17,15 +17,22 @@ public final class SharedUrlParser {
         Matcher matcher = WEB_URL.matcher(sharedText);
         while (matcher.find()) {
             String candidate = matcher.group();
+            int wrapper = matcher.start() == 0 ? -1 : "([{"
+                    .indexOf(sharedText.charAt(matcher.start() - 1));
+            int end = candidate.length();
+            while (end > 0 && ".,;:!?".indexOf(candidate.charAt(end - 1)) >= 0) end--;
+            // Only punctuation AFTER a real outside wrapper can be removed unambiguously.
+            // In "Read https://example.com/?value=!", the final ! belongs to the URL.
+            if (wrapper >= 0 && end > 0 && candidate.charAt(end - 1) == ")]}".charAt(wrapper)
+                    && count(candidate, ")]}".charAt(wrapper)) > count(candidate, "([{"
+                            .charAt(wrapper))) candidate = candidate.substring(0, end);
             while (!candidate.isEmpty()) {
                 char last = candidate.charAt(candidate.length() - 1);
                 int closing = ")]}".indexOf(last);
                 boolean unmatched = closing >= 0
                         && count(candidate, last) > count(candidate, "([{"
                                 .charAt(closing));
-                // Punctuation is ambiguous in a bare URL: preserve it. In prose, trim
-                // sentence punctuation and only excess closing brackets, never balanced URL syntax.
-                if (!unmatched && !(matcher.start() > 0 && ".,;:!?".indexOf(last) >= 0)) break;
+                if (!unmatched) break;
                 candidate = candidate.substring(0, candidate.length() - 1);
             }
             if (candidate.length() > 2048) continue;
