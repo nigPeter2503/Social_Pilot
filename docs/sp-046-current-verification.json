@@ -1,42 +1,36 @@
 {
   "ticket": "SP-046",
   "owner": "Tô Lãng Nghị (TV4)",
-  "assessmentDate": "2026-12-08",
+  "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
-  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
-  "productionDatabaseVersion": 5,
-  "mainDatabaseVersion": 6,
-  "productionV8Gate": "WAIT_MAIN_V7_SHA",
-  "production8Registered": false,
+  "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+  "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "productionDatabaseVersion": 8,
+  "mainDatabaseVersion": 7,
+  "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
+  "production8Registered": true,
   "jvm": {
-    "tests": 735,
-    "suites": 49,
+    "tests": 785,
+    "suites": 55,
     "failures": 0,
     "errors": 0,
-    "skipped": 0
+    "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
   },
   "lint": {
     "errors": 0,
-    "warnings": 8
+    "warnings": 74
   },
   "analytics": "75/75 PASS",
   "devices": {
     "api23": {
-      "cases": 37,
-      "offlineRestartPhases": 6,
-      "totalInvocations": 43,
-      "provider": "FAKE/MO_PHONG",
-      "metaRequests": 0,
-      "log": "docs/evidence/sp-046/p2-2026-12-08/api23.txt"
+      "suite": 75,
+      "restartPhases": 6,
+      "status": "PASS"
     },
     "api36": {
-      "cases": 37,
-      "offlineRestartPhases": 6,
-      "totalInvocations": 43,
-      "provider": "FAKE/MO_PHONG",
-      "metaRequests": 0,
-      "log": "docs/evidence/sp-046/p2-2026-12-08/api36.txt"
+      "suite": 75,
+      "restartPhases": 6,
+      "status": "PASS"
     }
   },
   "findings": {
@@ -56,15 +50,15 @@
     "historical registry API version is not relevance to a currently pinned query/scope",
     "existing post-window attempts, metadata hooks, B/r+1, rollback, cleanup, retention, restart"
   ],
-  "productionFreshAnd1Through7To8": "NOT_RUN_GATE_CLOSED",
-  "combinedAppContainerAndHandoffConflicts": "NOT_RESOLVED_BEFORE_GATE",
+  "productionFreshAnd1Through7To8": "PASS_PRODUCTION_BUILDER",
+  "combinedAppContainerAndHandoffConflicts": "RESOLVED_KEEP_BOTH_WIRINGS",
   "followerInputs": {
     "status": "FILTERED_REAL_EVIDENCE_AVAILABLE_OFFLINE_CALCULATOR_PASS",
     "sourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
     "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
     "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
     "mapping": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
-    "projectionConsumer": "NOT_RUN_PRODUCTION_V8",
+    "projectionConsumer": "PASS_FILTERED_EVIDENCE_PRODUCTION_FACTORY_REPOSITORY_DTO_QA_REOPEN",
     "previousInputReference": {
       "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
       "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
@@ -73,14 +67,147 @@
     }
   },
   "ticketComplete": false,
-  "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
+  "sourceOverlaySha256": null,
   "publicationAssessmentDate": "2026-12-09",
-  "fullUiInstrumentation": "NOT_RUN",
+  "fullUiInstrumentation": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
   "reviewPreparation20261211": {
     "report": "docs/sp-046-review-2026-12-11.md",
     "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
     "androidSourceUnchanged": true,
     "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
     "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+  },
+  "historicalCandidate": {
+    "ticket": "SP-046",
+    "owner": "Tô Lãng Nghị (TV4)",
+    "assessmentDate": "2026-12-08",
+    "timezone": "Asia/Saigon",
+    "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+    "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+    "productionDatabaseVersion": 5,
+    "mainDatabaseVersion": 6,
+    "productionV8Gate": "WAIT_MAIN_V7_SHA",
+    "production8Registered": false,
+    "jvm": {
+      "tests": 735,
+      "suites": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 8
+    },
+    "analytics": "75/75 PASS",
+    "devices": {
+      "api23": {
+        "cases": 37,
+        "offlineRestartPhases": 6,
+        "totalInvocations": 43,
+        "provider": "FAKE/MO_PHONG",
+        "metaRequests": 0,
+        "log": "docs/evidence/sp-046/p2-2026-12-08/api23.txt"
+      },
+      "api36": {
+        "cases": 37,
+        "offlineRestartPhases": 6,
+        "totalInvocations": 43,
+        "provider": "FAKE/MO_PHONG",
+        "metaRequests": 0,
+        "log": "docs/evidence/sp-046/p2-2026-12-08/api36.txt"
+      }
+    },
+    "findings": {
+      "missingDurablePlan": "FIXED_CANDIDATE_RED_TO_GREEN",
+      "mixedJobOutsideCohort": "FIXED_CANDIDATE_RED_TO_GREEN"
+    },
+    "regressionCases": [
+      "missing/deleted/malformed plan preserves previous sequence/payload with no provider call",
+      "plan deleted after collect cannot materialize",
+      "unbound mapper cannot use cache path for durable UUID",
+      "committed replay needs no finished plan and never promotes old commit",
+      "valid-plan provider failure commits errors plus retained good",
+      "mixed follower/post empty cohort keeps follower",
+      "two cohorts filter exact owned targets with collection/startedAt/scope/version intact",
+      "irrelevant/foreign/missing/stale targets create no empty plan/commit",
+      "one query commit failure does not block another cohort",
+      "historical registry API version is not relevance to a currently pinned query/scope",
+      "existing post-window attempts, metadata hooks, B/r+1, rollback, cleanup, retention, restart"
+    ],
+    "productionFreshAnd1Through7To8": "NOT_RUN_GATE_CLOSED",
+    "combinedAppContainerAndHandoffConflicts": "NOT_RESOLVED_BEFORE_GATE",
+    "followerInputs": {
+      "status": "FILTERED_REAL_EVIDENCE_AVAILABLE_OFFLINE_CALCULATOR_PASS",
+      "sourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
+      "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+      "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+      "mapping": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
+      "projectionConsumer": "NOT_RUN_PRODUCTION_V8",
+      "previousInputReference": {
+        "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
+        "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+        "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+        "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
+      }
+    },
+    "ticketComplete": false,
+    "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
+    "publicationAssessmentDate": "2026-12-09",
+    "fullUiInstrumentation": "NOT_RUN",
+    "reviewPreparation20261211": {
+      "report": "docs/sp-046-review-2026-12-11.md",
+      "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
+      "androidSourceUnchanged": true,
+      "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
+      "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+    }
+  },
+  "sourceManifest": "docs/evidence/sp-046/production-v8-2026-12-11/source-manifest.json",
+  "currentProductionV8": {
+    "ticket": "SP-046",
+    "date": "2026-12-11",
+    "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+    "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
+    "sp045Merge": "4d195c07922073ea55d4f6d080983389716765e3",
+    "productionDatabaseVersion": 8,
+    "production8Registered": true,
+    "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA",
+    "newMetaRequests": 0,
+    "package": "com.socialpilot.app.sp046v8qa",
+    "jvm": {
+      "tests": 785,
+      "suites": 55,
+      "failures": 0,
+      "errors": 0,
+      "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 74
+    },
+    "devices": {
+      "api23": {
+        "suite": 75,
+        "restartPhases": 6,
+        "status": "PASS"
+      },
+      "api36": {
+        "suite": 75,
+        "restartPhases": 6,
+        "status": "PASS"
+      }
+    },
+    "provider": "MO_PHONG and filtered API_THAT evidence offline replay; no real provider operation",
+    "migrations": "Fresh8 and each1–7→8 through production builder; v7 snapshot/attempt IDs preserved; injected7→8 DDL failure rolls back to7 and recovers",
+    "composition": "Shared AppDatabase/Snapshot store/planner guarded by identity and API_THAT namespace; durable mapper bound to collector planner",
+    "hooks": "Worker after-collection, post-metadata invalidation for configured source, and atomic projection/plan/Snapshot retirement",
+    "realEvidence": "FB andIG filtered four snapshots/attempts seeded into private schema7 QA DB, migrated8, production factory READY/cache/repository/typed DTO then reopen same projectionUUID; no collect/provider permitted",
+    "consumerLimit": "Provider must supply reviewed registry/alignment and dependencies. Default AppContainer without Provider deliberately remains DEPENDENCIES_UNAVAILABLE; no automatic dashboard binding/READY claim",
+    "fullUi": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
+    "humanConsumerAck": "PENDING_NEW_SOURCE_AND_BINDING",
+    "ticketComplete": false,
+    "externalCommentsSent": 0,
+    "originalAppOrLiveCloneUsed": false
   }
 }

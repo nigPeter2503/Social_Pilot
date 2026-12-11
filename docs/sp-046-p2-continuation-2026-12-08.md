@@ -1,3 +1,5 @@
+> Trạng thái mới: mainv7 đã merge, production8 đã tích hợp/kiểm trong [báo cáo v8](sp-046-production-v8-2026-12-11.md). Các gate/capture bên dưới là lịch sử.
+
 # SP-046 hai P2 · 08/12/2026
 
 Tô Lãng Nghị (TV4). Source **71845d6981fa81daf0ef58b606de9ff2718c2267**, baseline ee716c1. Main hiện **b5dc95fee71c52e07222c64a8a8c05cc401e19b1**/v6; branch production AppDatabase vẫn v5. Đây là candidate, không đăng ký8 hoặc runtime analytics DB thứ hai.

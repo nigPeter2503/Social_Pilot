@@ -69,5 +69,11 @@
   },
   "offlineCalculatorReplay": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
   "newMetaRequests20261211": 0,
-  "reviewAssessmentDate": "2026-12-11"
+  "reviewAssessmentDate": "2026-12-11",
+  "currentProductionV8": {
+    "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+    "evidence": "docs/evidence/sp-046/production-v8-2026-12-11/results.json",
+    "sourceManifest": "docs/evidence/sp-046/production-v8-2026-12-11/source-manifest.json",
+    "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA"
+  }
 }
