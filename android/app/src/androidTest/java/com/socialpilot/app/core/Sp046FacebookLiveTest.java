@@ -158,7 +158,17 @@ public final class Sp046FacebookLiveTest {
                         .putLong("start-" + group, System.currentTimeMillis()).commit());
                 String collection = prefs.getString("id-" + group, null); long started = prefs.getLong("start-" + group, 0);
                 var request = new PostRequest(FollowerRequest.Account.FACEBOOK_PAGE, CHANNEL, 1, ACCOUNT, POST, "v27.0", collection, query, null);
-                ChannelMetricProvider provider = new ChannelMetricProvider(channels, posts, budget.client());
+                OkHttpClient client = budget.client();
+                if (query == PostRequest.Query.FB_SHARES) client = client.newBuilder().addInterceptor(chain -> {
+                    Response response = chain.proceed(chain.request());
+                    // Observe only this already-approved response; no diagnostic request or body persistence.
+                    try (ResponseBody peek = response.peekBody(Sp046ShareResponseShape.MAX_BYTES + 1)) {
+                        report.add("shareWireShape", Sp046ShareResponseShape.inspect(response.code(), peek.string(),
+                                peek.contentLength() > Sp046ShareResponseShape.MAX_BYTES, POST));
+                    }
+                    return response;
+                }).build();
+                ChannelMetricProvider provider = new ChannelMetricProvider(channels, posts, client);
                 report.addProperty("mediaInput", "IMAGE"); report.addProperty("mediaVerification", "UNVERIFIED_CALLER_INPUT");
                 if (index < 4) {
                     var prior = snapshots.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE);
