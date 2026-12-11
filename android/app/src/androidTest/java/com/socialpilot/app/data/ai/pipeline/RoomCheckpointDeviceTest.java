@@ -35,12 +35,17 @@ import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.agent.PipelineStage;
 import com.socialpilot.app.domain.agent.RuleCheck;
 import com.socialpilot.app.domain.agent.StageResult;
+import com.socialpilot.app.domain.contract.AiProvider;
 import com.socialpilot.app.domain.contract.BudgetManager.Admission;
 import com.socialpilot.app.domain.contract.ai.AiCostEstimate;
 import com.socialpilot.app.domain.contract.ai.AiError;
+import com.socialpilot.app.domain.contract.ai.AiEvent;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
 import com.socialpilot.app.domain.contract.ai.AttemptLedger;
+import com.socialpilot.app.domain.contract.ai.ModelCapabilities;
+import com.socialpilot.app.domain.contract.ai.ModelEntry;
+import com.socialpilot.app.domain.contract.ai.PriceSheet;
 import com.socialpilot.app.domain.contract.ai.UsageRecord;
 import java.io.File;
 import java.math.BigDecimal;
@@ -50,6 +55,7 @@ import java.util.Collections;
 import java.util.Currency;
 import java.util.Deque;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
@@ -191,6 +197,72 @@ public final class RoomCheckpointDeviceTest {
             assertEquals(25, restored.currentSpend().dayMicros);
         } finally {
             ledgerDatabase.close();
+            context.deleteDatabase(ledgerName);
+        }
+    }
+
+    @Test public void pipelineStreamPersistsPartialBeforeTerminalAndRestoresWithoutAnotherCall() {
+        PipelineInput input = input("Weekend book swap", FB);
+        AtomicInteger dispatches = new AtomicInteger();
+        PriceSheet price = new PriceSheet(Currency.getInstance("USD"), BigDecimal.ONE,
+                BigDecimal.ONE, BigDecimal.ONE, "fixture-price", "fixture", "2026-12-11");
+        ModelCapabilities.Support yes = ModelCapabilities.Support.SUPPORTED;
+        ModelCapabilities.Support no = ModelCapabilities.Support.UNSUPPORTED;
+        ModelEntry model = new ModelEntry(new ModelCapabilities(AiRequest.Provider.OPENAI,
+                "fixture-model", yes, yes, no, yes, 4096), EnumSet.of(AiTaskType.CONTENT_TEXT),
+                ModelEntry.Verification.VERIFIED, price, "fixture");
+        EnumMap<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            @Override public void cancel() {}
+
+            @Override public void run() {
+                assertTrue(listener.mayDispatch());
+                dispatches.incrementAndGet();
+                listener.onEvent(AiEvent.started(request, 1));
+                listener.onEvent(AiEvent.text(request, 2, "Dàn ý"));
+                listener.onEvent(AiEvent.text(request, 3, " đang viết"));
+                // Leave the fixture before terminal delivery to inspect what a restart can read.
+            }
+        });
+        String ledgerName = "sp033-stream-checkpoint-" + UUID.randomUUID() + ".db";
+        LedgerDatabase ledgerDb = LedgerDatabase.open(context, ledgerName);
+        try {
+            BudgetLedger ledger = new BudgetLedger(ledgerDb.store(), () -> 20);
+            ledger.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 1_000_000, "UTC"));
+            AiGateway gateway = new AiGateway(task -> model, providers, provider -> true, ledger,
+                    Runnable::run, () -> 20);
+            ChannelPipeline pipeline = new ChannelPipeline(gateway, Runnable::run, () -> 20, store);
+            PipelineSnapshot running = pipeline.start(input, ignored -> {}).snapshot();
+            assertEquals(1, dispatches.get());
+            StageResult live = running.branch(FB.channelId).stage(PipelineStage.OUTLINE);
+            assertEquals("Dàn ý đang viết", live.text);
+            assertNotNull(live.requestId);
+            reopen();
+
+            PipelineSnapshot stored = store.load(running.sessionId);
+            assertTrue(stored.revision < running.revision);
+            assertEquals("Dàn ý", stored.branch(FB.channelId).stage(PipelineStage.OUTLINE).text);
+            // A fresh ledger owner simulates startup after the previous owner stopped.
+            BudgetLedger recoveredLedger = new BudgetLedger(ledgerDb.store(), () -> 50);
+            assertEquals(1, recoveredLedger.recoverInterrupted());
+            AtomicInteger recoverySelections = new AtomicInteger();
+            AiGateway recoveryGateway = new AiGateway(task -> {
+                recoverySelections.incrementAndGet();
+                return model;
+            }, providers, provider -> true, recoveredLedger, Runnable::run, () -> 50);
+            ChannelPipeline reopened = new ChannelPipeline(recoveryGateway, Runnable::run, () -> 50, store);
+            PipelineSnapshot restored = reopened.restore(input, stored, ignored -> {}).snapshot();
+            StageResult interrupted = restored.branch(FB.channelId).stage(PipelineStage.OUTLINE);
+            assertEquals(StageResult.Status.INTERRUPTED, interrupted.status);
+            assertEquals("Dàn ý", interrupted.text);
+            assertEquals(live.requestId, interrupted.requestId);
+            assertEquals(1, dispatches.get());
+            assertEquals(0, recoverySelections.get());
+            assertEquals(1, recoveredLedger.forMonth("1970-01").size());
+            assertEquals(UsageRecord.Settlement.UNCERTAIN,
+                    recoveredLedger.forMonth("1970-01").get(0).settlement);
+        } finally {
+            ledgerDb.close();
             context.deleteDatabase(ledgerName);
         }
     }

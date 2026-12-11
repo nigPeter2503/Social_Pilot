@@ -37,13 +37,14 @@ import java.util.logging.Logger;
  * time; a failure, rejection or cancel in one never touches the other. Branches never retry on
  * their own: {@link Session#retry} is an explicit user action that reserves again.
  *
- * <p>Checkpoints (SP-033, partial): every structural change is offered to a {@link CheckpointStore}
- * (streamed deltas are not). {@link #restore} rebuilds a session from a stored snapshot through
+ * <p>Checkpoints (SP-033, partial): a {@link CheckpointStore} receives structural changes and
+ * bounded partial text during streaming. {@link #restore} rebuilds a stored snapshot through
  * {@link CheckpointPolicy#recover}: stages that were running become INTERRUPTED and nothing is
  * scheduled or re-sent; the user decides whether to {@link Session#retry}. The production Room
  * store is not wired yet.
  */
 public final class ChannelPipeline {
+    private static final int STREAM_CHECKPOINT_CHARS = 512;
     private static final Logger LOGGER = Logger.getLogger(ChannelPipeline.class.getName());
 
     public interface Observer {
@@ -148,6 +149,7 @@ public final class ChannelPipeline {
         boolean cancelled;
         Cancelable current;
         final StringBuilder streamed = new StringBuilder();
+        int checkpointedChars;
 
         Run(ChannelBranch branch) {
             this.target = branch.target;
@@ -256,6 +258,7 @@ public final class ChannelPipeline {
                     StageResult running = run.branch.stage(stage).running(run.branch.stage(stage).attempt + 1, now());
                     run.branch = run.branch.withStage(running);
                     run.streamed.setLength(0);
+                    run.checkpointedChars = 0;
                     call = new AiGateway.Call(sessionId, run.target.channelId, run.target.connectionRevision,
                             stage.stepId, AiTaskType.CONTENT_TEXT, prompt(run, stage), tokensFor(stage));
                 }
@@ -307,11 +310,13 @@ public final class ChannelPipeline {
                             submission.block == null ? null : submission.block.name(), now());
                     run.branch = run.branch.withStatus(result, ChannelBranch.Status.FAILED, stage);
                     publish();
-                } else if (result.requestId == null) {
+                } else {
                     run.current = submission;
-                    run.branch = run.branch.withStage(result.accepted(submission.requestId));
                     cancelNow = run.cancelled;
-                    publish();
+                    if (result.requestId == null) {
+                        run.branch = run.branch.withStage(result.accepted(submission.requestId));
+                        publish();
+                    }
                 }
             }
             if (cancelNow) submission.cancel();
@@ -426,9 +431,14 @@ public final class ChannelPipeline {
                             || !gateway.canDeliver(run.target.channelId, run.target.connectionRevision)) return;
                     StageResult result = run.branch.stage(stage);
                     if (result.status != StageResult.Status.RUNNING) return;
+                    // A provider worker can emit before submit() has returned the cancel handle.
+                    if (result.requestId == null) result = result.accepted(event.requestId);
                     run.streamed.append(event.delta);
                     run.branch = run.branch.withStage(result.streaming(run.streamed.toString()));
-                    publish(false);
+                    int length = run.streamed.length();
+                    boolean checkpoint = length > 0 && (run.checkpointedChars == 0
+                            || length - run.checkpointedChars >= STREAM_CHECKPOINT_CHARS);
+                    if (publish(checkpoint)) run.checkpointedChars = length;
                 }
                 dispatchSnapshots();
             }
@@ -497,13 +507,14 @@ public final class ChannelPipeline {
             publish(true);
         }
 
-        /** Holds the lock. Streamed deltas are published only; the store sees them with the next structural change. */
-        private void publish(boolean checkpoint) {
+        /** Holds the lock. Publishes every revision and saves the selected checkpoints. */
+        private boolean publish(boolean checkpoint) {
             List<ChannelBranch> branches = new ArrayList<>();
             for (Run run : runs.values()) branches.add(run.branch);
             snapshot = new PipelineSnapshot(sessionId, input.briefId, input.briefFingerprint, ++revision, branches);
-            if (checkpoint) saveCheckpoint(visibleSnapshot(snapshot));
+            boolean saved = checkpoint && saveCheckpoint(visibleSnapshot(snapshot));
             pendingSnapshots.addLast(snapshot);
+            return saved;
         }
 
         private void dispatchSnapshots() {
@@ -548,12 +559,13 @@ public final class ChannelPipeline {
                         snapshot.revision, visible);
     }
 
-    private void saveCheckpoint(PipelineSnapshot snapshot) {
+    private boolean saveCheckpoint(PipelineSnapshot snapshot) {
         try {
-            checkpoints.save(snapshot);
+            return checkpoints.save(snapshot) == CheckpointPolicy.Write.ACCEPTED;
         } catch (RuntimeException failed) {
             // A failed writer must not strand a live stage or hide its snapshot from observers.
             LOGGER.warning("Pipeline checkpoint write failed");
+            return false;
         }
     }
 
