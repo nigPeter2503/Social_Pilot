@@ -42,12 +42,14 @@ public final class Sp046FacebookLiveTest {
         boolean ownerImportAuthorized = "true".equals(args.getString("sp046OwnerImport"));
         String followupApproval = args.getString("sp046ShareFollowup");
         boolean followup = Sp046ShareFollowupPlan.APPROVAL.equals(followupApproval);
+        String resolveApproval = args.getString("sp046ResolveApproval");
         JsonObject report = new JsonObject(); report.addProperty("phase", phase);
         report.addProperty("pid", android.os.Process.myPid()); report.addProperty("at", System.currentTimeMillis());
         report.addProperty("channelId", CHANNEL); report.addProperty("providerAccountId", ACCOUNT);
         report.addProperty("postId", POST); report.addProperty("revision", 1);
         report.addProperty("ownerImportAuthorized", ownerImportAuthorized);
         if (followup) report.addProperty("followupApproval", followupApproval);
+        if (Sp046ResolvePlan.APPROVAL.equals(resolveApproval)) report.addProperty("resolveApproval", resolveApproval);
         report.addProperty("startup", "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER");
         JsonObject before = MetricInventory.read(context); report.add("inventoryBefore", before);
         assertEquals("Do not silently migrate the live clone", 7, before.get("appDatabaseVersion").getAsInt());
@@ -77,7 +79,7 @@ public final class Sp046FacebookLiveTest {
             report.add("localRootIdentities", localRoots);
             var prefs = context.getSharedPreferences("sp046_approved_live10_20261211", Context.MODE_PRIVATE);
             Map<String, Boolean> used = new LinkedHashMap<>(), passed = new LinkedHashMap<>();
-            List<String> receiptNames = new ArrayList<>(PHASES); receiptNames.add("VS2");
+            List<String> receiptNames = new ArrayList<>(PHASES); receiptNames.add("VS2"); receiptNames.add(Sp046ResolvePlan.PHASE);
             for (String receipt : receiptNames) {
                 used.put(receipt, prefs.getBoolean("used-" + receipt, false));
                 passed.put(receipt, prefs.getBoolean("ok-" + receipt, false));
@@ -101,6 +103,43 @@ public final class Sp046FacebookLiveTest {
                         : ownerImportAuthorized && owned.status == PublishedPostRepository.Status.MISSING
                         ? "OWNER_IMPORT_PREFLIGHT_READY" : "OWNED_TARGET_MISMATCH_STOP");
                 save(context, report); return;
+            }
+            if (Sp046ResolvePlan.PHASE.equals(phase)) {
+                Sp046ResolvePlan.requireFresh(resolveApproval, used, passed);
+                assertEquals(PublishedPostRepository.Status.FOUND, owned.status);
+                assertEquals(Sp046ShareFollowupPlan.LOCAL_POST, owned.post.id);
+                assertEquals("Exactly one separately approved discovery GET", "1", args.getString("metricRequestBudget"));
+                report.addProperty("anchorPostId", POST); report.remove("postId");
+                report.addProperty("anchorLocalPostId", owned.post.id); report.remove("localPostId");
+                report.addProperty("targetPfbid", Sp046ResolvePlan.PFBID);
+                report.addProperty("approvedUrl", Sp046ResolvePlan.URL);
+                String journalBefore = channels.postMetricEvidence(CHANNEL);
+                var historyBefore = snapshots.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE);
+                budget = new MetricWireBudget(1, HttpUrl.get(Sp046ResolvePlan.URL));
+                awaitArm(context, report, args.getString("metricWireNonce"));
+                assertTrue(prefs.edit().putBoolean("used-" + phase, true).commit());
+                var credential = channels.credential(pinned.scope); assertNotNull(credential);
+                assertTrue(channels.isCurrentGrant(credential));
+                assertTrue(pinned.sameGrant(channels.find(CHANNEL)));
+                Request request = new Request.Builder().url(Sp046ResolvePlan.URL).get()
+                        .header("Authorization", "Bearer " + credential.accessToken).build();
+                JsonObject resolution;
+                try (Response response = budget.client().newCall(request).execute();
+                        ResponseBody peek = response.peekBody(Sp046ResolvePlan.MAX_BYTES + 1)) {
+                    resolution = Sp046ResolvePlan.inspect(response.code(), peek.string(), peek.contentLength() > Sp046ResolvePlan.MAX_BYTES);
+                }
+                assertTrue(channels.isCurrentGrant(credential));
+                assertEquals(GRANT, channels.find(CHANNEL).verificationIdentity());
+                assertEquals(journalBefore, channels.postMetricEvidence(CHANNEL));
+                assertEquals(json.toJson(historyBefore), json.toJson(snapshots.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE)));
+                JsonObject after = MetricInventory.read(context); assertEquals(before, after);
+                boolean resolved = resolution.get("resolved").getAsBoolean();
+                report.add("resolution", resolution); report.add("inventoryAfter", after);
+                report.addProperty("receivedAt", System.currentTimeMillis()); report.addProperty("phasePassed", resolved);
+                report.addProperty("status", resolved ? "TARGET_RESOLVED_READ_ONLY_NO_ROOT_GRANT_MEASUREMENT" : "TARGET_UNRESOLVED_STOP");
+                report.addProperty("measurementCreated", false); report.addProperty("rootCreated", false); report.addProperty("grantCreated", false);
+                assertTrue(prefs.edit().putBoolean("ok-" + phase, resolved).commit());
+                return;
             }
             String originalPhase = followup ? Sp046ShareFollowupPlan.originalPhase(phase) : phase;
             int index = PHASES.indexOf(originalPhase); assertTrue("Unknown approved phase", index >= 0);
