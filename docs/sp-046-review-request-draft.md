@@ -1,5 +1,7 @@
-Nhờ review SP-046 source `7e49f1cdbac236970c045b42117cc912c29b54f8`: production DB8/migration7→8 và preserve1–7; default Provider dùng đúng shared store/collector/planner; registry discovery/current scope-version; frozen cohort/durable UUID/cleanup; alignment null khi thiếu proof; observer IO và callback lifecycle.
+Nhờ review SP-046 source `458ac4477fe74f64993f90589f0427e6452bbc71`: production DB8/migration7→8 và preservation; default Provider/shared store/planner; bốn công thức Facebook pin exact component IDs, phân biệt comment top-level/stream; cohort không chia component qua collection; rate UNVERIFIED bị chặn trước provider; alignment null và lifecycle/cleanup.
 
-JVM788/55 suites, lint0-74; API23/36 mỗi84ca+6restart PASS. Bốn capture follower đã lọc replay qua default Provider/factory/repository/DTO/reopen, không collect;0MetaGET mới. Cần consumer/Thiện ACK definition selection, chính sách alignment null và typedDTO/query0.1.0; hai human approvals trên head cuối. Derived engagement/rate chưa có reviewed definition/alignment; dashboardSP047/live faults/multi-day schedule chưa chạy.
+JVM798/56 suites, lint0-74; API23/36 mỗi88ca+6restart PASS. API36 full suite đầu bị SystemUI ANR modal giữ focus; giữ log lỗi, QA reboot và rerun cùng source/assertions PASS. Fixture E delta12/ER6% là MO_PHONG; bốn follower capture cũ replay không phải dữ liệu E/ER thật. 0 Meta GET mới, không app gốc/SP045_Live.
 
-[Báo cáo](sp-046-default-binding-2026-12-11.md). Draft chưa gửi.
+Cần Thiện/consumer ACK công thức/filter/null policy/typedDTO lifecycle và hai human approvals. Numeric E/ER thật còn thiếu compatible component inputs, verified impression và independent reviewed alignment; dashboard SP047/live faults/multi-day schedule chưa chạy.
+
+[Báo cáo](sp-046-engagement-offline-2026-12-11.md). Draft chưa gửi.

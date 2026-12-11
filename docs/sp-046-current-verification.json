@@ -3,31 +3,32 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+  "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 788,
-    "suites": 55,
+    "tests": 798,
+    "suites": 56,
     "failures": 0,
-    "errors": 0
+    "errors": 0,
+    "provenance": "EXECUTED_IN_FINAL_VERIFIED_BUILD"
   },
   "lint": {
     "errors": 0,
     "warnings": 74
   },
-  "analytics": "84/84 PASS per API",
+  "analytics": "88/88 PASS per API",
   "devices": {
     "api23": {
-      "suite": 84,
+      "suite": 88,
       "restartPhases": 6,
       "status": "PASS"
     },
     "api36": {
-      "suite": 84,
+      "suite": 88,
       "restartPhases": 6,
       "status": "PASS"
     }
@@ -70,11 +71,11 @@
   "publicationAssessmentDate": "2026-12-09",
   "fullUiInstrumentation": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
   "reviewPreparation20261211": {
-    "report": "docs/sp-046-default-binding-2026-12-11.md",
-    "receipt": "docs/evidence/sp-046/default-binding-2026-12-11/results.json",
-    "production": "PASS_DEFAULT_BINDING_ON_V8",
+    "report": "docs/sp-046-engagement-offline-2026-12-11.md",
+    "receipt": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
     "androidSourceUnchanged": false,
-    "consumerAck": "PENDING_ON_DEFAULT_PROVIDER_REGISTRY_NULL_ALIGNMENT_AND_DTO_LIFECYCLE"
+    "consumerAck": "PENDING_FORMULA_FILTER_NULL_POLICY_AND_LIFECYCLE",
+    "production": "PASS_LOCAL_FORMULA_BINDING_NUMERIC_REAL_E_ER_NOT_RUN"
   },
   "historicalCandidate": {
     "ticket": "SP-046",
@@ -162,11 +163,11 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/default-binding-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/engagement-offline-2026-12-11/source-manifest.json",
   "currentProductionV8": {
-    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
-    "evidence": "docs/evidence/sp-046/default-binding-2026-12-11/results.json",
-    "report": "docs/sp-046-default-binding-2026-12-11.md"
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+    "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
+    "report": "docs/sp-046-engagement-offline-2026-12-11.md"
   },
   "previousProductionV8": {
     "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
@@ -241,55 +242,326 @@
     "ticket": "SP-046",
     "assessmentDate": "2026-12-11",
     "timezone": "Asia/Saigon",
-    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
     "databaseVersion": 8,
-    "defaultAppContainer": "READY_SHARED_PRODUCTION_RUNTIME_PORTS",
-    "registry": "LAZY_CANONICAL_FB_PAGE_IG_PROFESSIONAL_SCOPED_DISCOVERY_IO_ONLY",
-    "alignment": "UNVERIFIED_NULL_NO_INFERRED_PROOF",
-    "derivedDefinitions": "NOT_GUESSED_DEFAULT_PROVIDER_REJECTS_UNKNOWN_REFRESH",
-    "consumerContractRevision": "0.1.0_UNCHANGED",
     "metaGet": 0,
-    "realNetworkCollection": "NOT_RUN",
+    "defaultAppContainer": "READY_SHARED_PRODUCTION_RUNTIME_PORTS",
+    "registry": "FOUR_EXPLICIT_LOCAL_FB_FORMULA_PROPOSALS_WITH_TYPED_DISCOVERY",
+    "alignment": "DEFAULT_NULL_NO_INFERRED_PROOF",
+    "productionRate": "UNVERIFIED_IMPRESSION_NULL_REASON_AND_REJECT_BEFORE_ANY_COLLECTION",
+    "instagramFormula": "NOT_REGISTERED_NO_REACTION_ALIAS",
+    "formulas": {
+      "v27.0": [
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          }
+        }
+      ],
+      "v28.0": [
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-8f28ea8edc0aa34e2bba0685cad2a0715539cb8eae81844ee7d8543589662db8",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-8f28ea8edc0aa34e2bba0685cad2a0715539cb8eae81844ee7d8543589662db8",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-433b14e48a4e65b564804ace58d56d66a852ba7e9da6879b335c79e31af624dd",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-433b14e48a4e65b564804ace58d56d66a852ba7e9da6879b335c79e31af624dd",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-8fbfe2cd5e4df3e620e37f49cfa6e7d7e9029b5517e86d4a42a02abd3fe42a26",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-8fbfe2cd5e4df3e620e37f49cfa6e7d7e9029b5517e86d4a42a02abd3fe42a26",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-06de505cc4af2a72bdf9dca78e1c1c1b30ec564ef43e9c31ab8ad3ada6788c18",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-06de505cc4af2a72bdf9dca78e1c1c1b30ec564ef43e9c31ab8ad3ada6788c18",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          }
+        }
+      ]
+    },
     "tests": {
       "jvm": {
-        "tests": 788,
-        "suites": 55,
+        "tests": 798,
+        "suites": 56,
         "failures": 0,
-        "errors": 0
+        "errors": 0,
+        "provenance": "EXECUTED_IN_FINAL_VERIFIED_BUILD"
       },
       "lint": {
         "errors": 0,
         "warnings": 74
       },
       "api23": {
-        "suite": 84,
+        "suite": 88,
         "restartPhases": 6,
         "status": "PASS"
       },
       "api36": {
-        "suite": 84,
+        "suite": 88,
         "restartPhases": 6,
         "status": "PASS"
       }
     },
-    "newBindingCases": 9,
-    "observerLifecycleJvmCases": 3,
-    "filteredEvidenceReplay": "FOUR_EXISTING_FOLLOWER_CAPTURES_SCHEMA7_TO8_DEFAULT_PROVIDER_FACTORY_REPOSITORY_DTO_REOPEN_NO_COLLECTION",
-    "originalAndLiveClone": "NOT_BOOTED_OR_WRITTEN",
-    "scope": "SYNTHETIC_OFFLINE_AND_EXISTING_FILTERED_EVIDENCE_REPLAY_ONLY",
-    "unrun": [
-      "Independent live provider alignment/period proof",
-      "Live permission/data failure and multi-day schedule",
-      "SP047 dashboard UI end-to-end"
-    ],
+    "newJvmCases": 10,
+    "newDeviceCases": 4,
+    "syntheticArithmetic": {
+      "engagementDelta": 12,
+      "ratePercent": 6,
+      "source": "MO_PHONG_ONLY_WITH_EXPLICIT_QA_ALIGNMENT_AND_IMPRESSION"
+    },
+    "syntheticRefresh": {
+      "callbacks": 8,
+      "realHttp": 0,
+      "result": "RAW_CALLBACKS_SUCCESS_DERIVED_VALUE_STILL_NULL_WITHOUT_ALIGNMENT"
+    },
+    "grouping": {
+      "posts": 9,
+      "postTargets": 27,
+      "jobs": 5,
+      "followerTargets": 1,
+      "perPostComponentsShareCollection": true
+    },
+    "filteredFollowerReplay": "EXISTING_FOUR_CAPTURE_REPLAY_PASS_NOT_REAL_ENGAGEMENT_VALIDATION",
+    "consumerContractRevision": "0.1.0_UNCHANGED",
     "remaining": [
-      "Consumer ACK on default registry, null alignment policy and typed DTO lifecycle",
-      "Two human approvals and exact final-head CI before normal merge/acceptance"
+      "Consumer ACK on formula/filter selection, null policy and DTO lifecycle",
+      "Independent compatible component data, verified impression semantics and reviewed measurement-window alignment for numeric real E/ER",
+      "Two human approvals and exact publication-head CI before normal merge/acceptance"
+    ],
+    "unrun": [
+      "Numeric real-provider engagement/rate acceptance",
+      "Live permission/data failures and multi-day schedule",
+      "SP047 dashboard end-to-end"
     ],
     "ticketComplete": false,
     "logs": [
-      "build-sealed.txt",
+      "build-verified.txt",
       "api23-suite.txt",
       "api23-restart-queue.txt",
       "api23-restart-resume.txt",
@@ -304,7 +576,14 @@
       "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
       "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
       "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt"
-    ]
+    ],
+    "environmentRerun": {
+      "initialApi36": "SYSTEMUI_ANR_MODAL_HELD_FOCUS_ESPRESSO_ROOT_WITHOUT_FOCUS",
+      "initialLog": "api36-suite-systemui-anr.txt",
+      "focusLog": "api36-systemui-anr-focus.txt",
+      "action": "REBOOT_QA36_ONLY_SOURCE_APK_AND_ASSERTIONS_UNCHANGED",
+      "finalApi36": "88_SUITE_PLUS_6_RESTART_PHASES_PASS"
+    }
   },
   "previousReviewPreparation20261211": {
     "report": "docs/sp-046-review-2026-12-11.md",
@@ -312,5 +591,9 @@
     "androidSourceUnchanged": true,
     "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
     "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+  },
+  "previousDefaultBinding": {
+    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+    "evidence": "docs/evidence/sp-046/default-binding-2026-12-11/results.json"
   }
 }

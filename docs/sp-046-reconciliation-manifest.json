@@ -7,7 +7,7 @@
   "externalWrites": 0,
   "ticket": "SP-046",
   "status": "PASS_OFFLINE_DEFAULT_PRODUCTION_BINDING",
-  "codeRevision": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+  "codeRevision": "458ac4477fe74f64993f90589f0427e6452bbc71",
   "codeState": "SOURCE_COMMITTED",
   "sourceOverlaySha256": null,
   "consumerContractRevision": "0.1.0",
@@ -21,15 +21,16 @@
   "actual": null,
   "coverage": null,
   "excludedSamples": [],
-  "reason": "Production v8 and default runtime binding verified offline; no new Meta GET. Human consumer ACK and two approvals remain pending.",
+  "reason": "Explicit local formula proposals and null/blocked behavior verified offline; no new Meta GET. Numeric real engagement/rate still requires compatible component inputs, verified denominator and independent alignment.",
   "blockers": [
     {
-      "owner": "Thiện / consumer",
-      "required": "Consumer ACK on default registry, null alignment policy and typed DTO lifecycle"
+      "required": "Consumer ACK on formula/filter selection, null policy and DTO lifecycle"
     },
     {
-      "owner": "Two human reviewers",
-      "required": "Two human approvals and exact final-head CI before normal merge/acceptance"
+      "required": "Independent compatible component data, verified impression semantics and reviewed measurement-window alignment for numeric real E/ER"
+    },
+    {
+      "required": "Two human approvals and exact publication-head CI before normal merge/acceptance"
     }
   ],
   "candidateVerification": "sp-046-current-verification.json",
@@ -38,15 +39,15 @@
     "status": "HISTORICAL_NOT_PRODUCTION_ACCEPTANCE",
     "newRevisionAck": "PENDING"
   },
-  "captureParentHead": "54b1bb9bef526905a8209135f22d71fd2c6c0be6",
-  "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+  "captureParentHead": "b1917cd4bbd19be91f29de0b391153ea56f8d5a6",
+  "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
   "sourceState": "SOURCE_COMMITTED",
-  "sourcePublication": "docs/evidence/sp-046/default-binding-2026-12-11/results.json",
+  "sourcePublication": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
   "productionV8Gate": "SATISFIED",
   "followerInputStatus": "SEVEN_GET_FILTERED_EVIDENCE_OFFLINE_CALCULATOR_PASS",
   "followerInputSourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
   "followerInputEvidencePR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
-  "productionProjectionReconciliation": "PASS_FILTERED_EVIDENCE_DEFAULT_PROVIDER_FACTORY_REPOSITORY_DTO_REOPEN",
+  "productionProjectionReconciliation": "PASS_LOCAL_FORMULA_BINDING_AND_EXISTING_FOLLOWER_REPLAY_NUMERIC_REAL_E_ER_NOT_RUN",
   "candidateP2Evidence": "docs/evidence/sp-046/p2-2026-12-08/results.json",
   "note": "Original installation and SP045_Live unchanged; previous candidate records retained under historicalBeforeDefaultBinding.",
   "publicationAssessmentDate": "2026-12-11",
@@ -63,9 +64,9 @@
   "newMetaRequests20261211": 0,
   "reviewAssessmentDate": "2026-12-11",
   "currentProductionV8": {
-    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
-    "evidence": "docs/evidence/sp-046/default-binding-2026-12-11/results.json",
-    "sourceManifest": "docs/evidence/sp-046/default-binding-2026-12-11/source-manifest.json"
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+    "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
+    "sourceManifest": "docs/evidence/sp-046/engagement-offline-2026-12-11/source-manifest.json"
   },
   "historicalBeforeDefaultBinding": {
     "assessmentDate": "2026-12-08",
@@ -145,5 +146,10 @@
       "sourceManifest": "docs/evidence/sp-046/production-v8-2026-12-11/source-manifest.json",
       "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA"
     }
+  },
+  "engagementRate": {
+    "report": "docs/sp-046-engagement-offline-2026-12-11.md",
+    "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
+    "numericRealProvider": "NOT_RUN"
   }
 }

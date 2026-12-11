@@ -1,3 +1,5 @@
+> Bản ghi source 7e49f1c trước engagement/rate registry. Xem [công thức và kiểm chứng mới](sp-046-engagement-offline-2026-12-11.md).
+
 # SP-046 — default Provider, registry và binding production · 11/12/2026
 
 Source `7e49f1cdbac236970c045b42117cc912c29b54f8`, tiếp nối production v8 source `731c9a1756733b0419fc88085a531f4a47716b3f` trên main v7 `6939a62afb22adf01c04f87620819b6afd7c9537`. [Results](evidence/sp-046/default-binding-2026-12-11/results.json) · [Source/APK hashes](evidence/sp-046/default-binding-2026-12-11/source-manifest.json). Không có Meta GET mới; không boot hoặc ghi app gốc/SP045_Live.
