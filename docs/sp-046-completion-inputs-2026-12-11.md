@@ -1,0 +1,57 @@
+# SP-046: xử lý shares thiếu và đầu vào để hoàn tất
+
+**Không sửa missing thành0 và không lặp thêm VS trên bài cũ.** VS/VS2 đã chứng minh provider không cung cấp `shares`; chưa chứng minh được nguyên nhân hoặc số share thật. Giữ null/gap, không AVAILABLE, không sample giả. Hướng tiếp theo là ánh xạ đúng bài mới bạn đã chọn rồi verify riêng trên target đó. Chưa gọi Meta GET mới trong lượt này; vẫn **5/11 đã dùng**, sáu slots cũ bị khóa trên bài cũ.
+
+## Đầu vào bạn đã cung cấp
+
+- [Link bài mới nhất do bạn gửi](https://www.facebook.com/permalink.php?story_fbid=pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql&id=61595979737773): `pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql`, public Page ID `61595979737773`.
+- Bạn xác nhận **“Có share >0, đúng Page đã kết nối”**. Đây là đầu vào chọn bài, chưa phải measurement/grant của API.
+- Clone đang pin Graph Page ID `1427548503779474`, Channel `177aaa57-8803-4f30-ae25-68f82da5a07b`, revision1/v27.0. Không có mapping public ID/pfbid trong artifacts đã lọc. Không suy public ID khác là tài khoản khác, cũng không tự coi chúng tương đương hoặc ghép/giải mã pfbid thành numeric post ID.
+
+Bạn **không cần gửi token, quyền bí mật, raw DB hoặc tự chạy Graph Explorer**. Link và xác nhận Page/share đã đủ để đề xuất discovery giới hạn bên dưới. Thời điểm/số share UI cụ thể chỉ là bổ sung tùy chọn, không nhập vào snapshot. Bài khác `1427548503779474_122117042619532657` có sẵn trong clone không được tự chọn thay link bạn vừa gửi.
+
+## Phần không cần GET đã hoàn tất
+
+- Hai regression mới kiểm chứng đúng giới hạn thực tế: owned post không có raw collection vẫn là NOT_SYNCED, không lấy journal verification làm count/T1; ba component có clock lệch vẫn INCOMPATIBLE_PERIOD dù cùng collection và alignment tag. Không sửa hoặc làm tròn provenance để tạo compatibility giả.
+- Bổ sung resolver/proposal offline: parse đúng pfbid/public Page ID; kiểm exact pinned owner, numeric ID prefix, permalink pfbid, single row và share count hợp lệ. HTTP/error/missing/null/wrong identity đều fail closed. Chỉ xuất metadata cho phép, không raw count/text/cursor/token trong permalink. Resolver không có network/credential/DB access và không tạo root/grant/measurement.
+- Generator chỉ lập ba URL/9phase sau khi numeric ID đã biết; không tạo endpoint bằng pfbid đoán, không đổi tên VS3 hoặc chuyển sáu slots cũ sang bài mới. Proposal luôn approved0/used0, không phải quyền gọi API.
+- Cập nhật phần hiện hành của [consumer handoff](handoffs/sp-046-dashboard-contract.md), [source/query handoff](handoffs/sp-046-source-query-proposal.md) và [review draft chưa gửi](sp-046-review-request-draft.md); bỏ blocker hiện hành sai “đợi main v7/chưa integrate v8”, giữ phần lịch sử bên dưới.
+- Build app/JVM/lint trên source test-only `c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190`: **817tests/59suites**,0failure/error, lint0error/74warning PASS; **18/18 Node protocol/resolver PASS**. Production Java/schema/formula/DTO không đổi. Không boot clone/cài APK. Live evidence vẫn sourceb0ed3a7; API23/36 88+6 là source458ac44, không gọi là chạy lại.
+
+## GET hiện xin duyệt: đúng1 request để ánh xạ target
+
+[Proposal máy đọc được](contracts/sp046-replacement-target-proposal.json) · [Resolver và generator offline](../scripts/sp046-target-resolution.cjs).
+
+| Phase | Exact URL | Max GET | Mục đích |
+|---|---|---:|---|
+| RESOLVE_L1 | `https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1` | **1 mới** | Lấy tối đa1 published post của Page đang pin, numeric ID, owner, permalink, thời điểm và shape shares để đối chiếu đúng link. Không import root/verify grant/collect. |
+
+[Meta Page reference](https://developers.facebook.com/docs/graph-api/reference/page/) mô tả `published_posts` là các bài đã publish của Page và `link` là public Page URL; [Page Post reference](https://developers.facebook.com/docs/graph-api/reference/page-post/) có `from`, `permalink_url`, `created_time`, `shares`. `limit=1` là giới hạn dữ liệu, **không tự chứng minh item trả về chính là bài user chọn**. Bắt buộc provider permalink có đúng pfbid đã cung cấp và owner đúng1427548503779474. Không theo paging/cursor, không fallback bài thứ hai hoặc đi tìm Reels/edge khác.
+
+Nếu Graph trả permalink chỉ có numeric ID nên chưa đối chiếu được pfbid, dừng và đưa ID/link đã lọc để bạn xác nhận. Nếu empty/more-than-one-row, owner/post mismatch, shares absent/null/invalid, permission/auth/rate/transport/counter anomaly, dừng sau request này. Không tự retry hoặc mở phase tiếp.
+
+Trước GET phải kiểm đúng clone SP045_Live/manualqa, pin source/APK/signature, DBv7/14tables/grant/scopes/expiry/root/journal/Room/pending0; listener deny-default trước boot, online policy route và closed/open CONNECT403 probes. Chỉ arm exact URL này một lần. Tắt gate/offline/readback/restore harness sau đó; giữ app/AVD gốc và dữ liệu clone.
+
+**Budget:** nếu duyệt và dùng hết bước này, tổng thực dùng tối đa **6 GET** (5cũ+1mới). Tổng ceiling gồm sáu slots cũ đang frozen là12; sáu slots đó không được chuyển mục đích. Đề xuất này **không cấp** root import hoặc chín GET verify/T1/T2 tiếp theo.
+
+Sau khi RESOLVE_L1 ánh xạ được numeric ID đúng, tôi mới lập **ba URL exact cho target đó**, mỗi URL3GET: verify1 + T1/T2 hai lần = **9 GET mới**, order NEW_VR→NEW_VC→NEW_VS→NEW_T1R/C/S→NEW_T2R/C/S. Mỗi T2 ít nhất60giây sau T1 tương ứng; all verify bắt buộc pass. Đây mới là dự toán, **chưa phải ngân sách xin duyệt hay quyền thực thi** vì hiện chưa biết numeric ID. Nếu đủ cả discovery1+9sau, phần đổi bài tốn tối đa10GET mới, cộng5đã dùng thành15thực gọi; sáu slots cũ vẫn frozen. Không hứa đạt numeric E/ER chỉ bằng số GET này.
+
+## Vì sao đổi bài chưa đủ để hứa hoàn thành SP-046
+
+Calculator hiện yêu cầu compatible definition/scope/source/version, **cùng observedAt/basis/bounds** và independent alignment evidence. Snapshot mapper giữ nguyên clock provider/collection đã lưu. Các endpoint riêng gọi tuần tự có observedAt khác nhau; gán cùng collection ID hoặc nhãn “đã approve” không làm chúng tương thích. Vì vậy data raw mới có thể nghiệm thu từng metric, nhưng chưa tự mở numeric engagement. Không đồng bộ clock bằng cách sửa timestamp, không tự bỏ điều kiện compatibility.
+
+Rate dùng `100*(reaction+comment+share)/impression`. [Meta Insights reference](https://developers.facebook.com/docs/graph-api/reference/insights/) ghi `post_impressions` deprecated trên v25 và yêu cầu `read_insights`/Page task phù hợp cho Insights. Grant capture hiện tại không có `read_insights`; không ảnh hưởng counter URL/discovery trên nhưng sẽ là đầu vào riêng nếu chọn nguồn Insights mới. Không có URL tương đương impression đã xác minh để xin GET lúc này; views/reach không thay denominator trong definition cũ.
+
+Nếu muốn connector có common provider observation/window hoặc công thức khác, cần thiết kế/định nghĩa mới có bằng chứng, kiểm thử và chấp thuận phạm vi trước khi làm. Không giảm tiêu chí numeric thật thành “Done vì null đúng” một cách ngầm định.
+
+## Ai cần cung cấp gì để hoàn tất
+
+| Người | SP/phần | Đầu vào còn cần | Bạn cần làm gì |
+|---|---|---|---|
+| Bạn | Chọn bài và ngân sách SP018/045/046 | Link/Page/share đã đủ; còn quyền **1GET RESOLVE_L1**. Nếu permalink chỉ numeric, xác nhận ID trả về sau read. | Duyệt URL/phase/1GET nếu muốn resolve. Không cần gửi token. |
+| Nghị | SP018/045/046 | Provider owner/ID/share proof của đúng bài; raw T1/T2 sau các verify hợp lệ, sau đó Room/offline readback và replay phù hợp. | Sau resolve, duyệt budget exact cho bài đã biết nếu chọn tiếp. |
+| Nghị | SP020/046 | Nguồn có measurement-window/observedAt tương thích và independent proof; hoặc đề xuất connector/semantics mới để review. | Không cần tự viết proof kỹ thuật; đây là việc của Nghị. |
+| Nghị; Minh nếu cần OAuth/Insights mới | SP018/066/020, contract OAuth | Supported equivalent impression hoặc định nghĩa rate khác; nếu dùng Insights, quyền/task/grant phải đúng. Không dùng budget discovery cho Insights. | Cần quyết định mục tiêu rate giữ definition/null khi unsupported hay yêu cầu metric mới; không tự coi quyết định đó là nghiệm thu xong. |
+| Thiện | SP020/046 consumer | ACK binding production458ac44, formula/filter/null/freshness/cancel/query lifecycle của DTO0.1.0. | Không cần bạn làm thay ACK của Thiện. |
+
+Ba tiêu chí Issue#48: fixture/time-zone và missing/zero/definition policies có tests; typedDTO/source handoff đã cập nhật. Follower replay và live omission là evidence thật riêng, không biến thành numeric post engagement/rate. Numeric phần này còn blocked như bảng trên. SP047 UI và SP048 ngoài phạm vi; PR#127 vẫnDraft/chưaDone, không tự comment/requestreview/merge/đóngIssue.

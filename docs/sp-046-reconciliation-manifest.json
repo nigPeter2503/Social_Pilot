@@ -189,7 +189,7 @@
     "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
     "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
   },
-  "sourceManifest": "docs/evidence/sp-046/vs2-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/resolution-2026-12-11/source-manifest.json",
   "live10ProxyResume20261211": {
     "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
     "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
@@ -208,5 +208,15 @@
     "report": "docs/sp-046-vs2-2026-12-11.md",
     "results": "docs/evidence/sp-046/vs2-2026-12-11/results.json",
     "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED"
+  },
+  "resolution20261211": {
+    "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
+    "report": "docs/sp-046-completion-inputs-2026-12-11.md",
+    "results": "docs/evidence/sp-046/resolution-2026-12-11/results.json",
+    "newMetaGet": 0,
+    "providerTargetResolved": false,
+    "proposal": "docs/contracts/sp046-replacement-target-proposal.json",
+    "requestedGet": 1,
+    "approvedGet": 0
   }
 }

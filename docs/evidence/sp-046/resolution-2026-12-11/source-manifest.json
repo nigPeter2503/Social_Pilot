@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
+  "productionSourceUnchangedFrom": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "runtimeHarnessUnchangedFrom": "b0ed3a7ae21d2c25797747fa4f998cda7f06a604",
+  "liveCapture": "docs/evidence/sp-046/vs2-2026-12-11/source-manifest.json",
+  "liveCloneVersion": 7,
+  "branchProjectionVersion": 8,
+  "changedFiles": [
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/analytics/AnalyticsCalculatorRegressionTest.java",
+      "sha256": "ee010de230b4faf5d705e3e61eabf891e924779ec820906431a2a8ae7b7ff973"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/analytics/AnalyticsProjectorTest.java",
+      "sha256": "bc7453d88e8973092a6aa7ebad4b8f0d216f84ae2cf08a84c588a83f7189a1d1"
+    },
+    {
+      "path": "scripts/sp046-target-resolution.cjs",
+      "sha256": "2114f802483665ad30615dc0a453820c3ab04a83c8316f0a3f32f73bf56da252"
+    },
+    {
+      "path": "scripts/sp046-target-resolution.test.cjs",
+      "sha256": "fa02249f873d7b5c0bf19c21b26f6198c5f34150bf8c91f338ce0b67968be330"
+    }
+  ],
+  "apkInstalled": false,
+  "newMetaGet": 0
+}

@@ -3,14 +3,14 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-11",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "b0ed3a7ae21d2c25797747fa4f998cda7f06a604",
+  "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 815,
+    "tests": 817,
     "suites": 59,
     "failures": 0,
     "errors": 0
@@ -163,7 +163,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/vs2-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/resolution-2026-12-11/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -678,5 +678,15 @@
     "report": "docs/sp-046-vs2-2026-12-11.md",
     "results": "docs/evidence/sp-046/vs2-2026-12-11/results.json",
     "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED"
+  },
+  "resolution20261211": {
+    "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
+    "report": "docs/sp-046-completion-inputs-2026-12-11.md",
+    "results": "docs/evidence/sp-046/resolution-2026-12-11/results.json",
+    "newMetaGet": 0,
+    "providerTargetResolved": false,
+    "proposal": "docs/contracts/sp046-replacement-target-proposal.json",
+    "requestedGet": 1,
+    "approvedGet": 0
   }
 }

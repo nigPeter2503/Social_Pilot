@@ -1,10 +1,13 @@
-Cập nhật phiên10GET: đã được duyệt nhưng dừng exactlocaltargetMISSING,0/10GET; không tạoowner/verify/T1/T2. Sourceebe16a0 test-only, JVM800/lint0-74; cloneappv7 giữ nguyên, testAPK đãrestore. [Báo cáo](sp-046-live10-2026-12-11.md).
+# SP-046 review draft · chưa gửi
 
-Cập nhật chuẩn bị offline 11/12: có audit và đề xuất10GET/4URL, chưa duyệt/chưa gọi. Public Meta docs ghi post_impressions deprecated; không có GET impression trong đề xuất và không đổi views thành impression. Gói raw components không tự chứng minh alignment hay mở numeric E/ER. [Readiness và ngân sách](sp-046-readiness-get-proposal-2026-12-11.md). Bản nháp này chưa gửi.
-Nhờ review SP-046 source `458ac4477fe74f64993f90589f0427e6452bbc71`: production DB8/migration7→8 và preservation; default Provider/shared store/planner; bốn công thức Facebook pin exact component IDs, phân biệt comment top-level/stream; cohort không chia component qua collection; rate UNVERIFIED bị chặn trước provider; alignment null và lifecycle/cleanup.
+Current production source `458ac4477fe74f64993f90589f0427e6452bbc71`: schema8/migration7→8 đã implement và QA; main `6939a62` là v7. Default Provider/registry/shared Snapshot/store/planner, durable query UUID/cohort/replay, atomic cleanup và DTO/query0.1.0 giữ nguyên. Công thức Facebook pin component IDs, tách comment top-level/stream; rate không alias views/reach thành impression.
 
-JVM798/56 suites, lint0-74; API23/36 mỗi88ca+6restart PASS. API36 full suite đầu bị SystemUI ANR modal giữ focus; giữ log lỗi, QA reboot và rerun cùng source/assertions PASS. Fixture E delta12/ER6% là MO_PHONG; bốn follower capture cũ replay không phải dữ liệu E/ER thật. 0 Meta GET mới, không app gốc/SP045_Live.
+Live clone riêng v7 đã dùng5GET: exact owner/root + reaction/comment verify; VS/VS2 shares omitted, không share AVAILABLE và không T1/T2. Offline/readback mọi cột14root tables và6snapshot/6attempt cũ exact. Root/journal giữ nguyên, production APK không đổi, test baseline restore và clone/gate tắt.
 
-Cần Thiện/consumer ACK công thức/filter/null policy/typedDTO lifecycle và hai human approvals. Numeric E/ER thật còn thiếu compatible component inputs, verified impression và independent reviewed alignment; dashboard SP047/live faults/multi-day schedule chưa chạy.
+Offline source `c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190`: JVM817/59, lint0error/74warning PASS; Node18/18 PASS. Hai regression mới giữ NOT_SYNCED khi chỉ có ownership/verify và từ chối clock lệch dù collection/tag giống nhau. Production/runtime harness không đổi; không boot clone hoặc gọi Graph trong lượt này. API23/36 88+6/API là capture458ac44, không gọi là chạy lại.
 
-[Báo cáo](sp-046-engagement-offline-2026-12-11.md). Draft chưa gửi.
+Phần cần review khi được phép gửi: migration/preservation; Provider discovery trênIO và grant/query boundaries; durable lifecycle/cancel/cache/cleanup; missing/0/unsupported/definition policies; alignment giữnull và provenance không bị sửa; scope của live evidence và budget không reset. Thiện cần consumer ACK binding production458ac44, filter/formula/null/freshness/lifecycle; hai human approvals và CI đúng publication head theo quy trình riêng.
+
+Numeric real engagement/rate chưa đạt. User đã gửi link pfbid mới và xác nhận share>0/cùngPage; numericID chưa resolve. Đề xuất1GET RESOLVE_L1 chỉ ánh xạ owner/ID/permalink/share prescreen, chưa được duyệt; chínGET verify/raw sau đó phải có targetURL exact và quyền riêng. Không dùng6slots cũ sang bài mới. [Completion inputs và budget](sp-046-completion-inputs-2026-12-11.md) · [Live VS2](sp-046-vs2-2026-12-11.md).
+
+Bản này chỉ là file nháp; không tự comment/request review/merge/Issueclose/Done. SP047/048 ngoài phạm vi.

@@ -1,0 +1,21 @@
+{
+  "publicDocumentationOnly": true,
+  "graphApiRequests": 0,
+  "primarySources": [
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page/",
+      "supports": "published_posts edge, Page-owned posts, link is public Page URL"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page-post/",
+      "supports": "id/from/permalink_url/created_time/shares fields"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/insights/",
+      "supports": "deprecated post_impressions and read_insights/Page-task requirements"
+    }
+  ],
+  "limitations": "limit1 is not proof that the returned item is the user-selected post; require exact pfbid permalink and owner, otherwise stop",
+  "existingScopesHaveReadInsights": false,
+  "insightsScopeNeededForProposedDiscovery": false
+}

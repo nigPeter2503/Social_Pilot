@@ -1,4 +1,8 @@
-> Hiện hành 11/12/2026: [gói candidate review](../sp-046-review-2026-12-11.md), source71845d6; mapping bộ7GET SP-045 mới và calculator replay offline. Production v8/consumer vẫn NOT_RUN_WAIT_MAIN_V7_SHA; ACK cũ không thay acceptance. Các mốc dưới đây là lịch sử.
+> Hiện hành 11/12/2026 sau VS2: main `6939a62` đã có schema v7; SP-046 production schema v8/migration7→8, default Provider/registry/shared store/planner và formula binding đã implement/QA. Production source `458ac44`; DTO/query **0.1.0** giữ nguyên. [Trạng thái và đầu vào hiện hành](../sp-046-completion-inputs-2026-12-11.md) · [manifest](../sp-046-current-verification.json).
+>
+> Live clone v7 đã dùng5GET: owner/root + reaction/comment verification; VS/VS2 thiếu shares, không share AVAILABLE, không raw T1/T2 mới. Consumer không lấy journal/verify làm measurement; missing raw vẫn NOT_SYNCED, receipt verify giữ PROVIDER_OMITTED riêng. Numeric E/ER chưa đạt: cần raw inputs, independent alignment có observedAt/bounds tương thích và supported denominator. Thiện cần ACK binding production458ac44, không tự tính lại trong UI. Lượt cập nhật này không gọi GET/cài APK/boot clone.
+>
+> **Toàn bộ các mốc “hiện hành” theo ngày/SHA cũ bên dưới là lịch sử, không phải blocker main-v7 hiện tại.** Bản này chưa được gửi thành comment/request review.
 
 **Publication update:** source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
 
