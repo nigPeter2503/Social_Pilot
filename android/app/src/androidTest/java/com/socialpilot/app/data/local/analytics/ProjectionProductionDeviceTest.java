@@ -122,12 +122,18 @@ public class ProjectionProductionDeviceTest {
                                 AnalyticsProductionFactory.bind(db, new ChannelRepository(db, null), wrong,
                                         172800000, Runnable::run, Runnable::run).status());
                     } finally { foreign.close(); context.deleteDatabase(NAME + ".foreign"); }
-                    binding = AnalyticsProductionFactory.bind(db, new ChannelRepository(db, null), deps, 172800000, Runnable::run, Runnable::run);
+                    var channels = new ChannelRepository(db, null);
+                    var automatic = new com.socialpilot.app.data.repository.analytics.DefaultAnalyticsProvider()
+                            .onRuntime(db, channels, snapshots, coordinator);
+                    binding = AnalyticsProductionFactory.bind(db, channels, automatic, 172800000, Runnable::run, Runnable::run);
                     assertEquals(AnalyticsProductionFactory.Status.READY, binding.status());
                     binding.source().prepareCached(query);
                     var batch = binding.source().readCached(query);
                     assertEquals(2, batch.samples().size());
-                    for (var sample : batch.samples()) assertEquals(Long.valueOf(1), sample.value());
+                    for (var sample : batch.samples()) {
+                        assertEquals(Long.valueOf(1), sample.value());
+                        assertNull(sample.alignmentId());
+                    }
                     if (pass == 0) projectionId = batch.attempt().attemptId();
                     else assertEquals(projectionId, batch.attempt().attemptId());
                     AtomicReference<DashboardData> data = new AtomicReference<>();

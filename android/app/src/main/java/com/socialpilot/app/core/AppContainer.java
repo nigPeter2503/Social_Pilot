@@ -188,11 +188,13 @@ public final class AppContainer {
                     metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
+        AnalyticsProductionFactory.Provider provider = analyticsProvider == null
+                ? new com.socialpilot.app.data.repository.analytics.DefaultAnalyticsProvider() : analyticsProvider;
         analytics = AnalyticsProductionFactory.bind(database, channels,
-                analyticsProvider == null ? null : analyticsProvider.onDatabase(database),
+                provider.onRuntime(database, channels, snapshots, metricCollector),
                 java.util.concurrent.TimeUnit.HOURS.toMillis(48), io, io);
         if (analytics.source() != null) {
-            database.getInvalidationTracker().addObserver(new androidx.room.InvalidationTracker.Observer("published_posts") {
+            io.execute(() -> database.getInvalidationTracker().addObserver(new androidx.room.InvalidationTracker.Observer("published_posts") {
                 @Override public void onInvalidated(java.util.Set<String> tables) {
                     io.execute(() -> {
                         try { analytics.source().materializePostMetadata(); }
@@ -201,7 +203,7 @@ public final class AppContainer {
                         }
                     });
                 }
-            });
+            }));
         }
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
                 CheckpointStore.NONE, images, channels::wasRetired);
