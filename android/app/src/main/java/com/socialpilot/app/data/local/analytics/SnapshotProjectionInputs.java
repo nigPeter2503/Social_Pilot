@@ -47,6 +47,13 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
         if (source != Source.API_THAT && source != Source.MO_PHONG) throw new IllegalArgumentException("namespace");
         for (MetricDefinition entry : registry) {
             if (this.registry.put(entry.definitionId(), entry) != null) throw new IllegalArgumentException("duplicate definition");
+            if ("ENGAGEMENT".equals(entry.metricKey()) || "ENGAGEMENT_RATE".equals(entry.metricKey())) {
+                Definition expected = new Definition(entry.definitionId(), Key.valueOf(entry.metricKey()),
+                        Kind.valueOf(entry.measurementKind()), Subject.valueOf(entry.entityType()), entry.unit(), entry.componentDefinitionIds());
+                if (!derived.contains(expected) || !"LOCAL_DERIVED_V1".equals(entry.aggregation()) || entry.providerMetricName() != null)
+                    throw new IllegalArgumentException("Unbound local formula descriptor");
+                continue; // Explicit typed derived entries below own calculation; never a provider sample.
+            }
             Key key = switch (entry.metricKey()) {
                 case "FOLLOWER_COUNT" -> Key.FOLLOWER;
                 case "REACTION_COUNT" -> Key.REACTION;
@@ -68,6 +75,19 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
             if (entry.key() != Key.ENGAGEMENT && entry.key() != Key.ENGAGEMENT_RATE
                     || definitions.containsKey(entry.id())) throw new IllegalArgumentException("derived registry");
             definitions.put(entry.id(), entry);
+        }
+        for (MetricDefinition entry : registry) if ("LOCAL_DERIVED_V1".equals(entry.aggregation())) {
+            List<Key> expected = "ENGAGEMENT".equals(entry.metricKey()) ? List.of(Key.REACTION, Key.COMMENT, Key.SHARE)
+                    : List.of(Key.REACTION, Key.COMMENT, Key.SHARE, Key.IMPRESSION);
+            if (entry.componentDefinitionIds().size() != expected.size() || !"POST".equals(entry.entityType())
+                    || !(expected.size() == 3 ? "COUNT" : "PERCENT").equals(entry.unit()))
+                throw new IllegalArgumentException("Formula shape");
+            for (int i = 0; i < expected.size(); i++) {
+                Definition component = definitions.get(entry.componentDefinitionIds().get(i));
+                if (component == null || component.key() != expected.get(i) || component.subject() != Subject.POST
+                        || !"COUNT".equals(component.unit()) || !component.components().isEmpty())
+                    throw new IllegalArgumentException("Formula component");
+            }
         }
         this.followerDefinitions = Map.copyOf(followerDefinitions);
         for (String id : followerDefinitions.values()) {
@@ -210,6 +230,7 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
                 || key.subjectType() == Snapshot.Subject.POST && sample.observedAt() < query.requestedStart()) return false;
         // A provider's business period is independent of the historical observation window.
         Definition definition = definitions.get(sample.definition().definitionId());
+        if (!definition.components().isEmpty()) throw new IllegalStateException("Provider cannot supply a local formula sample");
         if (!definition.subject().name().equals(key.subjectType().name())) throw new IllegalStateException("Subject mismatch");
         String ref = json.toJson(Arrays.asList("sample", snapshotId, key, sample.definition().definitionId(),
                 sample.requestedPeriodStart(), sample.requestedPeriodEnd(), sample.observedAt(), sample.collectedAt()));

@@ -112,7 +112,7 @@ public class DefaultAnalyticsBindingDeviceTest {
             var query = query(row, follower(row).definitionId(), List.of());
             var discovered = binding.registryProvider().forScopes(query.scopes());
             assertEquals(follower(row).definitionId(), discovered.followers().get(query.scopes().get(0)));
-            assertTrue(discovered.derived().isEmpty());
+            assertEquals("FACEBOOK".equals(platform) ? 4 : 0, discovered.derived().size());
             binding.source().prepareCached(query);
             var batch = binding.source().readCached(query);
             assertEquals(1, batch.channels().size()); assertTrue(batch.samples().isEmpty());
@@ -172,6 +172,14 @@ public class DefaultAnalyticsBindingDeviceTest {
         assertEquals(2, request.jobs().get(0).scope().connectionRevision());
         var unknown = query(row, "unreviewed-derived-engagement", List.of());
         assertThrows(IllegalStateException.class, () -> db.runInTransaction(() -> catalog().freeze(unknown)));
+        var reaction = SnapshotReading.expectedDefinitions(new PostRequest(FollowerRequest.Account.FACEBOOK_PAGE,
+                row.channelId, row.connectionRevision, row.externalAccountId, "QA-post", row.graphApiVersion,
+                "QA", PostRequest.Query.FB_REACTIONS, null)).get(0);
+        var retained = new MetricDefinition("QA-history-only-components", "REACTION_COUNT", "COUNT", "POST", "CUMULATIVE",
+                "TOTAL", "QA-only", null, null, false, List.of(reaction.definitionId()));
+        SnapshotRows.Definition stored = new SnapshotRows.Definition(); stored.definitionId = retained.definitionId();
+        stored.payload = new Gson().toJson(retained); db.snapshotQueries().insertDefinition(stored);
+        assertThrows(IllegalStateException.class, () -> db.runInTransaction(() -> catalog().freeze(query(row, retained.definitionId(), List.of()))));
         assertEquals(0, calls); assertTrue(db.analyticsExecutions().all().isEmpty());
     }
 
@@ -228,5 +236,125 @@ public class DefaultAnalyticsBindingDeviceTest {
         cancelled.cancel();
         for (Runnable task; (task = queue.poll()) != null; ) task.run();
         assertEquals(0, emitted.get()); assertEquals(0, calls);
+    }
+
+    private String root(ChannelEntity row, String external) {
+        var scope = new PublishedPostScope(Platform.FACEBOOK, AccountType.PAGE, row.channelId,
+                row.connectionRevision, row.externalAccountId);
+        var result = PublishedPostRepository.forProduction(new CommentRoomStore(db).posts).upsert(new PublishedPostInput(
+                scope, external, new PublishedPostInput.Ownership(scope, external, "QA-only-owner"), "QA", null,
+                50L, null, 50, PublishedPostInput.Source.API_THAT, "QA-only"));
+        assertEquals(PublishedPostRepository.Status.COMMITTED, result.status);
+        return result.entries.get(0).post.id;
+    }
+    private com.socialpilot.app.domain.analytics.AnalyticsSource.Definition formula(ChannelEntity row, boolean rate) {
+        var scopes = List.of(new DashboardQuery.ChannelScope(Platform.FACEBOOK, row.channelId, row.connectionRevision));
+        for (var d : dependencies.registryProvider().forScopes(scopes).derived())
+            if (d.key().name().equals(rate ? "ENGAGEMENT_RATE" : "ENGAGEMENT")
+                    && d.components().get(1).contains("FB_COMMENTS_TOPLEVEL")) return d;
+        throw new AssertionError("Formula not discovered");
+    }
+    private com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.CalculatedValue calculated(DashboardData data, String id) {
+        for (var value : data.postMetrics().get(0).calculated()) if (value.definitionId().equals(id)) return value;
+        throw new AssertionError("Missing calculated metric");
+    }
+    private DashboardQuery historical(ChannelEntity row, String definition, String localId) {
+        return new DashboardQuery(List.of(new DashboardQuery.ChannelScope(Platform.FACEBOOK, row.channelId, row.connectionRevision)),
+                definition, 100, 300, "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(List.of(localId)), DashboardQuery.Grouping.TOPIC, 10);
+    }
+    @Test public void engagementPlanPinsThreeExactOperationsAndChunksTheWholeCohort() {
+        ChannelEntity row = channel("A", "FACEBOOK", 1, "v27.0");
+        List<String> roots = new ArrayList<>(); for (int i = 0; i < 9; i++) roots.add(root(row, "QA-derived-" + i));
+        var query = query(row, formula(row, false).id(), roots);
+        var planner = ((com.socialpilot.app.data.local.analytics.Sp045ProjectionCollector) dependencies.collector()).planner();
+        var plan = planner.prepare(query);
+        assertNotNull(db.analyticsExecutions().byId(plan.commitId()));
+        assertEquals(plan.request(), planner.restore(query, plan.commitId()).request());
+        assertEquals(5, plan.request().jobs().size());
+        Set<String> targets = new HashSet<>(); Map<String, String> collections = new HashMap<>(); int followers = 0;
+        for (var job : plan.request().jobs()) {
+            if (job.follower()) followers++;
+            assertTrue(job.posts().size() + (job.follower() ? 1 : 0) <= MetricJob.MAX_TARGETS);
+            for (var target : job.posts()) {
+                assertTrue(List.of(PostRequest.Query.FB_REACTIONS, PostRequest.Query.FB_COMMENTS_TOPLEVEL, PostRequest.Query.FB_SHARES).contains(target.query()));
+                assertTrue(targets.add(target.postId() + ":" + target.query()));
+                String previous = collections.get(target.postId());
+                if (previous == null) collections.put(target.postId(), job.collectionId());
+                else assertEquals(previous, job.collectionId());
+            }
+        }
+        assertEquals(27, targets.size()); assertEquals(1, followers); assertEquals(0, calls);
+        assertEquals("[]", db.channels().find("A").capabilitiesJson);
+    }
+    @Test public void unverifiedRateIsReadableAsAGapButCannotStartAnyCollection() throws Exception {
+        ChannelEntity row = channel("A", "FACEBOOK", 1, "v27.0"); String local = root(row, "QA-rate");
+        var formula = formula(row, true); assertEquals(com.socialpilot.app.domain.analytics.AnalyticsSource.Kind.UNVERIFIED, formula.kind());
+        var query = historical(row, formula.id(), local); bind(Runnable::run);
+        AtomicReference<DashboardData> data = new AtomicReference<>(); var watch = binding.repository().observeCachedDashboard(query, data::set);
+        var calculated = calculated(data.get(), formula.id());
+        assertNull(calculated.value()); assertEquals(com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.CalculationReason.INCOMPATIBLE_DEFINITION, calculated.reason());
+        assertThrows(IllegalStateException.class, () -> ((com.socialpilot.app.data.local.analytics.Sp045ProjectionCollector) dependencies.collector()).planner().prepare(query));
+        assertTrue(db.analyticsExecutions().all().isEmpty()); assertEquals(0, calls);
+        assertEquals("[]", db.channels().find("A").capabilitiesJson); watch.cancel();
+    }
+    @Test public void cachedEngagementKeepsNullAlignmentAndExactInputsAcrossDatabaseReopen() throws Exception {
+        ChannelEntity row = channel("A", "FACEBOOK", 1, "v27.0"); String local = root(row, "QA-engagement");
+        for (long at : List.of(100L, 300L)) {
+            List<SnapshotReading> readings = new ArrayList<>();
+            for (var operation : List.of(PostRequest.Query.FB_REACTIONS, PostRequest.Query.FB_COMMENTS_TOPLEVEL, PostRequest.Query.FB_SHARES)) {
+                var request = new PostRequest(FollowerRequest.Account.FACEBOOK_PAGE, "A", 1, row.externalAccountId,
+                        "QA-engagement", "v27.0", "QA-collection-" + at, operation, null);
+                readings.add(SnapshotReading.from(request, ProjectionFollowerFixture.syntheticPostApi(request, at == 100 ? 2 : 5, at)));
+            }
+            SnapshotWriter.production(snapshots).write("QA-attempt-" + at, at, at, readings);
+        }
+        var query = historical(row, formula(row, false).id(), local); bind(Runnable::run);
+        binding.source().prepareCached(query); var before = binding.source().readCached(query);
+        assertEquals(6, before.samples().size()); for (var sample : before.samples()) assertNull(sample.alignmentId());
+        AtomicReference<DashboardData> data = new AtomicReference<>(); var watch = binding.repository().observeCachedDashboard(query, data::set);
+        var calculated = calculated(data.get(), query.metricDefinitionId());
+        assertNull(calculated.value()); assertEquals(com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.CalculationReason.INCOMPATIBLE_PERIOD, calculated.reason());
+        assertEquals(6, calculated.provenance().size()); watch.cancel(); binding.repository().close(); db.close();
+        db = AppDatabase.open(context, FILE); channels = new ChannelRepository(db, null);
+        snapshots = new RoomSnapshotDao(db, FollowerResult.Source.API_THAT, new RoomPostOwnership(db, FollowerResult.Source.API_THAT));
+        MetricProvider prohibited = new MetricProvider() {
+            public Cancelable read(FollowerRequest r, FollowerMetricAdapter.ResultCallback c) { throw new AssertionError("Offline reopen"); }
+            public Cancelable read(PostRequest r, PostMetricAdapter.ResultCallback c) { throw new AssertionError("Offline reopen"); }
+        };
+        coordinator = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT, prohibited, System::currentTimeMillis, () -> false);
+        dependencies = new DefaultAnalyticsProvider().onRuntime(db, channels, snapshots, coordinator); bind(Runnable::run);
+        var after = binding.source().readCached(query);
+        assertEquals(before.attempt().attemptId(), after.attempt().attemptId()); assertEquals(before.samples(), after.samples());
+        assertEquals("[]", db.channels().find("A").capabilitiesJson); assertEquals(0, calls);
+    }
+    @Test public void explicitSyntheticEngagementRefreshUsesPinnedComponentsWithoutInventingAlignment() {
+        ChannelEntity row = channel("A", "FACEBOOK", 1, "v27.0"); String local = root(row, "QA-refresh");
+        AtomicLong at = new AtomicLong(); List<PostRequest.Query> operations = new ArrayList<>();
+        MetricProvider synthetic = new MetricProvider() {
+            public Cancelable read(FollowerRequest r, FollowerMetricAdapter.ResultCallback c) {
+                assertFalse(db.inTransaction()); assertFalse(db.analyticsExecutions().all().isEmpty()); calls++;
+                at.set(System.currentTimeMillis());
+                c.complete(ProjectionFollowerFixture.syntheticApi(r, 11, at.get())); return () -> {};
+            }
+            public Cancelable read(PostRequest r, PostMetricAdapter.ResultCallback c) {
+                assertFalse(db.inTransaction()); assertFalse(db.analyticsExecutions().all().isEmpty()); calls++; operations.add(r.query);
+                c.complete(ProjectionFollowerFixture.syntheticPostApi(r, calls, at.get())); return () -> {};
+            }
+        };
+        coordinator = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT, synthetic, System::currentTimeMillis, () -> true);
+        dependencies = new DefaultAnalyticsProvider().onRuntime(db, channels, snapshots, coordinator);
+        var query = query(row, formula(row, false).id(), List.of(local)); bind(Runnable::run);
+        AtomicReference<DashboardData> data = new AtomicReference<>(); var watch = binding.repository().observeCachedDashboard(query, data::set);
+        for (int i = 0; i < 2; i++) {
+            AtomicReference<AnalyticsRepository.RefreshResult> terminal = new AtomicReference<>();
+            binding.repository().refresh(query, terminal::set);
+            assertNotNull(terminal.get()); assertEquals(AnalyticsRepository.RefreshOutcome.SUCCESS, terminal.get().outcome());
+        }
+        assertEquals(8, calls); assertEquals(6, operations.size());
+        for (var operation : List.of(PostRequest.Query.FB_REACTIONS, PostRequest.Query.FB_COMMENTS_TOPLEVEL, PostRequest.Query.FB_SHARES))
+            assertEquals(2, Collections.frequency(operations, operation));
+        var value = calculated(data.get(), query.metricDefinitionId());
+        assertNull(value.value()); assertEquals(com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.CalculationReason.INCOMPATIBLE_PERIOD, value.reason());
+        assertEquals("[]", db.channels().find("A").capabilitiesJson); watch.cancel();
     }
 }
