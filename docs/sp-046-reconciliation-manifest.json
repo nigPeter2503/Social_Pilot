@@ -49,7 +49,7 @@
   "followerInputEvidencePR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
   "productionProjectionReconciliation": "PASS_LOCAL_FORMULA_BINDING_AND_EXISTING_FOLLOWER_REPLAY_NUMERIC_REAL_E_ER_NOT_RUN",
   "candidateP2Evidence": "docs/evidence/sp-046/p2-2026-12-08/results.json",
-  "note": "Original installation and SP045_Live unchanged; previous candidate records retained under historicalBeforeDefaultBinding.",
+  "note": "Original installation unchanged; continuous SP045_Live remains v7. Current owner-import continuation stopped before Meta at failed open proxy probe; original six metric snapshots/attempts preserved. Production v8 QA is separate.",
   "publicationAssessmentDate": "2026-12-11",
   "scope": "PRODUCTION_V8_PROJECTION_RECONCILIATION_ONLY; separate SP045 follower input evidence below",
   "followerInputMetaRequests": 7,
@@ -167,9 +167,17 @@
   "activeMetaBudget": {
     "approved": 10,
     "used": 0,
-    "status": "STOPPED_PREFLIGHT_TARGET_MISSING",
-    "phaseLedger": "docs/evidence/sp-046/live10-2026-12-11/phase-ledger.json",
+    "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT",
+    "phaseLedger": "docs/evidence/sp-046/live10-owner-2026-12-11/phase-ledger.json",
     "automaticResume": false,
-    "approvalReceipt": "docs/evidence/sp-046/live10-2026-12-11/authorization.json"
-  }
+    "approvalReceipt": "docs/evidence/sp-046/live10-owner-2026-12-11/approval-continuation.json",
+    "ownerImportAuthorized": true,
+    "budgetReset": false
+  },
+  "live10Owner20261211": {
+    "report": "docs/sp-046-live10-owner-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
+    "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
+  },
+  "sourceManifest": "docs/evidence/sp-046/live10-owner-2026-12-11/source-manifest.json"
 }

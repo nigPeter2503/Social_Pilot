@@ -1,0 +1,170 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "ec7713e616731ef384985db557351bd813c869bb",
+  "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT",
+  "approvedMaxGet": 10,
+  "priorUsedGet": 0,
+  "usedGet": 0,
+  "remainingCeiling": 10,
+  "budgetReset": false,
+  "ownerImportAuthorized": true,
+  "ownerRootImported": false,
+  "expectedTarget": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "postId": "1427548503779474_122109617565532657",
+    "ownedStatus": "MISSING",
+    "localPostId": null
+  },
+  "initialPreflight": "APP_SIGNER_V7_ROOT14_SCOPES_EXPIRY_GRANT_PENDING0_PASS_TEST_ONLY_HARNESS_INSTALLED",
+  "proxy": {
+    "loopbackRegression": "6/6_PASS_NO_UPSTREAM",
+    "androidClosedProbe": "PASS_FAIL_CLOSED_ConnectException",
+    "androidOpenProbe": "FAIL_ConnectException_NO_HOST_CONNECT_OR_403",
+    "closedCounters": {
+      "admitted": 1,
+      "network": 0,
+      "sent": 0
+    },
+    "openCounters": {
+      "admitted": 1,
+      "network": 0,
+      "sent": 0
+    },
+    "hostAudit": "LISTENING_DENY_DEFAULT_ONLY",
+    "rootCause": "EMULATOR_STARTED_WHILE_HOST_PROXY_ABSENT_BOOT_WARNING_PROXY_WILL_BE_IGNORED",
+    "operatorLaunchOrderError": true,
+    "correctiveStartupOrderExecuted": false,
+    "liveGraphLedgerEntries": 0,
+    "graphGateArmed": false,
+    "wholeAppZeroIoClaim": false
+  },
+  "tests": {
+    "currentBranch": {
+      "tests": 804,
+      "suites": 57,
+      "failures": 0,
+      "errors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 74,
+      "build": "PASS_EXECUTED_JVM"
+    },
+    "pinnedV7Harness": {
+      "tests": 784,
+      "suites": 55,
+      "failures": 0,
+      "errors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 74,
+      "build": "PASS_EXECUTED_JVM"
+    },
+    "device": "LOCAL_PREFLIGHT_CLOSED_AND_FAILED_OPEN_PROXY_PROBES_READBACK_ONLY",
+    "historicalScopedDeviceSuite": "88+6/API23_AND36_ON_458AC44_NOT_RERUN_THIS_SESSION"
+  },
+  "harnessRegistration": {
+    "initial": "BASELINE_TEST_INSTRUMENTATION_REGISTRATION_ABSENT",
+    "action": "INSTALL_PLANNED_TEST_ONLY_APK_SAME_SIGNER_NO_PRODUCTION_APP_REPLACEMENT",
+    "final": "ZERO_WIRE_PREFLIGHT_PASS_BASELINE_TEST_RESTORED_AFTER_STOP"
+  },
+  "newCollections": [],
+  "newAttempts": [],
+  "newNullGapReason": "NOT_COLLECTED_PROXY_PREFLIGHT_FAILED_NO_PROVIDER_RESULT",
+  "providerPermissionDecision": "NOT_OBSERVED_NO_META_REQUEST",
+  "noNewOwnerVerifySampleAttemptOrT1T2": true,
+  "preservation": "14_ROOT_ALL_COLUMN_DIGESTS_AND_6_EXISTING_SNAPSHOTS_6_ATTEMPTS_EXACT_PASS",
+  "cleanup": {
+    "usedMetaGet": 0,
+    "gateClosed": true,
+    "productionAppUnchanged": true,
+    "privateBackupsOutsideRepository": true,
+    "ownerImported": false,
+    "originalLastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "originalLengthAndMtimeUnchanged": true,
+    "originalHashRecomputed": false,
+    "baselineTestRestored": true,
+    "cloneStopped": true,
+    "originalFileLength": 9702211584
+  },
+  "remainingTechnical": [
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-046"
+      ],
+      "input": "FIX_PROXY_STARTUP_ORDER_DENY_DEFAULT_LISTENER_BEFORE_EMULATOR_BOOT_THEN_FRESH_CLOSED_AND_OPEN_PROBES"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "input": "EXACT_OWNER_READ_AND_AUTHORIZED_LOCAL_ROOT_IMPORT_THEN_VERIFY_AND_T1_T2_WITH_EXISTING_TEN_GET_FOUR_URL_BUDGET"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "input": "COMPATIBLE_REAL_COMPONENTS_AND_INDEPENDENT_MEASUREMENT_WINDOW_ALIGNMENT_NOT_PROVEN_BY_TEN_GETS"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-066",
+        "SP-020"
+      ],
+      "input": "SUPPORTED_EQUIVALENT_IMPRESSION_DENOMINATOR_OR_RETAIN_DOCUMENTED_NULL_LIMIT_NO_AUTOMATIC_FORMULA_CHANGE"
+    }
+  ],
+  "ticketComplete": false,
+  "automaticResume": false,
+  "budgetByUrl": [
+    {
+      "key": "owner",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D",
+      "phases": [
+        "O1"
+      ],
+      "approvedMaxGet": 1,
+      "usedGet": 0
+    },
+    {
+      "key": "reaction",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+      "phases": [
+        "VR",
+        "T1R",
+        "T2R"
+      ],
+      "approvedMaxGet": 3,
+      "usedGet": 0
+    },
+    {
+      "key": "comment",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+      "phases": [
+        "VC",
+        "T1C",
+        "T2C"
+      ],
+      "approvedMaxGet": 3,
+      "usedGet": 0
+    },
+    {
+      "key": "share",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "phases": [
+        "VS",
+        "T1S",
+        "T2S"
+      ],
+      "approvedMaxGet": 3,
+      "usedGet": 0
+    }
+  ]
+}
