@@ -91,12 +91,12 @@ SP-032 trong đợt này là **kiểm tra lại đầu ra tuần 2–3**, với 
 
 ### 1. Mục tiêu
 
-Tại `c49676e` ([#107](https://github.com/nigPeter2503/Social_Pilot/pull/107)), pipeline chạy ba bước văn bản đến `RULE_CHECK`; `IMAGE_PROMPT` có trạng thái `NOT_IMPLEMENTED`. Review ghi [#112](https://github.com/nigPeter2503/Social_Pilot/pull/112) đang chờ duyệt. Đạt đối chiếu phần mô tả ảnh, nối ảnh từ SP-032 và đóng gói, rồi xác nhận với Thiện rằng bản đã merge bàn giao đủ sáu bước và mỗi nhánh tạo một phiên bản editor chưa duyệt.
+[#112](https://github.com/nigPeter2503/Social_Pilot/pull/112) đã đưa chuỗi sáu bước và gói chữ/ảnh theo từng kênh vào `main`. [#129](https://github.com/nigPeter2503/Social_Pilot/pull/129) đã đưa đường nhận gói vào màn Chạy AI và editor. Thiện đối chiếu việc lưu từng gói thành phiên bản chưa duyệt. Nghị nhận kết quả bộ 20 brief cho ma trận SP-056.
 
 ### 2. Phạm vi
 
 - **Kiểm tra** số nhánh, thời gian chạy chồng lấp, thứ tự các bước, lỗi theo bước và gói văn bản/ảnh theo kênh. SP-035 cung cấp brief, SP-014 cung cấp cơ chế điều phối, SP-028/029 kiểm soát các lệnh AI.
-- **Ranh giới bàn giao** — SP-032 cung cấp ảnh hoặc template. Đạt xác định phần cần bổ sung mã trong #112 và phần có thể chuyển sang review, merge và kiểm thử. Thiện xác nhận SHA của brief/editor theo [bảng đầu vào](week-4-5-taskbrief.md#dau-vao) và kiểm tra SP-036 nhận đúng gói để tạo phiên bản chưa duyệt. Phục hồi checkpoint thuộc SP-033, đăng bài thuộc SP-025.
+- **Ranh giới bàn giao** — SP-032 cung cấp ảnh hoặc template. Đạt cung cấp revision và gói đầu ra. Thiện đối chiếu brief/editor theo [bảng đầu vào](week-4-5-taskbrief.md#dau-vao) và kiểm tra SP-036 nhận đúng gói để tạo phiên bản chưa duyệt. Phục hồi checkpoint thuộc SP-033, đăng bài thuộc SP-025.
 
 ### 3. Tệp và module liên quan
 
@@ -137,8 +137,8 @@ Tại `c49676e` ([#107](https://github.com/nigPeter2503/Social_Pilot/pull/107)),
 
 | Mã | Cần xác nhận | Người trả lời | Hạn trả lời | Trả lời / nguồn xác nhận |
 |---|---|---|---|---|
-| Q1 | PR/SHA nào chứa pipeline đã tích hợp, kiểu dữ liệu của gói đầu ra và chỗ editor nhận gói? | Đạt cung cấp, Thiện đối chiếu | Khi nhận đầu vào | Chờ link PR/SHA và đường dẫn mã trên revision đó. |
-| Q2 | Bộ 20 brief và hồ sơ ca một kênh, hai kênh, lỗi theo bước được lưu ở đâu? | Đạt | Trước khi Thiện và Nghị đối chiếu DoD | Chờ link bộ mẫu, log và kết quả theo từng mẫu. |
+| Q1 | PR/SHA nào chứa pipeline đã tích hợp, kiểu dữ liệu của gói đầu ra và chỗ editor nhận gói? | Đạt cung cấp, Thiện đối chiếu | Khi nhận đầu vào | Pipeline ở [#112](https://github.com/nigPeter2503/Social_Pilot/pull/112), merge `7702fe8f`. Consumer ở [#129](https://github.com/nigPeter2503/Social_Pilot/pull/129), merge `8af40fb1`. [Chuỗi nhận gói trên `b5dc95fe`](../../evidence/sp-031-offline-briefs.md#main-recheck). |
+| Q2 | Bộ 20 brief và hồ sơ ca một kênh, hai kênh, lỗi theo bước được lưu ở đâu? | Đạt | Trước khi Thiện và Nghị đối chiếu DoD | [Bộ mẫu, lệnh, trace và kết quả SP-031](../../evidence/sp-031-offline-briefs.md). 20/20 mẫu offline đạt oracle trên `b5dc95fe`. |
 
 <a id="sp-033"></a>
 
