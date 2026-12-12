@@ -1,0 +1,286 @@
+{
+  "briefs": {
+    "sha256": "b7b3254705db440c4ccabeb14593be81688033b91edfbf568345b764c792a442",
+    "count": 20,
+    "VI": 10,
+    "EN": 10,
+    "rows": [
+      {
+        "sampleId": "VI-01",
+        "language": "vi",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-02",
+        "language": "vi",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-03",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-04",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "IG_IMAGE",
+        "expected": "IG_IMAGE_FAILURE_FB_COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-05",
+        "language": "vi",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-06",
+        "language": "vi",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-07",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-08",
+        "language": "vi",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-09",
+        "language": "vi",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "VI-10",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-01",
+        "language": "en",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-02",
+        "language": "en",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-03",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-04",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "IG_IMAGE",
+        "expected": "IG_IMAGE_FAILURE_FB_COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-05",
+        "language": "en",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-06",
+        "language": "en",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-07",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-08",
+        "language": "en",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-09",
+        "language": "en",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      },
+      {
+        "sampleId": "EN-10",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests"
+      }
+    ]
+  },
+  "comments": {
+    "version": "synthetic-v1",
+    "sha256": "80be4fcbc7485a31741bf7874e038093d757d39011b53f1dd0b3de2bbbb22934",
+    "count": 60,
+    "perLabel": 12,
+    "reviewer": null,
+    "modelEvaluation": "NOT_RUN",
+    "note": "Gold fixed independently of canned predictions; synthetic labels need Dat review.",
+    "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/ff253639a12227bb59ce868e635661439dbb6b06/docs/evidence/sp-043/evaluation.json",
+    "expected": "60 synthetic/12 per label; canned valid60/errors0/wrong3; verify actual Java evaluator result before use",
+    "modelAccuracy": "NOT_RUN",
+    "sourceSha": "ff253639a12227bb59ce868e635661439dbb6b06",
+    "actual": {
+      "valid": 60,
+      "errors": 0,
+      "wrong": 3,
+      "matrix": [
+        [
+          11,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          11
+        ]
+      ],
+      "datasetSha256": "80be4fcbc7485a31741bf7874e038093d757d39011b53f1dd0b3de2bbbb22934"
+    }
+  }
+}

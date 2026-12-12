@@ -1,0 +1,860 @@
+{
+  "version": "working-2026-12-13-v1",
+  "zone": "Asia/Ho_Chi_Minh",
+  "rc": null,
+  "locked": false,
+  "rows": [
+    {
+      "id": "F1.B1",
+      "optional": false,
+      "owner": "Minh",
+      "input": "OAuth thật với Facebook Page và Instagram Professional. Nhận đúng Page ID và Instagram user ID liên kết, hiển thị hai đích đăng riêng. Hai tài khoản cùng nền tảng không thay hai nền tảng đã chọn.",
+      "expected": "OAuth thật với Facebook Page và Instagram Professional. Nhận đúng Page ID và Instagram user ID liên kết, hiển thị hai đích đăng riêng. Hai tài khoản cùng nền tảng không thay hai nền tảng đã chọn.",
+      "actual": "Historical OAuth HTTPS/device evidence; two-platform target verification on common RC pending.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E001"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F1.B2",
+      "optional": false,
+      "owner": "Minh",
+      "input": "Hiển thị trạng thái, tài khoản/Page và khả năng đăng, đọc/trả lời comment, mention, số liệu. Đối chiếu quyền thực tế cho từng kênh.",
+      "expected": "Hiển thị trạng thái, tài khoản/Page và khả năng đăng, đọc/trả lời comment, mention, số liệu. Đối chiếu quyền thực tế cho từng kênh.",
+      "actual": "Contract enumerates distinct read/reply/metrics operations; current per-channel capability acceptance missing.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E002"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F1.B3",
+      "optional": false,
+      "owner": "Minh",
+      "input": "Mở trình duyệt hệ thống. Thử refresh, hết hạn và thu hồi token. Refresh thành công khi được cấp quyền. Thiếu cơ chế refresh phải ghi bị chặn/đạt một phần.",
+      "expected": "Mở trình duyệt hệ thống. Thử refresh, hết hạn và thu hồi token. Refresh thành công khi được cấp quyền. Thiếu cơ chế refresh phải ghi bị chặn/đạt một phần.",
+      "actual": "Historical redirect/restart HTTPS observations; expiry/revocation/refresh full RC retest pending.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E001"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F1.B4",
+      "optional": false,
+      "owner": "Minh",
+      "input": "Ngắt một kênh rồi mở lại app. Token, dữ liệu và job liên quan không còn. Kênh khác và bản nháp dùng chung vẫn đúng. Kết quả về muộn không khôi phục dữ liệu.",
+      "expected": "Ngắt một kênh rồi mở lại app. Token, dữ liệu và job liên quan không còn. Kênh khác và bản nháp dùng chung vẫn đúng. Kết quả về muộn không khôi phục dữ liệu.",
+      "actual": "Disconnect revision/cleanup contract; common-RC cross-channel restart result missing.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E002"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F2.B1",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Một topic tạo brief chung và khởi chạy song song hai nhánh riêng. Log chứng minh thời gian thực thi chồng lấp.",
+      "expected": "Một topic tạo brief chung và khởi chạy song song hai nhánh riêng. Log chứng minh thời gian thực thi chồng lấp.",
+      "actual": "20 synthetic briefs; eight dual-channel outline overlaps; fixture clock, no live latency.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E003"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I11/I10: Đạt/Thiện/Minh bàn giao đúng phạm vi và RC",
+      "rc": null
+    },
+    {
+      "id": "F2.B2",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Mỗi kênh có dàn ý, bản nháp, kết quả tự rà, mô tả ảnh, ảnh và gói kết quả. Lỗi ghi đúng bước.",
+      "expected": "Mỗi kênh có dàn ý, bản nháp, kết quả tự rà, mô tả ảnh, ảnh và gói kết quả. Lỗi ghi đúng bước.",
+      "actual": "26 completed packages; two injected IG IMAGE failures, FB siblings retained; pipeline→DAO 2/2 historical.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E003"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I11/I10: Đạt/Thiện/Minh bàn giao đúng phạm vi và RC",
+      "rc": null
+    },
+    {
+      "id": "F2.B3",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Mỗi kênh có cấu hình kích thước/phong cách. Thử cả API sinh ảnh và trường hợp không có API để xác nhận template hoạt động.",
+      "expected": "Mỗi kênh có cấu hình kích thước/phong cách. Thử cả API sinh ảnh và trường hợp không có API để xác nhận template hoạt động.",
+      "actual": "Draft image/template contract; real image generation plus channel-specific acceptance missing.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E004"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F2.B4",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Stream xuất hiện trước khi hoàn tất. Tích lũy đủ nội dung đúng thứ tự. Xoay màn hình/đổi Fragment không tạo lệnh mới. Process bị kết thúc khôi phục checkpoint và báo gián đoạn.",
+      "expected": "Stream xuất hiện trước khi hoàn tất. Tích lũy đủ nội dung đúng thứ tự. Xoay màn hình/đổi Fragment không tạo lệnh mới. Process bị kết thúc khôi phục checkpoint và báo gián đoạn.",
+      "actual": "Checkpoint mapping available; late checkpoint fix PR140 unmerged; source-pinned process-death RC acceptance pending.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E005"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F2.B5",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Hủy giữa chừng phải hủy Future và HTTP Call, bỏ qua callback muộn. Chạy lại riêng nhánh lỗi. Nhánh còn lại và kết quả đã lưu không mất. Không ghi đè sau hủy.",
+      "expected": "Hủy giữa chừng phải hủy Future và HTTP Call, bỏ qua callback muộn. Chạy lại riêng nhánh lỗi. Nhánh còn lại và kết quả đã lưu không mất. Không ghi đè sau hủy.",
+      "actual": "Pipeline cancel/retry contract and tests; full RC transport/lifecycle retest pending.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E006"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F2.B6",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Xem prompt, kết quả, token và chi phí theo từng bước/kênh. Phân biệt số liệu thiếu với 0. Không xuất hiện key hoặc token bí mật.",
+      "expected": "Xem prompt, kết quả, token và chi phí theo từng bước/kênh. Phân biệt số liệu thiếu với 0. Không xuất hiện key hoặc token bí mật.",
+      "actual": "Agent-log scope packet; full RC log/usage/missing/secret review pending.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E007"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F3.B1",
+      "optional": false,
+      "owner": "Thiện",
+      "input": "Nhập và lưu topic, mục tiêu, đối tượng, giọng văn, VI/EN và kênh đích. Dữ liệu đúng được chuyển vào brief chung.",
+      "expected": "Nhập và lưu topic, mục tiêu, đối tượng, giọng văn, VI/EN và kênh đích. Dữ liệu đúng được chuyển vào brief chung.",
+      "actual": "Local form/persistence packet; common RC handoff retest pending.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E008"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F3.N1",
+      "optional": false,
+      "owner": "SP-037 · Thiện",
+      "input": "URL công khai tạo bài chia sẻ kèm nguồn. URL lỗi/bị chặn có thông báo và nhập tay, không bịa nội dung nguồn.",
+      "expected": "URL công khai tạo bài chia sẻ kèm nguồn. URL lỗi/bị chặn có thông báo và nhập tay, không bịa nội dung nguồn.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F3.N3",
+      "optional": false,
+      "owner": "SP-037 · Thiện",
+      "input": "Chia sẻ link từ app khác qua ACTION_SEND mở đúng form với URL. Luồng hủy không tạo bài hoặc tự đăng.",
+      "expected": "Chia sẻ link từ app khác qua ACTION_SEND mở đúng form với URL. Luồng hủy không tạo bài hoặc tự đăng.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F3.N4",
+      "optional": false,
+      "owner": "SP-038 · Thiện",
+      "input": "Có gợi ý từ bài hiệu quả và từ nguồn xu hướng RSS/Atom đã chọn, kèm nguồn/lý do. Thiếu dữ liệu có trạng thái rõ.",
+      "expected": "Có gợi ý từ bài hiệu quả và từ nguồn xu hướng RSS/Atom đã chọn, kèm nguồn/lý do. Thiếu dữ liệu có trạng thái rõ.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F4.B1",
+      "optional": false,
+      "owner": "Thiện/Minh",
+      "input": "Bài chưa duyệt không vào hàng đợi. Sửa nội dung/ảnh sau duyệt làm mất hiệu lực duyệt. Kiểm tra cả luồng online và offline.",
+      "expected": "Bài chưa duyệt không vào hàng đợi. Sửa nội dung/ảnh sau duyệt làm mất hiệu lực duyệt. Kiểm tra cả luồng online và offline.",
+      "actual": "API36 fixture approval/edit invalidation, 8/8 historical editor cases; live queue payload acceptance pending.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E009"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F4.B2",
+      "optional": false,
+      "owner": "Thiện",
+      "input": "Preview riêng hai kênh, sửa tay, đếm ký tự. Thử dưới/đúng/vượt giới hạn đã kiểm chứng. Vượt giới hạn không được gửi.",
+      "expected": "Preview riêng hai kênh, sửa tay, đếm ký tự. Thử dưới/đúng/vượt giới hạn đã kiểm chứng. Vượt giới hạn không được gửi.",
+      "actual": "Local preview/edit/codepoint count; verified provider limit changes in PR146 not merged.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E009"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F4.B3",
+      "optional": false,
+      "owner": "SP-039 · Thiện",
+      "input": "Chọn một đoạn để viết lại, giữ phần còn lại. Sinh lại ảnh theo đúng kênh và yêu cầu duyệt lại bản thay đổi.",
+      "expected": "Chọn một đoạn để viết lại, giữ phần còn lại. Sinh lại ảnh theo đúng kênh và yêu cầu duyệt lại bản thay đổi.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F4.N1",
+      "optional": false,
+      "owner": "SP-040 · Thiện",
+      "input": "Xem và khôi phục phiên bản. Không mất phiên bản cũ và không kế thừa nhầm trạng thái duyệt.",
+      "expected": "Xem và khôi phục phiên bản. Không mất phiên bản cũ và không kế thừa nhầm trạng thái duyệt.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F4.N2",
+      "optional": false,
+      "owner": "SP-039 · Thiện",
+      "input": "Sinh đủ 3 hook. Chọn một hook chỉ thay phần mở đầu và giữ phần thân.",
+      "expected": "Sinh đủ 3 hook. Chọn một hook chỉ thay phần mở đầu và giữ phần thân.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F4.N3",
+      "optional": false,
+      "owner": "SP-039, SP-025 · Thiện, Minh",
+      "input": "Tạo, sửa và lưu alt text. Gửi cùng ảnh nếu API hỗ trợ, báo rõ nếu không thể truyền lên kênh.",
+      "expected": "Tạo, sửa và lưu alt text. Gửi cùng ảnh nếu API hỗ trợ, báo rõ nếu không thể truyền lên kênh.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F5.B1",
+      "optional": false,
+      "owner": "Minh",
+      "input": "Đăng lên hai kênh với trạng thái độc lập: nháp, chờ, đang đăng, đã đăng/lỗi/đã bàn giao. Một kênh lỗi không đổi kết quả kênh kia.",
+      "expected": "Đăng lên hai kênh với trạng thái độc lập: nháp, chờ, đang đăng, đã đăng/lỗi/đã bàn giao. Một kênh lỗi không đổi kết quả kênh kia.",
+      "actual": "Historical Instagram Explorer publishing capture; does not prove app dual-channel publishing on RC.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E010"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F5.B2",
+      "optional": false,
+      "owner": "SP-026 · Minh",
+      "input": "Mất mạng vẫn xếp hàng bài đã duyệt. Đóng/mở app không mất job. Có mạng và đủ điều kiện hệ điều hành thì tiếp tục.",
+      "expected": "Mất mạng vẫn xếp hàng bài đã duyệt. Đóng/mở app không mất job. Có mạng và đủ điều kiện hệ điều hành thì tiếp tục.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F5.B3",
+      "optional": false,
+      "owner": "SP-026 · Minh",
+      "input": "Thử bấm hai lần, retry, khởi động lại và mất phản hồi sau khi server nhận. Kiểm tra bài thực tế. Kết quả chưa rõ phải dừng đối soát, không đăng lại mù quáng.",
+      "expected": "Thử bấm hai lần, retry, khởi động lại và mất phản hồi sau khi server nhận. Kiểm tra bài thực tế. Kết quả chưa rõ phải dừng đối soát, không đăng lại mù quáng.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F5.B4",
+      "optional": false,
+      "owner": "SP-026 · Minh",
+      "input": "Lỗi mạng/429 có backoff và giới hạn thử. Lỗi quyền/nội dung hiện lý do và bước xử lý. Không retry tự động khi chưa rõ kết quả đăng.",
+      "expected": "Lỗi mạng/429 có backoff và giới hạn thử. Lỗi quyền/nội dung hiện lý do và bước xử lý. Không retry tự động khi chưa rõ kết quả đăng.",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F5.B5",
+      "optional": false,
+      "owner": "Minh",
+      "input": "Sau API thành công lưu mã bài và URL đúng từng kênh. Mở đúng bài gốc. Đã bàn giao không được tự gán link/thành công giả.",
+      "expected": "Sau API thành công lưu mã bài và URL đúng từng kênh. Mở đúng bài gốc. Đã bàn giao không được tự gán link/thành công giả.",
+      "actual": "Historical Explorer media ID/permalink; app per-channel state and handoff guards still require RC evidence.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E010"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F6.B1",
+      "optional": false,
+      "owner": "SP-042 · Nghị",
+      "input": "Comment thật của hai kênh hiển thị cùng hộp thư. Lọc đúng theo kênh, bài và trạng thái xử lý.",
+      "expected": "Comment thật của hai kênh hiển thị cùng hộp thư. Lọc đúng theo kênh, bài và trạng thái xử lý.",
+      "actual": "Owner packet805JVM;46 new API23/36 fixture executions at source4e1ff9d; two real inbox threads pending B0.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E011"
+      ],
+      "sourceSha": [
+        "6dd2987ab01faba168753ee55ecdf50989caab69"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Minh B0 auth/expiry/bootstrap; Nghị real dual-thread acceptance after separately authorized budget.",
+      "rc": null
+    },
+    {
+      "id": "F6.B2",
+      "optional": false,
+      "owner": "Nghị",
+      "input": "Kéo làm mới và job nền cập nhật comment, xử lý phân trang. Đồng bộ lặp không nhân bản. Hiển thị lần cập nhật gần nhất.",
+      "expected": "Kéo làm mới và job nền cập nhật comment, xử lý phân trang. Đồng bộ lặp không nhân bản. Hiển thị lần cập nhật gần nhất.",
+      "actual": "Historical live/cache source30acd12; current RC consumer/restart evidence pending.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E012"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I01/I10: Nghị kiểm consumer trên RC",
+      "rc": null
+    },
+    {
+      "id": "F6.B3",
+      "optional": false,
+      "owner": "SP-043 · Nghị",
+      "input": "Bộ kiểm thử có đủ câu hỏi, khen, góp ý, tiêu cực và spam. Lưu nhãn từng mẫu, số sai và ma trận nhầm lẫn để đánh giá.",
+      "expected": "Bộ kiểm thử có đủ câu hỏi, khen, góp ý, tiêu cực và spam. Lưu nhãn từng mẫu, số sai và ma trận nhầm lẫn để đánh giá.",
+      "actual": "SP043 synthetic60 core now prepared; evaluator evidence is bookkeeping, not real model accuracy/reply.",
+      "status": "BỊ_CHẶN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json.",
+      "rc": null
+    },
+    {
+      "id": "F6.B4",
+      "optional": false,
+      "owner": "SP-043 · Nghị",
+      "input": "AI dựa trên bài và giọng văn. Người dùng sửa rồi gửi. Câu gửi xuất hiện đúng comment trên nền tảng. Thử lại không gửi lặp.",
+      "expected": "AI dựa trên bài và giọng văn. Người dùng sửa rồi gửi. Câu gửi xuất hiện đúng comment trên nền tảng. Thử lại không gửi lặp.",
+      "actual": "SP043 synthetic60 core now prepared; evaluator evidence is bookkeeping, not real model accuracy/reply.",
+      "status": "BỊ_CHẶN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json.",
+      "rc": null
+    },
+    {
+      "id": "F6.B5",
+      "optional": false,
+      "owner": "SP-044 · Nghị",
+      "input": "Mặc định tắt. Chỉ khen/FAQ đã xác nhận được gửi. Toàn bộ ca tiêu cực, thông tin cá nhân, không chắc chắn và quá hạn mức trong bộ thử đều phải bị chặn.",
+      "expected": "Mặc định tắt. Chỉ khen/FAQ đã xác nhận được gửi. Toàn bộ ca tiêu cực, thông tin cá nhân, không chắc chắn và quá hạn mức trong bộ thử đều phải bị chặn.",
+      "actual": "Independent offline implementation packages queued in this execution; acceptance not yet run.",
+      "status": "BỊ_CHẶN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
+      "rc": null
+    },
+    {
+      "id": "F7.B1",
+      "optional": false,
+      "owner": "Nghị/Thiện",
+      "input": "Đối chiếu thích/reaction, comment, chia sẻ, impression nếu có và công thức tương tác. Thiếu quyền/dữ liệu hoặc mẫu số 0 không hiển thị thành 0%.",
+      "expected": "Đối chiếu thích/reaction, comment, chia sẻ, impression nếu có và công thức tương tác. Thiếu quyền/dữ liệu hoặc mẫu số 0 không hiển thị thành 0%.",
+      "actual": "Historical actual collection in SP045 packet; formula/consumer PR127 unmerged and RC reconciliation missing.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E013"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I04/I05/I07; sau đó I10. Theo đúng task F7 trong master plan",
+      "rc": null
+    },
+    {
+      "id": "F7.B2",
+      "optional": false,
+      "owner": "Nghị/Thiện",
+      "input": "Lưu ít nhất hai thời điểm thực tế cho bài/kênh. Biểu đồ đúng thời điểm và giá trị, giữ khoảng trống khi bỏ lỡ lịch.",
+      "expected": "Lưu ít nhất hai thời điểm thực tế cho bài/kênh. Biểu đồ đúng thời điểm và giá trị, giữ khoảng trống khi bỏ lỡ lịch.",
+      "actual": "Historical follower captures retain original timestamps; graph on final RC not accepted.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E014"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I04/I05/I07; sau đó I10. Theo đúng task F7 trong master plan",
+      "rc": null
+    },
+    {
+      "id": "F7.B3",
+      "optional": false,
+      "owner": "SP-046, SP-047 · Nghị, Thiện",
+      "input": "Có follower theo thời gian, tương tác theo tuần, top bài và so sánh kênh. Đối chiếu bằng dữ liệu có cùng định nghĩa. Đối chiếu tổng follower với nguồn của từng kênh.",
+      "expected": "Có follower theo thời gian, tương tác theo tuần, top bài và so sánh kênh. Đối chiếu bằng dữ liệu có cùng định nghĩa. Đối chiếu tổng follower với nguồn của từng kênh.",
+      "actual": "Owner packet856JVM/45Node/80device fixtures at2480786; DTO0.2 not runtime; no RC acceptance.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E015"
+      ],
+      "sourceSha": [
+        "1bf441e9f86ea993cb1ec18eba6a3989d4563596"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Đạt/Thiện contract; PR127 producer merge/binding; Minh common RC.",
+      "rc": null
+    },
+    {
+      "id": "F7.N1",
+      "optional": false,
+      "owner": "SP-046, SP-049 · Nghị, Thiện",
+      "input": "Phân nhóm theo chủ đề, định dạng và giờ đăng. Số liệu tổng hợp khớp dữ liệu gốc và múi giờ cấu hình.",
+      "expected": "Phân nhóm theo chủ đề, định dạng và giờ đăng. Số liệu tổng hợp khớp dữ liệu gốc và múi giờ cấu hình.",
+      "actual": "Owner packet856JVM/45Node/80device fixtures at2480786; DTO0.2 not runtime; no RC acceptance.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E015"
+      ],
+      "sourceSha": [
+        "1bf441e9f86ea993cb1ec18eba6a3989d4563596"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Đạt/Thiện contract; PR127 producer merge/binding; Minh common RC.",
+      "rc": null
+    },
+    {
+      "id": "F7.N2",
+      "optional": false,
+      "owner": "SP-050 · Nghị",
+      "input": "Nêu biến động và đề xuất dựa trên snapshot. Số liệu khớp nguồn, nguyên nhân chưa chứng minh được ghi là giả thuyết. Thiếu dữ liệu không bịa kết luận.",
+      "expected": "Nêu biến động và đề xuất dựa trên snapshot. Số liệu khớp nguồn, nguyên nhân chưa chứng minh được ghi là giả thuyết. Thiếu dữ liệu không bịa kết luận.",
+      "actual": "Independent offline implementation packages queued in this execution; acceptance not yet run.",
+      "status": "BỊ_CHẶN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
+      "rc": null
+    },
+    {
+      "id": "F7.N3",
+      "optional": false,
+      "owner": "SP-048, SP-049 · Nghị, Thiện",
+      "input": "Lưu chỉ số, mức đích và hạn đạt. Tiến độ tính từ dữ liệu thực, cập nhật sau đồng bộ và xử lý trường hợp chưa có số liệu.",
+      "expected": "Lưu chỉ số, mức đích và hạn đạt. Tiến độ tính từ dữ liệu thực, cập nhật sau đồng bộ và xử lý trường hợp chưa có số liệu.",
+      "actual": "Independent offline implementation packages queued in this execution; acceptance not yet run.",
+      "status": "BỊ_CHẶN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
+      "rc": null
+    },
+    {
+      "id": "F8.B1",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Key hợp lệ của OpenAI và Gemini đều thực hiện được một tác vụ văn bản. Đổi provider không mất bản nháp hoặc usage đã ghi.",
+      "expected": "Key hợp lệ của OpenAI và Gemini đều thực hiện được một tác vụ văn bản. Đổi provider không mất bản nháp hoặc usage đã ghi.",
+      "actual": "Adapter fake/HTTP contract; no actual two-provider model evaluation inferred.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E016"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F8.B2",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Thử key đúng/sai, bị thu hồi và lỗi mạng. Key được che, mã hóa, xóa được và không nằm trong backup/log. Kiểm tra network: chỉ gửi tới provider tương ứng, không qua backend nhóm.",
+      "expected": "Thử key đúng/sai, bị thu hồi và lỗi mạng. Key được che, mã hóa, xóa được và không nằm trong backup/log. Kiểm tra network: chỉ gửi tới provider tương ứng, không qua backend nhóm.",
+      "actual": "Historical API37 5/5 instrumentation and fake-key provider rejection, no real usable key validation.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E017"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F8.B3",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Chọn và lưu model cho viết bài, phân loại comment, sinh ảnh. Model không có khả năng phù hợp bị chặn. Thiếu API ảnh dùng template.",
+      "expected": "Chọn và lưu model cho viết bài, phân loại comment, sinh ảnh. Model không có khả năng phù hợp bị chặn. Thiếu API ảnh dùng template.",
+      "actual": "Registry/model capability contract; verified model/current RC evidence pending.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E018"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F8.B4",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Usage từng lệnh tổng hợp đúng theo ngày/tháng và provider. Ảnh ghi chi phí riêng nếu không có token. Số ước tính có nhãn và không biến usage thiếu thành 0.",
+      "expected": "Usage từng lệnh tổng hợp đúng theo ngày/tháng và provider. Ảnh ghi chi phí riêng nếu không có token. Số ước tính có nhãn và không biến usage thiếu thành 0.",
+      "actual": "Historical ledger API37 fixture checks; real usage/image costs acceptance missing.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E019"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F8.N1",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Thử trần ngày/tháng với hai nhánh song song và retry: giữ trước ngân sách, không mở lệnh mới khi hết. Dừng nhánh, lưu kết quả một phần và thử hủy lệnh đang chạy nếu hỗ trợ.",
+      "expected": "Thử trần ngày/tháng với hai nhánh song song và retry: giữ trước ngân sách, không mở lệnh mới khi hết. Dừng nhánh, lưu kết quả một phần và thử hủy lệnh đang chạy nếu hỗ trợ.",
+      "actual": "Room ledger concurrency/reopen/rollback fixture, no real provider cap-stop.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E019"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F8.N2",
+      "optional": false,
+      "owner": "Đạt",
+      "input": "Gây lỗi khả dụng ở provider chính: dùng provider phụ có key/model phù hợp và còn ngân sách. Ghi log, cộng chi phí chung, không tạo kết quả/ảnh trùng.",
+      "expected": "Gây lỗi khả dụng ở provider chính: dùng provider phụ có key/model phù hợp và còn ngân sách. Ghi log, cộng chi phí chung, không tạo kết quả/ảnh trùng.",
+      "actual": "Fallback admission packet; no new real fallback or RC acceptance claimed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [
+        "E020"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F9.B1",
+      "optional": false,
+      "owner": "Thiện/Minh",
+      "input": "Đổi ngôn ngữ trên toàn bộ luồng chính, trạng thái lỗi và thông báo. Kiểm tra chuỗi thiếu và bố cục.",
+      "expected": "Đổi ngôn ngữ trên toàn bộ luồng chính, trạng thái lỗi và thông báo. Kiểm tra chuỗi thiếu và bố cục.",
+      "actual": "VI/EN module packet; whole-flow common RC/layout retest pending.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E021"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F9.B2",
+      "optional": false,
+      "owner": "Thiện/Minh",
+      "input": "Sau đồng bộ, bật chế độ máy bay và khởi động lại: vẫn xem bản nháp, comment, số liệu đã lưu. Nhận biết dữ liệu cũ và chức năng cần mạng.",
+      "expected": "Sau đồng bộ, bật chế độ máy bay và khởi động lại: vẫn xem bản nháp, comment, số liệu đã lưu. Nhận biết dữ liệu cũ và chức năng cần mạng.",
+      "actual": "Offline module packet; whole-flow post-sync airplane/restart common RC pending.",
+      "status": "MỘT_PHẦN",
+      "sources": [
+        "E021"
+      ],
+      "sourceSha": [
+        "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1"
+      ],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "I10: Minh chốt RC và kết quả SP-052; owner giao ca trên bản đích",
+      "rc": null
+    },
+    {
+      "id": "F3.N2",
+      "optional": true,
+      "owner": "Nhập topic bằng ảnh — Mở rộng Optional",
+      "input": "Ngoài 44 mã cam kết; chưa có kết luận",
+      "expected": "Ngoài 44 mã cam kết; chưa có kết luận",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Optional; separate from44; no RC acceptance",
+      "rc": null
+    },
+    {
+      "id": "F6.N1",
+      "optional": true,
+      "owner": "Thông báo và mở comment — Mở rộng Optional",
+      "input": "Ngoài 44 mã cam kết; chưa có kết luận",
+      "expected": "Ngoài 44 mã cam kết; chưa có kết luận",
+      "actual": "No source-pinned complete acceptance packet reviewed.",
+      "status": "CHƯA_KẾT_LUẬN",
+      "sources": [],
+      "sourceSha": [],
+      "executionDate": null,
+      "confirmedBy": null,
+      "aggregatedBy": "Nghị",
+      "blocker": "Optional; separate from44; no RC acceptance",
+      "rc": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "commitments": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "statuses": {
+    "ĐẠT": 0,
+    "MỘT_PHẦN": 19,
+    "CHƯA_ĐẠT": 0,
+    "BỊ_CHẶN": 5,
+    "CHƯA_KẾT_LUẬN": 20
+  },
+  "total": 44,
+  "locked": false,
+  "validation": "PASS",
+  "at": "2026-12-12T17:27:06.574Z"
+}
