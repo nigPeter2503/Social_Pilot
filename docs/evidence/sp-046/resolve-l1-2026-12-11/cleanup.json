@@ -1,0 +1,15 @@
+{
+  "newGetUsed": 1,
+  "originalImageLengthAndMtimeUnchanged": true,
+  "cloneStopped": true,
+  "productionAppUnchanged": true,
+  "hostGateClosed": true,
+  "newSnapshots": 0,
+  "originalImageFullHashClaim": false,
+  "cloneOffline": true,
+  "cumulativeGetUsed": 6,
+  "status": "PASS",
+  "originalAvdBooted": false,
+  "baselineTestApkRestored": true,
+  "newAttempts": 0
+}

@@ -1,0 +1,11 @@
+{
+  "listenerVerifiedAt": 1797005845461,
+  "originalAvdBooted": false,
+  "hostGate": "DENY_DEFAULT_BEFORE_BOOT",
+  "maxTotalGet": 12,
+  "clonePath": "D:/CNTT/mobile/SP045-Live-AVD/SP045_Live.avd",
+  "listenerPid": 27180,
+  "emulatorPid": 20612,
+  "bootStartedAt": 1797005845489,
+  "priorUsedGet": 5
+}

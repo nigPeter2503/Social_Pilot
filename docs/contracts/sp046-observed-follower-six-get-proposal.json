@@ -1,0 +1,198 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-12",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "approvalIdIfAuthorized": "SP046_OBSERVED_FOLLOWER6_20261212",
+  "newApprovedHttpGet": 0,
+  "newUsedHttpGet": 0,
+  "requestedAdditionalHttpGet": 6,
+  "currentBudget": {
+    "approved": 23,
+    "used": 17,
+    "frozenOtherTarget": 6
+  },
+  "ifApproved": {
+    "ceiling": 29,
+    "maximumUsed": 23,
+    "oldSixRemainFrozen": true
+  },
+  "target": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "accountId": "1427548503779474",
+    "revision": 1,
+    "apiVersion": "v27.0",
+    "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "externalPostId": "1427548503779474_122117042619532657"
+  },
+  "urls": {
+    "B": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Creactions.limit(0).summary(true)%2Ccomments.limit(0).filter(toplevel).summary(true)%2Cshares",
+    "F": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count"
+  },
+  "expandedFields": "id,reactions.limit(0).summary(true),comments.limit(0).filter(toplevel).summary(true),shares",
+  "phases": [
+    {
+      "id": "BUNDLE_VERIFY",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Creactions.limit(0).summary(true)%2Ccomments.limit(0).filter(toplevel).summary(true)%2Cshares",
+      "maxHttpGet": 1,
+      "kind": "VERIFY_NO_SAMPLE_ATTEMPT_T1",
+      "requires": [],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "FOLLOWER_VERIFY",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "maxHttpGet": 1,
+      "kind": "VERIFY_NO_SAMPLE_ATTEMPT_T1",
+      "requires": [
+        "BUNDLE_VERIFY"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "T1_BUNDLE",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Creactions.limit(0).summary(true)%2Ccomments.limit(0).filter(toplevel).summary(true)%2Cshares",
+      "maxHttpGet": 1,
+      "kind": "REAL_OBSERVATION_COLLECTION",
+      "requires": [
+        "FOLLOWER_VERIFY"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "T1_FOLLOWER",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "maxHttpGet": 1,
+      "kind": "REAL_OBSERVATION_COLLECTION",
+      "requires": [
+        "T1_BUNDLE"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "T2_BUNDLE",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Creactions.limit(0).summary(true)%2Ccomments.limit(0).filter(toplevel).summary(true)%2Cshares",
+      "maxHttpGet": 1,
+      "kind": "REAL_OBSERVATION_COLLECTION",
+      "requires": [
+        "T1_FOLLOWER"
+      ],
+      "baseline": "T1_BUNDLE",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "T2_FOLLOWER",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "maxHttpGet": 1,
+      "kind": "REAL_OBSERVATION_COLLECTION",
+      "requires": [
+        "T2_BUNDLE"
+      ],
+      "baseline": "T1_FOLLOWER",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true
+    }
+  ],
+  "observationPolicy": {
+    "status": "PENDING_CONTRACT_DECISION_NOT_PRODUCTION",
+    "engagementDefinitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+    "rateDefinitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+    "engagement": "R_total+C_toplevel_total+S_total",
+    "rate": "100*observed_engagement/current_Page_followers",
+    "window": "CLIENT_OBSERVATION_ENVELOPE_NOT_PROVIDER_ATOMIC_TIME",
+    "maxSpanMillis": 30000,
+    "rateMayExceed100": true,
+    "notImpressionRate": true,
+    "notFollowerGrowthRate": true,
+    "notWeeklyNewEngagementTotal": true,
+    "requiresOwnDisplayLabelAndProvenance": true,
+    "legacyFormulaAndDto010Unchanged": true,
+    "oldRawTimesNeverRewritten": true
+  },
+  "runtime": {
+    "ready": false,
+    "status": "TEST_ONLY_POLICY_PARSER_AND_HOST_PROTOCOL_PREPARED_NOT_INSTRUMENTATION_COLLECTOR",
+    "requiresBeforeExecution": [
+      "EXPLICIT_SIX_NEW_GET_APPROVAL",
+      "EXPLICIT_VERSIONED_CONTRACT_DECISION_BY_OWNER_CONSUMER",
+      "REVIEWED_BUILT_PINNED_OPTIN_CLONE_HARNESS_WITH_ROOM_COLLECTION_AND_RESTART_READBACK",
+      "SOURCE_APK_SIGNER_GRANT_SCOPES_EXPIRY_DB7_14ROOT_PENDING0_ROOM_PREFLIGHT",
+      "LISTENER_BEFORE_BOOT_CLOSED_FAIL_CLOSED_OPEN_CONNECT403_PROBES"
+    ],
+    "clone": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "databaseVersion": 7,
+    "verifyCreatesSampleAttemptOrT1": false,
+    "stopOn": [
+      "MISSING_NULL_OR_INVALID_COUNTER",
+      "ANY_NESTED_PROVIDER_ERROR_OR_PERMISSION_DENIAL",
+      "ID_ACCOUNT_REVISION_GRANT_SOURCE_URL_MISMATCH",
+      "NONEMPTY_REACTION_OR_COMMENT_DATA",
+      "PROXY_OR_COUNTER_ANOMALY",
+      "PAIRED_WINDOW_OVER_30S_OR_T2_TOO_EARLY",
+      "ZERO_FOLLOWER_DENOMINATOR",
+      "COUNT_OVERFLOW"
+    ],
+    "noRetry": true,
+    "noRedirect": true,
+    "noPaging": true,
+    "noGrantRevisionOrSourceReset": true,
+    "rawResponseTokenCursorAuthorizationNotPersisted": true,
+    "filteredCountersOnly": true,
+    "bundleShapeNotYetLiveVerified": true,
+    "wireHttpGetBudgetNotMetaBillingUnits": true,
+    "expandedQueriesPerBundle": [
+      "post id/shares",
+      "reactions summary only",
+      "comments top-level summary only"
+    ],
+    "countsPerUrl": {
+      "B": 3,
+      "F": 3
+    },
+    "forbidden": [
+      "impression",
+      "views",
+      "Insights",
+      "debug_token",
+      "owner import",
+      "old target six slots",
+      "new write/publish/share"
+    ],
+    "noGetApprovalByCodeOrPrototype": true
+  },
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/guides/field-expansion",
+      "supports": "Nested fields in one call; no atomic snapshot guarantee asserted"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/object/comments",
+      "supports": "summary total_count semantics differ for top-level versus stream"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page/",
+      "supports": "followers_count field on Page node"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/pages-api/platforminsights/page/deprecated-metrics",
+      "supports": "Deprecated impression metric is not proposed"
+    }
+  ],
+  "offlinePreparation": {
+    "javaPrototype": "android/app/src/metricTest/java/com/socialpilot/app/core/Sp046ObservedPolicyProposal.java",
+    "javaTests": "android/app/src/test/java/com/socialpilot/app/core/Sp046ObservedPolicyProposalTest.java",
+    "hostProtocol": "scripts/sp046-observed-follower-protocol.cjs",
+    "newJvmCases": 10,
+    "newNodeCases": 5,
+    "productionRegistryDtoSchemaChanged": false,
+    "liveHarnessStillRequiresPolicyBoundImplementationAndReview": true
+  }
+}

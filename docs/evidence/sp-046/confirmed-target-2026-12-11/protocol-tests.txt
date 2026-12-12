@@ -1,0 +1,34 @@
+✔ new authority is nine exact phases for one confirmed existing root, old six requests retained (5.2177ms)
+✔ owner, target, grant, URL expansion and out of order verify are rejected (2.9065ms)
+✔ failed share never unlocks another URL and cannot be retried (0.168ms)
+✔ one reservation per phase, exact nonce window and no follower or tenth request (7.3395ms)
+✔ historical real follower reconciliation is distinct from new GET authority (7.2468ms)
+✔ four exact URLs have a bounded ten-phase budget; self approval is rejected (1.2665ms)
+✔ URL expansion, filter change, follower and retry are rejected (3.7269ms)
+✔ verify never becomes a measurement and cannot be reordered (0.7751ms)
+✔ permission refusal or omitted verify terminates the run, without promoting AVAILABLE (1.3207ms)
+✔ a full raw ledger still proves neither alignment nor numeric E/ER (0.3831ms)
+✔ replay, duplicate wire calls, early T2 and secret-bearing ledger fields fail closed (3.9347ms)
+✔ L1 receipt permits exactly one new URL without resetting five previous calls (2.313ms)
+✔ alternate target or expanded URL/phase is rejected (2.291ms)
+✔ host ledger cannot repeat L1 or arm any verify/collection after resolution (0.2193ms)
+✔ stale arm and malformed/duplicate/prior phase ledger fail closed (3.841ms)
+✔ user link and positive UI observation are inputs, never provider proof or approval (0.6796ms)
+✔ one exact published_posts URL, no new post URL guessed and no old slots transferred (0.1182ms)
+✔ pfbid mapping needs provider permalink plus exact owner, not numeric string arithmetic (5.3769ms)
+✔ missing/null shares or provider errors stop rather than assign zero or retry (0.55ms)
+✔ no fallback for empty, multiple or wrong post/alias; cursors and counts are not exported (0.2912ms)
+✔ future nine GETs have three URLs only after numeric target is resolved, no old VS3 (1.0779ms)
+✔ new receipt keeps four prior calls immutable and permits only the seven exact phases (2.3789ms)
+✔ new approval cannot reset or enlarge old/new budgets or target (1.2004ms)
+✔ URL changes, parameter expansion and reordering are rejected (0.5137ms)
+✔ host cannot arm a collection after failed or missing VS2 result (0.3109ms)
+✔ stale nonce window, excess budget, duplicate and out-of-order phases fail closed (0.3002ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.2311

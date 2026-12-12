@@ -1,0 +1,47 @@
+{
+  "phase": "VS2",
+  "pid": 5385,
+  "at": 1797003903241,
+  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+  "providerAccountId": "1427548503779474",
+  "postId": "1427548503779474_122109617565532657",
+  "revision": 1,
+  "ownerImportAuthorized": false,
+  "followupApproval": "SP046_VS2_20261211_ONE_PLUS_SIX",
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER",
+  "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+  "ownedTargetStatus": "FOUND",
+  "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+  "ownershipEvidenceRef": "sp046-fb-owner-readback-O1",
+  "phaseReceipts": {
+    "used": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": true,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": false
+    },
+    "passed": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": false,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": false
+    }
+  },
+  "approvedUrl": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+  "nonce": "6642f35f58b34d26bfbab9769112af77",
+  "limit": 1
+}

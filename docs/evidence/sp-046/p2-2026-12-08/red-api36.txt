@@ -1,0 +1,131 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest:
+INSTRUMENTATION_STATUS: test=missingAndDeletedDurablePlanCannotReplaceLatestProjection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure to be thrown, but nothing was thrown
+	at org.junit.Assert.assertThrows(Assert.java:1028)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.missingAndDeletedDurablePlanCannotReplaceLatestProjection(ProjectionPreparationDeviceTest.java:171)
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingAndDeletedDurablePlanCannotReplaceLatestProjection(com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest):
+java.lang.AssertionError: expected com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure to be thrown, but nothing was thrown
+	at org.junit.Assert.assertThrows(Assert.java:1028)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.missingAndDeletedDurablePlanCannotReplaceLatestProjection(ProjectionPreparationDeviceTest.java:171)
+
+INSTRUMENTATION_STATUS: test=missingAndDeletedDurablePlanCannotReplaceLatestProjection
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Frozen plan post ownership mismatch
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.persist(DurableProjectionPlanner.java:62)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.lambda$prepareMaterialization$1(DurableProjectionPlanner.java:107)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.$r8$lambda$L5sh83dBIqgjXy3Z_cBg7zC1wYs(Unknown Source:0)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner$$ExternalSyntheticLambda2.call(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction$lambda$11(RoomDatabase.android.kt:768)
+	at androidx.room.RoomDatabase.$r8$lambda$A2u6_8X-j1AdhDIbxnjbR7Trwkg(Unknown Source:0)
+	at androidx.room.RoomDatabase$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:776)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:768)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.prepareMaterialization(DurableProjectionPlanner.java:75)
+	at com.socialpilot.app.data.local.analytics.Sp045ProjectionCollector.prepareMaterialization(Sp045ProjectionCollector.java:27)
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.materializeAffected(RoomAnalyticsSource.java:229)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower(ProjectionPreparationDeviceTest.java:190)
+
+INSTRUMENTATION_STATUS: stream=
+Error in mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower(com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest):
+java.lang.IllegalStateException: Frozen plan post ownership mismatch
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.persist(DurableProjectionPlanner.java:62)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.lambda$prepareMaterialization$1(DurableProjectionPlanner.java:107)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.$r8$lambda$L5sh83dBIqgjXy3Z_cBg7zC1wYs(Unknown Source:0)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner$$ExternalSyntheticLambda2.call(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction$lambda$11(RoomDatabase.android.kt:768)
+	at androidx.room.RoomDatabase.$r8$lambda$A2u6_8X-j1AdhDIbxnjbR7Trwkg(Unknown Source:0)
+	at androidx.room.RoomDatabase$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:776)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:768)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.prepareMaterialization(DurableProjectionPlanner.java:75)
+	at com.socialpilot.app.data.local.analytics.Sp045ProjectionCollector.prepareMaterialization(Sp045ProjectionCollector.java:27)
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.materializeAffected(RoomAnalyticsSource.java:229)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower(ProjectionPreparationDeviceTest.java:190)
+
+INSTRUMENTATION_STATUS: test=mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=planDeletedAfterCollectionCannotMaterializeOrPromoteSequence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure to be thrown, but nothing was thrown
+	at org.junit.Assert.assertThrows(Assert.java:1028)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.planDeletedAfterCollectionCannotMaterializeOrPromoteSequence(ProjectionPreparationDeviceTest.java:214)
+
+INSTRUMENTATION_STATUS: stream=
+Error in planDeletedAfterCollectionCannotMaterializeOrPromoteSequence(com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest):
+java.lang.AssertionError: expected com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure to be thrown, but nothing was thrown
+	at org.junit.Assert.assertThrows(Assert.java:1028)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.planDeletedAfterCollectionCannotMaterializeOrPromoteSequence(ProjectionPreparationDeviceTest.java:214)
+
+INSTRUMENTATION_STATUS: test=planDeletedAfterCollectionCannotMaterializeOrPromoteSequence
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.219
+There were 3 failures:
+1) missingAndDeletedDurablePlanCannotReplaceLatestProjection(com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest)
+java.lang.AssertionError: expected com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure to be thrown, but nothing was thrown
+	at org.junit.Assert.assertThrows(Assert.java:1028)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.missingAndDeletedDurablePlanCannotReplaceLatestProjection(ProjectionPreparationDeviceTest.java:171)
+2) mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower(com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest)
+java.lang.IllegalStateException: Frozen plan post ownership mismatch
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.persist(DurableProjectionPlanner.java:62)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.lambda$prepareMaterialization$1(DurableProjectionPlanner.java:107)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.$r8$lambda$L5sh83dBIqgjXy3Z_cBg7zC1wYs(Unknown Source:0)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner$$ExternalSyntheticLambda2.call(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction$lambda$11(RoomDatabase.android.kt:768)
+	at androidx.room.RoomDatabase.$r8$lambda$A2u6_8X-j1AdhDIbxnjbR7Trwkg(Unknown Source:0)
+	at androidx.room.RoomDatabase$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:776)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:768)
+	at com.socialpilot.app.data.local.analytics.DurableProjectionPlanner.prepareMaterialization(DurableProjectionPlanner.java:75)
+	at com.socialpilot.app.data.local.analytics.Sp045ProjectionCollector.prepareMaterialization(Sp045ProjectionCollector.java:27)
+	at com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.materializeAffected(RoomAnalyticsSource.java:229)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower(ProjectionPreparationDeviceTest.java:190)
+3) planDeletedAfterCollectionCannotMaterializeOrPromoteSequence(com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest)
+java.lang.AssertionError: expected com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure to be thrown, but nothing was thrown
+	at org.junit.Assert.assertThrows(Assert.java:1028)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.socialpilot.app.data.local.analytics.ProjectionPreparationDeviceTest.planDeletedAfterCollectionCannotMaterializeOrPromoteSequence(ProjectionPreparationDeviceTest.java:214)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+
+INSTRUMENTATION_CODE: -1

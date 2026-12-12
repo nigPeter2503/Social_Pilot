@@ -1,0 +1,1 @@
+{"pid":7115,"at":1796996394873,"appDatabaseVersion":7,"packageName":"com.socialpilot.app.manualqa","phase":"proxyProbe","status":"PROXY_PROBE_REJECTED","failureType":"ConnectException","proxy":"10.0.2.2:18888","probeHost":"sp045-probe.invalid","admittedOperations":1,"networkAttempts":0,"sentRequests":0}

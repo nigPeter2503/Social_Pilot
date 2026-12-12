@@ -382,7 +382,7 @@ public final class MainActivity extends AppCompatActivity {
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
         binding.openSuggestionsButton.setOnClickListener(view -> suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
         binding.openDashboardButton.setOnClickListener(view ->
-                startActivity(new Intent(this, DashboardActivity.class)));
+                startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
         binding.openPrototype.setOnClickListener(view ->
                 startActivity(new Intent(this, PrototypeActivity.class)));
         handleOAuthIntent(getIntent());

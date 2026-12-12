@@ -1,0 +1,25 @@
+{
+  "approvalId": "SP046_SHARES_OBJECT_D1_20261212_ONE",
+  "approval": "EXPLICIT_USER_CHAT_SHARES_OBJECT_D1",
+  "approvedNewGet": 1,
+  "priorUsedGet": 7,
+  "cumulativeCeiling": 22,
+  "oldFrozenSlots": 14,
+  "phase": "SHARES_OBJECT_D1",
+  "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cfrom%7Bid%7D%2Cparent_id%2Cattachments.limit(1)%7Btype%2Ctarget%7Bid%7D%7D%2Cshares",
+  "target": {
+    "postId": "1427548503779474_122117042619532657",
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "pageId": "1427548503779474",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "revision": 1,
+    "graphApiVersion": "v27.0",
+    "grantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "automaticResume": false,
+  "retry": false,
+  "redirect": false,
+  "budgetReset": false,
+  "authorizedOn": "2026-12-12",
+  "userInstruction": "Duyệt thêm tối đa 1 GET SHARES_OBJECT_D1 đúng URL đã đề xuất. Chạy trên clone sau preflight/proxy/probe, không retry/redirect; dừng nếu thiếu/null, mismatch hoặc lỗi quyền, rồi báo kết quả và SP-046 còn thiếu gì."
+}

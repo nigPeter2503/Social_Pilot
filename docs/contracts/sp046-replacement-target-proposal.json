@@ -1,0 +1,87 @@
+{
+  "ticket": "SP-046",
+  "revision": "replacement-resolve-v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "approvedGet": 0,
+  "usedGet": 0,
+  "requestedMaxGet": 1,
+  "userInput": {
+    "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql&id=61595979737773",
+    "pfbid": "pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql",
+    "publicPageId": "61595979737773",
+    "selection": "USER_REPORTED_LATEST_POST",
+    "uiShares": "USER_REPORTED_GT_ZERO",
+    "linkedPageConfirmedByUser": true,
+    "providerIdentityMappingVerified": false,
+    "uiObservationTimestamp": null,
+    "uiIsNotMeasurement": true
+  },
+  "pinnedGrant": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "connectionRevision": 1,
+    "apiVersion": "v27.0",
+    "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "phases": [
+    {
+      "id": "RESOLVE_L1",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1",
+      "maxGet": 1,
+      "kind": "READ_ONLY_PUBLISHED_POST_ID_OWNER_PERMALINK_SHARE_PRESCREEN",
+      "createsRoot": false,
+      "createsGrant": false,
+      "createsMeasurement": false,
+      "maxRows": 1
+    }
+  ],
+  "acceptance": {
+    "exactPinnedPageOwner": true,
+    "exactUserPfbidInProviderPermalink": true,
+    "exactNumericPostIdPrefix": "1427548503779474_",
+    "sharesNonnegativeIntegerPresent": true,
+    "canonicalNumericPermalinkWithoutPfbid": "UNRESOLVED_STOP_AND_ASK_USER_TO_CONFIRM_ID_NO_SECOND_GET",
+    "emptyMoreThanOneRowMissingNullWrongTypeOwnerOrPfbidMismatch": "STOP_NO_IMPORT_VERIFY_COLLECTION_OR_FALLBACK"
+  },
+  "priorBudget": {
+    "approvedCeiling": 11,
+    "usedGet": 5,
+    "unusedCollectionSlots": 6,
+    "oldSlotsFrozen": true,
+    "reuseOrTransferAllowed": false,
+    "reset": false
+  },
+  "totalsIfApproved": {
+    "newIncrement": 1,
+    "maxUsedAfterThisStep": 6,
+    "aggregateCeilingIncludingFrozenOldSlots": 12,
+    "futureCollectionCallsApprovedByThisProposal": 0
+  },
+  "future": {
+    "numericPostId": null,
+    "requestedNow": 0,
+    "expectedSeparateVerifyAndRawBudget": 9,
+    "exactUrlsGeneratedOnlyAfterIdentityResolved": true,
+    "rootImportNeedsExplicitApprovalIfMissing": true,
+    "oldFailedPostReceiptsPreserved": true,
+    "rawCountsDoNotProveAlignmentOrImpression": true
+  },
+  "wirePolicy": {
+    "avd": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "method": "GET",
+    "listenerBeforeBoot": true,
+    "requireOnlinePolicyRouteAndClosedOpenProbes": true,
+    "sourceApkSignerGrantRoomPreflight": true,
+    "retries": 0,
+    "redirects": 0,
+    "pagination": 0,
+    "discoveryPages": 1,
+    "followerGet": 0,
+    "denominatorGet": 0,
+    "writeOperations": 0,
+    "noCursorRawReactionCommentOrCredentialPersistence": true,
+    "stopOnMismatchOrPermissionAuthRateTransportCounterAnomaly": true,
+    "preserveOriginalAndCloneData": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "kind": "OFFLINE_PUBLIC_SHARE_VERIFY_RESUME_PREPARATION",
+  "sourceManifest": "docs/evidence/sp-046/public-share-preparation-2026-12-12/source-manifest.json",
+  "captureParentHead": "50bd21c6678ca68fe82efaad457340761bf10f21",
+  "newMetaGet": 0,
+  "additionalGetProposed": 1,
+  "additionalGetApproved": 0,
+  "maximumUpcomingGetIfFlowApproved": 9,
+  "existingSlotsProposedForConditionalRelease": 8,
+  "existingSlotsActuallyReleased": 0,
+  "oldDifferentTargetSlotsFrozen": 6,
+  "currentBudget": {
+    "approved": 22,
+    "used": 8,
+    "frozen": 14
+  },
+  "ifApproved": {
+    "ceiling": 23,
+    "maximumUsedAfterNineRequests": 17
+  },
+  "userUiControl": "NOT_RECEIVED_PUBLIC_FEED_POSITIVE_COUNTER_REQUIRED",
+  "readiness": "BLOCKED_USER_UI_COUNTER_AND_SEPARATE_APPROVAL",
+  "tests": {
+    "production": {
+      "tests": 840,
+      "suites": 63,
+      "failures": 0,
+      "errors": 0
+    },
+    "v7": {
+      "tests": 818,
+      "suites": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 74
+    }
+  },
+  "nodeTests": {
+    "tests": 39,
+    "pass": 39,
+    "fail": 0,
+    "newProtocolCases": 4
+  },
+  "newJvmPlanCases": 6,
+  "v7OverlayExact": true,
+  "testApkInstalled": false,
+  "cloneBooted": false,
+  "appCredentialOrKeystoreExtracted": false,
+  "productionAndroidBackendSchemaChanged": false,
+  "callerMediaVerification": "UNVERIFIED_CALLER_INPUT_NOT_PROMOTED",
+  "rawDataExpectedIfAllPass": {
+    "newCollectionIds": 2,
+    "newPostSnapshots": 2,
+    "newMetricSamples": 6,
+    "newAttempts": 6
+  },
+  "noNumericEerGuarantee": true,
+  "report": "docs/sp-046-public-share-control-2026-12-12.md",
+  "proposal": "docs/contracts/sp046-public-share-resume-proposal.json",
+  "ticketComplete": false,
+  "commentOrReviewRequestSent": false
+}

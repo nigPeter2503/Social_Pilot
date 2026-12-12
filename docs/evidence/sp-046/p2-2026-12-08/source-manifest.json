@@ -1,0 +1,52 @@
+{
+  "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+  "captureParentHead": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+  "mainAtGate": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "branch": "feat/sp-046-production-projection",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java",
+      "sha256": "1ccb8599071d20a772c80cdc02870a9e999831c3c15446bb1b82fa8c65873b31",
+      "gitBlobSha1": "5c3a824b03d41f06aa30d67309e919632a7b24df"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java",
+      "sha256": "3714b4e4238a4f13e4f56dbc6b88c18ad60a30faa648b0207bfd2ee743ae4b2b",
+      "gitBlobSha1": "a7e4daf40b12544e4456e7ab682231fcdaf576f7"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java",
+      "sha256": "34eca431343a6de2bb8659831522052e606f5c6dcea67e282dc2203a8315f292",
+      "gitBlobSha1": "410b1f8ad1eafed4362bfe7a337881bf55077e5a"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java",
+      "sha256": "fedf31d700640593215f57c4f33a1298469ec0575294f833e2ca81c20e8b86f2",
+      "gitBlobSha1": "00b5057e7c949cd19c06c038036c0f065d165f86"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java",
+      "sha256": "b68c9042bec61f0caebfd7e7eaf7ac0f25ccb6a6091ff7a38801175de9e928e8",
+      "gitBlobSha1": "66192b70a9490f9d016181d2e20dbe5459d3a94e"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java",
+      "sha256": "faba8b875d476b5e0da8777e32da96b064af4aaae55c07b1199d7afe9eff5bb8",
+      "gitBlobSha1": "bf8d0848530122f641dc2d0e14da22b2bbeaf69d"
+    }
+  ],
+  "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
+  "artifacts": [
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-recheck\\sp046qa-app.apk",
+      "role": "CANDIDATE_QA_APP",
+      "sha256": "63afa1c3c7ef4a71f2d12901841c1992775c66047bd68f79416ceb81c913b9cb"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-recheck\\sp046qa-test.apk",
+      "role": "CANDIDATE_QA_TEST",
+      "sha256": "18ea057a07c344d33355f964fc8a48a7835adfc389713998f79762de585557d6"
+    }
+  ],
+  "hashBasis": "files.sha256 hashes captured Windows working bytes; gitBlobSha1 hashes LF-normalized Git blob and equals sourceCommit:path. APK SHA256 hashes exact APK bytes."
+}

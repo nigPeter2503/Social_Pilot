@@ -1,0 +1,85 @@
+{
+  "budgetReset": false,
+  "approvalId": "SP046_VS2_20261211_ONE_PLUS_SIX",
+  "approvedExistingCollectionSlots": 6,
+  "approval": "USER_CHAT_EXPLICIT_VS2_ONE_PLUS_SIX",
+  "quote": "Duyệt thêm 1 GET VS2 đúng URL đã đề xuất; nếu đạt thì tiếp tục 6 phase T1/T2 cũ. Chạy trên clone sau preflight/proxy, không retry/redirect, dừng nếu thiếu/null, mismatch hoặc lỗi quyền; xong báo SP-046 còn thiếu gì.",
+  "approvedNewGet": 1,
+  "priorUsedGet": 4,
+  "target": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "postId": "1427548503779474_122109617565532657",
+    "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+    "connectionRevision": 1,
+    "apiVersion": "v27.0",
+    "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "approvedCumulativeCeiling": 11,
+  "phases": [
+    {
+      "id": "VS2",
+      "kind": "NEW_EXPLICIT_SHARE_VERIFY_AND_SHAPE_DIAGNOSTIC",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "onValidNonnegativeInteger": "VERIFY_CURRENT_QUERY_ONLY_NO_SAMPLE_ATTEMPT_OR_T1;RECORD_SEPARATE_VS2_RECEIPT",
+      "onAbsentNullOrMissingCount": "STOP_PROVIDER_OMITTED_NO_ZERO_NO_AVAILABLE_NO_COLLECTION_PHASES",
+      "onOtherFailure": "STOP_NO_RETRY_NO_REDIRECT_NO_LATER_PHASE"
+    },
+    {
+      "id": "T1R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "requires": [
+        "VS2"
+      ]
+    },
+    {
+      "id": "T1C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "requires": [
+        "T1R"
+      ]
+    },
+    {
+      "id": "T1S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "requires": [
+        "T1C"
+      ]
+    },
+    {
+      "id": "T2R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "requires": [
+        "T1S"
+      ],
+      "baseline": "T1R",
+      "minElapsedMillis": 60000
+    },
+    {
+      "id": "T2C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "requires": [
+        "T2R"
+      ],
+      "baseline": "T1C",
+      "minElapsedMillis": 60000
+    },
+    {
+      "id": "T2S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "requires": [
+        "T2C"
+      ],
+      "baseline": "T1S",
+      "minElapsedMillis": 60000
+    }
+  ]
+}

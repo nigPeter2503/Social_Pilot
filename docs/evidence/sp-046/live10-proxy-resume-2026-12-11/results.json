@@ -1,0 +1,154 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "ec7713e616731ef384985db557351bd813c869bb",
+  "captureParentHead": "9960101c46c5825870966a48ebf16407d8d65f6b",
+  "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
+  "approvedMaxGet": 10,
+  "priorUsedGet": 0,
+  "usedGet": 4,
+  "unusedCeiling": 6,
+  "budgetReset": false,
+  "noRetry": true,
+  "noRedirect": true,
+  "automaticResume": false,
+  "ownerRootImported": true,
+  "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+  "postId": "1427548503779474_122109617565532657",
+  "ownerPhase": "EXACT_POST_OWNER_MATCH_CURRENT_GRANT_NO_METRIC_OR_COMMENT_GRANT",
+  "proxy": "PASS_LISTENER_BEFORE_BOOT_PLUS_ONLINE_NETWORK_CLOSED_FAIL_CLOSED_OPEN_CONNECT_403",
+  "initialOfflineProbeFailurePreserved": true,
+  "phaseOrder": [
+    "O1",
+    "VR",
+    "VC",
+    "VS"
+  ],
+  "verify": {
+    "reaction": "VERIFIED_AVAILABLE_QUERY_ONLY_NO_SAMPLE",
+    "commentTopLevel": "VERIFIED_AVAILABLE_QUERY_ONLY_NO_SAMPLE",
+    "share": "NOT_VERIFIED_PARTIAL_PROVIDER_OMITTED_NO_JOURNAL_ENTRY_NO_AVAILABLE"
+  },
+  "providerPermissionDeniedObserved": false,
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+  "newCollections": [],
+  "newSnapshots": [],
+  "newAttempts": [],
+  "T1": "NOT_RUN_BLOCKED_BY_VS",
+  "T2": "NOT_RUN_BLOCKED_BY_VS",
+  "nullGapReason": "NO_COLLECTION_AFTER_VERIFY_FAILURE;SHARE_PROVIDER_OMITTED_NOT_ZERO_NOT_AVAILABLE",
+  "oldHistory": "6_SNAPSHOTS_6_ATTEMPTS_EXACT",
+  "preservation": "PASS_WITH_AUTHORIZED_OWNER_AND_QUERY_JOURNAL_DELTAS",
+  "cleanup": {
+    "productionAppUnchanged": true,
+    "originalHashRecomputed": false,
+    "cloneStopped": true,
+    "ownerImported": true,
+    "originalLastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "baselineTestRestored": true,
+    "usedMetaGet": 4,
+    "cloneOfflineRestored": true,
+    "newLocalRoot": "60566544-6472-4283-a303-1b5b13f885fa",
+    "privateBackupsOutsideRepository": true,
+    "originalLengthAndMtimeUnchanged": true,
+    "originalFileLength": 9702211584,
+    "gateClosed": true
+  },
+  "sourceChanged": false,
+  "tests": {
+    "priorCurrentSourceJvm": 804,
+    "priorCurrentSourceJvmSuites": 57,
+    "priorPinnedV7Jvm": 784,
+    "priorPinnedV7JvmSuites": 55,
+    "priorLint": {
+      "errors": 0,
+      "warnings": 74
+    },
+    "localJvmBuildRerun": false,
+    "priorScopedDevice": "88+6/API23_AND36_SOURCE_458AC44_NOT_RERUN",
+    "currentDevice": "ZERO_WIRE_PREFLIGHT_PROBES_4_APPROVED_GETS_OFFLINE_FORCE_STOP_REOPEN_ROOM_READBACK"
+  },
+  "remainingTechnical": [
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "input": "SUPPORTED_SHARE_EVIDENCE_OR_EXPLICIT_NULL_UNSUPPORTED_ACCEPTANCE_BOUNDARY;VS_ALREADY_USED_NO_RETRY_USING_UNUSED_COLLECTION_PHASES"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "input": "RAW_T1_T2_AND_OFFLINE_READBACK_ONLY_AFTER_ALL_REQUIRED_COMPONENT_VERIFICATION_GATES_PASS;CURRENT_SIX_COLLECTION_PHASES_BLOCKED"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "input": "INDEPENDENT_COMPATIBLE_MEASUREMENT_WINDOW_ALIGNMENT_NOT_PROVEN_BY_OWNER_OR_VERIFICATION_GETS"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-066",
+        "SP-020"
+      ],
+      "input": "SUPPORTED_EQUIVALENT_IMPRESSION_DENOMINATOR_OR_RETAIN_DOCUMENTED_NULL_UNSUPPORTED_RATE_LIMIT_NO_VIEWS_REACH_ALIAS"
+    }
+  ],
+  "ticketComplete": false,
+  "budgetByUrl": [
+    {
+      "key": "owner",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D",
+      "phases": [
+        "O1"
+      ],
+      "approvedMaxGet": 1,
+      "usedGet": 1
+    },
+    {
+      "key": "reaction",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+      "phases": [
+        "VR",
+        "T1R",
+        "T2R"
+      ],
+      "approvedMaxGet": 3,
+      "usedGet": 1
+    },
+    {
+      "key": "comment",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+      "phases": [
+        "VC",
+        "T1C",
+        "T2C"
+      ],
+      "approvedMaxGet": 3,
+      "usedGet": 1
+    },
+    {
+      "key": "share",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "phases": [
+        "VS",
+        "T1S",
+        "T2S"
+      ],
+      "approvedMaxGet": 3,
+      "usedGet": 1
+    }
+  ]
+}

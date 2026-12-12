@@ -1,0 +1,32 @@
+{
+  "schema": 7,
+  "package": "com.socialpilot.app.sp045postmerge",
+  "provider": "MO_PHONG",
+  "liveEvidenceRerun": false,
+  "api36": {
+    "restartPhases": 2,
+    "suite": 36,
+    "status": "PASS"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 74
+  },
+  "metaGet": 0,
+  "originalAppOrLiveCloneUsed": false,
+  "source": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "status": "PASS_POSTMERGE_QA_AND_RESTART",
+  "sp045Merge": "4d195c07922073ea55d4f6d080983389716765e3",
+  "api23": {
+    "restartPhases": 2,
+    "suite": 36,
+    "status": "PASS"
+  },
+  "jvm": {
+    "failures": 0,
+    "errors": 0,
+    "suites": 54,
+    "tests": 782
+  },
+  "sp046Handoff": "Main schema7 and production Snapshot DAO/worker preservation checked; production8 integration authorized next"
+}

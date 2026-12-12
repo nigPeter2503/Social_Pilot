@@ -1,0 +1,236 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "33beea61d74c4eb4b88d95c994da302466ae671c",
+  "status": "STOPPED_CONFIRMED_TARGET_NEW_VS_SHARES_ABSENT",
+  "newApprovalMax": 9,
+  "newApprovalUsed": 1,
+  "priorUsedGet": 6,
+  "cumulativeApprovedCeiling": 21,
+  "cumulativeUsedGet": 7,
+  "unusedOldSlotsFrozen": 6,
+  "unusedNewSlotsFrozen": 8,
+  "budgetReset": false,
+  "automaticResume": false,
+  "noRetry": true,
+  "noRedirect": true,
+  "targetPostId": "1427548503779474_122117042619532657",
+  "targetLocalId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+  "userTargetConfirmed": true,
+  "providerPfbidMappingVerified": false,
+  "providerOwnerReceipt": "docs/evidence/sp-046/resolve-l1-2026-12-11/RESOLVE_L1.json",
+  "response": {
+    "httpStatus": 200,
+    "payload": "OBJECT",
+    "id": "MATCH",
+    "errorPresent": false,
+    "shares": "ABSENT"
+  },
+  "adapterStatus": "PARTIAL",
+  "verified": false,
+  "missingReasons": [
+    "PROVIDER_OMITTED"
+  ],
+  "receivedAt": 1797007150573,
+  "receivedAtUtc": "2026-12-11T16:39:10.573Z",
+  "rootCreated": false,
+  "grantCreated": false,
+  "measurementCreated": false,
+  "collectionIds": [],
+  "snapshotIds": [],
+  "attemptIds": [],
+  "newNullSampleCreated": false,
+  "gapReason": "NO_COLLECTION_STARTED_REQUIRED_SHARE_VERIFICATION_PROVIDER_OMITTED",
+  "permissionOrAuthDenialObserved": false,
+  "omissionCause": "UNPROVEN_NOT_ZERO_NOT_CONFIRMED_OAUTH_FAULT",
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+  "preservation": {
+    "status": "PASS",
+    "all14RootsAllColumnsExact": true,
+    "roots": [
+      {
+        "table": "drafts",
+        "rows": 0,
+        "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "exact": true
+      },
+      {
+        "table": "channels",
+        "rows": 2,
+        "beforeSha256": "56973a6919ba0a9803cdd4d60f8fffdf22481429e6d7f1a8cdb7c95c384325aa",
+        "afterSha256": "56973a6919ba0a9803cdd4d60f8fffdf22481429e6d7f1a8cdb7c95c384325aa",
+        "exact": true
+      },
+      {
+        "table": "channel_secret_cleanup",
+        "rows": 0,
+        "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "exact": true
+      },
+      {
+        "table": "briefs",
+        "rows": 1,
+        "beforeSha256": "4ff525a932f9d5e9b3ec5c1e181878ada04ea36086e5ab5d25e98c7c101c06c5",
+        "afterSha256": "4ff525a932f9d5e9b3ec5c1e181878ada04ea36086e5ab5d25e98c7c101c06c5",
+        "exact": true
+      },
+      {
+        "table": "brief_sources",
+        "rows": 0,
+        "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "exact": true
+      },
+      {
+        "table": "brief_targets",
+        "rows": 2,
+        "beforeSha256": "12c909bb4f40e2cdc64558a1b094bf5ff33ed77e61d07950b5c4991b4fa34385",
+        "afterSha256": "12c909bb4f40e2cdc64558a1b094bf5ff33ed77e61d07950b5c4991b4fa34385",
+        "exact": true
+      },
+      {
+        "table": "content_versions",
+        "rows": 4,
+        "beforeSha256": "1a444f9d1c0ac079ae46715187f79cbcaf120ddab526c1d6a785819ca0b56726",
+        "afterSha256": "1a444f9d1c0ac079ae46715187f79cbcaf120ddab526c1d6a785819ca0b56726",
+        "exact": true
+      },
+      {
+        "table": "version_approvals",
+        "rows": 2,
+        "beforeSha256": "fb88aef4716c8fe6945571538461fb4d6497e40d8b9b1516fad70d435bcba884",
+        "afterSha256": "fb88aef4716c8fe6945571538461fb4d6497e40d8b9b1516fad70d435bcba884",
+        "exact": true
+      },
+      {
+        "table": "published_posts",
+        "rows": 3,
+        "beforeSha256": "5d7a63889de37ebbbae1729ae902c48c6271288d703a29da4f405f823b2c0823",
+        "afterSha256": "5d7a63889de37ebbbae1729ae902c48c6271288d703a29da4f405f823b2c0823",
+        "exact": true
+      },
+      {
+        "table": "comments",
+        "rows": 0,
+        "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "exact": true
+      },
+      {
+        "table": "comment_queries",
+        "rows": 0,
+        "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "exact": true
+      },
+      {
+        "table": "comment_membership",
+        "rows": 0,
+        "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "exact": true
+      },
+      {
+        "table": "publish_jobs",
+        "rows": 1,
+        "beforeSha256": "0c94ab72634998c4363c5b1db4ed18e9eabba162ea2ad640b7848893c2859928",
+        "afterSha256": "0c94ab72634998c4363c5b1db4ed18e9eabba162ea2ad640b7848893c2859928",
+        "exact": true
+      },
+      {
+        "table": "publish_request_keys",
+        "rows": 1,
+        "beforeSha256": "301d03e8bf68154aaba37ae83a29f959a8ed03e2bc0d04e7bd6635e3e8ce7ba4",
+        "afterSha256": "301d03e8bf68154aaba37ae83a29f959a8ed03e2bc0d04e7bd6635e3e8ce7ba4",
+        "exact": true
+      }
+    ],
+    "oldHistory6Snapshots6AttemptsExact": true,
+    "metricHistorySha256": "748d9257a7bdefd31263c1f182e008780bd54559c42e5f07af379c3ee843a556",
+    "newSnapshots": 0,
+    "newAttempts": 0,
+    "currentGrantExact": true,
+    "oldVsFailureUnchanged": true,
+    "vs2UsedAndFailedPersisted": true,
+    "resolveL1UsedPersisted": true,
+    "resolveL1Passed": false,
+    "newVsUsedAndFailedPersisted": true,
+    "eightNewPhasesUnused": true,
+    "sixCollectionSlotsUnused": true,
+    "restart": {
+      "offline": true,
+      "scope": "FORCE_STOP_AND_DISTINCT_INSTRUMENTATION_PROCESS_NOT_EMULATOR_REBOOT",
+      "firstPid": 5743,
+      "secondPid": 5829,
+      "rootLocalId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+      "rootFound": true,
+      "historyExact": true,
+      "zeroWire": true
+    },
+    "rawDatabaseCommitted": false
+  },
+  "cleanup": {
+    "newAttempts": 0,
+    "baselineTestApkRestored": true,
+    "originalAvdBooted": false,
+    "cloneStopped": true,
+    "hostGateClosed": true,
+    "newGetUsed": 1,
+    "cumulativeGetUsed": 7,
+    "originalImageLengthAndMtimeUnchanged": true,
+    "newSnapshots": 0,
+    "cloneOffline": true,
+    "productionAppUnchanged": true,
+    "status": "PASS",
+    "originalImageFullHashClaim": false
+  },
+  "tests": {
+    "currentBranch": {
+      "lintErrors": 0,
+      "suites": 61,
+      "failures": 0,
+      "lintWarnings": 74,
+      "tests": 828,
+      "root": "D:/CNTT/mobile/Social_Pilot-SP046-production/android"
+    },
+    "pinnedV7": {
+      "lintErrors": 0,
+      "suites": 59,
+      "failures": 0,
+      "lintWarnings": 74,
+      "tests": 806,
+      "root": "D:/CNTT/mobile/tmp/sp046-live10-20261211/source-v7/android"
+    },
+    "nodeProtocol": "26/26_PASS",
+    "loopbackProxy": "6/6_PASS_ONLY_LOOPBACK",
+    "fixture": "75/75_MO_PHONG_ONLY",
+    "followerRealInputCalculator": "TWO_ACCOUNTS_DELTA_GROWTH_PROVENANCE_WEEK_PASS_OFFLINE",
+    "liveDevice": "NEW_VS_ONE_GET_PREFLIGHT_PROBES_OFFLINE_DISTINCT_PROCESS_READBACK",
+    "historicalApi23And36": "88+6_PER_API_SOURCE_458AC44_NOT_RERUN"
+  },
+  "selfReview": "docs/evidence/sp-046/confirmed-target-2026-12-11/self-review.json",
+  "codePacket": "TESTED_AND_DOCUMENTED_WITH_EXPLICIT_EXTERNAL_ACCEPTANCE_BLOCKERS",
+  "numericRealEngagement": "BLOCKED_MISSING_SHARE_RAW_AND_INDEPENDENT_ALIGNMENT",
+  "numericRealRate": "BLOCKED_NO_SUPPORTED_EQUIVALENT_IMPRESSION_AND_ALIGNMENT",
+  "consumerAck": "THIEN_SP020_SP046_PENDING",
+  "ticketComplete": false,
+  "readyForUnqualifiedAcceptanceReview": false,
+  "additionalGetProposal": "NONE_NO_BLIND_REPEAT_UNTIL_PROVIDER_INPUT_CHANGES",
+  "issue48": [
+    {
+      "criterion": "FIXTURE_REAL_DATA_TIMEZONE",
+      "state": "FIXTURE_AND_REAL_FOLLOWER_REPLAY_PASS_POST_NUMERIC_E_ER_BLOCKED"
+    },
+    {
+      "criterion": "ZERO_PERMISSION_DEFINITION",
+      "state": "POLICY_TESTS_PASS_LIVE_OMISSION_PRESERVED_NO_ZERO_OR_AVAILABLE"
+    },
+    {
+      "criterion": "TYPED_DTO_QUERY_CONSUMER",
+      "state": "PRODUCTION_BINDING_AND_DTO_TESTED_CONSUMER_ACK_PENDING"
+    }
+  ]
+}

@@ -294,7 +294,7 @@
         <com.google.android.material.button.MaterialButton android:id="@+id/openDashboardButton"
             style="@style/Widget.SocialPilot.Outline"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/dashboard_open" android:layout_marginTop="16dp" />
+            android:text="@string/analytics_title" android:layout_marginTop="16dp" />
         <com.google.android.material.button.MaterialButton android:id="@+id/openAiKeysButton"
             style="@style/Widget.SocialPilot.Outline"
             android:layout_width="match_parent" android:layout_height="wrap_content"
