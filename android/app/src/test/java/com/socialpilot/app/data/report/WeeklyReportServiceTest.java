@@ -1,0 +1,65 @@
+package com.socialpilot.app.data.report;
+import static org.junit.Assert.*;
+import static com.socialpilot.app.domain.report.WeeklyReportTest.*;
+import com.socialpilot.app.domain.report.*;
+import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.domain.contract.*;
+import com.socialpilot.app.domain.contract.ai.*;
+import com.socialpilot.app.testing.RecordingBudget;
+import java.util.*;
+import java.math.BigDecimal;
+import org.junit.Test;
+
+public class WeeklyReportServiceTest {
+    private final List<Runnable> queue=new ArrayList<>();private final RecordingBudget ledger=new RecordingBudget();
+    private final List<AiRequest> requests=new ArrayList<>();private final List<String> received=new ArrayList<>();
+    private final WeeklySource vi=fixture("vi",false),en=fixture("en",true);
+    private boolean noModel,admissionFailure,partial,stop,current=true;private String json;
+    private final AiProvider provider=(request,listener)->{
+        requests.add(request);String result=json;
+        return new AiProvider.Attempt(){boolean cancelled;public void cancel(){cancelled=true;}
+            public void run(){listener.onEvent(AiEvent.text(request,1,result));if(stop)ledger.exhaust();
+                listener.onEvent(AiEvent.terminal(request,2,cancelled?AiEvent.Type.CANCELLED:partial?AiEvent.Type.FAILED:AiEvent.Type.COMPLETED,
+                    partial&&!cancelled?new AiError(AiError.Code.INCOMPLETE,null):null,AiUsage.MISSING,partial,true));}
+        };
+    };
+    private WeeklyReportService service(){
+        ModelEntry entry=new ModelEntry(new ModelCapabilities(AiRequest.Provider.OPENAI,"MO_PHONG",
+                ModelCapabilities.Support.SUPPORTED,ModelCapabilities.Support.SUPPORTED,ModelCapabilities.Support.UNSUPPORTED,
+                ModelCapabilities.Support.SUPPORTED,512),EnumSet.of(AiTaskType.ANALYTICS_REPORT),ModelEntry.Verification.VERIFIED,
+                new PriceSheet(Currency.getInstance("USD"),BigDecimal.ONE,BigDecimal.ZERO,BigDecimal.ONE,"fixture","MO_PHONG","2026-12-13T00:00:00Z"),"fixture");
+        AttemptLedger fault=(AttemptLedger)java.lang.reflect.Proxy.newProxyInstance(AttemptLedger.class.getClassLoader(),new Class<?>[]{AttemptLedger.class},(proxy,method,args)->{
+            if(admissionFailure&&method.getName().equals("reserve"))throw new IllegalStateException("fixture");
+            try{return method.invoke(ledger,args);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause();}
+        });
+        Map<AiRequest.Provider,AiProvider> providers=new EnumMap<>(AiRequest.Provider.class);providers.put(AiRequest.Provider.OPENAI,provider);
+        return new WeeklyReportService(new AiGateway(task->noModel?null:entry,providers,key->true,fault,queue::add,
+                ()->1797123600000L,(channel,rev)->current),source->current);
+    }
+    private void start(WeeklyReportService service,WeeklySource source){service.start(source,(result,error)->received.add(error==null?source.query.requestId:error));}
+    @Test public void gatewayPinsTaskUsageAndFrozenSourceWithNoDirectProviderCalls(){
+        WeeklyReportService s=service();json=output(vi);start(s,vi);queue.remove(0).run();json=output(en);start(s,en);queue.remove(0).run();
+        assertEquals(Arrays.asList(vi.query.requestId,en.query.requestId),received);assertEquals(2,ledger.seen.size());assertEquals(2,ledger.usage.records.size());
+        assertNotEquals(requests.get(0).requestId,requests.get(1).requestId);
+        assertTrue(requests.get(0).prompt.contains(vi.key()));assertTrue(requests.get(1).prompt.contains(en.key()));
+    }
+    @Test public void noModelBudgetDeniedAndAdmissionExceptionDispatchZero(){
+        WeeklyReportService s=service();json=output(vi);noModel=true;start(s,vi);noModel=false;ledger.next=BudgetManager.Admission.LIMIT_REACHED;start(s,vi);
+        ledger.next=BudgetManager.Admission.RESERVED;admissionFailure=true;start(s,vi);
+        assertEquals(Arrays.asList("NO_MODEL_SELECTED","BUDGET_LIMIT_REACHED","ADMISSION_EXCEPTION"),received);assertTrue(requests.isEmpty());assertTrue(queue.isEmpty());
+    }
+    @Test public void invalidPartialLedgerWriteAndBudgetStopNeverCompleteReport(){
+        WeeklyReportService s=service();json="broken";start(s,vi);queue.remove(0).run();json=output(vi);partial=true;start(s,vi);queue.remove(0).run();
+        partial=false;ledger.failNextComplete=true;start(s,vi);queue.remove(0).run();stop=true;start(s,vi);queue.remove(0).run();
+        assertEquals(Arrays.asList("INVALID_REPORT","PROVIDER_FAILED","LEDGER_WRITE_FAILED","BUDGET_STOPPED"),received);
+    }
+    @Test public void reversedLanguageQueriesCancelStaleRevisionAndCloseDropLateCompletion(){
+        WeeklyReportService s=service();json=output(vi);start(s,vi);json=output(en);start(s,en);queue.remove(1).run();queue.remove(0).run();
+        assertEquals(Collections.singletonList(en.query.requestId),received);
+        start(s,en);s.cancel();queue.remove(0).run();start(s,en);current=false;queue.remove(0).run();current=true;start(s,en);s.close();queue.remove(0).run();
+        assertEquals(Collections.singletonList(en.query.requestId),received);
+    }
+    @Test public void staleInputNeverReservesOrPrepares(){WeeklyReportService s=service();current=false;json=output(vi);start(s,vi);
+        assertEquals(Collections.singletonList("STALE_CONTEXT"),received);assertTrue(ledger.seen.isEmpty());assertTrue(requests.isEmpty());}
+    @Test public void responseFromWrongFrozenRequestIsRejected(){WeeklyReportService s=service();json=output(vi);start(s,en);queue.remove(0).run();assertEquals(Collections.singletonList("INVALID_REPORT"),received);}
+}
