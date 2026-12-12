@@ -253,6 +253,102 @@
       "actualExecutionSource": "See packet; blob SHA is documentary baseline, not an asserted test source",
       "observedAt": "2026-12-12T17:23:52.111Z",
       "rc": null
+    },
+    {
+      "id": "E022",
+      "file": "docs/evidence/sp-043/checks.json",
+      "sourceSha": "173d57970c70aa618eea737516dbc0cc402fb6b4",
+      "contentSha256": "f38f34b8a6d33e2a22e5ca1307116dd85e27bcda46ca1be48892ee82b1974c6d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/173d57970c70aa618eea737516dbc0cc402fb6b4/docs/evidence/sp-043/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:40:08.998Z",
+      "rc": null
+    },
+    {
+      "id": "E023",
+      "file": "docs/evidence/sp-044/checks.json",
+      "sourceSha": "3b91754a262169ef875d25ea3b75581d783ff228",
+      "contentSha256": "a0f1268c8bad22e0cae9b9ca41747f74a73b1325a592b93dbd2f334c76f969a7",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3b91754a262169ef875d25ea3b75581d783ff228/docs/evidence/sp-044/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:40:09.030Z",
+      "rc": null
+    },
+    {
+      "id": "E024",
+      "file": "docs/evidence/sp-048/checks.json",
+      "sourceSha": "7fdbf24d1d408d77d307096c9dabd357ff531218",
+      "contentSha256": "00e200e0cd6a65f76c893a4dcb7c47e84f0f25274fb99b6255941d11e1fcf7cf",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/7fdbf24d1d408d77d307096c9dabd357ff531218/docs/evidence/sp-048/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:40:09.062Z",
+      "rc": null
+    },
+    {
+      "id": "E025",
+      "file": "docs/evidence/sp-050/checks.json",
+      "sourceSha": "b8b127a2aba605aae3024736b7b43d5aaae20e97",
+      "contentSha256": "8eece29c89f2034d2108ea5222187141836c9cc049a559f698b79ac2c6e4990d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/b8b127a2aba605aae3024736b7b43d5aaae20e97/docs/evidence/sp-050/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:40:09.093Z",
+      "rc": null
+    },
+    {
+      "id": "E026",
+      "file": "docs/evidence/sp-043/checks.json",
+      "sourceSha": "b97979ce1b63285fb18d66af071cc5cfd8f10144",
+      "contentSha256": "9b31191c95b28aa72a2cca9ef0a6499efcc796bc564aa32a0f18e0227988b1b9",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/b97979ce1b63285fb18d66af071cc5cfd8f10144/docs/evidence/sp-043/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:44:49.006Z",
+      "rc": null
+    },
+    {
+      "id": "E027",
+      "file": "docs/evidence/sp-044/checks.json",
+      "sourceSha": "4d085dd125c7407331808048a3a1173a022833a2",
+      "contentSha256": "b22a1332d5a2450e7b4f8add676138c4a141fbfba81a1a52a4718e1e42c05c83",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/4d085dd125c7407331808048a3a1173a022833a2/docs/evidence/sp-044/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:44:49.042Z",
+      "rc": null
+    },
+    {
+      "id": "E028",
+      "file": "docs/evidence/sp-048/checks.json",
+      "sourceSha": "7dc155f4ffa75e8bee19a282b67f00eb70a8c00c",
+      "contentSha256": "8ce06c0ab36f624c5aaa607f7675114d70cdea7154c6a98a165f8357cad70781",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/7dc155f4ffa75e8bee19a282b67f00eb70a8c00c/docs/evidence/sp-048/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:44:49.072Z",
+      "rc": null
+    },
+    {
+      "id": "E029",
+      "file": "docs/evidence/sp-050/checks.json",
+      "sourceSha": "dd1022cde63c956b4d305817743ea361bed382e3",
+      "contentSha256": "37273e2d6267acf372c53f9e556027a299a2b0624481c61d520c3a38b3408e75",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/dd1022cde63c956b4d305817743ea361bed382e3/docs/evidence/sp-050/checks.json",
+      "kind": "MO_PHONG_UNIT",
+      "executor": "Nghị/Codex",
+      "actualExecutionSource": "Content manifest and APK hashes in packet; publication SHA includes documentation only after code checks",
+      "observedAt": "2026-12-12T17:44:49.104Z",
+      "rc": null
     }
   ]
 }

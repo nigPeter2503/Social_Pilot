@@ -1,5 +1,5 @@
 {
-  "version": "working-2026-12-13-v1",
+  "version": "working-2026-12-13-v2",
   "zone": "Asia/Ho_Chi_Minh",
   "rc": null,
   "locked": false,
@@ -510,15 +510,20 @@
       "owner": "SP-043 · Nghị",
       "input": "Bộ kiểm thử có đủ câu hỏi, khen, góp ý, tiêu cực và spam. Lưu nhãn từng mẫu, số sai và ma trận nhầm lẫn để đánh giá.",
       "expected": "Bộ kiểm thử có đủ câu hỏi, khen, góp ý, tiêu cực và spam. Lưu nhãn từng mẫu, số sai và ma trận nhầm lẫn để đánh giá.",
-      "actual": "SP043 synthetic60 core now prepared; evaluator evidence is bookkeeping, not real model accuracy/reply.",
+      "actual": "Synthetic60 bookkeeping: valid60/error0/wrong3, matrixSum60.795 JVM total; no real model/reply.",
       "status": "BỊ_CHẶN",
-      "sources": [],
-      "sourceSha": [],
-      "executionDate": null,
+      "sources": [
+        "E026"
+      ],
+      "sourceSha": [
+        "b97979ce1b63285fb18d66af071cc5cfd8f10144"
+      ],
+      "executionDate": "2026-12-12T17:43:41.790Z",
       "confirmedBy": null,
       "aggregatedBy": "Nghị",
       "blocker": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json.",
-      "rc": null
+      "rc": null,
+      "performedBy": "Nghị/Codex (MO_PHONG unit only)"
     },
     {
       "id": "F6.B4",
@@ -526,15 +531,20 @@
       "owner": "SP-043 · Nghị",
       "input": "AI dựa trên bài và giọng văn. Người dùng sửa rồi gửi. Câu gửi xuất hiện đúng comment trên nền tảng. Thử lại không gửi lặp.",
       "expected": "AI dựa trên bài và giọng văn. Người dùng sửa rồi gửi. Câu gửi xuất hiện đúng comment trên nền tảng. Thử lại không gửi lặp.",
-      "actual": "SP043 synthetic60 core now prepared; evaluator evidence is bookkeeping, not real model accuracy/reply.",
+      "actual": "Synthetic60 bookkeeping: valid60/error0/wrong3, matrixSum60.795 JVM total; no real model/reply.",
       "status": "BỊ_CHẶN",
-      "sources": [],
-      "sourceSha": [],
-      "executionDate": null,
+      "sources": [
+        "E026"
+      ],
+      "sourceSha": [
+        "b97979ce1b63285fb18d66af071cc5cfd8f10144"
+      ],
+      "executionDate": "2026-12-12T17:43:41.790Z",
       "confirmedBy": null,
       "aggregatedBy": "Nghị",
       "blocker": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json.",
-      "rc": null
+      "rc": null,
+      "performedBy": "Nghị/Codex (MO_PHONG unit only)"
     },
     {
       "id": "F6.B5",
@@ -542,15 +552,20 @@
       "owner": "SP-044 · Nghị",
       "input": "Mặc định tắt. Chỉ khen/FAQ đã xác nhận được gửi. Toàn bộ ca tiêu cực, thông tin cá nhân, không chắc chắn và quá hạn mức trong bộ thử đều phải bị chặn.",
       "expected": "Mặc định tắt. Chỉ khen/FAQ đã xác nhận được gửi. Toàn bộ ca tiêu cực, thông tin cá nhân, không chắc chắn và quá hạn mức trong bộ thử đều phải bị chặn.",
-      "actual": "Independent offline implementation packages queued in this execution; acceptance not yet run.",
+      "actual": "Pure defaultOFF policy:21 forbidden fixture cases, each0fake dispatch;788 JVM total. Production FAQ/evaluation/send/quota blocked.",
       "status": "BỊ_CHẶN",
-      "sources": [],
-      "sourceSha": [],
-      "executionDate": null,
+      "sources": [
+        "E027"
+      ],
+      "sourceSha": [
+        "4d085dd125c7407331808048a3a1173a022833a2"
+      ],
+      "executionDate": "2026-12-12T17:41:42.783Z",
       "confirmedBy": null,
       "aggregatedBy": "Nghị",
       "blocker": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
-      "rc": null
+      "rc": null,
+      "performedBy": "Nghị/Codex (MO_PHONG unit only)"
     },
     {
       "id": "F7.B1",
@@ -638,15 +653,20 @@
       "owner": "SP-050 · Nghị",
       "input": "Nêu biến động và đề xuất dựa trên snapshot. Số liệu khớp nguồn, nguyên nhân chưa chứng minh được ghi là giả thuyết. Thiếu dữ liệu không bịa kết luận.",
       "expected": "Nêu biến động và đề xuất dựa trên snapshot. Số liệu khớp nguồn, nguyên nhân chưa chứng minh được ghi là giả thuyết. Thiếu dữ liệu không bịa kết luận.",
-      "actual": "Independent offline implementation packages queued in this execution; acceptance not yet run.",
+      "actual": "Frozen weekly source/strict structured validator/fake gateway:793 JVM total. Producer/live AI/history/UI blocked.",
       "status": "BỊ_CHẶN",
-      "sources": [],
-      "sourceSha": [],
-      "executionDate": null,
+      "sources": [
+        "E029"
+      ],
+      "sourceSha": [
+        "dd1022cde63c956b4d305817743ea361bed382e3"
+      ],
+      "executionDate": "2026-12-12T17:44:28.099Z",
       "confirmedBy": null,
       "aggregatedBy": "Nghị",
       "blocker": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
-      "rc": null
+      "rc": null,
+      "performedBy": "Nghị/Codex (MO_PHONG unit only)"
     },
     {
       "id": "F7.N3",
@@ -654,15 +674,20 @@
       "owner": "SP-048, SP-049 · Nghị, Thiện",
       "input": "Lưu chỉ số, mức đích và hạn đạt. Tiến độ tính từ dữ liệu thực, cập nhật sau đồng bộ và xử lý trường hợp chưa có số liệu.",
       "expected": "Lưu chỉ số, mức đích và hạn đạt. Tiến độ tính từ dữ liệu thực, cập nhật sau đồng bộ và xử lý trường hợp chưa có số liệu.",
-      "actual": "Independent offline implementation packages queued in this execution; acceptance not yet run.",
+      "actual": "Pure Goal oracle/validation/lifecycle:789 JVM total; coverage/stale UNKNOWN, end excluded. Room/sync/consumer blocked.",
       "status": "BỊ_CHẶN",
-      "sources": [],
-      "sourceSha": [],
-      "executionDate": null,
+      "sources": [
+        "E028"
+      ],
+      "sourceSha": [
+        "7dc155f4ffa75e8bee19a282b67f00eb70a8c00c"
+      ],
+      "executionDate": "2026-12-12T17:43:41.815Z",
       "confirmedBy": null,
       "aggregatedBy": "Nghị",
       "blocker": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
-      "rc": null
+      "rc": null,
+      "performedBy": "Nghị/Codex (MO_PHONG unit only)"
     },
     {
       "id": "F8.B1",
