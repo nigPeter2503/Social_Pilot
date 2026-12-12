@@ -13,6 +13,16 @@ function validateApproval(r){
  assert.equal(r.policyDecision.rateDefinitionId,proposal.observationPolicy.rateDefinitionId);
  assert.equal(r.policyDecision.maxSpanMillis,30000);
  assert.ok(typeof r.policyDecision.reference==='string'&&r.policyDecision.reference.length>0);
+ assert.equal(r.policyDecision.contractVersion,'0.2.0');
+ assert.equal(r.policyDecision.defaultContractVersion,'0.1.0');assert.equal(r.policyDecision.optIn,true);
+ // Consumer semantics ACK alone is not an accepted, versioned DTO contract or a schema approval.
+ for(const login of ['bob35306','dat532006','PhuocThien06']){
+  const ack=r.policyDecision.acks?.[login];assert.equal(ack?.decision,'ACCEPT_VERSIONED_CONTRACT');
+  assert.equal(ack.contractVersion,'0.2.0');assert.match(ack.sourceCommit,/^[0-9a-f]{40}$/);
+  assert.equal(ack.sourceCommit,r.policyDecision.sourceCommit);
+  assert.match(ack.reference,/^https:\/\/github\.com\/nigPeter2503\/Social_Pilot\/(pull|issues)\/\d+#(issuecomment-|discussion_r|pullrequestreview-)\d+$/);
+ }
+ assert.match(r.policyDecision.sourceCommit,/^[0-9a-f]{40}$/);
  assert.equal(r.runtimeHarness.ready,true);assert.match(r.runtimeHarness.sourceCommit,/^[0-9a-f]{40}$/);
  for(const key of ['appSha256','testSha256','signerSha256'])assert.match(r.runtimeHarness[key],/^[0-9a-f]{64}$/);
 }
