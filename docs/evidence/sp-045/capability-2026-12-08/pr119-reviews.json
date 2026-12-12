@@ -1,0 +1,86 @@
+[
+  {
+    "id": 6226920558,
+    "node_id": "PRR_kwDOVe8iEM8AAAABcydEbg",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Review SP-045 tại `131da6c` · **Candidate đã kiểm, còn đầu ra Room production**.\n\n@bob35306 mình đã rà schema candidate, FK/index, transaction sample/attempt, resolve PublishedPost theo revision, giữ last-good, dọn scope và đầu vào SP-046. Chưa thấy finding hành vi cần chặn trong phạm vi các ca đã chạy. Build, APK test, lint và **755 unit test** đạt. Trên API 37, **26/26 ca Room/binding** đạt. Probe riêng mất credential cục bộ cũng đạt: giữ số đo tốt, lưu attempt AUTH_REQUIRED và không gọi lại HTTP. Các phép thử dùng fixture, T1/T2 thật chưa chạy.\n\n**[P3] Đồng bộ tiêu đề/body PR với head hiện hành.** Tiêu đề và phần kiểm chứng chính vẫn mô tả v5 → v6, evidence 01/12 và head `bfa61be`. Diff hiện giữ AppDatabase production v6, có candidate v7. Nhờ ghi đúng head, phân biệt kết quả candidate với builder production và giữ hồ sơ cũ dưới mục lịch sử. `git diff --check` còn báo khoảng trắng cuối dòng/dòng trống cuối một số log evidence; nhờ xử lý nếu các tệp đó không cần giữ byte-for-byte theo manifest.\n\n**Bàn giao còn lại** theo [ACK 6→7](https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7489400830): đăng ký AppDatabase production, kiểm fresh và mọi đường nâng cấp 1–6→7 trên builder thật, sau đó gửi SHA cho #127. `git merge-tree` với main `b5dc95fe` hiện sạch. Kết quả trên không đóng SP-045 production.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/119#pullrequestreview-6226920558",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/119",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/119#pullrequestreview-6226920558"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/119"
+      }
+    },
+    "submitted_at": "2026-12-07T18:07:50Z",
+    "commit_id": "131da6cdc599657f061a328e3963e87b45e2b187"
+  },
+  {
+    "id": 6237101861,
+    "node_id": "PRR_kwDOVe8iEM8AAAABc8KfJQ",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Re-review SP-045 tại `cc25866` · **Không thấy finding code cần chặn trong phạm vi migration v7 đã kiểm**\n\n@bob35306 mình đã đối chiếu phần thay đổi từ candidate `131da6c`. `AppDatabase.open/builder` đăng ký đúng 6→7 và Snapshot DAO trên cùng `socialpilot.db`. Kiểm SQLite đối chiếu DDL migration với fresh v7, đủ 18 bảng, giữ nguyên 14 bảng gốc và exports v1–v6. Phạm vi FK/index, ownership và cleanup theo revision khớp bàn giao SP-012.\n\n**Kiểm độc lập trên head này** Windows/JDK 21, Gradle 8.13, SDK 36, emulator API 37 x86_64. Assemble app và APK test, **755 unit test**, lint **0 lỗi**. **43/43 ca thiết bị đạt**, gồm fresh, nâng cấp từng version 1–6→7 qua builder thật, rollback, editor/queue/comment, quyền sở hữu PublishedPost, cleanup và wiring. Hai pha seed/force-stop/readback offline cũng đạt, giữ snapshot/attempt/collection và giá trị 0 qua PID mới. CI Android/backend hiện xanh. Phép thử dùng fixture, T1/T2 thật `NOT_RUN`.\n\n**P3 còn mở** Tiêu đề và body PR vẫn mô tả candidate v5/5→6. Nhờ cập nhật phạm vi thành production v7/6→7, source `b339ba0`, head `cc25866` và dẫn kết quả đúng revision. Sau khi PR vào main theo quy trình review, nhờ gửi SHA v7 làm base cho #127.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/119#pullrequestreview-6237101861",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/119",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/119#pullrequestreview-6237101861"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/119"
+      }
+    },
+    "submitted_at": "2026-12-08T08:56:00Z",
+    "commit_id": "cc25866de2518acabdbc6c8c47ae0494d8ff8f5d"
+  }
+]

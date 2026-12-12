@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "325297dec1fcb129661b231fe9a2f14ecc7af502",
+  "captureParentHead": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
+  "changeBaseHead": "86da6c4c4b1d480c39f1bbe7b66814b4d3eb4015",
+  "captureSourceState": "UNCOMMITTED_AT_CAPTURE; exact blobs matched committed source afterward",
+  "mainAtGate": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindingDeviceTest.java",
+      "sha256": "cfccaf1055e9cffdc9d502318926df535159dfe9b7df17cba26d0b4194c4dbca",
+      "gitBlobSha1": "af25829528de08c2b41f7d520f5301af83fe0c2a"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+      "sha256": "c1444d6b67522f6e0503b04d6a3c3f00b74720981439492c8041df40dd9b5532",
+      "gitBlobSha1": "d38c50b4357866df0a169497a8233d32f7b462f6"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/remote/social/PostRequest.java",
+      "sha256": "74877d88d367711890c2c97d1a076d7b8a39bef65113f1aba5d135a37abbde93",
+      "gitBlobSha1": "a07d253901cf3bf356818822e5b8cf2c6d8ea454"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java",
+      "sha256": "258e56bcab565b9439be65a1716d3f46bc266dc59cad2057b2b826df78578f6a",
+      "gitBlobSha1": "fb04ee08957898acff401e2aaa037d204d807d7c"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java",
+      "sha256": "9a7a5cd534a34c951163ff8de86f58783a28f8c0b98bd8114718351bf862d618",
+      "gitBlobSha1": "1a8d86d1ff1026026a1deb61c619216e759dc69e"
+    }
+  ],
+  "sourceOverlaySha256": "016fb406273e7f8d302c981c399565c95eb94aeb0305f11cdae3f7eb62de58a9",
+  "artifacts": [
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-binding/app.apk",
+      "sha256": "9b8635ea4e2316f56ea035f537f77b83bff2ff4e045190f1a654606b4154aa05"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-binding/normal-test.apk",
+      "sha256": "f39fe1592eacac8cbe0859541e8bf2f3bad4d9fd0bc292c2c7f304d37c09eec2"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-binding/isolated-test.apk",
+      "sha256": "3086059555c7a86f06ea7a0aed5830892dec7e73c99b10967c523320ecaa4dde"
+    }
+  ],
+  "hashBasis": "Source SHA256 uses captured Windows working bytes; gitBlobSha1 uses canonical LF and matches sourceCommit:path. Artifact SHA256 uses exact bytes."
+}

@@ -1,0 +1,59 @@
+{
+  "appDatabaseVersion": 6,
+  "channels": [
+    {
+      "channelId": "177aaa57-MASKED",
+      "platform": "FACEBOOK",
+      "revision": 1,
+      "connectionStatus": "CONNECTED",
+      "apiVersion": "v27.0",
+      "expiresAtMillis": 1804000072000,
+      "grantedScopes": [
+        "pages_show_list",
+        "business_management",
+        "instagram_basic",
+        "instagram_manage_comments",
+        "instagram_manage_insights",
+        "instagram_content_publish",
+        "pages_read_engagement",
+        "pages_read_user_content",
+        "pages_manage_posts",
+        "pages_manage_engagement",
+        "public_profile"
+      ],
+      "credentialStatus": "SUCCESS",
+      "connected": true
+    },
+    {
+      "channelId": "38f06776-MASKED",
+      "platform": "INSTAGRAM",
+      "revision": 1,
+      "connectionStatus": "CONNECTED",
+      "apiVersion": "v27.0",
+      "expiresAtMillis": 1804000084000,
+      "grantedScopes": [
+        "pages_show_list",
+        "business_management",
+        "instagram_basic",
+        "instagram_manage_comments",
+        "instagram_manage_insights",
+        "instagram_content_publish",
+        "pages_read_engagement",
+        "pages_read_user_content",
+        "pages_manage_posts",
+        "pages_manage_engagement",
+        "public_profile"
+      ],
+      "credentialStatus": "SUCCESS",
+      "connected": true
+    }
+  ],
+  "pendingPublishJobs": 0,
+  "pid": 2750,
+  "at": 1796737989178,
+  "packageName": "com.socialpilot.app.manualqa",
+  "phase": "inventory",
+  "sentRequests": 0,
+  "status": "INVENTORY_ONLY",
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER"
+}

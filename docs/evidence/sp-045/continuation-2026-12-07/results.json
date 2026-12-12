@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-07",
+  "branch": "feat/sp-045-production-snapshots",
+  "initialHead": "bfa61be799ef96a1c4543c50c407d470c8405c94",
+  "initialWorkingTree": "CLEAN before evidence capture",
+  "fetchedMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "mergeCommit": "27582d2666fe34465aaf033cfd28d078a8e22796",
+  "codeRevision": "f6abcf6fd197e9e33ca12e05cc04c5482f80c07e",
+  "productionVersion": 6,
+  "productionMigrationChain": [
+    "1->2",
+    "2->3",
+    "3->4",
+    "4->5",
+    "5->6"
+  ],
+  "productionExports": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "productionMatchesFetchedMain": true,
+  "candidateVersion": 7,
+  "candidateMigration": "PROPOSED_6_7",
+  "candidateProductionRoots": 14,
+  "candidateSnapshotTables": 4,
+  "sp046Head": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
+  "sp046Checkout": "READ_ONLY_UNCHANGED",
+  "slotAssigned": false,
+  "jvm": {
+    "tests": 755,
+    "suites": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "devices": {
+    "api23": {
+      "serial": "emulator-5590",
+      "provider": "MO_PHONG/FAKE",
+      "acceptancePassed": 80,
+      "acceptanceFailed": 0,
+      "acceptanceSkipped": 0,
+      "offlineProcessPhasesPassed": 2,
+      "runs": [
+        75,
+        5,
+        1,
+        1
+      ],
+      "log": "evidence/sp-045/continuation-2026-12-07/api23.txt",
+      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api23-query-plans.txt"
+    },
+    "api36": {
+      "serial": "emulator-5592",
+      "provider": "MO_PHONG/FAKE",
+      "acceptancePassed": 80,
+      "acceptanceFailed": 0,
+      "acceptanceSkipped": 0,
+      "offlineProcessPhasesPassed": 2,
+      "runs": [
+        75,
+        5,
+        1,
+        1
+      ],
+      "log": "evidence/sp-045/continuation-2026-12-07/api36.txt",
+      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api36-query-plans.txt"
+    }
+  },
+  "checks": {
+    "build": "PASS",
+    "candidate": "PASS",
+    "productionV6Regression": "PASS",
+    "productionSnapshotPersistence": "NOT_REGISTERED",
+    "combinedProjection": "NOT_RUN",
+    "liveT1T2": "NOT_RUN"
+  },
+  "provider": "MO_PHONG/FAKE",
+  "metaRequests": 0
+}

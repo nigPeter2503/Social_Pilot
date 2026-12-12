@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+  "androidTree": "c3f592316b93f58cb6fcf9f51ac165f5e43bbdf5",
+  "androidDiffFromTestedSource": "",
+  "harnessSha256": "a7ae4cd674db517866b69f24e8bd4c5c05a86d0ef320ceb2d30a4ee6c257c69c",
+  "appApkSha256": "323242efb9ace5e41809e27eb24facb50ef515621211344ccf21c6a0a884e7d0",
+  "testApkSha256": "a0457481f771b75174fd5dffc254adc5d6b4252d610a3dd7780642439aa99f6f",
+  "installedApkHashes": "MATCH_BOTH_LOCAL_APKS_ADB_SHA256",
+  "signerCertificateSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "signatureVerification": "PASS_APKSIGNER_BOTH_APKS"
+}

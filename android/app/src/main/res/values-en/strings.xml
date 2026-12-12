@@ -133,6 +133,7 @@
   <string name="instagram_reconcile">Check connection and post status</string>
   <string name="instagram_open">Open original post</string>
   <string name="instagram_publish_hint">Use a test account and test content reserved for the project.</string>
+  <string name="instagram_editor_version_stale">The source version was replaced or is no longer approved. Return to the editor and reopen the publish form.</string>
   <string name="instagram_invalid_preview">Enter a valid HTTPS image URL and a caption of 1 to 2,200 characters.</string>
   <string name="instagram_working">Checking Instagram…</string>
   <string name="instagram_approved">Current content approved. Editing it clears the approval.</string>
@@ -268,7 +269,9 @@
   <string name="editor_publish_failed">Publishing could not be completed. Check the connection and post status.</string>
   <string name="editor_publish_connection_required">Check publishing permissions or reconnect the channel.</string>
   <string name="editor_publish_image_required">Add a valid image to the approved version.</string>
-  <string name="editor_publish_instagram_pending">Publishing from the editor to Instagram requires an HTTPS URL for the approved JPEG.</string>
+  <string name="editor_publish_instagram_url">Paste the JPEG image HTTPS URL and approve it with the caption on the publishing screen.</string>
+  <string name="instagram_publish_target">Publishing to %1$s</string>
+  <string name="instagram_publish_target_required">Select the Instagram account for this draft. If you just connected it, return to the preview and reopen the publish form.</string>
   <string name="editor_publish_no_browser">No app can open the original post.</string>
   <string name="editor_approve_error">Could not approve. The version may have changed; reopen this screen.</string>
     <string name="channel_disconnect">Disconnect</string>

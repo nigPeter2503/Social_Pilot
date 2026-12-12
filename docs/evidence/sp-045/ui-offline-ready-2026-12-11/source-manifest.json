@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "changedFiles": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/ChannelScreenFixtures.java",
+      "sha256": "c4fb90e0eca45922ca28f8810067344d6e9ae60625192d7910f18f63e19a7f3b"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/AppLanguageInstrumentedTest.java",
+      "sha256": "fa694b1e7294334a8ea7a69feb05cffc2d5b18a1ffe1b98ceaabd181f911e28d"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/channels/ChannelLocaleOrderingDeviceTest.java",
+      "sha256": "1c426895eae8b7bc7ccff2968a2cf141b1f684a8559c7193f5ab11b437286431"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/channels/ChannelOfflineStatesDeviceTest.java",
+      "sha256": "da01d637c875360cb42cc2623c430ce3e5c0847096f73177ff9b6794d7ffab49"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/channels/MyChannelsNavigationTest.java",
+      "sha256": "2b14c12bb1bccb75a883884b682f620e64ac9db355edc420b5f6ed8b3088668e"
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_main.xml",
+      "sha256": "d0cb2e2c9ea0b5f97a7ea05d195b6b1f034788760aa05bdf987f5b27c4a31218"
+    }
+  ],
+  "apk": [
+    {
+      "role": "QA app",
+      "path": "workspace-private/app-final.apk",
+      "sha256": "ef01093c39bdebf600a060f9fb8a0bdb38d8fbf04d78b00f2a158b39e5ea32af"
+    },
+    {
+      "role": "QA test",
+      "path": "workspace-private/test-final.apk",
+      "sha256": "733c640e334d76c37c8d5e59f3689cc7c2164de7aff6cc04749701daf90d32fa"
+    }
+  ],
+  "productionDelta": "Only activity_main.xml locale radio saved-state; metricJava/schema unchanged",
+  "redReproduction": {
+    "source": "Uncommitted diagnostic regression before production XML fix; do not attribute to final green source",
+    "testApkSha256": "3463f2074c2d57ed742fafee89f966b7444bf1a9335d4ebdeaa99ead47aa44ba",
+    "appApkSha256": "de806650b0b575c87eb6425daf908e2cccfb4faa778d1068d6f2dddab57536c0",
+    "productionReference": "9bad742 production layout before saveEnabled fix"
+  }
+}

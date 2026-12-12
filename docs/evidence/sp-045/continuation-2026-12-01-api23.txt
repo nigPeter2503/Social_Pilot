@@ -1,0 +1,70 @@
+MO_PHONG / FAKE provider; production v5 builder plus proposed Snapshot candidate, not API_THAT collection.
+API 23 / emulator-5590 / 2026-12-01
+=== 68-test acceptance ===
+
+
+com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest:..................
+
+com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest:.......
+
+com.socialpilot.app.core.MetricRoomWorkerDeviceTest:..
+
+com.socialpilot.app.core.ProductionMetricWiringDeviceTest:.
+
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:.
+
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:.....
+
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.....
+
+com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest:....................
+
+com.socialpilot.app.core.MetricWorkDeviceTest:....A7 running=CANCELLED domain=null queued=CANCELLED; B7 snapshots=2; A9 snapshots=1
+
+.
+
+
+
+Time: 16.276
+
+
+
+OK (68 tests)
+
+
+
+
+
+
+=== Offline process queue ===
+
+
+com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest:.
+
+
+
+Time: 0.231
+
+
+
+OK (1 test)
+
+
+
+
+
+
+=== Offline process resume after force-stop ===
+
+
+com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest:.
+
+
+
+Time: 0.122
+
+
+
+OK (1 test)

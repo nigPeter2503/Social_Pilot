@@ -10,23 +10,32 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
 import com.socialpilot.app.data.local.commentsync.CommentSyncDao;
 import com.socialpilot.app.data.local.commentsync.CommentTables;
+import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
+import com.socialpilot.app.data.local.snapshot.SnapshotRows;
+import com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries;
+import com.socialpilot.app.data.local.snapshot.SnapshotSchema;
 
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
         ContentVersionEntity.class, VersionApprovalEntity.class,
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
-        CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class},
-        version = 6, exportSchema = true)
-public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema {
+        CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
+        SnapshotRows.Definition.class, SnapshotRows.Header.class, SnapshotRows.Sample.class,
+        SnapshotRows.Attempt.class}, version = 7, exportSchema = true)
+public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema {
     public static final String FILE_NAME = "socialpilot.db";
 
     public static AppDatabase open(Context context) { return open(context, FILE_NAME); }
 
     /** Shared production migration chain; named files also allow isolated device verification. */
     public static AppDatabase open(Context context, String name) {
+        return builder(context, name).build();
+    }
+
+    public static RoomDatabase.Builder<AppDatabase> builder(Context context, String name) {
         return Room.databaseBuilder(context, AppDatabase.class, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
-                .build();
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
+                        MIGRATION_5_6, MIGRATION_6_7);
     }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -133,6 +142,15 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
         }
     };
 
+    /** SP-012 ACK: #119 owns 6->7; projection 7->8 follows main's production v7 SHA. */
+    public static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            SnapshotSchema.createTables(db);
+        }
+    };
+
+    @Override public ChannelDao snapshotChannels() { return channels(); }
+    @Override public abstract SnapshotRoomQueries snapshotQueries();
     @Override public abstract CommentSyncDao commentSync();
     public abstract PublishJobDao publishJobs();
     public abstract DraftDao drafts();

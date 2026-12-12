@@ -1,0 +1,98 @@
+{
+  "pid": 4532,
+  "at": 1796924861879,
+  "appDatabaseVersion": 7,
+  "packageName": "com.socialpilot.app.manualqa",
+  "phase": "postReadback",
+  "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+  "revision": 1,
+  "postId": "18111630677338097",
+  "localPostId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+  "mediaInput": "IMAGE",
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+  "admittedOperations": 0,
+  "networkAttempts": 0,
+  "sentRequests": 0,
+  "label": "LIVE_20261211_T2",
+  "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+  "collectionStartedAt": 1796922658752,
+  "measurementSaved": true,
+  "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+  "samples": [
+    {
+      "collectedAt": 1796922661128,
+      "definition": {
+        "aggregation": "DISTINCT_TOTAL",
+        "componentDefinitionIds": [],
+        "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "measurementWindow": "LIFETIME",
+        "metricKey": "REACH_COUNT",
+        "permitsNegative": false,
+        "providerFilter": "period=lifetime",
+        "providerMetricName": "reach",
+        "unit": "COUNT"
+      },
+      "observedAt": 1796922661128,
+      "observedAtBasis": "COLLECTION",
+      "providerApiVersion": "v27.0",
+      "source": "API_THAT",
+      "sourceRef": "SP-045:app-post-v1",
+      "value": 0
+    }
+  ],
+  "attempts": [
+    {
+      "attemptId": "43466e99-dc8c-4ef0-b34e-90d06b1985d9",
+      "collectionStartedAt": 1796922658752,
+      "completedAt": 1796922661194,
+      "key": {
+        "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+        "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+        "subjectId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+        "subjectType": "POST"
+      },
+      "outcomes": [
+        {
+          "adapterStatus": "SUCCESS",
+          "operation": "IG_REACH",
+          "samples": [
+            {
+              "collectedAt": 1796922661128,
+              "definition": {
+                "aggregation": "DISTINCT_TOTAL",
+                "componentDefinitionIds": [],
+                "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+                "entityType": "POST",
+                "measurementKind": "CUMULATIVE",
+                "measurementWindow": "LIFETIME",
+                "metricKey": "REACH_COUNT",
+                "permitsNegative": false,
+                "providerFilter": "period=lifetime",
+                "providerMetricName": "reach",
+                "unit": "COUNT"
+              },
+              "observedAt": 1796922661128,
+              "observedAtBasis": "COLLECTION",
+              "providerApiVersion": "v27.0",
+              "source": "API_THAT",
+              "sourceRef": "SP-045:app-post-v1",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "scope": {
+        "account": "INSTAGRAM_PROFESSIONAL",
+        "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+        "connectionRevision": 1,
+        "externalAccountId": "17841459976957663",
+        "platform": "INSTAGRAM"
+      },
+      "source": "API_THAT",
+      "status": "SUCCESS"
+    }
+  ],
+  "status": "POST_READBACK_ONLY"
+}

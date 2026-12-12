@@ -1,0 +1,85 @@
+{
+  "ticket": "SP-045",
+  "date": "2026-12-10",
+  "scope": "Facebook Page and Instagram Professional",
+  "status": "ZERO_META_GET_PREFLIGHT_PASS; LIVE_PHASES_NOT_APPROVED",
+  "basePublicationHead": "291d53878fe75ca608aca53d41faeb6c443f1252",
+  "modifiedHarnessSha256": "A7AE4CD674DB517866B69F24E8BD4C5C05A86D0EF320CEB2D30A4EE6C257C69C",
+  "clone": {
+    "avd": "SP045_Live",
+    "location": "D:\\CNTT\\mobile\\SP045-Live-AVD",
+    "api": 37,
+    "package": "com.socialpilot.app.manualqa",
+    "continuousForFutureOwnerVerifyT1T2": true,
+    "originalUserdataBytes": 9702211584,
+    "originalUserdataMtimeUtc": "2026-12-09T10:44:22.9214360Z",
+    "originalUserdataSha256BeforeAndAfter": "D38F10A6082D61C4ABBB2E415071CED4E221DEEB25CA5FE3F007695874E970F5",
+    "snapshotCopied": false,
+    "acl": "clone tree: current user and SYSTEM only"
+  },
+  "apk": {
+    "appSha256": "323242EFB9ACE5E41809E27EB24FACB50EF515621211344CCF21C6A0A884E7D0",
+    "testSha256": "A0457481F771B75174FD5DFFC254ADC5D6B4252D610A3DD7780642439AA99F6F",
+    "applicationId": "com.socialpilot.app.manualqa",
+    "testApplicationId": "com.socialpilot.app.manualqa.test",
+    "signerCertificateSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "runner": "MetricLiveRunner.IsolatedApplication / in-memory WorkManager",
+    "installResult": "SUCCESS_WITH_EXISTING_DATA"
+  },
+  "preflight": {
+    "databaseVersionBefore": 6,
+    "databaseVersionAfter": 7,
+    "rootCountsPreserved": "14/14",
+    "publishedPostFacebook": 1,
+    "publishedPostInstagram": 0,
+    "pendingPublishJobs": 0,
+    "instagramRequiredScopesPresent": ["instagram_basic", "instagram_manage_insights"],
+    "facebookFollowerRequiredScopesPresent": ["pages_read_engagement", "pages_read_user_content"],
+    "roomReopenPasses": 2,
+    "snapshotsAndAttemptsPerChannelAfterRestart": 0,
+    "channels": [
+      {
+        "platform": "FACEBOOK",
+        "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+        "providerAccountId": "1427548503779474",
+        "revision": 1,
+        "graphApiVersion": "v27.0",
+        "credentialStatus": "SUCCESS",
+        "connected": true,
+        "expiresAtMillis": 1804000072000,
+        "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+      },
+      {
+        "platform": "INSTAGRAM",
+        "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+        "providerAccountId": "17841459976957663",
+        "revision": 1,
+        "graphApiVersion": "v27.0",
+        "credentialStatus": "SUCCESS",
+        "connected": true,
+        "expiresAtMillis": 1804000084000,
+        "currentGrantSha256": "210863fc6c222fbb02ba3046550eb29590a991386aa090233bfba77b3d31082e"
+      }
+    ]
+  },
+  "proxyProbe": {
+    "target": "https://sp045-probe.invalid/",
+    "androidProxy": "10.0.2.2:18888",
+    "hostGateNow": "CLOSED",
+    "closed": {"result": "ConnectException", "admitted": 1, "networkAttempts": 0, "sentRequests": 0},
+    "openReject403": {"probeConnects": 1, "otherBackgroundConnectionsRejected": 9, "graphConnects": 0, "admitted": 1, "networkAttempts": 0, "sentRequests": 0},
+    "limit": "Probe establishes its fail-closed path; counters do not prove zero IO by the entire app. Host gate must be repeated immediately before any approved live GET."
+  },
+  "metaGet": {"newApproved": 0, "newUsed": 0},
+  "testApkPhases": {
+    "baselineInventoryApkSha256": "19CC0007CCDC27863198D5A1EB2B995D85E7ECCE3F3954220923F48B2AF01585",
+    "migrationAndFirstReopenApkSha256": "57D43EC12CAC633DA3371FE847A98C5F531048D2C3EFD3DA2D99F54B5B84762C",
+    "finalApkSha256": "A0457481F771B75174FD5DFFC254ADC5D6B4252D610A3DD7780642439AA99F6F",
+    "finalApkFocusedInvocations": "5/5 PASS: two closed probes, one open probe, one v7 postPrepare, one two-pass Room reopen",
+    "finalOfflineBuild": "PASS app, JVM 774/774 in 53 suites, lint 0 errors/74 warnings, AndroidTest APK",
+    "buildLog": "live-clone-build.txt"
+  },
+  "postVerifyT1T2": "NOT_RUN",
+  "media": "UNVERIFIED_CALLER_INPUT",
+  "api23And36OnThisSource": "NOT_RUN_IMAGES_ABSENT"
+}
