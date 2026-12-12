@@ -1,3 +1,5 @@
+> Hiện hành12/12 sau PUBLIC_VS: **9/9phase PASS, tổng17/23GET,6slots khác target khóa**; real rawT1/T2 reactions0/comments0/shares1, offline restart exact và production JVM replay PASS. NumericE/rate vẫn null vì alignment/definition-denominator chưa đủ. [Kết quả,3tiêu chí Issue48 và đầu vào còn thiếu](sp-046-public-share-live-2026-12-12.md). Các trạng thái “chưa có approval/chưa GET/shares missing” phía dưới là lịch sử, không phải kết quả hiện tại.
+
 > Kế hoạch tiếp theo đã chuẩn bị: [PUBLIC_VS +8phase cũ có điều kiện](sp-046-public-share-control-2026-12-12.md). Chỉ đề nghị thêm1GET; tối đa9request nếu được cho mở8slots sau verify dương. **Chưa duyệt/chưa có UI counter dương mới/chưa chạy**; ngân sách hiện8/22 và14slots khóa giữ nguyên.
 
 # SP-046: kết luận điều tra đầu vào shares sau D1

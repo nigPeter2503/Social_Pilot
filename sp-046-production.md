@@ -1,3 +1,17 @@
+## PUBLIC_VS/rawT1T2 đã thực thi · 12/12/2026
+
+- [x] Nhậncounter1, giữ duyệt1mới+8cũ, preflight/source/APK/signer/grant/14root/Room/pending0 và listener→boot/probes PASS.
+- [x] 9/9phase PASS, mỗiURL3GET, tổng17/23/6slots target khác khóa; verify không sample/T1, rawT1/T2 đều0/0/1.
+- [x] Offline distinct-process Room readback exact;2newcollection/2snapshot/6samples/6attempts và3journals; giữold6snapshot6attempt2journals vàfailed NEWVS/D1.
+- [x] Validator label correction đã disclose/recheck archive, baseline test restored, clone offline/tắt, gateclosed/originalmetadata unchanged.
+- [x] Production JVM projection replay: shares1→1/delta0, E null/INCOMPATIBLE_PERIOD, ER null/INCOMPATIBLE_DEFINITION;39Node/6hostproxy PASS, không Gradle rerun cho docs/evidence.
+- [ ] Numeric realE/ER cần independentalignment/supported denominator hoặc definition được chấp thuận; Thiện consumer ACK.
+- [ ] Human re-review haiP2/2approvals và CI đúng publicationhead; chưa merge/Done.
+
+[Evidence/remaining inputs](docs/sp-046-public-share-live-2026-12-12.md). Publication/body/head/CI/master/receipt cập nhật ngoài repo sau mộtcommit. Các phần dưới giữ lịch sử.
+
+---
+
 ## Chuẩn bị mẫu share Feed / PUBLIC_VS · 12/12/2026
 
 - [x] Giữ8/22 đã dùng, NEW_VS/D1 failed receipts; chuẩn bị thêm1GET PUBLIC_VS và điều kiện mở8slots cũ cùng3URL,6slots target khác giữ khóa.

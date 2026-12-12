@@ -1,0 +1,18 @@
+{
+  "newSnapshots": 2,
+  "productionAppUnchanged": true,
+  "originalImageLengthAndMtimeUnchanged": true,
+  "baselineTestApkRestored": true,
+  "cloneStopped": true,
+  "originalImageFullHashClaim": false,
+  "newGetUsed": 9,
+  "status": "PASS_AFTER_OFFLINE_VALIDATOR_ENUM_CORRECTION",
+  "cloneOffline": true,
+  "newAttempts": 6,
+  "cumulativeGetUsed": 17,
+  "hostGateClosed": true,
+  "originalAvdBooted": false,
+  "preservationInitiallyFailed": true,
+  "preservationRecheck": "PASS",
+  "newSamples": 6
+}

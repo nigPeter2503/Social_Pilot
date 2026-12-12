@@ -3,18 +3,18 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-12",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "f6573d7fdce2d02e8fb22dab59bf626fe81d79da",
+  "sourceCommit": "76b6ce796949ed0997071eb476a7f533afd55d27",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 834,
-    "suites": 62,
+    "tests": 840,
+    "suites": 63,
     "failures": 0,
     "errors": 0,
-    "provenance": "EXISTING_PASS_AT_F6573D7_PREPARATION_NOT_RERUN_D1_SESSION"
+    "provenance": "PREPARATION_PASS_AT_76B6CE7_SAME_ANDROID_SOURCE_NO_RERUN_DOC_ONLY"
   },
   "lint": {
     "errors": 0,
@@ -640,20 +640,21 @@
     "vs2Approved": 1,
     "resolveL1Approved": 1,
     "confirmedTargetApproved": 9,
-    "approved": 22,
-    "priorUsed": 7,
-    "newUsed": 1,
-    "used": 8,
+    "approved": 23,
+    "priorUsed": 8,
+    "newUsed": 9,
+    "used": 17,
     "unusedOldSlotsFrozen": 6,
-    "unusedNewSlotsFrozen": 8,
-    "status": "STOPPED_SHARES_OBJECT_D1_SHARES_ABSENT",
-    "phaseLedger": "docs/evidence/sp-046/shares-object-d1-2026-12-12/phase-ledger.json",
-    "approvalReceipt": "docs/evidence/sp-046/shares-object-d1-2026-12-12/approval.json",
+    "unusedNewSlotsFrozen": 0,
+    "status": "NINE_PHASES_COMPLETE_NO_AUTO_ADDITIONAL_GET",
+    "phaseLedger": "docs/evidence/sp-046/public-share-live-2026-12-12/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/public-share-live-2026-12-12/approval.json",
     "automaticResume": false,
     "retryAllowed": false,
     "budgetReset": false,
-    "blockedBy": "SHARES_OBJECT_D1_SHARES_ABSENT_DIAGNOSTIC_ONLY",
-    "sharesObjectD1Approved": 1
+    "blockedBy": "NUMERIC_E_ER_ALIGNMENT_AND_SUPPORTED_DENOMINATOR_NOT_MORE_RAW_COUNT_GET",
+    "sharesObjectD1Approved": 1,
+    "publicVsApproved": 1
   },
   "live1020261211": {
     "report": "docs/sp-046-live10-2026-12-11.md",
@@ -831,6 +832,22 @@
     },
     "preparedNodeTests": 39,
     "needsUserUiControlAndApproval": true,
+    "ticketComplete": false
+  },
+  "publicShareLive20261212": {
+    "sourceCommit": "76b6ce796949ed0997071eb476a7f533afd55d27",
+    "report": "docs/sp-046-public-share-live-2026-12-12.md",
+    "results": "docs/evidence/sp-046/public-share-live-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/public-share-live-2026-12-12/source-manifest.json",
+    "newMetaGet": 9,
+    "additionalApprovedGet": 1,
+    "cumulativeApproved": 23,
+    "cumulativeUsed": 17,
+    "rawCountsT1T2": "REACTIONS0_COMMENTS0_SHARES1_BOTH",
+    "offlineReadback": "PASS",
+    "productionProjectionReplay": "PASS_RAW_SHARE_DELTA0_E_NULL_INCOMPATIBLE_PERIOD_ER_NULL_INCOMPATIBLE_DEFINITION",
+    "numericRealEngagement": false,
+    "numericRealRate": false,
     "ticketComplete": false
   }
 }

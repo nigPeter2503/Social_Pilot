@@ -1,0 +1,64 @@
+[
+  {
+    "phase": "PUBLIC_VS",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+    "nonce": "e76579373b564404ab809bc16c0ebe99",
+    "at": "2026-12-12T08:46:14.339Z",
+    "receivedAt": 1797065174535
+  },
+  {
+    "phase": "NEW_VR",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+    "nonce": "88341dcad88f472781eed0632c9ac183",
+    "at": "2026-12-12T08:46:38.870Z",
+    "receivedAt": 1797065199009
+  },
+  {
+    "phase": "NEW_VC",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+    "nonce": "058aa5e014754369b2624817c56c4615",
+    "at": "2026-12-12T08:46:48.045Z",
+    "receivedAt": 1797065208119
+  },
+  {
+    "phase": "NEW_T1R",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+    "nonce": "749b8e4bfa8e43f1a085f58c7c8aae53",
+    "at": "2026-12-12T08:47:17.552Z",
+    "receivedAt": 1797065237755
+  },
+  {
+    "phase": "NEW_T1C",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+    "nonce": "62514ac850ef48b0b18158cd6d2c957d",
+    "at": "2026-12-12T08:47:26.324Z",
+    "receivedAt": 1797065246395
+  },
+  {
+    "phase": "NEW_T1S",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+    "nonce": "b935ca2b2e4a4a2b8076b655ddfa74d0",
+    "at": "2026-12-12T08:47:35.445Z",
+    "receivedAt": 1797065255573
+  },
+  {
+    "phase": "NEW_T2R",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+    "nonce": "5b9f351787fc45fbb0b94bd2edfac6b5",
+    "at": "2026-12-12T08:48:44.618Z",
+    "receivedAt": 1797065324820
+  },
+  {
+    "phase": "NEW_T2C",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+    "nonce": "f177d96f2df843eb9b06f6625fff59ef",
+    "at": "2026-12-12T08:48:53.371Z",
+    "receivedAt": 1797065333535
+  },
+  {
+    "phase": "NEW_T2S",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+    "nonce": "dc29f2f8a4194aa0ac451427f6a0326f",
+    "at": "2026-12-12T08:49:02.598Z"
+  }
+]

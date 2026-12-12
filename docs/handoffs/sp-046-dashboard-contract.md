@@ -1,3 +1,5 @@
+> Hiện hành12/12 sau PUBLIC_VS: **9/9phase PASS, tổng17/23GET,6slots khác target khóa**; real rawT1/T2 reactions0/comments0/shares1, offline restart exact và production JVM replay PASS. NumericE/rate vẫn null vì alignment/definition-denominator chưa đủ. [Kết quả,3tiêu chí Issue48 và đầu vào còn thiếu](../sp-046-public-share-live-2026-12-12.md). Các trạng thái “chưa có approval/chưa GET/shares missing” phía dưới là lịch sử, không phải kết quả hiện tại.
+
 > Đề xuất mới12/12: [PUBLIC_VS và8slots cũ có điều kiện](../sp-046-public-share-control-2026-12-12.md). Cần UI counter dương thật và duyệt thêm1GET; tối đa9request sắp tới, chưa mở phase/chưa boot hoặc GET. Budget thực tế vẫn8/22,14slots khóa; source mới chỉ offline build/test. Các mốc bên dưới là lịch sử.
 
 > Đính chính đầu vào sau D1: user xác nhận chỉ gửi Messenger, chưa từng nhìn thấy số share; khi kiểm canonical post link thì “không thấy hiện”. **Không có UI count dương đã quan sát để kết luận API mất dữ liệu.** [Điều tra và giới hạn kết luận](../sp-046-shares-input-investigation-2026-12-12.md). API count vẫn UNKNOWN;8/22GET,14slots khóa, không GET mới.
