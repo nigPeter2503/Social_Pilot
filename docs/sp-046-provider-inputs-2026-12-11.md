@@ -1,3 +1,5 @@
+> Hiện hành: đã chuẩn bị [SHARES_OBJECT_D1 trực tiếp trên clone](sp-046-shares-route-2026-12-12.md), không cần app secret/backend hoặc chờ Minh cho bước này. Một URL mới, tối đa1GET **chưa duyệt/chưa dùng**;7/21 và14slots khóa giữ nguyên. Harness mới chỉ build/unit, chưa cài/chạy live; metadata OAuth vẫn là proposal riêng tùy chọn.
+
 # SP-046: Provider inputs và escalation draft, chưa gửi
 
 Mục tiêu là làm rõ field omission và semantics còn thiếu mà không lặp lại GET hoặc đưa bí mật ra ngoài. Bản này là tài liệu để Nghị/Minh dùng, không phải tin nhắn đã gửi hoặc budget mới.

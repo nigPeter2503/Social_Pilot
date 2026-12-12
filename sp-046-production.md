@@ -1,3 +1,15 @@
+## Chẩn đoán shares trực tiếp trên clone · 12/12/2026
+
+- [x] Tự rà config/env có sẵn, source publish/credential và tài liệu Meta; không yêu cầu Minh làm điều kiện bắt buộc cho object read.
+- [x] Chuẩn bị SHARES_OBJECT_D1 một URL mới, proposed1/approved0/used0; giữ7/21 và14slots frozen.
+- [x] Thêm test-only decoder/harness và protocol host, kiểm null/zero/error kể cả nested permission, no retry/redirect/auto-resume hoặc raw secret output.
+- [x] Build/unit/lint nhánh và compile/unit harnessv7/manualqa; test APK chưa cài, chưa boot clone/probe hoặc Graph GET. Kết quả và source pin theo manifest trong report.
+- [x] Cập nhật evidence/provider inputs/handoff/manifests/review draft; JSON/link/secret/diff/self-review trước publication. Head/CI/reviews/body và master/receipt ghi ngoài repo sau push.
+
+[Report hiện hành và đúng URL/budget1GET cần duyệt](docs/sp-046-shares-route-2026-12-12.md). Metadata debug_token là proposal tùy chọn riêng, approved0; không cần app secret/backend cho D1, không coi D1 là measurement hoặc quyền mở8phase. Các mục dưới giữ lịch sử.
+
+---
+
 ## Tiếp nhận phản hồi Minh · 12/12/2026
 
 - [x] Đọc hai comment mới trên Issue48, xác minh author và đối chiếu cùng grant giữa SP045/NEW_VS.

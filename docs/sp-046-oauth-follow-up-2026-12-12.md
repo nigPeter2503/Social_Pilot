@@ -1,3 +1,5 @@
+> Hiện hành: đã chuẩn bị [SHARES_OBJECT_D1 trực tiếp trên clone](sp-046-shares-route-2026-12-12.md), không cần app secret/backend hoặc chờ Minh cho bước này. Một URL mới, tối đa1GET **chưa duyệt/chưa dùng**;7/21 và14slots khóa giữ nguyên. Harness mới chỉ build/unit, chưa cài/chạy live; metadata OAuth vẫn là proposal riêng tùy chọn.
+
 # SP-046: tiếp nhận đối chiếu Channel/OAuth của Minh
 
 Ngày đối chiếu: 12/12/2026, Asia/Saigon. [Phản hồi mới nhất của Minh](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161) lúc 06:39:45, bổ sung [phản hồi trước](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638804641) lúc 06:33:17. Đây là đầu vào cho SP-046, chưa phải approval chạy Graph hoặc bằng chứng đã sửa omission.

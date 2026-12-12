@@ -1,3 +1,5 @@
+> Hiện hành: đã chuẩn bị [SHARES_OBJECT_D1 trực tiếp trên clone](sp-046-shares-route-2026-12-12.md), không cần app secret/backend hoặc chờ Minh cho bước này. Một URL mới, tối đa1GET **chưa duyệt/chưa dùng**;7/21 và14slots khóa giữ nguyên. Harness mới chỉ build/unit, chưa cài/chạy live; metadata OAuth vẫn là proposal riêng tùy chọn.
+
 > Cập nhật 12/12/2026: đã nhận [đối chiếu của Minh](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161). Cùng grant revision1 khớp từ SP045/NEW_VS; metadata tháng 11 chưa nối được với credential hiện hành. [Báo cáo và đề xuất riêng1GET debug_token](sp-046-oauth-follow-up-2026-12-12.md): approved0/used0, runtime bảo mật/binding chưa sẵn sàng. Không Graph GET mới;7/21 và14slots khóa giữ nguyên.
 
 # SP-046: xử lý shares thiếu và đầu vào để hoàn tất
