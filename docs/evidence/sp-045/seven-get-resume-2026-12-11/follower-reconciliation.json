@@ -1,0 +1,88 @@
+[
+  {
+    "platform": "FACEBOOK",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "definition": {
+      "aggregation": "LATEST",
+      "componentDefinitionIds": [],
+      "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+      "entityType": "CHANNEL",
+      "measurementKind": "GAUGE",
+      "metricKey": "FOLLOWER_COUNT",
+      "permitsNegative": false,
+      "providerMetricName": "followers_count",
+      "unit": "COUNT"
+    },
+    "source": "API_THAT",
+    "sourceRef": "SP-045:app-follower-v1",
+    "observedAtBasis": "COLLECTION",
+    "T1": {
+      "collectionId": "d855ff07-9891-4a1c-bf0e-b5e61a096722",
+      "snapshotId": "b91d4155-88db-4db0-a145-9cbd1d5530c9",
+      "attemptId": "3fabfe2f-5fae-4f19-920d-d7b238e3ad66",
+      "startedAt": 1796931004568,
+      "collectedAt": 1796931006328,
+      "observedAt": 1796931006328,
+      "value": 1,
+      "status": "SUCCESS"
+    },
+    "T2": {
+      "collectionId": "d97deb19-aa49-4bd9-b223-f3b0d0fc531f",
+      "snapshotId": "83534a4c-d849-40a3-9bb8-2e1fe0d24316",
+      "attemptId": "0e878739-32b4-4498-b4fd-eb3f7c6f4d70",
+      "startedAt": 1796931101832,
+      "collectedAt": 1796931103145,
+      "observedAt": 1796931103145,
+      "value": 1,
+      "status": "SUCCESS"
+    },
+    "spacingMs": 96817,
+    "arithmeticDelta": 0,
+    "gapReason": null,
+    "basis": "Scoped arithmetic reconciliation of exact Room readbacks; not a new AnalyticsCalculator execution or multi-day schedule history"
+  },
+  {
+    "platform": "INSTAGRAM",
+    "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+    "providerAccountId": "17841459976957663",
+    "definition": {
+      "aggregation": "LATEST",
+      "componentDefinitionIds": [],
+      "definitionId": "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1",
+      "entityType": "CHANNEL",
+      "measurementKind": "GAUGE",
+      "metricKey": "FOLLOWER_COUNT",
+      "permitsNegative": false,
+      "providerMetricName": "followers_count",
+      "unit": "COUNT"
+    },
+    "source": "API_THAT",
+    "sourceRef": "SP-045:app-follower-v1",
+    "observedAtBasis": "COLLECTION",
+    "T1": {
+      "collectionId": "9d937820-7a27-4378-bb3f-4bd8a9baeeeb",
+      "snapshotId": "2bd526a1-65d6-44d7-bbff-b59d8ed1f7a8",
+      "attemptId": "73ebaf96-d28a-44e2-b1ff-8a1e8a572ff8",
+      "startedAt": 1796931008511,
+      "collectedAt": 1796931010131,
+      "observedAt": 1796931010131,
+      "value": 1,
+      "status": "SUCCESS"
+    },
+    "T2": {
+      "collectionId": "be4f3d75-b188-4fd0-a126-10ccec7226c8",
+      "snapshotId": "4c8dcd9e-c47d-4c87-8c93-afa3df5c2ae5",
+      "attemptId": "acdb05b8-ab43-436f-bf1d-7dc1014efe36",
+      "startedAt": 1796931105375,
+      "collectedAt": 1796931106705,
+      "observedAt": 1796931106705,
+      "value": 1,
+      "status": "SUCCESS"
+    },
+    "spacingMs": 96574,
+    "arithmeticDelta": 0,
+    "gapReason": null,
+    "basis": "Scoped arithmetic reconciliation of exact Room readbacks; not a new AnalyticsCalculator execution or multi-day schedule history"
+  }
+]

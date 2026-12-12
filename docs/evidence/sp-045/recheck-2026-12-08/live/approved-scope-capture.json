@@ -1,0 +1,14 @@
+[
+  {
+    "platform": "FACEBOOK",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "revision": 1,
+    "apiVersion": "v27.0"
+  },
+  {
+    "platform": "INSTAGRAM",
+    "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+    "revision": 1,
+    "apiVersion": "v27.0"
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "sourceCommit": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
+  "changeBase": "1a0001c944c684580587b0a49f3bd66babf09c16",
+  "sourceState": "SOURCE_COMMITTED",
+  "mainAtGate": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournal.java",
+      "sha256": "458d08783b2acce1364cd4f8554b13fb58687bc9cb941c81f950ac393a2c38ef",
+      "gitBlobSha1": "d22cbaa8ebaf84592d7547f2e8462f6f8fcde104"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/FollowerLiveJobJournalDeviceTest.java",
+      "sha256": "219e8c74bf2526a84c419b6150607fd7ef3b4cb38cc83f5552df1de1a5719658",
+      "gitBlobSha1": "1f8da472ef2e0543825d776b08c299f4f123ab34"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java",
+      "sha256": "48a536d6c36e01641e9c0f860bc9b1e9c17b7744e35eee0cdeb33a9ad37ee0c8",
+      "gitBlobSha1": "41e9aed3d6e9b7518dd968ff490b6abbbc8f4ba8"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournal.java",
+      "sha256": "65edbe6c4187ff0504be6d09874df6c9b97489ef3641ded76293cab44beefc00",
+      "gitBlobSha1": "7f4eeb609ac376dc93e9b32ed39baceaae58618c"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/PostLiveJobJournalDeviceTest.java",
+      "sha256": "57fb7bad8ab0c7adf6f267d3de55badc29218c68f6dd6b39eb43f7377f9c1f3d",
+      "gitBlobSha1": "cb4dd53b352a967e2cd06793903f3d1f72d80139"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java",
+      "sha256": "52d3a2c992a1ba825f608512e0d02a4a81ca191e84afc0dcc7175a17575053fa",
+      "gitBlobSha1": "f390c1031409ac4816fa9598d7678ad97a58d9d1"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java",
+      "sha256": "a6d9ebd4e9da9b25f99718921eac5898e6420ec9fb9f35067a49aa7c476a2e19",
+      "gitBlobSha1": "5b72e401303eac45b1b048ed74035bf1995e342e"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java",
+      "sha256": "223f9248c0973a12948dd22ade01b508795b18bda59350ef9d7df8b44a3574f5",
+      "gitBlobSha1": "3683a72397e56be48e2a9a7523cc146e1e8ec97f"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java",
+      "sha256": "d984866db5d4cd72308ccf9cae72e1e464bdc4a2bb76d733ced14d092f120196",
+      "gitBlobSha1": "b35d0947f817e4416de381eca57bff4699b8ced4"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java",
+      "sha256": "4d67cd403d338cea36f10e7f1347fdc08c639c6b1db08dd6d58265c77cc4b813",
+      "gitBlobSha1": "7fc41691e5ea10f87473823479617677b7611b55"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/core/MetricWireBudgetTest.java",
+      "sha256": "8efc985863c335414f7cee6cdd4642e5e9a673d60d782b6a7c5e3f840c69fc0b",
+      "gitBlobSha1": "fac07e9418c566da9bef33df373fe10d864af47e"
+    }
+  ],
+  "sourceOverlaySha256": "703a386ea8b22c32128d328fc39eedc6dda0818b7bef0cfc4f6bd0815c38ce22",
+  "artifacts": [
+    {
+      "path": "D:/CNTT/mobile/tmp/sp045-remaining-offline/app.apk",
+      "sha256": "25310d469c950317817bd5ba4130c2899f7a773e7d144931250b1b7fb5295404"
+    },
+    {
+      "path": "D:/CNTT/mobile/tmp/sp045-remaining-offline/normal-test.apk",
+      "sha256": "5c38de22de86979b3ee05e3105fd3595e6fb0010f129e9d0f642e819d06ac745"
+    },
+    {
+      "path": "D:/CNTT/mobile/tmp/sp045-remaining-offline/isolated-test.apk",
+      "sha256": "3ea08d2c2d95dc2f71f47aad589a5050fa6edd7517a85aa2287afbb257d35b9a"
+    }
+  ],
+  "hashBasis": "Working byte SHA256 and canonical committed git blob; sorted changed-path overlay."
+}

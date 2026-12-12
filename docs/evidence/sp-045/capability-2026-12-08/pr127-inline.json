@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4838199827",
+    "pull_request_review_id": 6237096602,
+    "id": 4838199827,
+    "node_id": "PRRC_kwDOVe8iEM8AAAABIGESEw",
+    "diff_hunk": "@@ -0,0 +1,280 @@\n+package com.socialpilot.app.data.local.analytics;\n+\n+import androidx.room.InvalidationTracker;\n+import androidx.room.RoomDatabase;\n+import com.google.gson.*;\n+import com.socialpilot.app.domain.analytics.AnalyticsSource;\n+import com.socialpilot.app.domain.contract.Cancelable;\n+import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;\n+import com.socialpilot.app.domain.contract.analytics.DashboardQuery;\n+import com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope;\n+import com.socialpilot.app.domain.contract.social.SocialError;\n+import com.socialpilot.app.data.repository.metrics.MetricJob;\n+import java.util.*;\n+\n+/** Uses the caller's shared Room database; never opens a file or installs a schema. IO only. */\n+public final class RoomAnalyticsSource implements AnalyticsSource {\n+    public interface Schema { ProjectionQueries analyticsProjections(); }\n+    /** Implement using the same ChannelRepository monitor as save/disconnect/requireReconnect. */\n+    public interface Publication {\n+        boolean run(List<ChannelScope> scopes, Runnable action);\n+    }\n+    /** Executes inside the encompassing Room transaction, including all scopes and local posts. */\n+    public interface Inputs {\n+        Captured read(DashboardQuery query);\n+        default Captured read(DashboardQuery query, String executionId) { return read(query); }\n+    }\n+    /** SP-045 owns all network, collection identities and retry policy; no provider code here. */\n+    public interface Collector { Refresh collect(DashboardQuery query) throws SourceFailure; }\n+    public interface DurableCollector extends Collector {\n+        String prepare(DashboardQuery query);\n+        String prepareMaterialization(DashboardQuery query, String previousId, MetricJob committed);\n+        Refresh collect(DashboardQuery query, String executionId) throws SourceFailure;\n+        @Override default Refresh collect(DashboardQuery query) throws SourceFailure {\n+            return collect(query, prepare(query));\n+        }\n+    }\n+    public record Refresh(Long attemptedAt, boolean offline, List<DashboardError> errors) {\n+        public Refresh { errors = List.copyOf(errors); }\n+    }\n+    public record Captured(List<Definition> definitions, List<Channel> channels,\n+            List<com.socialpilot.app.domain.contract.analytics.DashboardData.PostMetadata> posts,\n+            List<Sample> samples, Long lastSuccessAt, List<String> inputReferences,\n+            Long lastAttemptAt, boolean offline, List<DashboardError> errors) {\n+        public Captured {\n+            definitions = List.copyOf(definitions); channels = List.copyOf(channels);\n+            posts = List.copyOf(posts); samples = List.copyOf(samples);\n+            inputReferences = List.copyOf(inputReferences);\n+            errors = List.copyOf(errors);\n+        }\n+    }\n+    private record Stored(DashboardQuery query, Batch batch, List<String> inputReferences) {}\n+    private final RoomDatabase db;\n+    private final ProjectionQueries queries;\n+    private final EvidenceSource namespace;\n+    private final Inputs inputs;\n+    private final Collector collector;\n+    private final Publication publication;\n+    private final Gson json = new GsonBuilder().registerTypeAdapter(SocialError.class,\n+            (JsonDeserializer<SocialError>) (value, type, context) -> {\n+                JsonObject object = value.getAsJsonObject();\n+                return new SocialError(SocialError.Code.valueOf(object.get(\"code\").getAsString()),\n+                        SocialError.NextAction.valueOf(object.get(\"nextAction\").getAsString()));\n+            }).create();\n+\n+    public RoomAnalyticsSource(RoomDatabase db, EvidenceSource namespace, Inputs inputs,\n+            Collector collector, Publication publication) {\n+        if (!(db instanceof Schema)) throw new IllegalArgumentException(\"Projection schema unavailable\");\n+        if (namespace != EvidenceSource.API_THAT && namespace != EvidenceSource.MO_PHONG)\n+            throw new IllegalArgumentException(\"Projection namespace\");\n+        this.db = db; this.queries = ((Schema) db).analyticsProjections();\n+        this.namespace = namespace; this.inputs = Objects.requireNonNull(inputs);\n+        this.collector = Objects.requireNonNull(collector); this.publication = Objects.requireNonNull(publication);\n+    }\n+\n+    private String key(DashboardQuery query) { return json.toJson(List.of(namespace, query)); }\n+\n+    @Override public void prepareCached(DashboardQuery query) throws SourceFailure {\n+        try {\n+            if (!publication.run(query.scopes(), () -> db.runInTransaction(() -> {\n+                if (queries.latest(key(query)) == null) {\n+                    try { commit(query, UUID.randomUUID().toString(), new Refresh(null, false, List.of())); }\n+                    catch (SourceFailure failure) { throw new IllegalStateException(\"Cannot register cached query\"); }\n+                }\n+            }))) throw new IllegalStateException(\"Retired query registration\");\n+        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }\n+    }\n+\n+    @Override public Batch readCached(DashboardQuery query) throws SourceFailure {\n+        try {\n+            Batch[] result = new Batch[1];\n+            if (!publication.run(query.scopes(), () -> result[0] = db.runInTransaction(\n+                    () -> decode(queries.latest(key(query)), query).batch())))\n+                throw new IllegalStateException(\"Retired projection scope\");\n+            return result[0];\n+        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_READ_FAILED); }\n+    }\n+\n+    @Override public Batch refreshProjection(DashboardQuery query) throws SourceFailure {\n+        if (collector instanceof DurableCollector durable) {\n+            try { return resumeProjection(query, durable.prepare(query)); }\n+            catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }\n+        }\n+        // Query execution ID is independent of every collection/subject execution ID.\n+        String commitId = UUID.randomUUID().toString();\n+        long attemptedAt = System.currentTimeMillis();\n+        Refresh refresh;\n+        try { refresh = collector.collect(query); }\n+        catch (SourceFailure failure) { refresh = new Refresh(attemptedAt, failure.offline, failure.errors); }\n+        return commit(query, commitId, refresh);\n+    }\n+\n+    /** Redelivery uses the UUID and immutable request persisted before any provider IO. */\n+    public Batch resumeProjection(DashboardQuery query, String executionId) throws SourceFailure {\n+        if (!(collector instanceof DurableCollector durable)) throw failure(LocalFailure.CACHE_WRITE_FAILED);\n+        try {\n+            // Completed replay performs no collection and never inserts a newer sequence.\n+            if (db.runInTransaction(() -> queries.byId(executionId)) != null)\n+                return commit(query, executionId, new Refresh(null, false, List.of()));\n+            Refresh refresh;\n+            try { refresh = durable.collect(query, executionId); }\n+            catch (SourceFailure failure) { refresh = new Refresh(System.currentTimeMillis(), failure.offline, failure.errors); }",
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java",
+    "commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+    "original_commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "**[P2] UUID thiếu kế hoạch vẫn có thể thay thế projection mới nhất.** `collect` báo lỗi khi không có plan, nhưng nhánh này chuyển lỗi thành `Refresh` rồi gọi `commit`. `SnapshotProjectionInputs` nhận `plan == null` và đọc theo đường không đóng băng. Probe Room kiểm thấy commit UUID mới xuất hiện và trở thành `readCached` mới nhất. Xác thực plan trước khi chạy và bắt buộc có plan khi materialize UUID durable chưa commit. Test resume UUID thiếu hoặc bản ghi plan đã mất phải giữ nguyên sequence/cache cũ.",
+    "created_at": "2026-12-08T08:55:38Z",
+    "updated_at": "2026-12-08T08:55:39Z",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#discussion_r4838199827",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4838199827"
+      },
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#discussion_r4838199827"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4838199827/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 121,
+    "original_line": 121,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 121,
+    "position": 121,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4838199841",
+    "pull_request_review_id": 6237096602,
+    "id": 4838199841,
+    "node_id": "PRRC_kwDOVe8iEM8AAAABIGESIQ",
+    "diff_hunk": "@@ -0,0 +1,135 @@\n+package com.socialpilot.app.data.local.analytics;\n+\n+import androidx.room.RoomDatabase;\n+import com.google.gson.Gson;\n+import com.socialpilot.app.data.remote.social.FollowerResult.Source;\n+import com.socialpilot.app.data.remote.social.FollowerRequest;\n+import com.socialpilot.app.data.remote.social.SnapshotReading;\n+import com.socialpilot.app.data.remote.social.PostRequest;\n+import com.socialpilot.app.data.local.snapshot.MetricDefinition;\n+import com.socialpilot.app.data.local.AppDatabase;\n+import com.socialpilot.app.data.local.ChannelEntity;\n+import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;\n+import com.socialpilot.app.data.repository.metrics.FrozenMetricCollection;\n+import com.socialpilot.app.data.repository.metrics.MetricJob;\n+import com.socialpilot.app.domain.contract.analytics.DashboardQuery;\n+import java.util.*;\n+\n+/** Persists the immutable request and whole-query UUID before the first collection execution.\n+ * Candidate seam: never opens a database or activates a production collector. */\n+public final class DurableProjectionPlanner {\n+    public interface Schema { ProjectionExecutionQueries analyticsExecutions(); }\n+    public interface Freeze { FrozenMetricCollection.Request create(DashboardQuery query); }\n+    public record Plan(String commitId, FrozenMetricCollection.Request request) {}\n+    private final RoomDatabase db;\n+    private final ProjectionExecutionQueries rows;\n+    private final Source source;\n+    private final Freeze freeze;\n+    private final Gson json = new Gson();\n+\n+    public DurableProjectionPlanner(RoomDatabase db, Source source, Freeze freeze) {\n+        if (!(db instanceof Schema) || !(db instanceof AppDatabase)) throw new IllegalArgumentException(\"Shared execution schema unavailable\");\n+        if (source != Source.API_THAT && source != Source.MO_PHONG) throw new IllegalArgumentException(\"namespace\");\n+        this.db = db; this.rows = ((Schema) db).analyticsExecutions();\n+        this.source = source; this.freeze = Objects.requireNonNull(freeze);\n+    }\n+\n+    private String key(DashboardQuery query) { return json.toJson(List.of(source, query)); }\n+\n+    public Plan prepare(DashboardQuery query) {\n+        return db.runInTransaction(() -> {\n+            FrozenMetricCollection.Request request = freeze.create(query);\n+            if (!query.equals(request.query()) || request.source() != source)\n+                throw new IllegalStateException(\"Changed frozen request\");\n+            return persist(request);\n+        });\n+    }\n+\n+    private Plan persist(FrozenMetricCollection.Request request) {\n+        AppDatabase shared = (AppDatabase) db;\n+        RoomPostOwnership posts = new RoomPostOwnership(shared, source);\n+        for (MetricJob job : request.jobs()) {\n+            var scope = job.scope();\n+            ChannelEntity row = shared.channels().find(scope.channelId());\n+            if (row == null || !row.platform.equals(scope.platform().name())\n+                    || !row.accountType.equals(scope.account().type.name())\n+                    || !row.externalAccountId.equals(scope.externalAccountId())\n+                    || row.connectionRevision != scope.connectionRevision() || !\"CONNECTED\".equals(row.status))\n+                throw new IllegalStateException(\"Retired frozen plan scope\");\n+            for (MetricJob.PostTarget target : job.posts()) {\n+                String local = posts.resolve(scope, target.postId());\n+                if (local == null || !request.query().cohort().cohortPostIds().contains(local))\n+                    throw new IllegalStateException(\"Frozen plan post ownership mismatch\");\n+            }\n+        }\n+        Plan plan = new Plan(UUID.randomUUID().toString(), request);\n+        ProjectionExecution row = new ProjectionExecution();\n+        row.commitId = plan.commitId(); row.queryKey = key(request.query()); row.payload = json.toJson(plan);\n+        rows.insert(row);\n+        return plan;\n+    }\n+\n+    /** After-commit hooks freeze the exact collection that already ran. Metadata-only events\n+     * inherit prior collection identities, so post-window errors/references remain available. */\n+    public String prepareMaterialization(DashboardQuery query, String previousId, MetricJob committed) {\n+        return db.runInTransaction(() -> {\n+            Plan previous = find(query, previousId);\n+            FrozenMetricCollection.Request base = previous == null ? freeze.create(query) : previous.request();\n+            if (!base.query().equals(query) || base.source() != source) throw new IllegalStateException(\"Changed hook query\");\n+            List<MetricJob> jobs = new ArrayList<>();\n+            Map<String, MetricDefinition> definitions = new LinkedHashMap<>();\n+            for (MetricDefinition definition : base.definitions()) definitions.put(definition.definitionId(), definition);\n+            for (MetricJob old : base.jobs()) {\n+                if (committed == null || !old.scope().equals(committed.scope())) { jobs.add(old); continue; }\n+                List<MetricJob.PostTarget> posts = new ArrayList<>();\n+                for (MetricJob.PostTarget post : old.posts()) {\n+                    boolean replaced = false;\n+                    for (MetricJob.PostTarget fresh : committed.posts()) if (json.toJson(post).equals(json.toJson(fresh))) replaced = true;\n+                    if (!replaced) posts.add(post);\n+                }\n+                boolean follower = old.follower() && !committed.follower();\n+                if (follower || !posts.isEmpty()) jobs.add(new MetricJob(old.collectionId(), old.collectionStartedAt(),\n+                        old.scope(), old.apiVersion(), follower, posts));\n+            }\n+            if (committed != null) {\n+                jobs.add(committed);",
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java",
+    "commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+    "original_commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "**[P2] Thêm toàn bộ job vào từng query làm hook hỏng khi cohort khác nhau.** Cùng kênh A, query follower có cohort rỗng. Một job nền chứa follower và một PublishedPost có ownership đúng nhưng ngoài cohort. Probe tái hiện `Frozen plan post ownership mismatch`, nên follower mới cũng không được materialize. Lọc các post theo local ID thuộc cohort trước khi tạo job cho query đó, giữ collection ID/attempt refs và xử lý độc lập các query phù hợp.",
+    "created_at": "2026-12-08T08:55:38Z",
+    "updated_at": "2026-12-08T08:55:39Z",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#discussion_r4838199841",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4838199841"
+      },
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#discussion_r4838199841"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4838199841/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 95,
+    "original_line": 95,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 95,
+    "position": 95,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

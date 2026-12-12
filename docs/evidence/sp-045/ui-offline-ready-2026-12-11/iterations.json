@@ -1,0 +1,10 @@
+{
+  "firstSource": "af550813cb3cebb3ccbab6ccae84e21d2748353f",
+  "api23Initial": "3x10/10 PASS, historical pre-production-fix test source only",
+  "api36LocaleSetup": "9/10; English state not ready because locale set before Activity creation",
+  "afterTestSetupFix": "7/10; Main language cleanup API calls failed to take effect, Channel VI/EN fixture passed",
+  "deterministicProductionReproduction": "frameworkLanguageChangeSurvivesOldRadioStateRestoration 0/1 API36 before production XML change",
+  "final": "3x11/11 each API on source0e672b9",
+  "failuresNotCountedAsPass": true,
+  "rawSyntheticFailureHierarchy": "Kept outside repo; filtered red evidence only"
+}

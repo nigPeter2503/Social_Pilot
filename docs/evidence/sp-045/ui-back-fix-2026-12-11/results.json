@@ -1,0 +1,37 @@
+{
+  "ticket": "SP-045",
+  "date": "2026-12-11",
+  "sourceCommit": "73901b48a1a533fef9cc3531d3aee9454cd46b4b",
+  "productionAndSchemaDiffFromLive3117e35": "NONE",
+  "testDiffFromPublication1a517dc": "3 added lines in MyChannelsNavigationTest; closeSoftKeyboard import/call + comment",
+  "status": "TARGET_BACK_NAVIGATION_TEST_FIXED",
+  "build": "PASS assembleDebug/testDebugUnitTest/lintDebug/assembleDebugAndroidTest JDK21 offline; JVM/lint cache for unchanged sources",
+  "jvm": "774/774 in53 suites; unchanged cached results",
+  "lint": "0 errors/74 warnings",
+  "api23": {
+    "navigation": 5,
+    "language": 1,
+    "execution": "SEPARATE_PROCESSES_PASS; combined shortcut test failure retained as limitation"
+  },
+  "api36": {
+    "combinedNavigationAndLanguage": 6,
+    "status": "PASS"
+  },
+  "newMetaGet": 0,
+  "remainingMetaBudget": 0,
+  "cloneLive": "NOT_BOOTED_OR_MODIFIED_THIS_TURN",
+  "originalApp": "NOT_BOOTED_OR_MODIFIED",
+  "qa": "SP045_Review23/36; package sp045review; dead proxy18898; stopped after tests",
+  "testApkSha256": "257a89866ef3b38e27e87b618bd2313bd6f6b57adf19c8c1b58435598f3132e3",
+  "remaining": [
+    "Channel/OAuth consumer human review",
+    "2 human approvals on final head",
+    "integrated acceptance after main v7; no automatic merge/Done",
+    "real-provider POST permission/failure/missed schedule evidence (new exact budget required for new GET)",
+    "independent media classification remains UNVERIFIED_CALLER_INPUT; separate GET budget if required",
+    "follower evidence historical source076a16f only; fresh follower requires separate budget if required",
+    "full UI coverage and API23 combined navigation/language interaction not established",
+    "SP046 production7to8 combined consumer waits main v7; outside SP045 action scope"
+  ],
+  "ticketComplete": false
+}

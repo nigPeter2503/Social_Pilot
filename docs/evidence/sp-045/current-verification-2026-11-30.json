@@ -1,0 +1,76 @@
+{
+  "ticket": "SP-045",
+  "assessmentDate": "2026-11-30",
+  "timezone": "Asia/Saigon",
+  "codeRevision": "23cf3c68bc86d5c3bf6520c9d17d47680faabb73",
+  "baseRevision": "81b46d03dd60f341b9440984cac7f969d0866096",
+  "branch": "feat/sp-045-production-snapshots",
+  "source": "MO_PHONG/FAKE",
+  "appDatabaseVersion": 4,
+  "schemaRegistered": false,
+  "productionRoom": "NOT_REGISTERED",
+  "productionLive": "NOT_RUN",
+  "api23And36": "NOT_RUN",
+  "jvm": {
+    "skipped": 0,
+    "tests": 428,
+    "suites": 35,
+    "failures": 0,
+    "errors": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 8
+  },
+  "androidGates": "PASS",
+  "candidateRoom": {
+    "productionMigration": false,
+    "passed": 14,
+    "additiveDdl": "PASS",
+    "rootsChecked": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tests": 14,
+    "api": 37,
+    "offlineProcessDeath": "PASS",
+    "reopen": "PASS"
+  },
+  "binding": {
+    "passed": 4,
+    "tests": 4,
+    "providerLiveCalls": 0,
+    "transport": "FAKE"
+  },
+  "worker": {
+    "assumptionSkippedWithoutPhase": 1,
+    "regularPassed": 5,
+    "twoPhase": "4/4 invocation PASS (MO_PHONG fixture)",
+    "finalRaw": "23 PASS / 1 assumption skip / 0 FAIL; order-independent harness"
+  },
+  "fullDeviceSuite": {
+    "baselineTests": 84,
+    "passed": 96,
+    "sameFailingMethods": true,
+    "failures": 4,
+    "baselineSkipped": 3,
+    "assumptionSkipped": 3,
+    "tests": 103,
+    "baselinePassed": 77,
+    "sampleRepositoryIsolated": "3/3 PASS",
+    "baselineFailures": 4
+  },
+  "validators": {
+    "instagramApiFixtures": "PASS",
+    "draft": "PASS",
+    "facebook": "55/55 PASS",
+    "instagram": "PASS",
+    "analytics": "75/75 PASS"
+  },
+  "evidence": "sp-045-production-continuation-2026-11-30.md",
+  "previousEvidence": "evidence/sp-045/current-verification-2026-11-23.json",
+  "realHours": "—",
+  "testRevision": "36dfa5e7e655cee6fc9e44c34160f635c0f32452"
+}

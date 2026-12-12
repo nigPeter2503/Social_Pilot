@@ -1,0 +1,4 @@
+onError: commandError=true message=INSTRUMENTATION_FAILED: com.socialpilot.app.test/com.socialpilot.app.core.MetricLiveRunner
+INSTRUMENTATION_STATUS: Error=Unable to find instrumentation info for: ComponentInfo{com.socialpilot.app.test/com.socialpilot.app.core.MetricLiveRunner}
+INSTRUMENTATION_STATUS: id=ActivityManagerService
+INSTRUMENTATION_STATUS_CODE: -1

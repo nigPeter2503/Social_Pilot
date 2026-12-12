@@ -1,0 +1,464 @@
+[
+  {
+    "id": 6021002406,
+    "node_id": "PRR_kwDOVe8iEM8AAAABZuE0pg",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "@bob35306 nhờ Nghị giữ đường retry cho lỗi provider tạm thời khi đang đọc chuỗi trang comment.\n\n**[P2] HTTP 503 ở trang sau chốt Worker thành thất bại, bỏ qua lịch thử lại từ provider.** Probe JVM dùng MockWebServer trả trang đầu có cursor, rồi 503 kèm `Retry-After: 120` ở trang hai. Coordinator trả `FAILED` ngay thay vì `WAIT`. Mapper hiện để `SocialError=null` và bỏ header, nên `CommentSyncWorker` dùng nhánh failure, còn checkpoint cần lần enqueue khác mới được đọc tiếp. [CommentResponseMapper.java](https://github.com/nigPeter2503/Social_Pilot/blob/00108ab246c91ab41aff36dd5e320a2ce2f51eb2/android/app/src/main/java/com/socialpilot/app/data/remote/social/CommentResponseMapper.java#L34-L46) · [CommentSyncWorker.java](https://github.com/nigPeter2503/Social_Pilot/blob/00108ab246c91ab41aff36dd5e320a2ce2f51eb2/android/app/src/main/java/com/socialpilot/app/core/CommentSyncWorker.java#L71-L81) · [RFC 9110 §15.6.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4)\n\n**Cách sửa.** Chuẩn hóa 503 thành lỗi tạm thời cho GET, truyền `Retry-After` và dùng backoff có giới hạn từ checkpoint hiện hành. Thêm ca Worker với chuỗi trang đầu → 503 → 200. Kiểm tra giờ chờ, cursor dùng lại, dedup và `lastCompleteSyncAt` chỉ đổi sau trang cuối.\n\nTrên `00108ab`, assemble, 239 JVM test, lint 0 lỗi, 5/5 WorkManager tests API 37 và 128 ca fixture LinkedIn đạt. Probe dùng HTTP mô phỏng, các lượt thiết bị dùng store mô phỏng.",
+    "state": "CHANGES_REQUESTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6021002406",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6021002406"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-23T11:37:44Z",
+    "commit_id": "00108ab246c91ab41aff36dd5e320a2ce2f51eb2"
+  },
+  {
+    "id": 6025558122,
+    "node_id": "PRR_kwDOVe8iEM8AAAABZya4ag",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Tôi đã đối chiếu head `758c69b00a1b8e93d21db1c92397aee2e62f2ef5` với finding P2 của Đạt. So với head `00108ab` bị review, `CommentResponseMapper.java` và `CommentSyncWorker.java` chưa đổi; các commit mới ghép `main`, thêm fixture SP-066 và hồ sơ gate production. Vì vậy đường trang đầu → HTTP 503 kèm `Retry-After` ở trang sau → retry từ checkpoint vẫn chưa được sửa/kiểm trong mã hiện tại. CI xanh xác nhận các ca đang có, chưa thay ca hồi quy được yêu cầu.\n\nTôi chưa approve #87 trên head này. Nhờ Nghị đưa mapping lỗi 503 tạm thời, thời hạn retry/backoff và ca 200 sau retry vào branch; khi có SHA mới tôi sẽ review lại. Handoff offline/cache cho SP-051 tôi đã đọc, nhưng tích hợp Room/Channel production vẫn là gate riêng.\n",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6025558122",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6025558122"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-23T16:44:40Z",
+    "commit_id": "758c69b00a1b8e93d21db1c92397aee2e62f2ef5"
+  },
+  {
+    "id": 6036077882,
+    "node_id": "PRR_kwDOVe8iEM8AAAABZ8c9Og",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "@bob35306 mình đã review lại `bc34d96`. Ca `503 + Retry-After: 120` với body đến ngay qua trên suite của PR. Hai ca MockWebServer bổ sung vẫn tái hiện lỗi ở đường đọc trang sau.\n\n1. **[P2] `503 + Retry-After: 0` bỏ qua backoff của coordinator.** Xếp trang đầu có cursor, trang hai trả 503 với header bằng 0, rồi xếp sẵn 200. Server nhận **3 request** ngay trong lần pull đầu, thay vì **2 request** rồi `WAIT` theo backoff. OkHttp tự gửi lại trước khi mapper thấy 503, dù `retryOnConnectionFailure(false)`. Nhờ chặn riêng lần follow-up 503 với header 0 ở tầng HTTP và để coordinator quyết định lượt kế tiếp. Có thể loại header 0 trong network interceptor vì backoff nội bộ đã lớn hơn 0, đồng thời giữ các giá trị dương và ngày HTTP. [CommentAdapter.java](https://github.com/nigPeter2503/Social_Pilot/blob/bc34d968ea8a18b483ec49003dc02ee0d1fc3a04/android/app/src/main/java/com/socialpilot/app/data/remote/social/CommentAdapter.java#L103-L109)\n2. **[P2] Body 503 đến chậm làm mất hạn chờ đã nhận từ header.** Với read timeout 250 ms và body trễ 750 ms, server trả header `Retry-After: 120` ngay. Coordinator trả `WAIT` đến mốc **40.000 ms**, trong khi phải chờ đến **130.000 ms** theo clock fixture 10.000 ms. Adapter đọc body trước và rơi vào catch `IOException`, làm mất deadline. Nhờ phân loại 503 và lấy `Retry-After` từ header trước khi đọc body, giữ các đường phân loại cần JSON cho trạng thái khác. Kiểm tra trước deadline có 0 lượt gọi thêm và retry dùng đúng cursor. [CommentAdapter.java](https://github.com/nigPeter2503/Social_Pilot/blob/bc34d968ea8a18b483ec49003dc02ee0d1fc3a04/android/app/src/main/java/com/socialpilot/app/data/remote/social/CommentAdapter.java#L155-L165)\n\nTrên đúng head này, Android build, 245/245 unit test có sẵn, lint 0 lỗi, 5/5 ca WorkManager API 37 và 128/128 kiểm tra fixture LinkedIn đều qua. Hai ca bổ sung ở trên đều fail với phản hồi mô phỏng.",
+    "state": "CHANGES_REQUESTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6036077882",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6036077882"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-24T08:41:54Z",
+    "commit_id": "bc34d968ea8a18b483ec49003dc02ee0d1fc3a04"
+  },
+  {
+    "id": 6054163331,
+    "node_id": "PRR_kwDOVe8iEM8AAAABaNszgw",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Tôi đã review lại head ca77f62. Adapter giữ deadline từ header 503 trước khi đọc body, chặn OkHttp tự retry với Retry-After: 0, và coordinator giữ cursor/row đã commit để chờ rồi tiếp tục. Tôi chạy CommentSyncTest trên head này: BUILD SUCCESSFUL. Tôi approve phần code và fixture hiện có; kiểm chứng Room/Channel production và API thật vẫn là bước riêng trước khi đóng SP-041.",
+    "state": "DISMISSED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6054163331",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6054163331"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-25T08:31:07Z",
+    "commit_id": "ca77f6265f87d9cfc56242106072e7efc91b3cc7"
+  },
+  {
+    "id": 6085771149,
+    "node_id": "PRR_kwDOVe8iEM8AAAABar1_jQ",
+    "user": {
+      "login": "nigPeter2503",
+      "id": 188990733,
+      "node_id": "U_kgDOC0PFDQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/188990733?u=7af1bf62f98ae3f8e0517a207e3f19ee7abd14c1&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nigPeter2503",
+      "html_url": "https://github.com/nigPeter2503",
+      "followers_url": "https://api.github.com/users/nigPeter2503/followers",
+      "following_url": "https://api.github.com/users/nigPeter2503/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nigPeter2503/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nigPeter2503/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nigPeter2503/subscriptions",
+      "organizations_url": "https://api.github.com/users/nigPeter2503/orgs",
+      "repos_url": "https://api.github.com/users/nigPeter2503/repos",
+      "events_url": "https://api.github.com/users/nigPeter2503/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nigPeter2503/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Nghị ơi, mình xác nhận Meta Dashboard đã bật pages_read_engagement, pages_read_user_content và instagram_manage_comments, đều ở trạng thái Sẵn sàng thử nghiệm.\n\nSP-041 còn chờ migration Room production và một lượt đọc /comments bằng token của kênh đang kết nối trong SocialPilot trên cả Facebook lẫn Instagram. Nếu token hiện tại thiếu scope, báo mình để xử lý luồng OAuth.\nNghị là owner của SP-041 và chịu trách nhiệm nghiệm thu luồng đọc bình luận trên app. Phần còn chờ chia như sau:\n- Đạt phối hợp với Thiện chốt thứ tự và phiên bản migration Room. Sau đó Nghị viết migration cho PublishedPost và comment.\n- Nghị chạy thử /comments trên Facebook và Instagram bằng kết nối SocialPilot hiện tại, rồi ghi bằng chứng theo revision.\n- Minh xử lý OAuth nếu lượt thử xác nhận token thiếu quyền, và phụ trách hook ngắt kênh của SP-024.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6085771149",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6085771149"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-27T09:05:07Z",
+    "commit_id": "e0380e1ec6ee2961ad9887baad15235fb054d8c5"
+  },
+  {
+    "id": 6104567487,
+    "node_id": "PRR_kwDOVe8iEM8AAAABa9xOvw",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "@bob35306 mình đã kiểm lại `e0380e1` trên AVD API 37. 469 JVM test và 8 ca Room candidate/Worker chạy qua `CommentDeviceRunner` đều đạt. Ca `offlineRestartAndPull` được skip vì cần chạy hai pha riêng. Các hồi quy 503 có header 0 và body chậm đạt. `git diff --check` đạt.\n\nMình tái hiện một điểm chưa khớp giữa contract cleanup của SP-041 và cách SP-024 lưu trạng thái ngắt kênh. Phần dưới đây là lỗi khi nối hai module. Hook Room production còn đang chờ slot và nối trong SP-024.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6104567487",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6104567487"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-29T20:05:48Z",
+    "commit_id": "e0380e1ec6ee2961ad9887baad15235fb054d8c5"
+  },
+  {
+    "id": 6115108323,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbH0l4w",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "@bob35306 mình đã đọc lại `236cc71`. Guard `CommentCache.requireRetired` giờ nhận `DISCONNECTED r`, từ chối kênh còn kết nối tại r và cho dọn đúng r khi current đã lên r+1. Các ca JVM/Room candidate được bổ sung cho cả ba trạng thái và retry cleanup. Finding P2 cũ đã được xử lý trong phạm vi candidate.\n\n#82 đã đưa Room v4 vào `main` `81b46d0`. Kiểm `git merge-tree` cho thấy #87 hiện xung đột ở `android/app/build.gradle`. Khi đồng bộ, cần giữ cả assets schema và BOM debug từ `main`, cùng source set fixture và Room annotation processor của #87. `CommentCandidateDatabase` kế thừa `AppDatabase` v4 nên fixture cũng cần các entity Brief/Editor mà hai DAO mới dùng. Nhờ chạy lại build APK test và các ca Room/Worker sau đồng bộ. Migration production SP-041 vẫn chờ xác nhận #113.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6115108323",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6115108323"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-11-30T15:33:10Z",
+    "commit_id": "236cc71e2b5425d2d38353cab21b2541b9e00faf"
+  },
+  {
+    "id": 6125433226,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbRqxig",
+    "user": {
+      "login": "nigPeter2503",
+      "id": 188990733,
+      "node_id": "U_kgDOC0PFDQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/188990733?u=7af1bf62f98ae3f8e0517a207e3f19ee7abd14c1&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nigPeter2503",
+      "html_url": "https://github.com/nigPeter2503",
+      "followers_url": "https://api.github.com/users/nigPeter2503/followers",
+      "following_url": "https://api.github.com/users/nigPeter2503/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nigPeter2503/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nigPeter2503/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nigPeter2503/subscriptions",
+      "organizations_url": "https://api.github.com/users/nigPeter2503/orgs",
+      "repos_url": "https://api.github.com/users/nigPeter2503/repos",
+      "events_url": "https://api.github.com/users/nigPeter2503/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nigPeter2503/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "[P2] Worker có thể hết lượt retry khi vẫn đang chờ Meta. Coordinator lưu đúng retryAt và trả WAIT nếu chưa đến hạn. Worker chỉ ghi retryAt vào dữ liệu kết quả, còn lịch chạy lại dùng backoff 30, 60, 120 giây và giới hạn 4 lần chạy. Với Retry-After: 600, Worker có thể trả EXHAUSTED ngay ở khoảng giây 210 mà chưa gửi lại request nào. Checkpoint vẫn còn, nhưng lần đồng bộ nền đó sẽ dừng. Đây là kết luận từ mã tại 6174201, mình chưa tái hiện trên emulator. [CommentSyncWorker](https://github.com/nigPeter2503/Social_Pilot/blob/61742018c906ba273d1d601fd5e7d1e2430be0fb/android/app/src/main/java/com/socialpilot/app/core/CommentSyncWorker.java#L58-L75) · [Backoff của WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work#retry_backoff)\n\nNên thêm ca hồi quy ở tầng Worker với Retry-After dài hơn chuỗi backoff. Ca đạt khi không gửi HTTP trước hạn và sau hạn tự tải tiếp từ đúng cursor. Ca MockWebServer hiện tại đã kiểm việc giữ deadline và cursor ở coordinator, chưa kiểm lịch chạy của Worker. [Hồ sơ bản sửa 429](https://github.com/nigPeter2503/Social_Pilot/blob/6174201/docs/sp-041-429-slow-body-verification-2026-12-01.md)",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6125433226",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6125433226"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-12-01T05:02:01Z",
+    "commit_id": "61742018c906ba273d1d601fd5e7d1e2430be0fb"
+  },
+  {
+    "id": 6129202122,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbVQzyg",
+    "user": {
+      "login": "nigPeter2503",
+      "id": 188990733,
+      "node_id": "U_kgDOC0PFDQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/188990733?u=7af1bf62f98ae3f8e0517a207e3f19ee7abd14c1&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nigPeter2503",
+      "html_url": "https://github.com/nigPeter2503",
+      "followers_url": "https://api.github.com/users/nigPeter2503/followers",
+      "following_url": "https://api.github.com/users/nigPeter2503/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nigPeter2503/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nigPeter2503/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nigPeter2503/subscriptions",
+      "organizations_url": "https://api.github.com/users/nigPeter2503/orgs",
+      "repos_url": "https://api.github.com/users/nigPeter2503/repos",
+      "events_url": "https://api.github.com/users/nigPeter2503/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nigPeter2503/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Nghị ơi, mình đã xem bản mới. Ca hồi quy đã xử lý điểm mình nêu về Retry-After, và CI đã xanh. Mình muốn xác nhận thêm một điểm bàn giao: trong ca live, instrumentation xác minh rồi lưu READ_COMMENTS trước khi import bài. Với kênh mới hoặc sau reconnect, bước này sẽ do luồng nào phụ trách? Nếu đã có PR hoặc ticket theo dõi, bạn gửi mình link để mình đối chiếu trước khi chốt review nhé.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6129202122",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6129202122"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-12-01T10:15:30Z",
+    "commit_id": "00d11649d9ae06534960de98f838a8f3f20f2b99"
+  },
+  {
+    "id": 6129364653,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbVaurQ",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6129364653",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6129364653"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-12-01T10:25:30Z",
+    "commit_id": "00d11649d9ae06534960de98f838a8f3f20f2b99"
+  },
+  {
+    "id": 6129368167,
+    "node_id": "PRR_kwDOVe8iEM8AAAABbVa8Zw",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6129368167",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#pullrequestreview-6129368167"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+      }
+    },
+    "submitted_at": "2026-12-01T10:25:43Z",
+    "commit_id": "00d11649d9ae06534960de98f838a8f3f20f2b99"
+  }
+]

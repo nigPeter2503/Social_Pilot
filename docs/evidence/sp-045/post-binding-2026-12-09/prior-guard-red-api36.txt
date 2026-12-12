@@ -1,0 +1,50 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest:
+INSTRUMENTATION_STATUS: test=explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<REJECTED> but was:<SUCCESS>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.rejected(PublishedPostMetricBindingDeviceTest.java:117)
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability(PublishedPostMetricBindingDeviceTest.java:223)
+
+INSTRUMENTATION_STATUS: stream=
+Error in explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+java.lang.AssertionError: expected:<REJECTED> but was:<SUCCESS>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.rejected(PublishedPostMetricBindingDeviceTest.java:117)
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability(PublishedPostMetricBindingDeviceTest.java:223)
+
+INSTRUMENTATION_STATUS: test=explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.75
+There was 1 failure:
+1) explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+java.lang.AssertionError: expected:<REJECTED> but was:<SUCCESS>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.rejected(PublishedPostMetricBindingDeviceTest.java:117)
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability(PublishedPostMetricBindingDeviceTest.java:223)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
