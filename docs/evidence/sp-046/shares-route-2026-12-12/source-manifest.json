@@ -1,0 +1,43 @@
+{
+  "ticket": "SP-046",
+  "captureParentHead": "754f9695441e66622d056ace13578d8ce92ad45f",
+  "sourceIdentification": "PARENT_PLUS_EXACT_LF_NORMALIZED_FILE_SHA256_OVERLAY",
+  "productionSourceUnchanged": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "lastLiveHarnessSource": "33beea61d74c4eb4b88d95c994da302466ae671c",
+  "pinnedV7Base": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "lastObservedCloneProductionSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "lastObservedCloneProductionApkSha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+  "compiledTestArtifact": {
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "testApkSha256": "638804f7325b142d99cc97acff6789fe051855a120f4f969f886158e030d3cf5",
+    "installed": false
+  },
+  "files": [
+    {
+      "path": "android/app/src/metricTest/java/com/socialpilot/app/core/Sp046SharesObjectPlan.java",
+      "sha256Lf": "beca65358ac119a2438c392475b9f830a31dc8057a90063b3989381a43b45d2c"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/Sp046SharesObjectLiveTest.java",
+      "sha256Lf": "617e43dfcd78d75fc7339c993bb89f735def03aebf3cf12e4690225e3f554dd1"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/core/Sp046SharesObjectPlanTest.java",
+      "sha256Lf": "311b653b89c35e05abc5d1085feff66df1a77f306080d931b06a888930846865"
+    },
+    {
+      "path": "scripts/sp046-shares-object-protocol.cjs",
+      "sha256Lf": "d3364429859b3b1b7fb3b5175b554f94c8ded940c0a9102e1852e6be1b608f35"
+    },
+    {
+      "path": "scripts/sp046-shares-object-protocol.test.cjs",
+      "sha256Lf": "7b548555b6cb710b7c8368e6ac16569d7a5736725d6546ce1d6b2377f31809ac"
+    },
+    {
+      "path": "docs/contracts/sp046-shares-object-proposal.json",
+      "sha256Lf": "e4cc98b9797d556b8e0a206d46547ad9a9e9870f6c4ba392ca3a3ded2f3473cd"
+    }
+  ],
+  "notRuntimePreflight": true,
+  "notLiveProviderReproduction": true
+}

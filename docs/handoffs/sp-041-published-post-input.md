@@ -1,5 +1,12 @@
 # SP-041 · Mở inbox, lọc cache và chọn comment để reply
 
+**Đối chiếu SP-046 ngày 01/12/2026:** SP-041/#87 đã merge `8af857a`; main đã fetch
+`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5` có AppDatabase production v5 và
+PublishedPost/comment DAO/binding. Các mô tả candidate/chưa merge/v4 bên dưới giữ làm
+lịch sử tại SHA tương ứng. SP-046 dùng local lookup trên database chung, không hardcode
+UUID của [mapping live 01/12](sp-041-production-posts-2026-12-01.json). Revalidate root r+1
+không cấp quyền dùng snapshot r; READ_COMMENTS không cấp quyền metric. [Integration hiện hành](../sp-046-production-integration-2026-12-01.md).
+
 ## Worker chờ rate limit dài · 01/12/2026
 
 Sau nhận xét P2 của Minh, giới hạn background retry dùng bốn lỗi fetch liên tiếp đã lưu trong `CommentAttempt`, không dùng số lần WorkManager đánh thức. WAIT/OFFLINE không tiêu ngân sách lỗi; coordinator vẫn chặn HTTP trước `retryAt` và resume đúng cursor ở lượt hẹn sau hạn. Trang commit thành công reset bộ đếm; foreground refresh có thể phục hồi sau hạn. Work Data, schema và API cache giữ nguyên. [Tái hiện và kiểm chứng Worker](../sp-041-worker-retry-verification-2026-12-01.md).

@@ -1,0 +1,15 @@
+✔ historical real follower reconciliation is distinct from new GET authority (3.3844ms)
+✔ four exact URLs have a bounded ten-phase budget; self approval is rejected (1.0616ms)
+✔ URL expansion, filter change, follower and retry are rejected (2.8397ms)
+✔ verify never becomes a measurement and cannot be reordered (0.8187ms)
+✔ permission refusal or omitted verify terminates the run, without promoting AVAILABLE (1.0511ms)
+✔ a full raw ledger still proves neither alignment nor numeric E/ER (0.3169ms)
+✔ replay, duplicate wire calls, early T2 and secret-bearing ledger fields fail closed (3.7586ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.9763

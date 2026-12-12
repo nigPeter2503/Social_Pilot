@@ -1,0 +1,30 @@
+✔ historical real follower reconciliation is distinct from new GET authority (7.9013ms)
+✔ four exact URLs have a bounded ten-phase budget; self approval is rejected (1.235ms)
+✔ URL expansion, filter change, follower and retry are rejected (3.4532ms)
+✔ verify never becomes a measurement and cannot be reordered (0.7809ms)
+✔ permission refusal or omitted verify terminates the run, without promoting AVAILABLE (1.4455ms)
+✔ a full raw ledger still proves neither alignment nor numeric E/ER (0.39ms)
+✔ replay, duplicate wire calls, early T2 and secret-bearing ledger fields fail closed (4.4256ms)
+✔ L1 receipt permits exactly one new URL without resetting five previous calls (4.3008ms)
+✔ alternate target or expanded URL/phase is rejected (2.4052ms)
+✔ host ledger cannot repeat L1 or arm any verify/collection after resolution (0.2982ms)
+✔ stale arm and malformed/duplicate/prior phase ledger fail closed (7.3107ms)
+✔ user link and positive UI observation are inputs, never provider proof or approval (1.0766ms)
+✔ one exact published_posts URL, no new post URL guessed and no old slots transferred (0.1514ms)
+✔ pfbid mapping needs provider permalink plus exact owner, not numeric string arithmetic (12.4744ms)
+✔ missing/null shares or provider errors stop rather than assign zero or retry (0.5785ms)
+✔ no fallback for empty, multiple or wrong post/alias; cursors and counts are not exported (1.0614ms)
+✔ future nine GETs have three URLs only after numeric target is resolved, no old VS3 (1.033ms)
+✔ new receipt keeps four prior calls immutable and permits only the seven exact phases (2.4231ms)
+✔ new approval cannot reset or enlarge old/new budgets or target (1.8102ms)
+✔ URL changes, parameter expansion and reordering are rejected (0.5904ms)
+✔ host cannot arm a collection after failed or missing VS2 result (0.3316ms)
+✔ stale nonce window, excess budget, duplicate and out-of-order phases fail closed (0.3182ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.5242

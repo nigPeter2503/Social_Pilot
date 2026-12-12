@@ -1,0 +1,92 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "status": "PASS_OFFLINE_CANDIDATE_POLICY_AND_EXACT_SIX_GET_PROPOSAL_NOT_PRODUCTION_ACCEPTANCE",
+  "newMetaGet": 0,
+  "budget": {
+    "currentApproved": 23,
+    "currentUsed": 17,
+    "oldSixDifferentTargetFrozen": true,
+    "newRequested": 6,
+    "newApproved": 0,
+    "newUsed": 0,
+    "ceilingIfApproved": 29,
+    "maximumUsedIfAllSixPass": 23
+  },
+  "sourceManifest": "docs/evidence/sp-046/numeric-proposal-2026-12-12/source-manifest.json",
+  "report": "docs/sp-046-numeric-options-2026-12-12.md",
+  "proposal": "docs/contracts/sp046-observed-follower-six-get-proposal.json",
+  "prototype": {
+    "testOnly": true,
+    "productionEnabled": false,
+    "engagementDefinition": "OBSERVED_R_PLUS_TOPLEVEL_C_PLUS_S_WITHIN30S_CLIENT_WINDOW",
+    "rateDefinition": "OBSERVED_ENGAGEMENT_PER_CURRENT_PAGE_FOLLOWER_PERCENT",
+    "legacyAlignedEngagementOrImpressionRateReplaced": false,
+    "providerAtomicSnapshotClaim": false,
+    "timeSemantics": "LOCAL_OBSERVATION_ENVELOPE_NOT_PROVIDER_TIME_OR_ERROR_BOUND",
+    "policyAccepted": false
+  },
+  "realReplay": {
+    "proposedObservedEngagementT1": 1,
+    "proposedObservedEngagementT2": 1,
+    "proposedNetObservedChange": 0,
+    "realCurrentFollowerInSameWindow": false,
+    "realRate": null,
+    "rateReason": "MISSING_COMPONENT",
+    "oldRawTimesRewritten": false,
+    "acceptedNumericRealEer": false
+  },
+  "syntheticRateFixture": {
+    "source": "MO_PHONG",
+    "components": [
+      2,
+      3,
+      5
+    ],
+    "followers": 20,
+    "expectedPercent": 50,
+    "actualPercent": 50,
+    "noProviderEvidenceClaim": true
+  },
+  "tests": {
+    "jvm": {
+      "tests": 850,
+      "suites": 64,
+      "failures": 0,
+      "errors": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 71
+    },
+    "node": {
+      "tests": 44,
+      "pass": 44,
+      "fail": 0
+    },
+    "newJvmCases": 10,
+    "newNodeCases": 5,
+    "androidTestCompiled": true,
+    "newDeviceRun": false,
+    "newV7BuildOrCloneInstall": false,
+    "historicalCompletionQa": "API23_36_18_EXECUTIONS_EACH_AT7DECCCB_NOT_RERUN_HERE"
+  },
+  "runtimeHarness": {
+    "ready": false,
+    "prepared": "POLICY_PARSER_AND_OFFLINE_HOST_PROTOCOL",
+    "remaining": "VERSIONED_CONTRACT_ACK_THEN_POLICY_BOUND_OPTIN_COLLECTOR_ROOM_READBACK_IMPLEMENTATION_BUILD_PIN_AND_REVIEW_BEFORE_ANY_ARM"
+  },
+  "decisionNeeds": [
+    "Dat/Thien review bounded observation semantics, follower denominator label and DTO/version",
+    "User separate six-new-HTTP-GET approval",
+    "No automatic inference of legacy exact E/ER completion"
+  ],
+  "noExtraOAuthScopeRequested": true,
+  "insightsReadPermissionPresentInSavedFacebookGrant": false,
+  "newImpressionOrViewsGetProposed": false,
+  "ticketComplete": false,
+  "prDraft": true,
+  "commentRequestedByUser": true,
+  "commentSentBeforePublication": false
+}

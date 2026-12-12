@@ -1,0 +1,397 @@
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java
+index 147e290..5c3a824 100644
+--- a/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java
+@@ -32,0 +33,2 @@ public class ProjectionPreparationDeviceTest {
++    private SnapshotProjectionInputs inputs;
++    private Sp045ProjectionCollector durableCollector;
+@@ -35,0 +38 @@ public class ProjectionPreparationDeviceTest {
++    private boolean providerFailure;
+@@ -66 +69 @@ public class ProjectionPreparationDeviceTest {
+-                calls++; callback.complete(result(request, value, now)); return () -> {};
++                calls++; callback.complete(providerFailure ? ProjectionFollowerFixture.networkFailure(request, now) : result(request, value, now)); return () -> {};
+@@ -74 +77 @@ public class ProjectionPreparationDeviceTest {
+-        SnapshotProjectionInputs inputs = new SnapshotProjectionInputs(db, snapshots,
++        inputs = new SnapshotProjectionInputs(db, snapshots,
+@@ -76,0 +80 @@ public class ProjectionPreparationDeviceTest {
++        durableCollector = new Sp045ProjectionCollector(new FrozenMetricCollection(coordinator), planner);
+@@ -78 +82 @@ public class ProjectionPreparationDeviceTest {
+-                new Sp045ProjectionCollector(new FrozenMetricCollection(coordinator), planner),
++                durableCollector,
+@@ -159,0 +164,210 @@ public class ProjectionPreparationDeviceTest {
++    @Test public void missingAndDeletedDurablePlanCannotReplaceLatestProjection() throws Exception {
++        String good = source.refreshProjection(query()).attempt().attemptId();
++        String payload = db.analyticsProjections().byId(good).payload;
++        long sequence = db.analyticsProjections().byId(good).sequence;
++        for (int mode = 0; mode < 3; mode++) {
++            String missing = mode == 0 ? UUID.randomUUID().toString() : planner.prepare(query()).commitId();
++            if (mode == 1) db.analyticsExecutions().delete(missing);
++            if (mode == 2) db.getOpenHelper().getWritableDatabase().execSQL(
++                    "UPDATE analytics_projection_executions SET payload='{}' WHERE commitId=?", new Object[] {missing});
++            int before = calls;
++            assertThrows(SourceFailure.class, () -> source.resumeProjection(query(), missing));
++            assertNull(db.analyticsProjections().byId(missing)); assertEquals(before, calls);
++            assertEquals(good, source.readCached(query()).attempt().attemptId());
++            assertEquals(sequence, db.analyticsProjections().byId(good).sequence);
++            assertEquals(payload, db.analyticsProjections().byId(good).payload);
++        }
++    }
++
++    @Test public void cacheRegistrationDoesNotInventDurablePlanOrExecuteProvider() throws Exception {
++        source.prepareCached(query());
++        String registration = source.readCached(query()).attempt().attemptId();
++        source.prepareCached(query());
++        assertEquals(registration, source.readCached(query()).attempt().attemptId());
++        assertTrue(db.analyticsExecutions().all().isEmpty()); assertEquals(0, calls);
++        assertThrows(SourceFailure.class, () -> source.resumeProjection(query(), UUID.randomUUID().toString()));
++        assertEquals(registration, source.readCached(query()).attempt().attemptId()); assertEquals(0, calls);
++    }
++
++    @Test public void unboundMapperCannotTreatDurableCommitAsCacheRegistration() throws Exception {
++        String good = source.refreshProjection(query()).attempt().attemptId();
++        String payload = db.analyticsProjections().byId(good).payload;
++        SnapshotProjectionInputs unbound = new SnapshotProjectionInputs(db, snapshots,
++                PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts), FollowerResult.Source.MO_PHONG,
++                List.of(follower), List.of(), Map.of(A, follower.definitionId()), (s, m) -> null);
++        RoomAnalyticsSource wrongComposition = new RoomAnalyticsSource(db, EvidenceSource.MO_PHONG, unbound, durableCollector,
++                new ChannelAnalyticsPublication(db, new ChannelRepository(db, null)));
++        String id = planner.prepare(query()).commitId();
++        assertThrows(SourceFailure.class, () -> wrongComposition.commit(query(), id, new RoomAnalyticsSource.Refresh(null, false, List.of())));
++        assertNull(db.analyticsProjections().byId(id)); assertEquals(1, calls);
++        assertEquals(good, source.readCached(query()).attempt().attemptId());
++        assertEquals(payload, db.analyticsProjections().byId(good).payload);
++    }
++
++    @Test public void historicalRegistryVersionDoesNotMakeBackgroundFollowerRelevantToCurrentQuery() {
++        FollowerRequest old = new FollowerRequest(SCOPE.account(), "A", 7, "external-A", "v26.0", "old-version");
++        MetricDefinition historical = SnapshotReading.expectedDefinitions(old).get(0);
++        DurableProjectionPlanner versions = new DurableProjectionPlanner(db, FollowerResult.Source.MO_PHONG, selected ->
++                new FrozenMetricCollection.Request(selected, FollowerResult.Source.MO_PHONG,
++                        List.of(MetricJob.fresh(200, SCOPE, "v27.0", true, List.of())), List.of(follower, historical)));
++        var plan = versions.prepare(query()); int rows = db.analyticsExecutions().all().size();
++        assertNull(versions.prepareMaterialization(query(), plan.commitId(), new MetricJob("old-version-event", 550, SCOPE, "v26.0", true, List.of())));
++        assertEquals(rows, db.analyticsExecutions().all().size()); assertEquals(0, calls);
++        assertEquals("v27.0", versions.restore(query(), plan.commitId()).request().jobs().get(0).apiVersion());
++    }
++
++    @Test public void mixedBackgroundJobOutsideEmptyCohortStillMaterializesFollower() throws Exception {
++        source.refreshProjection(query()); seed("mixed-background", 250, 12);
++        var posts = PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts);
++        var owner = new com.socialpilot.app.data.local.publishedpost.PublishedPostScope(Platform.FACEBOOK,
++                com.socialpilot.app.domain.contract.social.AccountType.PAGE, "A", 7, "external-A");
++        var input = new com.socialpilot.app.data.local.publishedpost.PublishedPostInput(owner, "external-post",
++                new com.socialpilot.app.data.local.publishedpost.PublishedPostInput.Ownership(owner, "external-post", "FAKE"),
++                null, null, null, null, 200, com.socialpilot.app.data.local.publishedpost.PublishedPostInput.Source.MO_PHONG, "fixture");
++        assertEquals(PublishedPostRepository.Status.COMMITTED, posts.upsert(input).status);
++        MetricJob mixed = new MetricJob("mixed-background", 250, SCOPE, "v27.0", true,
++                List.of(new MetricJob.PostTarget("external-post", PostRequest.Query.FB_REACTIONS, null)));
++        source.materializeAffected(A, mixed);
++        Batch latest = source.readCached(query());
++        assertTrue(hasValue(latest, 12));
++        DurableProjectionPlanner.Plan plan = planner.restore(query(), latest.attempt().attemptId());
++        MetricJob retained = null;
++        for (MetricJob job : plan.request().jobs()) if (job.collectionId().equals("mixed-background")) retained = job;
++        assertNotNull(retained);
++        assertTrue(retained.follower()); assertTrue(retained.posts().isEmpty()); assertEquals(250, retained.collectionStartedAt());
++        assertTrue(db.analyticsProjections().byId(latest.attempt().attemptId()).payload.contains("attempt-mixed-background"));
++        assertEquals(1, calls);
++    }
++
++    @Test public void planDeletedAfterCollectionCannotMaterializeOrPromoteSequence() throws Exception {
++        String good = source.refreshProjection(query()).attempt().attemptId();
++        String payload = db.analyticsProjections().byId(good).payload;
++        RoomAnalyticsSource.DurableCollector deleting = new RoomAnalyticsSource.DurableCollector() {
++            public void validate(DashboardQuery q, String id) { planner.restore(q, id); }
++            public String prepare(DashboardQuery q) { return durableCollector.prepare(q); }
++            public String prepareMaterialization(DashboardQuery q, String old, MetricJob job) { return durableCollector.prepareMaterialization(q, old, job); }
++            public RoomAnalyticsSource.Refresh collect(DashboardQuery q, String id) throws SourceFailure {
++                var result = durableCollector.collect(q, id); db.analyticsExecutions().delete(id); return result;
++            }
++        };
++        RoomAnalyticsSource raced = new RoomAnalyticsSource(db, EvidenceSource.MO_PHONG, inputs, deleting,
++                new ChannelAnalyticsPublication(db, new ChannelRepository(db, null)));
++        String id = planner.prepare(query()).commitId();
++        assertThrows(SourceFailure.class, () -> raced.resumeProjection(query(), id));
++        assertEquals(2, calls); assertNull(db.analyticsProjections().byId(id)); assertNull(db.analyticsExecutions().byId(id));
++        assertEquals(good, source.readCached(query()).attempt().attemptId());
++        assertEquals(payload, db.analyticsProjections().byId(good).payload);
++    }
++
++    @Test public void committedReplaySurvivesCompletedPlanRemovalWithoutPromotingLatest() throws Exception {
++        String first = source.refreshProjection(query()).attempt().attemptId();
++        String second = source.refreshProjection(query()).attempt().attemptId();
++        String payload = db.analyticsProjections().byId(first).payload;
++        db.analyticsExecutions().delete(first);
++        assertEquals(first, source.resumeProjection(query(), first).attempt().attemptId());
++        assertEquals(second, source.readCached(query()).attempt().attemptId()); assertEquals(2, calls);
++        assertEquals(payload, db.analyticsProjections().byId(first).payload);
++    }
++
++    @Test public void validDurablePlanStillCommitsProviderFailureAndRetainsGoodValue() throws Exception {
++        seed("retained-good", 150, 10); providerFailure = true; now = 250;
++        String id = planner.prepare(query()).commitId();
++        Batch failed = source.resumeProjection(query(), id);
++        assertEquals(id, failed.attempt().attemptId()); assertEquals(1, calls);
++        assertTrue(failed.attempt().offline()); assertFalse(failed.attempt().errors().isEmpty());
++        assertTrue(hasValue(failed, 10));
++        assertNotNull(db.analyticsProjections().byId(id));
++    }
++
++    private static boolean hasValue(Batch batch, long value) {
++        for (Sample sample : batch.samples()) if (Long.valueOf(value).equals(sample.value())) return true;
++        return false;
++    }
++
++    private String post(Snapshot.Scope scope, String external) {
++        var owner = new com.socialpilot.app.data.local.publishedpost.PublishedPostScope(scope.platform(), scope.account().type,
++                scope.channelId(), scope.connectionRevision(), scope.externalAccountId());
++        var input = new com.socialpilot.app.data.local.publishedpost.PublishedPostInput(owner, external,
++                new com.socialpilot.app.data.local.publishedpost.PublishedPostInput.Ownership(owner, external, "FAKE"),
++                null, null, null, null, 200, com.socialpilot.app.data.local.publishedpost.PublishedPostInput.Source.MO_PHONG, "fixture");
++        var result = PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts).upsert(input);
++        assertEquals(PublishedPostRepository.Status.COMMITTED, result.status);
++        return result.entries.get(0).post.id;
++    }
++
++    @Test public void hookProjectsTwoCohortsIndependentlyAndSkipsIrrelevantForeignMissingAndStaleTargets() {
++        String p = post(SCOPE, "external-p"), q = post(SCOPE, "external-q");
++        Snapshot.Scope b = new Snapshot.Scope(Platform.FACEBOOK, SCOPE.account(), "B", "external-B", 7); bind(b);
++        String foreign = post(b, "foreign");
++        PostRequest request = new PostRequest(SCOPE.account(), "A", 7, "external-A", "external-p", "v27.0", "canonical", PostRequest.Query.FB_REACTIONS, null);
++        MetricDefinition reaction = SnapshotReading.expectedDefinitions(request).get(0);
++        DurableProjectionPlanner scoped = new DurableProjectionPlanner(db, FollowerResult.Source.MO_PHONG, selected ->
++                new FrozenMetricCollection.Request(selected, FollowerResult.Source.MO_PHONG,
++                        List.of(MetricJob.fresh(200, SCOPE, "v27.0", true, List.of())), List.of(follower, reaction)));
++        DashboardQuery qp = new DashboardQuery(List.of(A), reaction.definitionId(), 100, 300, "UTC", new DashboardQuery.Cohort(List.of(p)), query().grouping(), 10);
++        DashboardQuery qq = new DashboardQuery(List.of(A), reaction.definitionId(), 100, 300, "UTC", new DashboardQuery.Cohort(List.of(q)), query().grouping(), 10);
++        DashboardQuery empty = new DashboardQuery(List.of(A), reaction.definitionId(), 100, 300, "UTC", new DashboardQuery.Cohort(List.of()), query().grouping(), 10);
++        var pp = scoped.prepare(qp); var pq = scoped.prepare(qq); var pe = scoped.prepare(empty);
++        var tp = new MetricJob.PostTarget("external-p", PostRequest.Query.FB_REACTIONS, null);
++        var tq = new MetricJob.PostTarget("external-q", PostRequest.Query.FB_REACTIONS, null);
++        MetricJob mixed = new MetricJob("same-background-id", 550, SCOPE, "v27.0", true, List.of(tp, tq,
++                new MetricJob.PostTarget("foreign", PostRequest.Query.FB_REACTIONS, null), new MetricJob.PostTarget("missing", PostRequest.Query.FB_REACTIONS, null)));
++        for (var entry : List.of(Map.entry(qp, pp.commitId()), Map.entry(qq, pq.commitId()))) {
++            String id = scoped.prepareMaterialization(entry.getKey(), entry.getValue(), mixed);
++            MetricJob retained = scoped.restore(entry.getKey(), id).request().jobs().get(0);
++            assertEquals(mixed.collectionId(), retained.collectionId()); assertEquals(550, retained.collectionStartedAt());
++            assertEquals(SCOPE, retained.scope()); assertEquals("v27.0", retained.apiVersion()); assertTrue(retained.follower());
++            assertEquals(List.of(entry.getKey().equals(qp) ? tp : tq), retained.posts());
++        }
++        int count = db.analyticsExecutions().all().size();
++        assertNull(scoped.prepareMaterialization(empty, pe.commitId(), new MetricJob(mixed.collectionId(), 550, SCOPE, "v27.0", false, mixed.posts())));
++        assertEquals(count, db.analyticsExecutions().all().size());
++        DashboardQuery wrongOwner = new DashboardQuery(List.of(A), reaction.definitionId(), 100, 300, "UTC", new DashboardQuery.Cohort(List.of(foreign)), query().grouping(), 10);
++        var pf = scoped.prepare(wrongOwner);
++        assertNull(scoped.prepareMaterialization(wrongOwner, pf.commitId(), new MetricJob("foreign-only", 550, SCOPE, "v27.0", false,
++                List.of(new MetricJob.PostTarget("foreign", PostRequest.Query.FB_REACTIONS, null)))));
++        bind(new Snapshot.Scope(Platform.FACEBOOK, SCOPE.account(), "A", "external-A", 8));
++        assertNull(scoped.prepareMaterialization(qp, pp.commitId(), mixed));
++        assertEquals(7, db.channels().find("B").connectionRevision); assertEquals(8, db.channels().find("A").connectionRevision);
++    }
++
++    @Test public void registeredQueriesSkipIrrelevantJobsAndOneFailedCommitDoesNotBlockAnotherCohort() throws Exception {
++        String p = post(SCOPE, "external-p"), q = post(SCOPE, "external-q");
++        PostRequest request = new PostRequest(SCOPE.account(), "A", 7, "external-A", "external-p", "v27.0", "canonical", PostRequest.Query.FB_REACTIONS, null);
++        MetricDefinition reaction = SnapshotReading.expectedDefinitions(request).get(0);
++        DurableProjectionPlanner scoped = new DurableProjectionPlanner(db, FollowerResult.Source.MO_PHONG, selected ->
++                new FrozenMetricCollection.Request(selected, FollowerResult.Source.MO_PHONG,
++                        List.of(MetricJob.fresh(200, SCOPE, "v27.0", true, List.of())), List.of(follower, reaction)));
++        snapshots = new RoomSnapshotDao(db, FollowerResult.Source.MO_PHONG, new RoomPostOwnership(db, FollowerResult.Source.MO_PHONG));
++        SnapshotProjectionInputs mapped = new SnapshotProjectionInputs(db, snapshots, PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts),
++                FollowerResult.Source.MO_PHONG, List.of(follower, reaction), List.of(), Map.of(A, follower.definitionId()), (s, m) -> null, scoped);
++        RoomAnalyticsSource.DurableCollector hooks = new RoomAnalyticsSource.DurableCollector() {
++            public void validate(DashboardQuery selected, String id) { scoped.restore(selected, id); }
++            public String prepare(DashboardQuery selected) { return scoped.prepare(selected).commitId(); }
++            public String prepareMaterialization(DashboardQuery selected, String old, MetricJob job) { return scoped.prepareMaterialization(selected, old, job); }
++            public RoomAnalyticsSource.Refresh collect(DashboardQuery selected, String id) { throw new AssertionError("Hook must never collect"); }
++        };
++        RoomAnalyticsSource hooked = new RoomAnalyticsSource(db, EvidenceSource.MO_PHONG, mapped, hooks,
++                new ChannelAnalyticsPublication(db, new ChannelRepository(db, null)));
++        DashboardQuery qp = new DashboardQuery(List.of(A), reaction.definitionId(), 100, 300, "UTC", new DashboardQuery.Cohort(List.of(p)), query().grouping(), 10);
++        DashboardQuery qq = new DashboardQuery(List.of(A), reaction.definitionId(), 100, 300, "UTC", new DashboardQuery.Cohort(List.of(q)), query().grouping(), 10);
++        hooked.prepareCached(qp); hooked.prepareCached(qq); hooked.prepareCached(query());
++        String followerOnly = hooked.readCached(query()).attempt().attemptId();
++        String beforeP = hooked.readCached(qp).attempt().attemptId(), beforeQ = hooked.readCached(qq).attempt().attemptId();
++        String pKey = db.analyticsProjections().byId(beforeP).queryKey;
++        db.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER fail_one_query BEFORE INSERT ON analytics_projection_commits WHEN NEW.queryKey='"
++                + pKey.replace("'", "''") + "' BEGIN SELECT RAISE(ABORT,'FAKE'); END");
++        MetricJob postOnly = new MetricJob("post-only-background", 550, SCOPE, "v27.0", false, List.of(
++                new MetricJob.PostTarget("external-p", PostRequest.Query.FB_REACTIONS, null),
++                new MetricJob.PostTarget("external-q", PostRequest.Query.FB_REACTIONS, null)));
++        assertThrows(SourceFailure.class, () -> hooked.materializeAffected(A, postOnly));
++        assertEquals(beforeP, hooked.readCached(qp).attempt().attemptId());
++        String afterQ = hooked.readCached(qq).attempt().attemptId(); assertNotEquals(beforeQ, afterQ);
++        assertEquals(followerOnly, hooked.readCached(query()).attempt().attemptId());
++        var jobs = scoped.restore(qq, afterQ).request().jobs();
++        MetricJob retained = jobs.get(jobs.size() - 1);
++        assertEquals("post-only-background", retained.collectionId()); assertEquals(550, retained.collectionStartedAt());
++        assertEquals(List.of(postOnly.posts().get(1)), retained.posts()); assertFalse(retained.follower());
++        assertEquals(2, db.analyticsExecutions().all().size()); assertEquals(0, calls);
++    }
++
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java b/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java
+index 8858df6..a7e4daf 100644
+--- a/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java
+@@ -11,0 +12,9 @@ public final class ProjectionFollowerFixture {
++    public static FollowerResult networkFailure(FollowerRequest request, long at) {
++        FollowerResult.MetricDefinition definition = new FollowerResult.MetricDefinition(request);
++        return new FollowerResult(FollowerResult.Status.FAILURE, definition,
++                new FollowerResult.MetricSample(request, definition, null, FollowerResult.MissingReason.NETWORK_ERROR,
++                        at, FollowerResult.Source.MO_PHONG, "FAKE"), FollowerResult.Failure.NETWORK_ERROR,
++                new com.socialpilot.app.domain.contract.social.SocialError(
++                        com.socialpilot.app.domain.contract.social.SocialError.Code.NETWORK_ERROR,
++                        com.socialpilot.app.domain.contract.social.SocialError.NextAction.RETRY_WHEN_SAFE), null);
++    }
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java
+index b0b4e58..410b1f8 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java
+@@ -78,0 +79,2 @@ public final class DurableProjectionPlanner {
++            MetricJob projected = committed == null ? null : project(base, committed);
++            if (committed != null && projected == null) return null;
+@@ -83 +85 @@ public final class DurableProjectionPlanner {
+-                if (committed == null || !old.scope().equals(committed.scope())) { jobs.add(old); continue; }
++                if (projected == null || !old.scope().equals(projected.scope())) { jobs.add(old); continue; }
+@@ -87 +89 @@ public final class DurableProjectionPlanner {
+-                    for (MetricJob.PostTarget fresh : committed.posts()) if (json.toJson(post).equals(json.toJson(fresh))) replaced = true;
++                    for (MetricJob.PostTarget fresh : projected.posts()) if (json.toJson(post).equals(json.toJson(fresh))) replaced = true;
+@@ -90 +92 @@ public final class DurableProjectionPlanner {
+-                boolean follower = old.follower() && !committed.follower();
++                boolean follower = old.follower() && !projected.follower();
+@@ -94,3 +96,3 @@ public final class DurableProjectionPlanner {
+-            if (committed != null) {
+-                jobs.add(committed);
+-                var scope = committed.scope();
++            if (projected != null) {
++                jobs.add(projected);
++                var scope = projected.scope();
+@@ -98,2 +100,2 @@ public final class DurableProjectionPlanner {
+-                        scope.externalAccountId(), committed.apiVersion(), committed.collectionId());
+-                if (committed.follower()) for (MetricDefinition definition : SnapshotReading.expectedDefinitions(follower))
++                        scope.externalAccountId(), projected.apiVersion(), projected.collectionId());
++                if (projected.follower()) for (MetricDefinition definition : SnapshotReading.expectedDefinitions(follower))
+@@ -101 +103 @@ public final class DurableProjectionPlanner {
+-                for (MetricJob.PostTarget post : committed.posts()) {
++                for (MetricJob.PostTarget post : projected.posts()) {
+@@ -103 +105 @@ public final class DurableProjectionPlanner {
+-                            scope.externalAccountId(), post.postId(), committed.apiVersion(), committed.collectionId(), post.query(), post.period());
++                            scope.externalAccountId(), post.postId(), projected.apiVersion(), projected.collectionId(), post.query(), post.period());
+@@ -110,0 +113,56 @@ public final class DurableProjectionPlanner {
++    /** Resolve external IDs under the current owner in this same transaction before selecting the cohort. */
++    private MetricJob project(FrozenMetricCollection.Request base, MetricJob committed) {
++        var scope = committed.scope();
++        if (!base.query().scopes().contains(new DashboardQuery.ChannelScope(scope.platform(), scope.channelId(), scope.connectionRevision()))) return null;
++        ChannelEntity current = ((AppDatabase) db).channels().find(scope.channelId());
++        if (current == null || !scope.platform().name().equals(current.platform)
++                || !scope.account().type.name().equals(current.accountType) || !scope.externalAccountId().equals(current.externalAccountId)
++                || scope.connectionRevision() != current.connectionRevision || !"CONNECTED".equals(current.status)) return null;
++        Map<String, MetricDefinition> registry = new HashMap<>();
++        for (MetricDefinition definition : base.definitions()) registry.put(definition.definitionId(), definition);
++        boolean versionPinned = false, followerPinned = false;
++        for (MetricJob pinned : base.jobs()) if (pinned.scope().equals(scope) && pinned.apiVersion().equals(committed.apiVersion())) {
++            versionPinned = true;
++            followerPinned |= pinned.follower();
++        }
++        if (!versionPinned) return null;
++        Set<String> selected = new HashSet<>();
++        select(base.query().metricDefinitionId(), registry, selected);
++        // A registry may retain old API versions for history. Only the frozen query's jobs pin
++        // its follower card version; presence in the registry is not relevance to this query.
++        for (MetricJob pinned : base.jobs()) {
++            if (!pinned.follower() || !pinned.scope().equals(scope)) continue;
++            var owner = pinned.scope();
++            FollowerRequest pinnedFollower = new FollowerRequest(owner.account(), owner.channelId(), owner.connectionRevision(),
++                    owner.externalAccountId(), pinned.apiVersion(), pinned.collectionId());
++            for (MetricDefinition definition : SnapshotReading.expectedDefinitions(pinnedFollower))
++                if (registry.containsKey(definition.definitionId())) select(definition.definitionId(), registry, selected);
++        }
++        FollowerRequest follower = new FollowerRequest(scope.account(), scope.channelId(), scope.connectionRevision(),
++                scope.externalAccountId(), committed.apiVersion(), committed.collectionId());
++        boolean keepFollower = committed.follower() && followerPinned && selected(SnapshotReading.expectedDefinitions(follower), selected);
++        RoomPostOwnership owners = new RoomPostOwnership((AppDatabase) db, source);
++        List<MetricJob.PostTarget> retained = new ArrayList<>();
++        for (MetricJob.PostTarget target : committed.posts()) {
++            String local = owners.resolve(scope, target.postId());
++            if (local == null || !base.query().cohort().cohortPostIds().contains(local)) continue;
++            PostRequest request = new PostRequest(scope.account(), scope.channelId(), scope.connectionRevision(), scope.externalAccountId(),
++                    target.postId(), committed.apiVersion(), committed.collectionId(), target.query(), target.period());
++            if (selected(SnapshotReading.expectedDefinitions(request), selected)) retained.add(target);
++        }
++        return keepFollower || !retained.isEmpty() ? new MetricJob(committed.collectionId(), committed.collectionStartedAt(),
++                scope, committed.apiVersion(), keepFollower, retained) : null;
++    }
++
++    private static boolean selected(List<MetricDefinition> definitions, Set<String> selected) {
++        for (MetricDefinition definition : definitions) if (selected.contains(definition.definitionId())) return true;
++        return false;
++    }
++
++    private static void select(String id, Map<String, MetricDefinition> registry, Set<String> selected) {
++        if (!selected.add(id)) return;
++        MetricDefinition definition = registry.get(id);
++        if (definition == null) throw new IllegalStateException("Missing hook definition");
++        for (String component : definition.componentDefinitionIds()) select(component, registry, selected);
++    }
++
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java
+index 4435133..00b5057 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java
+@@ -29,0 +30 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
++        void validate(DashboardQuery query, String executionId);
+@@ -30,0 +32 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
++        /** Null when the committed job has no target relevant to this query. */
+@@ -81 +83 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+-                    try { commit(query, UUID.randomUUID().toString(), new Refresh(null, false, List.of())); }
++                    try { commit(query, UUID.randomUUID().toString(), new Refresh(null, false, List.of()), true); }
+@@ -118,0 +121 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
++            durable.validate(query, executionId);
+@@ -128,0 +132,4 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
++        return commit(query, commitId, refresh, false);
++    }
++
++    private Batch commit(DashboardQuery query, String commitId, Refresh refresh, boolean cacheRegistration) throws SourceFailure {
+@@ -135 +142,3 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+-                Captured captured = inputs.read(query, commitId);
++                if (!cacheRegistration && collector instanceof DurableCollector durable) durable.validate(query, commitId);
++                Captured captured = !cacheRegistration && collector instanceof DurableCollector
++                        ? inputs.read(query, commitId) : inputs.read(query);
+@@ -225,0 +235 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
++        SourceFailure firstFailure = null;
+@@ -228,3 +238,10 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+-            String id = collector instanceof DurableCollector durable
+-                    ? durable.prepareMaterialization(query, previous.commitId, committed) : UUID.randomUUID().toString();
+-            commit(query, id, new Refresh(null, false, List.of()));
++            try {
++                String id = collector instanceof DurableCollector durable
++                        ? durable.prepareMaterialization(query, previous.commitId, committed) : UUID.randomUUID().toString();
++                if (id == null) continue; // No target from this job belongs to this registered query.
++                commit(query, id, new Refresh(null, false, List.of()));
++            } catch (SourceFailure failed) {
++                if (firstFailure == null) firstFailure = failed;
++            } catch (RuntimeException failed) {
++                if (firstFailure == null) firstFailure = failure(LocalFailure.CACHE_WRITE_FAILED);
++            }
+@@ -231,0 +249 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
++        if (firstFailure != null) throw firstFailure;
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java
+index 6a5443d..66192b7 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java
+@@ -87,2 +87,2 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
+-        DurableProjectionPlanner.Plan plan = planner == null ? null : planner.find(query, executionId);
+-        return readFrozen(query, plan == null ? null : plan.request());
++        if (planner == null) throw new IllegalStateException("Durable materialization requires a bound planner");
++        return readFrozen(query, planner.restore(query, executionId).request());
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java
+index f1f8897..bf8d084 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java
+@@ -23,0 +24 @@ public final class Sp045ProjectionCollector implements RoomAnalyticsSource.Durab
++    @Override public void validate(DashboardQuery query, String executionId) { planner.restore(query, executionId); }
+@@ -32,0 +34,2 @@ public final class Sp045ProjectionCollector implements RoomAnalyticsSource.Durab
++        // Missing/corrupt execution identity is a storage failure, never a provider refresh outcome.
++        FrozenMetricCollection.Request request = planner.restore(query, executionId).request();
+@@ -34 +36,0 @@ public final class Sp045ProjectionCollector implements RoomAnalyticsSource.Durab
+-            FrozenMetricCollection.Request request = planner.restore(query, executionId).request();

@@ -54,6 +54,28 @@ public final class AnalyticsRepositoryRegressionTest {
         }
     }
     @After public void close() { repo.close(); }
+    @Test public void observerRegistrationUsesIoAndCloseBeforeRegistrationDoesNotLeak() {
+        assertEquals(0, source.watches);
+        repo.close(); drain();
+        assertEquals(0, source.watches);
+    }
+    @Test public void closeReleasesObserverRegisteredOnIo() {
+        assertEquals(0, source.watches);
+        io.all();
+        assertEquals(1, source.watches);
+        repo.close();
+        assertEquals(1, source.watchCancels);
+    }
+    @Test public void readRegistersObserverEvenWhenPoolStartsItBeforeConstructorTask() {
+        Runnable registration = io.tasks.remove();
+        source.raw.cached = content(1);
+        repo.observeCachedDashboard(q, states::add);
+        io.tasks.remove().run();
+        assertEquals(1, source.watches);
+        registration.run(); drain();
+        assertEquals(1, source.watches);
+        assertEquals(ContentState.CONTENT, last().contentState());
+    }
     @Test public void cancelBeforeIoNeverCallsSourceOrTerminal() {
         Cancelable handle = repo.refresh(q, results::add);
         handle.cancel(); handle.cancel();
@@ -553,6 +575,7 @@ public final class AnalyticsRepositoryRegressionTest {
         Attempt readbackAttempt;
         Batch lastRefresh;
         Runnable beforeRefresh = () -> {};
+        int watches, watchCancels;
         @Override public Batch readCached(DashboardQuery q) throws SourceFailure {
             Batch committed = raw.readCached(q);
             if (cacheOverride != null) return cacheOverride;
@@ -579,7 +602,11 @@ public final class AnalyticsRepositoryRegressionTest {
             lastRefresh = raw.refreshProjection(q);
             return lastRefresh;
         }
-        @Override public Cancelable watch(Runnable r) { return raw.watch(r); }
+        @Override public Cancelable watch(Runnable r) {
+            watches++;
+            Cancelable handle = raw.watch(r);
+            return () -> { watchCancels++; handle.cancel(); };
+        }
         @Override public boolean withCurrentScopes(List<ChannelScope> scopes, Runnable r) { return raw.withCurrentScopes(scopes, r); }
     }
 }

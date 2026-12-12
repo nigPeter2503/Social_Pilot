@@ -1,0 +1,1761 @@
+{
+  "status": "PASS",
+  "kind": "PRODUCTION_JAVA_PROJECTOR_OFFLINE_PORT_REPLAY_FROM_REDACTED_ROOM_CAPTURE",
+  "inputSource": "API_THAT_REAL_CAPTURE_NOT_MO_PHONG",
+  "room8InstalledOrMigrated": false,
+  "durableProjectionCommitCreated": false,
+  "networkRequests": 0,
+  "realSamples": 6,
+  "alignmentEvidence": "UNVERIFIED_NULL_PRESERVED",
+  "repeatReplayExact": true,
+  "wrongCohortAndNamespaceRejected": true,
+  "cases": [
+    {
+      "query": {
+        "scopes": [
+          {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          }
+        ],
+        "metricDefinitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+        "requestedStart": 1797065237681,
+        "requestedEnd": 1797065342710,
+        "zoneId": "Asia/Ho_Chi_Minh",
+        "cohort": {
+          "cohortPostIds": [
+            "abbd6400-7e2c-414a-9158-568b230f9f76"
+          ]
+        },
+        "grouping": "TOPIC",
+        "topLimit": 10
+      },
+      "source": "API_THAT",
+      "contentState": "CONTENT",
+      "channelCards": [],
+      "postMetrics": [
+        {
+          "post": {
+            "scope": {
+              "platform": "FACEBOOK",
+              "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+              "connectionRevision": 1
+            },
+            "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+            "title": null,
+            "publishedAt": null,
+            "primaryTopicId": null,
+            "format": null
+          },
+          "readings": [
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "missingReason": null,
+              "collectedAt": 1797065333453,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065333453
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065333453,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065333453,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "missingReason": null,
+              "collectedAt": 1797065324732,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 1,
+              "missingReason": null,
+              "collectedAt": 1797065342709,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065342709
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            }
+          ],
+          "calculated": [
+            {
+              "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+              "value": null,
+              "reason": "INCOMPATIBLE_PERIOD",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065333453,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065333453,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+              "value": null,
+              "reason": "MISSING_COMPONENT",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+              "value": null,
+              "reason": "INCOMPATIBLE_DEFINITION",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": null,
+                "lastSuccessAt": null
+              },
+              "provenance": []
+            },
+            {
+              "definitionId": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+              "value": null,
+              "reason": "INCOMPATIBLE_DEFINITION",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": null,
+                "lastSuccessAt": null
+              },
+              "provenance": []
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "reason": null,
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": 1797065255492,
+                "actualEnd": 1797065342709
+              },
+              "coverage": {
+                "temporal": "PARTIAL",
+                "cohort": "FULL",
+                "includedCount": 1,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065255492
+              },
+              "provenance": [
+                {
+                  "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+                  "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065255492,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065255492,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "growthPoints": [],
+      "weeklyEngagement": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "INCOMPATIBLE_PERIOD",
+                  "missingDetails": []
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          }
+        },
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [
+              {
+                "componentDefinitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                "missingReason": "NOT_SYNCED"
+              }
+            ],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "MISSING_BASELINE",
+                  "missingDetails": [
+                    {
+                      "componentDefinitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                      "missingReason": "NOT_SYNCED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          }
+        }
+      ],
+      "topPosts": [
+        {
+          "post": {
+            "scope": {
+              "platform": "FACEBOOK",
+              "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+              "connectionRevision": 1
+            },
+            "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+            "title": null,
+            "publishedAt": null,
+            "primaryTopicId": null,
+            "format": null
+          },
+          "selectedMetric": {
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "reason": null,
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": 1797065255492,
+              "actualEnd": 1797065342709
+            },
+            "coverage": {
+              "temporal": "PARTIAL",
+              "cohort": "FULL",
+              "includedCount": 1,
+              "totalCount": 1,
+              "excludedReasons": []
+            },
+            "freshness": {
+              "isStale": false,
+              "lastSuccessAt": 1797065255492
+            },
+            "provenance": [
+              {
+                "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+                "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+                "scope": {
+                  "platform": "FACEBOOK",
+                  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                  "connectionRevision": 1
+                },
+                "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                "source": "API_THAT",
+                "sourceRef": "SP-045:app-post-v1",
+                "observedAt": 1797065255492,
+                "observedAtBasis": "COLLECTION",
+                "collectedAt": 1797065255492,
+                "providerPeriodStart": null,
+                "providerPeriodEnd": null,
+                "providerApiVersion": "v27.0"
+              },
+              {
+                "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                "scope": {
+                  "platform": "FACEBOOK",
+                  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                  "connectionRevision": 1
+                },
+                "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                "source": "API_THAT",
+                "sourceRef": "SP-045:app-post-v1",
+                "observedAt": 1797065342709,
+                "observedAtBasis": "COLLECTION",
+                "collectedAt": 1797065342709,
+                "providerPeriodStart": null,
+                "providerPeriodEnd": null,
+                "providerApiVersion": "v27.0"
+              }
+            ]
+          },
+          "rank": 1
+        }
+      ],
+      "topPostExclusions": [],
+      "groupedMetrics": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "groupKind": "TOPIC",
+          "groupKey": "UNKNOWN",
+          "label": "UNKNOWN",
+          "metric": {
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "reason": null,
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": 1797065255492,
+              "actualEnd": 1797065342709
+            },
+            "coverage": {
+              "temporal": "PARTIAL",
+              "cohort": "FULL",
+              "includedCount": 1,
+              "totalCount": 1,
+              "excludedReasons": []
+            },
+            "freshness": {
+              "isStale": false,
+              "lastSuccessAt": 1797065255492
+            },
+            "provenance": [
+              {
+                "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+                "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+                "scope": {
+                  "platform": "FACEBOOK",
+                  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                  "connectionRevision": 1
+                },
+                "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                "source": "API_THAT",
+                "sourceRef": "SP-045:app-post-v1",
+                "observedAt": 1797065255492,
+                "observedAtBasis": "COLLECTION",
+                "collectedAt": 1797065255492,
+                "providerPeriodStart": null,
+                "providerPeriodEnd": null,
+                "providerApiVersion": "v27.0"
+              },
+              {
+                "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                "scope": {
+                  "platform": "FACEBOOK",
+                  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                  "connectionRevision": 1
+                },
+                "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                "source": "API_THAT",
+                "sourceRef": "SP-045:app-post-v1",
+                "observedAt": 1797065342709,
+                "observedAtBasis": "COLLECTION",
+                "collectedAt": 1797065342709,
+                "providerPeriodStart": null,
+                "providerPeriodEnd": null,
+                "providerApiVersion": "v27.0"
+              }
+            ]
+          },
+          "postCount": 1,
+          "excludedCount": 0
+        }
+      ],
+      "goals": [],
+      "coverage": {
+        "temporal": "PARTIAL",
+        "cohort": "FULL",
+        "includedCount": 1,
+        "totalCount": 1,
+        "excludedReasons": []
+      },
+      "lastSuccessAt": 1797065342709,
+      "lastAttemptAt": 1797065342709,
+      "syncState": "IDLE",
+      "offline": true,
+      "errors": []
+    },
+    {
+      "query": {
+        "scopes": [
+          {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          }
+        ],
+        "metricDefinitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+        "requestedStart": 1797065237681,
+        "requestedEnd": 1797065342710,
+        "zoneId": "Asia/Ho_Chi_Minh",
+        "cohort": {
+          "cohortPostIds": [
+            "abbd6400-7e2c-414a-9158-568b230f9f76"
+          ]
+        },
+        "grouping": "TOPIC",
+        "topLimit": 10
+      },
+      "source": "API_THAT",
+      "contentState": "CONTENT",
+      "channelCards": [],
+      "postMetrics": [
+        {
+          "post": {
+            "scope": {
+              "platform": "FACEBOOK",
+              "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+              "connectionRevision": 1
+            },
+            "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+            "title": null,
+            "publishedAt": null,
+            "primaryTopicId": null,
+            "format": null
+          },
+          "readings": [
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "missingReason": null,
+              "collectedAt": 1797065333453,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065333453
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065333453,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065333453,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "missingReason": null,
+              "collectedAt": 1797065324732,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 1,
+              "missingReason": null,
+              "collectedAt": 1797065342709,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065342709
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            }
+          ],
+          "calculated": [
+            {
+              "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+              "value": null,
+              "reason": "MISSING_COMPONENT",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+              "value": null,
+              "reason": "INCOMPATIBLE_DEFINITION",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": null,
+                "lastSuccessAt": null
+              },
+              "provenance": []
+            },
+            {
+              "definitionId": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+              "value": null,
+              "reason": "INCOMPATIBLE_DEFINITION",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": null,
+                "lastSuccessAt": null
+              },
+              "provenance": []
+            },
+            {
+              "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+              "value": null,
+              "reason": "INCOMPATIBLE_PERIOD",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065237682
+              },
+              "provenance": [
+                {
+                  "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+                  "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065237682,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065237682,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+                  "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065246315,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065246315,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+                  "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065255492,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065255492,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065333453,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065333453,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "growthPoints": [],
+      "weeklyEngagement": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "INCOMPATIBLE_PERIOD",
+                  "missingDetails": []
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          }
+        },
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [
+              {
+                "componentDefinitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                "missingReason": "NOT_SYNCED"
+              }
+            ],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "MISSING_BASELINE",
+                  "missingDetails": [
+                    {
+                      "componentDefinitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                      "missingReason": "NOT_SYNCED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          }
+        }
+      ],
+      "topPosts": [],
+      "topPostExclusions": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "reason": "INCOMPATIBLE_PERIOD",
+          "missingDetails": []
+        }
+      ],
+      "groupedMetrics": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "groupKind": "TOPIC",
+          "groupKey": "UNKNOWN",
+          "label": "UNKNOWN",
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "INCOMPATIBLE_PERIOD",
+                  "missingDetails": []
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          },
+          "postCount": 0,
+          "excludedCount": 1
+        }
+      ],
+      "goals": [],
+      "coverage": {
+        "temporal": "NONE",
+        "cohort": "NONE",
+        "includedCount": 0,
+        "totalCount": 1,
+        "excludedReasons": [
+          {
+            "scope": {
+              "platform": "FACEBOOK",
+              "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+              "connectionRevision": 1
+            },
+            "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+            "reason": "INCOMPATIBLE_PERIOD",
+            "missingDetails": []
+          }
+        ]
+      },
+      "lastSuccessAt": 1797065342709,
+      "lastAttemptAt": 1797065342709,
+      "syncState": "IDLE",
+      "offline": true,
+      "errors": []
+    },
+    {
+      "query": {
+        "scopes": [
+          {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          }
+        ],
+        "metricDefinitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+        "requestedStart": 1797065237681,
+        "requestedEnd": 1797065342710,
+        "zoneId": "Asia/Ho_Chi_Minh",
+        "cohort": {
+          "cohortPostIds": [
+            "abbd6400-7e2c-414a-9158-568b230f9f76"
+          ]
+        },
+        "grouping": "TOPIC",
+        "topLimit": 10
+      },
+      "source": "API_THAT",
+      "contentState": "CONTENT",
+      "channelCards": [],
+      "postMetrics": [
+        {
+          "post": {
+            "scope": {
+              "platform": "FACEBOOK",
+              "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+              "connectionRevision": 1
+            },
+            "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+            "title": null,
+            "publishedAt": null,
+            "primaryTopicId": null,
+            "format": null
+          },
+          "readings": [
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "missingReason": null,
+              "collectedAt": 1797065333453,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065333453
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065333453,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065333453,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 0,
+              "missingReason": null,
+              "collectedAt": 1797065324732,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "value": 1,
+              "missingReason": null,
+              "collectedAt": 1797065342709,
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065342709
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            }
+          ],
+          "calculated": [
+            {
+              "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+              "value": null,
+              "reason": "INCOMPATIBLE_PERIOD",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065333453,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065333453,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+              "value": null,
+              "reason": "MISSING_COMPONENT",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": false,
+                "lastSuccessAt": 1797065324732
+              },
+              "provenance": [
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065324732,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065324732,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                },
+                {
+                  "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+                  "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+                  "source": "API_THAT",
+                  "sourceRef": "SP-045:app-post-v1",
+                  "observedAt": 1797065342709,
+                  "observedAtBasis": "COLLECTION",
+                  "collectedAt": 1797065342709,
+                  "providerPeriodStart": null,
+                  "providerPeriodEnd": null,
+                  "providerApiVersion": "v27.0"
+                }
+              ]
+            },
+            {
+              "definitionId": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+              "value": null,
+              "reason": "INCOMPATIBLE_DEFINITION",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": null,
+                "lastSuccessAt": null
+              },
+              "provenance": []
+            },
+            {
+              "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+              "value": null,
+              "reason": "INCOMPATIBLE_DEFINITION",
+              "missingDetails": [],
+              "bounds": {
+                "requestedStart": 1797065237681,
+                "requestedEnd": 1797065342710,
+                "actualStart": null,
+                "actualEnd": null
+              },
+              "coverage": {
+                "temporal": "NONE",
+                "cohort": "NONE",
+                "includedCount": 0,
+                "totalCount": 1,
+                "excludedReasons": []
+              },
+              "freshness": {
+                "isStale": null,
+                "lastSuccessAt": null
+              },
+              "provenance": []
+            }
+          ]
+        }
+      ],
+      "growthPoints": [],
+      "weeklyEngagement": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "INCOMPATIBLE_PERIOD",
+                  "missingDetails": []
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          }
+        },
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "metric": {
+            "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [
+              {
+                "componentDefinitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                "missingReason": "NOT_SYNCED"
+              }
+            ],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "MISSING_BASELINE",
+                  "missingDetails": [
+                    {
+                      "componentDefinitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+                      "missingReason": "NOT_SYNCED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          }
+        }
+      ],
+      "topPosts": [],
+      "topPostExclusions": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "reason": "INCOMPATIBLE_DEFINITION",
+          "missingDetails": []
+        }
+      ],
+      "groupedMetrics": [
+        {
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "connectionRevision": 1
+          },
+          "groupKind": "TOPIC",
+          "groupKey": "UNKNOWN",
+          "label": "UNKNOWN",
+          "metric": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+            "value": null,
+            "reason": "MISSING_COMPONENT",
+            "missingDetails": [],
+            "bounds": {
+              "requestedStart": 1797065237681,
+              "requestedEnd": 1797065342710,
+              "actualStart": null,
+              "actualEnd": null
+            },
+            "coverage": {
+              "temporal": "NONE",
+              "cohort": "NONE",
+              "includedCount": 0,
+              "totalCount": 1,
+              "excludedReasons": [
+                {
+                  "scope": {
+                    "platform": "FACEBOOK",
+                    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+                    "connectionRevision": 1
+                  },
+                  "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+                  "reason": "INCOMPATIBLE_DEFINITION",
+                  "missingDetails": []
+                }
+              ]
+            },
+            "freshness": {
+              "isStale": null,
+              "lastSuccessAt": null
+            },
+            "provenance": []
+          },
+          "postCount": 0,
+          "excludedCount": 1
+        }
+      ],
+      "goals": [],
+      "coverage": {
+        "temporal": "NONE",
+        "cohort": "NONE",
+        "includedCount": 0,
+        "totalCount": 1,
+        "excludedReasons": [
+          {
+            "scope": {
+              "platform": "FACEBOOK",
+              "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+              "connectionRevision": 1
+            },
+            "postId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+            "reason": "INCOMPATIBLE_DEFINITION",
+            "missingDetails": []
+          }
+        ]
+      },
+      "lastSuccessAt": 1797065342709,
+      "lastAttemptAt": 1797065342709,
+      "syncState": "IDLE",
+      "offline": true,
+      "errors": []
+    }
+  ]
+}

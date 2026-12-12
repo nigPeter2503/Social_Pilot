@@ -1,0 +1,69 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "status": "PROPOSED_NOT_AUTHORIZED_RUNTIME_BINDING_NOT_READY",
+  "proposedBy": "Minh/SP010; recorded by Nghi/SP046",
+  "sourceComment": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161",
+  "phase": "OAUTH_METADATA_READONLY",
+  "method": "GET",
+  "endpoint": "https://graph.facebook.com/v27.0/debug_token",
+  "urlTemplate": "https://graph.facebook.com/v27.0/debug_token?input_token=<EXACT_REV1_CREDENTIAL_URLENCODED_IN_MEMORY>",
+  "executableUrlStored": false,
+  "budget": { "proposedMaximum": 1, "approved": 0, "used": 0, "retries": 0, "redirects": 0, "pagination": 0 },
+  "scope": {
+    "avd": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "pageId": "1427548503779474",
+    "postIdForContextOnly": "1427548503779474_122117042619532657",
+    "revision": 1,
+    "graphApiVersion": "v27.0",
+    "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "secretBinding": {
+    "inputToken": "Exact existing clone revision1 credential; URL encoding in memory only",
+    "requestAuthentication": "Configured app authentication in secure backend/host runtime owned by Minh; never Android",
+    "configuredAppId": "UNVERIFIED_REQUIRE_SAFE_CONFIG_DEPLOY_REFERENCE",
+    "secureAccessToExactCredential": "UNVERIFIED_DO_NOT_EXPORT_VIA_CHAT_FILES_OR_COMMAND_LINE",
+    "transportFromCloneToRuntime": "NOT_VERIFIED_NO_RUNNER_ARMED",
+    "appSecretOnClone": false,
+    "reconnectOrNewGrantAllowed": false
+  },
+  "preflight": [
+    "Separate explicit approval covers both new phase and secure backend/host execution runtime",
+    "Revalidate pinned clone source/APK/signer, DBv7, 14 roots all columns, pending publish 0 and Room readback",
+    "Exact Channel/Page/revision/Graph/scopes/local expiry/current grant digest match saved preflight",
+    "Owner has lawful secure access to exact revision1 credential and configured app authentication; otherwise stop before GET",
+    "Configured app ID and deploy source verified; historical November app ID is not an assumed expected value",
+    "Listener before clone boot; Android proxy 10.0.2.2:18888; closed probe fails closed and open CONNECT sp045-probe.invalid returns403",
+    "Actual secure runtime proxy route independently proven; exact HTTPS request client-bound, no retry/redirect; gate max1 CONNECT/SNI graph.facebook.com",
+    "Disable secret-bearing URI/header/body/error logging in client/proxy/access traces; retain only redacted audit and admitted/network/sent counters"
+  ],
+  "outputWhitelist": [
+    "phase, observedAt, channel/revision/grantDigest reference, secure runtime/source reference",
+    "HTTP status, providerErrorPresent boolean and numeric error code/subcode only",
+    "provider type if present; appIdMatchesConfiguredApp boolean or UNKNOWN",
+    "is_valid boolean or UNKNOWN; profileIdMatchesPage boolean or UNKNOWN, no unrelated profile/user IDs",
+    "issued_at/expires_at/data_access_expires_at with PRESENT_ZERO/PRESENT_VALUE/NULL/MISSING state",
+    "scope names and per-scope targetContainsExpectedPage boolean or UNKNOWN; no full target lists",
+    "admitted/network/sent counters and redacted host CONNECT/TLS/upstream audit"
+  ],
+  "stopRules": [
+    "Any preflight mismatch or unavailable secure binding: no GET",
+    "Any proxy/gate/counter anomaly, redirect, invalid token, app/Page/grant mismatch or permission failure: stop; no fallback",
+    "Missing/null binding or metadata stays UNKNOWN; no second GET to fill missing fields",
+    "Stop after one response regardless of outcome; no other Graph endpoint or metric phase"
+  ],
+  "effects": {
+    "readOnly": true,
+    "roomWrites": 0,
+    "grantOrJournalWrites": 0,
+    "samplesOrAttempts": 0,
+    "metricCapabilityAvailable": false,
+    "independentMediaProof": false,
+    "historicalIssuanceContextReconstructed": false,
+    "automaticResume": false
+  },
+  "existingBudgetUnchanged": { "approved": 21, "used": 7, "unusedOldFrozen": 6, "unusedNewFrozen": 8 }
+}

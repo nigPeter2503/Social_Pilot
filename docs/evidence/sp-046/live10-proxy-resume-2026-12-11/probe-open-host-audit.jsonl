@@ -1,0 +1,5 @@
+{"at":"2026-12-11T14:07:19.008Z","event":"LISTENING_DENY_DEFAULT"}
+{"at":"2026-12-11T14:07:23.185Z","event":"CONNECT_OBSERVED","target":"UNRECOGNIZED","diagnosticAuthority":"127.0.0.1:18888"}
+{"at":"2026-12-11T14:07:23.186Z","event":"LOCAL_PROXY_HOP_UNWRAPPED"}
+{"at":"2026-12-11T14:07:23.201Z","event":"CONNECT_OBSERVED","target":"sp045-probe.invalid","diagnosticAuthority":"sp045-probe.invalid:443"}
+{"at":"2026-12-11T14:07:23.202Z","event":"CONNECT_REJECTED_403","target":"sp045-probe.invalid"}

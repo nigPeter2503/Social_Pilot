@@ -1,0 +1,72 @@
+{
+  "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "priorPublication": "b1917cd4bbd19be91f29de0b391153ea56f8d5a6",
+  "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "changedAndroidFiles": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java",
+      "gitBlob": "4c88855db6b9d2e0612f435718f33713722a039c",
+      "workingSha256": "7de4f9cad358cd1eff06b8102fae14c2dfabb9bfe95bd2386997315096ce0c62"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsBindingDeviceTest.java",
+      "gitBlob": "755bddfbff878b24b8ba175718602b2ab6e2bca5",
+      "workingSha256": "d04bc7502d110fccdafcaadd38dc6328916bd1cbe8ac65cce37d41940a3ab158"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java",
+      "gitBlob": "31891d461fe7048dcf5776b37213a48046209eb5",
+      "workingSha256": "12f3d536ae5a86586e214e8a6c860488260afd0c855d87bc295ffe1a7e2612e4"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsProvider.java",
+      "gitBlob": "bcc1a7f74052e3910485b040d066167c18d06051",
+      "workingSha256": "f92cdbbc34aed021b0f137e1c45965002c5604d82e3fb9f71a97a77043778253"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/EngagementDefinitions.java",
+      "gitBlob": "40a8d977263fa8ad633f100567871404106ecaa4",
+      "workingSha256": "700bf4151ccb8fcb76b62d2ce1622749bbc8a3b7c0df0559d0d4304f4d49aac7"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/analytics/EngagementDefinitionsTest.java",
+      "gitBlob": "b451e937c4b17ec3ce0584aca420779a8bd256dc",
+      "workingSha256": "61a280fb0f94697352121a2b8c4f9f9c500ec4df54f986eb0f43b5a0bda900ef"
+    }
+  ],
+  "apk": [
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "808fda4d2a59e797a0748218cbd63719c2d74920370bf86d4d8039ef89d1f8c7"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "e9721fcc5f430c3c529a66dc0eeed6f886adb52bdc17e5ed4f193bd6ae9ecaa7"
+    }
+  ],
+  "databaseVersion": 8,
+  "contractSchemaAndAdapterUnchanged": true,
+  "qaPackage": "com.socialpilot.app.sp046v8qa",
+  "originalFileMetadata": {
+    "length": 9702211584,
+    "lastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "comparison": "UNCHANGED_LENGTH_AND_MTIME"
+  },
+  "networkBoundary": {
+    "reason": "Offline synthetic/replay QA only; not a claim of zero whole-app IO",
+    "qaProcesses": [
+      {
+        "closedProxy": true,
+        "noSnapshotSave": true,
+        "avd": "SP045_Review23"
+      },
+      {
+        "closedProxy": true,
+        "noSnapshotSave": true,
+        "avd": "SP045_Review36"
+      }
+    ],
+    "proxyListeners": 0,
+    "gateArmed": false
+  }
+}

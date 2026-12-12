@@ -1,0 +1,124 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeProjectDexDebug
+> Task :app:generateDebugLintReportModel
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:packageDebug
+> Task :app:testDebugUnitTest
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:dataBindingMergeDependencyArtifactsDebugAndroidTest UP-TO-DATE
+> Task :app:generateDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebugAndroidTest UP-TO-DATE
+> Task :app:processDebugAndroidTestManifest UP-TO-DATE
+> Task :app:generateDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :app:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:processDebugAndroidTestResources UP-TO-DATE
+
+> Task :app:compileDebugAndroidTestJavaWithJavac
+D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\data\local\analytics\ProjectionPreparationDeviceTest.java:82: error: MetricDefinition(FollowerRequest) is not public in MetricDefinition; cannot be accessed from outside package
+        FollowerResult.MetricDefinition definition = new FollowerResult.MetricDefinition(r);
+                                                     ^
+D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\data\local\analytics\ProjectionPreparationDeviceTest.java:84: error: MetricSample(FollowerRequest,MetricDefinition,Long,MissingReason,long,Source,String) is not public in MetricSample; cannot be accessed from outside package
+                new FollowerResult.MetricSample(r, definition, value, null, at, FollowerResult.Source.MO_PHONG, "FAKE"),
+                ^
+D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\data\local\analytics\ProjectionPreparationDeviceTest.java:83: error: FollowerResult(Status,MetricDefinition,MetricSample,Failure,SocialError,Long) is not public in FollowerResult; cannot be accessed from outside package
+        return new FollowerResult(FollowerResult.Status.SUCCESS, definition,
+               ^
+Note: D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\ui\BriefFormInstrumentedTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 errors
+
+> Task :app:compileDebugAndroidTestJavaWithJavac FAILED
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:lintAnalyzeDebug
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+
+
+[Incubating] Problems report is available at: file:///D:/CNTT/mobile/Social_Pilot-SP046-production/android/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugAndroidTestJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\data\local\analytics\ProjectionPreparationDeviceTest.java:82: error: MetricDefinition(FollowerRequest) is not public in MetricDefinition; cannot be accessed from outside package
+          FollowerResult.MetricDefinition definition = new FollowerResult.MetricDefinition(r);
+                                                       ^
+  D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\data\local\analytics\ProjectionPreparationDeviceTest.java:84: error: MetricSample(FollowerRequest,MetricDefinition,Long,MissingReason,long,Source,String) is not public in MetricSample; cannot be accessed from outside package
+                  new FollowerResult.MetricSample(r, definition, value, null, at, FollowerResult.Source.MO_PHONG, "FAKE"),
+                  ^
+  D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\data\local\analytics\ProjectionPreparationDeviceTest.java:83: error: FollowerResult(Status,MetricDefinition,MetricSample,Failure,SocialError,Long) is not public in FollowerResult; cannot be accessed from outside package
+          return new FollowerResult(FollowerResult.Status.SUCCESS, definition,
+                 ^
+  Note: D:\CNTT\mobile\Social_Pilot-SP046-production\android\app\src\androidTest\java\com\socialpilot\app\ui\BriefFormInstrumentedTest.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  3 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+
+BUILD FAILED in 2m 40s
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+65 actionable tasks: 16 executed, 49 up-to-date

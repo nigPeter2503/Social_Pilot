@@ -1,0 +1,28 @@
+{
+  "assessmentDate": "2026-12-11",
+  "publicDocumentationOnly": true,
+  "authenticatedGraphApiRequests": 0,
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page-post/",
+      "kind": "PRIMARY_META_V27_REFERENCE",
+      "supports": "shares is a struct containing count; page-post read fields and errors",
+      "doesNotEstablish": "Missing shares means zero for this post/current token/version"
+    },
+    {
+      "url": "https://stackoverflow.com/questions/23859556/facebook-graph-api-endpoint-for-getting-likes-shares-comments-for-posts",
+      "kind": "HISTORICAL_COMMUNITY_2016",
+      "supports": "Historical observation of zero-share posts omitting shares",
+      "doesNotEstablish": "Current Meta v27 contractual guarantee or actual post count"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/insights/",
+      "kind": "PRIMARY_META_REFERENCE",
+      "supports": "post_impressions deprecated above v25; post_media_view and unique-viewer metrics have their own semantics",
+      "doesNotEstablish": "A supported equivalent denominator for unchanged engagement/impression formula"
+    }
+  ],
+  "wireEvidence": "ONLY_NORMALIZED_PARTIAL_PROVIDER_OMITTED_WAS_RETAINED;EXACT_ABSENT_VS_NULL_SHAPE_NOT_RECONSTRUCTABLE",
+  "hypothesis": "NO_SHARE_COUNT_IS_PLAUSIBLE_BUT_UNPROVEN",
+  "noUnsupportedOrPermissionConclusion": true
+}

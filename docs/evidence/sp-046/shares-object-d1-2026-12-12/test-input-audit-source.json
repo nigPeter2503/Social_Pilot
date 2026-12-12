@@ -1,0 +1,17 @@
+{
+  "captureParentHead": "f6573d7fdce2d02e8fb22dab59bf626fe81d79da",
+  "files": [
+    {
+      "path": "scripts/sp046-share-test-input.cjs",
+      "sha256Lf": "c022637287750e65810eed606ce59b3f80b7dfe6e35b81a82baef74bb0aac5d1"
+    },
+    {
+      "path": "scripts/sp046-share-test-input.test.cjs",
+      "sha256Lf": "7be41cf7ffaa0312beec511bbc37a57d300a707f5eeaa91a7d463825caf2b102"
+    }
+  ],
+  "newMetaGet": 0,
+  "tests": 35,
+  "newCases": 6,
+  "androidTestsRerun": false
+}
