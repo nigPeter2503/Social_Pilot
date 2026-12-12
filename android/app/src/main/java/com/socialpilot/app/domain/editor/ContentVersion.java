@@ -20,7 +20,8 @@ public final class ContentVersion {
         if (this.versionId.equals(this.parentVersionId)) {
             throw new IllegalArgumentException("a version cannot be its own parent");
         }
-        this.text = required("text", text);
+        required("text", text);
+        this.text = text;
         this.imageReference = optional(imageReference);
         if (createdAtEpochMillis <= 0) {
             throw new IllegalArgumentException("createdAtEpochMillis must be positive");

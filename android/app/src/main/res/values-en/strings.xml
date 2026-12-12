@@ -327,4 +327,9 @@
   <string name="dashboard_time_unknown">time unknown</string>
   <string name="dashboard_no_growth">Growth unavailable: baseline measurement is missing.</string>
   <string name="dashboard_no_posts">Top posts: no compatible sample yet.</string>
+  <string name="editor_profile_count">%1$s · %2$d / %3$d Unicode characters</string>
+  <string name="editor_caption_invalid">Caption requires 1–2,200 Unicode characters. Longer drafts can be saved; edit before approving or sending.</string>
+  <string name="editor_image_details">%1$s · %2$d bytes · %3$d × %4$d px</string>
+  <string name="editor_image_profile_invalid">Image outside publishing limits: %1$s · %2$d bytes · %3$d × %4$d px</string>
+  <string name="editor_image_profile_help">Facebook: JPEG/PNG up to 10 MB. Instagram: JPEG up to 8 MB, width 320–1,440 px, ratio 4:5–1.91:1. A valid image is required before approval.</string>
 </resources>

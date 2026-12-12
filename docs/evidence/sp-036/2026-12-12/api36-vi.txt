@@ -1,0 +1,28 @@
+
+com.socialpilot.app.ui.EditorPublicationProfileDeviceTest:.INSTRUMENTATION_STATUS: approvedVersionId=75f9b1db-ee5d-4472-8245-f24c98fd0161
+INSTRUMENTATION_STATUS: briefId=218420a7-499b-4142-9af3-7bd636c1a68d
+INSTRUMENTATION_STATUS: bytes=5050
+INSTRUMENTATION_STATUS: channelId=76b78b5c-3269-490f-8164-dfed41ef2668
+INSTRUMENTATION_STATUS: locale=vi
+INSTRUMENTATION_STATUS: mime=image/jpeg
+INSTRUMENTATION_STATUS: previewScreenshot=/storage/emulated/0/Android/data/com.socialpilot.app/files/sp036-preview-jpg.png
+INSTRUMENTATION_STATUS: sha256=af29d1b6271ce443646b47ca9bb00894c3c19dc992def9d8fe65d325d2e2aa6a
+INSTRUMENTATION_STATUS_CODE: 2
+....INSTRUMENTATION_STATUS: approvedVersionId=d62b91bf-9d4d-40e2-af61-037c843a25b1
+INSTRUMENTATION_STATUS: briefId=f91a2afa-49d5-4dfb-8b2d-fbd7ec7d8fa5
+INSTRUMENTATION_STATUS: bytes=3156
+INSTRUMENTATION_STATUS: channelId=39877358-295d-4526-b2fe-41f9be372f43
+INSTRUMENTATION_STATUS: locale=vi
+INSTRUMENTATION_STATUS: mime=image/png
+INSTRUMENTATION_STATUS: previewScreenshot=/storage/emulated/0/Android/data/com.socialpilot.app/files/sp036-preview-png.png
+INSTRUMENTATION_STATUS: sha256=f0bf94e598b8941b9461ed8438aae8709932cde903f6c5573ee660cf1a23a15f
+INSTRUMENTATION_STATUS_CODE: 2
+.
+com.socialpilot.app.ui.EditorPreviewInstrumentedTest:...........
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:......
+
+Time: 40.301
+
+OK (23 tests)
+
+
