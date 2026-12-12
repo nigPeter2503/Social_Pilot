@@ -26,7 +26,7 @@ public final class SharedUrlInstrumentedTest {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
                 .getInstrumentation().getTargetContext().getApplicationContext();
         String topic = "SP037 shared " + UUID.randomUUID();
-        String url = "https://en.wikipedia.org/wiki/Java_(programming_language)";
+        String url = "https://example.com/article?q=!#ACTION_SEND";
         Intent share = new Intent(app, MainActivity.class);
         share.setAction(Intent.ACTION_SEND);
         share.setType("text/plain");
@@ -60,6 +60,35 @@ public final class SharedUrlInstrumentedTest {
         } finally {
             app.container().database.getOpenHelper().getWritableDatabase().execSQL(
                     "DELETE FROM briefs WHERE topic = ?", new Object[] {topic});
+        }
+    }
+
+    @Test public void manuallyEnteredFragmentIsPersistedUnchanged() throws Exception {
+        SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
+                .getInstrumentation().getTargetContext().getApplicationContext();
+        String topic = "SP037 manual " + UUID.randomUUID();
+        String url = "https://example.com/article?q=!#ACTION_SEND";
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            activity.onActivity(screen -> {
+                screen.findViewById(R.id.homeCreateBrief).performClick();
+                ((EditText) screen.findViewById(R.id.topicInput)).setText(topic);
+                ((EditText) screen.findViewById(R.id.goalInput)).setText("Goal");
+                ((EditText) screen.findViewById(R.id.audienceInput)).setText("Audience");
+                ((EditText) screen.findViewById(R.id.toneInput)).setText("Tone");
+                ((CompoundButton) screen.findViewById(R.id.sourceUrlSwitch)).setChecked(true);
+                ((EditText) screen.findViewById(R.id.sourceInput)).setText(url);
+                screen.findViewById(R.id.saveButton).performClick();
+            });
+            for (int i = 0; i < 200 && app.container().database.briefs().countByTopic(topic) == 0; i++) Thread.sleep(20);
+            assertEquals(1, app.container().database.briefs().countByTopic(topic));
+            try (Cursor rows = app.container().database.getOpenHelper().getReadableDatabase().query(
+                    "SELECT s.value FROM brief_sources s JOIN briefs b ON b.briefId=s.briefId WHERE b.topic=?",
+                    new Object[]{topic})) {
+                assertTrue(rows.moveToFirst()); assertEquals(url, rows.getString(0));
+            }
+        } finally {
+            app.container().database.getOpenHelper().getWritableDatabase().execSQL(
+                    "DELETE FROM briefs WHERE topic=?", new Object[]{topic});
         }
     }
 
