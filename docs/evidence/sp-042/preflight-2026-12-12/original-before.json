@@ -1,0 +1,32 @@
+[
+  {
+    "mtimeUtc": "2026-10-10T15:02:06.8487004Z",
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img",
+    "sha256": "1ABC33F0030368AE3BF542DFD3D6DA9CB1C1FD17E948DBFDAEF77A86FD44A018",
+    "bytes": 10158080
+  },
+  {
+    "mtimeUtc": "2026-12-09T10:44:22.9214360Z",
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img.qcow2",
+    "sha256": "D38F10A6082D61C4ABBB2E415071CED4E221DEEB25CA5FE3F007695874E970F5",
+    "bytes": 9702211584
+  },
+  {
+    "mtimeUtc": "2026-10-10T15:00:34.4350464Z",
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\encryptionkey.img",
+    "sha256": "522BD0B6A2C92E37DE465059BB9487BB9597A9AAE032B469A8EBE0B38146D8C3",
+    "bytes": 18874368
+  },
+  {
+    "mtimeUtc": "2026-12-09T09:58:19.5480151Z",
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\encryptionkey.img.qcow2",
+    "sha256": "57F5A729FBE59EE10186300C40A5BA226579B16767105347B807767428AE1BE9",
+    "bytes": 8454144
+  },
+  {
+    "mtimeUtc": "2026-10-10T15:01:56.0385503Z",
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\config.ini",
+    "sha256": "FEC7F7A70B44BCFA5807FDFC6F75BD1C6FC02024E7800D147E408822D3CEBA2E",
+    "bytes": 1344
+  }
+]

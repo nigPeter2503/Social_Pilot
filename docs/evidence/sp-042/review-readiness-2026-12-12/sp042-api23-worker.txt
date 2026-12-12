@@ -1,0 +1,16 @@
+
+
+com.socialpilot.app.core.CommentRoomDeviceTest:.
+
+
+
+Time: 0.295
+
+
+
+OK (1 test)
+
+
+
+
+

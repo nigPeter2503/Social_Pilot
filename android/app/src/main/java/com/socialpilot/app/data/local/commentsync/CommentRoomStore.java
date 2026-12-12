@@ -36,6 +36,19 @@ public final class CommentRoomStore {
         }
     };
 
+    /** IO only. Reconstruct and validate saved definitions; never expose persisted cursors. */
+    public List<CommentPageRequest> inboxQueries() {
+        return db.runInTransaction(() -> {
+            List<CommentPageRequest> queries = new ArrayList<>();
+            for (String fingerprint : dao.inboxFingerprints()) {
+                CommentPageRequest query = tx.query(fingerprint);
+                if (query == null) throw new IllegalStateException("Invalid saved comment query");
+                queries.add(query);
+            }
+            return queries;
+        });
+    }
+
     private static void requireUpdated(int count) {
         if (count != 1) throw new IllegalStateException("Missing sync row");
     }

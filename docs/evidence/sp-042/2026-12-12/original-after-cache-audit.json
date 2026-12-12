@@ -1,0 +1,32 @@
+[
+  {
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img.qcow2",
+    "mtimeMatches": false,
+    "hashMatches": true,
+    "bytesMatch": true
+  },
+  {
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img",
+    "mtimeMatches": false,
+    "hashMatches": true,
+    "bytesMatch": true
+  },
+  {
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\encryptionkey.img",
+    "mtimeMatches": false,
+    "hashMatches": true,
+    "bytesMatch": true
+  },
+  {
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\encryptionkey.img.qcow2",
+    "mtimeMatches": false,
+    "hashMatches": true,
+    "bytesMatch": true
+  },
+  {
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\config.ini",
+    "mtimeMatches": false,
+    "hashMatches": true,
+    "bytesMatch": true
+  }
+]

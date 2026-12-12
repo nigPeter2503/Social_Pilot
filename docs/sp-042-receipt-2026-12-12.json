@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-12",
+  "zone": "Asia/Saigon",
+  "sourceCaptureBase": "24e1547",
+  "main": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+  "branch": "feat/sp-042-unified-comment-inbox",
+  "sourceManifestSha256": "5e74824043ba8378b0bf4817365f405ba7460dcf571049775521b45f60109da2",
+  "sourceStatus": "VERIFIED_CONTENT_MANIFEST; publication commit must contain identical source bytes",
+  "schema": "production v7; no schema/migration/shared binding change relative to main",
+  "jvm": {
+    "tests": 795,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 56
+  },
+  "inboxJvm": {
+    "projection": 9,
+    "refreshListener": 4,
+    "total": 13
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "device": {
+    "api23": {
+      "suite": 18,
+      "restartSeed": 2,
+      "restartResume": 2,
+      "workerFixtureRunner": 1,
+      "total": 23
+    },
+    "api36": {
+      "suite": 18,
+      "restartSeed": 2,
+      "restartResume": 2,
+      "workerFixtureRunner": 1,
+      "total": 23
+    },
+    "totalFinalExecutions": 46,
+    "runnerNote": "Default AndroidJUnitRunner for real application tests; CommentDeviceRunner only for productionRoomCancellationKeepsOtherAndNewRevisionWork. Two phase-dependent methods excluded from general suite; actually executed in seed/resume. Both runner APKs are built from the final identical source manifest; the runner property changes only instrumentation application selection.",
+    "source": "MO_PHONG/isolated Room/renderer; normal AppContainer v7 binding verified; no live acceptance",
+    "filters": "Room exact IDs and combinations, reauth cache, scoped cleanup; actual UI spinner selection exact IDs with real cache NOT_RUN",
+    "screenshots": "View captures with actual theme background after rendering MO_PHONG, not device-wide screenshots or provider data. Manual large-font visual audit NOT_RUN"
+  },
+  "refresh": "Repository/coordinator MockWebServer JVM regression + listener ownership tests. No provider refresh invoked.",
+  "provider": {
+    "approvedGet": 0,
+    "approvedWrite": 0,
+    "livePhase": "NOT_RUN",
+    "newMetaDispatchByTask": 0,
+    "cacheAudit": "Wi-Fi/data off, airplane enabled, deny-only proxy with no upstream; host snapshot loopback only. This is not a whole-session packet capture proving all-app zero IO."
+  },
+  "realCache": {
+    "originalPackage": {
+      "database": 7,
+      "channels": 0,
+      "posts": 0,
+      "queries": 0,
+      "comments": 0
+    },
+    "manualqa": {
+      "database": 6,
+      "channels": 2,
+      "posts": 1,
+      "queries": 0,
+      "comments": 0,
+      "storedCapabilities": "EMPTY"
+    },
+    "realThreadsOnIntegratedInbox": "NOT_VERIFIED_NO_USABLE_CACHE",
+    "rawTemporaryDb": "DELETED",
+    "auditClone": "DELETED_AFTER_HASH_VERIFICATION",
+    "originalIntegrity": "all recorded hash/size/mtime MATCH"
+  },
+  "gates": {
+    "issue44RealCommentsAndFilters": "NOT_MET_API_THAT; local fixtures PASS",
+    "issue44OfflineRestartAndStates": "PARTIAL: fixture restart and VI/EN PASS, true two-thread cache unavailable",
+    "briefW45F6B1": "NOT_MET_API_THAT",
+    "briefW45F9B2": "NOT_MET_API_THAT",
+    "briefW45StatesViEn": "PASS_MO_PHONG; human visual review pending"
+  },
+  "notRun": [
+    "True FB+IG threads on integrated inbox",
+    "Real three-filter expected/actual IDs",
+    "Real refresh twice/dedup on this source",
+    "Real two-thread timestamps after offline process restart",
+    "Full device large-font/accessibility visual audit",
+    "Full migration matrix on this source (schema unchanged)",
+    "Minh/Thien consumer ACK and 2 human approvals"
+  ],
+  "publication": "Draft PR only; actual publication head/CI/reviews in external SP-042-PUBLICATION-2026-12-12.json and PR readback; no request review/comment/merge/Done",
+  "apks": [
+    {
+      "file": "production-app.apk",
+      "bytes": 9220775,
+      "sha256": "617a6900db4cec5f8f261f910ed1a399e1ee4c828ba7e790371e0644b0942bbb"
+    },
+    {
+      "file": "production-test.apk",
+      "bytes": 1348609,
+      "sha256": "04783071f9ffd82670e36ddade3c53fbabb21f2f7339f89dafe030209577cffc"
+    },
+    {
+      "file": "qa-app.apk",
+      "bytes": 9220768,
+      "sha256": "1dbe00738c18ba0bb6685fc2382f82c0fb0827faa8d601a976a55fee626976f2"
+    },
+    {
+      "file": "qa-test-default.apk",
+      "bytes": 1348603,
+      "sha256": "36910e9e902b09a5b849eee63a0a18bf79a7acdd9da349aba9371a26af92d70f"
+    },
+    {
+      "file": "qa-test-fixture.apk",
+      "bytes": 1354929,
+      "sha256": "8e04af37ef64292350a6648627a30d519294d34f9b10076071e79f81e03b356f"
+    }
+  ],
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/InboxCacheDeviceTest.java",
+      "sha256": "241b4c8149fb665f7961468088dbc8ec39ef2be26903fff9c2de133055bb103a"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/InboxDiscoveryDeviceTest.java",
+      "sha256": "b08f069a27c0fd58d21db1bb745ead5bf50c9ba169f028362980d8fa7dc9c15b"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/MainActivityConnectionDeviceTest.java",
+      "sha256": "41791fbb834574cfefbc9c53370e875b99e3c16c2aaf34610b118a0c142323c6"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/inbox/InboxUiDeviceTest.java",
+      "sha256": "3c2bf7b0d2dee94cccecbea835dcaaefa33e6b6a169922b57cc8238b21150113"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "222a3bd15d04896e95031a619c2a87290c2361a2fd51c056e38206f35ba80623"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/commentsync/CommentRoomStore.java",
+      "sha256": "49ed535a91b5ce0dd28e9fa0ff05687d5beed2bd9a1679e8ac40bd08d45fd38e"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/commentsync/CommentSyncDao.java",
+      "sha256": "c613036e48d6b441f309237c9af7dbbbca60c09713a65954f4b8abb49ed5fb51"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/CommentInbox.java",
+      "sha256": "17725d09ce9ed33525cd8147c7227b36eaaf1b521399ad3bde736339c7126415"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/InboxRefresh.java",
+      "sha256": "a7d81dce45f3a80a6573175899b0c0a6ada9e6fdae55cbe46716f3071c463c16"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/InboxRepository.java",
+      "sha256": "d428f020b0252d7da51096aed449c2039cbeb2504f67d6262ab4bd0246ef1047"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java",
+      "sha256": "d928434e59f3969e5605dec99ff755ac1ec54b96fcab8fb0abf33476289eab0c"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxActivity.java",
+      "sha256": "361d628d9cac03c077c06607cd787ff7dcce87c70357c4da312f1abd352066af"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxViewModel.java",
+      "sha256": "b39215672393caec7bb90ce8e564f463044571d58e8a732f6f1ca3d1ac15c1d1"
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_inbox.xml",
+      "sha256": "3f20730e729ddafbd162faa9574dbc4a8da810bc34de529601f52cb93105a736"
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_main.xml",
+      "sha256": "9d0944f541c52c9e22fccbfb2975fba14545a5a625c33ba7080292101f25ff52"
+    },
+    {
+      "path": "android/app/src/main/res/values-en/inbox_strings.xml",
+      "sha256": "1b06c842343eb66ace765c98274c86f6cff3d19b6956c3ae9c3d829a4bbf21b9"
+    },
+    {
+      "path": "android/app/src/main/res/values/inbox_strings.xml",
+      "sha256": "6a0931efadcb67d1d4ac4d7f7255315d2a583f6d3d7507db6bb5e1e3899536eb"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/comment/CommentInboxTest.java",
+      "sha256": "5a66b9db4eff8b89bb385a76d09323b43d18fac47cd30232bb96b5bfa3469058"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/comment/InboxRefreshTest.java",
+      "sha256": "1da6dcc47383146c81dc139ef0874221cc51f29548e10063f8fc107b5a86475f"
+    }
+  ],
+  "packet": "Social_Pilot/docs/sp-042-verification-2026-12-12.md"
+}
