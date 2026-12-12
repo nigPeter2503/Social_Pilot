@@ -1,3 +1,14 @@
+## Phương án numeric E/rate, chuẩn bị offline · 12/12/2026
+
+- [x] Đọc source/contracts/remote và tài liệu Meta, so sánh giữstrict-impression với proposed observed/follower rate; khôngGraphGET.
+- [x] Chuẩn bị prototype test-only vớidefinitionID riêng, observationwindow/maxskew, missing/zero/overflow/provenance guards; replay rawcapture thật vàfixture follower cónhãn.
+- [x] Lập exact2URL/6phase/6GET mới, phân biệt HTTPrequests vớiproviderwork; defaultlocked chờbudget vàcontractACK, không dùng6slots cũ.
+- [x] Build/unit/lint/JSON/link/secret/diff/source selfreview vàghi rõprototype khôngproduction/chưalive.
+- [x] Publication artifacts/body đã chuẩn bị cho mộtcommit; head/CI/reviews/receipt/master sẽ đọc lại saupush.
+- [x] Chuẩn bị targetedcomment PR127 nhờĐạt/Thiện; gửi saupublication theo userủyquyền, linkthực lưu workspace receipt/master.
+
+---
+
 ## Hoàn thiện kiểm chứng production/consumer offline · 12/12/2026
 
 - [x] Đọc lại remote Issue22/48, PR127/85/reviews và source; giữ17/23GET, không Meta hoặc liveclone mutation.

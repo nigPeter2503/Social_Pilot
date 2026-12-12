@@ -233,7 +233,8 @@
   "blockers": [
     {
       "owner": "Nghị/SP046 with contract/product decision if changed formula required",
-      "required": "Compatible independently evidenced measurement windows for numericE, supported denominator and explicit semantics for numericER; current raw data timestamps cannot be rewritten"
+      "required": "Decision on explicitly named observed engagement/window30s and follower-based rate; prototype tested offline, legacy semantics unchanged. Runtime implementation and six new GET need separate gates.",
+      "proposal": "docs/contracts/sp046-observed-follower-six-get-proposal.json"
     },
     {
       "owner": "Thiện/SP020-SP047 consumer",
@@ -602,7 +603,26 @@
     "ticketComplete": false
   },
   "latestVerificationSource": {
-    "parentHead": "cd1382bd63683cb37aa9a546df988d869dfc754c",
-    "sourceIdentification": "PARENT_PLUS_LF_NORMALIZED_SHA256_TEST_OVERLAY"
+    "parentHead": "7decccbbae84c39d6b5c4a9b6b20dd59cf9d000d",
+    "sourceIdentification": "PARENT_PLUS_LF_NORMALIZED_TEST_ONLY_OVERLAY",
+    "sourceManifest": "docs/evidence/sp-046/numeric-proposal-2026-12-12/source-manifest.json"
+  },
+  "numericProposal20261212": {
+    "report": "docs/sp-046-numeric-options-2026-12-12.md",
+    "results": "docs/evidence/sp-046/numeric-proposal-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/numeric-proposal-2026-12-12/source-manifest.json",
+    "proposal": "docs/contracts/sp046-observed-follower-six-get-proposal.json",
+    "newMetaGet": 0,
+    "requestedAdditionalGet": 6,
+    "newApprovedGet": 0,
+    "defaultProductionEnabled": false,
+    "proposedObservedERealReplay": [
+      1,
+      1
+    ],
+    "realRate": null,
+    "legacyFormulaChanged": false,
+    "contractDecision": "PENDING_DAT_THIEN_OWNER",
+    "runtimeHarnessReady": false
   }
 }

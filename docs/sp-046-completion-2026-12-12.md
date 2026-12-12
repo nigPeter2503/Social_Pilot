@@ -1,3 +1,5 @@
+> Phương án numeric đã chuẩn bị: [observed engagement/window30s và rate theo currentPagefollowers](sp-046-numeric-options-2026-12-12.md), definition riêng/chưaaccept/defaultoff; prototype850JVM/44Node PASS, realproposalE1→1 nhưng realrate chưa có follower cùngwindow. Đề xuất6GET mới/2URL, approved0/used0; vẫn17/23,6slots target khác khóa. Cần policy/DTOdecision và liveharness triểnkhai-review trước arm.
+
 # SP-046: kiểm chứng production và consumer bằng dữ liệu thật đã thu
 
 Lượt này không gọi Meta Graph GET mới: ngân sách giữ **17/23 đã dùng**, sáu lượt khác target vẫn khóa. Không boot hoặc sửa clone live SP045_Live, AVD/app gốc; chỉ chạy trên hai AVD QA riêng và database `sp046-public-share-production-replay.db` trong package `com.socialpilot.app.sp046v8qa`.
