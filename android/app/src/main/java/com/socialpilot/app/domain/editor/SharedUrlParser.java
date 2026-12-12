@@ -39,7 +39,7 @@ public final class SharedUrlParser {
             try {
                 URI uri = new URI(candidate);
                 String host = uri.getHost();
-                if (host == null || uri.getUserInfo() != null || uri.getFragment() != null
+                if (host == null || uri.getUserInfo() != null
                         || !host.contains(".") || host.endsWith(".")
                         || host.toLowerCase(java.util.Locale.ROOT).endsWith(".local")
                         || host.matches("[0-9.]+")) continue;

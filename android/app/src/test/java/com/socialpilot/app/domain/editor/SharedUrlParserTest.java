@@ -12,8 +12,9 @@ public final class SharedUrlParserTest {
         assertEquals(url, SharedUrlParser.firstPublicWebUrl("Read (" + url + ")."));
         assertEquals("https://example.com/a?value=!", SharedUrlParser.firstPublicWebUrl(
                 "https://example.com/a?value=!"));
-        for (String suffix : new String[]{"/a?value=!", "/path;", "/path.", "/a?value=,"}) {
+        for (String suffix : new String[]{"/a?value=!", "/path;", "/path.", "/a?value=,", "/article?q=!#ACTION_SEND"}) {
             String link = "https://example.com" + suffix;
+            assertEquals(link, SharedUrlParser.firstPublicWebUrl(link));
             assertEquals(link, SharedUrlParser.firstPublicWebUrl("Read " + link));
             assertEquals(link, SharedUrlParser.firstPublicWebUrl("Read (" + link + ")."));
         }
