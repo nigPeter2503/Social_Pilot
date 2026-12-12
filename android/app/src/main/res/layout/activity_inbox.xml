@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/inboxRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/inbox_title" android:textSize="24sp" android:accessibilityHeading="true" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inbox_cache_notice" />
+    <Spinner android:id="@+id/inboxChannel" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="@string/inbox_channel" />
+    <Spinner android:id="@+id/inboxPost" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="@string/inbox_post" />
+    <Spinner android:id="@+id/inboxHandled" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="@string/inbox_handled" />
+    <Button android:id="@+id/inboxReload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_reload" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:id="@+id/inboxContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" />
+    </ScrollView>
+</LinearLayout>

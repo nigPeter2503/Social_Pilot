@@ -1,0 +1,14 @@
+<resources>
+ <string name="inbox_title">Comment inbox</string>
+ <string name="inbox_cache_notice">Saved comments only. Network refresh and replies are not available here yet.</string>
+ <string name="inbox_channel">All channels</string><string name="inbox_post">All posts</string>
+ <string name="inbox_handled">Processing status</string><string name="inbox_all">All statuses</string>
+ <string name="inbox_done">Handled</string><string name="inbox_pending">Unhandled</string>
+ <string name="inbox_reload">Reload saved comments</string><string name="inbox_loading">Loading saved comments…</string>
+ <string name="inbox_error">Unable to read saved comments. Try again.</string>
+ <string name="inbox_permission_error">The last sync needs attention. Saved comments may still be available.</string>
+ <string name="inbox_offline">Offline · saved comments</string><string name="inbox_sync">Last complete sync</string>
+ <string name="inbox_never">Not completed</string><string name="inbox_content_missing">Content unavailable or deleted</string>
+ <string name="inbox_no_matches">No saved comments match these filters. This does not confirm an empty inbox on the platform.</string>
+<string name="inbox_fresh">Recently synced</string><string name="inbox_stale">Old or incomplete cache</string>
+</resources>

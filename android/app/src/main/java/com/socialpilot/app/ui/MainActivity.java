@@ -179,6 +179,7 @@ public final class MainActivity extends AppCompatActivity {
             renderFacebookConnection();
             renderInstagramControls();
         });
+        binding.openInbox.setOnClickListener(v -> startActivity(new Intent(this, com.socialpilot.app.ui.inbox.InboxActivity.class)));
         binding.openAiKeysButton.setOnClickListener(view -> startActivity(new Intent(this, AiKeysActivity.class)));
         binding.connectInstagramButton.setOnClickListener(view -> startConnection(Platform.INSTAGRAM));
         model.disconnectState().observe(this, state -> {

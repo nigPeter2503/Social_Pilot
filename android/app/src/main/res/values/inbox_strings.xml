@@ -1,0 +1,14 @@
+<resources>
+ <string name="inbox_title">Hộp thư bình luận</string>
+ <string name="inbox_cache_notice">Chỉ xem bình luận đã lưu. Chưa hỗ trợ làm mới qua mạng và trả lời tại đây.</string>
+ <string name="inbox_channel">Tất cả kênh</string><string name="inbox_post">Tất cả bài</string>
+ <string name="inbox_handled">Trạng thái xử lý</string><string name="inbox_all">Tất cả trạng thái</string>
+ <string name="inbox_done">Đã xử lý</string><string name="inbox_pending">Chưa xử lý</string>
+ <string name="inbox_reload">Đọc lại bình luận đã lưu</string><string name="inbox_loading">Đang đọc bình luận đã lưu…</string>
+ <string name="inbox_error">Không đọc được bình luận đã lưu. Hãy thử lại.</string>
+ <string name="inbox_permission_error">Lần đồng bộ gần nhất cần kiểm tra. Bình luận đã lưu có thể vẫn đọc được.</string>
+ <string name="inbox_offline">Ngoại tuyến · bình luận đã lưu</string><string name="inbox_sync">Đồng bộ đầy đủ gần nhất</string>
+ <string name="inbox_never">Chưa hoàn tất</string><string name="inbox_content_missing">Nội dung không có hoặc đã bị xóa</string>
+ <string name="inbox_no_matches">Không có bình luận đã lưu khớp bộ lọc. Điều này chưa xác nhận hộp thư trên nền tảng đang rỗng.</string>
+<string name="inbox_fresh">Vừa đồng bộ</string><string name="inbox_stale">Dữ liệu cũ hoặc chưa đầy đủ</string>
+</resources>
