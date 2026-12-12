@@ -1,3 +1,19 @@
+## Hoàn thiện kiểm chứng production/consumer offline · 12/12/2026
+
+- [x] Đọc lại remote Issue22/48, PR127/85/reviews và source; giữ17/23GET, không Meta hoặc liveclone mutation.
+- [x] Thêm replay capture đã lọc vào private QA DBv7→v8; default Provider/registry/Room/repository/DTO thật, actual rawIDs/timestamps, alignmentnull.
+- [x] Chạy restart qua process khác, exact durable UUID/input refs/source/null reasons và rawdata; kiểm filter/freshness/cancel/lifecycle/revision.
+- [x] Đối chiếu consumer PR85 bằng source pinned, lập adapter/handoff kỹ thuật nếu có thể trongSP046, không kýACK thayThiện.
+- [x] Xác minh tài liệuprovider về alignment/denominator; ghi decision hiện có, không alias hoặc sửa semantics để đánhDone.
+- [x] Build/JVM/lint/deviceQA phù hợp; tựreview correctness/JSON/link/secret/diff.
+- [x] Evidence/manifests/handoff/PRbody đã chuẩn bị để mộtcommit/push; publicationhead/CI/reviews/master/receipt được ghi ngoài repo sau push.
+
+Các checklist phía dưới là lịch sử.
+
+Kết quả kỹ thuật: API23/36 mỗiAPI3phase replay+15regression, JVM840/lint0error71warning/Node39 PASS; noGET,17/23 vẫn giữ. Không tự ký consumerACK/review hoặc tạo alignment/denominator giả; numericrealE/ER và actualSP047screen còn giới hạn đúng report.
+
+---
+
 ## PUBLIC_VS/rawT1T2 đã thực thi · 12/12/2026
 
 - [x] Nhậncounter1, giữ duyệt1mới+8cũ, preflight/source/APK/signer/grant/14root/Room/pending0 và listener→boot/probes PASS.

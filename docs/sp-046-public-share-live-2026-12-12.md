@@ -1,3 +1,5 @@
+> Hiện hành12/12: đã hoàn tất [QA dữ liệu thật → Roomv8/default binding/repository/DTO và consumer boundary](sp-046-completion-2026-12-12.md) trênAPI23/36:6phase replay +30regression PASS, JVM840/lint0error71warning,0GET mới. UUID/query/input refs bền sau restart; shares1→1, E/ER giữnull đúngguard. Minh không còn là đầu vào bắt buộc cho raw/RoomQA; actualSP047 screen/personalACK và human approvals chưa có. Các capture/trạng thái bên dưới giữ lịch sử.
+
 # SP-046: public-share verify, raw T1/T2 và offline readback · 12/12/2026
 
 **9/9 phase PASS; đã dùng tổng17/23 GET,6slots khác target vẫn khóa.** Shares hiện được API trả numeric1 và lưu Room thật ở cảT1/T2. Chưa hoàn tất numeric engagement/rate hoặc toàn bộ SP046.

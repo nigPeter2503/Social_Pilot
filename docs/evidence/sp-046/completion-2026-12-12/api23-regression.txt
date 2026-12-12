@@ -1,0 +1,439 @@
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=registryConflictAndMissingAlignmentCannotPromoteMetrics
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=registryConflictAndMissingAlignmentCannotPromoteMetrics
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=realMetricProviderWithUnreadableCredentialCannotSendHttpOrProduceZero
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=realMetricProviderWithUnreadableCredentialCannotSendHttpOrProduceZero
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=revisionAndVersionChangesRejectStaleOrUnknownCollectionBeforeProvider
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=revisionAndVersionChangesRejectStaleOrUnknownCollectionBeforeProvider
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=defaultProviderAndFactoryOnMainThreadDoNotOpenRoomOrCollect
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=defaultProviderAndFactoryOnMainThreadDoNotOpenRoomOrCollect
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=frozenCohortResolvesOwnedIdsAndChunksWithoutDuplicatingFollower
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=frozenCohortResolvesOwnedIdsAndChunksWithoutDuplicatingFollower
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=onlyExplicitRefreshCollectsAndDoesNotGrantCapability
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=onlyExplicitRefreshCollectsAndDoesNotGrantCapability
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=explicitSyntheticEngagementRefreshUsesPinnedComponentsWithoutInventingAlignment
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=explicitSyntheticEngagementRefreshUsesPinnedComponentsWithoutInventingAlignment
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=channelsConnectedAfterBindingAppearWithoutRecreatingProvider
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=channelsConnectedAfterBindingAppearWithoutRecreatingProvider
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=unverifiedRateIsReadableAsAGapButCannotStartAnyCollection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=unverifiedRateIsReadableAsAGapButCannotStartAnyCollection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=queuedCallbacksAreDroppedAfterDisconnectOrCancel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=queuedCallbacksAreDroppedAfterDisconnectOrCancel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=cachedEngagementKeepsNullAlignmentAndExactInputsAcrossDatabaseReopen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=cachedEngagementKeepsNullAlignmentAndExactInputsAcrossDatabaseReopen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=normalApplicationUsesReadyDefaultBinding
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=normalApplicationUsesReadyDefaultBinding
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=engagementPlanPinsThreeExactOperationsAndChunksTheWholeCohort
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=engagementPlanPinsThreeExactOperationsAndChunksTheWholeCohort
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.local.analytics.ProjectionProductionDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=failed78MigrationRollsBackRootsAndCanReopen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionProductionDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=failed78MigrationRollsBackRootsAndCanReopen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionProductionDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=realEvidenceSurvives7To8ThenProductionFactoryAndDtoReplayWithoutHttp
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionProductionDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=15
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=realEvidenceSurvives7To8ThenProductionFactoryAndDtoReplayWithoutHttp
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.ProjectionProductionDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 1.58
+
+
+
+OK (15 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

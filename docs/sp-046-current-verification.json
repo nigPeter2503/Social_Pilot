@@ -14,13 +14,13 @@
     "suites": 63,
     "failures": 0,
     "errors": 0,
-    "provenance": "PREPARATION_PASS_AT_76B6CE7_SAME_ANDROID_SOURCE_NO_RERUN_DOC_ONLY"
+    "provenance": "RERUN_NORMAL_AND_QA_BUILD_PARENT_CD1382B_PLUS_TEST_OVERLAY"
   },
   "lint": {
     "errors": 0,
-    "warnings": 74
+    "warnings": 71
   },
-  "analytics": "88/88 PASS per API",
+  "analytics": "TARGETED18_EXECUTIONS_PER_API23_36_PASS_FULL88_PLUS6_HISTORICAL_SOURCE458",
   "devices": {
     "api23": {
       "suite": 88,
@@ -68,9 +68,9 @@
     }
   },
   "ticketComplete": false,
-  "sourceOverlaySha256": null,
+  "sourceOverlaySha256": "32d611a151d75916de200a94f701bd16275cea02893f457fd82a3f67e3c77a54",
   "publicationAssessmentDate": "2026-12-12",
-  "fullUiInstrumentation": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
+  "fullUiInstrumentation": "SP046_CONSUMER_BOUNDARY_PASS_PRIVATE_QA_API23_API36; SP047_ACTUAL_SCREEN_PR85_STILL_FIXTURE",
   "reviewPreparation20261211": {
     "report": "docs/sp-046-engagement-offline-2026-12-11.md",
     "receipt": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -164,7 +164,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/shares-object-d1-2026-12-12/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/completion-2026-12-12/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -849,5 +849,22 @@
     "numericRealEngagement": false,
     "numericRealRate": false,
     "ticketComplete": false
+  },
+  "completion20261212": {
+    "report": "docs/sp-046-completion-2026-12-12.md",
+    "results": "docs/evidence/sp-046/completion-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/completion-2026-12-12/source-manifest.json",
+    "newMetaGet": 0,
+    "realInputRoom8MigrationAndDefaultBinding": "PASS_API23_API36",
+    "durableQueryUuidAfterRestart": "FIVE_DISTINCT_STABLE",
+    "consumerBoundary": "PASS_CANCEL_FILTER_FRESHNESS_REVISION_LIFECYCLE",
+    "actualConsumerPr85": "FIXTURE_ONLY_READONLY_AUDIT_NO_PERSONAL_ACK",
+    "numericEer": "NULL_CURRENT_COMPATIBILITY_GUARDS_NOT_BYPASSED",
+    "requestDeprecatedImpressions": false,
+    "ticketComplete": false
+  },
+  "latestVerificationSource": {
+    "parentHead": "cd1382bd63683cb37aa9a546df988d869dfc754c",
+    "sourceIdentification": "PARENT_PLUS_LF_NORMALIZED_SHA256_TEST_OVERLAY"
   }
 }

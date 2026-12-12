@@ -1,0 +1,138 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "status": "PASS_TECHNICAL_QA_REAL_CAPTURE_TO_PRODUCTION_ROOM8_DEFAULT_BINDING_REPOSITORY_CONSUMER_BOUNDARY",
+  "sourceIdentification": "PARENT_CD1382B_PLUS_TEST_OVERLAY_SHA256",
+  "sourceManifest": "docs/evidence/sp-046/completion-2026-12-12/source-manifest.json",
+  "lastLiveHarness": "76b6ce796949ed0997071eb476a7f533afd55d27",
+  "productionProjectionSourceUnchanged": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "newMetaGet": 0,
+  "cumulativeGetUsed": 17,
+  "cumulativeApproved": 23,
+  "oldOtherTargetSlotsFrozen": 6,
+  "sourceOfInput": "REDACTED_REAL_CAPTURE_FROM_PUBLIC_SHARE_LIVE_NOT_NEW_COLLECTION",
+  "privateQaDbOnly": true,
+  "productionMigration7to8": "PASS_PRIVATE_QA_DB_BOTH_API",
+  "defaultRuntimeFactoryRegistryRepositoryDto": "PASS_NO_CUSTOM_REGISTRY",
+  "rawData": {
+    "snapshotIds": [
+      "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+      "1474c42c-0022-46ae-81a6-ef25ea2917b8"
+    ],
+    "samples": 6,
+    "attempts": 6,
+    "exactAfterMigrationAndRestart": true,
+    "reactions": [
+      0,
+      0
+    ],
+    "comments": [
+      0,
+      0
+    ],
+    "shares": [
+      1,
+      1
+    ]
+  },
+  "durableProjection": {
+    "queries": 5,
+    "uniqueUuidCommits": 5,
+    "afterRestartSameUuidAndBatch": true,
+    "dtoStableExceptFreshnessRecomputedAndChecked": true,
+    "noInputRefOrTimestampRewriting": true,
+    "providerOperations": 0
+  },
+  "consumer": {
+    "observeNoRefresh": true,
+    "workerCallbacks": true,
+    "filterQueryIsolation": true,
+    "wrongCohortExcluded": true,
+    "cancelSuppressesQueuedDelivery": true,
+    "staleRevisionSuppressesDelivery": true,
+    "closeSuppressesQueuedDelivery": true,
+    "humanAck": false,
+    "realScreenIntegration": false,
+    "actualConsumerSource": "PR85_HEAD5ECAFEC_FIXTURE_ONLY_AUDITED_READONLY"
+  },
+  "devices": {
+    "api23": {
+      "api": 23,
+      "status": "PASS",
+      "newMetaGet": 0,
+      "replayPhases": 3,
+      "regressionTests": 15
+    },
+    "api36": {
+      "replayPhases": 3,
+      "api": 36,
+      "newMetaGet": 0,
+      "regressionTests": 15,
+      "status": "PASS"
+    },
+    "executionsTotal": 36,
+    "newReplayPhaseExecutions": 6,
+    "existingRegressionExecutions": 30,
+    "normalPackageSkippedByAssumption": true
+  },
+  "jvm": {
+    "tests": 840,
+    "suites": 63,
+    "failures": 0,
+    "errors": 0,
+    "rerunThisSource": true
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 71
+  },
+  "node": {
+    "tests": 39,
+    "pass": 39,
+    "fail": 0
+  },
+  "v7Harness": {
+    "tests": 818,
+    "suites": 61,
+    "failures": 0,
+    "errors": 0,
+    "provenance": "HISTORICAL_SOURCE76_NOT_RERUN_NO_V7_CODE_OR_LIVE_CHANGE"
+  },
+  "initialFailure": {
+    "component": "NEW_TEST_ONLY_JAVA_STREAM_ON_API23",
+    "fixed": "REPLACED_WITH_LOOPS_BOTH_APIS_RERUN_ON_FINAL_SOURCE",
+    "productionBug": false,
+    "oldFailureLog": "api23-first-stream-failure.txt"
+  },
+  "policy": "docs/contracts/sp046-completion-policy-2026-12-12.json",
+  "numericRealEngagement": null,
+  "numericRealEngagementReason": "INCOMPATIBLE_PERIOD",
+  "numericRealRate": null,
+  "numericRealRateReason": "INCOMPATIBLE_DEFINITION",
+  "deprecatedImpressionGetProposed": false,
+  "newDefinitionOrMetricAliasIntroduced": false,
+  "newInputRequiredFromMinhForCurrentRawOrRoomQa": false,
+  "cleanup": {
+    "status": "PASS",
+    "qaEmulatorsStopped": true,
+    "denyProxyStopped": true,
+    "liveCloneBooted": false,
+    "liveCloneAppDatabaseOrApkWritten": false,
+    "originalAvdBooted": false,
+    "liveAndOriginalImageLengthMtimeUnchanged": true,
+    "fullImageHashClaim": false,
+    "newMetaGet": 0,
+    "cumulativeGetUsed": 17,
+    "cumulativeApproved": 23,
+    "sixOtherTargetSlotsFrozen": true
+  },
+  "remaining": [
+    "Compatible measurement data or explicit newly named formula policy if numeric E/ER remains mandatory",
+    "Actual SP047 UI repository subscription and consumer human ACK",
+    "Human re-review and two approvals on publication head"
+  ],
+  "ticketComplete": false,
+  "prDraft": true,
+  "noCommentReviewRequestMergeIssueClose": true
+}
