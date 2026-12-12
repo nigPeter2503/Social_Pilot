@@ -233,6 +233,11 @@
           <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/sourceUrlSwitch"
               android:layout_width="match_parent" android:layout_height="wrap_content"
               android:minHeight="48dp" android:text="@string/source_is_url" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/inspectSourceButton"
+              style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:text="@string/source_inspect" />
+          <TextView android:id="@+id/sourceImportStatus" android:layout_width="match_parent"
+              android:layout_height="wrap_content" />
         </LinearLayout>
         <TextView android:id="@+id/briefSelection" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="12dp"
