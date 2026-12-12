@@ -8,9 +8,9 @@ import java.util.List;
 /**
  * Where {@link ChannelPipeline} checkpoints session snapshots (SP-033). Implementations must apply
  * {@link CheckpointPolicy#check} before every write so a late callback can never overwrite a newer
- * state. {@link #save} runs on structural changes only. The initial snapshot is saved before
- * the session starts, and later saves run under its lock. A Room store must queue disk I/O on a
- * serial writer so saves do not block the session.
+ * state. {@link #save} runs on structural changes and bounded partial-text updates. The initial
+ * snapshot is saved before the session starts, and later saves run under its lock. A Room store
+ * must queue disk I/O on a serial writer so saves do not block the session.
  *
  * <p>Checkpoints hold no key, token or full provider response; only what the snapshot holds.
  */
