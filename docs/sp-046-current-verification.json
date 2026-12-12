@@ -3,17 +3,18 @@
   "owner": "Tô Lãng Nghị (TV4)",
   "assessmentDate": "2026-12-12",
   "timezone": "Asia/Saigon",
-  "sourceCommit": "33beea61d74c4eb4b88d95c994da302466ae671c",
+  "sourceCommit": "f6573d7fdce2d02e8fb22dab59bf626fe81d79da",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
   "productionDatabaseVersion": 8,
   "mainDatabaseVersion": 7,
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 828,
-    "suites": 61,
+    "tests": 834,
+    "suites": 62,
     "failures": 0,
-    "errors": 0
+    "errors": 0,
+    "provenance": "EXISTING_PASS_AT_F6573D7_PREPARATION_NOT_RERUN_D1_SESSION"
   },
   "lint": {
     "errors": 0,
@@ -68,7 +69,7 @@
   },
   "ticketComplete": false,
   "sourceOverlaySha256": null,
-  "publicationAssessmentDate": "2026-12-11",
+  "publicationAssessmentDate": "2026-12-12",
   "fullUiInstrumentation": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
   "reviewPreparation20261211": {
     "report": "docs/sp-046-engagement-offline-2026-12-11.md",
@@ -163,7 +164,7 @@
       "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
     }
   },
-  "sourceManifest": "docs/evidence/sp-046/confirmed-target-2026-12-11/source-manifest.json",
+  "sourceManifest": "docs/evidence/sp-046/shares-object-d1-2026-12-12/source-manifest.json",
   "currentProductionV8": {
     "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
     "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -639,19 +640,20 @@
     "vs2Approved": 1,
     "resolveL1Approved": 1,
     "confirmedTargetApproved": 9,
-    "approved": 21,
-    "priorUsed": 6,
+    "approved": 22,
+    "priorUsed": 7,
     "newUsed": 1,
-    "used": 7,
+    "used": 8,
     "unusedOldSlotsFrozen": 6,
     "unusedNewSlotsFrozen": 8,
-    "status": "STOPPED_CONFIRMED_TARGET_NEW_VS_SHARES_ABSENT",
-    "phaseLedger": "docs/evidence/sp-046/confirmed-target-2026-12-11/phase-ledger.json",
-    "approvalReceipt": "docs/evidence/sp-046/confirmed-target-2026-12-11/approval.json",
+    "status": "STOPPED_SHARES_OBJECT_D1_SHARES_ABSENT",
+    "phaseLedger": "docs/evidence/sp-046/shares-object-d1-2026-12-12/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/shares-object-d1-2026-12-12/approval.json",
     "automaticResume": false,
     "retryAllowed": false,
     "budgetReset": false,
-    "blockedBy": "NEW_VS_SHARES_ABSENT_NO_LATER_PHASE"
+    "blockedBy": "SHARES_OBJECT_D1_SHARES_ABSENT_DIAGNOSTIC_ONLY",
+    "sharesObjectD1Approved": 1
   },
   "live1020261211": {
     "report": "docs/sp-046-live10-2026-12-11.md",
@@ -751,6 +753,59 @@
     "nodeTests": 29,
     "notLiveExecution": true,
     "productionCodeChanged": false,
+    "ticketComplete": false
+  },
+  "previousMetaBudgetBeforeD1": {
+    "originalApproved": 10,
+    "vs2Approved": 1,
+    "resolveL1Approved": 1,
+    "confirmedTargetApproved": 9,
+    "approved": 21,
+    "priorUsed": 6,
+    "newUsed": 1,
+    "used": 7,
+    "unusedOldSlotsFrozen": 6,
+    "unusedNewSlotsFrozen": 8,
+    "status": "STOPPED_CONFIRMED_TARGET_NEW_VS_SHARES_ABSENT",
+    "phaseLedger": "docs/evidence/sp-046/confirmed-target-2026-12-11/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/confirmed-target-2026-12-11/approval.json",
+    "automaticResume": false,
+    "retryAllowed": false,
+    "budgetReset": false,
+    "blockedBy": "NEW_VS_SHARES_ABSENT_NO_LATER_PHASE"
+  },
+  "sharesObjectD120261212": {
+    "report": "docs/sp-046-shares-object-d1-2026-12-12.md",
+    "results": "docs/evidence/sp-046/shares-object-d1-2026-12-12/results.json",
+    "sourceCommit": "f6573d7fdce2d02e8fb22dab59bf626fe81d79da",
+    "sourceManifest": "docs/evidence/sp-046/shares-object-d1-2026-12-12/source-manifest.json",
+    "approvedNewGet": 1,
+    "newMetaGet": 1,
+    "cumulativeApproved": 22,
+    "cumulativeUsed": 8,
+    "unusedFrozen": 14,
+    "phasePassed": false,
+    "reason": "PROVIDER_OMITTED",
+    "photoAttachmentTargetId": "122117042601532657",
+    "shareCountVerified": false,
+    "newCollectionIds": [],
+    "newSnapshotIds": [],
+    "newAttemptIds": [],
+    "preservation": "PASS",
+    "cleanup": "PASS",
+    "ticketComplete": false
+  },
+  "sharesInputInvestigation20261212": {
+    "report": "docs/sp-046-shares-input-investigation-2026-12-12.md",
+    "evidence": "docs/evidence/sp-046/shares-object-d1-2026-12-12/test-input-assessment.json",
+    "positiveUiCounterEstablished": false,
+    "userCheckedNoVisibleCounter": true,
+    "confirmedAction": "MESSENGER_SEND",
+    "expectationMismatchCauseEstablished": true,
+    "providerOmissionCauseProven": false,
+    "providerCount": null,
+    "newMetaGet": 0,
+    "offlineNodeTests": 35,
     "ticketComplete": false
   }
 }

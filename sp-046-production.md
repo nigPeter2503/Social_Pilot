@@ -1,3 +1,28 @@
+## Điều tra đầu vào shares · 12/12/2026
+
+- [x] User đính chính chỉ gửi Messenger, chưa thấy số share; sau kiểm canonical link cũng không thấy counter. Không còn positive UI counter premise.
+- [x] Đối chiếu Post/Photo/URL/sharedposts, Share Dialog và v26/v27 changelog; case omission lịch sử không được nâng thành contractv27/count0.
+- [x] Thêm offline input audit6ca, tổng35Node PASS, giữ user evidence tách provider count và null/gap. Không Android/backend/schema change hoặc Meta GET mới.
+- [x] Sửa provider packet/PR draft/manifests/handoff theo clarification, giữ capture cũ là lịch sử. Nguyên nhân sai lệch kỳ vọng rõ; cơ chế Meta omit field vẫn chưa chứng minh.
+- [x] JSON/link/secret/diff/source/audit trước một commit chung với D1 evidence; publication head/CI/body/master/receipt đọc lại ngoài repo sau push.
+
+[Báo cáo điều tra hiện hành](docs/sp-046-shares-input-investigation-2026-12-12.md). Tổng8/22,14slots khóa; cần numeric counter thật trên đúng object trước phép kiểm khác. SP046 chưa hoàn tất numeric E/ER/consumer ACK hoặc human review.
+
+---
+
+## D1 live đã thực hiện và dừng đúng gate · 12/12/2026
+
+- [x] Ghi approval riêng1GET D1; pin sourcef6573d7/APK/signer, remote/main và saved clone baseline.
+- [x] Listener→boot đúng SP045_Live/manualqa; DBv7/14root mọi cột/grant/scopes/expiry/pending0/Room exact; probes closed/open403 và loopback6ca đạt.
+- [x] Fresh grant/Room/APK/ready nonce sát arm; dùng1GET D1 không retry/redirect: HTTP200 exactpost/owner, photo target122117042601532657, shares ABSENT→dừng. Tổng8/22,14slots giữ khóa.
+- [x] Offline distinct-process restart/readback: root/grant/journals/6snapshot/6attempt exact, D1 receipt used/failed persisted; restore baseline testAPK, tắt clone/gate, original image length/mtime giữ nguyên.
+- [x] Evidence đã lọc, đối chiếu3tiêu chí Issue48/follower history/phần chưa chạy, provider packet và handoff/manifests/PR draft. Không sửa code; unit/build lịch sử sourcef657 không relabel.
+- [x] Tự review/JSON/link/secret/diff/source-pins trước publication; một commit evidence/docs. Head/body/CI/reviews/master/receipt cuối ghi ngoài repo sau push.
+
+[Report hiện hành](docs/sp-046-shares-object-d1-2026-12-12.md). Không thêm GET, không mở collection. Không đề xuất GET mới khi chưa có numeric counter đối chứng; chưa hoàn thành SP046 hoặc yêu cầu review/merge/đóngIssue. Các phần dưới là lịch sử.
+
+---
+
 ## Chẩn đoán shares trực tiếp trên clone · 12/12/2026
 
 - [x] Tự rà config/env có sẵn, source publish/credential và tài liệu Meta; không yêu cầu Minh làm điều kiện bắt buộc cho object read.
