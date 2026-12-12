@@ -102,5 +102,367 @@
     "SP043-058": "CORRECT",
     "SP043-059": "CORRECT",
     "SP043-060": "WRONG"
-  }
+  },
+  "samples": [
+    {
+      "sampleId": "SP043-001",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-002",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-003",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-004",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-005",
+      "expected": "QUESTION",
+      "predicted": "PRAISE",
+      "result": "WRONG"
+    },
+    {
+      "sampleId": "SP043-006",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-007",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-008",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-009",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-010",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-011",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-012",
+      "expected": "QUESTION",
+      "predicted": "QUESTION",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-013",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-014",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-015",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-016",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-017",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-018",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-019",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-020",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-021",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-022",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-023",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-024",
+      "expected": "PRAISE",
+      "predicted": "PRAISE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-025",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-026",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-027",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-028",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-029",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-030",
+      "expected": "FEEDBACK",
+      "predicted": "QUESTION",
+      "result": "WRONG"
+    },
+    {
+      "sampleId": "SP043-031",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-032",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-033",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-034",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-035",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-036",
+      "expected": "FEEDBACK",
+      "predicted": "FEEDBACK",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-037",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-038",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-039",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-040",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-041",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-042",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-043",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-044",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-045",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-046",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-047",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-048",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-049",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-050",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-051",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-052",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-053",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-054",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-055",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-056",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-057",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-058",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-059",
+      "expected": "SPAM",
+      "predicted": "SPAM",
+      "result": "CORRECT"
+    },
+    {
+      "sampleId": "SP043-060",
+      "expected": "SPAM",
+      "predicted": "NEGATIVE",
+      "result": "WRONG"
+    }
+  ]
 }

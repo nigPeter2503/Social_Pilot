@@ -20,6 +20,7 @@ public final class CommentAiService implements AutoCloseable {
         if (closed) throw new IllegalStateException("closed");
         cancel();
         final long operation = generation;
+        if (!deliver(operation, context)) { listener.finished(null, "STALE_CONTEXT"); return; }
         AiTaskType task = reply ? AiTaskType.COMMENT_REPLY : AiTaskType.COMMENT_CLASSIFICATION;
         try {
             AiGateway.Submission submission = gateway.submit(new AiGateway.Call("sp043", context.channelId,

@@ -78,6 +78,11 @@ public class CommentAiServiceTest {
         stopBudget = true; start(s, true); queue.remove(0).run();
         assertEquals(Arrays.asList("MALFORMED", "PROVIDER_FAILED", "LEDGER_WRITE_FAILED", "BUDGET_STOPPED"), received);
     }
+    @Test public void staleInputCannotReserveOrPrepareEvenWithInlineGateway() {
+        CommentAiService s = service(); current = false; start(s, true);
+        assertEquals(Collections.singletonList("STALE_CONTEXT"), received);
+        assertTrue(ledger.seen.isEmpty()); assertTrue(requests.isEmpty()); assertTrue(queue.isEmpty());
+    }
     @Test public void reversedOperationsCancelDisconnectAndCloseDropLateResults() {
         CommentAiService s = service(); start(s, true); start(s, true);
         queue.remove(1).run(); queue.remove(0).run(); assertEquals(Collections.singletonList("QUESTION"), received);

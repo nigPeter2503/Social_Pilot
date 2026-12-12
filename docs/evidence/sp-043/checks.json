@@ -1,13 +1,13 @@
 {
   "task": "sp043",
-  "observedAt": "2026-12-12T17:26:35.012Z",
+  "observedAt": "2026-12-12T17:37:12.509Z",
   "zone": "Asia/Ho_Chi_Minh",
   "base": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
   "sourceKind": "Working tree content manifest; final publication commit recorded externally",
   "manifest": [
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/commentai/CommentAiService.java",
-      "sha256": "6fac3709987b9373ec474425583b18b43c3ce37c699fc2b20b8822d0bc8e0447"
+      "sha256": "26d5480327b3ada58a7ecb4e06db067797dac76811509720164da3c0c36cf7b9"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/domain/commentai/ClassificationEvaluator.java",
@@ -27,7 +27,7 @@
     },
     {
       "path": "android/app/src/test/java/com/socialpilot/app/data/commentai/CommentAiServiceTest.java",
-      "sha256": "a6dbd7aa558a32c22aada2b5fc8f3d93286627dc449bb746a35890040c3361fa"
+      "sha256": "e0eb575f827e0c1f85b51de70086ab1f68d45cdf833edbef989b362a7f97c571"
     },
     {
       "path": "android/app/src/test/java/com/socialpilot/app/domain/commentai/CommentCoreTest.java",
@@ -42,14 +42,14 @@
       "sha256": "70eb14aff8495ce530ce1e8d3eff392facc3d4298f328b07b356c45d352befcd"
     }
   ],
-  "manifestSha256": "5dc45cbca9db0c4f69cf1ede8ea55132eba576b433ff19a6a19b9ca71d228492",
+  "manifestSha256": "b9fb7eb72980ca173b858acd968328bbcbee7ba7dc9ac83d1ac064c75a70722d",
   "requiredChecks": [
     ":app:assembleDebug",
     ":app:testDebugUnitTest",
     ":app:lintDebug"
   ],
   "totals": {
-    "tests": 793,
+    "tests": 794,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -61,7 +61,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "9be3edb80b9d9a512b85b33c2de753e4b32a071010c2373da0a2a283ee7b5483",
+      "sha256": "14139ea7feaf16261c05940a0f6eb1cd3b0b40a5046e58567c60d0d14d7726a4",
       "cases": [
         "com.socialpilot.app.core.MetricMediaMetadataTest",
         "com.socialpilot.app.core.MetricMediaMetadataTest",
@@ -75,7 +75,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "e452bb79db1856df850bc52f421ec939de1142f2ae0a726ca9e431baa98c3d84",
+      "sha256": "a6bb41f21dc35c839a7dd2188edc00a75db6590c2e5a0e6bec5144c6a198ec59",
       "cases": [
         "com.socialpilot.app.core.MetricWireBudgetTest",
         "com.socialpilot.app.core.MetricWireBudgetTest",
@@ -88,7 +88,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "82e4291387e8f08debcafaed0ad04bc66bf2ed7390d2cb2e2dd2276fe6964582",
+      "sha256": "7af1dad8ee663574a982b8be77833e752a882b3478dbe2ac97fb4c20178ebcf5",
       "cases": [
         "com.socialpilot.app.data.ai.AgentLogScopeFixtureTest",
         "com.socialpilot.app.data.ai.AgentLogScopeFixtureTest",
@@ -101,7 +101,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "25645b22e29eee62f98c325105072631f58efc6919dacd5431b95f46230c3325",
+      "sha256": "1a8eb9d30a6cefa836d42b2ee766b33f9e8e260fea2fa6b80423a7e5c7c04b61",
       "cases": [
         "com.socialpilot.app.data.ai.AiGatewayTest",
         "com.socialpilot.app.data.ai.AiGatewayTest",
@@ -137,7 +137,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "60cd3acdb711013e88a7739a970c54c34fea8bdf5aeb613000bf8d7dcb7e8ebe",
+      "sha256": "5eeafa0748df103f7059778db56ce9de170083f903d401501502ebd1cde03498",
       "cases": [
         "com.socialpilot.app.data.ai.AiKeyRepositoryTest",
         "com.socialpilot.app.data.ai.AiKeyRepositoryTest",
@@ -168,7 +168,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "71e1314612e0bad687f45cf435254c7b704d3a348936ee51f25b8223bd25d3fb",
+      "sha256": "f50fec424b6d8ea9ee627cf33ea2f06e00657a5ca4ea20132cd57cc595c68859",
       "cases": [
         "com.socialpilot.app.data.ai.AiProvidersTest",
         "com.socialpilot.app.data.ai.AiProvidersTest",
@@ -197,7 +197,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "3ac3670912a0d2abf111c4e2b75e98e3db96afaec6f059c1f57faacc3efbec76",
+      "sha256": "7eefdc3dc48318faae38504775a59c6df38371a5f18434eb1da58722cfabe2d5",
       "cases": [
         "com.socialpilot.app.data.ai.ByokKeyVerifierTest",
         "com.socialpilot.app.data.ai.ByokKeyVerifierTest",
@@ -221,7 +221,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "e580cb678af38a155855eab3984583c14df74504688c81d42cab915ad8e45514",
+      "sha256": "f2bb7d0a2d4e06207afd978d5f5667bc9668ec6a3208b3aad8ee81c224e9805a",
       "cases": [
         "com.socialpilot.app.data.ai.ChannelPipelineHttpTest"
       ]
@@ -232,7 +232,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "944ad3e0eb559ebf87735ae2158cb36b1b827853151d77545531c06f53dcb60f",
+      "sha256": "9687654f15fc843c4203bc6c4e80293dd899f4dc6694a49aa1c0602f17035905",
       "cases": [
         "com.socialpilot.app.data.ai.DualStreamHttpTest",
         "com.socialpilot.app.data.ai.DualStreamHttpTest",
@@ -250,7 +250,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "4edc53164cad505cbe870151f7c507abecda8c3cca2e1c2ade2021d8301adec6",
+      "sha256": "5f2ac501d724ef43d7ffab4def4066abde9459c123c721fd4ddf18119cfff348",
       "cases": [
         "com.socialpilot.app.data.ai.image.ImageServiceTest",
         "com.socialpilot.app.data.ai.image.ImageServiceTest",
@@ -285,7 +285,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "974a29bfa36b399ae5ada798dddfc17fdb7c5268b69c421e9f0c676978a8ae4e",
+      "sha256": "a15af0117b7641f9f6ddc08476d807a45853f7dc811f83d91f01bcb1f591cbf6",
       "cases": [
         "com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest",
         "com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest",
@@ -305,7 +305,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "1aa49a451b054866c40f56d302d7c397606670bc3b4058ca1f0441648e094676",
+      "sha256": "bf1a2c4e19312586790be508e0422fd1226e55c276e0b380b7ddd1abc7c8db41",
       "cases": [
         "com.socialpilot.app.data.ai.ledger.BudgetLedgerTest",
         "com.socialpilot.app.data.ai.ledger.BudgetLedgerTest",
@@ -336,7 +336,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "61b7aa3c68b69eeb83d195f4b06253240cfdbc5b37a246e57fe242ea4a65a71e",
+      "sha256": "724645cd905da00ec5ec1172627a4f24b4e6e38ea6858d40b6a8a1db169306ea",
       "cases": [
         "com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest",
         "com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest",
@@ -377,12 +377,13 @@
     },
     {
       "name": "com.socialpilot.app.data.commentai.CommentAiServiceTest",
-      "tests": 4,
+      "tests": 5,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "929294cc97598a7414c1c3f4c0242f51f47fc1b72a546483f0e28bc1033810e5",
+      "sha256": "75d88788609f3e327aab34187ff9ca78de00a86dacb6d246cc13048d6019d80e",
       "cases": [
+        "com.socialpilot.app.data.commentai.CommentAiServiceTest",
         "com.socialpilot.app.data.commentai.CommentAiServiceTest",
         "com.socialpilot.app.data.commentai.CommentAiServiceTest",
         "com.socialpilot.app.data.commentai.CommentAiServiceTest",
@@ -395,7 +396,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "08f92df3ec8dbef7b884a7e19388ece975ff3d45c262ae22d1e34f6b4e190a61",
+      "sha256": "994aaeaa24b7b9e562891c03e9aacfe25e4849411154b5fdd113dd9ab990ec37",
       "cases": [
         "com.socialpilot.app.data.local.publishedpost.PublishedPostRepositoryTest",
         "com.socialpilot.app.data.local.publishedpost.PublishedPostRepositoryTest",
@@ -468,7 +469,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "5c0c81048a16c697cb68097bcaa27ce8f696865aa1a4d8ae2486a72a5056e7bf",
+      "sha256": "ed18964895fffb09e254ad5bdad04e084cdaf18b4f2e0ed2b918d21103c9be0b",
       "cases": [
         "com.socialpilot.app.data.remote.instagram.CommentOwnershipTest",
         "com.socialpilot.app.data.remote.instagram.CommentOwnershipTest"
@@ -480,7 +481,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "05368024e08ccd5cbe9808c12ff3130b7678d79c6766264a7296321d65a142b6",
+      "sha256": "f84b58a8283ed3ddb5ed099a6f36b9d7e47e84ade5d53f005d27d0bf210d8522",
       "cases": [
         "com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest",
         "com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest",
@@ -499,7 +500,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "598b62eb7253ebf183fb88ccd21a8e96576d80d24a4d5124014d8ace09ead6b0",
+      "sha256": "1e8b89fff7e82bc77f95c66a522b97cccea6af2ffb95822d246a6ed865c87329",
       "cases": [
         "com.socialpilot.app.data.remote.social.CommentAdapterTest",
         "com.socialpilot.app.data.remote.social.CommentAdapterTest",
@@ -591,7 +592,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "abf3f2dde2ee9fdf70880c67f20f984ff0c2ab9cb233fe67723d8a140ea6cf30",
+      "sha256": "a7707779cad44f793c41f7b3a08667bd152dfaa3625a081fc00afb4c023ce34c",
       "cases": [
         "com.socialpilot.app.data.remote.social.CommentPageWriterTest",
         "com.socialpilot.app.data.remote.social.CommentPageWriterTest",
@@ -621,7 +622,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "dd18177461b393c61394bb62e1a8174456f281f06116bb257349dcf0d12998b2",
+      "sha256": "7fa3c227aa1702af773edf08fd666399410ec666e2317071fcc1c4eef8469e85",
       "cases": [
         "com.socialpilot.app.data.remote.social.CommentSyncTest",
         "com.socialpilot.app.data.remote.social.CommentSyncTest",
@@ -662,7 +663,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "a70791deca3ad426fd592df13d62986595c666c61405506756772dc6845ac59d",
+      "sha256": "1ae13f3ccf39e5d0f60340f599d77585a0ff2e35b48c3c0f9200bfeb3a6d5cdd",
       "cases": [
         "com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest",
         "com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest",
@@ -714,7 +715,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "48889c4f83fbb526192f4f70e35400e7785a4c31d2f0c3fc9e29e78cffc4de8a",
+      "sha256": "4ae5a8c17b30164cc82a172bd35cab1d108fc5233d31e9664333af8fbbb55e85",
       "cases": [
         "com.socialpilot.app.data.remote.social.MetricCollectionTest",
         "com.socialpilot.app.data.remote.social.MetricCollectionTest",
@@ -754,7 +755,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "92d4c7f847320c83bd3f51da5b53b41030b42e9e4bfa150e0cb971a2bfdf2d44",
+      "sha256": "eceaa84ef5cefbaf5d697291ee10d0eb6a9b73dce53b68efafcfd8359137f615",
       "cases": [
         "com.socialpilot.app.data.remote.social.PostMetricAdapterTest",
         "com.socialpilot.app.data.remote.social.PostMetricAdapterTest",
@@ -823,7 +824,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "3c359803c2b12f49977991abc139d7ba775c97abde9238774f27f9de66355b21",
+      "sha256": "4b7b651369925616deac62272b65735104807d72088d8f03a7846c27a47d5845",
       "cases": [
         "com.socialpilot.app.data.remote.social.SnapshotStorageTest",
         "com.socialpilot.app.data.remote.social.SnapshotStorageTest",
@@ -846,7 +847,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "8b8ef804777320bf82fb539293f2a462a3c52d78c75f9afb88577ea0b1561429",
+      "sha256": "268a195885b2a0e2f5e64276f6efdf5d56e4c06a69cfb5950ec62bc24a68350e",
       "cases": [
         "com.socialpilot.app.data.repository.analytics.AnalyticsDashboardConsumerTest",
         "com.socialpilot.app.data.repository.analytics.AnalyticsDashboardConsumerTest",
@@ -860,7 +861,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "8a2044d9c906ad3323de531ba74b92aa439f042adbd47889f6d1fc7f6d5196bb",
+      "sha256": "009462f858affa99b7f88d2033aa02b52c646722b595fe5d084f244712b2c254",
       "cases": [
         "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest",
         "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest",
@@ -879,7 +880,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "ec224e4ffa10a251b9157766402040e90981db8d4d4cebb4ad46905b5ce7929b",
+      "sha256": "ecc704f834f771432839114cf7b54bffefdbcf1f34c6e4294a1f0833e0789047",
       "cases": [
         "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest",
         "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest",
@@ -905,7 +906,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "50984bd555a6489d62172f42c3fdb1c9e1f21daa7703be2c0c2a45b7ab0afa6e",
+      "sha256": "565bf50915830b1276722efbd1c4b55371c9f8c230ffc0c49a9b264751fcd653",
       "cases": [
         "com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest",
         "com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest",
@@ -941,7 +942,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "e4140de36a5dec87e1d17d5448d1cbc7213e20ddd1b44164a7923d0bb346ce5a",
+      "sha256": "f5f289ddab9e3206bce9d727b3e26f283c101797f6531b84a966cfa4b1cf1514",
       "cases": [
         "com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest",
         "com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest",
@@ -970,7 +971,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "6f03de3135c5c4b737e40bd646cd65133ab6dc290439c45a7d1a7c0cb2915cae",
+      "sha256": "4bda636973aa7e9bacf7228e0c3aae2d66bb2e0931f1e0eeb307cff7b933f6f3",
       "cases": [
         "com.socialpilot.app.data.repository.ChannelCapabilityStateTest",
         "com.socialpilot.app.data.repository.ChannelCapabilityStateTest",
@@ -986,7 +987,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "50ac8fab3d61b2f84034d19a84e6652621075be18eaba77ddd96b4d1d2094f41",
+      "sha256": "00ea0a6fb914a332b08552a94da9a1c73328f9e142fbfa2cc417ffb674b6f095",
       "cases": [
         "com.socialpilot.app.data.repository.ChannelDirectoryTest",
         "com.socialpilot.app.data.repository.ChannelDirectoryTest"
@@ -998,7 +999,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "45fa7df78179862f6107d9da8dde8ab57289b29cf6f890413257a842188530b0",
+      "sha256": "3dcc6182de6711230741a428177c8cc0e3ea8c3b85e3efae3036714a8ba7826d",
       "cases": [
         "com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest",
         "com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest",
@@ -1014,7 +1015,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "c816af5a369f1a2dd54d0d4ca158879879a18fcfc9efb78bfa49afe7a0f7ef35",
+      "sha256": "1b1a6a98b2a0960d0c4b51f96c1241cd5576c98f9e60d2374356702d6d8da615",
       "cases": [
         "com.socialpilot.app.data.security.BackupExclusionTest",
         "com.socialpilot.app.data.security.BackupExclusionTest",
@@ -1027,7 +1028,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "3c86b9167a99741402a0a5bf65d4d95fd090329ef9902135815ffc9480b117f8",
+      "sha256": "06e028f6d15378ab16b2f696153f71426cf64c2067a9ba942ba65c99240cbc8f",
       "cases": [
         "com.socialpilot.app.data.security.EncryptedOAuthStoreTest",
         "com.socialpilot.app.data.security.EncryptedOAuthStoreTest",
@@ -1053,7 +1054,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "78adc0491d4b0f3510000a89ace4e4db08e4e02f8199c09ed2d818905fe4625d",
+      "sha256": "4f79d605a4d4df936c2d0350e1446c9bff783486bf0b179ebeaacfe09fe38806",
       "cases": [
         "com.socialpilot.app.data.security.EncryptedSecretStoreTest",
         "com.socialpilot.app.data.security.EncryptedSecretStoreTest",
@@ -1078,7 +1079,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "2e5e4a75a517b26b838881c952fab6d33947a597aa49c3a2df01976e0e8f0921",
+      "sha256": "70b4ca215f6ca2cb00f4c6e9bac310d3214b9da9d8d29275b86323a3791b560e",
       "cases": [
         "com.socialpilot.app.domain.agent.CheckpointPolicyTest",
         "com.socialpilot.app.domain.agent.CheckpointPolicyTest",
@@ -1095,7 +1096,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "f1e82be18525b06208864cb6d12354971d470fde94f2867c3b7f5001d10c0be6",
+      "sha256": "647a5e323366937f420c7150c6adb3689707af88a4c2b34ac16cb9333b4d89b8",
       "cases": [
         "com.socialpilot.app.domain.agent.TextStagesTest",
         "com.socialpilot.app.domain.agent.TextStagesTest",
@@ -1112,7 +1113,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "fe4419fcac081f2ee40ffbb77f2a095df46f3a6e027bd940ae7fb053460d32cd",
+      "sha256": "7334781b5b148b58682d31577ca8ba1687e75877e2e422a6c01b556beb4b2e75",
       "cases": [
         "com.socialpilot.app.domain.ai.BudgetInputTest",
         "com.socialpilot.app.domain.ai.BudgetInputTest",
@@ -1125,7 +1126,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "a562294d4664627196d48015d5dc80c21031c6b41b3b8158dfe98f715b3d8187",
+      "sha256": "56cf2b19ba648232e1d56e58d0e63b5e79414c0a9bfe91362b47198d9c6c213e",
       "cases": [
         "com.socialpilot.app.domain.ai.DualStreamCoordinatorTest",
         "com.socialpilot.app.domain.ai.DualStreamCoordinatorTest",
@@ -1142,7 +1143,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "ab5232ea58b4fae83c90a8b597500e52d131fb2ee78835a668789e5fb960deb0",
+      "sha256": "8ca655aaeb10337140246db23b69186214424003d00189dcbf3a34184fddd6b6",
       "cases": [
         "com.socialpilot.app.domain.ai.DualStreamReviewRegressionTest",
         "com.socialpilot.app.domain.ai.DualStreamReviewRegressionTest",
@@ -1160,7 +1161,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "76bb73cc855a5126cef11ed88937f94f4311d36c2786321ff4599c28fa613e04",
+      "sha256": "b7a18842da5e1128848a7fca262f992c5f94619fa16a389556892bc0b5f138f3",
       "cases": [
         "com.socialpilot.app.domain.ai.UsageSummaryTest",
         "com.socialpilot.app.domain.ai.UsageSummaryTest",
@@ -1174,7 +1175,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "4401f3e7889a8a666004e52749e66e7023ef5886657b4776c79561145e6f940c",
+      "sha256": "4025516ae309b31b3406e3887f411f95212a6e8e803f8d82a60a3abae19bde89",
       "cases": [
         "com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest",
         "com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest",
@@ -1192,7 +1193,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "41126d4fd6a47aeec96637a6e978a980b59fbadb14d8c11e07eb7720003101a6",
+      "sha256": "52c5fb1687d007265204e2500f80505ab0758253d97e08e54398cc7616e376a2",
       "cases": [
         "com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest",
         "com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest",
@@ -1218,7 +1219,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "63bdc267371597ec2626e102083ed923d9aa2dbcff0c8f626e46d0c92de51044",
+      "sha256": "0ded8ccb0694f53b169a5319aa88bf30e5fc28d0a02b64937b3ea5b4f11f1014",
       "cases": [
         "com.socialpilot.app.domain.commentai.CommentCoreTest",
         "com.socialpilot.app.domain.commentai.CommentCoreTest",
@@ -1234,7 +1235,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "5ce0a84546fde7f5c59ca1ce3b0d50abf8d264a16067c7e1d5adf13c2274df12",
+      "sha256": "fe492ee245bffa1c39f16ea5db7e21cfae6b4544e3e9c24e22a9d2204308e819",
       "cases": [
         "com.socialpilot.app.domain.commentai.DatasetEvaluatorTest"
       ]
@@ -1245,7 +1246,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "c81ad9264cd1844d278bbeed6fa048d26cb232de1b64c0a34f0125d541cd586c",
+      "sha256": "9f109dde6b2210300d8bd08d04b7f8e22648feec26dc76620e35b3287f433c5b",
       "cases": [
         "com.socialpilot.app.domain.contract.ai.BudgetContractTest",
         "com.socialpilot.app.domain.contract.ai.BudgetContractTest",
@@ -1259,7 +1260,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "94b38cff1d18b18a0b4c036d4de0dd6a9a8f5888c29c31e64f3b27e3051db629",
+      "sha256": "91e92ce96e8529a0f10697bba633b5467e4d94a96a88c369e2c86df4778b7bf2",
       "cases": [
         "com.socialpilot.app.domain.contract.ai.ModelPricingTest",
         "com.socialpilot.app.domain.contract.ai.ModelPricingTest",
@@ -1278,7 +1279,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "ed9ca80fe1c2a5a59b3f1676079b3a02fbaad6d0d1d7b771ce29b49901d2330f",
+      "sha256": "ba864c4a182c6838c770d4d5b095383af53f957d3490d0ec91d0ef368ce25e30",
       "cases": [
         "com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest",
         "com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest",
@@ -1295,7 +1296,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "0357e075020e7e7d1e16afc7089a63dd02a4c53ad4c4ded7d1b792a871949ae2",
+      "sha256": "5f5088f02c8fbdc847999ae129d620f9649a46daaa8eefed0b52a39dd3046fcd",
       "cases": [
         "com.socialpilot.app.domain.contract.oauth.OAuthContractTest",
         "com.socialpilot.app.domain.contract.oauth.OAuthContractTest",
@@ -1309,7 +1310,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "d3bbfcf855a11e5e1ad68028bcbe471f55f4fc73c40dc0f760eb27bd4778d7ca",
+      "sha256": "7b0fa311263599c8ad51e169f9cb945a5fc2370ec8594bcc0603981c0781432c",
       "cases": [
         "com.socialpilot.app.domain.contract.social.ChannelCapabilityTest",
         "com.socialpilot.app.domain.contract.social.ChannelCapabilityTest",
@@ -1322,7 +1323,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "edebb1ba07e089be9c332a9dcac4d8d7e5d684b52d3e12e15a7cb9f98aa96c46",
+      "sha256": "62f3aa35b3fb88e28f115d620afaad6173af10ab42f006a2824cc33c1cf73335",
       "cases": [
         "com.socialpilot.app.domain.contract.social.ConnectionLifecycleTest",
         "com.socialpilot.app.domain.contract.social.ConnectionLifecycleTest",
@@ -1339,7 +1340,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "68fd56b4da3f93ea22fc3d8a5f376af70855ab997aeea1023f580e1b91c955ef",
+      "sha256": "9b3264818b2fe4de5ba568978522e80d5f885599bc52e82de958860d012492a2",
       "cases": [
         "com.socialpilot.app.domain.contract.social.PublishContractTest",
         "com.socialpilot.app.domain.contract.social.PublishContractTest",
@@ -1356,7 +1357,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "45f23ed552a4438c61f635525facc9ce601a0082f7d5f524227d99cc2dbd418f",
+      "sha256": "2011ad03ca04e73ed3ae12e712c2e267909c0a59ff95aafd18f1317b9b6c80d2",
       "cases": [
         "com.socialpilot.app.domain.DraftValidatorTest",
         "com.socialpilot.app.domain.DraftValidatorTest",
@@ -1369,7 +1370,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "4b3ae9a83f8e1778ca79046858382b8dd678a2b96a80f21edec0b90b5b23a5c2",
+      "sha256": "2a96129511a5283764798b209cccda3ef89efcf49cb7e430c24af9bef4004d79",
       "cases": [
         "com.socialpilot.app.domain.editor.BriefFormValidatorTest",
         "com.socialpilot.app.domain.editor.BriefFormValidatorTest",
@@ -1382,7 +1383,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "55b4698c4618043a908f69c531349012242fe3bd7643a41c574282f4df725f04",
+      "sha256": "9fc4b20eea3d5f3923ef2a1f231ecb3c5eb92180136fd10180c9046c5a94fa4e",
       "cases": [
         "com.socialpilot.app.domain.editor.BriefTest",
         "com.socialpilot.app.domain.editor.BriefTest"
@@ -1394,7 +1395,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "af0fb0fab92cd54bc4c4eb4debd2b98ed4ac4b6b524232bac4aab005cdfe1ec8",
+      "sha256": "159f98f0751403f2b580d2c82021cb7932cfad74e12014a5f877b111d2af7616",
       "cases": [
         "com.socialpilot.app.domain.editor.VersionApprovalStateTest",
         "com.socialpilot.app.domain.editor.VersionApprovalStateTest",
@@ -1412,7 +1413,7 @@
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "sha256": "311aa75056a8e3b5d1212236c1c074a75588d28ecc1731fc2a286ed90bb9d747",
+      "sha256": "164bce0637b0cbc36d836eb25fe343c6020213438d0092d4d74dec0bc5d560aa",
       "cases": [
         "com.socialpilot.app.prototype.DemoStreamCoordinatorTest",
         "com.socialpilot.app.prototype.DemoStreamCoordinatorTest"
@@ -1423,8 +1424,8 @@
     "Warning": 71
   },
   "apk": {
-    "sha256": "75003e488dc20daaea430a98ef1ea0afd0eee04e9ae55479017d2d5d8564710b",
-    "bytes": 9181147,
+    "sha256": "fefae7268714bff29d63c4b52a36130bd720b25d57532566a33aa29f93bec188",
+    "bytes": 9298163,
     "installed": false
   },
   "evidence": "MO_PHONG",
