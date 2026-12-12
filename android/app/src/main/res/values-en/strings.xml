@@ -233,6 +233,7 @@
   <string name="history_old">Earlier version</string>
   <string name="history_image_available">Image available on this device</string>
   <string name="history_image_missing">Image missing from this device</string>
+  <string name="history_image_unreadable">Cannot read the source image. The current version and approval are unchanged.</string>
   <string name="history_view_image">View image</string>
   <string name="history_restore">Restore this version</string>
   <string name="history_restore_confirm">Restoring creates a new version from the selected one. The new version must be approved again.</string>

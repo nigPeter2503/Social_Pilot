@@ -12,7 +12,6 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Intent;
-import android.util.Base64;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import androidx.test.core.app.ActivityScenario;
@@ -32,21 +31,28 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public final class EditorHistoryInstrumentedTest {
     @Test public void missingSourceImageDoesNotReplaceApprovedCurrentVersion() throws Exception {
-        missingImage(false);
+        missingImage(false, 0);
     }
 
     @Test public void imageRemovedDuringConfirmationDoesNotInvalidateCurrentApproval() throws Exception {
-        missingImage(true);
+        missingImage(true, 0);
     }
 
-    private void missingImage(boolean removeWhileDialogOpen) throws Exception {
+    @Test public void emptyImageDuringConfirmationKeepsApprovedCurrentVersion() throws Exception {
+        missingImage(true, 1);
+    }
+
+    @Test public void corruptImageDuringConfirmationKeepsApprovedCurrentVersion() throws Exception {
+        missingImage(true, 2);
+    }
+
+    private void missingImage(boolean removeWhileDialogOpen, int corruption) throws Exception {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
                 .getInstrumentation().getTargetContext().getApplicationContext();
         AppDatabase db = app.container().database;
         String brief = UUID.randomUUID().toString(), channel = UUID.randomUUID().toString();
         String first = UUID.randomUUID().toString(), second = UUID.randomUUID().toString();
-        byte[] png = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ"
-                + "AAAADUlEQVQIHWP4z8DwHwAFgAI/ScL/nwAAAABJRU5ErkJggg==", Base64.DEFAULT);
+        byte[] png = validPng();
         String oldImage = app.container().imageStore.save(png).ref;
         String currentImage = app.container().imageStore.save(png).ref;
         long now = System.currentTimeMillis();
@@ -69,7 +75,11 @@ public final class EditorHistoryInstrumentedTest {
                 assertNotNull(button[0]);
                 if (removeWhileDialogOpen) {
                     activity.onActivity(screen -> assertTrue(findRestore(screen, first).performClick()));
-                    app.container().imageStore.delete(oldImage);
+                    if (corruption == 0) app.container().imageStore.delete(oldImage);
+                    else try (java.io.FileOutputStream output = new java.io.FileOutputStream(
+                            app.container().imageStore.file(oldImage))) {
+                        if (corruption == 2) output.write(new byte[] { (byte) 137, 80, 78, 71, 13, 10, 26, 10, 1, 2 });
+                    }
                     onView(withText(R.string.history_restore)).inRoot(isDialog()).perform(click());
                     java.lang.reflect.Field saving = EditorHistoryActivity.class.getDeclaredField("restoring");
                     saving.setAccessible(true);
@@ -77,7 +87,8 @@ public final class EditorHistoryInstrumentedTest {
                     for (int i = 0; i < 200 && !blocked[0]; i++) {
                         activity.onActivity(screen -> {
                             Button restore = findRestore(screen, first);
-                            try { blocked[0] = !saving.getBoolean(screen) && restore != null && !restore.isEnabled(); }
+                            try { blocked[0] = !saving.getBoolean(screen) && restore != null && (corruption == 0 ? !restore.isEnabled()
+                                    : screen.findViewById(R.id.historyEntries).isEnabled()); }
                             catch (IllegalAccessException error) { throw new AssertionError(error); }
                         });
                         if (!blocked[0]) Thread.sleep(20);
@@ -103,8 +114,7 @@ public final class EditorHistoryInstrumentedTest {
         String channelId = UUID.randomUUID().toString();
         String first = UUID.randomUUID().toString();
         String second = UUID.randomUUID().toString();
-        byte[] png = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ"
-                + "AAAADUlEQVQIHWP4z8DwHwAFgAI/ScL/nwAAAABJRU5ErkJggg==", Base64.DEFAULT);
+        byte[] png = validPng();
         String imageRef = app.container().imageStore.save(png).ref;
         long revision = System.currentTimeMillis();
         db.getOpenHelper().getWritableDatabase().execSQL(
@@ -160,6 +170,16 @@ public final class EditorHistoryInstrumentedTest {
                     "DELETE FROM briefs WHERE briefId = ?", new Object[] {briefId});
             app.container().imageStore.delete(imageRef);
         }
+    }
+
+    private static byte[] validPng() {
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(2, 2,
+                android.graphics.Bitmap.Config.ARGB_8888);
+        bitmap.eraseColor(android.graphics.Color.BLUE);
+        java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+        assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, output));
+        bitmap.recycle();
+        return output.toByteArray();
     }
 
     private static Button findRestore(EditorHistoryActivity screen, String versionId) {

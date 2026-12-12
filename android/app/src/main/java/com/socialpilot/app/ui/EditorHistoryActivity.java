@@ -170,8 +170,8 @@ public final class EditorHistoryActivity extends AppCompatActivity {
                 if (source == null) throw new IllegalStateException("History source changed");
                 // Recheck on the worker after confirmation: cleanup may remove the file
                 // while the dialog is open. Keep the current version and approval intact.
-                if (source.imageReference != null && app.container().imageStore.file(source.imageReference) == null) {
-                    result = R.string.history_image_missing;
+                if (source.imageReference != null && !readableImage(source.imageReference)) {
+                    result = R.string.history_image_unreadable;
                 } else {
                 app.container().database.editor().restoreVersion(briefId, channelId,
                         sourceVersionId, UUID.randomUUID().toString(), expectedCurrentVersionId,
@@ -191,6 +191,23 @@ public final class EditorHistoryActivity extends AppCompatActivity {
                 load();
             });
         });
+    }
+
+    private boolean readableImage(String reference) {
+        File file = app.container().imageStore.file(reference);
+        if (file == null || file.length() == 0 || !file.canRead()) return false;
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getAbsolutePath(), options);
+        if (options.outWidth <= 0 || options.outHeight <= 0) return false;
+        options.inSampleSize = 1;
+        while (options.outWidth / options.inSampleSize > 512
+                || options.outHeight / options.inSampleSize > 512) options.inSampleSize *= 2;
+        options.inJustDecodeBounds = false;
+        Bitmap decoded = BitmapFactory.decodeFile(file.getAbsolutePath(), options);
+        if (decoded == null) return false;
+        decoded.recycle();
+        return true;
     }
 
     private static final class History {

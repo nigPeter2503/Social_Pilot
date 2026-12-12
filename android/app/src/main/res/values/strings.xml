@@ -232,6 +232,7 @@
   <string name="history_old">Bản trước</string>
   <string name="history_image_available">Ảnh còn trên thiết bị</string>
   <string name="history_image_missing">Ảnh không còn trên thiết bị</string>
+  <string name="history_image_unreadable">Không đọc được ảnh nguồn. Phiên bản hiện tại và phê duyệt được giữ nguyên.</string>
   <string name="history_view_image">Xem ảnh</string>
   <string name="history_restore">Khôi phục bản này</string>
   <string name="history_restore_confirm">Khôi phục sẽ tạo một phiên bản mới từ bản đã chọn. Bản mới cần được duyệt lại.</string>
