@@ -27,7 +27,10 @@ import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.ChannelSecretCleanup;
+import com.socialpilot.app.data.local.BriefEntity;
+import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.DraftEntity;
+import com.socialpilot.app.data.local.PublishJobDao;
 import com.socialpilot.app.data.repository.ChannelRepository.ExpiredGrantException;
 import com.socialpilot.app.data.repository.ChannelRepository.DisconnectResult;
 import com.socialpilot.app.data.remote.instagram.ControlledInstagramGraph;
@@ -43,6 +46,8 @@ import com.socialpilot.app.domain.contract.social.CapabilityAvailability;
 import com.socialpilot.app.domain.contract.social.ChannelCapability;
 import com.socialpilot.app.domain.contract.social.ConnectionStatus;
 import com.socialpilot.app.domain.contract.social.Platform;
+import com.socialpilot.app.domain.contract.social.PublishRequest;
+import com.socialpilot.app.domain.contract.social.PublishResult;
 import com.socialpilot.app.domain.contract.social.SocialOperation;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
@@ -454,6 +459,60 @@ public class ChannelRepositoryDeviceTest {
             resume.countDown();
             reconnect.get(10, TimeUnit.SECONDS);
         }
+    }
+
+    @Test public void disconnectDeletesOnlyUnsentPublishJobsAndTheirRequestKeys() {
+        ChannelRepository channels = open();
+        ChannelRepository.Snapshot page = channels.save(page("fb-a", "facebook-fixture"));
+        ChannelRepository.Snapshot profile = channels.save(instagram("ig-a", "instagram-fixture"));
+        long now = System.currentTimeMillis();
+        PublishRequest unsent = approvedPhotoRequest(page, now);
+        PublishRequest rejected = approvedPhotoRequest(page, now);
+        PublishRequest sending = approvedPhotoRequest(page, now);
+        PublishRequest other = approvedPhotoRequest(profile, now);
+        PublishJobDao jobs = database.publishJobs();
+        String queuedId = jobs.admit(unsent, now).jobId;
+        String rejectedId = jobs.admit(rejected, now).jobId;
+        String sendingId = jobs.admit(sending, now).jobId;
+        String otherId = jobs.admit(other, now).jobId;
+        assertNotNull(queuedId);
+        assertNotNull(otherId);
+        jobs.rejectBeforeSend(rejectedId, "NETWORK_ERROR");
+        PublishRequest dispatch = jobs.claimForDispatch(sendingId, null, now);
+        assertNotNull(dispatch);
+
+        assertEquals(DisconnectResult.DISCONNECTED, channels.disconnect(page.scope));
+        assertNull(jobs.claimForDispatch(queuedId, null, now));
+        assertFalse(jobs.recordResult(sendingId, PublishResult.publishedUrlPending(dispatch, "fixture-post")));
+        database.close();
+
+        ChannelRepository reopened = open();
+        jobs = database.publishJobs();
+        assertNull(jobs.job(queuedId));
+        assertNull(jobs.job(rejectedId));
+        assertEquals("DISPATCHING", jobs.job(sendingId).state);
+        assertEquals("QUEUED", jobs.job(otherId).state);
+        assertNotNull(database.briefs().snapshot("brief-" + unsent.approvedVersionId));
+
+        ChannelRepository.Snapshot connected = reopened.save(page("fb-new", "facebook-renewed"));
+        PublishRequest replacement = new PublishRequest(unsent.requestId, connected.scope.channelId,
+                connected.scope.connectionRevision, unsent.approvedVersionId);
+        PublishJobDao.Admission newJob = jobs.admit(replacement, System.currentTimeMillis());
+        assertEquals(PublishJobDao.Decision.CREATED, newJob.decision);
+        assertNotEquals(queuedId, newJob.jobId);
+    }
+
+    private PublishRequest approvedPhotoRequest(ChannelRepository.Snapshot channel, long now) {
+        String versionId = UUID.randomUUID().toString();
+        String briefId = "brief-" + versionId;
+        String channelId = channel.scope.channelId;
+        database.briefs().insert(new BriefEntity(briefId, null, "Topic", "Goal", "Audience",
+                        "Tone", "vi", now, now), Collections.emptyList(),
+                Collections.singletonList(new BriefTargetEntity(briefId, channelId, channel.scope.platform)));
+        database.editor().saveVersion(new ContentVersion(versionId, briefId, channelId, null,
+                "Approved fixture caption", null, now), null, now);
+        database.editor().approve(briefId, channelId, versionId, now);
+        return new PublishRequest(UUID.randomUUID().toString(), channelId, channel.scope.connectionRevision, versionId);
     }
 
     @Test public void disconnectFencesOldOAuthAndKeepsOtherChannelAndDraftAcrossReopen() {
