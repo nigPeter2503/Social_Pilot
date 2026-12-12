@@ -68,8 +68,8 @@ public class AutoReplyPolicyTest {
     @Test public void lastSlotAndTwoJobsSameCommentClaimAtMostOnce() throws Exception {
         FakeDispatcher fake=new FakeDispatcher();Config c=config(true,1,1,"a",1);ExecutorService workers=Executors.newFixedThreadPool(2);
         try {for(String mode:Arrays.asList("last-slot","same-comment")){
-            FakeDispatcher f=new FakeDispatcher();List<Callable<Boolean>> jobs=new ArrayList<>();
-            for(int n=0;n<2;n++){Input i=input("safe",mode.equals("same-comment")?"same":"comment"+n,0);Decision d=policy.evaluate(c,i);jobs.add(()->f.dispatch(d,c,i,"2026-12-13",false));}
+            FakeDispatcher f=new FakeDispatcher();Config concurrentConfig=config(true,1,mode.equals("same-comment")?10:1,"a",1);List<Callable<Boolean>> jobs=new ArrayList<>();
+            for(int n=0;n<2;n++){Input i=input("safe",mode.equals("same-comment")?"same":"comment"+n,0);Decision d=policy.evaluate(concurrentConfig,i);jobs.add(()->f.dispatch(d,concurrentConfig,i,"2026-12-13",false));}
             List<Future<Boolean>> results=workers.invokeAll(jobs);assertNotEquals(results.get(0).get(),results.get(1).get());assertEquals(1,f.writes);
         }}finally{workers.shutdownNow();}
     }
@@ -77,7 +77,9 @@ public class AutoReplyPolicyTest {
         Config c=config(true,1,10,"a",1);Input i=input("safe","comment",0);Decision d=policy.evaluate(c,i);FakeDispatcher fake=new FakeDispatcher();
         assertFalse(fake.dispatch(d,config(false,2,10,"a",1),i,"2026-12-13",false));
         assertFalse(fake.dispatch(d,config(true,1,10,"a",2),i,"2026-12-13",false));
-        assertFalse(fake.dispatch(d,c,input("grant-lost","comment",0),"2026-12-13",false));assertEquals(0,fake.writes);
+        assertFalse(fake.dispatch(d,c,input("grant-lost","comment",0),"2026-12-13",false));
+        Input changed=new Input("comment","scope-a",1,1,Label.PRAISE,Prior.NEVER,true,true,true,false,false,"evaluation-fixture-v1",true,null,null,"different text",0);
+        assertFalse(fake.dispatch(d,c,changed,"2026-12-13",false));assertEquals(0,fake.writes);
         Config b=config(true,1,10,"b",1);Input bi=new Input("b-comment","scope-b",1,1,Label.PRAISE,Prior.NEVER,true,true,true,false,false,"evaluation-fixture-v1",true,null,null,"Cảm ơn bạn!",0);
         assertTrue(fake.dispatch(policy.evaluate(b,bi),b,bi,"2026-12-13",false));assertEquals(1,fake.writes);
     }
