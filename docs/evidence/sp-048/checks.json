@@ -1,6 +1,6 @@
 {
   "task": "sp048",
-  "observedAt": "2026-12-12T17:32:19.930Z",
+  "observedAt": "2026-12-12T17:37:12.747Z",
   "zone": "Asia/Ho_Chi_Minh",
   "base": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
   "sourceKind": "Working tree content manifest; final publication commit recorded externally",
@@ -27,10 +27,10 @@
     },
     {
       "path": "docs/sp-048-goal-domain.md",
-      "sha256": "f35bd434cef7cafe7569f0a4fce29e8910fb6ff0fd8d3dbcff1112f12d6314c1"
+      "sha256": "badc4d2aa33669e7a1ad12a625d598074afd63139267be5058f38b07a01b4d09"
     }
   ],
-  "manifestSha256": "6b6ae06e02bda2a106bef840e34f7b9ab3851784bc5716fb1f3fa1d8965640b5",
+  "manifestSha256": "49a28a8b7edbad3565d864281b9a199adcc991612e547e039bd3377beb894463",
   "requiredChecks": [
     ":app:assembleDebug",
     ":app:testDebugUnitTest",
