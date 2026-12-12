@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "files": [
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api23-green-route.txt",
+      "sha256": "dfca17fd5e14dc04eaf782a868bfc408e29a7b2db9d3f752ff2a4144b30f97aa"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api23-green-run1.txt",
+      "sha256": "0ac616b34991538e58d5620cd520e188816d474d6bb66b67f2d3a6a2f7359549"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api23-green-run2.txt",
+      "sha256": "b7fc19d7455910c510cc1ad40b3088f66bd3e7ce2b6a5b7e363356314fb567d5"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api23-green-run3.txt",
+      "sha256": "d0e80f6b1a7571e107c6761ce8619c1252315ec1d52175933e9cf41cfb3202f8"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api36-green-route.txt",
+      "sha256": "cb352aab0519c64473ad968ba387018ae8e41853280b46b44a55a24c87e3fb85"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api36-green-run1.txt",
+      "sha256": "a0a4148b2e5e87c424fe14718c83ce63efcdd0ca66df4bedfed25c2d74206b13"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api36-green-run2.txt",
+      "sha256": "114e92ccbe96b1b8d5e95ea73ade60a5d3d74648f1bd212a4a150076001f9483"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/api36-green-run3.txt",
+      "sha256": "c14f5e58b724fae78bb0194267f2fc2356d697b29c4a646fc9b7ab1c17d5eb80"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/build-green.txt",
+      "sha256": "e9d202855af011ffcea906a8ff2320d51217ea9db2355b171cad7d6492658944"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/framework-locale-red-filtered.txt",
+      "sha256": "88e7dfca4f0ec1197450e272b1343953ecdd4f9c1462663ea599fd1d60430c22"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/iterations.json",
+      "sha256": "7145641612bb882833587576346e1c32aae5603465fd83e321e72534e1fd7294"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/results.json",
+      "sha256": "9f303c90c00840c5f433115313b6f6d8c4ab3e49b9346df8abc3392b6f6ed828"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-offline-ready-2026-12-11/source-manifest.json",
+      "sha256": "9ca1408f360c155156029201d8844dd2a367015cf2d91b38a7e7ea78fb87a241"
+    }
+  ]
+}

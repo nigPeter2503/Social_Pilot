@@ -2,6 +2,7 @@ package com.socialpilot.app.ui.channels;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
+import static androidx.test.espresso.Espresso.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -53,6 +54,8 @@ public class MyChannelsNavigationTest {
             });
             onView(withId(R.id.openAiKeysButton)).perform(click());
             onView(withText(R.string.ai_keys_title)).check(matches(isDisplayed()));
+            // An open IME consumes Back before Activity navigation.
+            closeSoftKeyboard();
             pressBack();
             onView(withId(R.id.openAiKeysButton)).check(matches(isDisplayed()));
         }
@@ -65,9 +68,15 @@ public class MyChannelsNavigationTest {
         Instrumentation.ActivityMonitor monitor = device.addMonitor(browser, null, true);
         Intent launch = new Intent(device.getTargetContext(), MainActivity.class);
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(launch)) {
-            home.onActivity(activity -> MainActivity.openConnection(activity, Platform.INSTAGRAM));
+            home.onActivity(activity -> {
+                MainActivity.openConnection(activity, Platform.INSTAGRAM);
+                System.out.println("SP045_ROUTE_REQUEST target=INSTAGRAM visibleBeforeDelivery="
+                        + activity.findViewById(R.id.connectInstagramButton).isShown());
+            });
+            awaitConnectionRoute(home, R.id.connectInstagramButton);
             onView(withId(R.id.connectInstagramButton)).check(matches(isDisplayed()));
             home.onActivity(activity -> MainActivity.openConnection(activity, Platform.FACEBOOK));
+            awaitConnectionRoute(home, R.id.connectFacebookButton);
             onView(withId(R.id.connectFacebookButton)).check(matches(isDisplayed()));
             home.recreate();
             onView(withId(R.id.connectFacebookButton)).check(matches(isDisplayed()));
@@ -75,6 +84,26 @@ public class MyChannelsNavigationTest {
         } finally {
             device.removeMonitor(monitor);
         }
+    }
+
+    private static void awaitConnectionRoute(ActivityScenario<MainActivity> home, int target) {
+        // startActivity delivers onNewIntent asynchronously; an idle view tree can precede that delivery.
+        long deadline = android.os.SystemClock.elapsedRealtime() + 5_000;
+        java.util.concurrent.atomic.AtomicBoolean shown = new java.util.concurrent.atomic.AtomicBoolean();
+        int checks = 0;
+        do {
+            home.onActivity(activity -> shown.set(activity.findViewById(target).isShown()));
+            if (shown.get()) {
+                System.out.println("SP045_ROUTE_READY target=" + target + " pendingChecks=" + checks);
+                return;
+            }
+            checks++;
+            try { Thread.sleep(50); }
+            catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt(); throw new AssertionError(interrupted);
+            }
+        } while (android.os.SystemClock.elapsedRealtime() < deadline);
+        org.junit.Assert.fail("Connection intent did not reach the requested visible provider route");
     }
 
     @Test public void staleCallbackWithoutPendingSessionKeepsHomeAvailable() {

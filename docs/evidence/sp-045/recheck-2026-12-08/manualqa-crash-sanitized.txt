@@ -1,0 +1,3 @@
+--------- beginning of system
+E/ActivityManager(  719): Attempt to launch receivers of broadcast intent Intent { act=android.intent.action.MEDIA_RESOURCE_GRANTED xflg=0x4 (has extras) } before boot completion
+E/ActivityManager(  719): Attempt to launch receivers of broadcast intent Intent { act=android.intent.action.MEDIA_RESOURCE_GRANTED xflg=0x4 (has extras) } before boot completion

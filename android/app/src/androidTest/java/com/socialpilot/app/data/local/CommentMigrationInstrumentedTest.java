@@ -22,11 +22,11 @@ public final class CommentMigrationInstrumentedTest {
             InstrumentationRegistry.getInstrumentation(), AppDatabase.class);
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-    @Test public void upgrade1To6() throws Exception { upgrade(1); }
-    @Test public void upgrade2To6() throws Exception { upgrade(2); }
-    @Test public void upgrade3To6() throws Exception { upgrade(3); }
-    @Test public void upgrade4To6() throws Exception { upgrade(4); }
-    @Test public void upgrade5To6() throws Exception { upgrade(5); }
+    @Test public void upgrade1To7() throws Exception { upgrade(1); }
+    @Test public void upgrade2To7() throws Exception { upgrade(2); }
+    @Test public void upgrade3To7() throws Exception { upgrade(3); }
+    @Test public void upgrade4To7() throws Exception { upgrade(4); }
+    @Test public void upgrade5To7() throws Exception { upgrade(5); }
 
     private void upgrade(int from) throws Exception {
         // Validate exports first, then independently exercise migration registration without helper migration.
@@ -42,9 +42,9 @@ public final class CommentMigrationInstrumentedTest {
                 Map<String, List<List<String>>> before = snapshot(old, from);
                 old.close();
                 if (validateWithHelper) {
-                    SupportSQLiteDatabase migrated = helper.runMigrationsAndValidate(name, 6, true,
+                    SupportSQLiteDatabase migrated = helper.runMigrationsAndValidate(name, 7, true,
                             AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
-                            AppDatabase.MIGRATION_3_4, AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6);
+                            AppDatabase.MIGRATION_3_4, AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7);
                     assertEquals(before, snapshot(migrated, from));
                     integrity(migrated);
                     migrated.close();
@@ -52,7 +52,7 @@ public final class CommentMigrationInstrumentedTest {
                 AppDatabase reopened = AppDatabase.open(context, name);
                 try {
                     SupportSQLiteDatabase sql = reopened.getOpenHelper().getWritableDatabase();
-                    assertEquals(6, sql.getVersion());
+                    assertEquals(7, sql.getVersion());
                     assertEquals(before, snapshot(sql, from));
                     integrity(sql);
                     assertEquals(from == 5 ? 1 : 0, count(sql, "published_posts"));
@@ -78,12 +78,12 @@ public final class CommentMigrationInstrumentedTest {
         }
     }
 
-    @Test public void fresh6EnforcesForeignKeysUniqueIndexesAndMembershipCascade() {
+    @Test public void fresh7EnforcesForeignKeysUniqueIndexesAndMembershipCascade() {
         String name = "sp041-fresh-" + UUID.randomUUID() + ".db";
         AppDatabase db = AppDatabase.open(context, name);
         try {
             SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
-            assertEquals(6, sql.getVersion());
+            assertEquals(7, sql.getVersion());
             seed(sql, 4);
             integrity(sql);
             assertThrows(SQLiteConstraintException.class, () -> sql.execSQL(

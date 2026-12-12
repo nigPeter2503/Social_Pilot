@@ -19,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 public final class MetricCollectionCoordinator {
     public interface Clock { long now(); }
     public interface Network { boolean connected(); }
+    public interface CommitListener { void committed(Snapshot.Scope scope, List<Outcome> outcomes); }
     public enum State { COMPLETE, PARTIAL, FAILED, WAIT, EXHAUSTED, CANCELLED, BUSY }
     public record Result(State state, boolean gap, Long retryAt, List<SocialError> errors) {
         public Result { errors = Collections.unmodifiableList(new ArrayList<>(errors)); }
@@ -66,10 +67,16 @@ public final class MetricCollectionCoordinator {
     private final MetricProvider provider;
     private final Clock clock;
     private final Network network;
+    private final CommitListener committed;
     private final Map<Snapshot.Scope, Control> active = new HashMap<>();
 
     public MetricCollectionCoordinator(SnapshotDao dao, FollowerResult.Source source, MetricProvider provider,
             Clock clock, Network network) {
+        this(dao, source, provider, clock, network, (scope, outcomes) -> {});
+    }
+
+    public MetricCollectionCoordinator(SnapshotDao dao, FollowerResult.Source source, MetricProvider provider,
+            Clock clock, Network network, CommitListener committed) {
         this.dao = Objects.requireNonNull(dao);
         if (source != FollowerResult.Source.MO_PHONG && source != FollowerResult.Source.API_THAT) {
             throw new IllegalArgumentException("snapshot namespace");
@@ -79,6 +86,7 @@ public final class MetricCollectionCoordinator {
         this.provider = Objects.requireNonNull(provider);
         this.clock = Objects.requireNonNull(clock);
         this.network = Objects.requireNonNull(network);
+        this.committed = Objects.requireNonNull(committed);
     }
 
     public synchronized void cancel(String channelId, long revision) {
@@ -88,6 +96,9 @@ public final class MetricCollectionCoordinator {
             }
         }
     }
+
+    public FollowerResult.Source source() { return source; }
+    SnapshotDao snapshotStore() { return dao; }
 
     public Result run(MetricJob job, int workStart, Control control) {
         synchronized (this) {
@@ -231,6 +242,9 @@ public final class MetricCollectionCoordinator {
             if (!readings.isEmpty()) {
                 long completed = clock.now();
                 control.deliver(writer, new Batch(attemptId, job.collectionStartedAt(), completed, readings));
+                List<Outcome> savedOutcomes = new ArrayList<>();
+                for (SnapshotReading reading : readings) savedOutcomes.add(reading.outcome);
+                committed.committed(job.scope(), Collections.unmodifiableList(savedOutcomes));
                 for (int i = 0; i < readings.size(); i++) dispatched.get(i).record(readings.get(i).outcome, completed);
             }
             if (pause) break;

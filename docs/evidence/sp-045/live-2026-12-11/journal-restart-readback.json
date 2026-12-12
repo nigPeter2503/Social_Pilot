@@ -1,0 +1,73 @@
+{
+  "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+  "externalAccountId": "17841459976957663",
+  "revision": 1,
+  "apiVersion": "v27.0",
+  "formatVersion": 1,
+  "capabilities": [],
+  "postMetricEvidence": [
+    {
+      "formatVersion": 1,
+      "account": "INSTAGRAM_PROFESSIONAL",
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "externalAccountId": "17841459976957663",
+      "postId": "18111630677338097",
+      "apiVersion": "v27.0",
+      "connectionRevision": 1,
+      "query": "IG_REACH",
+      "localPostId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+      "ownershipEvidenceRef": "ig-media-owner",
+      "decisionRef": "8f88af24-6244-493c-adb5-b95215832824",
+      "mediaType": "IMAGE",
+      "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+      "operation": {
+        "availability": "AVAILABLE",
+        "operation": "READ_POST_METRICS",
+        "reasonCode": "SP045_POST_PROBE",
+        "verifiedAt": "2026-12-10T17:10:20Z"
+      },
+      "metrics": {
+        "REACH_COUNT": {
+          "availability": "AVAILABLE",
+          "operation": "READ_POST_METRICS",
+          "reasonCode": "SP045_POST_PROBE",
+          "verifiedAt": "2026-12-10T17:10:20Z"
+        }
+      },
+      "definitions": [
+        {
+          "aggregation": "DISTINCT_TOTAL",
+          "componentDefinitionIds": [],
+          "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+          "entityType": "POST",
+          "measurementKind": "CUMULATIVE",
+          "measurementWindow": "LIFETIME",
+          "metricKey": "REACH_COUNT",
+          "permitsNegative": false,
+          "providerFilter": "period=lifetime",
+          "providerMetricName": "reach",
+          "unit": "COUNT"
+        }
+      ]
+    }
+  ],
+  "publishedPosts": [
+    {
+      "id": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "externalPostId": "18111630677338097",
+      "scope": {
+        "accountType": "PROFESSIONAL",
+        "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+        "connectionRevision": 1,
+        "externalAccountId": "17841459976957663",
+        "platform": "INSTAGRAM"
+      },
+      "source": "API_THAT",
+      "sourceRef": "ig-media-owner",
+      "ownershipEvidenceRef": "ig-media-owner",
+      "receivedAt": 1796922601734
+    }
+  ],
+  "rawDatabasePersistedInRepository": false
+}

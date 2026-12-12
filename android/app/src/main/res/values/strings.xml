@@ -132,6 +132,7 @@
   <string name="instagram_reconcile">Kiểm tra kết nối và đối soát</string>
   <string name="instagram_open">Mở bài gốc</string>
   <string name="instagram_publish_hint">Dùng tài khoản và nội dung thử dành riêng cho dự án.</string>
+  <string name="instagram_editor_version_stale">Phiên bản nguồn đã bị thay thế hoặc mất duyệt. Hãy quay lại trình chỉnh sửa và mở lại biểu mẫu đăng.</string>
   <string name="instagram_invalid_preview">Nhập URL ảnh HTTPS hợp lệ và caption từ 1 đến 2.200 ký tự.</string>
   <string name="instagram_working">Đang kiểm tra Instagram…</string>
   <string name="instagram_approved">Đã duyệt nội dung hiện tại. Chỉnh sửa sẽ hủy duyệt.</string>
@@ -283,7 +284,9 @@
   <string name="editor_publish_failed">Không thể hoàn tất việc đăng. Hãy kiểm tra kết nối và trạng thái bài.</string>
   <string name="editor_publish_connection_required">Kiểm tra quyền đăng hoặc kết nối lại kênh.</string>
   <string name="editor_publish_image_required">Bản đăng cần ảnh hợp lệ trong phiên bản đã duyệt.</string>
-  <string name="editor_publish_instagram_pending">Đăng từ editor lên Instagram cần URL HTTPS của ảnh JPEG đã duyệt.</string>
+  <string name="editor_publish_instagram_url">Dán URL HTTPS của ảnh JPEG và duyệt cùng caption trên màn đăng.</string>
+  <string name="instagram_publish_target">Đăng lên %1$s</string>
+  <string name="instagram_publish_target_required">Chọn tài khoản Instagram của bản nháp. Nếu vừa kết nối lại, hãy quay về bản xem trước và mở lại biểu mẫu đăng.</string>
   <string name="editor_publish_no_browser">Không tìm thấy ứng dụng mở bài gốc.</string>
   <string name="editor_approve_error">Không duyệt được. Phiên bản có thể đã thay đổi; hãy mở lại.</string>
     <string name="channel_disconnect">Ngắt kết nối</string>

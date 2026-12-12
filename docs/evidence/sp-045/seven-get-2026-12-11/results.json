@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "productionSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "status": "STOPPED_BEFORE_M1_OPEN_PROXY_PROBE_NOT_PROVEN",
+  "approvedGet": 7,
+  "usedGet": 0,
+  "unusedGet": 7,
+  "authorization": "Explicit user chat 2026-12-11; exact three URLs and seven phases; no retry/redirect",
+  "phases": [
+    {
+      "phase": "M1",
+      "url": "https://graph.facebook.com/v27.0/18111630677338097?fields=id%2Cowner%7Bid%7D%2Cmedia_type%2Cmedia_product_type",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    },
+    {
+      "phase": "F1",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    },
+    {
+      "phase": "I1",
+      "url": "https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    },
+    {
+      "phase": "F2",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    },
+    {
+      "phase": "I2",
+      "url": "https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    },
+    {
+      "phase": "F3",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    },
+    {
+      "phase": "I3",
+      "url": "https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 0,
+      "unused": 1,
+      "status": "NOT_RUN_STOPPED_AT_PROXY_GATE"
+    }
+  ],
+  "clone": "SP045_Live",
+  "package": "com.socialpilot.app.manualqa",
+  "preflight": "PASS_BASELINE_AND_ZERO_GET_SOURCE_TRANSITION",
+  "databaseVersion": 7,
+  "rootTablesMatched": 14,
+  "pendingPublishJobs": 0,
+  "currentGrants": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "providerAccountId": "1427548503779474",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "providerAccountId": "17841459976957663",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "currentGrantSha256": "210863fc6c222fbb02ba3046550eb29590a991386aa090233bfba77b3d31082e"
+    }
+  ],
+  "existingReach": "EXACT_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_PRESERVED_BEFORE_AND_AFTER_INSTALL",
+  "probe": {
+    "closed": {
+      "pid": 6103,
+      "at": 1796930201561,
+      "appDatabaseVersion": 7,
+      "packageName": "com.socialpilot.app.manualqa",
+      "phase": "proxyProbe",
+      "status": "PROXY_PROBE_REJECTED",
+      "failureType": "ConnectException",
+      "proxy": "10.0.2.2:18888",
+      "probeHost": "sp045-probe.invalid",
+      "admittedOperations": 1,
+      "networkAttempts": 0,
+      "sentRequests": 0
+    },
+    "open": {
+      "pid": 6208,
+      "at": 1796930203140,
+      "appDatabaseVersion": 7,
+      "packageName": "com.socialpilot.app.manualqa",
+      "phase": "proxyProbe",
+      "status": "PROXY_PROBE_REJECTED",
+      "failureType": "ConnectException",
+      "proxy": "10.0.2.2:18888",
+      "probeHost": "sp045-probe.invalid",
+      "admittedOperations": 1,
+      "networkAttempts": 0,
+      "sentRequests": 0
+    },
+    "expectedOpen": "IOException after host-observed CONNECT sp045-probe.invalid and HTTP403",
+    "actualOpen": "ConnectException; no sp045-probe.invalid CONNECT in audit",
+    "rootCause": "UNRESOLVED; network readiness/proxy route requires local diagnosis. No provider retry or second probe after STOP.",
+    "graphReserved": 0,
+    "wholeAppZeroIoClaim": false
+  },
+  "checks": {
+    "build": "PASS_OFFLINE_JDK21_MANUALQA_MINSDK24_ISOLATED_RUNNER",
+    "jvm": {
+      "tests": 778,
+      "suites": 54,
+      "failures": 0,
+      "errors": 0,
+      "newMetadataCases": 4
+    },
+    "wireBudgetCases": 3,
+    "lint": {
+      "errors": 0,
+      "warnings": 74
+    }
+  },
+  "newCollections": [],
+  "followerEvidence": "Prior six GET capture source076a16f on discarded clone remains historical; this session no new follower evidence",
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT; M1 not executed",
+  "restartReadback": "PASS_OFFLINE_REBOOT_EXACT_ROOT_GRANT_REACH_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS",
+  "liveStopped": true,
+  "ticketComplete": false,
+  "remaining": [
+    "Diagnose local network readiness/proxy path, repeat controlled probe on resumed session, then execute same unused7 budget if exact preflight matches",
+    "Channel/OAuth human consumer review",
+    "2 human approvals on final publication head",
+    "main v7 integration and integrated-app acceptance through separately authorized merge",
+    "Real missing-permission/data/schedule cases remain outside these successful-capture targets"
+  ],
+  "cloneFinalState": {
+    "airplane": 1,
+    "wifi": 0,
+    "mobileData": 0,
+    "proxy": "10.0.2.2:18888",
+    "gate": "CLOSED_LISTENER_STOPPED",
+    "emulator": "STOPPED_AFTER_LOCAL_READBACK"
+  },
+  "originalAvd": {
+    "booted": false,
+    "userdataLength": 9702211584,
+    "lastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "unchangedLengthAndMtime": true,
+    "hashRecomputedThisSession": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "ticket": "SP-045",
+  "observedAt": "2026-12-09T22:51:03+07:00",
+  "sourceCommit": "4cb0dbf1b0625983c8a58c6090a46cefc6597939",
+  "approval": {
+    "scope": "one IG Professional post, exact v27.0 reach insights URL, read-only clone only",
+    "candidatePostId": "18111630677338097",
+    "maxMetaGetRequests": 3,
+    "transferableToOtherPost": false
+  },
+  "preflight": {
+    "status": "STOP_TARGET_ABSENT",
+    "deviceApi": 37,
+    "cloneMode": "READ_ONLY",
+    "installedPackage": "com.socialpilot.app.manualqa",
+    "installedDatabaseVersion": 6,
+    "candidatePostRows": 0,
+    "historicalPostHandoffChannelId": "32808a5f-58b6-4e7b-8a0a-15de158490c4",
+    "historicalHandoffChannelPresent": false,
+    "currentInstagramChannelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+    "currentInstagramChannelPresent": true,
+    "inspection": "Read-only local Room query for exact externalPostId and channel IDs; no provider operation"
+  },
+  "execution": {
+    "postVerify": "NOT_RUN",
+    "postCollectT1": "NOT_RUN",
+    "postCollectT2": "NOT_RUN",
+    "metaGetRequestsSent": 0,
+    "proxyOpened": false,
+    "harnessArmed": false
+  },
+  "cleanup": {
+    "cloneStopped": true,
+    "localDatabaseCopiesRemoved": true,
+    "originalUserdataSizeUnchanged": true,
+    "originalUserdataModifiedTimeUnchanged": true
+  },
+  "nextStep": "Select and validate an exact current-install owned post; this approval does not authorize another post or URL"
+}

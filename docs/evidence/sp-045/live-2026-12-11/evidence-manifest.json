@@ -1,0 +1,113 @@
+{
+  "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+  "files": [
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/host-audit.jsonl",
+      "sha256": "a9ae0da4b38653c51a609ce1bb60acf1c345ce8439b6fd47381ae0c635f5a15e"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/host-ledger.json",
+      "sha256": "907ac3b9d2c9a3f1f286b8d6afabd87a662f6f6edec1bd8697798619562395ca"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/journal-restart-readback.json",
+      "sha256": "5e6a21194a6024ca3db870e7bb7502e42089a13a56d178cac73e84afa8a0920b"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/offline-readback-iteration.json",
+      "sha256": "7999b5d7806c48390f85d0e694a3f4312002667fb2c3e1bbb7c2c904d5c9e31b"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/offline-state.json",
+      "sha256": "666e67f338d88703fa80959d657ea931bdeb2ce422086ca461f6c62200650e97"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/original-userdata-integrity.json",
+      "sha256": "8e92058a0e41ccde79b46b3999f4001a3000a0c30e0ebe1ac16f20d2d3375022"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/owner-instrumentation.txt",
+      "sha256": "01913db769aaf7facc02ad9a47550bc85f8f9b7786a4835af714edf33953b805"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/owner-ready.json",
+      "sha256": "20ef148bdec0ef58620539d811f8eced2e54a6f64b68241526ef1ca38b8d9f90"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/owner.json",
+      "sha256": "4f111026f6b9eb52300bbc86e8c5fa364902fea776cdaa5a07e5c2076303235e"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/preflight.json",
+      "sha256": "dfc3f2d99849b9bd7afd4503ac02923814b37618ade0db1896e72d7090bbe46f"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/probe-closed.json",
+      "sha256": "ecc363e399fe93873db6941bd2321ed36b6e7f84e6050050823d8d96a0142e27"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/probe-open.json",
+      "sha256": "bdca669464ea1c8dbe4eb2c9067773db968b744552e515a712cb558cfd5a8d82"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/results.json",
+      "sha256": "ad89aa9238102c42b3f36f544eac6c5f9bd5c9b207d195e232c91fc4c2900444"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/room-after-verify.json",
+      "sha256": "9ddf3c2fb1ab27bce4a4c9c718a87af9bc49bf6c2e10c5a5dc633c226f70bc2e"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/room-preflight.json",
+      "sha256": "890f15b6bdc96574e144280bbc274683a09a51eedaa3e2d509e882462e59e94c"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/source-apk-integrity.json",
+      "sha256": "5d3553c77df7ab60a25a92208735698fca6ba4df0f9f0b01a5141fd2bc9aeaa3"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T1-instrumentation.txt",
+      "sha256": "83f091fb6b85b59fea4499d3deb6d1e6cd817c63c88305cfd4327334e2e7dc72"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T1-ready.json",
+      "sha256": "94a20b4baf2ebc2ce167309369d264fa3228dfc42bcaaeef7e18254153aad850"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T1-restart-readback.json",
+      "sha256": "9b220aa8e9546d4e050e9b85b70d1b29e881893356b9ba382454e128c70b422d"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T1.json",
+      "sha256": "8285b0f166a447cd49f51cfec16d51e78b00db8f4c05fb71cc375fc911af9001"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T2-instrumentation.txt",
+      "sha256": "b0d2e3aa2675ecf4d8206079e046141be5c3798da5167ff6d83cd267b80de5ce"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T2-ready.json",
+      "sha256": "d16c80d5cf12368b7a47aae2f23c0b98e1bc422e4d6cbdd7d752887d0e194857"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T2-restart-readback.json",
+      "sha256": "f8577bd749f6f334fbd875e62a672a13125cdf0cae65df9d692a32961405d26f"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/T2.json",
+      "sha256": "a98daf6d2a6ed7042c8bb04ff1c0fd2fb3b94b7a5759d491fb62ec8188795a60"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/verify-instrumentation.txt",
+      "sha256": "8052cfa1f905bbc15facbcfcd4818e8c9c6d26da01bc6ed2075d25351c5dec78"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/verify-ready.json",
+      "sha256": "c1c41b8100a90ffaffd04978f6810fbf7a2c72d3c118f673811a842d3fc4ea27"
+    },
+    {
+      "path": "docs/evidence/sp-045/live-2026-12-11/verify.json",
+      "sha256": "f43e80cf25dc891c29e02175760064e05cbcee2fc9031ee7e5c20928de6a6238"
+    }
+  ]
+}

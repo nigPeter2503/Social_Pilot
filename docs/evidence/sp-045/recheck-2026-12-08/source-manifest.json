@@ -1,0 +1,90 @@
+{
+  "sourceCommit": "6557ed5c77d278b6fcf3c87085f6d0a39becbb5e",
+  "captureParentHead": "16844251ac6e97a88d75d3ec305c36830658d53c",
+  "mainAtGate": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "branch": "feat/sp-045-production-snapshots",
+  "files": [
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "2fc3f0e90bb1229c3eeffc4088fd53dc53de5ad9e12796fa47b4cd80fad76198",
+      "gitBlobSha1": "a49f503ad0f675255787e2fba7a8ca7f442379ef"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventory.java",
+      "sha256": "bdddaada1188b7f6ae672a9002a68567ae2c64ae027cb4ea7e60d4eac16138f7",
+      "gitBlobSha1": "645d444460f563969e2774cfdb23e8162a263346"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventoryInstrumentedTest.java",
+      "sha256": "833bdf8f55005f274a97618d64f44acc34765a5c311e54e873e32c701a138ee1",
+      "gitBlobSha1": "1a6b34d7c47af7ecc1a057c7c0562664a4e02f5f"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java",
+      "sha256": "1455d1b7f796f5207e5d0991a738e5546cb2b81c626da71817448420703c416f",
+      "gitBlobSha1": "82e2c46da6c30736b5db8cff85ad834d4675f3ec"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveRunner.java",
+      "sha256": "7958cc1e741744b59b360ee8d57d377f831d4c5dfe345f5a35476c51439be3ca",
+      "gitBlobSha1": "40c756b54415e66dbeb74be62cdb2a7d2a2fbe3d"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricPreparationInstrumentedTest.java",
+      "sha256": "c2d342b2c0c46864169a29213264a47262090c163e9bddb83370823a84a3ccff",
+      "gitBlobSha1": "b87b687c0b47e9dcbfc559acdc79da0d4e722aad"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricStartupIsolationDeviceTest.java",
+      "sha256": "c44c1eac7d7b37bc9f627fba3155c21dfae47977065236a8a251a0bac4859402",
+      "gitBlobSha1": "4e3dbca06abc060cc2834566e11e629271eedd89"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java",
+      "sha256": "2b4efd18470b10e9225b5f6e85fb600e0fd31bc9bedcb3924b9f5d1c431044c4",
+      "gitBlobSha1": "9ffc71f3840d9bb42e99d21761fb2691afa2d0df"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/ChannelRepository.java",
+      "sha256": "f3f8e1c6b8f2666308012266124f9f89987bc19c70bf0313d144b0c7c3822cc0",
+      "gitBlobSha1": "4196d0bc65cf8431998d1bbbe4b8f8cdad69f93e"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java",
+      "sha256": "c095217b03a7f941ab895e8364cd1eec31988ce1f84b292e6580ca379b688667",
+      "gitBlobSha1": "d04f6f511fdca154db6f9c1e3b76da16abb90a1c"
+    },
+    {
+      "path": "android/app/src/metricTest/java/com/socialpilot/app/core/MetricWireBudget.java",
+      "sha256": "fd08f9fd7ab2dd9144591aeb20823f225288164e65cd19c8d8a2a66da0c10e0c",
+      "gitBlobSha1": "fceb8f95296d0eff5f7acdfbf16badcaf0a2bf7e"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/remote/social/FollowerMetricAdapterTest.java",
+      "sha256": "89e71dff27249839e14855c47b549a2b56019edf527701d548c87dafb8b47d9c",
+      "gitBlobSha1": "782ac85814027ed1c9cd429cbc08773ba99548d4"
+    }
+  ],
+  "sourceOverlaySha256": "55e27a23e9f9d0fc9a67d280bd53c5c29049b2a5eada813b09dc231839221ea4",
+  "artifacts": [
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-recheck\\app.apk",
+      "role": "QA_APP",
+      "sha256": "120b0a6864adb5a09f0303b70a489cb439d5178bfcf8e14b8e1a4df35660f704"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-recheck\\normal-test.apk",
+      "role": "QA_TEST",
+      "sha256": "72b677342fa8ff2d8608a207efa6d6aa6402f9f726902f31fe19dc462a7be489"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-recheck\\isolated-test.apk",
+      "role": "QA_ISOLATED_TEST",
+      "sha256": "4e8f8315edce9cedde47d30b3abf2a65cbc1033512005cfa8b5beefd18ad96b2"
+    }
+  ],
+  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "onlyChangeAfterLive": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricStartupIsolationDeviceTest.java",
+  "liveCapture": "docs/evidence/sp-045/recheck-2026-12-08/live/source-manifest.json",
+  "hashBasis": "files.sha256 hashes captured Windows working bytes; gitBlobSha1 hashes LF-normalized Git blob and equals sourceCommit:path. APK SHA256 hashes exact APK bytes."
+}

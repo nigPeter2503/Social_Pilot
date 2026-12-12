@@ -1,0 +1,145 @@
+{
+  "ticket": "SP-045",
+  "issue": 47,
+  "date": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "status": "PASS_OWNER_VERIFY_T1_T2_OFFLINE_RESTART_ON_CONTINUOUS_CLONE",
+  "sourceCommit": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+  "codeChanged": false,
+  "clone": "SP045_Live",
+  "package": "com.socialpilot.app.manualqa",
+  "databaseVersion": 7,
+  "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+  "providerAccountId": "17841459976957663",
+  "revision": 1,
+  "apiVersion": "v27.0",
+  "localPostId": "2f50c408-b7ad-4410-95e4-7a5a683b8add",
+  "externalPostId": "18111630677338097",
+  "approvedGet": 4,
+  "sentGet": 4,
+  "remainingGet": 0,
+  "phases": [
+    {
+      "phase": "owner",
+      "url": "https://graph.facebook.com/v27.0/18111630677338097?fields=id%2Cowner%7Bid%7D",
+      "approvedGet": 1,
+      "sentGet": 1,
+      "admitted": 1,
+      "network": 1,
+      "status": "OWNER_VERIFIED_ROOT_COMMITTED"
+    },
+    {
+      "phase": "verify",
+      "url": "https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach",
+      "approvedGet": 1,
+      "sentGet": 1,
+      "admitted": 1,
+      "network": 1,
+      "status": "POST_METRIC_VERIFIED_MEDIA_UNVERIFIED_NO_T1"
+    },
+    {
+      "phase": "T1",
+      "url": "https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach",
+      "approvedGet": 1,
+      "sentGet": 1,
+      "admitted": 1,
+      "network": 1,
+      "status": "POST_COLLECTION_ATTEMPT_FINISHED"
+    },
+    {
+      "phase": "T2",
+      "url": "https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach",
+      "approvedGet": 1,
+      "sentGet": 1,
+      "admitted": 1,
+      "network": 1,
+      "status": "POST_COLLECTION_ATTEMPT_FINISHED"
+    }
+  ],
+  "T1": {
+    "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+    "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+    "attemptId": "35c6738f-ba6d-4c29-8ccb-c676bd766a82",
+    "collectionStartedAt": 1796922644661,
+    "observedAt": 1796922646307,
+    "observedAtLocal": "2026-12-11T00:10:46.307+07:00",
+    "value": 0,
+    "source": "API_THAT",
+    "definition": {
+      "aggregation": "DISTINCT_TOTAL",
+      "componentDefinitionIds": [],
+      "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+      "entityType": "POST",
+      "measurementKind": "CUMULATIVE",
+      "measurementWindow": "LIFETIME",
+      "metricKey": "REACH_COUNT",
+      "permitsNegative": false,
+      "providerFilter": "period=lifetime",
+      "providerMetricName": "reach",
+      "unit": "COUNT"
+    },
+    "status": "SUCCESS"
+  },
+  "T2": {
+    "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+    "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+    "attemptId": "43466e99-dc8c-4ef0-b34e-90d06b1985d9",
+    "collectionStartedAt": 1796922658752,
+    "observedAt": 1796922661128,
+    "observedAtLocal": "2026-12-11T00:11:01.128+07:00",
+    "value": 0,
+    "source": "API_THAT",
+    "definition": {
+      "aggregation": "DISTINCT_TOTAL",
+      "componentDefinitionIds": [],
+      "definitionId": "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1",
+      "entityType": "POST",
+      "measurementKind": "CUMULATIVE",
+      "measurementWindow": "LIFETIME",
+      "metricKey": "REACH_COUNT",
+      "permitsNegative": false,
+      "providerFilter": "period=lifetime",
+      "providerMetricName": "reach",
+      "unit": "COUNT"
+    },
+    "status": "SUCCESS"
+  },
+  "intervalMillis": 14821,
+  "missingReason": null,
+  "gapReason": null,
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+  "roomRestartReadback": "PASS_EXACT_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_NEW_PIDS",
+  "verifyCreatedMeasurement": false,
+  "verifyRoomEvidence": "room-after-verify.json",
+  "journalDecisionRef": "8f88af24-6244-493c-adb5-b95215832824",
+  "hostAudit": {
+    "graphConnects": 4,
+    "graphTlsReservations": 4,
+    "upstreamConnections": 4,
+    "probeConnects": 1,
+    "otherRequestsRejected403": 12,
+    "gate": "CLOSED_LISTENER_STOPPED",
+    "limit": "TLS host gate enforces one SNI tunnel per phase; MetricWireBudget enforces exact HTTPS GET URL and no redirect/retry. Host cannot inspect encrypted HTTP path. Metric counters do not prove zero IO across the app."
+  },
+  "offlineReadbackIteration": {
+    "initialT2": "PROCESS_CRASHED_STALE_T1_REPORT_REJECTED_NOT_PASS",
+    "rerun": "PASS_T2_0_GET_AFTER_EXPLICIT_FORCE_STOP",
+    "cause": "NOT_ESTABLISHED; events show prior instrumentation finish and next process death; no provider retry"
+  },
+  "integratedApp": "NOT_MODIFIED_NOT_UPGRADED_NO_BACKFILL; original v6 state remains historical, original userdata integrity checked separately",
+  "follower": "HISTORICAL_6_GET_SOURCE_076a16f; NOT_RERUN; data discarded with historical clone",
+  "notRun": [
+    "independent media classification",
+    "real-provider permission/fault cases",
+    "API23/API36 on this source",
+    "full UI",
+    "SP046 production7to8 combined consumer"
+  ],
+  "reviewGates": [
+    "Channel/OAuth capability-envelope consumer review",
+    "2 human approvals on final source",
+    "green exact-publication-head CI",
+    "normal merge/tracker workflow separately authorized"
+  ],
+  "ticketComplete": false
+}

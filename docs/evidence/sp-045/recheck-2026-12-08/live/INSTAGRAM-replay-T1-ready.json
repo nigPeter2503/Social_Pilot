@@ -1,0 +1,9 @@
+{
+  "nonce": "3b4df1f8431c40079924d76bec778188",
+  "pid": 10586,
+  "phase": "collect",
+  "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+  "revision": 1,
+  "limit": 1,
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER"
+}
