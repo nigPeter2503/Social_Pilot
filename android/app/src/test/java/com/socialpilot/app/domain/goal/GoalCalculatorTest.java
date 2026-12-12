@@ -82,6 +82,12 @@ public class GoalCalculatorTest {
         GoalCalculator.Progress newerResult=progress(newer,"125",true,false,false,START+2000);
         assertTrue(observer.deliver(b,newer,newerResult)); assertFalse(observer.deliver(a,g,result));
         GoalDefinition other=goal(GoalDefinition.Kind.FOLLOWER_LEVEL,"100","120",1,"b");
-        assertFalse(observer.deliver(b,other,result)); observer.cancel(); assertFalse(observer.deliver(b,newer,result));assertNull(observer.value());
+        assertFalse(observer.deliver(b,other,result));
+        GoalDefinition reconnected=new GoalDefinition(newer.goalId,newer.revision,newer.scope,2,newer.definition,newer.definitionVersion,newer.unit,newer.kind,
+                newer.baseline,newer.baselineIds,newer.target,newer.start,newer.end,newer.zoneId,newer.cohort,newer.createdAt);
+        assertFalse(observer.deliver(b,reconnected,newerResult));
+        GoalDefinition secondGoal=new GoalDefinition("goal2",newer.revision,newer.scope,1,newer.definition,newer.definitionVersion,newer.unit,newer.kind,
+                newer.baseline,newer.baselineIds,newer.target,newer.start,newer.end,newer.zoneId,newer.cohort,newer.createdAt);
+        assertFalse(observer.deliver(b,secondGoal,newerResult)); observer.cancel(); assertFalse(observer.deliver(b,newer,result));assertNull(observer.value());
     }
 }
