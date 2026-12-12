@@ -438,6 +438,7 @@ public class CommentRoomDeviceTest {
         var app = (CommentDeviceRunner.FixtureApp) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         var workers = Executors.newFixedThreadPool(3);
+        var original = androidx.work.impl.WorkManagerImpl.getInstance(app);
         androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(app,
                 new androidx.work.Configuration.Builder().setExecutor(workers).build());
         var wm = androidx.work.WorkManager.getInstance(app);
@@ -499,9 +500,14 @@ public class CommentRoomDeviceTest {
         } finally {
             holdResponse = false;
             release.countDown();
-            wm.cancelAllWork().getResult().get(10, TimeUnit.SECONDS);
-            app.roomRepository = null;
-            workers.shutdownNow();
+            try {
+                wm.cancelAllWork().getResult().get(10, TimeUnit.SECONDS);
+                androidx.work.testing.WorkManagerTestInitHelper.closeWorkDatabase();
+            } finally {
+                androidx.work.impl.WorkManagerImpl.setDelegate(original);
+                app.roomRepository = null;
+                workers.shutdownNow();
+            }
         }
     }
 

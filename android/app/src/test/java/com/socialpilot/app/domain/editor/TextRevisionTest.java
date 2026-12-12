@@ -1,0 +1,29 @@
+package com.socialpilot.app.domain.editor;
+
+import static org.junit.Assert.*;
+import org.junit.Test;
+
+public final class TextRevisionTest {
+    @Test public void rewritePreservesEveryCharacterOutsideSelection() {
+        String before = "Mở đầu 😀\nĐoạn cần sửa\n\nThân bài  giữ nguyên. ";
+        int start = before.indexOf("Đoạn");
+        int end = before.indexOf("\n\n");
+        assertEquals(before.substring(0, start) + "Đoạn mới" + before.substring(end),
+                TextRevision.replace(before, start, end, "Đoạn mới"));
+        assertThrows(IllegalArgumentException.class, () -> TextRevision.replace("😀", 0, 1, "X"));
+    }
+
+    @Test public void hookOnlyChangesOpeningAndKeepsBodyIncludingNewlines() {
+        String before = "Mở đầu cũ\n\nThân bài 😀\nKết bài";
+        assertEquals("Mở đầu mới\n\nThân bài 😀\nKết bài",
+                TextRevision.replace(before, 0, TextRevision.openingEnd(before), "Mở đầu mới"));
+    }
+
+    @Test public void exactlyThreeDistinctSingleLineHooksAreRequired() {
+        assertEquals(3, TextRevision.hooks("[\"A\",\"B\",\"C\"]").size());
+        for (String json : new String[] {"[]", "[\"A\",\"B\"]", "[\"A\",\"A\",\"C\"]",
+                "[1,2,3]", "[\"A\\nB\",\"C\",\"D\"]"}) {
+            assertThrows(RuntimeException.class, () -> TextRevision.hooks(json));
+        }
+    }
+}

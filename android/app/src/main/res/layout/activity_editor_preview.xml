@@ -123,6 +123,9 @@
           android:visibility="gone" />
       <LinearLayout android:id="@+id/editorActions" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/aiEditVersion"
+            style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/ai_edit_open" />
         <com.google.android.material.button.MaterialButton android:id="@+id/saveVersion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" app:icon="@drawable/sp_archive" app:iconGravity="textStart"
