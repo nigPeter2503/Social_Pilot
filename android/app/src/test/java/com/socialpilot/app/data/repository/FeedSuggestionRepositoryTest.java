@@ -15,6 +15,26 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class FeedSuggestionRepositoryTest {
+    @Test public void atomTitleUsesItsDeclaredTextConstruct() {
+        String[] titles = {
+                "<title type='text'>Release &lt;beta&gt; notes</title>",
+                "<title>Release &lt;beta&gt; notes</title>",
+                "<title type='text'>&lt;beta&gt;</title>",
+                "<title type='html'>Release &lt;b&gt;beta&lt;/b&gt; notes</title>",
+                "<title type='xhtml'><div xmlns='http://www.w3.org/1999/xhtml'>Release <b>beta</b> notes</div></title>"
+        };
+        String[] expected = {"Release <beta> notes", "Release <beta> notes", "<beta>",
+                "Release beta notes", "Release beta notes"};
+        for (int i = 0; i < titles.length; i++) {
+            List<FeedSuggestionRepository.Item> items = FeedSuggestionRepository.parse(
+                    "https://news.example.com/feed.xml",
+                    "<feed xmlns='http://www.w3.org/2005/Atom'><entry>" + titles[i]
+                            + "<link href='article'/></entry></feed>", 100);
+            assertEquals(1, items.size());
+            assertEquals(expected[i], items.get(0).title);
+        }
+    }
+
     @Test public void truncatedXmlIsNotAnEmptyValidFeed() {
         org.junit.Assert.assertNull(FeedSuggestionRepository.parse("https://news.example.com/feed.xml",
                 "<rss><channel>", 100));

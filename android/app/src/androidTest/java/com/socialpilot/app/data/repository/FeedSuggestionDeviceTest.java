@@ -89,7 +89,7 @@ public final class FeedSuggestionDeviceTest {
     @Test public void cachedFeedItemFillsBriefWithoutSaving() {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
                 .getInstrumentation().getTargetContext().getApplicationContext();
-        String topic = "SP038 feed " + UUID.randomUUID();
+        String topic = "Release <beta> notes " + UUID.randomUUID();
         String url = "https://news.example.com/one";
         String feed = "https://news.example.com/rss.xml";
         Context context = app.getApplicationContext();
@@ -97,8 +97,11 @@ public final class FeedSuggestionDeviceTest {
                 .edit().clear().commit();
         FeedSuggestionCache cache = new FeedSuggestionCache(context);
         cache.save(new FeedSuggestionRepository.Result(feed,
-                Collections.singletonList(new FeedSuggestionRepository.Item(topic, url,
-                        feed, 1796000400000L, System.currentTimeMillis())), null));
+                FeedSuggestionRepository.parse(feed,
+                        "<feed xmlns='http://www.w3.org/2005/Atom'><entry><title type='text'>"
+                                + topic.replace("<", "&lt;").replace(">", "&gt;")
+                                + "</title><link href='" + url + "'/></entry></feed>",
+                        System.currentTimeMillis()), null));
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
             activity.onActivity(screen -> screen.findViewById(R.id.openSuggestionsButton)
                     .performClick());

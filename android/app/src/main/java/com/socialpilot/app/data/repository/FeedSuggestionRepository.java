@@ -167,7 +167,12 @@ public final class FeedSuggestionRepository {
         for (Element entry : children(container, rss ? "item" : "entry")) {
             if (items.size() == 20) break;
             Element titleNode = first(entry, "title");
-            String title = titleNode == null ? "" : Jsoup.parse(titleNode.getTextContent()).text().trim();
+            // Atom text constructs are already XML-decoded. Literal <beta> is text,
+            // while type=html explicitly requests a second markup interpretation.
+            String title = titleNode == null ? "" : titleNode.getTextContent().trim();
+            if (titleNode != null && (rss || "html".equals(titleNode.getAttribute("type")))) {
+                title = Jsoup.parse(title).text().trim();
+            }
             Element linkNode = rss ? first(entry, "link") : alternateLink(entry);
             String link = linkNode == null ? "" : (rss ? linkNode.getTextContent()
                     : linkNode.getAttribute("href")).trim();
