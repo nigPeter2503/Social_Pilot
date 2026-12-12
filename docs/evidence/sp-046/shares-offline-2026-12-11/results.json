@@ -1,0 +1,130 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "3217ed225356b55d0110b8cd2e55de3e23e2c845",
+  "status": "PASS_OFFLINE_SHARE_DIAGNOSIS_GUARDS_PROVIDER_CAUSE_UNRESOLVED",
+  "newMetaGet": 0,
+  "cumulativeApprovedGet": 10,
+  "cumulativeUsedGet": 4,
+  "unusedOldCollectionSlots": 6,
+  "oldLiveStop": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
+  "oldEvidenceImmutable": true,
+  "providerCause": "UNRESOLVED",
+  "exactPastWireShape": "UNKNOWN_ABSENT_NULL_OR_MISSING_COUNT",
+  "productionPolicyUnchanged": true,
+  "diagnostic": "TEST_ONLY_SAME_RESPONSE_BOUNDED_PEEK_FIXED_LABELS_NO_TEXT_HEADER_ID_OR_COUNT_PERSISTENCE_NO_EXTRA_GET",
+  "tests": {
+    "currentBranch": {
+      "tests": 811,
+      "suites": 58,
+      "lintWarnings": 74,
+      "failures": 0,
+      "context": "D:/CNTT/mobile/Social_Pilot-SP046-production/android/app",
+      "errors": 0,
+      "lintErrors": 0
+    },
+    "pinnedV7": {
+      "tests": 791,
+      "suites": 56,
+      "lintWarnings": 74,
+      "failures": 0,
+      "context": "D:/CNTT/mobile/tmp/sp046-live10-20261211/source-v7/android/app",
+      "errors": 0,
+      "lintErrors": 0
+    },
+    "addedJvmCases": 7,
+    "protocolRegression": "7/7_PASS_OFFLINE",
+    "build": "APP_TEST_ASSEMBLE_JVM_LINT_PASS",
+    "newDeviceRuns": 0
+  },
+  "buildCorrections": {
+    "setup": "ANDROID_HOME_MISSING_FIXED_IN_ENV_ONLY",
+    "fixture": "NEW_PERMISSION_CASE_REQUIRES_EXACT_PERMISSION_EVIDENCE_FIXED_FIXTURE_ONLY",
+    "final": "BOTH_CONTEXTS_PASS"
+  },
+  "candidateHarnessInstalled": false,
+  "liveCloneBooted": false,
+  "originalAppTouched": false,
+  "proposal": "docs/contracts/sp046-share-followup-proposal.json",
+  "proposedNewGet": 1,
+  "proposalApproved": 0,
+  "nextRunConditionalMax": 7,
+  "cumulativeConditionalMax": 11,
+  "assessment": {
+    "ticket": "SP-046",
+    "kind": "OFFLINE_EVIDENCE_INVESTIGATION",
+    "newMetaGet": 0,
+    "priorGetUsed": 4,
+    "oldCollectionPhasesBlocked": 6,
+    "established": [
+      "EXACT_OWNER_LOCAL_ROOT_PERSISTS",
+      "REACTION_COMMENT_QUERY_VERIFIED_NOT_MEASUREMENTS",
+      "SHARE_PARTIAL_PROVIDER_OMITTED_NO_AVAILABLE",
+      "SIX_OLD_SNAPSHOTS_AND_ATTEMPTS_PRESERVED"
+    ],
+    "exactWireShapeKnown": false,
+    "possibleShapesConsistentWithParser": [
+      "shares absent",
+      "shares null",
+      "shares.count absent",
+      "shares.count null"
+    ],
+    "providerCause": "UNRESOLVED_NO_CURRENT_CONCLUSIVE_OMISSION_SEMANTICS",
+    "zeroSharesHypothesis": "HISTORICAL_COMMUNITY_REPORT_ONLY_NOT_CURRENT_MEASUREMENT",
+    "authPermissionDenialObserved": false,
+    "rawT1T2Present": false,
+    "numericEngagementAccepted": false,
+    "numericRateAccepted": false,
+    "alignment": "NULL_NO_INDEPENDENT_PROOF",
+    "denominator": "UNVERIFIED_NO_EQUIVALENT_IMPRESSION",
+    "proposed": {
+      "newGet": 1,
+      "phase": "VS2",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "approved": 0,
+      "conditionalOldSlots": 6,
+      "nextRunMax": 7,
+      "cumulativeMax": 11,
+      "automaticResume": false
+    }
+  },
+  "remainingTechnical": [
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "input": "VS2_NEW_EXPLICIT_APPROVAL_OR_PROVIDER_SEMANTICS_PROOF;DO_NOT_INFER_MISSING_ZERO"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "input": "RAW_T1_T2_AFTER_SHARE_GATE_RESOLVED_AND_APPROVED_CONDITIONAL_RESUME"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "input": "INDEPENDENT_MEASUREMENT_WINDOW_ALIGNMENT"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-066",
+        "SP-020"
+      ],
+      "input": "EQUIVALENT_SUPPORTED_IMPRESSION_DENOMINATOR_OR_DOCUMENTED_NULL_UNSUPPORTED_ACCEPTANCE_BOUNDARY"
+    }
+  ],
+  "ticketComplete": false
+}

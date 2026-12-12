@@ -1,0 +1,83 @@
+{
+  "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+  "priorPublication": "54b1bb9bef526905a8209135f22d71fd2c6c0be6",
+  "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "changedAndroidFiles": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionProductionDeviceTest.java",
+      "gitBlob": "ff95fb77328b7871ef2b70496849903ae8e6999f",
+      "workingSha256": "0171fb976a5187357a2acc44bdb9f24257cc2d0f7b827e8d901be0e0723c38e0"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java",
+      "gitBlob": "090e3f8df42241b9eeb4bb2d8cb1a42242544a92",
+      "workingSha256": "f7cc13f75f68695df2d1e01d709ce98df1b8f1c876663d0fb589fd8730e00af0"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsBindingDeviceTest.java",
+      "gitBlob": "6128760d2b64eab14054417e51d68856376f9e56",
+      "workingSha256": "a78be935bf20a6e6624de53d04282ab13b8a1b90f0e86c2353ac59d481d2113f"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+      "gitBlob": "623ebc70e0743e54ac6dba7b88cef7cf1b0a382c",
+      "workingSha256": "c08579a6469ced712d62a10fe02fdb0b7e5bc578992a9c116739f59f901d65c7"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/AnalyticsProductionFactory.java",
+      "gitBlob": "721369b90cc64afc60e6dede4ff9993d4dc9268e",
+      "workingSha256": "fb04f37cb3b7aaa1e351089835bd2725dfadb5beccd987879e255c75a22e1f96"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsProvider.java",
+      "gitBlob": "873a00d057ac865c4461f59566da654e84df3734",
+      "workingSha256": "30d7f3ba2b08c2375f07adccd8171d07012e4ee3fe25c73554cba60750b114e9"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsRepository.java",
+      "gitBlob": "ec3af4052874ff0374a7655885dee9e02b10263b",
+      "workingSha256": "dca2cf54b64f704f4736360ab9e9eb0292fa75d7e311eb9ad89234f0bc3bc1f6"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/analytics/AnalyticsRepositoryRegressionTest.java",
+      "gitBlob": "631b0654960c730ab37db350cf4204f85f5181d4",
+      "workingSha256": "129b538b38ef32bf2f0545e48829d26ef8d1d4ecb31df52fc42ab0eacd6aefc9"
+    }
+  ],
+  "apk": [
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "a8a2b39ad80045730a5eca2e0f3b299b7a86ed88102fb5d63c87c0afd89221c1"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "bf78b49d2b4efecde80b46b25307915b0bada1351cbce23213d892dad912ddaa"
+    }
+  ],
+  "schemaVersion": 8,
+  "schemaUnchangedFromProductionV8": true,
+  "testInputAssets": [
+    {
+      "path": "android/app/src/androidTest/assets/sp046-real-evidence/F2.json",
+      "sha256": "36235c8fb19345eb0d85438ab682ecb559c6a1b7a5eb31ac6977a5ba91556691"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sp046-real-evidence/F3.json",
+      "sha256": "b692132943f7adaf8251d75b94897c272ea9ea18796938aab89be9a162d63b49"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sp046-real-evidence/I2.json",
+      "sha256": "3707f500e5d4c37fe0613bb2c4d095f2e8370804fcb1bd0a75bf94b7e0efeff7"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sp046-real-evidence/I3.json",
+      "sha256": "33466cfbbf4201f3a67de4393fcce7d504089a20bcae83b46f67de7075e456f6"
+    }
+  ],
+  "qaPackage": "com.socialpilot.app.sp046v8qa",
+  "originalFileMetadata": {
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img.qcow2",
+    "length": 9702211584,
+    "lastWriteUtc": "2026-12-09T10:44:22.9214360Z"
+  }
+}

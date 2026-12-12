@@ -1,0 +1,13 @@
+{
+  "airplaneBefore": 1,
+  "policyRoute": "default via 10.0.2.2 wlan0",
+  "airplaneAfter": 0,
+  "initialRouteCheck": "MAIN_TABLE_ONLY_GUARD_CORRECTED_TO_ANDROID_POLICY_TABLES",
+  "usedMetaGet": 0,
+  "status": "CLONE_NETWORK_READY",
+  "wifiBefore": "DISABLED",
+  "activeNetwork": "Active default network: 100",
+  "reason": "RESTORE_SAVED_OFFLINE_STATE",
+  "gate": "DENY_DEFAULT",
+  "wifiAfter": "ENABLED_CONNECTED"
+}

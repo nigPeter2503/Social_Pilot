@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "all14RootRowsAndColumnsExact": true,
+  "roomHistory6Snapshots6AttemptsExact": true,
+  "currentGrantExact": true,
+  "priorFailedVsPreserved": true,
+  "noFollowupPhaseUsed": true,
+  "tables": [
+    {
+      "table": "drafts",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "channels",
+      "rows": 2,
+      "sha256": "64e480a685d46a5ced5540c9450d5df34a6b4668d326c659c1e044b3789dd33c",
+      "exact": true
+    },
+    {
+      "table": "channel_secret_cleanup",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "briefs",
+      "rows": 1,
+      "sha256": "dea83bd77ca230a49700ea1fe1d776a5fee114274e012cec3d9583323b56bf5a",
+      "exact": true
+    },
+    {
+      "table": "brief_sources",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "brief_targets",
+      "rows": 2,
+      "sha256": "6039bb0baafb66df7ab89b6f3ad591d3248bfb4394fbef03558a642c0d622241",
+      "exact": true
+    },
+    {
+      "table": "content_versions",
+      "rows": 4,
+      "sha256": "faf6fe03400804f891ee71e312af5ef6c89c656c643f29919a4fcd392d0a1899",
+      "exact": true
+    },
+    {
+      "table": "version_approvals",
+      "rows": 2,
+      "sha256": "b68fdbb3ac41fd11eae176d6558036243afda8b7fa4c53e71b3a580708682a16",
+      "exact": true
+    },
+    {
+      "table": "published_posts",
+      "rows": 3,
+      "sha256": "89a8ed4ce8bba5682a105293f4393b91df8ac88d7924de41440f8bbe2ffa9ca3",
+      "exact": true
+    },
+    {
+      "table": "comments",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "comment_queries",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "comment_membership",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "publish_jobs",
+      "rows": 1,
+      "sha256": "2617c252d637fb157c045bc5e0b92f54f4220930e3362e213075459662e549de",
+      "exact": true
+    },
+    {
+      "table": "publish_request_keys",
+      "rows": 1,
+      "sha256": "f3c3a29fa7616153d1edbe779ff94c5698f521ae8d29b6780704ae1e2bc02a68",
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "api": 23,
+  "defaultRouteAbsent": true,
+  "denyProxyAllNoUpstream": true,
+  "airplaneMode": "1",
+  "wifiDataDisabled": true
+}

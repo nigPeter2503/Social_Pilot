@@ -1,0 +1,81 @@
+{
+  "phase": "SHARES_OBJECT_D1",
+  "pid": 6973,
+  "at": 1797060380571,
+  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+  "providerAccountId": "1427548503779474",
+  "postId": "1427548503779474_122117042619532657",
+  "revision": 1,
+  "objectDiagnosticApproval": "SP046_SHARES_OBJECT_D1_20261212_ONE",
+  "userConfirmedTarget": true,
+  "providerPfbidMappingVerified": false,
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER",
+  "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+  "ownedTargetStatus": "FOUND",
+  "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+  "ownershipEvidenceRef": "fb-post-from",
+  "historicalPhaseReceipts": {
+    "used": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": true,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": true,
+      "RESOLVE_L1": true
+    },
+    "passed": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": false,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": false,
+      "RESOLVE_L1": false
+    }
+  },
+  "phaseReceipts": {
+    "used": {
+      "NEW_VS": true,
+      "NEW_VR": false,
+      "NEW_VC": false,
+      "NEW_T1R": false,
+      "NEW_T1C": false,
+      "NEW_T1S": false,
+      "NEW_T2R": false,
+      "NEW_T2C": false,
+      "NEW_T2S": false
+    },
+    "passed": {
+      "NEW_VS": false,
+      "NEW_VR": false,
+      "NEW_VC": false,
+      "NEW_T1R": false,
+      "NEW_T1C": false,
+      "NEW_T1S": false,
+      "NEW_T2R": false,
+      "NEW_T2C": false,
+      "NEW_T2S": false
+    }
+  },
+  "objectDiagnosticReceipt": {
+    "used": false,
+    "passed": false,
+    "receivedAt": 0
+  },
+  "approvedUrl": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cfrom%7Bid%7D%2Cparent_id%2Cattachments.limit(1)%7Btype%2Ctarget%7Bid%7D%7D%2Cshares",
+  "automaticResume": false,
+  "measurementCreated": false,
+  "nonce": "294112f95bb740c2832dc80b77af0220",
+  "limit": 1
+}

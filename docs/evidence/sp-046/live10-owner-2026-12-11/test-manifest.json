@@ -1,0 +1,9 @@
+{
+  "approvedMaxGet": 10,
+  "ownerImportAuthorized": true,
+  "priorUsedGet": 0,
+  "productionAppSha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+  "testApkSha256": "c34e53fa8cb7aa203efe2a641e6374d2af387d89df927e891e25fe8aa41952fb",
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "v7Base": "140a2ad134243b7db0d3c9641ff71fbaf7debec2"
+}

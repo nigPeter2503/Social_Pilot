@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "comparison": "ALL_COLUMNS_CANONICAL_ROW_DIGESTS_NOT_ONLY_COUNTS",
+  "roots": [
+    {
+      "table": "drafts",
+      "before": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "after": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "exact": true
+    },
+    {
+      "table": "channels",
+      "before": {
+        "rows": 2,
+        "sha256": "ffd23e38b5336baef7f9d7f77378be64213fee75c1e945d0754b7a5126291855"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "ffd23e38b5336baef7f9d7f77378be64213fee75c1e945d0754b7a5126291855"
+      },
+      "exact": true
+    },
+    {
+      "table": "channel_secret_cleanup",
+      "before": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "after": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "exact": true
+    },
+    {
+      "table": "briefs",
+      "before": {
+        "rows": 1,
+        "sha256": "dea83bd77ca230a49700ea1fe1d776a5fee114274e012cec3d9583323b56bf5a"
+      },
+      "after": {
+        "rows": 1,
+        "sha256": "dea83bd77ca230a49700ea1fe1d776a5fee114274e012cec3d9583323b56bf5a"
+      },
+      "exact": true
+    },
+    {
+      "table": "brief_sources",
+      "before": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "after": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "exact": true
+    },
+    {
+      "table": "brief_targets",
+      "before": {
+        "rows": 2,
+        "sha256": "6039bb0baafb66df7ab89b6f3ad591d3248bfb4394fbef03558a642c0d622241"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "6039bb0baafb66df7ab89b6f3ad591d3248bfb4394fbef03558a642c0d622241"
+      },
+      "exact": true
+    },
+    {
+      "table": "content_versions",
+      "before": {
+        "rows": 4,
+        "sha256": "faf6fe03400804f891ee71e312af5ef6c89c656c643f29919a4fcd392d0a1899"
+      },
+      "after": {
+        "rows": 4,
+        "sha256": "faf6fe03400804f891ee71e312af5ef6c89c656c643f29919a4fcd392d0a1899"
+      },
+      "exact": true
+    },
+    {
+      "table": "version_approvals",
+      "before": {
+        "rows": 2,
+        "sha256": "b68fdbb3ac41fd11eae176d6558036243afda8b7fa4c53e71b3a580708682a16"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "b68fdbb3ac41fd11eae176d6558036243afda8b7fa4c53e71b3a580708682a16"
+      },
+      "exact": true
+    },
+    {
+      "table": "published_posts",
+      "before": {
+        "rows": 2,
+        "sha256": "5c7579f5ad2a24c5df32bc65f0cf1e1195ddbc535ba98399e989988245b9c643"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "5c7579f5ad2a24c5df32bc65f0cf1e1195ddbc535ba98399e989988245b9c643"
+      },
+      "exact": true
+    },
+    {
+      "table": "comments",
+      "before": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "after": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "exact": true
+    },
+    {
+      "table": "comment_queries",
+      "before": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "after": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "exact": true
+    },
+    {
+      "table": "comment_membership",
+      "before": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "after": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "exact": true
+    },
+    {
+      "table": "publish_jobs",
+      "before": {
+        "rows": 1,
+        "sha256": "2617c252d637fb157c045bc5e0b92f54f4220930e3362e213075459662e549de"
+      },
+      "after": {
+        "rows": 1,
+        "sha256": "2617c252d637fb157c045bc5e0b92f54f4220930e3362e213075459662e549de"
+      },
+      "exact": true
+    },
+    {
+      "table": "publish_request_keys",
+      "before": {
+        "rows": 1,
+        "sha256": "f3c3a29fa7616153d1edbe779ff94c5698f521ae8d29b6780704ae1e2bc02a68"
+      },
+      "after": {
+        "rows": 1,
+        "sha256": "f3c3a29fa7616153d1edbe779ff94c5698f521ae8d29b6780704ae1e2bc02a68"
+      },
+      "exact": true
+    }
+  ],
+  "rootTables": 14,
+  "snapshots": 6,
+  "attempts": 6,
+  "metricHistorySha256": "748d9257a7bdefd31263c1f182e008780bd54559c42e5f07af379c3ee843a556",
+  "metricHistoryExact": true,
+  "inventoryExact": true,
+  "currentGrantExact": true,
+  "metricHistory": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "snapshotId": "b91d4155-88db-4db0-a145-9cbd1d5530c9",
+      "collectionId": "d855ff07-9891-4a1c-bf0e-b5e61a096722",
+      "collectedAt": 1796931006335,
+      "source": "API_THAT",
+      "definitionIds": [
+        "follower-FACEBOOK_PAGE-v27.0-v1"
+      ]
+    },
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "snapshotId": "83534a4c-d849-40a3-9bb8-2e1fe0d24316",
+      "collectionId": "d97deb19-aa49-4bd9-b223-f3b0d0fc531f",
+      "collectedAt": 1796931103151,
+      "source": "API_THAT",
+      "definitionIds": [
+        "follower-FACEBOOK_PAGE-v27.0-v1"
+      ]
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+      "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+      "collectedAt": 1796922646328,
+      "source": "API_THAT",
+      "definitionIds": [
+        "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1"
+      ]
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+      "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+      "collectedAt": 1796922661194,
+      "source": "API_THAT",
+      "definitionIds": [
+        "post-INSTAGRAM_PROFESSIONAL-IG_REACH-REACH_COUNT-v27.0-CUMULATIVE-v1"
+      ]
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "snapshotId": "2bd526a1-65d6-44d7-bbff-b59d8ed1f7a8",
+      "collectionId": "9d937820-7a27-4378-bb3f-4bd8a9baeeeb",
+      "collectedAt": 1796931010139,
+      "source": "API_THAT",
+      "definitionIds": [
+        "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1"
+      ]
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "snapshotId": "4c8dcd9e-c47d-4c87-8c93-afa3df5c2ae5",
+      "collectionId": "be4f3d75-b188-4fd0-a126-10ccec7226c8",
+      "collectedAt": 1796931106712,
+      "source": "API_THAT",
+      "definitionIds": [
+        "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1"
+      ]
+    }
+  ],
+  "rawDatabaseCommitted": false
+}

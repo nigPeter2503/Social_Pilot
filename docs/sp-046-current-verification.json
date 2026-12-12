@@ -1,0 +1,889 @@
+{
+  "ticket": "SP-046",
+  "owner": "Tô Lãng Nghị (TV4)",
+  "assessmentDate": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "76b6ce796949ed0997071eb476a7f533afd55d27",
+  "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "productionDatabaseVersion": 8,
+  "mainDatabaseVersion": 7,
+  "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
+  "production8Registered": true,
+  "jvm": {
+    "tests": 850,
+    "suites": 64,
+    "failures": 0,
+    "errors": 0,
+    "provenance": "RERUN_AT7DECCCB_PLUS_TEST_ONLY_POLICY_OVERLAY"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 71
+  },
+  "analytics": "TARGETED18_EXECUTIONS_PER_API23_36_PASS_FULL88_PLUS6_HISTORICAL_SOURCE458",
+  "devices": {
+    "api23": {
+      "suite": 88,
+      "restartPhases": 6,
+      "status": "PASS"
+    },
+    "api36": {
+      "suite": 88,
+      "restartPhases": 6,
+      "status": "PASS"
+    },
+    "provenance": "HISTORICAL_API23_API36_SOURCE_458AC44_NOT_RERUN_THIS_SESSION"
+  },
+  "findings": {
+    "missingDurablePlan": "FIXED_CANDIDATE_RED_TO_GREEN",
+    "mixedJobOutsideCohort": "FIXED_CANDIDATE_RED_TO_GREEN"
+  },
+  "regressionCases": [
+    "missing/deleted/malformed plan preserves previous sequence/payload with no provider call",
+    "plan deleted after collect cannot materialize",
+    "unbound mapper cannot use cache path for durable UUID",
+    "committed replay needs no finished plan and never promotes old commit",
+    "valid-plan provider failure commits errors plus retained good",
+    "mixed follower/post empty cohort keeps follower",
+    "two cohorts filter exact owned targets with collection/startedAt/scope/version intact",
+    "irrelevant/foreign/missing/stale targets create no empty plan/commit",
+    "one query commit failure does not block another cohort",
+    "historical registry API version is not relevance to a currently pinned query/scope",
+    "existing post-window attempts, metadata hooks, B/r+1, rollback, cleanup, retention, restart"
+  ],
+  "productionFreshAnd1Through7To8": "PASS_PRODUCTION_BUILDER",
+  "combinedAppContainerAndHandoffConflicts": "RESOLVED_KEEP_BOTH_WIRINGS",
+  "followerInputs": {
+    "status": "FILTERED_REAL_EVIDENCE_AVAILABLE_OFFLINE_CALCULATOR_PASS",
+    "sourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
+    "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+    "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+    "mapping": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
+    "projectionConsumer": "PASS_DEFAULT_PROVIDER_FACTORY_REPOSITORY_DTO_QA_REOPEN",
+    "previousInputReference": {
+      "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
+      "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+      "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+      "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
+    }
+  },
+  "ticketComplete": false,
+  "sourceOverlaySha256": "32d611a151d75916de200a94f701bd16275cea02893f457fd82a3f67e3c77a54",
+  "publicationAssessmentDate": "2026-12-12",
+  "fullUiInstrumentation": "SP046_CONSUMER_BOUNDARY_PASS_PRIVATE_QA_API23_API36; SP047_ACTUAL_SCREEN_PR85_STILL_FIXTURE",
+  "reviewPreparation20261211": {
+    "report": "docs/sp-046-engagement-offline-2026-12-11.md",
+    "receipt": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
+    "androidSourceUnchanged": false,
+    "consumerAck": "PENDING_FORMULA_FILTER_NULL_POLICY_AND_LIFECYCLE",
+    "production": "PASS_LOCAL_FORMULA_BINDING_NUMERIC_REAL_E_ER_NOT_RUN"
+  },
+  "historicalCandidate": {
+    "ticket": "SP-046",
+    "owner": "Tô Lãng Nghị (TV4)",
+    "assessmentDate": "2026-12-08",
+    "timezone": "Asia/Saigon",
+    "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+    "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+    "productionDatabaseVersion": 5,
+    "mainDatabaseVersion": 6,
+    "productionV8Gate": "WAIT_MAIN_V7_SHA",
+    "production8Registered": false,
+    "jvm": {
+      "tests": 735,
+      "suites": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 8
+    },
+    "analytics": "75/75 PASS",
+    "devices": {
+      "api23": {
+        "cases": 37,
+        "offlineRestartPhases": 6,
+        "totalInvocations": 43,
+        "provider": "FAKE/MO_PHONG",
+        "metaRequests": 0,
+        "log": "docs/evidence/sp-046/p2-2026-12-08/api23.txt"
+      },
+      "api36": {
+        "cases": 37,
+        "offlineRestartPhases": 6,
+        "totalInvocations": 43,
+        "provider": "FAKE/MO_PHONG",
+        "metaRequests": 0,
+        "log": "docs/evidence/sp-046/p2-2026-12-08/api36.txt"
+      }
+    },
+    "findings": {
+      "missingDurablePlan": "FIXED_CANDIDATE_RED_TO_GREEN",
+      "mixedJobOutsideCohort": "FIXED_CANDIDATE_RED_TO_GREEN"
+    },
+    "regressionCases": [
+      "missing/deleted/malformed plan preserves previous sequence/payload with no provider call",
+      "plan deleted after collect cannot materialize",
+      "unbound mapper cannot use cache path for durable UUID",
+      "committed replay needs no finished plan and never promotes old commit",
+      "valid-plan provider failure commits errors plus retained good",
+      "mixed follower/post empty cohort keeps follower",
+      "two cohorts filter exact owned targets with collection/startedAt/scope/version intact",
+      "irrelevant/foreign/missing/stale targets create no empty plan/commit",
+      "one query commit failure does not block another cohort",
+      "historical registry API version is not relevance to a currently pinned query/scope",
+      "existing post-window attempts, metadata hooks, B/r+1, rollback, cleanup, retention, restart"
+    ],
+    "productionFreshAnd1Through7To8": "NOT_RUN_GATE_CLOSED",
+    "combinedAppContainerAndHandoffConflicts": "NOT_RESOLVED_BEFORE_GATE",
+    "followerInputs": {
+      "status": "FILTERED_REAL_EVIDENCE_AVAILABLE_OFFLINE_CALCULATOR_PASS",
+      "sourceCommit": "0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e",
+      "captureSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+      "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+      "mapping": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
+      "projectionConsumer": "NOT_RUN_PRODUCTION_V8",
+      "previousInputReference": {
+        "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
+        "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+        "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+        "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
+      }
+    },
+    "ticketComplete": false,
+    "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
+    "publicationAssessmentDate": "2026-12-09",
+    "fullUiInstrumentation": "NOT_RUN",
+    "reviewPreparation20261211": {
+      "report": "docs/sp-046-review-2026-12-11.md",
+      "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
+      "androidSourceUnchanged": true,
+      "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
+      "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+    }
+  },
+  "sourceManifest": "docs/evidence/sp-046/completion-2026-12-12/source-manifest.json",
+  "currentProductionV8": {
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+    "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
+    "report": "docs/sp-046-engagement-offline-2026-12-11.md"
+  },
+  "previousProductionV8": {
+    "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+    "jvm": {
+      "tests": 785,
+      "suites": 55,
+      "failures": 0,
+      "errors": 0,
+      "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
+    },
+    "devices": {
+      "api23": {
+        "suite": 75,
+        "restartPhases": 6,
+        "status": "PASS"
+      },
+      "api36": {
+        "suite": 75,
+        "restartPhases": 6,
+        "status": "PASS"
+      }
+    },
+    "sourceManifest": "docs/evidence/sp-046/production-v8-2026-12-11/source-manifest.json",
+    "currentProductionV8": {
+      "ticket": "SP-046",
+      "date": "2026-12-11",
+      "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+      "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
+      "sp045Merge": "4d195c07922073ea55d4f6d080983389716765e3",
+      "productionDatabaseVersion": 8,
+      "production8Registered": true,
+      "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA",
+      "newMetaRequests": 0,
+      "package": "com.socialpilot.app.sp046v8qa",
+      "jvm": {
+        "tests": 785,
+        "suites": 55,
+        "failures": 0,
+        "errors": 0,
+        "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "devices": {
+        "api23": {
+          "suite": 75,
+          "restartPhases": 6,
+          "status": "PASS"
+        },
+        "api36": {
+          "suite": 75,
+          "restartPhases": 6,
+          "status": "PASS"
+        }
+      },
+      "provider": "MO_PHONG and filtered API_THAT evidence offline replay; no real provider operation",
+      "migrations": "Fresh8 and each1–7→8 through production builder; v7 snapshot/attempt IDs preserved; injected7→8 DDL failure rolls back to7 and recovers",
+      "composition": "Shared AppDatabase/Snapshot store/planner guarded by identity and API_THAT namespace; durable mapper bound to collector planner",
+      "hooks": "Worker after-collection, post-metadata invalidation for configured source, and atomic projection/plan/Snapshot retirement",
+      "realEvidence": "FB andIG filtered four snapshots/attempts seeded into private schema7 QA DB, migrated8, production factory READY/cache/repository/typed DTO then reopen same projectionUUID; no collect/provider permitted",
+      "consumerLimit": "Provider must supply reviewed registry/alignment and dependencies. Default AppContainer without Provider deliberately remains DEPENDENCIES_UNAVAILABLE; no automatic dashboard binding/READY claim",
+      "fullUi": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
+      "humanConsumerAck": "PENDING_NEW_SOURCE_AND_BINDING",
+      "ticketComplete": false,
+      "externalCommentsSent": 0,
+      "originalAppOrLiveCloneUsed": false
+    }
+  },
+  "defaultBinding": {
+    "ticket": "SP-046",
+    "assessmentDate": "2026-12-11",
+    "timezone": "Asia/Saigon",
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+    "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+    "databaseVersion": 8,
+    "metaGet": 0,
+    "defaultAppContainer": "READY_SHARED_PRODUCTION_RUNTIME_PORTS",
+    "registry": "FOUR_EXPLICIT_LOCAL_FB_FORMULA_PROPOSALS_WITH_TYPED_DISCOVERY",
+    "alignment": "DEFAULT_NULL_NO_INFERRED_PROOF",
+    "productionRate": "UNVERIFIED_IMPRESSION_NULL_REASON_AND_REJECT_BEFORE_ANY_COLLECTION",
+    "instagramFormula": "NOT_REGISTERED_NO_REACTION_ALIAS",
+    "formulas": {
+      "v27.0": [
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+            ]
+          }
+        }
+      ],
+      "v28.0": [
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-8f28ea8edc0aa34e2bba0685cad2a0715539cb8eae81844ee7d8543589662db8",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-8f28ea8edc0aa34e2bba0685cad2a0715539cb8eae81844ee7d8543589662db8",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-433b14e48a4e65b564804ace58d56d66a852ba7e9da6879b335c79e31af624dd",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-433b14e48a4e65b564804ace58d56d66a852ba7e9da6879b335c79e31af624dd",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement-v1-8fbfe2cd5e4df3e620e37f49cfa6e7d7e9029b5517e86d4a42a02abd3fe42a26",
+            "metricKey": "ENGAGEMENT",
+            "unit": "COUNT",
+            "entityType": "POST",
+            "measurementKind": "CUMULATIVE",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "reaction+comment+share",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement-v1-8fbfe2cd5e4df3e620e37f49cfa6e7d7e9029b5517e86d4a42a02abd3fe42a26",
+            "key": "ENGAGEMENT",
+            "kind": "CUMULATIVE",
+            "subject": "POST",
+            "unit": "COUNT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+            ]
+          }
+        },
+        {
+          "descriptor": {
+            "definitionId": "analytics-facebook-engagement_rate-v1-06de505cc4af2a72bdf9dca78e1c1c1b30ec564ef43e9c31ab8ad3ada6788c18",
+            "metricKey": "ENGAGEMENT_RATE",
+            "unit": "PERCENT",
+            "entityType": "POST",
+            "measurementKind": "UNVERIFIED",
+            "aggregation": "LOCAL_DERIVED_V1",
+            "providerFilter": "100*(reaction+comment+share)/impression",
+            "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+            "permitsNegative": false,
+            "componentDefinitionIds": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          },
+          "definition": {
+            "id": "analytics-facebook-engagement_rate-v1-06de505cc4af2a72bdf9dca78e1c1c1b30ec564ef43e9c31ab8ad3ada6788c18",
+            "key": "ENGAGEMENT_RATE",
+            "kind": "UNVERIFIED",
+            "subject": "POST",
+            "unit": "PERCENT",
+            "components": [
+              "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+              "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+            ]
+          }
+        }
+      ]
+    },
+    "tests": {
+      "jvm": {
+        "tests": 798,
+        "suites": 56,
+        "failures": 0,
+        "errors": 0,
+        "provenance": "EXECUTED_IN_FINAL_VERIFIED_BUILD"
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "api23": {
+        "suite": 88,
+        "restartPhases": 6,
+        "status": "PASS"
+      },
+      "api36": {
+        "suite": 88,
+        "restartPhases": 6,
+        "status": "PASS"
+      }
+    },
+    "newJvmCases": 10,
+    "newDeviceCases": 4,
+    "syntheticArithmetic": {
+      "engagementDelta": 12,
+      "ratePercent": 6,
+      "source": "MO_PHONG_ONLY_WITH_EXPLICIT_QA_ALIGNMENT_AND_IMPRESSION"
+    },
+    "syntheticRefresh": {
+      "callbacks": 8,
+      "realHttp": 0,
+      "result": "RAW_CALLBACKS_SUCCESS_DERIVED_VALUE_STILL_NULL_WITHOUT_ALIGNMENT"
+    },
+    "grouping": {
+      "posts": 9,
+      "postTargets": 27,
+      "jobs": 5,
+      "followerTargets": 1,
+      "perPostComponentsShareCollection": true
+    },
+    "filteredFollowerReplay": "EXISTING_FOUR_CAPTURE_REPLAY_PASS_NOT_REAL_ENGAGEMENT_VALIDATION",
+    "consumerContractRevision": "0.1.0_UNCHANGED",
+    "remaining": [
+      "Consumer ACK on formula/filter selection, null policy and DTO lifecycle",
+      "Independent compatible component data, verified impression semantics and reviewed measurement-window alignment for numeric real E/ER",
+      "Two human approvals and exact publication-head CI before normal merge/acceptance"
+    ],
+    "unrun": [
+      "Numeric real-provider engagement/rate acceptance",
+      "Live permission/data failures and multi-day schedule",
+      "SP047 dashboard end-to-end"
+    ],
+    "ticketComplete": false,
+    "logs": [
+      "build-verified.txt",
+      "api23-suite.txt",
+      "api23-restart-queue.txt",
+      "api23-restart-resume.txt",
+      "api23-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-queue.txt",
+      "api23-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
+      "api23-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
+      "api23-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt",
+      "api36-suite.txt",
+      "api36-restart-queue.txt",
+      "api36-restart-resume.txt",
+      "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-queue.txt",
+      "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
+      "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
+      "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt"
+    ],
+    "environmentRerun": {
+      "initialApi36": "SYSTEMUI_ANR_MODAL_HELD_FOCUS_ESPRESSO_ROOT_WITHOUT_FOCUS",
+      "initialLog": "api36-suite-systemui-anr.txt",
+      "focusLog": "api36-systemui-anr-focus.txt",
+      "action": "REBOOT_QA36_ONLY_SOURCE_APK_AND_ASSERTIONS_UNCHANGED",
+      "finalApi36": "88_SUITE_PLUS_6_RESTART_PHASES_PASS"
+    },
+    "remainingTechnical": [
+      {
+        "owner": "Nghị",
+        "tasks": [
+          "SP-018",
+          "SP-045"
+        ],
+        "input": "CURRENT_OWNED_TARGET_METRIC_VERIFICATION_AND_RAW_T1_T2_REQUIRES_NEW_APPROVAL_IF_GET_NEEDED"
+      },
+      {
+        "owner": "Nghị",
+        "tasks": [
+          "SP-020",
+          "SP-046"
+        ],
+        "input": "INDEPENDENT_MEASUREMENT_WINDOW_PROOF_NOT_DERIVED_FROM_THE_TEN_GET_BUDGET"
+      },
+      {
+        "owner": "Nghị",
+        "tasks": [
+          "SP-018",
+          "SP-066",
+          "SP-020"
+        ],
+        "input": "SUPPORTED_EQUIVALENT_IMPRESSION_DEFINITION_OR_RECORD_UNSUPPORTED_LIMIT_NO_AUTOMATIC_FORMULA_CHANGE"
+      }
+    ]
+  },
+  "previousReviewPreparation20261211": {
+    "report": "docs/sp-046-review-2026-12-11.md",
+    "receipt": "docs/evidence/sp-046/review-2026-12-11/receipt.json",
+    "androidSourceUnchanged": true,
+    "consumerAck": "PENDING_ON_CURRENT_SOURCE_AND_BINDING",
+    "production": "NOT_RUN_WAIT_MAIN_V7_SHA"
+  },
+  "previousDefaultBinding": {
+    "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+    "evidence": "docs/evidence/sp-046/default-binding-2026-12-11/results.json"
+  },
+  "offlineReadiness20261211": {
+    "evidence": "docs/evidence/sp-046/readiness-2026-12-11/results.json",
+    "report": "docs/sp-046-readiness-get-proposal-2026-12-11.md",
+    "proposal": "docs/contracts/sp046-meta-get-proposal.json",
+    "newMetaGet": 0,
+    "androidSourceChanged": false
+  },
+  "previousFormulaVerification": {
+    "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+    "evidence": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json"
+  },
+  "activeMetaBudget": {
+    "originalApproved": 10,
+    "vs2Approved": 1,
+    "resolveL1Approved": 1,
+    "confirmedTargetApproved": 9,
+    "approved": 23,
+    "priorUsed": 8,
+    "newUsed": 9,
+    "used": 17,
+    "unusedOldSlotsFrozen": 6,
+    "unusedNewSlotsFrozen": 0,
+    "status": "NINE_PHASES_COMPLETE_NO_AUTO_ADDITIONAL_GET",
+    "phaseLedger": "docs/evidence/sp-046/public-share-live-2026-12-12/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/public-share-live-2026-12-12/approval.json",
+    "automaticResume": false,
+    "retryAllowed": false,
+    "budgetReset": false,
+    "blockedBy": "NUMERIC_E_ER_ALIGNMENT_AND_SUPPORTED_DENOMINATOR_NOT_MORE_RAW_COUNT_GET",
+    "sharesObjectD1Approved": 1,
+    "publicVsApproved": 1
+  },
+  "live1020261211": {
+    "report": "docs/sp-046-live10-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-2026-12-11/results.json",
+    "status": "STOPPED_PREFLIGHT_TARGET_MISSING"
+  },
+  "live10Owner20261211": {
+    "report": "docs/sp-046-live10-owner-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-owner-2026-12-11/results.json",
+    "status": "STOPPED_PROXY_PREFLIGHT_NO_HOST_CONNECT"
+  },
+  "live10ProxyResume20261211": {
+    "report": "docs/sp-046-live10-proxy-resume-2026-12-11.md",
+    "results": "docs/evidence/sp-046/live10-proxy-resume-2026-12-11/results.json",
+    "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED"
+  },
+  "sharesOffline20261211": {
+    "sourceCommit": "3217ed225356b55d0110b8cd2e55de3e23e2c845",
+    "report": "docs/sp-046-shares-investigation-2026-12-11.md",
+    "results": "docs/evidence/sp-046/shares-offline-2026-12-11/results.json",
+    "proposal": "docs/contracts/sp046-share-followup-proposal.json",
+    "newMetaGet": 0,
+    "providerCause": "UNRESOLVED",
+    "candidateHarnessInstalled": false
+  },
+  "vs220261211": {
+    "report": "docs/sp-046-vs2-2026-12-11.md",
+    "results": "docs/evidence/sp-046/vs2-2026-12-11/results.json",
+    "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED"
+  },
+  "resolution20261211": {
+    "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
+    "report": "docs/sp-046-completion-inputs-2026-12-11.md",
+    "results": "docs/evidence/sp-046/resolution-2026-12-11/results.json",
+    "newMetaGet": 0,
+    "providerTargetResolved": false,
+    "proposal": "docs/contracts/sp046-replacement-target-proposal.json",
+    "requestedGet": 1,
+    "approvedGet": 0
+  },
+  "resolveL120261211": {
+    "sourceCommit": "aebc31cca30a44aa96c79f8fdfee7f06a11e3a7e",
+    "report": "docs/sp-046-resolve-l1-2026-12-11.md",
+    "results": "docs/evidence/sp-046/resolve-l1-2026-12-11/results.json",
+    "newMetaGet": 1,
+    "providerPfbidMappingVerified": false,
+    "userTargetConfirmed": true,
+    "shareCountVerified": false,
+    "nextProposal": "docs/contracts/sp046-confirmed-target-collection-proposal.json",
+    "requestedNextGet": 9,
+    "approvedNextGet": 0
+  },
+  "confirmedTarget20261211": {
+    "sourceCommit": "33beea61d74c4eb4b88d95c994da302466ae671c",
+    "report": "docs/sp-046-confirmed-target-2026-12-11.md",
+    "results": "docs/evidence/sp-046/confirmed-target-2026-12-11/results.json",
+    "newMetaGet": 1,
+    "approvedNewGet": 9,
+    "unusedNewSlotsFrozen": 8,
+    "shareCountVerified": false,
+    "ticketComplete": false
+  },
+  "oauthFollowUp20261212": {
+    "report": "docs/sp-046-oauth-follow-up-2026-12-12.md",
+    "results": "docs/evidence/sp-046/oauth-follow-up-2026-12-12/results.json",
+    "newMetaGet": 0,
+    "minhInputStatus": "RESPONSE_RECEIVED_CURRENT_PROVIDER_METADATA_NOT_CAPTURED",
+    "shareCountVerified": false,
+    "proposedMetadataGet": 1,
+    "approvedMetadataGet": 0,
+    "usedMetadataGet": 0,
+    "runtimeBinding": "NOT_READY",
+    "ticketComplete": false
+  },
+  "sharesObjectReadiness20261212": {
+    "report": "docs/sp-046-shares-route-2026-12-12.md",
+    "results": "docs/evidence/sp-046/shares-route-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/shares-route-2026-12-12/source-manifest.json",
+    "newMetaGet": 0,
+    "preferredNextPhase": "SHARES_OBJECT_D1",
+    "newProposedGet": 1,
+    "newApprovedGet": 0,
+    "newUsedGet": 0,
+    "needsAppSecretOrBackendForD1": false,
+    "newJvm": {
+      "tests": 834,
+      "suites": 62,
+      "failures": 0,
+      "errors": 0
+    },
+    "v7HarnessJvm": {
+      "tests": 812,
+      "suites": 60,
+      "failures": 0,
+      "errors": 0
+    },
+    "nodeTests": 29,
+    "notLiveExecution": true,
+    "productionCodeChanged": false,
+    "ticketComplete": false
+  },
+  "previousMetaBudgetBeforeD1": {
+    "originalApproved": 10,
+    "vs2Approved": 1,
+    "resolveL1Approved": 1,
+    "confirmedTargetApproved": 9,
+    "approved": 21,
+    "priorUsed": 6,
+    "newUsed": 1,
+    "used": 7,
+    "unusedOldSlotsFrozen": 6,
+    "unusedNewSlotsFrozen": 8,
+    "status": "STOPPED_CONFIRMED_TARGET_NEW_VS_SHARES_ABSENT",
+    "phaseLedger": "docs/evidence/sp-046/confirmed-target-2026-12-11/phase-ledger.json",
+    "approvalReceipt": "docs/evidence/sp-046/confirmed-target-2026-12-11/approval.json",
+    "automaticResume": false,
+    "retryAllowed": false,
+    "budgetReset": false,
+    "blockedBy": "NEW_VS_SHARES_ABSENT_NO_LATER_PHASE"
+  },
+  "sharesObjectD120261212": {
+    "report": "docs/sp-046-shares-object-d1-2026-12-12.md",
+    "results": "docs/evidence/sp-046/shares-object-d1-2026-12-12/results.json",
+    "sourceCommit": "f6573d7fdce2d02e8fb22dab59bf626fe81d79da",
+    "sourceManifest": "docs/evidence/sp-046/shares-object-d1-2026-12-12/source-manifest.json",
+    "approvedNewGet": 1,
+    "newMetaGet": 1,
+    "cumulativeApproved": 22,
+    "cumulativeUsed": 8,
+    "unusedFrozen": 14,
+    "phasePassed": false,
+    "reason": "PROVIDER_OMITTED",
+    "photoAttachmentTargetId": "122117042601532657",
+    "shareCountVerified": false,
+    "newCollectionIds": [],
+    "newSnapshotIds": [],
+    "newAttemptIds": [],
+    "preservation": "PASS",
+    "cleanup": "PASS",
+    "ticketComplete": false
+  },
+  "sharesInputInvestigation20261212": {
+    "report": "docs/sp-046-shares-input-investigation-2026-12-12.md",
+    "evidence": "docs/evidence/sp-046/shares-object-d1-2026-12-12/test-input-assessment.json",
+    "positiveUiCounterEstablished": false,
+    "userCheckedNoVisibleCounter": true,
+    "confirmedAction": "MESSENGER_SEND",
+    "expectationMismatchCauseEstablished": true,
+    "providerOmissionCauseProven": false,
+    "providerCount": null,
+    "newMetaGet": 0,
+    "offlineNodeTests": 35,
+    "ticketComplete": false
+  },
+  "publicSharePreparation20261212": {
+    "report": "docs/sp-046-public-share-control-2026-12-12.md",
+    "results": "docs/evidence/sp-046/public-share-preparation-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/public-share-preparation-2026-12-12/source-manifest.json",
+    "newMetaGet": 0,
+    "additionalApprovedGet": 0,
+    "additionalProposedGet": 1,
+    "maximumUpcomingGet": 9,
+    "existingSlotsActuallyReleased": 0,
+    "preparedJvm": {
+      "tests": 840,
+      "suites": 63,
+      "failures": 0,
+      "errors": 0
+    },
+    "preparedV7Jvm": {
+      "tests": 818,
+      "suites": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "preparedNodeTests": 39,
+    "needsUserUiControlAndApproval": true,
+    "ticketComplete": false
+  },
+  "publicShareLive20261212": {
+    "sourceCommit": "76b6ce796949ed0997071eb476a7f533afd55d27",
+    "report": "docs/sp-046-public-share-live-2026-12-12.md",
+    "results": "docs/evidence/sp-046/public-share-live-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/public-share-live-2026-12-12/source-manifest.json",
+    "newMetaGet": 9,
+    "additionalApprovedGet": 1,
+    "cumulativeApproved": 23,
+    "cumulativeUsed": 17,
+    "rawCountsT1T2": "REACTIONS0_COMMENTS0_SHARES1_BOTH",
+    "offlineReadback": "PASS",
+    "productionProjectionReplay": "PASS_RAW_SHARE_DELTA0_E_NULL_INCOMPATIBLE_PERIOD_ER_NULL_INCOMPATIBLE_DEFINITION",
+    "numericRealEngagement": false,
+    "numericRealRate": false,
+    "ticketComplete": false
+  },
+  "completion20261212": {
+    "report": "docs/sp-046-completion-2026-12-12.md",
+    "results": "docs/evidence/sp-046/completion-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/completion-2026-12-12/source-manifest.json",
+    "newMetaGet": 0,
+    "realInputRoom8MigrationAndDefaultBinding": "PASS_API23_API36",
+    "durableQueryUuidAfterRestart": "FIVE_DISTINCT_STABLE",
+    "consumerBoundary": "PASS_CANCEL_FILTER_FRESHNESS_REVISION_LIFECYCLE",
+    "actualConsumerPr85": "FIXTURE_ONLY_READONLY_AUDIT_NO_PERSONAL_ACK",
+    "numericEer": "NULL_CURRENT_COMPATIBILITY_GUARDS_NOT_BYPASSED",
+    "requestDeprecatedImpressions": false,
+    "ticketComplete": false
+  },
+  "latestVerificationSource": {
+    "parentHead": "7decccbbae84c39d6b5c4a9b6b20dd59cf9d000d",
+    "sourceIdentification": "PARENT_PLUS_LF_NORMALIZED_TEST_ONLY_OVERLAY",
+    "sourceManifest": "docs/evidence/sp-046/numeric-proposal-2026-12-12/source-manifest.json"
+  },
+  "numericProposal20261212": {
+    "report": "docs/sp-046-numeric-options-2026-12-12.md",
+    "results": "docs/evidence/sp-046/numeric-proposal-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/numeric-proposal-2026-12-12/source-manifest.json",
+    "proposal": "docs/contracts/sp046-observed-follower-six-get-proposal.json",
+    "newMetaGet": 0,
+    "requestedAdditionalGet": 6,
+    "newApprovedGet": 0,
+    "defaultProductionEnabled": false,
+    "proposedObservedERealReplay": [
+      1,
+      1
+    ],
+    "realRate": null,
+    "legacyFormulaChanged": false,
+    "contractDecision": "PENDING_DAT_THIEN_OWNER",
+    "runtimeHarnessReady": false
+  }
+}

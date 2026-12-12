@@ -1,0 +1,7 @@
+{
+  "priorUsed": 5,
+  "gateClosed": true,
+  "status": "STOPPED_AFTER_ONE_L1_NO_RETRY",
+  "currentUsed": 1,
+  "phase": "RESOLVE_L1"
+}
