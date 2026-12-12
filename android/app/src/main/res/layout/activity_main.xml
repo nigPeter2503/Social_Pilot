@@ -284,6 +284,10 @@
           <RadioButton android:id="@+id/appLanguageEn" android:layout_width="wrap_content"
               android:layout_height="wrap_content" android:text="@string/language_en" android:saveEnabled="false" />
         </RadioGroup>
+        <com.google.android.material.button.MaterialButton android:id="@+id/openDashboardButton"
+            style="@style/Widget.SocialPilot.Outline"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/dashboard_open" android:layout_marginTop="16dp" />
         <com.google.android.material.button.MaterialButton android:id="@+id/openAiKeysButton"
             style="@style/Widget.SocialPilot.Outline"
             android:layout_width="match_parent" android:layout_height="wrap_content"
