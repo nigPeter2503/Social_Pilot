@@ -1,6 +1,6 @@
 # SP-042 — review packet, 12/12/2026
 
-Local implementation and fixture verification complete; **real acceptance pending**. Owner Nghị, Issue44 (F6.B1/F9.B2), branch feat/sp-042-unified-comment-inbox. Integrated main **6939a62afb22adf01c04f87620819b6afd7c9537**, production v7. Preserved16 candidate files outside repo with SHA-256; checkpoint829f73b, integration99f736e. No schema/migration/shared-container change relative to main. SP-045 stays completed; SP-046/PR127 remains separate.
+Local implementation and fixture verification complete; **real acceptance pending**. Owner Nghị, Issue44 (F6.B1/F9.B2), branch feat/sp-042-unified-comment-inbox. Integrated main **45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1**, production v7. Preserved16 candidate files outside repo with SHA-256; checkpoint829f73b, integration99f736e then24e1547. No schema/migration/shared-container change relative to main. SP-045 stays completed; SP-046/PR127 remains separate.
 
 Exact tested content/APK hashes: [source/APK manifest](evidence/sp-042/2026-12-12/source-apk-manifest.json); [results/limits](evidence/sp-042/2026-12-12/results.json). Publication commit must match this content manifest. APKs are local only, not committed; signer certificate SHA256 f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d. Date zone Asia/Saigon.
 

@@ -1,6 +1,6 @@
 {
-  "observedAt": "2026-12-12T11:52:33.936Z",
-  "sourceManifestSha256": "26b2e94636a74d0f6a72e94865cd2da2562fe298c6464109236629876583473f",
+  "observedAt": "2026-12-12T11:57:55.778Z",
+  "sourceManifestSha256": "5e74824043ba8378b0bf4817365f405ba7460dcf571049775521b45f60109da2",
   "sourceFiles": [
     {
       "path": "android/app/build.gradle",
@@ -231,6 +231,10 @@
       "sha256": "d1b3512b9bc37f8892c106026f16b51e65669b9ed394214d05b7e52bfc1a666b"
     },
     {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/DashboardInstrumentedTest.java",
+      "sha256": "70d845c7e39c49ba0aed2f6449a2fc7717c6041bfcb3e5433ff56c950e48f028"
+    },
+    {
       "path": "android/app/src/androidTest/java/com/socialpilot/app/ui/EditorPreviewInstrumentedTest.java",
       "sha256": "8bbe9436451522cc55f32e87797f2aa174a655958732385ce4755efdd3ced2e8"
     },
@@ -264,7 +268,7 @@
     },
     {
       "path": "android/app/src/main/AndroidManifest.xml",
-      "sha256": "139828283065ce583125a528d509424b2460ddb43e17d6c928d3726defd5fd8e"
+      "sha256": "222a3bd15d04896e95031a619c2a87290c2361a2fd51c056e38206f35ba80623"
     },
     {
       "path": "android/app/src/main/assets/ai_model_registry.json",
@@ -1111,16 +1115,28 @@
       "sha256": "10d7df5bfbd5bbe541d73ab4640bdc864bd43ed8975edbba0bf3b6eb76ec2ede"
     },
     {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/DashboardActivity.java",
+      "sha256": "6f7dd548aa0ffd65b1f38ef0823fa983505475743c51048d7a96fb1ae2906aaa"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/DashboardViewModel.java",
+      "sha256": "93d643fcb4faac655926efd9215a24ebdb645352e94ba3b81badb32cece3d1b1"
+    },
+    {
       "path": "android/app/src/main/java/com/socialpilot/app/ui/EditorPreviewActivity.java",
       "sha256": "235aeddc22f61b7177171966d5921f340afe5078db037d6bd69e45f8a79ebda3"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java",
-      "sha256": "694e85c19efebec75b6d0dc4b31bd553a13f6047c1c7858433fcd2ef297d68bc"
+      "sha256": "d928434e59f3969e5605dec99ff755ac1ec54b96fcab8fb0abf33476289eab0c"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/ui/MainViewModel.java",
       "sha256": "6b709d5e9b58f89628eb7eb415caa961c0de2fc7629b66817500c32180e421e3"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/NetworkStatus.java",
+      "sha256": "c9589b72c21657f0e291155f9027da32922e94357b7e5192b36114a237493984"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/ui/PostImageView.java",
@@ -1367,6 +1383,10 @@
       "sha256": "5949c0cf4e869f2e5aa50b57fcab6c19f87d22eb979b5ec53e284470030accc9"
     },
     {
+      "path": "android/app/src/main/res/layout/activity_dashboard.xml",
+      "sha256": "6215d4f70590bfedea31e86cde8ac4a462e2e9bddc9a077bfed9b907ce9db414"
+    },
+    {
       "path": "android/app/src/main/res/layout/activity_editor_preview.xml",
       "sha256": "02fce73ac5162ffac03d40bbf1e7498a421a574bdbafea4518cacb90c445d7a4"
     },
@@ -1376,7 +1396,7 @@
     },
     {
       "path": "android/app/src/main/res/layout/activity_main.xml",
-      "sha256": "2fc2b2b4fad2a044c06b512c9e8ce126940a1765ad332221a84567de79531819"
+      "sha256": "9d0944f541c52c9e22fccbfb2975fba14545a5a625c33ba7080292101f25ff52"
     },
     {
       "path": "android/app/src/main/res/layout/activity_my_channels.xml",
@@ -1428,7 +1448,7 @@
     },
     {
       "path": "android/app/src/main/res/values-en/strings.xml",
-      "sha256": "5484904f3829342191ac99492e1a5d64ad5d44a2e462c02612a45e49c07b25fa"
+      "sha256": "a097ca165e9c2fdb680addfa432e7556cc112b3f6148b8a88e271dd4bcae711f"
     },
     {
       "path": "android/app/src/main/res/values-night/prototype_ui.xml",
@@ -1460,7 +1480,7 @@
     },
     {
       "path": "android/app/src/main/res/values/strings.xml",
-      "sha256": "fad8762634f42aedf0c0bb250377d3047be39ba2931d825fdc4442b6dad6e8ba"
+      "sha256": "ad1035dea92c5b74e4d555f96f0cf8595351c084a8b57fe2cbe588e4d323e03b"
     },
     {
       "path": "android/app/src/main/res/values/themes.xml",
@@ -1809,28 +1829,28 @@
   "apks": [
     {
       "file": "production-app.apk",
-      "bytes": 9205647,
-      "sha256": "6c1478297beff17b5d468dc521328f74717c6547e8e8d4d83fb9e06ff040525d"
+      "bytes": 9220775,
+      "sha256": "617a6900db4cec5f8f261f910ed1a399e1ee4c828ba7e790371e0644b0942bbb"
     },
     {
       "file": "production-test.apk",
-      "bytes": 1347178,
-      "sha256": "6198662a237b868107f0d283dae82c5fc9b1c18c60acf4c4befbe025187e8bb2"
+      "bytes": 1348609,
+      "sha256": "04783071f9ffd82670e36ddade3c53fbabb21f2f7339f89dafe030209577cffc"
     },
     {
       "file": "qa-app.apk",
-      "bytes": 9205668,
-      "sha256": "1d18cb9bad11c3bf44ba5e97d44f63dc4fe1d9c04ddb2701e3cd681d391a9847"
+      "bytes": 9220768,
+      "sha256": "1dbe00738c18ba0bb6685fc2382f82c0fb0827faa8d601a976a55fee626976f2"
     },
     {
       "file": "qa-test-default.apk",
-      "bytes": 1347176,
-      "sha256": "13fa5daceec4e5f7e5c7e234d17aff1b987bfd4025eb82c41a7935ca77ad85c0"
+      "bytes": 1348603,
+      "sha256": "36910e9e902b09a5b849eee63a0a18bf79a7acdd9da349aba9371a26af92d70f"
     },
     {
       "file": "qa-test-fixture.apk",
-      "bytes": 1353498,
-      "sha256": "ba6d316dc829aca1703fab79a18a7eb8255dd18bb86336650ac7c1555128405d"
+      "bytes": 1354929,
+      "sha256": "8e04af37ef64292350a6648627a30d519294d34f9b10076071e79f81e03b356f"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # SP-042 → SP-043 / SP-052: selected comment
 
-12/12/2026 · Owner Nghị · input main 6939a62 / production v7. No consumer ACK or human approval recorded.
+12/12/2026 · Owner Nghị · input main 45cb2f9 / production v7. No consumer ACK or human approval recorded.
 
 Call public `InboxViewModel.selectComment(CommentInbox.Row, SelectionCallback)` from the View. This performs a fresh current-revision query/cache read on IO and returns on main only while the Activity is attached and its generation still matches. Null means selection is no longer valid. No intent/target consisting only of a native comment ID is provided.
 

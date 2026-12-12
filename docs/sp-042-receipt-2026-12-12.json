@@ -1,10 +1,10 @@
 {
   "date": "2026-12-12",
   "zone": "Asia/Saigon",
-  "sourceCaptureBase": "99f736e",
-  "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "sourceCaptureBase": "24e1547",
+  "main": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
   "branch": "feat/sp-042-unified-comment-inbox",
-  "sourceManifestSha256": "26b2e94636a74d0f6a72e94865cd2da2562fe298c6464109236629876583473f",
+  "sourceManifestSha256": "5e74824043ba8378b0bf4817365f405ba7460dcf571049775521b45f60109da2",
   "sourceStatus": "VERIFIED_CONTENT_MANIFEST; publication commit must contain identical source bytes",
   "schema": "production v7; no schema/migration/shared binding change relative to main",
   "jvm": {
@@ -93,28 +93,28 @@
   "apks": [
     {
       "file": "production-app.apk",
-      "bytes": 9205647,
-      "sha256": "6c1478297beff17b5d468dc521328f74717c6547e8e8d4d83fb9e06ff040525d"
+      "bytes": 9220775,
+      "sha256": "617a6900db4cec5f8f261f910ed1a399e1ee4c828ba7e790371e0644b0942bbb"
     },
     {
       "file": "production-test.apk",
-      "bytes": 1347178,
-      "sha256": "6198662a237b868107f0d283dae82c5fc9b1c18c60acf4c4befbe025187e8bb2"
+      "bytes": 1348609,
+      "sha256": "04783071f9ffd82670e36ddade3c53fbabb21f2f7339f89dafe030209577cffc"
     },
     {
       "file": "qa-app.apk",
-      "bytes": 9205668,
-      "sha256": "1d18cb9bad11c3bf44ba5e97d44f63dc4fe1d9c04ddb2701e3cd681d391a9847"
+      "bytes": 9220768,
+      "sha256": "1dbe00738c18ba0bb6685fc2382f82c0fb0827faa8d601a976a55fee626976f2"
     },
     {
       "file": "qa-test-default.apk",
-      "bytes": 1347176,
-      "sha256": "13fa5daceec4e5f7e5c7e234d17aff1b987bfd4025eb82c41a7935ca77ad85c0"
+      "bytes": 1348603,
+      "sha256": "36910e9e902b09a5b849eee63a0a18bf79a7acdd9da349aba9371a26af92d70f"
     },
     {
       "file": "qa-test-fixture.apk",
-      "bytes": 1353498,
-      "sha256": "ba6d316dc829aca1703fab79a18a7eb8255dd18bb86336650ac7c1555128405d"
+      "bytes": 1354929,
+      "sha256": "8e04af37ef64292350a6648627a30d519294d34f9b10076071e79f81e03b356f"
     }
   ],
   "files": [
@@ -136,7 +136,7 @@
     },
     {
       "path": "android/app/src/main/AndroidManifest.xml",
-      "sha256": "139828283065ce583125a528d509424b2460ddb43e17d6c928d3726defd5fd8e"
+      "sha256": "222a3bd15d04896e95031a619c2a87290c2361a2fd51c056e38206f35ba80623"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/data/local/commentsync/CommentRoomStore.java",
@@ -160,7 +160,7 @@
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java",
-      "sha256": "694e85c19efebec75b6d0dc4b31bd553a13f6047c1c7858433fcd2ef297d68bc"
+      "sha256": "d928434e59f3969e5605dec99ff755ac1ec54b96fcab8fb0abf33476289eab0c"
     },
     {
       "path": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxActivity.java",
@@ -176,7 +176,7 @@
     },
     {
       "path": "android/app/src/main/res/layout/activity_main.xml",
-      "sha256": "2fc2b2b4fad2a044c06b512c9e8ce126940a1765ad332221a84567de79531819"
+      "sha256": "9d0944f541c52c9e22fccbfb2975fba14545a5a625c33ba7080292101f25ff52"
     },
     {
       "path": "android/app/src/main/res/values-en/inbox_strings.xml",

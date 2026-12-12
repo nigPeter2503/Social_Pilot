@@ -30,7 +30,7 @@ INSTRUMENTATION_STATUS: test=processRestartRetainsFiltersWithNewPid
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 2.097
+Time: 1.538
 
 OK (2 tests)
 

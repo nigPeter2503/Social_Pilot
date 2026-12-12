@@ -257,7 +257,7 @@ INSTRUMENTATION_STATUS: test=sameRevisionTombstoneCleanupRetriesCancellationAndI
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 16.155
+Time: 14.762
 
 OK (18 tests)
 
