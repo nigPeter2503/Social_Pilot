@@ -1,0 +1,681 @@
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=anotherPostQueryVersionOrMissingRootCannotReuseEvidence
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in anotherPostQueryVersionOrMissingRootCannotReuseEvidence(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=anotherPostQueryVersionOrMissingRootCannotReuseEvidence
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=exactOwnedTargetAndIndependentMetricGrantAllowZero
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in exactOwnedTargetAndIndependentMetricGrantAllowZero(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=exactOwnedTargetAndIndependentMetricGrantAllowZero
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=missingSubmetricGrantDoesNotFallBackToOperationGrant
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in missingSubmetricGrantDoesNotFallBackToOperationGrant(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=missingSubmetricGrantDoesNotFallBackToOperationGrant
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=newPermissionDecisionDuringGetIsRetained
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in newPermissionDecisionDuringGetIsRetained(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=newPermissionDecisionDuringGetIsRetained
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=recreatedDefaultProviderDoesNotInventDurableEvidence
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in recreatedDefaultProviderDoesNotInventDurableEvidence(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=recreatedDefaultProviderDoesNotInventDurableEvidence
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=concurrentQueryCannotReplaceInFlightTarget
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in concurrentQueryCannotReplaceInFlightTarget(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=concurrentQueryCannotReplaceInFlightTarget
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=verificationStorageFailureIsLocalErrorNotEmptySuccess
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in verificationStorageFailureIsLocalErrorNotEmptySuccess(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=verificationStorageFailureIsLocalErrorNotEmptySuccess
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=localIdAndOwnershipEvidenceMustMatchCurrentRoot
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in localIdAndOwnershipEvidenceMustMatchCurrentRoot(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=localIdAndOwnershipEvidenceMustMatchCurrentRoot
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changedCredentialRevisionDuringGetDiscardsOldResponse
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in changedCredentialRevisionDuringGetDiscardsOldResponse(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changedCredentialRevisionDuringGetDiscardsOldResponse
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=ownedMetadataAndGenericGrantsCannotAuthorizePostTarget
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in ownedMetadataAndGenericGrantsCannotAuthorizePostTarget(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=ownedMetadataAndGenericGrantsCannotAuthorizePostTarget
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.124
+
+There were 22 failures:
+
+1) anotherPostQueryVersionOrMissingRootCannotReuseEvidence(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+2) anotherPostQueryVersionOrMissingRootCannotReuseEvidence(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+3) evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+4) evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+5) exactOwnedTargetAndIndependentMetricGrantAllowZero(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+6) exactOwnedTargetAndIndependentMetricGrantAllowZero(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+7) missingSubmetricGrantDoesNotFallBackToOperationGrant(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+8) missingSubmetricGrantDoesNotFallBackToOperationGrant(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+9) newPermissionDecisionDuringGetIsRetained(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+10) newPermissionDecisionDuringGetIsRetained(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+11) recreatedDefaultProviderDoesNotInventDurableEvidence(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+12) recreatedDefaultProviderDoesNotInventDurableEvidence(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+13) concurrentQueryCannotReplaceInFlightTarget(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+14) concurrentQueryCannotReplaceInFlightTarget(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+15) verificationStorageFailureIsLocalErrorNotEmptySuccess(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+16) verificationStorageFailureIsLocalErrorNotEmptySuccess(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+17) localIdAndOwnershipEvidenceMustMatchCurrentRoot(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+18) localIdAndOwnershipEvidenceMustMatchCurrentRoot(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+19) changedCredentialRevisionDuringGetDiscardsOldResponse(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+20) changedCredentialRevisionDuringGetDiscardsOldResponse(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+21) ownedMetadataAndGenericGrantsCannotAuthorizePostTarget(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.IllegalArgumentException: Invalid Instagram connection metadata
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.validate(OAuthContract.java:210)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:199)
+
+	at com.socialpilot.app.domain.contract.oauth.OAuthContract$OAuthExchangeResponse.<init>(OAuthContract.java:176)
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.setup(PublishedPostMetricBindingDeviceTest.java:51)
+
+22) ownedMetadataAndGenericGrantsCannotAuthorizePostTarget(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+
+java.lang.NullPointerException: Attempt to invoke virtual method 'okhttp3.Dispatcher okhttp3.OkHttpClient.dispatcher()' on a null object reference
+
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.close(PublishedPostMetricBindingDeviceTest.java:68)
+
+
+
+FAILURES!!!
+
+Tests run: 11,  Failures: 22
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

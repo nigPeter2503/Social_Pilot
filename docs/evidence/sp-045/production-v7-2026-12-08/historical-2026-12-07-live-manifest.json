@@ -1,0 +1,81 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị",
+  "assessmentDate": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "status": "NOT_RUN",
+  "codeRevision": "f6abcf6fd197e9e33ca12e05cc04c5482f80c07e",
+  "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
+  "appDatabaseVersion": 6,
+  "platform": "INSTAGRAM",
+  "channelId": null,
+  "connectionRevision": null,
+  "publishedPostLocalId": null,
+  "grantEvidenceRef": null,
+  "metrics": [
+    {
+      "metric": "FOLLOWER_COUNT",
+      "subject": "CHANNEL",
+      "providerMetric": "followers_count",
+      "window": "GAUGE",
+      "operation": "READ_FOLLOWER_COUNT",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "Await Snapshot slot after production v6, registration/readback, verified app READ_FOLLOWER_COUNT and separate live test authorization. Follower does not depend on POST."
+    },
+    {
+      "metric": "REACH_COUNT",
+      "subject": "POST",
+      "providerMetric": "reach",
+      "window": "LIFETIME",
+      "operation": "READ_POST_METRICS",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "PublishedPost production is present in v6. Resolve/import/revalidate current install/revision; Snapshot slot/readback, exact target/query/media/version grants and live authorization remain required."
+    },
+    {
+      "metric": "IMPRESSION_COUNT",
+      "status": "NOT_RUN",
+      "eligibleForCollection": false,
+      "value": null,
+      "missingReason": "UNSUPPORTED",
+      "evidenceRef": "SP-066/IG-11",
+      "appCapabilityBound": false,
+      "reason": "Unsupported for the IG-11 media/version; no reach/views substitution"
+    }
+  ],
+  "snapshotIds": [],
+  "collectionIds": [],
+  "readbackAt": null,
+  "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
+  "actual": "0 Meta requests. Candidate v7/FAKE only; production AppDatabase v6 has no Snapshot registration. No SP-045 production T1/T2 IDs/readback.",
+  "blockerOwners": [
+    "Đạt: ACK exact base/owner/source-target/tables/order; proposed combined Snapshot/projection 6->7 is unassigned",
+    "Nghị: production registration/readback and combined integration after ACK",
+    "Minh: current Channel/revision/version per-operation/per-metric grants and explicit request budget authorization",
+    "Nghị/Thiện: projection input refs/retention/hooks and consumer review"
+  ],
+  "evidence": "sp-045-production-continuation-2026-12-07.md",
+  "platformsInScope": [
+    "FACEBOOK_PAGE",
+    "INSTAGRAM_PROFESSIONAL"
+  ],
+  "previousEvidence": "evidence/sp-045/continuation-2026-12-07/historical-2026-12-01-sp-045-live-manifest.json",
+  "facebookFollower": {
+    "status": "NOT_RUN",
+    "T1": null,
+    "T2": null,
+    "reason": "Await Snapshot slot after production v6, registration/readback, verified app READ_FOLLOWER_COUNT and separate live test authorization. Follower does not depend on POST."
+  },
+  "codeState": "SOURCE_COMMITTED",
+  "publishedPostProduction": {
+    "installBound": true,
+    "mapping": "handoffs/sp-041-production-posts-2026-12-01.json",
+    "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
+    "status": "AVAILABLE_ON_MAIN_V6"
+  },
+  "validationBasis": "New evidence is candidate/FAKE only. No credential reads or Meta requests; historical 01/12 evidence retained separately."
+}

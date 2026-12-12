@@ -1,0 +1,11 @@
+// Target-only test build matches actual API37 install's native default-interface DEX methods.
+// Repository/application minSdk remains 23; this file only builds the inventory test APK.
+allprojects {
+    plugins.withId('com.android.application') {
+        androidComponents.finalizeDsl { dsl ->
+            dsl.defaultConfig.applicationId = 'com.socialpilot.app.manualqa'
+            dsl.defaultConfig.testApplicationId = 'com.socialpilot.app.manualqa.test'
+            dsl.defaultConfig.minSdk = 24
+        }
+    }
+}

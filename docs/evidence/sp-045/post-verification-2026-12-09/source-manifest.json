@@ -1,0 +1,79 @@
+{
+  "sourceCommit": "1a03b72b560ad54270ac86217bdc780d05e09b8a",
+  "changeBase": "e3ab52fbf61d6bd422b755a248d41629756bf0d6",
+  "sourceState": "SOURCE_COMMITTED",
+  "mainAtGate": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricInventory.java",
+      "sha256": "810be4328eb7bb406e1e2d62078f693f5f2e8133e5627bf11026a924bc48bc14",
+      "gitBlobSha1": "9d1d8d459c7845cffd489ba0f97dffc5f3579b70"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/PostVerificationDeviceTest.java",
+      "sha256": "ca7b03a777a36cbf3e33d1c5e92544ef1e9dc114b7de5b2bf43a26c692a0aff7",
+      "gitBlobSha1": "f49ce65137a0fc576541017c24d01e6e95a151ae"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/remote/social/PostMetricAdapter.java",
+      "sha256": "cf575bf213e948dbd68fd4e765ca759fc4d641b16bc6af26c82d9ef856042894",
+      "gitBlobSha1": "db48a792ab35897026559526c0b97903103dee90"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/ChannelCapabilityState.java",
+      "sha256": "311f0d3ec5752c10b4832d19854ab9bcfaf671555faf0cd07372dc64286d8548",
+      "gitBlobSha1": "f8c11cf3b2ad90748a5d222ef4351504e4239a31"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/ChannelRepository.java",
+      "sha256": "5f259bc736fbe8325efb724320de31486823c7dd7a178a5998b42f3388becb20",
+      "gitBlobSha1": "a607bee91c9ed6e60dbd02ae6fef47d58eb28562"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java",
+      "sha256": "7cdaa4c9a61cf1ee8fe736cf132feeb2dca2a3b30f77ff2d210a367962d3617f",
+      "gitBlobSha1": "a2b48743ab21e4aa4ea8a4852ef5fbab221642b2"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournal.java",
+      "sha256": "90a9d61ef726a9d035e8d9f3f9664127324245c4d559d04bedc8776023ad3009",
+      "gitBlobSha1": "669ff42bd617c2b58fe092650e587e265dcdcfba"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PostVerificationSession.java",
+      "sha256": "cc943d28cf1d8c9814930092f1358516a6944d6e3ea227703465685f71eae267",
+      "gitBlobSha1": "468b6c193697307ec5daa4afb635b4e912db41cc"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/metrics/PublishedPostMetricBindings.java",
+      "sha256": "bb54183512ea983812414830ae9be5390adffeab59c40fccd443723d5f719c87",
+      "gitBlobSha1": "d5820fc8a8924e41b6df3180d30fb2fc0f67c68b"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/ChannelCapabilityStateTest.java",
+      "sha256": "312099a75712e5ae03b825763a2ad5098eb7c8d71600fb2ae896c4e834165069",
+      "gitBlobSha1": "8c807ed6b8da4e085147508c71cec694c9f205ff"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/metrics/PostVerificationJournalTest.java",
+      "sha256": "460e4765b3c37ca955a2ae9f9e45e85f157b83edaa69de720125acdf4bf0f44d",
+      "gitBlobSha1": "37d46e5d0fff36fa4eaa0770c516b18274ccda29"
+    }
+  ],
+  "sourceOverlaySha256": "3dfddfdc624e2c303a9df7ac0154cb79ac6fa2ffb50c5a9e3983de1e59ae38c3",
+  "artifacts": [
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-verification/app.apk",
+      "sha256": "43ae19c62a8378662f35735555a1dedcb30968e2c369a97b190d216c5a56058a"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-verification/normal-test.apk",
+      "sha256": "cbf342f0167f81d36a35620d7de117ecb0c043d522f48abf50ebe20a67a55a90"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-verification/isolated-test.apk",
+      "sha256": "e5befba3cb8eafc59dd76b72ac99230d388e0a200b19e506e6494edf9631a315"
+    }
+  ],
+  "hashBasis": "Source SHA256 hashes working bytes. Git blob IDs pin canonical committed source. Overlay = SHA256(sorted path + NUL + source SHA256 + LF). APKs copied from final normal and isolated builds before device tests."
+}

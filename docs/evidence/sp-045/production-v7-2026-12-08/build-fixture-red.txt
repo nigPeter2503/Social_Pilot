@@ -1,0 +1,139 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac
+Note: D:\CNTT\mobile\Social_Pilot-SP045-production\android\app\src\main\java\com\socialpilot\app\ui\MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :app:mergeProjectDexDebug
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:lintAnalyzeDebug
+> Task :app:packageDebug
+> Task :app:testDebugUnitTest
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:dataBindingMergeDependencyArtifactsDebugAndroidTest UP-TO-DATE
+> Task :app:generateDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebugAndroidTest UP-TO-DATE
+> Task :app:processDebugAndroidTestManifest UP-TO-DATE
+> Task :app:generateDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :app:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:processDebugAndroidTestResources UP-TO-DATE
+
+> Task :app:compileDebugAndroidTestJavaWithJavac
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_definitions)
+error: Not sure how to convert the query result to this function's return type (com.socialpilot.app.data.local.snapshot.SnapshotRows.Definition).
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: snapshots)
+error: Not sure how to convert the query result to this function's return type (com.socialpilot.app.data.local.snapshot.SnapshotRows.Header).
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: snapshots)
+error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Header>).
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_samples)
+error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Sample>).
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_collection_attempts)
+error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Attempt>).
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_collection_attempts)
+error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Attempt>).
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: snapshots)
+error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_collection_attempts)
+error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Header to the entities section of the @Database?
+error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Sample to the entities section of the @Database?
+error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Definition to the entities section of the @Database?
+error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Header to the entities section of the @Database?
+error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Sample to the entities section of the @Database?
+error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Attempt to the entities section of the @Database?
+20 errors
+
+> Task :app:compileDebugAndroidTestJavaWithJavac FAILED
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+
+[Incubating] Problems report is available at: file:///D:/CNTT/mobile/Social_Pilot-SP045-production/android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugAndroidTestJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_definitions)
+  error: Not sure how to convert the query result to this function's return type (com.socialpilot.app.data.local.snapshot.SnapshotRows.Definition).
+  error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: snapshots)
+  error: Not sure how to convert the query result to this function's return type (com.socialpilot.app.data.local.snapshot.SnapshotRows.Header).
+  error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Header>).
+  error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_samples)
+  error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Sample>).
+  error: There is a problem with the query: [SQLITE_ERROR] SQL error or missing database (no such table: metric_collection_attempts)
+  error: Not sure how to convert the query result to this function's return type (java.util.List<com.socialpilot.app.data.local.snapshot.SnapshotRows.Attempt>).
+  error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Header to the entities section of the @Database?
+  error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Sample to the entities section of the @Database?
+  error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Definition to the entities section of the @Database?
+  error: com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries is part of com.socialpilot.app.data.local.commentsync.CommentCandidateDatabase but this entity is not in the database. Maybe you forgot to add com.socialpilot.app.data.local.snapshot.SnapshotRows.Attempt to the entities section of the @Database?
+  20 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m 20s
+65 actionable tasks: 15 executed, 50 up-to-date

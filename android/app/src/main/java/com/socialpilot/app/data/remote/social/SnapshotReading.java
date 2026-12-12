@@ -13,6 +13,17 @@ import java.util.Objects;
 
 /** Pair each callback with its originating request before passing a complete subject batch to storage. */
 public final class SnapshotReading {
+    /** Canonical semantics for a frozen collection; no credential access or provider request. */
+    public static java.util.List<MetricDefinition> expectedDefinitions(FollowerRequest request) {
+        return java.util.Collections.singletonList(MetricDefinition.from(new FollowerResult.MetricDefinition(request)));
+    }
+
+    public static java.util.List<MetricDefinition> expectedDefinitions(PostRequest request) {
+        java.util.List<MetricDefinition> definitions = new java.util.ArrayList<>();
+        for (PostResult.MetricDefinition definition : PostMetricMapping.definitions(request))
+            definitions.add(MetricDefinition.from(definition));
+        return java.util.Collections.unmodifiableList(definitions);
+    }
     public final Snapshot.Scope scope;
     public final Snapshot.Subject type;
     public final String nativeSubjectId;

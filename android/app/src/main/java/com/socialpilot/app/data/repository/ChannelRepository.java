@@ -129,6 +129,19 @@ public final class ChannelRepository {
         return usable(row) && readCredential(row) != null;
     }
 
+    /** Recheck the complete grant and perform a local write in the same Room transaction.
+     * A concurrent Channel rotation cannot slip between this check and the write. */
+    public synchronized <T> T writeIfCurrentGrant(Snapshot expected, Supplier<T> write) {
+        return database.runInTransaction(() -> {
+            ChannelEntity row = current(expected.scope);
+            if (!usable(row) || readCredential(row) == null) return null;
+            Snapshot now = snapshot(row);
+            if (!expected.sameGrant(now)
+                    || !expected.verificationIdentity().equals(now.verificationIdentity())) return null;
+            return write.get();
+        });
+    }
+
     /** Claims a result under the same lock as disconnect and reconnect. Runs only local state changes. */
     public synchronized <T> T claimIfConnectedRevision(String channelId, long revision, Supplier<T> claim) {
         return channels.isConnectedRevision(channelId, revision, System.currentTimeMillis()) ? claim.get() : null;
@@ -358,18 +371,35 @@ public final class ChannelRepository {
 
     /** A concurrent permission check on this same revision can supersede an in-flight GET. */
     public synchronized boolean recordCapability(Scope scope, ChannelCapability expected, ChannelCapability capability) {
+        return recordCapability(scope, null, expected, capability);
+    }
+
+    /** Explicit verification must compare the complete grant inside the capability write transaction. */
+    public synchronized boolean recordVerifiedCapability(Snapshot grant, ChannelCapability expected,
+            ChannelCapability capability) {
+        return recordCapability(grant.scope, grant, expected, capability);
+    }
+
+    private boolean recordCapability(Scope scope, Snapshot grant, ChannelCapability expected, ChannelCapability capability) {
         boolean changed = database.runInTransaction(() -> {
             ChannelEntity row = current(scope);
             if (!usable(row) || readCredential(row) == null) return false;
+            if (grant != null && !grant.sameGrant(snapshot(row))) return false;
             EnumMap<SocialOperation, ChannelCapability> updated = capabilities(row);
             ChannelCapability prior = updated.get(capability.operation);
+            if (grant != null && expected == null && prior != null) return false;
             if (expected != null && (prior == null || expected.operation != prior.operation
                     || expected.availability != prior.availability
                     || !java.util.Objects.equals(expected.reasonCode, prior.reasonCode)
                     || !java.util.Objects.equals(expected.verifiedAt, prior.verifiedAt))) return false;
             updated.put(capability.operation, capability);
+            ChannelCapabilityState state = new ChannelCapabilityState(row.capabilitiesJson);
+            state.capabilities.clear();
+            state.capabilities.addAll(updated.values());
+            // Decision event identity prevents equal-value/ABA permission writes reviving old probes.
+            if (capability.operation == SocialOperation.READ_POST_METRICS) state.postDecisionRef = UUID.randomUUID().toString();
             return channels.saveCapabilities(scope.channelId, scope.platform, scope.connectionRevision,
-                    gson.toJson(updated.values())) != 0;
+                    state.encode()) != 0;
         });
         if (changed) refreshSelected(Platform.valueOf(scope.platform));
         return changed;
@@ -377,6 +407,42 @@ public final class ChannelRepository {
 
     public interface AttemptUpdate {
         boolean apply();
+    }
+
+    /** Local journal only. No token, Snapshot, Keystore material, sample or collection attempt. */
+    public synchronized String postMetricEvidence(String channelId) {
+        ChannelEntity row = channels.find(channelId);
+        return row == null ? "[]" : new ChannelCapabilityState(row.capabilitiesJson).postEvidence;
+    }
+
+    /** CAS and ownership validation share the Channel/PublishedPost database transaction.
+     * The caller supplies only an already normalized verification result; never performs HTTP here. */
+    public synchronized boolean recordPostMetricEvidence(Snapshot expected, String priorJournal,
+            String nextJournal, Supplier<Boolean> ownershipStillCurrent) {
+        return database.runInTransaction(() -> {
+            ChannelEntity row = current(expected.scope);
+            if (!usable(row) || readCredential(row) == null) return false;
+            Snapshot now = snapshot(row);
+            if (!expected.sameGrant(now) || !expected.verificationIdentity().equals(now.verificationIdentity())
+                    || !samePostDecision(expected, now)) return false;
+            ChannelCapabilityState state = new ChannelCapabilityState(row.capabilitiesJson);
+            if (!state.postEvidence.equals(priorJournal) || !ownershipStillCurrent.get()) return false;
+            state.postEvidence = nextJournal;
+            return channels.saveCapabilities(row.channelId, row.platform, row.connectionRevision, state.encode()) != 0;
+        });
+    }
+
+    private static boolean samePostDecision(Snapshot left, Snapshot right) {
+        ChannelCapability a = storedPostDecision(left), b = storedPostDecision(right);
+        return a == null || b == null ? a == b : a.availability == b.availability
+                && java.util.Objects.equals(a.reasonCode, b.reasonCode)
+                && java.util.Objects.equals(a.verifiedAt, b.verifiedAt);
+    }
+
+    public static ChannelCapability storedPostDecision(Snapshot value) {
+        if (value != null) for (ChannelCapability capability : value.capabilities)
+            if (capability.operation == SocialOperation.READ_POST_METRICS) return capability;
+        return null;
     }
 
     /** Serializes an attempt write with disconnect and promotion for the same durable identity. */
@@ -457,7 +523,7 @@ public final class ChannelRepository {
 
     private EnumMap<SocialOperation, ChannelCapability> capabilities(ChannelEntity row) {
         EnumMap<SocialOperation, ChannelCapability> result = new EnumMap<>(SocialOperation.class);
-        for (ChannelCapability capability : gson.fromJson(row.capabilitiesJson, ChannelCapability[].class)) {
+        for (ChannelCapability capability : new ChannelCapabilityState(row.capabilitiesJson).capabilities) {
             result.put(capability.operation, capability);
         }
         return result;
@@ -512,18 +578,26 @@ public final class ChannelRepository {
         public final List<String> grantedScopes;
         public final List<ChannelCapability> capabilities;
         public final SecretRead.Status credentialStatus;
+        public final String credentialRevision;
         private final Long expiryMillis;
+        private final Long tokenExpiryMillis;
+        private final Long dataExpiryMillis;
+        private final String postDecisionRef;
 
         private Snapshot(ChannelInfo info, ChannelEntity row, SecretRead.Status credentialStatus, List<String> scopes,
                 List<ChannelCapability> capabilities) {
             this.info = info;
             this.credentialStatus = credentialStatus;
+            credentialRevision = row.credentialRevision;
             scope = new Scope(row.platform, row.channelId, row.connectionRevision);
             sessionId = row.sessionId;
             linkedPageId = row.linkedPageId;
             graphApiVersion = row.graphApiVersion;
             expiresAt = utc(row.effectiveExpiresAtMillis);
             expiryMillis = row.effectiveExpiresAtMillis;
+            tokenExpiryMillis = row.tokenExpiresAtMillis;
+            dataExpiryMillis = row.dataAccessExpiresAtMillis;
+            postDecisionRef = new ChannelCapabilityState(row.capabilitiesJson).postDecisionRef;
             grantedScopes = Collections.unmodifiableList(scopes);
             this.capabilities = Collections.unmodifiableList(capabilities);
         }
@@ -531,6 +605,33 @@ public final class ChannelRepository {
         public boolean connected() {
             return info.connectionStatus == ConnectionStatus.CONNECTED
                     && (expiryMillis == null || System.currentTimeMillis() < expiryMillis);
+        }
+
+        public boolean sameGrant(Snapshot other) {
+            return other != null && info.platform == other.info.platform && info.accountType == other.info.accountType
+                    && info.channelId.equals(other.info.channelId) && info.externalAccountId.equals(other.info.externalAccountId)
+                    && info.connectionRevision == other.info.connectionRevision && info.connectionStatus == other.info.connectionStatus
+                    && java.util.Objects.equals(info.tokenReference, other.info.tokenReference)
+                    && java.util.Objects.equals(credentialRevision, other.credentialRevision)
+                    && credentialStatus == other.credentialStatus && java.util.Objects.equals(sessionId, other.sessionId)
+                    && java.util.Objects.equals(linkedPageId, other.linkedPageId)
+                    && java.util.Objects.equals(graphApiVersion, other.graphApiVersion)
+                    && java.util.Objects.equals(expiryMillis, other.expiryMillis) && grantedScopes.equals(other.grantedScopes);
+        }
+
+        /** Stable, non-secret identity of the ORIGINAL grant. Never serialize this Snapshot.
+         * Length-safe JSON encoding includes all expiry components and opaque credential revision/ref. */
+        public String verificationIdentity() {
+            String identity = new Gson().toJson(Arrays.asList("sp045-grant-v1", info.platform, info.accountType,
+                    info.channelId, info.externalAccountId, info.connectionRevision, info.connectionStatus,
+                    info.tokenReference, credentialRevision, credentialStatus, sessionId, linkedPageId,
+                    graphApiVersion, expiryMillis, tokenExpiryMillis, dataExpiryMillis, grantedScopes, postDecisionRef));
+            try {
+                byte[] digest = MessageDigest.getInstance("SHA-256").digest(identity.getBytes(StandardCharsets.UTF_8));
+                StringBuilder hex = new StringBuilder();
+                for (byte value : digest) hex.append(String.format(Locale.ROOT, "%02x", value & 255));
+                return hex.toString();
+            } catch (NoSuchAlgorithmException failure) { throw new IllegalStateException("SHA-256 unavailable", failure); }
         }
 
         public ChannelCapability capability(SocialOperation operation) {

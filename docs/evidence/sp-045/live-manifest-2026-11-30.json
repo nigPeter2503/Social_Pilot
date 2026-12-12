@@ -1,0 +1,73 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị",
+  "assessmentDate": "2026-11-30",
+  "timezone": "Asia/Saigon",
+  "status": "NOT_RUN",
+  "codeRevision": "23cf3c68bc86d5c3bf6520c9d17d47680faabb73",
+  "baseRevision": "81b46d03dd60f341b9440984cac7f969d0866096",
+  "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
+  "appDatabaseVersion": 4,
+  "platform": "INSTAGRAM",
+  "channelId": null,
+  "connectionRevision": null,
+  "publishedPostLocalId": null,
+  "grantEvidenceRef": null,
+  "metrics": [
+    {
+      "metric": "FOLLOWER_COUNT",
+      "subject": "CHANNEL",
+      "providerMetric": "followers_count",
+      "window": "GAUGE",
+      "operation": "READ_FOLLOWER_COUNT",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "Shared Channel/SP-024/SP-066 code exists. Await Snapshot production slot/registration and Minh app Channel/revision/API version/operation grant; candidate tests are not production."
+    },
+    {
+      "metric": "REACH_COUNT",
+      "subject": "POST",
+      "providerMetric": "reach",
+      "window": "LIFETIME",
+      "operation": "READ_POST_METRICS",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "Await Snapshot production schema, local PublishedPost production ownership from SP-041 and exact per-metric/query/media/version grants."
+    },
+    {
+      "metric": "IMPRESSION_COUNT",
+      "status": "NOT_RUN",
+      "eligibleForCollection": false,
+      "value": null,
+      "missingReason": "UNSUPPORTED",
+      "evidenceRef": "SP-066/IG-11",
+      "appCapabilityBound": false,
+      "reason": "Unsupported for the IG-11 media/version; no reach/views substitution"
+    }
+  ],
+  "snapshotIds": [],
+  "collectionIds": [],
+  "readbackAt": null,
+  "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
+  "actual": "0 Meta requests, no production T1/T2; Room candidate and FAKE follower binding verified independently.",
+  "blockerOwners": [
+    "Đạt/SP-012: Snapshot slot",
+    "Minh: app Channel and follower grant",
+    "Nghị/SP-041: PublishedPost production",
+    "Nghị + Thiện/SP-046: projection commit"
+  ],
+  "evidence": "sp-045-production-continuation-2026-11-30.md",
+  "platformsInScope": [
+    "FACEBOOK_PAGE",
+    "INSTAGRAM_PROFESSIONAL"
+  ],
+  "previousEvidence": "evidence/sp-045/live-manifest-2026-11-23.json",
+  "facebookFollower": {
+    "status": "NOT_RUN",
+    "T1": null,
+    "T2": null,
+    "reason": "App Channel/version/READ_FOLLOWER_COUNT grant and production Snapshot slot not supplied"
+  }
+}

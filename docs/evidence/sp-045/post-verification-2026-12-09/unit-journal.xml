@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T05:30:35.611Z" hostname="BOB35306" time="0.047">
+  <properties/>
+  <testcase name="missingIdentityNeverRePins" classname="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" time="0.02"/>
+  <testcase name="restoreRetainsOriginalIdentityWithoutSnapshotOrCollection" classname="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" time="0.006"/>
+  <testcase name="duplicateTargetFailsClosed" classname="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" time="0.006"/>
+  <testcase name="replacementRetainsExactlyOneTargetRecord" classname="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" time="0.008"/>
+  <testcase name="unknownRecordVersionIsRejected" classname="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" time="0.002"/>
+  <testcase name="changedDefinitionCannotUseOldProof" classname="com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

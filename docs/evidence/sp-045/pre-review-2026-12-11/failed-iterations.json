@@ -1,0 +1,19 @@
+{
+  "runnerSelection": {
+    "api23": "Wrong unregistered MetricLiveRunner selected before any test; corrected to manifest AndroidJUnitRunner",
+    "testsRun": 0
+  },
+  "ownerFixture": {
+    "api23": "111 run /3 failures before owner fixture API23 compatibility fix",
+    "exception": "NoSuchMethodError java.util.Map.getOrDefault",
+    "fixedOn": "067df37b39535f48cb4775ef5c91fd6b3aabef28"
+  },
+  "aiNavigation": {
+    "test": "MyChannelsNavigationTest.opensAiKeysFromTheSameHomeScreen",
+    "api": 23,
+    "result": "4/5 initial navigation suite; four Channel cases rerun 4/4 PASS",
+    "failure": "NoMatchingViewException for openAiKeysButton after pressBack from AI settings at test line57",
+    "scope": "OUTSIDE_SP045_DIFF; UI/test source unchanged from main; root cause NOT_ESTABLISHED; raw synthetic hierarchy kept outside repo",
+    "fullUiVerdict": "NOT_PASS_NOT_COMPLETE"
+  }
+}

@@ -1,6 +1,7 @@
 package com.socialpilot.app.core;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import androidx.work.*;
 import com.google.gson.Gson;
 import com.socialpilot.app.data.local.snapshot.Snapshot;
@@ -45,6 +46,56 @@ public final class MetricCollectionWork {
         return WorkManager.getInstance(context).cancelAllWorkByTag(tag(channelId, revision));
     }
 
+    /** Explicit daily subscription. WorkManager is inexact; delayed/missed days never create backfill samples.
+     * Call only after Channel/grant admission and the production schema are available. */
+    public Operation scheduleDailyFollower(Snapshot.Scope scope, String version) {
+        if (coordinator == null) throw new IllegalStateException("metric dependencies unavailable");
+        MetricJob template = MetricJob.fresh(clock.now(), scope, version, true, java.util.Collections.emptyList());
+        PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(MetricDailyWorker.class, 1, TimeUnit.DAYS)
+                .setInitialDelay(1, TimeUnit.DAYS).setInputData(new Data.Builder().putAll(encode(template))
+                        .putLong("dailyAnchor", clock.now() + TimeUnit.DAYS.toMillis(1)).build())
+                .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .addTag(tag(scope.channelId(), scope.connectionRevision())).build();
+        return WorkManager.getInstance(context).enqueueUniquePeriodicWork("daily/" + tag(scope.channelId(), scope.connectionRevision()),
+                ExistingPeriodicWorkPolicy.KEEP, request);
+    }
+
+    /** Persist an opaque ID before enqueue. Re-dispatch after process death reuses the same Work ID
+     * and collection; the ordinary worker still owns all retry/HTTP/write semantics. No credentials. */
+    void dispatchDaily(MetricJob template, long anchor) throws java.util.concurrent.ExecutionException,
+            InterruptedException, java.util.concurrent.TimeoutException {
+        synchronized (MetricCollectionWork.class) {
+            long now = clock.now();
+            long slot = now <= anchor ? 0 : (now - anchor) / TimeUnit.DAYS.toMillis(1);
+            String key = tag(template.scope().channelId(), template.scope().connectionRevision());
+            SharedPreferences journal = context.getSharedPreferences("sp045_daily_ids", Context.MODE_PRIVATE);
+            String id = journal.getLong(key + "/slot", -1) == slot && journal.getLong(key + "/anchor", -1) == anchor
+                    ? journal.getString(key + "/id", null) : null;
+            long started = journal.getLong(key + "/started", now);
+            if (id == null) {
+                id = UUID.randomUUID().toString(); started = now;
+                if (!journal.edit().putLong(key + "/slot", slot).putLong(key + "/anchor", anchor).putString(key + "/id", id)
+                        .putLong(key + "/started", started).commit()) throw new IllegalStateException("daily identity not persisted");
+            }
+            UUID workId = UUID.fromString(id);
+            WorkManager manager = WorkManager.getInstance(context);
+            if (manager.getWorkInfoById(workId).get(20, TimeUnit.SECONDS) != null) return;
+            MetricJob job = new MetricJob(id, started, template.scope(), template.apiVersion(), true, java.util.Collections.emptyList());
+            manager.enqueueUniqueWork(key, ExistingWorkPolicy.APPEND_OR_REPLACE, request(job, workId))
+                    .getResult().get(20, TimeUnit.SECONDS);
+        }
+    }
+
+    void forgetDaily(String channelId, long revision) {
+        synchronized (MetricCollectionWork.class) {
+            String key = tag(channelId, revision);
+            if (!context.getSharedPreferences("sp045_daily_ids", Context.MODE_PRIVATE).edit()
+                    .remove(key + "/slot").remove(key + "/anchor").remove(key + "/id").remove(key + "/started").commit()) {
+                throw new IllegalStateException("daily cleanup pending");
+            }
+        }
+    }
+
     private static String tag(String channelId, long revision) { return "sp045/" + revision + "/" + channelId; }
 
     static Data encode(MetricJob job) {
@@ -63,8 +114,12 @@ public final class MetricCollectionWork {
     }
 
     static OneTimeWorkRequest request(MetricJob job) {
+        return request(job, UUID.randomUUID());
+    }
+
+    private static OneTimeWorkRequest request(MetricJob job, UUID id) {
         Snapshot.Scope s = job.scope();
-        return new OneTimeWorkRequest.Builder(MetricCollectionWorker.class).setInputData(encode(job))
+        return new OneTimeWorkRequest.Builder(MetricCollectionWorker.class).setId(id).setInputData(encode(job))
                 .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, MetricCollectionCoordinator.BACKOFF_MS, TimeUnit.MILLISECONDS)
                 .addTag(tag(s.channelId(), s.connectionRevision())).build();

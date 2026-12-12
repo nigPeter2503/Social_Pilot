@@ -13,6 +13,7 @@ import com.socialpilot.app.data.local.comment.*;
 import com.socialpilot.app.data.local.commentsync.*;
 import com.socialpilot.app.data.local.publishedpost.*;
 import com.socialpilot.app.data.remote.social.*;
+import com.socialpilot.app.data.remote.instagram.InstagramPostOwnershipAccess;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.data.repository.comment.*;
 import com.socialpilot.app.data.security.*;
@@ -123,6 +124,39 @@ public class CommentRoomDeviceTest {
         var result = access.importPost(posts, PublishedPostScope.from(channel.info), MEDIA);
         assertEquals(PublishedPostRepository.Status.COMMITTED, result.status);
         return result.entries.get(0).post;
+    }
+
+    @Test public void instagramMetricRootNeedsFreshOwnerButNoCommentGrant() throws Exception {
+        var channel = channels.save(new OAuthExchangeResponse("ig-metric-session", "INSTAGRAM", "00017",
+                "PROFESSIONAL", "IG metric fixture", "fixture-ig-metric", null, "bearer", null, "00012",
+                Collections.singletonList("instagram_basic"), "v27.0"));
+        var metricRoot = new InstagramPostOwnershipAccess(channels, new OkHttpClient.Builder()
+                .addInterceptor(chain -> {
+                    Request request = chain.request();
+                    assertEquals("GET", request.method());
+                    assertEquals("https://graph.facebook.com/v27.0/00074?fields=id%2Cowner%7Bid%7D",
+                            request.url().toString());
+                    assertEquals("Bearer fixture-ig-metric", request.header("Authorization"));
+                    Reply response = replies.remove();
+                    return new Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
+                            .code(response.status()).message("fixture")
+                            .body(ResponseBody.create(response.body(), MediaType.get("application/json"))).build();
+                }).build());
+        var scope = PublishedPostScope.from(channel.info);
+        replies.add(new Reply(MEDIA, "fixture-ig-metric", 200,
+                "{\"id\":\"00074\",\"owner\":{\"id\":\"wrong\"}}", null));
+        assertThrows(IOException.class, () -> metricRoot.importPost(posts, scope, MEDIA));
+        assertEquals(PublishedPostRepository.Status.MISSING, posts.lookupByExternalId(scope, MEDIA).status);
+        replies.add(new Reply(MEDIA, "fixture-ig-metric", 200,
+                "{\"id\":\"00074\",\"owner\":{\"id\":\"00017\"}}", null));
+        var imported = metricRoot.importPost(posts, scope, MEDIA);
+        assertEquals(PublishedPostRepository.Status.COMMITTED, imported.status);
+        assertEquals(PublishedPostRepository.Status.FOUND, posts.lookupByExternalId(scope, MEDIA).status);
+        assertNotNull(imported.entries.get(0).post.id);
+        assertEquals(CapabilityAvailability.UNVERIFIED,
+                channels.find(scope.channelId).capability(SocialOperation.READ_COMMENTS).availability);
+        assertEquals(CapabilityAvailability.UNVERIFIED,
+                channels.find(scope.channelId).capability(SocialOperation.READ_POST_METRICS).availability);
     }
 
     private CommentPageRequest query(ChannelRepository.Snapshot channel, String id) {

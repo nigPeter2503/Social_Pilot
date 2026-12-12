@@ -1,0 +1,63 @@
+INSTRUMENTATION_STATUS: stack=java.lang.NoClassDefFoundError: Failed resolution of: Landroidx/work/impl/utils/taskexecutor/TaskExecutor$-CC;
+	at androidx.work.testing.TestWorkManagerImplKt$createTestWorkManagerImpl$taskExecutor$1.getTaskCoroutineDispatcher(TestWorkManagerImpl.kt:0)
+	at androidx.work.impl.WorkManagerImplExtKt.createWorkManagerScope(WorkManagerImplExt.kt:118)
+	at androidx.work.impl.WorkManagerImpl.<init>(WorkManagerImpl.java:255)
+	at androidx.work.impl.WorkManagerImplExtKt.createWorkManager(WorkManagerImplExt.kt:58)
+	at androidx.work.impl.WorkManagerImplExtKt.createWorkManager$default(WorkManagerImplExt.kt:33)
+	at androidx.work.testing.TestWorkManagerImplKt.createTestWorkManagerImpl(TestWorkManagerImpl.kt:47)
+	at androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(WorkManagerTestInitHelper.java:130)
+	at androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(WorkManagerTestInitHelper.java:63)
+	at com.socialpilot.app.core.MetricLiveRunner.newApplication(MetricLiveRunner.java:16)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1642)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1574)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8583)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2685)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+	at android.os.Handler.dispatchMessage(Handler.java:126)
+	at android.os.Looper.loopOnce(Looper.java:285)
+	at android.os.Looper.loop(Looper.java:390)
+	at android.app.ActivityThread.main(ActivityThread.java:9884)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.work.impl.utils.taskexecutor.TaskExecutor$-CC" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~jYPs2uMzrRDuTcr35BdYyQ==/com.socialpilot.app.manualqa.test-IG6DXI4JfWd6aD4prtWCSQ==/base.apk", zip file "/data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/base.apk"],nativeLibraryDirectories=[/data/app/~~jYPs2uMzrRDuTcr35BdYyQ==/com.socialpilot.app.manualqa.test-IG6DXI4JfWd6aD4prtWCSQ==/lib/x86_64, /data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 22 more
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed before executing the test(s):
+java.lang.NoClassDefFoundError: Failed resolution of: Landroidx/work/impl/utils/taskexecutor/TaskExecutor$-CC;
+	at androidx.work.testing.TestWorkManagerImplKt$createTestWorkManagerImpl$taskExecutor$1.getTaskCoroutineDispatcher(TestWorkManagerImpl.kt:0)
+	at androidx.work.impl.WorkManagerImplExtKt.createWorkManagerScope(WorkManagerImplExt.kt:118)
+	at androidx.work.impl.WorkManagerImpl.<init>(WorkManagerImpl.java:255)
+	at androidx.work.impl.WorkManagerImplExtKt.createWorkManager(WorkManagerImplExt.kt:58)
+	at androidx.work.impl.WorkManagerImplExtKt.createWorkManager$default(WorkManagerImplExt.kt:33)
+	at androidx.work.testing.TestWorkManagerImplKt.createTestWorkManagerImpl(TestWorkManagerImpl.kt:47)
+	at androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(WorkManagerTestInitHelper.java:130)
+	at androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(WorkManagerTestInitHelper.java:63)
+	at com.socialpilot.app.core.MetricLiveRunner.newApplication(MetricLiveRunner.java:16)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1642)
+	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1574)
+	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8583)
+	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2685)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+	at android.os.Handler.dispatchMessage(Handler.java:126)
+	at android.os.Looper.loopOnce(Looper.java:285)
+	at android.os.Looper.loop(Looper.java:390)
+	at android.app.ActivityThread.main(ActivityThread.java:9884)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "androidx.work.impl.utils.taskexecutor.TaskExecutor$-CC" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~jYPs2uMzrRDuTcr35BdYyQ==/com.socialpilot.app.manualqa.test-IG6DXI4JfWd6aD4prtWCSQ==/base.apk", zip file "/data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/base.apk"],nativeLibraryDirectories=[/data/app/~~jYPs2uMzrRDuTcr35BdYyQ==/com.socialpilot.app.manualqa.test-IG6DXI4JfWd6aD4prtWCSQ==/lib/x86_64, /data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 22 more
+
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

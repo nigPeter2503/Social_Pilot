@@ -1,0 +1,323 @@
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.channels.MyChannelsNavigationTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=opensAiKeysFromTheSameHomeScreen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=opensAiKeysFromTheSameHomeScreen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=selectsChannelsTabAndOpensAccountManagement
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=selectsChannelsTabAndOpensAccountManagement
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=connectionShortcutsReachTheirProvidersWithoutLaunchingOAuthOnRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=connectionShortcutsReachTheirProvidersWithoutLaunchingOAuthOnRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=remainsOpenAfterActivityRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=remainsOpenAfterActivityRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleCallbackWithoutPendingSessionKeepsHomeAvailable
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleCallbackWithoutPendingSessionKeepsHomeAvailable
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.AppLanguageInstrumentedTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changingAppLanguageKeepsContentLanguageSelection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AppLanguageInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changingAppLanguageKeepsContentLanguageSelection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AppLanguageInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=frameworkLanguageChangeSurvivesOldRadioStateRestoration
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AppLanguageInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=frameworkLanguageChangeSurvivesOldRadioStateRestoration
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AppLanguageInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.channels.ChannelLocaleOrderingDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=languageChangeThenConnectionShortcut
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelLocaleOrderingDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=languageChangeThenConnectionShortcut
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelLocaleOrderingDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=connectionThenLanguageChangeThenConnectionShortcut
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelLocaleOrderingDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=connectionThenLanguageChangeThenConnectionShortcut
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelLocaleOrderingDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.channels.ChannelOfflineStatesDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=vietnameseChannelStatesAndPermissionProjection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelOfflineStatesDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=vietnameseChannelStatesAndPermissionProjection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelOfflineStatesDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=englishChannelStatesAndPermissionProjection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelOfflineStatesDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=11
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=englishChannelStatesAndPermissionProjection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.ChannelOfflineStatesDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+Time: 11.052
+
+OK (11 tests)
+
+INSTRUMENTATION_CODE: -1

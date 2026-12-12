@@ -1,0 +1,168 @@
+{
+  "ticket": "SP-045",
+  "date": "2026-12-11",
+  "scope": "Pre-review correctness/consumer/offline UI; Facebook Page and Instagram Professional",
+  "comparisonBaseline": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "reviewSource": "6e84b6f922c4c9a55cd26035483960e0985253b5",
+  "broadSuiteSource": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+  "uiTestApkSource": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+  "liveEvidenceSource": "3117e35cc1dd02ce9f66855da32f3e683dcbff24",
+  "productionAndSchemaDiffFromLive": "NONE",
+  "newMetaGet": 0,
+  "remainingAuthorizedMetaGet": 0,
+  "productionFindings": "NO_SUPPORTED_FINDINGS_IN_EXAMINED_SCOPE; NOT_A_HUMAN_APPROVAL",
+  "fixedTestFinding": {
+    "trigger": "API23 setup of 3 owner tests",
+    "rootCause": "Map.getOrDefault is unavailable on API23 in MemorySecrets.read",
+    "before": "111 run / 3 setup failures",
+    "after": "111/111 PASS per API on source067df37",
+    "change": "get + null check; production unchanged"
+  },
+  "finalTestDelta": {
+    "change": "ContextWrapper returns itself as applicationContext so OAuth preference namespace remains isolated",
+    "source": "6e84b6f922c4c9a55cd26035483960e0985253b5",
+    "api23": "1/1 consumer PASS",
+    "api36": "1/1 consumer PASS",
+    "broadTestsNotRepeatedOnFinalDelta": true
+  },
+  "checks": {
+    "build": "PASS assembleDebug/testDebugUnitTest/lintDebug/assembleDebugAndroidTest JDK21 offline; final test-only delta reuses UP-TO-DATE JVM/lint outputs",
+    "jvm": "774/774, 53 suites, 0 failures/errors/skips",
+    "lint": "0 errors / 74 warnings",
+    "api23": {
+      "source": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+      "focused": 111,
+      "roomAndJournalRestartPhases": 4,
+      "channelUi": 4,
+      "provider": "FAKE/MO_PHONG"
+    },
+    "api36": {
+      "source": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+      "focused": 111,
+      "roomAndJournalRestartPhases": 4,
+      "channelUi": 4,
+      "provider": "FAKE/MO_PHONG"
+    },
+    "retainedCloneUi": {
+      "source": "067df37b39535f48cb4775ef5c91fd6b3aabef28",
+      "status": "PASS_OFFLINE_CHANNEL_UI_ACTIVITY_RECREATE",
+      "channels": 2,
+      "postGenericCapability": "UNVERIFIED_BOTH_CHANNELS",
+      "metricUi": "ABSENT_OUTSIDE_SP045",
+      "rootAndChannelReadback": "UNCHANGED",
+      "T1T2Readback": "EXACT_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_MATCH_LIVE",
+      "originalAppAndDiagnosticTestApk": "UNCHANGED_APP_AND_RESTORED_OLD_TEST_HASHES",
+      "snapshotRenderer": "NOT_TESTED_ABSENT"
+    },
+    "diffCheckNewChanges": "PASS",
+    "diffCheckWholePr": "HISTORICAL_CAPTURE_WHITESPACE_DIAGNOSTICS_IDENTICAL_TO_BASE_HEAD7ee11fd; original captures retained byte-for-byte"
+  },
+  "openUiFailure": {
+    "test": "MyChannelsNavigationTest.opensAiKeysFromTheSameHomeScreen",
+    "api": 23,
+    "result": "4/5 initial navigation suite; four Channel cases rerun 4/4 PASS",
+    "failure": "NoMatchingViewException for openAiKeysButton after pressBack from AI settings at test line57",
+    "scope": "OUTSIDE_SP045_DIFF; UI/test source unchanged from main; root cause NOT_ESTABLISHED; raw synthetic hierarchy kept outside repo",
+    "fullUiVerdict": "NOT_PASS_NOT_COMPLETE"
+  },
+  "matrix": [
+    {
+      "flow": "Legacy/envelope reader",
+      "participants": [
+        "ChannelCapabilityState",
+        "ChannelRepository.snapshot/capabilities"
+      ],
+      "obligation": "Legacy arrays remain readable; malformed/unknown envelope fails closed; no synthetic AVAILABLE",
+      "evidence": "ChannelCapabilityStateTest + fixture tests"
+    },
+    {
+      "flow": "Capability write and journal",
+      "participants": [
+        "ChannelRepository.recordCapability",
+        "ChannelDao.saveCapabilities",
+        "PostVerificationJournal"
+      ],
+      "obligation": "Unrelated operation preserves journal; generic POST decision changes event identity; exact target/grant CAS prevents stale proof",
+      "evidence": "PostVerificationDeviceTest journalSurvivesUnrelatedCapabilityWrite/newerExplicitUnverified/equalValueNewDecision/concurrentVerifications"
+    },
+    {
+      "flow": "OAuth lifecycle",
+      "participants": [
+        "EncryptedOAuthStore.restoreChannels/importLegacy/saveConnected/disconnect",
+        "ChannelRepository.restore/save/commitDisconnect"
+      ],
+      "obligation": "Restore preserves same revision; reconnect creates fresh revision/default empty capability payload; disconnect clears journal and retirement cleans scoped rows",
+      "evidence": "New consumer test on API23/36 + ChannelRepositoryDeviceTest + disconnect/reconnect fixtures"
+    },
+    {
+      "flow": "Channel UI projection",
+      "participants": [
+        "ChannelDirectoryRepository.load",
+        "ChannelDirectory.Channel.capability",
+        "MyChannelsViewModel",
+        "MyChannelsActivity"
+      ],
+      "obligation": "UI receives credential-free generic capability list, not exact-target proof; offline cached message/recreation; POST remains UNVERIFIED",
+      "evidence": "New consumer test and retained-clone UI test"
+    },
+    {
+      "flow": "Owner authorization",
+      "participants": [
+        "InstagramGraphClient.verifyPostOwner",
+        "InstagramPostOwnershipAccess",
+        "ChannelRepository.writeIfCurrentGrant",
+        "PublishedPostRepository"
+      ],
+      "obligation": "Provider exact ID/owner precedes local root; complete current grant and root commit share transaction; no metric/comment promotion",
+      "evidence": "3 owner tests API23/36; exact/wrong-owner/rotated-grant authority probes"
+    },
+    {
+      "flow": "Verify versus collection",
+      "participants": [
+        "PostVerificationSession",
+        "PostMetricAdapter.Pending",
+        "recordPostMetricEvidence",
+        "PublishedPostMetricBindings"
+      ],
+      "obligation": "Numeric successful response only; no snapshot/attempt from verify; independent targets, original grant and decision survive restore; cancellation serialized with callback/journal commit",
+      "evidence": "PostVerificationDeviceTest (out-of-order/concurrency/rotation/cancellation/invalid numeric/401/storage probes)"
+    },
+    {
+      "flow": "Snapshot/worker/migration",
+      "participants": [
+        "SnapshotWriter",
+        "RoomSnapshotDao",
+        "MetricCollectionCoordinator",
+        "MetricCollectionWork",
+        "AppDatabase.MIGRATION_6_7",
+        "AppContainer"
+      ],
+      "obligation": "Stable collection/attempt IDs; atomic sample+attempt, finite retry/backoff, no invented backfill; last-good zero retained; retirement scoped; production fresh/upgrades preserve roots",
+      "evidence": "111-case suites include Room/worker/binding/repository/production wiring; separate Room/journal process restarts"
+    }
+  ],
+  "apiImageAssessment": {
+    "sdkDefault": "Only API37.2 in default SDK system-images",
+    "foundOnD": "Existing API23 and API36 images in .reviews/sp041-devices/image-*",
+    "imageBytes": 5819114235,
+    "downloadBytes": 0,
+    "execution": "New empty SP045_Review23/36 AVDs; source AVDs not booted or copied; QA package com.socialpilot.app.sp045review; dead proxy",
+    "initialApi36Boot": "Deferred/restarted after reducing concurrent emulator RAM demand; no failed tests counted"
+  },
+  "notRun": [
+    "real-provider POST permission/failure/missed schedule",
+    "new follower capture",
+    "independent media classification",
+    "snapshot UI renderer (absent)",
+    "full UI suite including unresolved AI navigation",
+    "integrated app acceptance/main v7 merge",
+    "SP046 production7to8 combined consumer"
+  ],
+  "reviewGates": [
+    "Channel/OAuth consumer human confirmation",
+    "2 human approvals on final publication head",
+    "green exact-publication-head CI",
+    "normal merge/tracker separately authorized"
+  ],
+  "ticketComplete": false
+}

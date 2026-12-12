@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "6557ed5c77d278b6fcf3c87085f6d0a39becbb5e",
+  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "prePublicationHead": "16844251ac6e97a88d75d3ec305c36830658d53c",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "pr": 119,
+  "headLookup": "GET /repos/nigPeter2503/Social_Pilot/pulls/119 -> head.sha",
+  "ci": "Read per actual publication head; historical cc25866/1684425 checks are not new-source CI",
+  "humanReviewNewCode": "NOT_REQUESTED_OR_ASSUMED_APPROVED"
+}
