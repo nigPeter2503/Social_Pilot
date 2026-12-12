@@ -1,3 +1,5 @@
+> Đề xuất mới12/12: [PUBLIC_VS và8slots cũ có điều kiện](../sp-046-public-share-control-2026-12-12.md). Cần UI counter dương thật và duyệt thêm1GET; tối đa9request sắp tới, chưa mở phase/chưa boot hoặc GET. Budget thực tế vẫn8/22,14slots khóa; source mới chỉ offline build/test. Các mốc bên dưới là lịch sử.
+
 > Đính chính đầu vào sau D1: user xác nhận chỉ gửi Messenger, chưa từng nhìn thấy số share; khi kiểm canonical post link thì “không thấy hiện”. **Không có UI count dương đã quan sát để kết luận API mất dữ liệu.** [Điều tra và giới hạn kết luận](../sp-046-shares-input-investigation-2026-12-12.md). API count vẫn UNKNOWN;8/22GET,14slots khóa, không GET mới.
 
 > Hiện hành sau D1 ngày12/12: **đã dùng1/1GET, tổng8/22;14slots vẫn khóa**. HTTP200 exact post/owner, attachment photo122117042601532657, shares ABSENT→PROVIDER_OMITTED; đã dừng, offline/restart bảo toàn và restore/tắt clone. [Report/budget/readback hiện hành](../sp-046-shares-object-d1-2026-12-12.md). Các đề xuất/trạng thái phía dưới là capture trước D1, không phải quyền retry hoặc mở phase sau.

@@ -1,3 +1,15 @@
+## Chuẩn bị mẫu share Feed / PUBLIC_VS · 12/12/2026
+
+- [x] Giữ8/22 đã dùng, NEW_VS/D1 failed receipts; chuẩn bị thêm1GET PUBLIC_VS và điều kiện mở8slots cũ cùng3URL,6slots target khác giữ khóa.
+- [x] UI counter dương trên đúng bài Feed và timestamp mới là precondition; Messenger/Story/ảnh hoặc counter chưa thấy không mở GET.
+- [x] Test-only plan/harness/host protocol: positive response guard trước journal, old approval/replay/reset/expansion bị chặn, rawT1T2 giữ clocks thật và matchingT2≥60s.
+- [x] Build/unit/lint nhánh840/63/lint0error74warning; harnessv7 818/61/AndroidTest compile và Node39/39 PASS; signer/hash testAPK đã pin, chưa cài/boot clone.
+- [x] Proposal/source/evidence/handoff/manifests/review draft; JSON/link/secret/diff/self-review trước một commit; publication head/body/CI/master/receipt ghi ngoài repo sau push.
+
+[Exact URLs/phase/budget và hướng dẫn user](docs/sp-046-public-share-control-2026-12-12.md). Chưa có thêm approval hoặc GET; chưa mở14slots. Raw data chưa tự giải quyết independent alignment/denominator/consumer ACK. Các mục dưới giữ lịch sử.
+
+---
+
 ## Điều tra đầu vào shares · 12/12/2026
 
 - [x] User đính chính chỉ gửi Messenger, chưa thấy số share; sau kiểm canonical link cũng không thấy counter. Không còn positive UI counter premise.

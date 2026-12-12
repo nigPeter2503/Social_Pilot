@@ -1,3 +1,5 @@
+> Kế hoạch tiếp theo đã chuẩn bị: [PUBLIC_VS +8phase cũ có điều kiện](sp-046-public-share-control-2026-12-12.md). Chỉ đề nghị thêm1GET; tối đa9request nếu được cho mở8slots sau verify dương. **Chưa duyệt/chưa có UI counter dương mới/chưa chạy**; ngân sách hiện8/22 và14slots khóa giữ nguyên.
+
 # SP-046: kết luận điều tra đầu vào shares sau D1
 
 ## Đã xác định được gì

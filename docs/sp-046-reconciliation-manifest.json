@@ -336,5 +336,30 @@
     "newMetaGet": 0,
     "offlineNodeTests": 35,
     "ticketComplete": false
+  },
+  "publicSharePreparation20261212": {
+    "report": "docs/sp-046-public-share-control-2026-12-12.md",
+    "results": "docs/evidence/sp-046/public-share-preparation-2026-12-12/results.json",
+    "sourceManifest": "docs/evidence/sp-046/public-share-preparation-2026-12-12/source-manifest.json",
+    "newMetaGet": 0,
+    "additionalApprovedGet": 0,
+    "additionalProposedGet": 1,
+    "maximumUpcomingGet": 9,
+    "existingSlotsActuallyReleased": 0,
+    "preparedJvm": {
+      "tests": 840,
+      "suites": 63,
+      "failures": 0,
+      "errors": 0
+    },
+    "preparedV7Jvm": {
+      "tests": 818,
+      "suites": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "preparedNodeTests": 39,
+    "needsUserUiControlAndApproval": true,
+    "ticketComplete": false
   }
 }
