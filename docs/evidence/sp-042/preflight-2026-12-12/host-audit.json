@@ -1,0 +1,70 @@
+{
+  "processes": [
+    {
+      "Name": "emulator.exe",
+      "ProcessId": 27020
+    },
+    {
+      "Name": "qemu-system-x86_64-headless.exe",
+      "ProcessId": 24276
+    }
+  ],
+  "connections": [
+    {
+      "LocalAddress": "::1",
+      "RemoteAddress": "::1",
+      "RemotePort": 53367,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "::1",
+      "RemoteAddress": "::1",
+      "RemotePort": 53379,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "::1",
+      "RemoteAddress": "::1",
+      "RemotePort": 53385,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 53368,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 53369,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 53365,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 53366,
+      "OwningProcess": 24276
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 53380,
+      "OwningProcess": 24276
+    }
+  ],
+  "network": {
+    "proxy": "10.0.2.2:18896",
+    "mobile": "0",
+    "airplane": "1",
+    "wifi": "0"
+  },
+  "proxy": "deny-only; no upstream implementation",
+  "limit": "point-in-time socket snapshot, not full packet capture"
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "zone": "Asia/Saigon",
+  "sourceBase": "e877535c0b9ae1882f8b12ef33c510c920f6121d",
+  "sourceManifestSha256": "f5922d6bdd8ea6198274a30a751047088454f83640c830ca1d79410056d0cafd",
+  "jvm": {
+    "tests": 805,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 57
+  },
+  "gateTests": 10,
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "device": {
+    "offlinePreflight": 1,
+    "api": 37,
+    "package": "com.socialpilot.app.manualqa",
+    "runner": "InboxPreflightRunner",
+    "providerPhase": "NONE",
+    "gateAdmissions": 0,
+    "gateDispatches": 0
+  },
+  "scopeLimit": "New work is QA/debug/preflight only. Existing API23/36 inbox/UI46 results belong to e877535 manifest; not rerun or relabelled as new-source device acceptance.",
+  "authorization": {
+    "MetaGET": 0,
+    "MetaWrite": 0,
+    "approvalReceipt": null,
+    "gateDefault": "LOCKED",
+    "proxy": "deny-only/no upstream implementation"
+  },
+  "blocker": {
+    "bothChannels": "READ_COMMENTS UNVERIFIED/NOT_CHECKED",
+    "tokenExpiresAt": "null for FB and IG",
+    "targetLocalRoots": "null for selected historical FB/IG threads",
+    "comments": 0,
+    "queries": 0,
+    "credentialStatus": "SUCCESS local-only, not provider validation",
+    "pendingPublish": 0,
+    "persistedUnfinishedWork": 0
+  },
+  "originalIntegrity": "SHA256/bytes/UTC mtime ticks MATCH all5 recorded originals; clone deleted, proxy stopped",
+  "iterations": [
+    "Room cannot use try-with-resources; explicit finally close fixed",
+    "503 Retry-After0 can trigger OkHttp follow-up; consumed dispatch ticket denies second send, test asserts one server request",
+    "First boot recreated empty userdata; rejected preflight, restored full disks after init, confirmed original2Channel namespace",
+    "PowerShell automatically parses JSON timestamps; compared UTC ticks instead of string-vs-DateTime, no source timestamp modified"
+  ],
+  "next": "Ask Minh/SP022/024 for operation capability/expiry provenance and scoped bootstrap contract. Do not run legacy SP041 collect harness. No automatic capability write/OAuth/provider metadata read. Existing8GET table excludes bootstrap and cannot be approved as a complete acceptance run."
+}
