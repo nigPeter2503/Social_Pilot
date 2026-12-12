@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "all14RootsAllColumnsExact": true,
+  "roots": [
+    {
+      "table": "drafts",
+      "rows": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "channels",
+      "rows": 2,
+      "beforeSha256": "56973a6919ba0a9803cdd4d60f8fffdf22481429e6d7f1a8cdb7c95c384325aa",
+      "afterSha256": "56973a6919ba0a9803cdd4d60f8fffdf22481429e6d7f1a8cdb7c95c384325aa",
+      "exact": true
+    },
+    {
+      "table": "channel_secret_cleanup",
+      "rows": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "briefs",
+      "rows": 1,
+      "beforeSha256": "4ff525a932f9d5e9b3ec5c1e181878ada04ea36086e5ab5d25e98c7c101c06c5",
+      "afterSha256": "4ff525a932f9d5e9b3ec5c1e181878ada04ea36086e5ab5d25e98c7c101c06c5",
+      "exact": true
+    },
+    {
+      "table": "brief_sources",
+      "rows": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "brief_targets",
+      "rows": 2,
+      "beforeSha256": "12c909bb4f40e2cdc64558a1b094bf5ff33ed77e61d07950b5c4991b4fa34385",
+      "afterSha256": "12c909bb4f40e2cdc64558a1b094bf5ff33ed77e61d07950b5c4991b4fa34385",
+      "exact": true
+    },
+    {
+      "table": "content_versions",
+      "rows": 4,
+      "beforeSha256": "1a444f9d1c0ac079ae46715187f79cbcaf120ddab526c1d6a785819ca0b56726",
+      "afterSha256": "1a444f9d1c0ac079ae46715187f79cbcaf120ddab526c1d6a785819ca0b56726",
+      "exact": true
+    },
+    {
+      "table": "version_approvals",
+      "rows": 2,
+      "beforeSha256": "fb88aef4716c8fe6945571538461fb4d6497e40d8b9b1516fad70d435bcba884",
+      "afterSha256": "fb88aef4716c8fe6945571538461fb4d6497e40d8b9b1516fad70d435bcba884",
+      "exact": true
+    },
+    {
+      "table": "published_posts",
+      "rows": 3,
+      "beforeSha256": "5d7a63889de37ebbbae1729ae902c48c6271288d703a29da4f405f823b2c0823",
+      "afterSha256": "5d7a63889de37ebbbae1729ae902c48c6271288d703a29da4f405f823b2c0823",
+      "exact": true
+    },
+    {
+      "table": "comments",
+      "rows": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "comment_queries",
+      "rows": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "comment_membership",
+      "rows": 0,
+      "beforeSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "exact": true
+    },
+    {
+      "table": "publish_jobs",
+      "rows": 1,
+      "beforeSha256": "0c94ab72634998c4363c5b1db4ed18e9eabba162ea2ad640b7848893c2859928",
+      "afterSha256": "0c94ab72634998c4363c5b1db4ed18e9eabba162ea2ad640b7848893c2859928",
+      "exact": true
+    },
+    {
+      "table": "publish_request_keys",
+      "rows": 1,
+      "beforeSha256": "301d03e8bf68154aaba37ae83a29f959a8ed03e2bc0d04e7bd6635e3e8ce7ba4",
+      "afterSha256": "301d03e8bf68154aaba37ae83a29f959a8ed03e2bc0d04e7bd6635e3e8ce7ba4",
+      "exact": true
+    }
+  ],
+  "oldHistory6Snapshots6AttemptsExact": true,
+  "metricHistorySha256": "748d9257a7bdefd31263c1f182e008780bd54559c42e5f07af379c3ee843a556",
+  "newSnapshots": 0,
+  "newAttempts": 0,
+  "currentGrantExact": true,
+  "oldVsFailureUnchanged": true,
+  "vs2UsedAndFailedPersisted": true,
+  "sixCollectionSlotsUnused": true,
+  "restart": {
+    "offline": true,
+    "scope": "FORCE_STOP_AND_DISTINCT_INSTRUMENTATION_PROCESS_NOT_EMULATOR_REBOOT",
+    "firstPid": 5919,
+    "secondPid": 6022,
+    "rootLocalId": "60566544-6472-4283-a303-1b5b13f885fa",
+    "rootFound": true,
+    "historyExact": true,
+    "zeroWire": true
+  },
+  "rawDatabaseCommitted": false
+}

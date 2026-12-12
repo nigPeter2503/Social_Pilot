@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "graphTlsReserved": 1,
+  "upstreamConnected": 1,
+  "failed": 0,
+  "filtered": true,
+  "hostVisibility": "CONNECT_AUTHORITY_AND_TLS_SNI_ONLY",
+  "exactPathQueryBoundBy": "METRIC_WIRE_BUDGET_AND_APPROVAL_PHASE_READY_HANDSHAKE",
+  "wholeAppZeroIoClaim": false
+}

@@ -1,0 +1,145 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-12",
+  "status": "PRESERVE_EXISTING_CONSERVATIVE_PRODUCTION_POLICY_NO_METRIC_OR_ACCEPTANCE_CHANGE",
+  "newMetaGet": 0,
+  "budget": {
+    "approved": 23,
+    "used": 17,
+    "frozenOtherTarget": 6
+  },
+  "rawRealInput": "COMPLETE_TWO_TIMES_REACTIONS0_COMMENTS0_SHARES1",
+  "temporal": [
+    {
+      "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+      "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+      "minimumObservedAt": 1797065237682,
+      "maximumObservedAt": 1797065255492,
+      "samples": [
+        {
+          "metric": "COMMENT_COUNT",
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "observedAt": 1797065246315,
+          "observedAtBasis": "COLLECTION",
+          "providerPeriodStart": null,
+          "providerPeriodEnd": null,
+          "value": 0
+        },
+        {
+          "metric": "REACTION_COUNT",
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "observedAt": 1797065237682,
+          "observedAtBasis": "COLLECTION",
+          "providerPeriodStart": null,
+          "providerPeriodEnd": null,
+          "value": 0
+        },
+        {
+          "metric": "SHARE_COUNT",
+          "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "observedAt": 1797065255492,
+          "observedAtBasis": "COLLECTION",
+          "providerPeriodStart": null,
+          "providerPeriodEnd": null,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+      "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+      "minimumObservedAt": 1797065324732,
+      "maximumObservedAt": 1797065342709,
+      "samples": [
+        {
+          "metric": "COMMENT_COUNT",
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "observedAt": 1797065333453,
+          "observedAtBasis": "COLLECTION",
+          "providerPeriodStart": null,
+          "providerPeriodEnd": null,
+          "value": 0
+        },
+        {
+          "metric": "REACTION_COUNT",
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "observedAt": 1797065324732,
+          "observedAtBasis": "COLLECTION",
+          "providerPeriodStart": null,
+          "providerPeriodEnd": null,
+          "value": 0
+        },
+        {
+          "metric": "SHARE_COUNT",
+          "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "observedAt": 1797065342709,
+          "observedAtBasis": "COLLECTION",
+          "providerPeriodStart": null,
+          "providerPeriodEnd": null,
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "alignment": {
+    "providerMeasuredCommonInstant": false,
+    "independentEvidenceAvailable": false,
+    "receiptBasis": "COLLECTION",
+    "matchingCollectionIdNotEvidence": true,
+    "commonTimestampRewriteProhibited": true,
+    "reviewedStringAloneInsufficient": true,
+    "currentResult": "E_NULL_INCOMPATIBLE_PERIOD"
+  },
+  "denominator": {
+    "currentMetric": "IMPRESSION_COUNT",
+    "providerMetric": "post_impressions",
+    "status": "DEPRECATED_PROVIDER_DOCUMENTATION_NOT_LIVE_ERROR_CAPTURE",
+    "deprecationDate": "2025-11-15",
+    "applies": "All API versions per current dedicated deprecation page; generic Insights reference also marks above v25",
+    "providerAlternative": "post_media_view",
+    "equivalenceToImpressions": "NOT_ESTABLISHED_DO_NOT_ALIAS",
+    "currentResult": "ER_NULL_INCOMPATIBLE_DEFINITION",
+    "currentRegistry": "UNVERIFIED_IMPRESSION_DESCRIPTOR_REMAINS_UNCHANGED",
+    "requestDeprecatedMetric": false
+  },
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/pages-api/platforminsights/page/deprecated-metrics",
+      "checkedDate": "2026-12-12",
+      "supports": "Post impressions deprecation and provider alternative listing"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/insights",
+      "checkedDate": "2026-12-12",
+      "supports": "Distinct lifetime media-view semantics and impression deprecation label"
+    }
+  ],
+  "technicalInputsResolvedWithoutOthers": [
+    "Raw share provider count and two real collections",
+    "Real-capture migration7to8/default factory/repository DTO durable replay on API23 and36",
+    "Consumer boundary filter/freshness/cancel/revision/close QA",
+    "Current denominator availability research and no-alias decision",
+    "Pinned source audit of actual SP047 consumer state"
+  ],
+  "stillNotFacts": [
+    "Numeric production engagement/rate for incompatible capture",
+    "Human review approval",
+    "Integrated SP047 UI with API_THAT T1/T2 measurements and final human approvals",
+    "Final opt-in0.2.0 contract decision and live runtime/budget acceptance"
+  ],
+  "nextDecisionIfNumericEerMandatory": "Product/contract owner and consumer must agree a separately named formula with explicit observation-window and supported denominator semantics, or obtain independent supported compatible data; not a simple value this agent can manufacture",
+  "newGetProposal": "SIX_NEW_GET_PROPOSED_NOT_APPROVED;policy/runtime still locked",
+  "minhBlockingCurrentRawOrRoomQa": false,
+  "appModeVisibilityNotAssessedAndNotNeededForOfflineReplay": true,
+  "consumerFollowup": {
+    "report": "docs/sp-046-thien-followup-2026-12-12.md",
+    "consumerAckSource": "9dda78f/7949b6b on4ba39fe",
+    "inspectedConsumerHead": "a8de6b59453f05882e18fb06730aef7caf6c75b4",
+    "contract01Compatibility": "STATIC_AUDIT_PASS_NO_SHARED_DELTA",
+    "semanticsAck": "THIEN_ACK_ONLY",
+    "dto02": "DRAFT_TEST_ONLY_PENDING_FINAL_DECISION",
+    "productionEnabled": false,
+    "newGetUsed": 0,
+    "device": "NOT_RERUN_THIS_TURN"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "approvedNewGet": 1,
+  "budgetReset": false,
+  "approval": "USER_CHAT_EXPLICIT_RESOLVE_L1_ONE",
+  "approvalId": "SP046_RESOLVE_L1_20261211_ONE",
+  "oldSlotsFrozen": 6,
+  "quote": "Duyệt tối đa 1 GET RESOLVE_L1 đúng URL đã đề xuất. Chạy trên clone sau preflight/proxy, không retry/redirect; dừng nếu thiếu/null, mismatch hoặc lỗi quyền. Xong báo kết quả và lập URL/budget tiếp theo nếu cần.",
+  "cumulativeCeiling": 12,
+  "pinnedGrant": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "connectionRevision": 1,
+    "apiVersion": "v27.0",
+    "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "target": {
+    "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql&id=61595979737773",
+    "pfbid": "pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql",
+    "publicPageId": "61595979737773",
+    "selection": "USER_REPORTED_LATEST_POST",
+    "uiShares": "USER_REPORTED_GT_ZERO",
+    "linkedPageConfirmedByUser": true,
+    "providerIdentityMappingVerified": false,
+    "uiObservationTimestamp": null,
+    "uiIsNotMeasurement": true
+  },
+  "phases": [
+    {
+      "id": "RESOLVE_L1",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1",
+      "maxGet": 1,
+      "kind": "READ_ONLY_PUBLISHED_POST_ID_OWNER_PERMALINK_SHARE_PRESCREEN",
+      "createsRoot": false,
+      "createsGrant": false,
+      "createsMeasurement": false,
+      "maxRows": 1
+    }
+  ],
+  "priorUsedGet": 5
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "qaEmulatorsStopped": true,
+  "denyProxyStopped": true,
+  "liveCloneBooted": false,
+  "liveCloneAppDatabaseOrApkWritten": false,
+  "originalAvdBooted": false,
+  "liveAndOriginalImageLengthMtimeUnchanged": true,
+  "fullImageHashClaim": false,
+  "newMetaGet": 0,
+  "cumulativeGetUsed": 17,
+  "cumulativeApproved": 23,
+  "sixOtherTargetSlotsFrozen": true
+}

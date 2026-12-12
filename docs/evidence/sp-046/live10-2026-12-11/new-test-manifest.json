@@ -1,0 +1,16 @@
+{
+  "testApkSha256": "a56dab8a7c9d8f1ae054674ae77ed0b9c8485cf6613df0937ad805023a4f8ec4",
+  "lintWarnings": 74,
+  "lintErrors": 0,
+  "v7JvmSuites": 55,
+  "v7JvmTests": 780,
+  "databaseVersion": 7,
+  "baseSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "productionApp": "UNCHANGED",
+  "testDeltaOnly": [
+    "Sp046FacebookLiveTest.java",
+    "Sp046FacebookPlan.java",
+    "Sp046FacebookPlanTest.java"
+  ]
+}

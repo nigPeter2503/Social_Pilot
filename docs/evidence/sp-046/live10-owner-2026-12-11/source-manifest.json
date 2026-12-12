@@ -1,0 +1,89 @@
+{
+  "sourceCommit": "ec7713e616731ef384985db557351bd813c869bb",
+  "productionSourceUnchangedFrom": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "liveProductionAppSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "baselineHarnessSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "liveProductionDatabaseVersion": 7,
+  "branchProjectionDatabaseVersion": 8,
+  "harnessOverlay": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/Sp046FacebookLiveTest.java",
+      "gitBlob": "74b9429b03e375f5f21257396f3c1523e3b09c8f",
+      "sha256": "a479856ac01e0f25a0ae6123860d5738d7b6945d54a5182025c6a3ba74d6fe96",
+      "exportedV7Sha256": "a479856ac01e0f25a0ae6123860d5738d7b6945d54a5182025c6a3ba74d6fe96"
+    },
+    {
+      "path": "android/app/src/metricTest/java/com/socialpilot/app/core/Sp046FacebookPlan.java",
+      "gitBlob": "82e2f45b54748884abbef0da9e02376cd10df04b",
+      "sha256": "953dcbf60469e515ca8a53a4db4bbe953dc67e8515b2632a87e92faea4a1d6ac",
+      "exportedV7Sha256": "953dcbf60469e515ca8a53a4db4bbe953dc67e8515b2632a87e92faea4a1d6ac"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/core/Sp046FacebookPlanTest.java",
+      "gitBlob": "8ba29893d4851acc58d12777c1909284d9648215",
+      "sha256": "aba9bfceedeaba00f7891ee3d7b6518a53fa3102a697c75062a15d31300dea8c",
+      "exportedV7Sha256": "aba9bfceedeaba00f7891ee3d7b6518a53fa3102a697c75062a15d31300dea8c"
+    }
+  ],
+  "liveBaseline": [
+    {
+      "package": "com.socialpilot.app.manualqa",
+      "sha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7"
+    },
+    {
+      "package": "com.socialpilot.app.manualqa.test",
+      "sha256": "eb56d50ef671e13a80120416b24d4928b497ce617940f7ced1bb8cac9a65149f"
+    }
+  ],
+  "installedBeforeProbe": [
+    {
+      "sha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+      "package": "com.socialpilot.app.manualqa"
+    },
+    {
+      "sha256": "c34e53fa8cb7aa203efe2a641e6374d2af387d89df927e891e25fe8aa41952fb",
+      "package": "com.socialpilot.app.manualqa.test"
+    }
+  ],
+  "testOnlyApk": {
+    "approvedMaxGet": 10,
+    "ownerImportAuthorized": true,
+    "priorUsedGet": 0,
+    "productionAppSha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+    "testApkSha256": "c34e53fa8cb7aa203efe2a641e6374d2af387d89df927e891e25fe8aa41952fb",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "v7Base": "140a2ad134243b7db0d3c9641ff71fbaf7debec2"
+  },
+  "restored": [
+    {
+      "package": "com.socialpilot.app.manualqa",
+      "sha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7"
+    },
+    {
+      "package": "com.socialpilot.app.manualqa.test",
+      "sha256": "eb56d50ef671e13a80120416b24d4928b497ce617940f7ced1bb8cac9a65149f"
+    }
+  ],
+  "gate": {
+    "sha256": "5e5f566e9922d8a971ef71a542a47ca74f98133781dd4d48319cc2902faadf78",
+    "sniHelperSha256": "c2a80d5d781df0538c1cffa314ceb21bdecd507803cbd8bdaac04204e97ed6ae",
+    "loopbackRegressionCases": 6,
+    "liveListenerStarted": true,
+    "liveGraphGateArmed": false,
+    "liveGraphLedgerEntries": 0,
+    "liveProxyOpenProbe": "FAILED_NO_HOST_CONNECT"
+  },
+  "cleanup": {
+    "usedMetaGet": 0,
+    "gateClosed": true,
+    "productionAppUnchanged": true,
+    "privateBackupsOutsideRepository": true,
+    "ownerImported": false,
+    "originalLastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "originalLengthAndMtimeUnchanged": true,
+    "originalHashRecomputed": false,
+    "baselineTestRestored": true,
+    "cloneStopped": true,
+    "originalFileLength": 9702211584
+  }
+}

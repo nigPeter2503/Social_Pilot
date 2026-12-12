@@ -1,0 +1,22 @@
+{
+  "androidSourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "publicationParent": "a167f7ae1c385d06a753d30efd2278636bb2f9c2",
+  "files": [
+    {
+      "path": "scripts/sp046-offline-readiness.cjs",
+      "sha256": "e412ff957ba2cbe173cdd17572ae23d9aba48b9c5d87354e1db1d5dc5b3630f5"
+    },
+    {
+      "path": "scripts/sp046-offline-readiness.test.cjs",
+      "sha256": "aaa560482c25fb4c5f6a07f74102a74261c8a09708470af83fb37eb4a06ed971"
+    },
+    {
+      "path": "docs/contracts/sp046-meta-get-proposal.json",
+      "sha256": "bb54f8f6225a2836f47d3b67527d6533283cb12af4691aac8bdc565fb08ce374"
+    }
+  ],
+  "androidSourceChanged": false,
+  "avdBooted": false,
+  "appOrDbOpened": false,
+  "metaGet": 0
+}

@@ -1,0 +1,134 @@
+{
+  "urls": {
+    "owner": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D",
+    "reaction": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+    "comment": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+    "share": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares"
+  },
+  "approvedMaxGet": 10,
+  "ticket": "SP-046",
+  "approval": "USER_CHAT_EXPLICIT_TEN_GET_FOUR_URLS",
+  "phases": [
+    {
+      "id": "O1",
+      "kind": "OWNER",
+      "urlKey": "owner",
+      "maxGet": 1,
+      "requires": [],
+      "createsMeasurement": false
+    },
+    {
+      "id": "VR",
+      "kind": "VERIFY",
+      "urlKey": "reaction",
+      "maxGet": 1,
+      "requires": [
+        "O1"
+      ],
+      "createsMeasurement": false
+    },
+    {
+      "id": "VC",
+      "kind": "VERIFY",
+      "urlKey": "comment",
+      "maxGet": 1,
+      "requires": [
+        "O1",
+        "VR"
+      ],
+      "createsMeasurement": false
+    },
+    {
+      "id": "VS",
+      "kind": "VERIFY",
+      "urlKey": "share",
+      "maxGet": 1,
+      "requires": [
+        "O1",
+        "VR",
+        "VC"
+      ],
+      "createsMeasurement": false
+    },
+    {
+      "id": "T1R",
+      "kind": "COLLECT_T1",
+      "urlKey": "reaction",
+      "maxGet": 1,
+      "requires": [
+        "O1",
+        "VR",
+        "VC",
+        "VS"
+      ],
+      "createsMeasurement": true
+    },
+    {
+      "id": "T1C",
+      "kind": "COLLECT_T1",
+      "urlKey": "comment",
+      "maxGet": 1,
+      "requires": [
+        "T1R"
+      ],
+      "createsMeasurement": true
+    },
+    {
+      "id": "T1S",
+      "kind": "COLLECT_T1",
+      "urlKey": "share",
+      "maxGet": 1,
+      "requires": [
+        "T1C"
+      ],
+      "createsMeasurement": true
+    },
+    {
+      "id": "T2R",
+      "kind": "COLLECT_T2",
+      "urlKey": "reaction",
+      "maxGet": 1,
+      "requires": [
+        "T1S"
+      ],
+      "baselinePhase": "T1R",
+      "minElapsedMillis": 60000,
+      "createsMeasurement": true
+    },
+    {
+      "id": "T2C",
+      "kind": "COLLECT_T2",
+      "urlKey": "comment",
+      "maxGet": 1,
+      "requires": [
+        "T2R"
+      ],
+      "baselinePhase": "T1C",
+      "minElapsedMillis": 60000,
+      "createsMeasurement": true
+    },
+    {
+      "id": "T2S",
+      "kind": "COLLECT_T2",
+      "urlKey": "share",
+      "maxGet": 1,
+      "requires": [
+        "T2C"
+      ],
+      "baselinePhase": "T1S",
+      "minElapsedMillis": 60000,
+      "createsMeasurement": true
+    }
+  ],
+  "quote": "Duyệt tối đa 10 Meta GET đúng 4 URL và các phase trên. Chạy trên clone sau preflight/proxy, không retry/redirect, dừng nếu mismatch hoặc lỗi quyền.",
+  "sourceHead": "9bcfc7b7c025f635cf6c40bf936a6333ae596671",
+  "usedGet": 4,
+  "ownerImportAuthorized": true,
+  "ownerImportQuote": "Giữ bài đã duyệt, cho phép owner-read rồi nhập root local trên clone và tiếp tục đúng ngân sách 10 GET đã duyệt. Không retry/redirect, dừng nếu mismatch hoặc lỗi quyền.",
+  "originalBudgetSourceHead": "9bcfc7b7c025f635cf6c40bf936a6333ae596671",
+  "continuationSourceCommit": "ec7713e616731ef384985db557351bd813c869bb",
+  "resumeQuote": "Fix proxy theo đúng thứ tự listener→boot, probe đạt rồi tiếp tục owner-read/import và đúng 10 GET đã duyệt. Không retry/redirect, dừng nếu mismatch hoặc lỗi quyền; xong báo SP-046 còn thiếu gì.",
+  "priorUsedGet": 0,
+  "budgetReset": false,
+  "automaticResume": false
+}

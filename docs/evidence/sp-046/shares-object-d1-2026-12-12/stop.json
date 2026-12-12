@@ -1,0 +1,9 @@
+{
+  "gateClosed": true,
+  "cumulativeUsed": 8,
+  "automaticResume": false,
+  "oldFrozenSlots": 14,
+  "status": "STOPPED_PROVIDER_MISSING_NULL_OR_ERROR_NO_RETRY",
+  "usedNewGet": 1,
+  "phase": "SHARES_OBJECT_D1"
+}

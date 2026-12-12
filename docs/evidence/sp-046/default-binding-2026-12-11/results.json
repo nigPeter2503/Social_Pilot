@@ -1,0 +1,69 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "7e49f1cdbac236970c045b42117cc912c29b54f8",
+  "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "databaseVersion": 8,
+  "defaultAppContainer": "READY_SHARED_PRODUCTION_RUNTIME_PORTS",
+  "registry": "LAZY_CANONICAL_FB_PAGE_IG_PROFESSIONAL_SCOPED_DISCOVERY_IO_ONLY",
+  "alignment": "UNVERIFIED_NULL_NO_INFERRED_PROOF",
+  "derivedDefinitions": "NOT_GUESSED_DEFAULT_PROVIDER_REJECTS_UNKNOWN_REFRESH",
+  "consumerContractRevision": "0.1.0_UNCHANGED",
+  "metaGet": 0,
+  "realNetworkCollection": "NOT_RUN",
+  "tests": {
+    "jvm": {
+      "tests": 788,
+      "suites": 55,
+      "failures": 0,
+      "errors": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 74
+    },
+    "api23": {
+      "suite": 84,
+      "restartPhases": 6,
+      "status": "PASS"
+    },
+    "api36": {
+      "suite": 84,
+      "restartPhases": 6,
+      "status": "PASS"
+    }
+  },
+  "newBindingCases": 9,
+  "observerLifecycleJvmCases": 3,
+  "filteredEvidenceReplay": "FOUR_EXISTING_FOLLOWER_CAPTURES_SCHEMA7_TO8_DEFAULT_PROVIDER_FACTORY_REPOSITORY_DTO_REOPEN_NO_COLLECTION",
+  "originalAndLiveClone": "NOT_BOOTED_OR_WRITTEN",
+  "scope": "SYNTHETIC_OFFLINE_AND_EXISTING_FILTERED_EVIDENCE_REPLAY_ONLY",
+  "unrun": [
+    "Independent live provider alignment/period proof",
+    "Live permission/data failure and multi-day schedule",
+    "SP047 dashboard UI end-to-end"
+  ],
+  "remaining": [
+    "Consumer ACK on default registry, null alignment policy and typed DTO lifecycle",
+    "Two human approvals and exact final-head CI before normal merge/acceptance"
+  ],
+  "ticketComplete": false,
+  "logs": [
+    "build-sealed.txt",
+    "api23-suite.txt",
+    "api23-restart-queue.txt",
+    "api23-restart-resume.txt",
+    "api23-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-queue.txt",
+    "api23-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
+    "api23-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
+    "api23-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt",
+    "api36-suite.txt",
+    "api36-restart-queue.txt",
+    "api36-restart-resume.txt",
+    "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-queue.txt",
+    "api36-offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume.txt",
+    "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-queue.txt",
+    "api36-pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume.txt"
+  ]
+}

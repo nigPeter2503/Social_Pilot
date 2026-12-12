@@ -1,0 +1,11 @@
+{
+  "activeNetwork": "Active default network: 100",
+  "bootProxyIgnored": false,
+  "proxy": "10.0.2.2:18888",
+  "policyRoute": "default via 10.0.2.2 dev wlan0",
+  "avd": "SP045_Live",
+  "boot": "READY",
+  "priorUsedGet": 7,
+  "newUsedGet": 0,
+  "graphArm": "{}"
+}

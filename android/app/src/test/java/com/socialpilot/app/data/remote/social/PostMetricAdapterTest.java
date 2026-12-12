@@ -358,6 +358,35 @@ public class PostMetricAdapterTest {
             assertEquals(Failure.INVALID_RESPONSE, response(r, 200, raw.toString()).failure);
         }
     }
+    @Test public void facebookShareAbsentNullOrMissingCountRemainsProviderOmitted() throws Exception {
+        PostRequest r = request(FB_SHARES); bind(r);
+        for (String tail : new String[] {"", ",\"shares\":null", ",\"shares\":{}", ",\"shares\":{\"count\":null}"}) {
+            PostResult result = response(r, 200, "{\"id\":\"" + r.postId + "\"" + tail + "}");
+            assertEquals(Status.PARTIAL, result.status); assertNull(result.failure); assertNull(result.error);
+            missing(result, Metric.SHARE_COUNT, MissingReason.PROVIDER_OMITTED);
+            assertEquals("/v27.0/" + r.postId + "?fields=id%2Cshares", server.takeRequest().getPath());
+        }
+    }
+
+    @Test public void facebookShareExplicitZeroIsAValidMeasurementButStringZeroIsNot() throws Exception {
+        PostRequest r = request(FB_SHARES); bind(r);
+        PostResult zero = response(r, 200, "{\"id\":\"" + r.postId + "\",\"shares\":{\"count\":0}}");
+        assertEquals(Status.SUCCESS, zero.status); assertEquals(Long.valueOf(0), sample(zero, Metric.SHARE_COUNT).value);
+        PostResult string = response(r, 200, "{\"id\":\"" + r.postId + "\",\"shares\":{\"count\":\"0\"}}");
+        assertEquals(Failure.INVALID_RESPONSE, string.failure);
+        missing(string, Metric.SHARE_COUNT, MissingReason.UNVERIFIED);
+    }
+
+    @Test public void facebookSharePermissionFailureIsDistinctFromOmittedMetric() throws Exception {
+        PostRequest r = request(FB_SHARES);
+        PostMetricAdapter.PermissionEvidence evidence = new PostMetricAdapter.PermissionEvidence(r, 200, "MO_PHONG-permission-proof");
+        connection.set(binding(r, r, grants(r), evidence, SocialOperation.READ_POST_METRICS, CapabilityAvailability.AVAILABLE));
+        PostResult result = response(r, 403, "{\"error\":{\"code\":200}}");
+        assertEquals(Status.FAILURE, result.status); assertEquals(SocialError.Code.PERMISSION_REQUIRED, result.error.code);
+        missing(result, Metric.SHARE_COUNT, MissingReason.PERMISSION_REQUIRED);
+        assertEquals(1, server.getRequestCount());
+    }
+
     @Test public void emptyRowsAndMissingSummaryDoNotInferZero() throws Exception {
         for (PostRequest.Query q : new PostRequest.Query[] {FB_REACTIONS, MEMBER_REACTION, ORGANIZATION_ORGANIC}) {
             PostRequest r = request(q); bind(r); PostResult result = response(r, 200,

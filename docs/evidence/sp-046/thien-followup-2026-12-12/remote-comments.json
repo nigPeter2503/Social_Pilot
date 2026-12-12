@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-12T12:20:13.423Z",
+  "pr": {
+    "head": "4ba39fe618495bf74923dffafd36a7ca3b880d23",
+    "branch": "feat/sp-046-production-projection",
+    "base": "6939a62afb22adf01c04f87620819b6afd7c9537",
+    "state": "open",
+    "draft": true,
+    "body": "Refs #48 · F7.B1/B2/B3, F7.N1 · Tô Lãng Nghị (TV4).\n\n## Thay đổi và kết quả\n\nProduction458ac44: Room8/migration7→8, default Provider/registry/store/planner, durable replay và formula binding/DTO0.1.0. Hai P2 cũ có guards/regression, còn human re-review.\n\nLive harness76b6ce7 trước lượt này:9/9phasePASS, rawT1/T2 reactions0/comments0/shares1, tổng **17/23GET**,6slots target khác khóa. CompletionQA source7decccb: realcapture→privateRoom7→8/defaultfactory/repository/DTO,5queryUUID bền qua restart; API23/36 mỗiAPI3phase+15regressionPASS. Production/UI integration và source provenance tách riêng.\n\nLượt này **0GET**, thêm **test-only proposal** cho observedE=R+C_toplevel+S trong clientobservationwindow≤30s và **rate=100*observedE/currentPagefollowers**. DefinitionID/label riêng; không thay legacyalignedE/impressionER, không sửarawtimestamps hoặc claimprovideratomicity. Rate cóthể>100%, không followergrowth/weeklynewengagement. Realcapture candidateE1→1/net0; realrate vẫnnull vìchưa followercùngwindow. FixtureMO_PHONG(2+3+5)/20=50% giữnhãn.\n\n## Kiểm chứng và ngân sách đề xuất\n\n- Assemble/JVM **850/64suite**, lint0error/71warning, AndroidTestcompile và **44Node PASS**;10JVM+5Nodecases mới: missing/zero/overflow/scope/grant/definition/source/window/aggregate-only/parser và budget/policy/runtime locks.\n- Production main/backend/schema/defaultregistry/DTO0.1.0 không sửa. Khôngcài/bootclone hoặc rerun device; priorAPI23/36/source7decc vàfull88+6/source458 giữ lịch sử.\n- **6GET mới/2URL/6phase đang proposed, approved0/used0**: BUNDLE_VERIFY,FOLLOWER_VERIFY,T1_BUNDLE,T1_FOLLOWER,T2_BUNDLE,T2_FOLLOWER, mỗiURL3GET. Không dùng6slots cũ. Nếuduyệt ceiling29/maxused23. Fieldexpansion gồm nestedwork, không đồngnghĩa6Meta billingunits; exactshape chưa liveverified.\n- Budget không tựapprovepolicy hoặcruntime: **harnessready=false**. Cần versionedcontractdecision rồi optincollector/Roomreadback/build-pin-review và matchingpreflight/listener→boot/probes trướcarm. Dừngmissing/null/0follower/mismatch/quyền/proxycounter, noretry/redirect/paging; khôngInsights/impression/views/OAuthdebug/ownerimport.\n- JSON/link/secret/artifact/source/diff self-review PASS trước publication.\n\n[Numeric options/exact URLs/budget](https://github.com/nigPeter2503/Social_Pilot/blob/4ba39fe618495bf74923dffafd36a7ca3b880d23/docs/sp-046-numeric-options-2026-12-12.md) · [Prototype replay/tests](https://github.com/nigPeter2503/Social_Pilot/blob/4ba39fe618495bf74923dffafd36a7ca3b880d23/docs/evidence/sp-046/numeric-proposal-2026-12-12/results.json) · [6GET contract](https://github.com/nigPeter2503/Social_Pilot/blob/4ba39fe618495bf74923dffafd36a7ca3b880d23/docs/contracts/sp046-observed-follower-six-get-proposal.json) · [Production QA](https://github.com/nigPeter2503/Social_Pilot/blob/4ba39fe618495bf74923dffafd36a7ca3b880d23/docs/sp-046-completion-2026-12-12.md).\n\n## Cần quyết định và gate còn lại\n\nĐạt/Thiện cùngownercontract cần chốt có nhận hai metric mới, window30s/followerdenominator vàlabel/DTO/version/weekly-group semantics; không coi chúng là exactlegacyE/ER. Saudecision Nghị triểnkhai optinharness/productionbinding đúngpolicy rồi mới thựcthi nếuuser duyệt6GET. Savedgrant không córead_insights; routefollowers không đòi thêmquyền này. KhôngcầnMinh reconnect/cấptokenmới.\n\nPR85head5ecafec cònfixture; personalconsumerACK chưa có. PR127 vẫnDraft/chưaDone; cần humanre-review haiP2/2approvals đúnghead `4ba39fe618495bf74923dffafd36a7ca3b880d23` vàCI theo CONTRIBUTING. User đãủyquyền targetedcomment nhờpolicydecision saupublication; khôngrequestreview/merge/Issueclose/SP047/048 changes hoặcGraphGET tựđộng.\r\n",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127"
+  },
+  "thienLatest": [
+    {
+      "kind": "issue-comment",
+      "id": 7650609739,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650609739",
+      "created": "2026-12-12T11:18:17Z",
+      "updated": "2026-12-12T11:18:17Z",
+      "body": "Tôi đã làm tiếp consumer thay vì chờ merge mới bắt đầu: PR #147, source UI 9dda78f, head 7949b6b dựa trên #127 4ba39fe. Có XML/ViewModel đọc binding production, card/growth/gap/post/group/GoalView, giữ 0/null và provenance. Build/850 unit/lint đạt; 15 ca UI/default binding đạt, cache 0 qua force-stop khi Wi-Fi/data tắt đạt hai pha 1/1, không thêm collection attempt. Không gọi Meta/refresh và không bật metric proposal. Đây là ACK phần read/cache binding sau khi kiểm consumer; chưa thay human approval #127 hoặc nghiệm thu live T1/T2. Nhờ Nghị đối chiếu contract, Đạt kiểm lifecycle/cache."
+    },
+    {
+      "kind": "issue-comment",
+      "id": 7650007611,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650007611",
+      "created": "2026-12-12T10:33:05Z",
+      "updated": "2026-12-12T10:33:05Z",
+      "body": "Tôi đã đọc phương án tại 4ba39fe. Về consumer SP-047, tôi đồng ý tách hai definition đề xuất `proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0` và `proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0` khỏi legacy E/ER.\n\nUI sẽ ghi “Tổng tương tác quan sát” và “Tỷ lệ tương tác quan sát / follower Page hiện tại”; giữ giá trị >100%, không clamp, không đổi thành tỷ lệ impression hay tăng trưởng tuần. Mẫu số phải là followers_count Page hiện tại trong cùng envelope tối đa 30 giây. Giữ window, observedAtBasis=COLLECTION, source/provenance và các timestamps đầu vào; không diễn giải envelope thành snapshot đồng thời của Meta.\n\nTôi đề xuất hợp đồng consumer opt-in 0.2.0: metric mang definition ID/version riêng, trạng thái AVAILABLE/PARTIAL/unavailable và null reason từ repository. Follower=0 trả null/ZERO_DENOMINATOR; thiếu thành phần trả null/MISSING_COMPONENT, không hiển thị 0%. Không thay contract 0.1.0 mặc định. DTO cần được Nghị và Đạt chốt trước khi tôi nối UI; đây là đề xuất version, chưa phải DTO đã bàn giao.\n\nSo sánh chỉ nhận hai observation windows có thứ tự, cùng scope/source/definition. UI không cộng lifetime totals thành tương tác tuần, không tự tính group/cross-channel hoặc tính lại công thức. Các policy so sánh đó cần hợp đồng riêng.\n\nĐây là ACK semantics phía consumer cho hai definition đề xuất, không phải approval PR/schema, không bật production và không cấp thêm ngân sách GET. Tôi chưa thực hiện request Meta nào trong lượt này."
+    }
+  ],
+  "reviews": [
+    {
+      "user": "dat532006",
+      "state": "COMMENTED",
+      "commit": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+      "at": "2026-12-08T08:55:38Z"
+    }
+  ]
+}
