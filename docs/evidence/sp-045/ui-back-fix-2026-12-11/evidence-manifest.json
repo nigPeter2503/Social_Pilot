@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "73901b48a1a533fef9cc3531d3aee9454cd46b4b",
+  "files": [
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/api23-language.txt",
+      "sha256": "ee057af5ae9883edb5d06b4427a0422630616b32162f754a5254e814880ba410"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/api23-navigation.txt",
+      "sha256": "77ee61dbee0642b255e562ef856ae72b9064611ed4be2543105487f7980b83b7"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/api36-minimal-ui.txt",
+      "sha256": "5240564ea7806ec25ba7259c8737c3ce0c5b45c3429566d22fd31da1eb18b1c2"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/build-minimal.txt",
+      "sha256": "9eab0abb850b8de87a63894b638b16fbd34e1e54b86211aca86507f7594a1cd2"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/diagnosis-and-iterations.json",
+      "sha256": "546af4955e7cb42ef04403cf6d0564861729ba87d3c2e246509ebcf2de4dc1ad"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/results.json",
+      "sha256": "fc7c212ff6955a60ca4c3c63fc010ad5f323819da524e30891ef210bcf7ac294"
+    },
+    {
+      "path": "docs/evidence/sp-045/ui-back-fix-2026-12-11/source-manifest.json",
+      "sha256": "9a111d63e76220d3f6ed9fe7c1d7fe938d852f0939ee5fd70ed162424c6cbaab"
+    }
+  ]
+}

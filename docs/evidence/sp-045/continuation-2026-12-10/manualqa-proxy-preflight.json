@@ -1,0 +1,32 @@
+{
+  "scope": "SP-045 Android host gate preflight; zero Meta/provider GET",
+  "sourcePackage": "com.socialpilot.app.manualqa",
+  "databaseVersionAtProbe": 7,
+  "proxySetting": "10.0.2.2:18888",
+  "probeUrl": "https://sp045-probe.invalid/",
+  "hostGate": "localhost 18888; rejects every CONNECT with HTTP 403; audit records only method/targetIsProbe/decision",
+  "closed": {
+    "instrumentation": "PASS 1/1",
+    "proxySelector": "HTTP 10.0.2.2:18888",
+    "admittedOperations": 1,
+    "networkAttempts": 0,
+    "sentRequests": 0,
+    "hostPort": "unreachable",
+    "result": "PROXY_PROBE_REJECTED"
+  },
+  "open": {
+    "instrumentation": "PASS 1/1",
+    "proxySelector": "HTTP 10.0.2.2:18888",
+    "admittedOperations": 1,
+    "networkAttempts": 0,
+    "sentRequests": 0,
+    "newHostAuditConnections": 1,
+    "newHostAuditTargetIsProbe": true,
+    "hostDecision": "REJECTED_403",
+    "result": "PROXY_PROBE_REJECTED"
+  },
+  "limitation": "CONNECT rejection proves the app transport reaches this Android/host proxy and fails closed for the non-provider probe. It does not prove a successful Meta request or all-app IO control. Re-run the gate on the actual live clone immediately before any newly approved GET.",
+  "finalTestApkSha256": "C2D07386044664F356F837292622732C078B254095430B34466C07486541DCEF",
+  "finalSourceCommit": "8086308e0bb2525298d5df681ed4fc20c3654d06",
+  "finalRerun": "closed 1/1 PASS, open 1/1 PASS, exactly one new .invalid CONNECT rejected 403, Meta GET 0"
+}

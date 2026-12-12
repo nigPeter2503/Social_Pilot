@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4756740501",
+    "pull_request_review_id": 6134688292,
+    "id": 4756740501,
+    "node_id": "PRRC_kwDOVe8iEM8AAAABG4YZlQ",
+    "diff_hunk": "@@ -190,6 +210,121 @@ private void renderPreview() {\n                 && !draftConflict && !imageMissing\n                 && target != null && !current.versionId.equals(target.approvedVersionId));\n         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);\n+        renderPublish(changed);\n+    }\n+\n+    private PublishJobEntity currentPublishJob() {\n+        if (current == null) return null;\n+        for (PublishJobEntity job : publishJobs) {\n+            if (current.versionId.equals(job.approvedVersionId)) return job;\n+        }\n+        return null;\n+    }\n+\n+    private void renderPublish(boolean changed) {\n+        PublishJobEntity job = currentPublishJob();\n+        boolean canSubmit = loaded && !busy && !enqueueing && !changed && !draftConflict && !imageMissing\n+                && target != null && current != null && current.versionId.equals(target.approvedVersionId)\n+                && \"FACEBOOK\".equals(target.platform) && current.imageReference != null;\n+        boolean canResume = job != null && (\"QUEUED\".equals(job.state) || \"PUBLISHED_URL_PENDING\".equals(job.state));\n+        binding.publishVersion.setEnabled(canSubmit && (job == null || canResume));",
+    "path": "android/app/src/main/java/com/socialpilot/app/ui/EditorPreviewActivity.java",
+    "commit_id": "200e95a2e3f49ba0cb26e763dce375616354f493",
+    "original_commit_id": "200e95a2e3f49ba0cb26e763dce375616354f493",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "[P2] Cho phép thử lại job bị từ chối trước POST sau khi sửa điều kiện. Worker chuyển QUEUED sang REJECTED khi thiếu quyền hoặc hết retry kiểm kết nối trước gửi. Tại đây canResume chỉ nhận QUEUED/PUBLISHED_URL_PENDING nên cùng version bị khóa vĩnh viễn, dù đã bổ sung quyền. Kể cả gọi admit bằng requestId mới, existing(channelId, briefId, versionId) vẫn trả job REJECTED cũ; reconnect còn giữ connectionRevision cũ của job. Nhờ thêm thao tác retry rõ ràng chỉ cho rejection chắc chắn chưa POST, revalidate approval/current/revision/grant trong transaction và cập nhật danh tính phù hợp. Giữ cấm gửi lại với DISPATCHING/UNKNOWN hoặc job đã có postId. Thêm ca thiếu quyền → bổ sung quyền → retry cùng version gửi một lần, và reconnect trước dispatch; các ca UNKNOWN/SUCCESS vẫn 0 POST mới. Finding dựa trên đường code, chưa có probe thiết bị độc lập trong lượt review này.",
+    "created_at": "2026-12-01T15:45:05Z",
+    "updated_at": "2026-12-01T15:45:05Z",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#discussion_r4756740501",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4756740501"
+      },
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#discussion_r4756740501"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4756740501/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": null,
+    "original_line": 230,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 82,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4757256101",
+    "pull_request_review_id": 6135323927,
+    "id": 4757256101,
+    "node_id": "PRRC_kwDOVe8iEM8AAAABG433pQ",
+    "diff_hunk": "@@ -0,0 +1,239 @@\n+package com.socialpilot.app.data.local;\n+\n+import androidx.lifecycle.LiveData;\n+import androidx.room.Dao;\n+import androidx.room.Insert;\n+import androidx.room.Query;\n+import androidx.room.Transaction;\n+import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;\n+import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;\n+import com.socialpilot.app.domain.contract.social.PublishRequest;\n+import com.socialpilot.app.domain.contract.social.PublishResult;\n+import com.socialpilot.app.domain.contract.social.SocialError;\n+import java.util.UUID;\n+import java.util.List;\n+\n+@Dao\n+public abstract class PublishJobDao {\n+    public enum Decision { CREATED, EXISTING, REQUEST_CONFLICT, APPROVAL_REQUIRED, CONNECTION_CHANGED, RETRY_UNAVAILABLE }\n+\n+    public static final class Admission {\n+        public final Decision decision;\n+        public final String jobId;\n+\n+        private Admission(Decision decision, String jobId) {\n+            this.decision = decision;\n+            this.jobId = jobId;\n+        }\n+    }\n+\n+    @Query(\"SELECT * FROM publish_request_keys WHERE requestId = :requestId\")\n+    protected abstract PublishRequestKeyEntity requestKey(String requestId);\n+\n+    @Query(\"SELECT * FROM publish_request_keys WHERE jobId = :jobId\")\n+    protected abstract List<PublishRequestKeyEntity> requestKeysForJob(String jobId);\n+\n+    @Query(\"DELETE FROM publish_jobs WHERE jobId = :jobId\")\n+    protected abstract void deleteJob(String jobId);\n+\n+    @Query(\"SELECT * FROM publish_jobs WHERE jobId = :jobId\")\n+    public abstract PublishJobEntity job(String jobId);\n+\n+    @Query(\"SELECT j.* FROM publish_jobs j JOIN channels c ON c.channelId = j.channelId \"\n+            + \"AND c.connectionRevision = j.connectionRevision WHERE j.briefId = :briefId \"\n+            + \"AND j.channelId = :channelId AND c.status != 'DISCONNECTED'\")\n+    public abstract LiveData<List<PublishJobEntity>> observeJobs(String briefId, String channelId);\n+\n+    @Query(\"SELECT jobId FROM publish_jobs WHERE state IN ('QUEUED', 'DISPATCHING')\")",
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/PublishJobDao.java",
+    "commit_id": "2be847076942a8028d61f61307626c40818740f0",
+    "original_commit_id": "2be847076942a8028d61f61307626c40818740f0",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "[P2] Khôi phục phép đọc link cho job `PUBLISHED_URL_PENDING` sau restart. Query startup chỉ chọn `QUEUED` và `DISPATCHING`. Trường hợp đã lưu postId, đọc link lỗi tới hết lượt thử, sau đó người dùng lưu v2: màn editor chỉ tìm job của version hiện tại, còn mở app lại bỏ qua job v1. ID bài vẫn nằm trong queue nhưng không hoàn tất được permalink và `PublishedPost`.\n\nTái hiện trên API 37 với Room thật: duyệt v1 → claim → ghi `PUBLISHED_URL_PENDING` có postId → lưu v2 → đóng/mở file DB. Job v1 còn postId nhưng không có trong `unfinishedJobIds()`. Khi cho query lấy thêm `PUBLISHED_URL_PENDING`, probe và 6 test queue đều đạt. Probe xác nhận job pending vẫn bị từ chối ở `claimForDispatch`. Nhờ bổ sung đường phục hồi chỉ đọc permalink/ownership cho trạng thái này và ca trên, bảo toàn guard revision và không gửi POST mới.",
+    "created_at": "2026-12-01T16:20:32Z",
+    "updated_at": "2026-12-01T16:20:32Z",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/126#discussion_r4757256101",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4757256101"
+      },
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/126#discussion_r4757256101"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/126"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4757256101/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": null,
+    "original_line": 47,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 47,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

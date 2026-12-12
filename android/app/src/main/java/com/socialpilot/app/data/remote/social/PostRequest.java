@@ -102,7 +102,8 @@ public final class PostRequest {
 
     public boolean matches(ChannelInfo channel) { return accountScope.matches(channel); }
 
-    boolean sameTarget(PostRequest other) {
+    /** Exact authorization target, including verified period/zone; collection identity is separate. */
+    public boolean sameTarget(PostRequest other) {
         return other != null && accountScope.sameTarget(other.accountScope) && postId.equals(other.postId)
                 && query == other.query && (period == null ? other.period == null : other.period != null
                 && period.startDate.equals(other.period.startDate) && period.endDate.equals(other.period.endDate)

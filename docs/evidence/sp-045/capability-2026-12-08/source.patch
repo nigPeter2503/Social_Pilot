@@ -1,0 +1,381 @@
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java
+index 87f8883..d9c8b71 100644
+--- a/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java
+@@ -47,7 +47,7 @@ public class ChannelMetricBindingDeviceTest {
+         channels = new ChannelRepository(database, secrets);
+         connected = channels.save(new OAuthExchangeResponse(UUID.randomUUID().toString(), "INSTAGRAM", "17841459976957663",
+                 "PROFESSIONAL", "MO_PHONG", "FAKE-NOT-A-CREDENTIAL", null, "bearer", null, "1234567890",
+-                Collections.singletonList("instagram_basic"), "v27.0"));
++                Arrays.asList("instagram_basic", "instagram_manage_insights"), "v27.0"));
+         scope = new Snapshot.Scope(Platform.INSTAGRAM, FollowerRequest.Account.INSTAGRAM_PROFESSIONAL,
+                 connected.info.channelId, connected.info.externalAccountId, connected.info.connectionRevision);
+         calls = new AtomicInteger(); responseCode = 200;
+@@ -157,4 +157,75 @@ public class ChannelMetricBindingDeviceTest {
+                 pageScope, "v27.0", true, Collections.emptyList()), 0, new MetricCollectionCoordinator.Control()).state());
+         assertEquals(1, pageCalls.get());
+     }
++
++    private ChannelMetricProvider.FollowerVerification verify(ChannelMetricProvider access, FollowerRequest request) throws Exception {
++        CountDownLatch completed = new CountDownLatch(1);
++        java.util.concurrent.atomic.AtomicReference<ChannelMetricProvider.FollowerVerification> result = new java.util.concurrent.atomic.AtomicReference<>();
++        access.verifyFollower(request, value -> {
++            assertFalse(database.inTransaction()); result.set(value); completed.countDown();
++        });
++        assertTrue("Verification callback missing", completed.await(10, TimeUnit.SECONDS));
++        return result.get();
++    }
++
++    @Test public void explicitNumericProbePersistsCapabilityThenNormalCollectionAndReplayUseSharedStore() throws Exception {
++        assertTrue(verify(provider, job().followerRequest()).verified());
++        assertEquals(1, calls.get());
++        assertEquals(CapabilityAvailability.AVAILABLE, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
++        assertTrue(store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).snapshots().isEmpty());
++        MetricJob first = job();
++        assertEquals(MetricCollectionCoordinator.State.COMPLETE, collector().run(first, 0, new MetricCollectionCoordinator.Control()).state());
++        assertEquals(MetricCollectionCoordinator.State.COMPLETE, collector().run(first, 0, new MetricCollectionCoordinator.Control()).state());
++        assertEquals(2, calls.get());
++        assertEquals(Long.valueOf(0), store.read(scope, FollowerResult.Source.API_THAT, 0, Long.MAX_VALUE).lastGood().get(0).sample().value());
++    }
++
++    @Test public void failedOrOmittedProbeDoesNotPromoteCapability() throws Exception {
++        responseCode = 403; body = "{\"error\":{\"code\":200}}";
++        assertFalse(verify(provider, job().followerRequest()).verified());
++        responseCode = 200; body = "{\"id\":\"17841459976957663\"}";
++        assertFalse(verify(provider, job().followerRequest()).verified());
++        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
++        collector().run(job(), 0, new MetricCollectionCoordinator.Control()); assertEquals(2, calls.get());
++    }
++
++    @Test public void probeVersionScopeAndMetadataRejectBeforeHttp() throws Exception {
++        MetricJob wrong = MetricJob.fresh(System.currentTimeMillis(), scope, "v26.0", true, Collections.emptyList());
++        assertFalse(verify(provider, wrong.followerRequest()).verified()); assertEquals(0, calls.get());
++        database.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET scopesJson='[]'");
++        assertFalse(verify(provider, job().followerRequest()).verified()); assertEquals(0, calls.get());
++    }
++
++    @Test public void staleProbeCannotOverwriteNewPermissionDecision() throws Exception {
++        ChannelMetricProvider access = new ChannelMetricProvider(channels, new OkHttpClient.Builder().addInterceptor(chain -> {
++            calls.incrementAndGet();
++            assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
++                    CapabilityAvailability.PERMISSION_REQUIRED, "NEWER_CHECK", "2026-12-08T00:00:00Z")));
++            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("FAKE")
++                    .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
++        }).build());
++        assertFalse(verify(access, job().followerRequest()).verified()); assertEquals(1, calls.get());
++        assertEquals(CapabilityAvailability.PERMISSION_REQUIRED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
++    }
++
++    @Test public void retiredProbeCannotGrantNextRevisionOrOtherOperation() throws Exception {
++        ChannelMetricProvider access = new ChannelMetricProvider(channels, new OkHttpClient.Builder().addInterceptor(chain -> {
++            calls.incrementAndGet();
++            database.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET connectionRevision=connectionRevision+1");
++            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("FAKE")
++                    .body(ResponseBody.create(body, MediaType.get("application/json"))).build();
++        }).build());
++        assertFalse(verify(access, job().followerRequest()).verified()); assertEquals(1, calls.get());
++        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
++        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_POST_METRICS).availability);
++    }
++
++    @Test public void capabilityStorageFailureReturnsUnverifiedAndPreservesOtherCapabilities() throws Exception {
++        assertTrue(channels.recordCapability(connected.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
++                CapabilityAvailability.AVAILABLE, "FAKE", "2026-12-08T00:00:00Z")));
++        database.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER fail_capability BEFORE UPDATE OF capabilitiesJson ON channels BEGIN SELECT RAISE(ABORT,'FAKE'); END");
++        assertFalse(verify(provider, job().followerRequest()).verified()); assertEquals(1, calls.get());
++        assertEquals(CapabilityAvailability.UNVERIFIED, channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
++        assertEquals(CapabilityAvailability.AVAILABLE, channels.find(scope.channelId()).capability(SocialOperation.READ_COMMENTS).availability);
++    }
+ }
+diff --git a/android/app/src/main/java/com/socialpilot/app/core/AppContainer.java b/android/app/src/main/java/com/socialpilot/app/core/AppContainer.java
+index 6449a74..659b194 100644
+--- a/android/app/src/main/java/com/socialpilot/app/core/AppContainer.java
++++ b/android/app/src/main/java/com/socialpilot/app/core/AppContainer.java
+@@ -65,8 +65,9 @@ public final class AppContainer {
+     public final DraftRepository drafts;
+     public final BriefRepository briefs;
+     public final MetricCollectionWork metrics;
+-    /** Unavailable until the shared database registers the assigned Snapshot schema slot. */
++    /** Shared production v7 store; provider requests still require current scoped capabilities. */
+     public final RoomSnapshotDao snapshots;
++    public final ChannelMetricProvider metricAccess;
+     public final PrototypeDatabase prototypeDatabase;
+     public final SampleRepository sampleResults;
+     public final DemoStreamCoordinator sampleStreams;
+@@ -173,11 +174,11 @@ public final class AppContainer {
+             }
+         });
+         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
++        metricAccess = new ChannelMetricProvider(channels);
+         MetricCollectionCoordinator metricCollector = collector;
+         if (metricCollector == null && snapshots != null) {
+-            ChannelMetricProvider provider = new ChannelMetricProvider(channels);
+             metricCollector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
+-                    provider, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, provider::afterCommit);
++                    metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
+         }
+         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
+         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
+index 90495f0..fb73dc6 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/ChannelMetricProvider.java
+@@ -15,14 +15,16 @@ public final class ChannelMetricProvider implements MetricProvider {
+     private final ChannelRepository channels;
+     private final FollowerMetricAdapter followers;
+     private final PostMetricAdapter unavailablePosts;
++    private final OkHttpClient client;
+ 
+     public ChannelMetricProvider(ChannelRepository channels) {
+         this(channels, new OkHttpClient());
+     }
+ 
+-    ChannelMetricProvider(ChannelRepository channels, OkHttpClient transport) {
++    /** Caller may supply a constrained transport for an explicit read-only verification session. */
++    public ChannelMetricProvider(ChannelRepository channels, OkHttpClient transport) {
+         this.channels = Objects.requireNonNull(channels);
+-        OkHttpClient client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
++        client = transport.newBuilder().callTimeout(15, TimeUnit.SECONDS)
+                 .readTimeout(10, TimeUnit.SECONDS).build();
+         followers = new FollowerMetricAdapter(client, this::binding, this::credential,
+                 System::currentTimeMillis, "SP-045:app-follower-v1");
+@@ -37,8 +39,7 @@ public final class ChannelMetricProvider implements MetricProvider {
+         FollowerRequest.Account account = account(current.info);
+         if (account == null) return null;
+         // SP-022 legacy Page grants omit the version; their verified Page client is v27.0.
+-        String version = current.graphApiVersion;
+-        if (version == null && account == FollowerRequest.Account.FACEBOOK_PAGE) version = "v27.0";
++        String version = version(current);
+         if (version == null) return null;
+         FollowerRequest scope = new FollowerRequest(account, current.info.channelId, current.info.connectionRevision,
+                 current.info.externalAccountId, version, "binding-only");
+@@ -46,6 +47,84 @@ public final class ChannelMetricProvider implements MetricProvider {
+                 current.capability(SocialOperation.READ_FOLLOWER_COUNT), null);
+     }
+ 
++    /** Explicit capability probe. The observation is NOT a persisted T1/T2 collection.
++     * Ordinary read()/Worker admission remains closed until a valid probe has committed capability.
++     * Callback runs on the adapter thread, after all capability/Room transactions have ended. */
++    public record FollowerVerification(boolean verified, FollowerResult observation) {}
++    public interface VerificationCallback { void complete(FollowerVerification result); }
++
++    public Cancelable verifyFollower(FollowerRequest request, VerificationCallback callback) {
++        Objects.requireNonNull(request);
++        Objects.requireNonNull(callback);
++        ChannelRepository.Snapshot expected = channels.find(request.channelId);
++        ChannelCapability previous = storedFollower(expected);
++        FollowerMetricAdapter probe = new FollowerMetricAdapter(client,
++                id -> probeBinding(request, expected, previous), this::credential,
++                System::currentTimeMillis, "SP-045:app-follower-capability-probe");
++        return probe.read(request, result -> {
++            boolean verified = false;
++            if (result.status == FollowerResult.Status.SUCCESS && result.sample != null
++                    && result.sample.value != null && result.sample.source == FollowerResult.Source.API_THAT) {
++                try {
++                    synchronized (channels) {
++                        ChannelRepository.Snapshot current = channels.find(request.channelId);
++                        if (probeBinding(request, expected, previous) != null
++                                && sameCapability(previous, storedFollower(current))) {
++                            java.text.SimpleDateFormat utc = new java.text.SimpleDateFormat(
++                                    "yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.ROOT);
++                            utc.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
++                            verified = channels.recordCapability(current.scope, previous,
++                                    new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
++                                            CapabilityAvailability.AVAILABLE, "SP045_FOLLOWER_PROBE",
++                                            utc.format(new java.util.Date(result.sample.collectedAt))));
++                        }
++                    }
++                } catch (RuntimeException storageFailure) {
++                    verified = false;
++                }
++            }
++            callback.complete(new FollowerVerification(verified, result));
++        });
++    }
++
++    private FollowerMetricAdapter.Binding probeBinding(FollowerRequest request,
++            ChannelRepository.Snapshot expected, ChannelCapability previous) {
++        ChannelRepository.Snapshot current = channels.find(request.channelId);
++        if (expected == null || current == null || !request.matches(current.info) || !current.connected()
++                || !request.matches(expected.info) || !request.apiVersion.equals(version(current))
++                || !Objects.equals(expected.info.tokenReference, current.info.tokenReference)
++                || !sameCapability(previous, storedFollower(current)) || !probeScopes(current)) return null;
++        // This temporary grant is confined to an explicitly requested, current-scope verification GET.
++        // It never enters the repository before a successful normalized numeric response.
++        return new FollowerMetricAdapter.Binding(current.info, request,
++                new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT, CapabilityAvailability.AVAILABLE,
++                        "SP045_PROBE_ONLY", "1970-01-01T00:00:00Z"), null);
++    }
++
++    private static boolean probeScopes(ChannelRepository.Snapshot current) {
++        return current.info.platform == Platform.FACEBOOK
++                ? current.grantedScopes.contains("pages_read_engagement")
++                : current.info.platform == Platform.INSTAGRAM && current.grantedScopes.contains("instagram_basic")
++                        && current.grantedScopes.contains("instagram_manage_insights");
++    }
++
++    private static String version(ChannelRepository.Snapshot current) {
++        return current.graphApiVersion == null && current.info.platform == Platform.FACEBOOK
++                ? "v27.0" : current.graphApiVersion;
++    }
++
++    private static ChannelCapability storedFollower(ChannelRepository.Snapshot current) {
++        if (current != null) for (ChannelCapability capability : current.capabilities)
++            if (capability.operation == SocialOperation.READ_FOLLOWER_COUNT) return capability;
++        return null;
++    }
++
++    private static boolean sameCapability(ChannelCapability left, ChannelCapability right) {
++        if (left == null || right == null) return left == right;
++        return left.operation == right.operation && left.availability == right.availability
++                && Objects.equals(left.reasonCode, right.reasonCode) && Objects.equals(left.verifiedAt, right.verifiedAt);
++    }
++
+     public static FollowerRequest.Account account(ChannelInfo info) {
+         if (info.platform == Platform.FACEBOOK && info.accountType == AccountType.PAGE) return FollowerRequest.Account.FACEBOOK_PAGE;
+         if (info.platform == Platform.INSTAGRAM && info.accountType == AccountType.PROFESSIONAL) return FollowerRequest.Account.INSTAGRAM_PROFESSIONAL;
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java b/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java
+new file mode 100644
+index 0000000..dfdaf95
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/core/MetricLiveInstrumentedTest.java
+@@ -0,0 +1,139 @@
++package com.socialpilot.app.core;
++
++import android.content.Context;
++import androidx.test.platform.app.InstrumentationRegistry;
++import com.google.gson.*;
++import com.socialpilot.app.SocialPilotApplication;
++import com.socialpilot.app.data.local.snapshot.*;
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.data.repository.ChannelRepository;
++import com.socialpilot.app.data.repository.metrics.*;
++import com.socialpilot.app.domain.contract.social.*;
++import java.io.*;
++import java.util.*;
++import java.util.concurrent.*;
++import java.util.concurrent.atomic.*;
++import okhttp3.OkHttpClient;
++import org.junit.*;
++import static org.junit.Assert.*;
++
++/** Explicit opt-in only. Inventory/readback issue zero provider requests; all wire phases require
++ * a positive caller-approved budget and allow HTTPS GET to graph.facebook.com exclusively. */
++public class MetricLiveInstrumentedTest {
++    @Test public void productionFollowerSession() throws Exception {
++        var args = InstrumentationRegistry.getArguments();
++        Assume.assumeTrue("Explicit SP-045 opt-in required", "true".equals(args.getString("sp045Live")));
++        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
++        AppContainer app = ((SocialPilotApplication) context.getApplicationContext()).container();
++        int versionOnDevice = app.database.getOpenHelper().getWritableDatabase().getVersion();
++        assertEquals("socialpilot.db", new File(app.database.getOpenHelper().getDatabaseName()).getName());
++        app.channels.restore();
++        Gson json = new Gson();
++        JsonObject report = new JsonObject();
++        report.addProperty("pid", android.os.Process.myPid());
++        report.addProperty("at", System.currentTimeMillis());
++        report.addProperty("appDatabaseVersion", versionOnDevice);
++        report.addProperty("packageName", context.getPackageName());
++        String phase = args.getString("metricPhase", "inventory");
++        report.addProperty("phase", phase);
++        if ("inventory".equals(phase)) {
++            JsonArray rows = new JsonArray();
++            for (ChannelRepository.Snapshot channel : app.channels.list()) {
++                JsonObject row = new JsonObject();
++                row.addProperty("platform", channel.info.platform.name());
++                row.addProperty("channelId", channel.info.channelId);
++                row.addProperty("revision", channel.info.connectionRevision);
++                row.addProperty("connectionStatus", channel.info.connectionStatus.name());
++                row.addProperty("connected", channel.connected());
++                row.addProperty("credentialStatus", channel.credentialStatus.name());
++                row.addProperty("apiVersion", channel.graphApiVersion);
++                row.addProperty("expiresAt", channel.expiresAt);
++                row.add("grantedScopes", json.toJsonTree(channel.grantedScopes));
++                row.addProperty("followerCapability", channel.capability(SocialOperation.READ_FOLLOWER_COUNT).availability.name());
++                row.addProperty("postMetricCapability", channel.capability(SocialOperation.READ_POST_METRICS).availability.name());
++                rows.add(row);
++            }
++            report.add("channels", rows); report.addProperty("providerRequests", 0);
++            report.addProperty("status", "INVENTORY_ONLY"); save(context, report); return;
++        }
++        assertEquals("Wire/readback phases require the verified production v7 builder", 7, versionOnDevice);
++        String id = args.getString("metricChannel");
++        ChannelRepository.Snapshot channel = app.channels.find(id);
++        assertNotNull("Choose a current-install Channel from inventory", channel);
++        report.addProperty("channelId", id); report.addProperty("revision", channel.info.connectionRevision);
++        String label = args.getString("metricLabel", "T1");
++        assertTrue("Simple stable label required", label.matches("[A-Za-z0-9_-]{1,40}"));
++        String key = json.toJson(Arrays.asList(id, channel.info.connectionRevision, label));
++        var journal = context.getSharedPreferences("sp045_live_follower_requests", Context.MODE_PRIVATE);
++        String stored = journal.getString(key, null);
++        MetricJob job;
++        if (stored != null) job = json.fromJson(stored, MetricJob.class);
++        else {
++            assertFalse("No persisted collection for readback", "readback".equals(phase));
++            assertTrue("Current app credential requires reconnect", channel.connected());
++            FollowerRequest.Account account = ChannelMetricProvider.account(channel.info);
++            assertNotNull(account);
++            String version = channel.graphApiVersion;
++            if (version == null && channel.info.platform == Platform.FACEBOOK) version = "v27.0";
++            Snapshot.Scope scope = new Snapshot.Scope(channel.info.platform, account, id,
++                    channel.info.externalAccountId, channel.info.connectionRevision);
++            job = MetricJob.fresh(System.currentTimeMillis(), scope, version, true, Collections.emptyList());
++            // Verification has no collection receipt; only collect persists a frozen execution identity.
++            if ("collect".equals(phase)) assertTrue(journal.edit().putString(key, json.toJson(job)).commit());
++        }
++        AtomicInteger requests = new AtomicInteger();
++        if ("verify".equals(phase) || "collect".equals(phase)) {
++            int limit = Integer.parseInt(args.getString("metricRequestBudget", "0"));
++            assertTrue("A positive approved request budget is required", limit > 0);
++            OkHttpClient http = new OkHttpClient.Builder().addInterceptor(chain -> {
++                var request = chain.request();
++                if (!"GET".equals(request.method()) || !"https".equals(request.url().scheme())
++                        || !"graph.facebook.com".equals(request.url().host()) || requests.incrementAndGet() > limit)
++                    throw new IOException("SP-045 read-only request budget/target rejected");
++                return chain.proceed(request);
++            }).build();
++            ChannelMetricProvider provider = new ChannelMetricProvider(app.channels, http);
++            if ("verify".equals(phase)) {
++                CountDownLatch done = new CountDownLatch(1);
++                AtomicReference<ChannelMetricProvider.FollowerVerification> verification = new AtomicReference<>();
++                FollowerRequest request = new FollowerRequest(job.scope().account(), id, job.scope().connectionRevision(),
++                        job.scope().externalAccountId(), job.apiVersion(), job.collectionId());
++                var handle = provider.verifyFollower(request, value -> { verification.set(value); done.countDown(); });
++                try { assertTrue("Verification timed out", done.await(25, TimeUnit.SECONDS)); }
++                finally { handle.cancel(); }
++                report.addProperty("verified", verification.get().verified());
++                report.addProperty("adapterStatus", verification.get().observation().status.name());
++                report.addProperty("status", verification.get().verified() ? "CAPABILITY_VERIFIED_NOT_T1" : "NOT_VERIFIED");
++            } else {
++                MetricCollectionCoordinator collector = new MetricCollectionCoordinator(app.snapshots, FollowerResult.Source.API_THAT,
++                        provider, System::currentTimeMillis, () -> true, provider::afterCommit);
++                var result = collector.run(job, 0, new MetricCollectionCoordinator.Control());
++                report.addProperty("collectionState", result.state().name());
++                report.addProperty("status", "COLLECTION_ATTEMPT_FINISHED");
++            }
++        } else assertEquals("Unknown phase", "readback", phase);
++        report.addProperty("providerRequests", requests.get());
++        if (!"verify".equals(phase)) {
++            report.addProperty("label", label); report.addProperty("collectionId", job.collectionId());
++            Snapshot.Key subject = new Snapshot.Key(id, Snapshot.Subject.CHANNEL, id, job.collectionId());
++            Snapshot selected = app.snapshots.transaction(tx -> tx.snapshot(subject));
++            List<CollectionAttempt> attempts = app.snapshots.transaction(tx -> tx.attemptsForCollection(subject));
++            report.addProperty("measurementSaved", selected != null);
++            if (selected != null) {
++                report.addProperty("snapshotId", selected.snapshotId());
++                report.add("samples", json.toJsonTree(selected.samples()));
++            }
++            // Credential/token/cursor values are never serialized into the report.
++            report.add("attempts", json.toJsonTree(attempts));
++            if ("readback".equals(phase)) report.addProperty("status", "READBACK_ONLY");
++        }
++        save(context, report);
++    }
++
++    private static void save(Context context, JsonObject report) throws IOException {
++        File file = new File(context.getFilesDir(), "sp045-live-report.json");
++        try (Writer out = new OutputStreamWriter(new FileOutputStream(file), java.nio.charset.StandardCharsets.UTF_8)) {
++            out.write(new Gson().toJson(report));
++        }
++    }
++}

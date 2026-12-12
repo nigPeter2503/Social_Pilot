@@ -1,0 +1,6 @@
+
+com.socialpilot.app.data.remote.instagram.InstagramPostOwnershipAccessDeviceTest:...
+
+Time: 1.492
+
+OK (3 tests)

@@ -1,0 +1,20 @@
+{
+  "sourceState": "UNCOMMITTED_RED_REPRODUCTION",
+  "productionSourceSha256": "903f5eb2e258450004e3e8ae1fb91817a6f8fb943f122dd5203851111117f950",
+  "differenceFromGreen": "Fresh postDecisionRef assignment disabled; otherwise same production source",
+  "test": "equalValueNewDecisionCannotReviveStaleVerification; method unchanged in final source",
+  "artifacts": [
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-verification/decision-red-app.apk",
+      "sha256": "e25ca643b93342d0320ef359293686ec33e581d029f17237a3da5d25646d4026"
+    },
+    {
+      "path": "D:\\CNTT\\mobile\\tmp\\sp045-post-verification/decision-red-test.apk",
+      "sha256": "79c541347b38d1a51376ae9de270e7865f4697bf377693ef213feab1acf149f0"
+    }
+  ],
+  "expected": "verified=false",
+  "actual": "verified=true; assertFalse failed",
+  "api": 23,
+  "notCountedInGreenResults": true
+}

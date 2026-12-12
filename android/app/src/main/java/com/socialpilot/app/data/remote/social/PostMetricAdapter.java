@@ -29,6 +29,11 @@ public final class PostMetricAdapter {
     public interface Clock { long nowMillis(); }
     public interface ResultCallback { void complete(PostResult result); }
 
+    /** Stable mapping contract used by durable verification to reject changed metric definitions. */
+    public static List<MetricDefinition> definitions(PostRequest request) {
+        return Collections.unmodifiableList(PostMetricMapping.definitions(request));
+    }
+
     /** Caller supplies verified post ownership, operation capability and independent submetric
      * grants for capabilityScope's exact account/post/query/version/revision. No global grant.
      */

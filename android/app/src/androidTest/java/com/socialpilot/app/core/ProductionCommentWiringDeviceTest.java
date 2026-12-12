@@ -19,7 +19,7 @@ public final class ProductionCommentWiringDeviceTest {
         assertSame(container.comments(), ((CommentSyncWorker.Provider) app).comments());
         assertEquals("socialpilot.db", new java.io.File(container.database.getOpenHelper()
                 .getWritableDatabase().getPath()).getName());
-        assertEquals(6, container.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(7, container.database.getOpenHelper().getWritableDatabase().getVersion());
         CommentSyncWorker worker = TestListenableWorkerBuilder.from(app, CommentSyncWorker.class).build();
         ListenableWorker.Result outcome = worker.doWork();
         assertTrue(outcome instanceof ListenableWorker.Result.Failure);

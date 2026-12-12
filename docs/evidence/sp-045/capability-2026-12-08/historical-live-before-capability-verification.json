@@ -1,0 +1,86 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị",
+  "assessmentDate": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "status": "NOT_RUN",
+  "codeRevision": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "apiEvidenceRevision": "eda55acd8fb95a0dba9853a35e16fe8754245600",
+  "appDatabaseVersion": 7,
+  "platform": "INSTAGRAM",
+  "channelId": null,
+  "connectionRevision": null,
+  "publishedPostLocalId": null,
+  "grantEvidenceRef": null,
+  "metrics": [
+    {
+      "metric": "FOLLOWER_COUNT",
+      "subject": "CHANNEL",
+      "providerMetric": "followers_count",
+      "window": "GAUGE",
+      "operation": "READ_FOLLOWER_COUNT",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "Production v7 persistence/readback locally verified. Await current READ_FOLLOWER_COUNT grant and separate live scope/request budget authorization. Independent of POST."
+    },
+    {
+      "metric": "REACH_COUNT",
+      "subject": "POST",
+      "providerMetric": "reach",
+      "window": "LIFETIME",
+      "operation": "READ_POST_METRICS",
+      "status": "NOT_RUN",
+      "T1": null,
+      "T2": null,
+      "reason": "Production v7 persistence/readback locally verified. Await current-install local post ownership and exact per-query/media/metric/version grants plus live authorization."
+    },
+    {
+      "metric": "IMPRESSION_COUNT",
+      "status": "NOT_RUN",
+      "eligibleForCollection": false,
+      "value": null,
+      "missingReason": "UNSUPPORTED",
+      "evidenceRef": "SP-066/IG-11",
+      "appCapabilityBound": false,
+      "reason": "Unsupported for the IG-11 media/version; no reach/views substitution"
+    }
+  ],
+  "snapshotIds": [],
+  "collectionIds": [],
+  "readbackAt": null,
+  "expected": "Two compatible production collections per eligible metric with persisted IDs, observedAt/basis, collectedAt, source/API version and Room readback",
+  "actual": "Local production AppDatabase v7 persistence/readback verified with FAKE inputs on API23/API36. 0 Meta requests; no production live T1/T2 IDs.",
+  "blockerOwners": [
+    "Minh: current Channel/revision/API version + READ_FOLLOWER_COUNT; POST also exact current-install ownership and per-metric/query/media/version grants",
+    "Owner/user: authorize live request scope and budget after persistence/readback",
+    "Nghị: collect real compatible T1 then T2 and record masked IDs/readback once authorized",
+    "Đạt/Thiện: review new local v7 source; after normal merge process provide exact main v7 SHA to SP-046"
+  ],
+  "evidence": "sp-045-production-v7-2026-12-08.md",
+  "platformsInScope": [
+    "FACEBOOK_PAGE",
+    "INSTAGRAM_PROFESSIONAL"
+  ],
+  "previousEvidence": "docs/evidence/sp-045/production-v7-2026-12-08/historical-2026-12-07-live-manifest.json",
+  "facebookFollower": {
+    "status": "NOT_RUN",
+    "T1": null,
+    "T2": null,
+    "reason": "Production v7 persistence/readback locally verified. Await current READ_FOLLOWER_COUNT grant and separate live scope/request budget authorization. Independent of POST."
+  },
+  "codeState": "SOURCE_COMMITTED",
+  "publishedPostProduction": {
+    "installBound": true,
+    "mapping": "handoffs/sp-041-production-posts-2026-12-01.json",
+    "metricGrants": "UNVERIFIED_SEPARATE_CHECK_REQUIRED",
+    "status": "AVAILABLE_ON_MAIN_V6"
+  },
+  "validationBasis": "New production Room builder/device evidence uses FAKE provider only, including API_THAT namespace fixtures. No current grants/credentials inspected, no Meta request.",
+  "sourceOverlaySha256": "52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56",
+  "captureParentHead": "131da6cdc599657f061a328e3963e87b45e2b187",
+  "sourceCommit": "b339ba01c586874d773b83dd944e5e71fb1ba0c9",
+  "sourceState": "SOURCE_COMMITTED",
+  "sourcePublication": "docs/evidence/sp-045/production-v7-2026-12-08/publication.json"
+}

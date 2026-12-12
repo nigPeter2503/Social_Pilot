@@ -1,0 +1,21 @@
+
+com.socialpilot.app.data.repository.metrics.PostVerificationDeviceTest:........................
+com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest:............
+com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest:.....................
+com.socialpilot.app.core.MetricWorkDeviceTest:....A7 running=CANCELLED domain=null queued=CANCELLED; B7 snapshots=2; A9 snapshots=1
+.
+com.socialpilot.app.core.MetricRoomWorkerDeviceTest:...
+com.socialpilot.app.core.CommentRoomDeviceTest:....
+Error in productionRoomCancellationKeepsOtherAndNewRevisionWork(com.socialpilot.app.core.CommentRoomDeviceTest):
+java.lang.ClassCastException: com.socialpilot.app.core.MetricLiveRunner$IsolatedApplication cannot be cast to com.socialpilot.app.core.CommentDeviceRunner$FixtureApp
+	at com.socialpilot.app.core.CommentRoomDeviceTest.productionRoomCancellationKeepsOtherAndNewRevisionWork(CommentRoomDeviceTest.java:439)
+.....
+
+Time: 54.714
+There was 1 failure:
+1) productionRoomCancellationKeepsOtherAndNewRevisionWork(com.socialpilot.app.core.CommentRoomDeviceTest)
+java.lang.ClassCastException: com.socialpilot.app.core.MetricLiveRunner$IsolatedApplication cannot be cast to com.socialpilot.app.core.CommentDeviceRunner$FixtureApp
+	at com.socialpilot.app.core.CommentRoomDeviceTest.productionRoomCancellationKeepsOtherAndNewRevisionWork(CommentRoomDeviceTest.java:439)
+
+FAILURES!!!
+Tests run: 76,  Failures: 1

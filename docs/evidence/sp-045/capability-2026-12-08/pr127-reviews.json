@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6237096602,
+    "node_id": "PRR_kwDOVe8iEM8AAAABc8KKmg",
+    "user": {
+      "login": "dat532006",
+      "id": 241463751,
+      "node_id": "U_kgDODmRxxw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dat532006",
+      "html_url": "https://github.com/dat532006",
+      "followers_url": "https://api.github.com/users/dat532006/followers",
+      "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+      "organizations_url": "https://api.github.com/users/dat532006/orgs",
+      "repos_url": "https://api.github.com/users/dat532006/repos",
+      "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dat532006/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Review SP-046 tại `ee716c1` · **Cần sửa 2 finding P2**\n\n@bob35306 mình đã kiểm phần durable planner, materialize, exact references, replay và dọn phạm vi. **27/27 ca Room candidate đạt** trên API 37 x86_64. Hai pha lưu plan trước execution rồi force-stop/khôi phục cũng đạt ở hai tiến trình khác nhau, mạng tắt. Hai probe bổ sung tái hiện các finding trong comment inline. Build, unit test, lint và APK test đạt. Tất cả provider dùng fixture.\n\n1. **Resume UUID thiếu frozen plan vẫn tạo projection mới.** Tạo projection hợp lệ, sau đó resume một UUID chưa có plan. UUID đó vẫn được insert và trở thành bản cache mới nhất dù không có đầu vào đã đóng băng. Cần giữ nguyên projection trước đó và trả lỗi cho UUID thiếu plan. Replay bản đã commit và lỗi provider của một plan hợp lệ vẫn phải đi đúng luồng hiện có.\n2. **Một job chứa bài ngoài cohort chặn cập nhật follower hợp lệ của query cùng kênh.** Fixture dùng PublishedPost sở hữu đúng kênh/revision nhưng nằm ngoài cohort rỗng của query. Hook thêm cả job follower + bài đó vào frozen plan rồi ném `Frozen plan post ownership mismatch`. Cần chiếu job lên từng query, giữ identity của các mục tiêu liên quan và bỏ qua query không có mục tiêu phù hợp. Giữ guard ownership ở lúc đăng ký plan và materialize.\n\n**Tích hợp** Như PR ghi, 7→8 chờ pin SHA `main` đã có production v7 từ #119. Ghép thử hai head hiện tại báo conflict ở `AppContainer.java` và `docs/handoffs/sp-045-analytics-input.md`. Khi đồng bộ, nhờ chạy lại nâng cấp 1–7→8 trên builder thật, hook sau commit và cả hai ca trên. T1/T2 thật vẫn `NOT_RUN`. Nhờ cập nhật body dẫn đúng source `37055c1` và head hiện hành.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6237096602",
+    "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6237096602"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+      }
+    },
+    "submitted_at": "2026-12-08T08:55:38Z",
+    "commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4"
+  }
+]

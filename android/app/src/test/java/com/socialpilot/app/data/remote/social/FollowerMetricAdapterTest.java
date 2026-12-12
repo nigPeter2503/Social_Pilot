@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.socialpilot.app.domain.contract.Cancelable;
 import com.socialpilot.app.domain.contract.social.*;
+import com.socialpilot.app.core.MetricWireBudget;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -90,6 +91,55 @@ public class FollowerMetricAdapterTest {
     private FollowerResult response(FollowerRequest r, int status, String body) throws Exception {
         server.enqueue(new MockResponse().setResponseCode(status).setBody(body));
         return read(r);
+    }
+
+    private MetricWireBudget budget(FollowerRequest r, int limit) {
+        MetricWireBudget budget = new MetricWireBudget(limit, server.url("/" + r.apiVersion + "/" + r.externalAccountId
+                + "?fields=id%2Cfollowers_count"));
+        client = budget.client();
+        adapter = new FollowerMetricAdapter(client, ignored -> connection.get(), channel -> "synthetic-token", () -> NOW,
+                server.url("/"), server.url("/rest/"), Source.MO_PHONG, "budget-fixture");
+        return budget;
+    }
+
+    @Test public void wireBudgetRejectsMissingZeroNegativeBeforeAdmission() {
+        for (String value : new String[] {"0", "-1", ""}) {
+            assertThrows(IllegalArgumentException.class, () -> new MetricWireBudget(Integer.parseInt(value), server.url("/")));
+        }
+        assertEquals(0, server.getRequestCount());
+    }
+
+    @Test public void wireBudgetCapsActualRequestsAcrossRepeatedOperations() throws Exception {
+        FollowerRequest r = request(FACEBOOK_PAGE); bind(r); MetricWireBudget budget = budget(r, 1);
+        assertEquals(Status.SUCCESS, response(r, 200, "{\"id\":\"synthetic-page\",\"followers_count\":0}").status);
+        assertEquals(Status.FAILURE, read(r).status);
+        assertEquals(1, server.getRequestCount()); assertEquals(1, budget.admittedOperations.get());
+        assertEquals(1, budget.networkAttempts.get()); assertEquals(1, budget.sentRequests.get());
+    }
+
+    @Test public void wireBudgetRejectsWriteHostPathAndQueryWithoutNetwork() throws Exception {
+        MetricWireBudget budget = new MetricWireBudget(2, server.url("/approved")); client = budget.client();
+        okhttp3.Request[] rejected = {
+            new okhttp3.Request.Builder().url(server.url("/approved")).post(okhttp3.RequestBody.create("", null)).build(),
+            new okhttp3.Request.Builder().url("https://example.invalid/approved").build(),
+            new okhttp3.Request.Builder().url(server.url("/other")).build(),
+            new okhttp3.Request.Builder().url(server.url("/approved?access_token=synthetic-secret")).build()
+        };
+        for (okhttp3.Request request : rejected) {
+            java.io.IOException error = assertThrows(java.io.IOException.class, () -> client.newCall(request).execute());
+            assertFalse(error.getMessage().contains("synthetic-secret"));
+        }
+        assertEquals(0, budget.sentRequests.get()); assertEquals(0, server.getRequestCount());
+    }
+
+    @Test public void wireBudgetRedirectAnd503DoNotMultiplyRequests() throws Exception {
+        FollowerRequest r = request(FACEBOOK_PAGE); bind(r); MetricWireBudget budget = budget(r, 2);
+        server.enqueue(new MockResponse().setResponseCode(302).setHeader("Location", server.url("/other")));
+        assertEquals(Status.FAILURE, read(r).status);
+        server.enqueue(new MockResponse().setResponseCode(503).setHeader("Retry-After", "0").setBody("{}"));
+        assertEquals(Status.FAILURE, read(r).status);
+        assertEquals(2, server.getRequestCount()); assertEquals(2, budget.sentRequests.get());
+        assertEquals(Status.FAILURE, read(r).status); assertEquals(2, budget.sentRequests.get());
     }
 
     private JsonObject fixture(String name) throws Exception {

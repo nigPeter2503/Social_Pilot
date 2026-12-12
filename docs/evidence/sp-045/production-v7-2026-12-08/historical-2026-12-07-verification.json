@@ -1,0 +1,103 @@
+{
+  "ticket": "SP-045",
+  "assessmentDate": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "codeRevision": "f6abcf6fd197e9e33ca12e05cc04c5482f80c07e",
+  "codeState": "SOURCE_COMMITTED",
+  "baseRevision": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "branch": "feat/sp-045-production-snapshots",
+  "source": "MO_PHONG/FAKE",
+  "appDatabaseVersion": 6,
+  "schemaRegistered": false,
+  "productionRoom": "SNAPSHOT_NOT_REGISTERED",
+  "productionLive": "NOT_RUN",
+  "androidGates": "PASS",
+  "jvm": {
+    "tests": 755,
+    "suites": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "candidateRoom": {
+    "database": "SnapshotCandidateDatabase",
+    "version": 7,
+    "proposedMigration": "6->7",
+    "slotAssigned": false,
+    "productionMigration": false,
+    "rootsChecked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "productionExports1Through6Unchanged": true,
+    "productionRootEntitiesRetainedExactly": 14,
+    "publishQueuePreserved": true,
+    "rollbackToProductionV6": true
+  },
+  "deviceVerification": {
+    "api23": {
+      "serial": "emulator-5590",
+      "provider": "MO_PHONG/FAKE",
+      "acceptancePassed": 80,
+      "acceptanceFailed": 0,
+      "acceptanceSkipped": 0,
+      "offlineProcessPhasesPassed": 2,
+      "runs": [
+        75,
+        5,
+        1,
+        1
+      ],
+      "log": "evidence/sp-045/continuation-2026-12-07/api23.txt",
+      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api23-query-plans.txt"
+    },
+    "api36": {
+      "serial": "emulator-5592",
+      "provider": "MO_PHONG/FAKE",
+      "acceptancePassed": 80,
+      "acceptanceFailed": 0,
+      "acceptanceSkipped": 0,
+      "offlineProcessPhasesPassed": 2,
+      "runs": [
+        75,
+        5,
+        1,
+        1
+      ],
+      "log": "evidence/sp-045/continuation-2026-12-07/api36.txt",
+      "queryPlans": "evidence/sp-045/continuation-2026-12-07/api36-query-plans.txt"
+    }
+  },
+  "validators": {
+    "analytics": "75/75 PASS",
+    "instagram": "PASS MO_PHONG",
+    "instagramSanitizedResponses": "PASS OFFLINE_REPLAY_ONLY",
+    "draft": "PASS MO_PHONG"
+  },
+  "bridge": {
+    "frozenQueryScopesJobsDefinitions": true,
+    "coordinatorSharedStore": true,
+    "subjectAttemptsIncludeExecutionsAfterRequestedEnd": true,
+    "historicalReadBoundsUnchanged": true,
+    "businessPeriodsIndependentFromHistoryBounds": true,
+    "retainedGood": true,
+    "roomReopen": true,
+    "wholeQueryProjectionCommit": false,
+    "productionWiring": false
+  },
+  "combinedSnapshotProjection": "NOT_RUN: #127 dependency and schema slot; separate unpublished collector patch supplied",
+  "defaultCollector": "DEPENDENCIES_UNAVAILABLE",
+  "postWireBinding": "CLOSED_PENDING_EXACT_GRANTS",
+  "fullDeviceSuite": "NOT_RUN_THIS_SESSION",
+  "evidence": "sp-045-production-continuation-2026-12-07.md",
+  "sourceManifest": "sp-045-file-manifest.json",
+  "historicalVerification": "evidence/sp-045/continuation-2026-12-07/historical-2026-12-01-sp-045-current-verification.json"
+}

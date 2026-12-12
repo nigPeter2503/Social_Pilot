@@ -1,0 +1,110 @@
+{
+  "ticket": "SP-045",
+  "owner": "Tô Lãng Nghị (TV4)",
+  "assessmentDate": "2026-12-09",
+  "sourceCommit": "325297dec1fcb129661b231fe9a2f14ecc7af502",
+  "sourceOverlaySha256": "016fb406273e7f8d302c981c399565c95eb94aeb0305f11cdae3f7eb62de58a9",
+  "sourceManifest": "docs/evidence/sp-045/post-binding-2026-12-09/source-manifest.json",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "appDatabaseVersion": 7,
+  "schemaChanged": false,
+  "jvm": {
+    "tests": 759,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 50
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "devices": {
+    "api23": {
+      "focusedPostCases": 12,
+      "productionRuns": [
+        89,
+        5,
+        1,
+        1
+      ],
+      "startupInventoryInvocations": 4,
+      "totalInvocations": 112,
+      "provider": "FAKE/MO_PHONG even API_THAT namespace",
+      "metaRequests": 0
+    },
+    "api36": {
+      "focusedPostCases": 12,
+      "productionRuns": [
+        89,
+        5,
+        1,
+        1
+      ],
+      "startupInventoryInvocations": 4,
+      "totalInvocations": 112,
+      "provider": "FAKE/MO_PHONG even API_THAT namespace",
+      "metaRequests": 0
+    }
+  },
+  "postBinding": {
+    "ownership": "CURRENT_LOCAL_PUBLISHEDPOST_AND_SCOPE",
+    "target": "EXACT_QUERY_VERSION_PERIOD_MEDIA_DECISION_AND_GRANT_PIN",
+    "defaultEvidence": "UNVERIFIED_NO_AUTO_PROMOTION",
+    "durableVerificationProducer": "NOT_IMPLEMENTED",
+    "live": "NOT_RUN",
+    "roomCollection": "PASS_FAKE_EXACT_LOCAL_ID_ZERO_RETAINED_GOOD_401_BEFORE_RECONNECT",
+    "concurrentAndLateResponses": "PASS_FAKE",
+    "storageFailure": "PASS_LOCAL_ERROR_NO_HTTP"
+  },
+  "liveSourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+  "followerLive": {
+    "status": "PASS_AUTHORIZED_CLONE",
+    "metaGetRequests": 6,
+    "perChannelRequests": 3,
+    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "reconciliation": "docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json",
+    "originalInstall": "com.socialpilot.app.manualqa / v6 / 0.1.0; not upgraded or cleared",
+    "clone": "Same-signature in-place v6->v7 on read-only AVD copy; real Room/Keystore/provider; process restarts verified",
+    "afterCloneStop": "Ephemeral clone data discarded; non-secret app reports retained. Original install has no imported/backfilled snapshots.",
+    "T1": "PASS_REAL_APP_BOTH_CHANNELS",
+    "T2": "PASS_REAL_APP_BOTH_CHANNELS",
+    "expectedActual": "delta=0 and growth=0% each; 2/2 exact inputs each; no exclusions",
+    "projectionV8Consumer": "NOT_RUN_WAIT_MAIN_V7; actual arithmetic is existing compiled AnalyticsCalculator JVM replay",
+    "remainingAuthorizedRequests": 0,
+    "proxyAndCloneStopped": true,
+    "scope": "HISTORICAL_AUTHORIZED_CLONE_CAPTURE_2026_12_08_NOT_RERUN_ON_NEW_SOURCE"
+  },
+  "coverage": {
+    "initialDatabaseFailure": "PASS_CALLBACK_LOCAL_ERROR_NO_HTTP",
+    "ioAndCancelBeforeExecution": "PASS_MAIN_CALL_RETURNS_CANCELABLE_NO_DB_OR_HTTP",
+    "cancelDuringGet": "PASS_LATE_CALLBACK_AND_CAPABILITY_WRITE_SUPPRESSED",
+    "callbackOutsideRoomTransaction": "PASS",
+    "concurrentProbes": "PASS_COMPARE_AND_SET_ONE_GRANT",
+    "sameReferenceNewCredentialRevision": "PASS_OLD_RESPONSE_REJECTED",
+    "sessionAndExpiryChangedTogether": "PASS",
+    "newPermissionDecision": "PASS",
+    "retiredRevision": "PASS",
+    "cancelDuringCapabilityCommitExactBoundary": "NOT_RUN_SEPARATE_RACE_CASE; linearization documented by adapter Pending monitor",
+    "credentialReferenceOnlyRotationAndExpiryOnly": "NOT_RUN_AS_SEPARATE_PROVIDER_INTEGRATION_CASES",
+    "fullDisconnectReconnectWhileGetWithSeededB": "NOT_RUN_AS_ONE_COMBINED_CASE; repository/snapshot B/r+1 regressions passed",
+    "wireTargetBudgetRedirect503": "PASS_4_NEW_JVM_MOCKWEBSERVER_CASES",
+    "startupWithPendingPublishAndDiskWork": "PASS_BOTH_APIS_FOUR_CHECKSUMS_UNCHANGED",
+    "journalProcessRestartT2NewLabelReplay": "PASS_HISTORICAL_REAL_CLONE_SOURCE076a16f; current FAKE restart regressions PASS, current-source live NOT_RUN",
+    "journalConcurrentSameLabelBeforeFirstCommit": "NOT_RUN",
+    "realCredentialRotationAnd401PermissionNetworkStorageFaultInjection": "NOT_RUN_REAL_PROVIDER; FAKE/JVM/Room coverage only",
+    "postTargetBinding": "PASS_OWNERSHIP_AND_EXACT_TARGET_PORT_FAKE; durable verification producer and POST live NOT_RUN",
+    "postFullDisconnectReconnectExpiryCombinations": "NOT_RUN_AS_ADDITIONAL_POST_INTEGRATION_CASES"
+  },
+  "fullUiInstrumentation": "NOT_RUN",
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
+  "ticketComplete": false,
+  "priorCapabilityPresenceGuard": {
+    "red": "prior-guard-red-api36.txt: expected REJECTED, actual SUCCESS",
+    "redCodeCommit": "908ca1a8e276e835d0144ac04959018cfe8f1a1f",
+    "redSource": "prior-guard-red-source.json",
+    "green": "12 focused cases passed on each API including absent versus explicit UNVERIFIED"
+  },
+  "historicalIterations": "fixture-invalid-id-api23.txt failed setup/cleanup, not a business regression or PASS. before-collection logs are prior test iteration; before-prior-guard logs are source908ca1a. All excluded from current-source counts.",
+  "metaRequestsThisContinuation": 0
+}

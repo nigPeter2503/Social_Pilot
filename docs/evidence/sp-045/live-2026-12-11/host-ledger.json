@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "owner",
+    "url": "https://graph.facebook.com/v27.0/18111630677338097?fields=id%2Cowner%7Bid%7D",
+    "nonce": "d8262b7d11ed44c68a17cc787cfcc5b9",
+    "at": "2026-12-10T17:10:00.788Z"
+  },
+  {
+    "phase": "verify",
+    "url": "https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach",
+    "nonce": "4caff0c0149441a7a6e532279b29525f",
+    "at": "2026-12-10T17:10:20.143Z"
+  },
+  {
+    "phase": "T1",
+    "url": "https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach",
+    "nonce": "86dd31be59724fa6b3398643d39e7fcb",
+    "at": "2026-12-10T17:10:46.567Z"
+  },
+  {
+    "phase": "T2",
+    "url": "https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach",
+    "nonce": "21cd061f3c994f2ea75c4b7c54aa04a1",
+    "at": "2026-12-10T17:11:01.084Z"
+  }
+]
