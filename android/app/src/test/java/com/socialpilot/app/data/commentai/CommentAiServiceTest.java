@@ -16,6 +16,7 @@ public class CommentAiServiceTest {
     private final List<AiRequest> requests = new ArrayList<>();
     private final List<String> received = new ArrayList<>();
     private String output;
+    private String selectedKey;
     private boolean noModel, admissionFailure, partial, stopBudget, current = true;
     private final CommentContext c = context("a", 1, CommentContext.Parent.ROOT);
     private final AiProvider provider = (request, listener) -> {
@@ -51,7 +52,7 @@ public class CommentAiServiceTest {
         Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
         providers.put(AiRequest.Provider.OPENAI, provider);
         return new CommentAiService(new AiGateway(task -> noModel ? null : model, providers, key -> true,
-                faultLedger, queue::add, () -> 1797123600000L, (channel, rev) -> current), ctx -> current);
+                faultLedger, queue::add, () -> 1797123600000L, (channel, rev) -> current), ctx -> current && (selectedKey == null || selectedKey.equals(ctx.key())));
     }
     private void start(CommentAiService s, boolean reply) {
         s.start(c, reply, (result, error) -> received.add(error == null ? result.label.name() : error));
@@ -77,6 +78,17 @@ public class CommentAiServiceTest {
         partial = false; ledger.failNextComplete = true; start(s, true); queue.remove(0).run();
         stopBudget = true; start(s, true); queue.remove(0).run();
         assertEquals(Arrays.asList("MALFORMED", "PROVIDER_FAILED", "LEDGER_WRITE_FAILED", "BUDGET_STOPPED"), received);
+    }
+    @Test public void sameNativeIdAcrossScopeAndReconnectCannotReceiveEachOthersResults() {
+        CommentAiService s=service(); selectedKey=c.key(); output=response(c,true); start(s,true);
+        CommentContext b=context("b",1,CommentContext.Parent.ROOT); selectedKey=b.key(); output=response(b,true);
+        s.start(b,true,(result,error)->received.add(error==null?"B":"ERROR"));queue.remove(1).run();queue.remove(0).run();
+        assertEquals(Collections.singletonList("B"),received);
+        selectedKey=c.key();output=response(c,true);start(s,true);
+        CommentContext reconnected=context("a",2,CommentContext.Parent.ROOT);selectedKey=reconnected.key();queue.remove(0).run();
+        assertEquals(Collections.singletonList("B"),received);
+        output=response(reconnected,true);s.start(reconnected,true,(result,error)->received.add(error==null?"R2":"ERROR"));queue.remove(0).run();
+        assertEquals(Arrays.asList("B","R2"),received);
     }
     @Test public void staleInputCannotReserveOrPrepareEvenWithInlineGateway() {
         CommentAiService s = service(); current = false; start(s, true);
