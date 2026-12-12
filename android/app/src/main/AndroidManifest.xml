@@ -17,6 +17,8 @@
         android:label="@string/dashboard_title" />
     <activity android:name=".ui.AgentRunActivity" android:exported="false"
         android:label="@string/agent_title" />
+    <activity android:name=".ui.EditorHistoryActivity" android:exported="false"
+        android:label="@string/history_title" />
     <activity android:name=".ui.EditorPreviewActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
         android:label="@string/editor_title" />
     <activity android:name=".ui.WelcomeActivity" android:exported="true">

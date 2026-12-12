@@ -557,6 +557,10 @@ public final class MainActivity extends AppCompatActivity {
                                 .putExtra(EditorPreviewActivity.BRIEF_ID, item.brief.briefId)
                                 .putExtra(EditorPreviewActivity.CHANNEL_ID, target.channelId)
                                 .putExtra(EditorPreviewActivity.SHOW_PREVIEW, true)));
+                addTextAction(card, getString(R.string.history_open, item.brief.topic, channelName(target.platform)))
+                        .setOnClickListener(view -> startActivity(new Intent(this, EditorHistoryActivity.class)
+                                .putExtra(EditorHistoryActivity.BRIEF_ID, item.brief.briefId)
+                                .putExtra(EditorHistoryActivity.CHANNEL_ID, target.channelId)));
             }
             MaterialButton toggle = addTextAction(card, getString(R.string.sp_brief_show_details));
             TextView details = addLabel(card, briefDetails(item), false);

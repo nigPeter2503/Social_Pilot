@@ -1,0 +1,8 @@
+
+com.socialpilot.app.ui.AppLanguageRestartDeviceTest:.
+
+Time: 2.387
+
+OK (1 test)
+
+
