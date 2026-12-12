@@ -332,7 +332,7 @@
   <string name="analytics_reload">Đọc lại dữ liệu đã lưu</string>
   <string name="analytics_no_channels">Chưa có kênh có dữ liệu phù hợp. Kiểm tra kết nối và quyền của kênh.</string>
   <string name="analytics_loading">Đang đọc dữ liệu đã lưu…</string>
-  <string name="analytics_unavailable">Không đọc được dữ liệu. Dữ liệu mẫu không thay thế dữ liệu của kênh.</string>
+  <string name="analytics_unavailable">Chưa đọc được số liệu đã lưu. Thử đọc lại hoặc kiểm tra trạng thái kênh.</string>
   <string name="analytics_stale">Dữ liệu đã cũ</string>
   <string name="analytics_observed">Thời điểm đo: %1$s · Thu thập: %2$s</string>
   <string name="analytics_cache_status">Nguồn: %1$s · Thành công gần nhất: %2$s · Phạm vi bài: %3$d/%4$d</string>
@@ -340,7 +340,7 @@
   <string name="analytics_growth">Lịch sử follower và khoảng trống</string>
   <string name="analytics_groups">Phân tích theo nhóm</string>
   <string name="analytics_goals">Mục tiêu đã lưu</string>
-  <string name="analytics_no_goals">Chưa có mục tiêu được bàn giao từ kho dữ liệu.</string>
+  <string name="analytics_no_goals">Chưa có mục tiêu đã lưu.</string>
   <string name="analytics_cached_error">Lần đồng bộ có lỗi hoặc thiếu quyền. Giữ số liệu tốt đã lưu; kiểm tra trạng thái từng chỉ số.</string>
   <string name="analytics_reason_not_synced">Chưa đồng bộ</string>
   <string name="analytics_reason_permission_required">Thiếu quyền</string>
@@ -370,4 +370,12 @@
 <string name="analytics_metric_follower_growth">Tăng trưởng follower</string>
 <string name="analytics_metric_follower_growth_rate">Tỷ lệ tăng trưởng follower</string>
 <string-array name="analytics_groups"><item>Chủ đề</item><item>Định dạng</item><item>Giờ đăng</item></string-array>
+<string name="analytics_reason_incompatible_scope">Khác kênh hoặc phiên kết nối</string>
+<string name="analytics_reason_incompatible_definition">Khác định nghĩa chỉ số</string>
+<string name="analytics_reason_incompatible_period">Khác kỳ đo</string>
+<string name="analytics_reason_incompatible_source">Khác nguồn dữ liệu</string>
+<string name="analytics_reason_invalid_time_order">Thứ tự thời điểm đo không hợp lệ</string>
+<string name="analytics_reason_invalid_target">Mục tiêu không hợp lệ</string>
+<string name="analytics_goal_followers">Mục tiêu follower</string>
+<string name="analytics_goal_engagement">Mục tiêu tăng tương tác</string>
 </resources>

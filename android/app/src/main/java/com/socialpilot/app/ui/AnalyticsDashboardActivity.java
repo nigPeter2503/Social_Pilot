@@ -68,14 +68,14 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
     }
     private String reading(MetricReading reading) {
         if (reading == null) return "—";
-        return value(reading.value(), reading.missingReason(), reading.freshness(), reading.provenance());
+        return value(reading.value(), reading.missingReason(), reading.freshness(), reading.provenance(), model.unit(reading.definitionId()));
     }
     private String calculated(CalculatedValue value) {
         if (value == null) return "—";
-        return value(value.value(), value.reason(), value.freshness(), value.provenance());
+        return value(value.value(), value.reason(), value.freshness(), value.provenance(), model.unit(value.definitionId()));
     }
-    private String value(Number number, Object reason, Freshness freshness, List<MetricSource> sources) {
-        String result = number == null ? "— · " + missing(reason) : number.toString();
+    private String value(Number number, Object reason, Freshness freshness, List<MetricSource> sources, String unit) {
+        String result = number == null ? "— · " + missing(reason) : number.toString() + ("PERCENT".equals(unit) ? "%" : "");
         if (number != null && reason != null) result += " · " + missing(reason);
         if (freshness != null && Boolean.TRUE.equals(freshness.isStale())) result += " · " + getString(R.string.analytics_stale);
         if (!sources.isEmpty()) {
@@ -88,6 +88,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         details.setText("");
         ((AnalyticsGrowthView) findViewById(R.id.analyticsChart)).setPoints(
                 data == null ? Collections.emptyList() : data.growthPoints());
+        findViewById(R.id.analyticsChart).setVisibility(data == null || data.growthPoints().isEmpty() ? View.GONE : View.VISIBLE);
         if (data == null) return;
         if (data.contentState() == DashboardData.ContentState.UNAVAILABLE) {
             status.setText(R.string.analytics_unavailable);
@@ -110,11 +111,11 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         for (var metric : data.weeklyEngagement()) text.append(calculated(metric.metric())).append("\n");
         text.append("\n").append(getString(R.string.analytics_top)).append("\n");
         for (var post : data.topPosts()) text.append(post.rank()).append(". ")
-                .append(post.post().title()).append(": ").append(calculated(post.selectedMetric())).append("\n");
+                .append(post.post().title() == null ? post.post().postId() : post.post().title()).append(": ").append(calculated(post.selectedMetric())).append("\n");
         text.append("\n").append(getString(R.string.analytics_groups)).append("\n");
         for (var group : data.groupedMetrics()) text.append(group.label()).append(": ").append(calculated(group.metric())).append("\n");
         text.append("\n").append(getString(R.string.analytics_goals)).append("\n");
-        for (var goal : data.goals()) text.append(goal.kind()).append(": ").append(goal.targetValue()).append("\n")
+        for (var goal : data.goals()) text.append(getString(goal.kind() == DashboardData.GoalKind.FOLLOWER_LEVEL ? R.string.analytics_goal_followers : R.string.analytics_goal_engagement)).append(": ").append(goal.targetValue()).append("\n")
                 .append(goal.progress() == null ? "—" : calculated(goal.progress().rawProgress())).append("\n");
         if (data.goals().isEmpty()) text.append(getString(R.string.analytics_no_goals));
         if (!data.errors().isEmpty()) text.append("\n\n").append(getString(R.string.analytics_cached_error));

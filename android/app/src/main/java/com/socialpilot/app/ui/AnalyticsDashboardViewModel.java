@@ -16,7 +16,7 @@ import java.util.*;
 
 /** Cached production consumer. Opening, rotating and reloading never invoke refresh/transport. */
 public final class AnalyticsDashboardViewModel extends AndroidViewModel {
-    public record Selection(String label, DashboardQuery query) { @Override public String toString() { return label; } }
+    public record Selection(String label, DashboardQuery query, String unit) { @Override public String toString() { return label; } }
     private final AppContainer app;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<List<Selection>> choices = new MutableLiveData<>(Collections.emptyList());
@@ -66,12 +66,12 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
                         for (var definition : registry.definitions()) {
                             result.add(new Selection(channel.displayName + " · " + metricName(definition.metricKey()),
                                     new DashboardQuery(List.of(scope), definition.definitionId(), start.getTimeInMillis(), end,
-                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10)));
+                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10), definition.unit()));
                         }
                         for (var definition : registry.derived()) {
                             result.add(new Selection(channel.displayName + " · " + metricName(definition.key().name()),
                                     new DashboardQuery(List.of(scope), definition.id(), start.getTimeInMillis(), end,
-                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10)));
+                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10), definition.unit()));
                         }
                     } catch (RuntimeException unavailableChannel) {
                         // A revoked/expired channel cannot publish cached values into another scope.
@@ -98,6 +98,11 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     public void group(int position) {
         DashboardQuery.Grouping next = DashboardQuery.Grouping.values()[position];
         if (grouping != next) { grouping = next; select(selection); }
+    }
+    public String unit(String definitionId) {
+        List<Selection> values = choices.getValue();
+        if (values != null) for (Selection value : values) if (value.query().metricDefinitionId().equals(definitionId)) return value.unit();
+        return "";
     }
     public String label(String definitionId) {
         List<Selection> values = choices.getValue();

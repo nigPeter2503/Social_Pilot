@@ -333,7 +333,7 @@
   <string name="analytics_reload">Reload saved data</string>
   <string name="analytics_no_channels">No eligible channel. Check its connection and permissions.</string>
   <string name="analytics_loading">Reading saved data…</string>
-  <string name="analytics_unavailable">Cannot read analytics. Sample data does not replace channel data.</string>
+  <string name="analytics_unavailable">Cannot read saved analytics. Try reloading or check the channel status.</string>
   <string name="analytics_stale">Stale data</string>
   <string name="analytics_observed">Observed: %1$s · Collected: %2$s</string>
   <string name="analytics_cache_status">Source: %1$s · Last success: %2$s · Post coverage: %3$d/%4$d</string>
@@ -341,7 +341,7 @@
   <string name="analytics_growth">Follower history and gaps</string>
   <string name="analytics_groups">Group analysis</string>
   <string name="analytics_goals">Saved goals</string>
-  <string name="analytics_no_goals">No goals supplied by the data repository.</string>
+  <string name="analytics_no_goals">No saved goals yet.</string>
   <string name="analytics_cached_error">Sync failed or permission is missing. Saved values remain; check each metric status.</string>
   <string name="analytics_reason_not_synced">Not synced</string>
   <string name="analytics_reason_permission_required">Permission required</string>
@@ -371,4 +371,12 @@
 <string name="analytics_metric_follower_growth">Follower growth</string>
 <string name="analytics_metric_follower_growth_rate">Follower growth rate</string>
 <string-array name="analytics_groups"><item>Topic</item><item>Format</item><item>Publish hour</item></string-array>
+<string name="analytics_reason_incompatible_scope">Different channel or connection revision</string>
+<string name="analytics_reason_incompatible_definition">Incompatible metric definitions</string>
+<string name="analytics_reason_incompatible_period">Incompatible periods</string>
+<string name="analytics_reason_incompatible_source">Incompatible data sources</string>
+<string name="analytics_reason_invalid_time_order">Invalid observation order</string>
+<string name="analytics_reason_invalid_target">Invalid target</string>
+<string name="analytics_goal_followers">Follower target</string>
+<string name="analytics_goal_engagement">Engagement increase target</string>
 </resources>
