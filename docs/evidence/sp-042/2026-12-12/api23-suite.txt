@@ -1,0 +1,521 @@
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.core.InboxDiscoveryDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxDiscoveryDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxDiscoveryDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.core.InboxCacheDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.inbox.InboxUiDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=englishStateMatrixAndScopedRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=englishStateMatrixAndScopedRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=vietnameseStateMatrixAndScopedRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=vietnameseStateMatrixAndScopedRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=channelInvalidationClearsRenderedOldScopeBeforeReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=channelInvalidationClearsRenderedOldScopeBeforeReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=mainNavigationOpensInbox
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=mainNavigationOpensInbox
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=applicationProvidesProductionRepositoryToWorker
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.ProductionCommentWiringDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=applicationProvidesProductionRepositoryToWorker
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.ProductionCommentWiringDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.core.CommentRoomDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=instagramMetricRootNeedsFreshOwnerButNoCommentGrant
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=instagramMetricRootNeedsFreshOwnerButNoCommentGrant
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=checkpointFailureRollsBackCommentAndMembership
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=checkpointFailureRollsBackCommentAndMembership
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reopenedWorkerUsesEncryptedCursorAndKeepsOfflineRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=importedOwnerAndParentStayBoundToChannelAndRevision
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=importedOwnerAndParentStayBoundToChannelAndRevision
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=cleanupAfterNextRevisionPreservesNewQueriesAndOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sameRevisionDisconnectRejectsLateHttpBeforeAndAfterCleanup
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=16
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reconnectReimportsSamePostAndKeepsLocalIdAndOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=16
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reconnectDuringGetCannotCommitOrRetireTheOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=17
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reconnectDuringGetCannotCommitOrRetireTheOtherChannel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=17
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=18
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=18
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sameRevisionTombstoneCleanupRetriesCancellationAndIsIdempotent
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentRoomDeviceTest
+
+INSTRUMENTATION_STATUS: current=18
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+Time: 8.244
+
+OK (18 tests)
+
+INSTRUMENTATION_CODE: -1

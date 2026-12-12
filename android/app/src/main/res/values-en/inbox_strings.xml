@@ -1,6 +1,5 @@
 <resources>
  <string name="inbox_title">Comment inbox</string>
- <string name="inbox_cache_notice">Saved comments only. Network refresh and replies are not available here yet.</string>
  <string name="inbox_channel">All channels</string><string name="inbox_post">All posts</string>
  <string name="inbox_handled">Processing status</string><string name="inbox_all">All statuses</string>
  <string name="inbox_done">Handled</string><string name="inbox_pending">Unhandled</string>
@@ -11,4 +10,28 @@
  <string name="inbox_never">Not completed</string><string name="inbox_content_missing">Content unavailable or deleted</string>
  <string name="inbox_no_matches">No saved comments match these filters. This does not confirm an empty inbox on the platform.</string>
 <string name="inbox_fresh">Recently synced</string><string name="inbox_stale">Old or incomplete cache</string>
+ <string name="inbox_cache_notice">Comments cached per query. Refresh from platform uses the network; replying is a separate step.</string>
+ <string name="inbox_refresh">Refresh from platform</string>
+ <string name="inbox_cancel">Cancel refresh</string>
+ <string name="inbox_unknown_channel">Unnamed channel · %1$s</string>
+ <string name="inbox_unknown_post">Post without cached text · %1$s</string>
+ <string name="inbox_reauth">Reconnect required · cached data retained</string>
+ <string name="inbox_disconnected">Channel disconnected</string>
+ <string name="inbox_sync_error">Sync failed · cached data may be incomplete</string>
+ <string name="inbox_refreshing">Refreshing · cached data retained</string>
+ <string name="inbox_offline_empty">Offline · no cached data</string>
+ <string name="inbox_no_cache">No sync data for this query</string>
+ <string name="inbox_partial">Query partially collected</string>
+ <string name="inbox_empty">Completed query with no matching results</string>
+ <string name="inbox_cached">Reading cached data</string>
+ <string name="inbox_attempt">Last sync attempt</string>
+ <string name="inbox_top_level">Coverage: collected top-level comments; excludes uncollected replies</string>
+ <string name="inbox_replies_scope">Coverage: collected replies query</string>
+ <string name="inbox_source_live">Cached API source</string>
+ <string name="inbox_select">Select to view context</string>
+ <string name="inbox_selection_expired">Context changed. Reload before selecting.</string>
+ <string name="inbox_selected">Selected comment context</string>
+ <string name="inbox_context">Post cached on device</string>
+ <string name="inbox_parent">Parent relationship</string>
+ <string name="inbox_reply_handoff">Reply composer is not available here. Read access does not grant reply access.</string>
 </resources>

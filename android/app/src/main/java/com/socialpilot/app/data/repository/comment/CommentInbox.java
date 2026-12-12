@@ -19,6 +19,25 @@ public final class CommentInbox {
     }
     private record Key(Object platform, String channel, long revision, String commentId) {}
 
+    private static boolean knownParentConflict(StoredComment first, StoredComment second) {
+        var unknown = com.socialpilot.app.data.remote.social.CommentRecord.ParentState.UNKNOWN;
+        return first.parentState != unknown && second.parentState != unknown
+                && (first.parentState != second.parentState
+                    || !Objects.equals(first.parentCommentId, second.parentCommentId));
+    }
+
+    /** Full immutable selection; receiving consumer must resolve ownership/capability again on IO. */
+    public record Selection(CommentPageRequest query, StoredComment comment, CommentRepository.View status) {}
+
+    public static Selection select(Snapshot current, Row target) {
+        if (!current.rows().contains(target)) throw new IllegalArgumentException("Obsolete selection");
+        for (Thread thread : current.threads()) {
+            if (thread.query().queryFingerprint.equals(target.query().queryFingerprint))
+                return new Selection(target.query(), target.comment(), thread.view());
+        }
+        throw new IllegalArgumentException("Missing selection context");
+    }
+
     /** Caller holds the production read transaction. Loading cache never starts collection. */
     public static Snapshot load(List<CommentPageRequest> queries, Filter filter, Reader reader) {
         List<Thread> threads = new ArrayList<>();
@@ -35,7 +54,9 @@ public final class CommentInbox {
                     throw new IllegalStateException("Inbox scope mismatch");
                 Key key = new Key(scope.platform, scope.channelId, scope.connectionRevision, c.observation.commentId);
                 Row previous = rows.get(key);
-                if (previous != null && !previous.comment().localPostId.equals(c.localPostId))
+                if (previous != null && (!previous.comment().localPostId.equals(c.localPostId)
+                        || !previous.comment().observation.postId.equals(c.observation.postId)
+                        || knownParentConflict(previous.comment(), c)))
                     throw new IllegalStateException("Inbox parent conflict");
                 if (previous == null || c.observation.syncedAt > previous.comment().observation.syncedAt)
                     rows.put(key, new Row(q, c));

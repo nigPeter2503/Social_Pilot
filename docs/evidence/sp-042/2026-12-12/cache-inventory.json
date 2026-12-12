@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-12-12T11:26:02.955Z",
+  "source": "Offline read-only SQLite from independent full qcow2 disk copy of original AVD. Original hashes match; copy removed after audit.",
+  "avd": "SP042_CacheAudit",
+  "package": "com.socialpilot.app",
+  "packages": [
+    "package:com.socialpilot.app.manualqa",
+    "package:com.socialpilot.app.test",
+    "package:com.socialpilot.app"
+  ],
+  "databaseVersion": 7,
+  "channels": [],
+  "posts": [],
+  "queries": [],
+  "comments": [],
+  "network": {
+    "wifi": "0",
+    "mobile": "0",
+    "proxy": "10.0.2.2:18896",
+    "airplane": "enabled"
+  },
+  "livePhase": "NOT_RUN",
+  "providerForwarding": "Deny-only proxy has no upstream implementation; read-only SQL only"
+}

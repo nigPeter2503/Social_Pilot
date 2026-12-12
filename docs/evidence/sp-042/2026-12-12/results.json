@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-12",
+  "zone": "Asia/Saigon",
+  "sourceCaptureBase": "99f736e",
+  "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "branch": "feat/sp-042-unified-comment-inbox",
+  "sourceManifestSha256": "26b2e94636a74d0f6a72e94865cd2da2562fe298c6464109236629876583473f",
+  "sourceStatus": "VERIFIED_CONTENT_MANIFEST; publication commit must contain identical source bytes",
+  "schema": "production v7; no schema/migration/shared binding change relative to main",
+  "jvm": {
+    "tests": 795,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 56
+  },
+  "inboxJvm": {
+    "projection": 9,
+    "refreshListener": 4,
+    "total": 13
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "device": {
+    "api23": {
+      "suite": 18,
+      "restartSeed": 2,
+      "restartResume": 2,
+      "workerFixtureRunner": 1,
+      "total": 23
+    },
+    "api36": {
+      "suite": 18,
+      "restartSeed": 2,
+      "restartResume": 2,
+      "workerFixtureRunner": 1,
+      "total": 23
+    },
+    "totalFinalExecutions": 46,
+    "runnerNote": "Default AndroidJUnitRunner for real application tests; CommentDeviceRunner only for productionRoomCancellationKeepsOtherAndNewRevisionWork. Two phase-dependent methods excluded from general suite; actually executed in seed/resume. Both runner APKs are built from the final identical source manifest; the runner property changes only instrumentation application selection.",
+    "source": "MO_PHONG/isolated Room/renderer; normal AppContainer v7 binding verified; no live acceptance",
+    "filters": "Room exact IDs and combinations, reauth cache, scoped cleanup; actual UI spinner selection exact IDs with real cache NOT_RUN",
+    "screenshots": "View captures with actual theme background after rendering MO_PHONG, not device-wide screenshots or provider data. Manual large-font visual audit NOT_RUN"
+  },
+  "refresh": "Repository/coordinator MockWebServer JVM regression + listener ownership tests. No provider refresh invoked.",
+  "provider": {
+    "approvedGet": 0,
+    "approvedWrite": 0,
+    "livePhase": "NOT_RUN",
+    "newMetaDispatchByTask": 0,
+    "cacheAudit": "Wi-Fi/data off, airplane enabled, deny-only proxy with no upstream; host snapshot loopback only. This is not a whole-session packet capture proving all-app zero IO."
+  },
+  "realCache": {
+    "originalPackage": {
+      "database": 7,
+      "channels": 0,
+      "posts": 0,
+      "queries": 0,
+      "comments": 0
+    },
+    "manualqa": {
+      "database": 6,
+      "channels": 2,
+      "posts": 1,
+      "queries": 0,
+      "comments": 0,
+      "storedCapabilities": "EMPTY"
+    },
+    "realThreadsOnIntegratedInbox": "NOT_VERIFIED_NO_USABLE_CACHE",
+    "rawTemporaryDb": "DELETED",
+    "auditClone": "DELETED_AFTER_HASH_VERIFICATION",
+    "originalIntegrity": "all recorded hash/size/mtime MATCH"
+  },
+  "gates": {
+    "issue44RealCommentsAndFilters": "NOT_MET_API_THAT; local fixtures PASS",
+    "issue44OfflineRestartAndStates": "PARTIAL: fixture restart and VI/EN PASS, true two-thread cache unavailable",
+    "briefW45F6B1": "NOT_MET_API_THAT",
+    "briefW45F9B2": "NOT_MET_API_THAT",
+    "briefW45StatesViEn": "PASS_MO_PHONG; human visual review pending"
+  },
+  "notRun": [
+    "True FB+IG threads on integrated inbox",
+    "Real three-filter expected/actual IDs",
+    "Real refresh twice/dedup on this source",
+    "Real two-thread timestamps after offline process restart",
+    "Full device large-font/accessibility visual audit",
+    "Full migration matrix on this source (schema unchanged)",
+    "Minh/Thien consumer ACK and 2 human approvals"
+  ],
+  "publication": "Draft PR only; actual publication head/CI/reviews in external SP-042-PUBLICATION-2026-12-12.json and PR readback; no request review/comment/merge/Done",
+  "apks": [
+    {
+      "file": "production-app.apk",
+      "bytes": 9205647,
+      "sha256": "6c1478297beff17b5d468dc521328f74717c6547e8e8d4d83fb9e06ff040525d"
+    },
+    {
+      "file": "production-test.apk",
+      "bytes": 1347178,
+      "sha256": "6198662a237b868107f0d283dae82c5fc9b1c18c60acf4c4befbe025187e8bb2"
+    },
+    {
+      "file": "qa-app.apk",
+      "bytes": 9205668,
+      "sha256": "1d18cb9bad11c3bf44ba5e97d44f63dc4fe1d9c04ddb2701e3cd681d391a9847"
+    },
+    {
+      "file": "qa-test-default.apk",
+      "bytes": 1347176,
+      "sha256": "13fa5daceec4e5f7e5c7e234d17aff1b987bfd4025eb82c41a7935ca77ad85c0"
+    },
+    {
+      "file": "qa-test-fixture.apk",
+      "bytes": 1353498,
+      "sha256": "ba6d316dc829aca1703fab79a18a7eb8255dd18bb86336650ac7c1555128405d"
+    }
+  ]
+}

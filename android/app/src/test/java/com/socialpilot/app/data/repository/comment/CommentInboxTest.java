@@ -63,4 +63,31 @@ public class CommentInboxTest {
         CommentInbox.load(List.of(query("a",1)),new CommentInbox.Filter(null,null,CommentStore.Handled.ALL),
                 (q,h) -> view(row("a","id","first",1L),row("a","id","other",2L)));
     }
+    @Test public void platformAndRevisionArePartOfIdentity() {
+        var fb=query("a",1);
+        var ig=new CommentPageRequest(CommentPageRequest.Account.INSTAGRAM_PROFESSIONAL,"a",1,"account","external",
+                CommentPageRequest.Target.POST,"external",null,CommentPageRequest.Query.IG_COMMENTS,1,null,"v27.0",null);
+        var newer=new CommentPageRequest(CommentPageRequest.Account.FACEBOOK_PAGE,"a",2,"account","external",
+                CommentPageRequest.Target.POST,"external",null,CommentPageRequest.Query.FB_TOPLEVEL,1,null,"v27.0",null);
+        var result=CommentInbox.load(List.of(fb,ig,newer),new CommentInbox.Filter(null,null,CommentStore.Handled.ALL),(q,h)->{
+            String payload=json.toJson(row("a","same","local",null)).replace("FACEBOOK",q.platform.name())
+                    .replace("\"connectionRevision\":1","\"connectionRevision\":"+q.connectionRevision);
+            return view(json.fromJson(payload,StoredComment.class));
+        }); assertEquals(3,result.rows().size());
+    }
+    @Test public void selectionCarriesScopeQueryStatusAndRejectsOldRows() {
+        var result=CommentInbox.load(List.of(query("a",1)),new CommentInbox.Filter(null,null,CommentStore.Handled.ALL),
+                (q,h)->view(row("a","id","local",null)));
+        var selected=CommentInbox.select(result,result.rows().get(0));
+        assertEquals("a",selected.query().channelId);assertEquals("local",selected.comment().localPostId);
+        assertEquals(123L,(long)selected.status().lastCompleteSyncAt());
+        var empty=new CommentInbox.Snapshot(result.threads(),Collections.emptyList());
+        assertThrows(IllegalArgumentException.class,()->CommentInbox.select(empty,result.rows().get(0)));
+    }
+    @Test(expected=IllegalStateException.class) public void conflictingKnownParentsCannotBeDeduplicated() {
+        StoredComment first=json.fromJson(json.toJson(row("a","id","local",null)).replace("\"observation\"",
+                "\"parentState\":\"KNOWN\",\"parentCommentId\":\"first\",\"observation\""),StoredComment.class);
+        StoredComment second=json.fromJson(json.toJson(first).replace("first","second"),StoredComment.class);
+        CommentInbox.load(List.of(query("a",1)),new CommentInbox.Filter(null,null,CommentStore.Handled.ALL),(q,h)->view(first,second));
+    }
 }

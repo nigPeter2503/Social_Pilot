@@ -1,0 +1,75 @@
+{
+  "connections": [
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 51463,
+      "RemoteAddress": "::1",
+      "RemotePort": 51443,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 51462,
+      "RemoteAddress": "::1",
+      "RemotePort": 51460,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 51443,
+      "RemoteAddress": "::1",
+      "RemotePort": 51463,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 51445,
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 51444,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 51444,
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 51445,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 51442,
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 51441,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 51441,
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 51442,
+      "OwningProcess": 12516
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5589,
+      "RemoteAddress": "127.0.0.1",
+      "RemotePort": 51452,
+      "OwningProcess": 12516
+    }
+  ],
+  "proxyImplementation": "deny-only; no upstream sockets",
+  "limitation": "Point-in-time host socket snapshot; not a packet capture of all traffic",
+  "processes": [
+    {
+      "ProcessId": 20792,
+      "ParentProcessId": 10744,
+      "Name": "emulator.exe"
+    },
+    {
+      "ProcessId": 12516,
+      "ParentProcessId": 20792,
+      "Name": "qemu-system-x86_64-headless.exe"
+    }
+  ],
+  "observedAt": "2026-12-12T11:26:47.7599327Z"
+}
