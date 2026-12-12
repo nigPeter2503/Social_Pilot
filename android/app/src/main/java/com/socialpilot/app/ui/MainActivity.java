@@ -299,6 +299,8 @@ public final class MainActivity extends AppCompatActivity {
         });
         binding.saveButton.setOnClickListener(view -> saveBrief(false));
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
+        binding.openDashboardButton.setOnClickListener(view ->
+                startActivity(new Intent(this, DashboardActivity.class)));
         binding.openPrototype.setOnClickListener(view ->
                 startActivity(new Intent(this, PrototypeActivity.class)));
         handleOAuthIntent(getIntent());

@@ -97,6 +97,7 @@ public final class CommentWorkDeviceTest {
         fixture.holdResponse = false;
         ExecutorService workers = Executors.newFixedThreadPool(2);
         RetryScheduler scheduler = new RetryScheduler();
+        var original = androidx.work.impl.WorkManagerImpl.getInstance(app);
         WorkManagerTestInitHelper.initializeTestWorkManager(app, new Configuration.Builder()
                 .setExecutor(workers).setClock(fixture::nowMillis).setRunnableScheduler(scheduler).build(),
                 WorkManagerTestInitHelper.ExecutorsMode.USE_TIME_BASED_SCHEDULING);
@@ -141,12 +142,18 @@ public final class CommentWorkDeviceTest {
             assertNull(cached.retryAt());
         } finally {
             wm.cancelAllWork().getResult().get(10, TimeUnit.SECONDS);
-            workers.shutdownNow();
+            try {
+                WorkManagerTestInitHelper.closeWorkDatabase();
+            } finally {
+                androidx.work.impl.WorkManagerImpl.setDelegate(original);
+                workers.shutdownNow();
+            }
         }
     }
 
     @Test public void invalidatedWorkCancelsRunningAndNetworkConstrainedQueries() throws Exception {
         ExecutorService workers = Executors.newFixedThreadPool(3);
+        var original = androidx.work.impl.WorkManagerImpl.getInstance(app);
         WorkManagerTestInitHelper.initializeTestWorkManager(app, new Configuration.Builder().setExecutor(workers).build());
         wm = WorkManager.getInstance(app);
         var driver = WorkManagerTestInitHelper.getTestDriver(app);
@@ -225,7 +232,12 @@ public final class CommentWorkDeviceTest {
             assertEquals(1, fixture.repo.loadCached(fresh, CommentStore.Handled.ALL).rows().size());
         } finally {
             fixture.release.countDown();
-            workers.shutdownNow();
+            try {
+                WorkManagerTestInitHelper.closeWorkDatabase();
+            } finally {
+                androidx.work.impl.WorkManagerImpl.setDelegate(original);
+                workers.shutdownNow();
+            }
         }
     }
 
