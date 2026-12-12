@@ -1,0 +1,50 @@
+[
+  {
+    "phase": "O1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D",
+    "nonce": "8f28ad6fe47547c18cad26884215233d",
+    "at": "2026-12-11T14:08:01.218Z"
+  },
+  {
+    "phase": "VR",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+    "nonce": "828f0f6f9cef483f9333a2252d2ddbfa",
+    "at": "2026-12-11T14:08:43.931Z"
+  },
+  {
+    "phase": "VC",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+    "nonce": "490e296806c546b0b4d1fdc7eaf03851",
+    "at": "2026-12-11T14:08:59.323Z"
+  },
+  {
+    "phase": "VS",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+    "nonce": "908798a13438491189f6f96745d71910",
+    "at": "2026-12-11T14:09:15.259Z"
+  },
+  {
+    "phase": "VS2",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+    "nonce": "6642f35f58b34d26bfbab9769112af77",
+    "at": "2026-12-11T15:45:04.799Z"
+  },
+  {
+    "phase": "RESOLVE_L1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1",
+    "nonce": "f9819cc033f4432c95f1fef079c9e0dc",
+    "at": "2026-12-11T16:21:38.170Z"
+  },
+  {
+    "phase": "NEW_VS",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+    "nonce": "7fe15f5354914c00b6a133143a8596b4",
+    "at": "2026-12-11T16:39:10.983Z"
+  },
+  {
+    "phase": "SHARES_OBJECT_D1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cfrom%7Bid%7D%2Cparent_id%2Cattachments.limit(1)%7Btype%2Ctarget%7Bid%7D%7D%2Cshares",
+    "nonce": "294112f95bb740c2832dc80b77af0220",
+    "at": "2026-12-12T07:26:22.151Z"
+  }
+]

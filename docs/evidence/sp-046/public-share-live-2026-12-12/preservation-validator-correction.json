@@ -1,0 +1,10 @@
+{
+  "status": "OFFLINE_VALIDATOR_ENUM_CORRECTION_RECHECK_PASS",
+  "firstFailure": "Expected FB_COMMENTS but actual approved query is FB_COMMENTS_TOPLEVEL",
+  "sourceEvidence": "PostRequest.Query and Sp046PublicSharePlan.query(NEW_VC)",
+  "changed": "Validator exact query label only; target/grant/history/data invariants retained",
+  "noNewGetBootInstallOrDataMutation": true,
+  "initialCleanupStatus": "RESTORED_PRESERVATION_NOT_VERIFIED",
+  "originalValidatorSha256": "3de920b0d427e3dcf934742bb76b50a6065f10e24fcd5de7473df322bd038bae",
+  "correctedValidatorSha256": "d7146f687ac3a8793fa5e033c03770104323c036301de77dce724e1cd62be9bc"
+}

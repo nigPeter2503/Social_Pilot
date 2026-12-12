@@ -1,0 +1,12 @@
+
+com.socialpilot.app.ui.EffectiveTopicPickerDeviceTest:..
+com.socialpilot.app.data.repository.FeedSuggestionDeviceTest:...
+com.socialpilot.app.ui.SharedUrlSessionDeviceTest:.....
+com.socialpilot.app.ui.AnalyticsDashboardDeviceTest:
+com.socialpilot.app.ui.AnalyticsDashboardDeviceTest:..
+
+Time: 28.746
+
+OK (14 tests)
+
+

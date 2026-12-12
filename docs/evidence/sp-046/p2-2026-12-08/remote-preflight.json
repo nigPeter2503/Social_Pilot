@@ -1,0 +1,72 @@
+{
+  "observedAt": "2026-12-08T13:49:57.9142482Z",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "pulls": [
+    {
+      "title": "feat(analytics): register Snapshot production v7 / 6-to-7 [SP-045]",
+      "checks": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48033137708/job/147363000872"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48033137708/job/147363000327"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48033123759/job/147362956116"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48033123759/job/147362955775"
+        }
+      ],
+      "number": 119,
+      "head": "16844251ac6e97a88d75d3ec305c36830658d53c",
+      "state": "open",
+      "base": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1"
+    },
+    {
+      "title": "feat(analytics): persist query projections with gated production binding [SP-046]",
+      "checks": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48019082802/job/147315348609"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48019082802/job/147315348249"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48019073083/job/147315315812"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/48019073083/job/147315315244"
+        }
+      ],
+      "number": 127,
+      "head": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+      "state": "open",
+      "base": "1bbf86b1e61c4060ada05f47f54021a12f2053f7"
+    }
+  ]
+}

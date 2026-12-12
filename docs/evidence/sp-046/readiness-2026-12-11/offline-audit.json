@@ -1,0 +1,112 @@
+{
+  "ticket": "SP-046",
+  "kind": "OFFLINE_READINESS_AUDIT_NO_NEW_PROVIDER_IO",
+  "metaGet": 0,
+  "budget": {
+    "requestedGet": 10,
+    "approvedGet": 0,
+    "usedGet": 0,
+    "exactUrls": 4,
+    "byUrl": {
+      "owner": 1,
+      "reaction": 3,
+      "comment": 3,
+      "share": 3
+    }
+  },
+  "followerReconciliation": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "scopeRevision": 1,
+      "source": "EXISTING_FILTERED_API_THAT_CAPTURE_OFFLINE_ONLY",
+      "points": [
+        {
+          "snapshotId": "b91d4155-88db-4db0-a145-9cbd1d5530c9",
+          "collectionId": "d855ff07-9891-4a1c-bf0e-b5e61a096722",
+          "attemptId": "3fabfe2f-5fae-4f19-920d-d7b238e3ad66",
+          "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+          "observedAt": 1796931006328,
+          "collectedAt": 1796931006328,
+          "value": 1
+        },
+        {
+          "snapshotId": "83534a4c-d849-40a3-9bb8-2e1fe0d24316",
+          "collectionId": "d97deb19-aa49-4bd9-b223-f3b0d0fc531f",
+          "attemptId": "0e878739-32b4-4498-b4fd-eb3f7c6f4d70",
+          "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+          "observedAt": 1796931103145,
+          "collectedAt": 1796931103145,
+          "value": 1
+        }
+      ],
+      "delta": 0,
+      "growthPercent": 0
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "scopeRevision": 1,
+      "source": "EXISTING_FILTERED_API_THAT_CAPTURE_OFFLINE_ONLY",
+      "points": [
+        {
+          "snapshotId": "2bd526a1-65d6-44d7-bbff-b59d8ed1f7a8",
+          "collectionId": "9d937820-7a27-4378-bb3f-4bd8a9baeeeb",
+          "attemptId": "73ebaf96-d28a-44e2-b1ff-8a1e8a572ff8",
+          "definitionId": "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1",
+          "observedAt": 1796931010131,
+          "collectedAt": 1796931010131,
+          "value": 1
+        },
+        {
+          "snapshotId": "4c8dcd9e-c47d-4c87-8c93-afa3df5c2ae5",
+          "collectionId": "be4f3d75-b188-4fd0-a126-10ccec7226c8",
+          "attemptId": "acdb05b8-ab43-436f-bf1d-7dc1014efe36",
+          "definitionId": "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1",
+          "observedAt": 1796931106705,
+          "collectedAt": 1796931106705,
+          "value": 1
+        }
+      ],
+      "delta": 0,
+      "growthPercent": 0
+    }
+  ],
+  "historicalPost": {
+    "providerPostId": "1427548503779474_122109617565532657",
+    "historicalChannelId": "996a93c8-81e4-420a-ac03-943cf2179ff8",
+    "currentCloneChannelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "localIdReuseAllowed": false,
+    "currentCloneLocalId": "REQUIRED_FRESH_LOCAL_READBACK"
+  },
+  "grantAnchor": {
+    "kind": "HISTORICAL_NOT_CURRENT_PREFLIGHT",
+    "digest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "productionAlignment": "NULL_NO_INDEPENDENT_PROOF",
+  "realEngagementAcceptance": "NOT_RUN_MISSING_COMPATIBLE_COMPONENT_INPUTS_AND_ALIGNMENT",
+  "realRateAcceptance": "NOT_RUN_DOCUMENTED_IMPRESSION_DEPRECATION_NO_EQUIVALENT_DENOMINATOR",
+  "syntheticOrExplorerSamplesImportedIntoProduction": false,
+  "sourceSha256": [
+    {
+      "path": "docs/evidence/sp-045/seven-get-resume-2026-12-11/F2.json",
+      "sha256": "d2d7549115963f67a3aa50b4ad0f53684233454573af2268f48c524f853de075"
+    },
+    {
+      "path": "docs/evidence/sp-045/seven-get-resume-2026-12-11/F3.json",
+      "sha256": "6df44b9a456d7d94798f7e8e9a9678c09e2c12ed3bf8ade4ab586494b56cce6c"
+    },
+    {
+      "path": "docs/evidence/sp-045/seven-get-resume-2026-12-11/I2.json",
+      "sha256": "13a979aa54a7f60ee6422701637dd029f4a0205da9f01b996f5e743b5a1dc3b3"
+    },
+    {
+      "path": "docs/evidence/sp-045/seven-get-resume-2026-12-11/I3.json",
+      "sha256": "746ea72d64d42bee137c409804f4d198746fbd27a556a539faf128528e6d5d07"
+    },
+    {
+      "path": "docs/contracts/sp046-meta-get-proposal.json",
+      "sha256": "bb54f8f6225a2836f47d3b67527d6533283cb12af4691aac8bdc565fb08ce374"
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 package com.socialpilot.app.ui;
 
 import android.content.Context;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
+import com.socialpilot.app.domain.editor.SharedUrlParser;
+import com.socialpilot.app.data.repository.PublicArticleRepository;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Rect;
@@ -117,6 +122,10 @@ public final class MainActivity extends AppCompatActivity {
     private String choosingBriefId;
     private long choosingBriefRevision;
     private boolean loadingBrief;
+    private String suspendedChoosingBriefId;
+    private long suspendedChoosingBriefRevision;
+    private SparseArray<Parcelable> suspendedChoosingInputs;
+    private final Map<Platform, Scope> suspendedChoosingTargets = new EnumMap<>(Platform.class);
     private SparseArray<Parcelable> newBriefInputs;
     private final Map<Platform, Scope> newBriefTargets = new EnumMap<>(Platform.class);
     private final Map<Platform, String> connectionErrors = new EnumMap<>(Platform.class);
@@ -141,6 +150,15 @@ public final class MainActivity extends AppCompatActivity {
                 .putExtra(OPEN_CONNECTION_PLATFORM, platform.name());
         context.startActivity(intent);
     }
+
+    private final ActivityResultLauncher<Intent> suggestions = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent data = result.getData();
+                if (result.getResultCode() == RESULT_OK && data != null && !savingBrief) {
+                    applySuggestion(data.getStringExtra(TopicSuggestionsActivity.TOPIC),
+                            data.getStringExtra(TopicSuggestionsActivity.SOURCE_URL));
+                }
+            });
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -177,7 +195,10 @@ public final class MainActivity extends AppCompatActivity {
         clearErrorWhenValid(binding.toneLayout);
         clearErrorWhenValid(binding.sourceLayout);
         binding.sourceUrlSwitch.setOnCheckedChangeListener((button, checked) -> {
-            if (!checked) binding.sourceLayout.setError(null);
+            if (!checked) {
+                binding.sourceLayout.setError(null);
+                model.clearImportState();
+            }
         });
         LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
         String uiLanguage = appLocales.isEmpty()
@@ -279,10 +300,18 @@ public final class MainActivity extends AppCompatActivity {
                 String id = model.savedBriefId();
                 boolean openAi = startAfterSave;
                 startAfterSave = false;
+                if (suspendedChoosingBriefId != null) {
+                    model.acknowledge();
+                    restoreSuspendedAssignment();
+                    showPanel(Panel.BRIEF, true);
+                    if (openAi && id != null) openAgent(id, true);
+                    else Toast.makeText(this, R.string.sp_brief_saved, Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 boolean assigned = choosingBriefId != null;
                 choosingBriefId = null;
                 if (assigned) restoreNewBrief();
-                else clearBriefInputs();
+                else { clearBriefInputs(); model.clearImportState(); }
                 model.acknowledge();
                 if (assigned || openAi) {
                     setBriefInputsEnabled(true);
@@ -297,13 +326,67 @@ public final class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, R.string.save_error, Toast.LENGTH_SHORT).show(); model.acknowledge();
             }
         });
+        model.importState().observe(this, state -> {
+            if (panel != Panel.BRIEF || !binding.sourceUrlSwitch.isChecked()) {
+                binding.inspectSourceButton.setEnabled(true);
+                binding.sourceImportStatus.setText("");
+                return;
+            }
+            binding.inspectSourceButton.setEnabled(state.status != MainViewModel.ImportStatus.LOADING);
+            if (state.status == MainViewModel.ImportStatus.LOADING) {
+                binding.sourceImportStatus.setText(R.string.source_loading);
+            } else if (state.status == MainViewModel.ImportStatus.DONE) {
+                PublicArticleRepository.Result result = state.result;
+                String currentSource = String.valueOf(binding.sourceInput.getText()).trim();
+                if (!currentSource.equals(result.requestedUrl)
+                        && !currentSource.equals(result.url)) {
+                    binding.sourceImportStatus.setText("");
+                    return;
+                }
+                if (result.isSuccess()) {
+                    binding.sourceImportStatus.setText(getString(R.string.source_inspected, result.url));
+                    if (String.valueOf(binding.sourceInput.getText()).trim()
+                            .equals(result.requestedUrl)) {
+                        // Keep the exact citation selected by the user, including query/fragment.
+                        // Redirect destinations are metadata provenance, not replacement sources.
+                        if (String.valueOf(binding.topicInput.getText()).trim().isEmpty()) {
+                            String suggestion = result.title.isEmpty() ? result.description
+                                    : result.title + (result.description.isEmpty() ? ""
+                                    : "\n" + result.description);
+                            binding.topicInput.setText(suggestion);
+                        }
+                    }
+                } else {
+                    binding.sourceImportStatus.setText(getString(R.string.source_unavailable,
+                            importFailureMessage(result.failure)));
+                }
+            } else {
+                binding.sourceImportStatus.setText("");
+            }
+        });
+        binding.inspectSourceButton.setOnClickListener(view -> {
+            String url = String.valueOf(binding.sourceInput.getText()).trim();
+            if (!binding.sourceUrlSwitch.isChecked() || url.contains("\n")
+                    || !validHttpUrl(url)) {
+                binding.sourceImportStatus.setText(R.string.source_manual);
+                return;
+            }
+            if (!isOnline()) {
+                binding.sourceImportStatus.setText(getString(R.string.source_unavailable,
+                        getString(R.string.source_reason_network)));
+                return;
+            }
+            model.inspectSource(url);
+        });
         binding.saveButton.setOnClickListener(view -> saveBrief(false));
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
+        binding.openSuggestionsButton.setOnClickListener(view -> suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
         binding.openDashboardButton.setOnClickListener(view ->
-                startActivity(new Intent(this, DashboardActivity.class)));
+                startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
         binding.openPrototype.setOnClickListener(view ->
                 startActivity(new Intent(this, PrototypeActivity.class)));
         handleOAuthIntent(getIntent());
+        if (savedInstanceState == null) handleShareIntent(getIntent());
         showConnection(getIntent());
     }
 
@@ -319,6 +402,15 @@ public final class MainActivity extends AppCompatActivity {
         choosingBriefId = restored == null ? null : restored.getString("choosingBriefId");
         choosingBriefRevision = restored == null ? 0 : restored.getLong("choosingBriefRevision");
         if (restored != null) {
+            suspendedChoosingBriefId = restored.getString("suspendedChoosingBriefId");
+            suspendedChoosingBriefRevision = restored.getLong("suspendedChoosingBriefRevision");
+            suspendedChoosingInputs = restored.getSparseParcelableArray("suspendedChoosingInputs");
+            for (Platform platform : Platform.values()) {
+                Scope scope = readTarget(restored, "suspendedChoosing.", platform);
+                if (scope != null) suspendedChoosingTargets.put(platform, scope);
+            }
+        }
+        if (restored != null) {
             newBriefInputs = restored.getSparseParcelableArray("newBriefInputs");
             for (Platform platform : Platform.values()) {
                 Scope scope = readTarget(restored, "newBrief.", platform);
@@ -328,6 +420,11 @@ public final class MainActivity extends AppCompatActivity {
         workspaceBack = new OnBackPressedCallback(false) {
             @Override public void handleOnBackPressed() {
                 if (savingBrief) return;
+                if (suspendedChoosingBriefId != null && panel == Panel.BRIEF) {
+                    restoreSuspendedAssignment();
+                    showPanel(Panel.BRIEF, true);
+                    return;
+                }
                 if (panel == Panel.CONNECT && returnToBrief) {
                     returnToBrief = false;
                     showPanel(Panel.BRIEF, true);
@@ -379,6 +476,10 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private void showPanel(Panel next, boolean resetScroll) {
+        if (panel == Panel.BRIEF && next != Panel.BRIEF) model.clearImportState();
+        if (suspendedChoosingBriefId != null && next != Panel.BRIEF && next != Panel.CONNECT) {
+            restoreSuspendedAssignment();
+        }
         if (resetScroll) {
             View focused = getCurrentFocus();
             if (focused != null) {
@@ -750,6 +851,14 @@ public final class MainActivity extends AppCompatActivity {
         outState.putBoolean("languageExpanded", binding.briefLanguageFields.getVisibility() == View.VISIBLE);
         outState.putString("choosingBriefId", choosingBriefId);
         outState.putLong("choosingBriefRevision", choosingBriefRevision);
+        outState.putString("suspendedChoosingBriefId", suspendedChoosingBriefId);
+        outState.putLong("suspendedChoosingBriefRevision", suspendedChoosingBriefRevision);
+        if (suspendedChoosingInputs != null) {
+            outState.putSparseParcelableArray("suspendedChoosingInputs", suspendedChoosingInputs);
+        }
+        for (Map.Entry<Platform, Scope> target : suspendedChoosingTargets.entrySet()) {
+            writeTarget(outState, "suspendedChoosing.", target.getKey(), target.getValue());
+        }
         for (Map.Entry<Platform, String> error : connectionErrors.entrySet()) {
             outState.putString("connectionError." + error.getKey().name(), error.getValue());
         }
@@ -773,13 +882,18 @@ public final class MainActivity extends AppCompatActivity {
         binding.audienceInput.setEnabled(editable);
         binding.toneInput.setEnabled(editable);
         binding.sourceInput.setEnabled(editable);
+        binding.openSuggestionsButton.setEnabled(editable);
         binding.sourceUrlSwitch.setEnabled(editable);
         binding.contentLanguageVi.setEnabled(editable);
         binding.contentLanguageEn.setEnabled(editable);
     }
 
     @Override protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent); setIntent(intent); handleOAuthIntent(intent);
+        super.onNewIntent(intent);
+        if (intent != null && Intent.ACTION_SEND.equals(intent.getAction())) {
+            handleShareIntent(intent); return;
+        }
+        setIntent(intent); handleOAuthIntent(intent);
         showConnection(intent);
     }
 
@@ -797,6 +911,113 @@ public final class MainActivity extends AppCompatActivity {
         showPanel(Panel.CONNECT, false);
         reveal(button);
     }
+
+    private void handleShareIntent(Intent intent) {
+        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        String mime = intent.getType();
+        String text = intent.getStringExtra(Intent.EXTRA_TEXT);
+        if (!"text/plain".equals(mime)) {
+            Toast.makeText(this, R.string.share_invalid_type, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String url = SharedUrlParser.firstPublicWebUrl(text);
+        if (url == null) {
+            Toast.makeText(this, R.string.share_invalid_url, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String existing = String.valueOf(binding.sourceInput.getText()).trim();
+        if (choosingBriefId == null && !existing.isEmpty() && (!binding.sourceUrlSwitch.isChecked()
+                || !existing.equals(url))) {
+            new AlertDialog.Builder(this).setMessage(R.string.share_replace_source)
+                    .setPositiveButton(R.string.share_replace, (dialog, which) -> applySharedUrl(url))
+                    .setNegativeButton(android.R.string.cancel, null).show();
+        } else {
+            applySharedUrl(url);
+        }
+    }
+
+    private void suspendAssignmentForIncomingBrief() {
+        if (choosingBriefId != null) {
+            suspendedChoosingBriefId = choosingBriefId;
+            suspendedChoosingBriefRevision = choosingBriefRevision;
+            suspendedChoosingInputs = new SparseArray<>();
+            binding.briefPanel.saveHierarchyState(suspendedChoosingInputs);
+            suspendedChoosingTargets.clear();
+            suspendedChoosingTargets.putAll(pendingTargets);
+            for (Map.Entry<Platform, Snapshot> target : selectedTargets.entrySet()) {
+                suspendedChoosingTargets.put(target.getKey(), target.getValue().scope);
+            }
+            choosingBriefId = null;
+            clearBriefInputs();
+            setBriefInputsEnabled(true);
+        }
+    }
+
+    private void applySharedUrl(String url) {
+        suspendAssignmentForIncomingBrief();
+        showPanel(Panel.BRIEF, true);
+        setBriefLanguageExpanded(true);
+        model.clearImportState();
+        binding.sourceUrlSwitch.setChecked(true);
+        binding.sourceInput.setText(url);
+        binding.sourceLayout.setError(null);
+        reveal(binding.sourceInput);
+        Toast.makeText(this, R.string.share_ready, Toast.LENGTH_SHORT).show();
+    }
+
+    private void applySuggestion(String topic, String url) {
+        if (topic == null || topic.trim().isEmpty() || !validHttpUrl(url)) return;
+        Runnable apply = () -> {
+            suspendAssignmentForIncomingBrief();
+            showPanel(Panel.BRIEF, true);
+            setBriefLanguageExpanded(true);
+            binding.topicInput.setText(topic);
+            binding.sourceUrlSwitch.setChecked(true);
+            binding.sourceInput.setText(url);
+            binding.topicLayout.setError(null);
+            binding.sourceLayout.setError(null);
+            reveal(binding.sourceInput);
+        };
+        if (binding.topicInput.length() > 0 || binding.sourceInput.length() > 0) {
+            new AlertDialog.Builder(this).setMessage(R.string.suggestions_replace)
+                    .setPositiveButton(R.string.suggestions_replace_yes, (dialog, which) -> apply.run())
+                    .setNegativeButton(android.R.string.cancel, null).show();
+        } else {
+            apply.run();
+        }
+    }
+
+    private void restoreSuspendedAssignment() {
+        model.clearImportState();
+        clearBriefInputs();
+        choosingBriefId = suspendedChoosingBriefId;
+        choosingBriefRevision = suspendedChoosingBriefRevision;
+        if (suspendedChoosingInputs != null) binding.briefPanel.restoreHierarchyState(suspendedChoosingInputs);
+        pendingTargets.putAll(suspendedChoosingTargets);
+        suspendedChoosingBriefId = null;
+        suspendedChoosingInputs = null;
+        suspendedChoosingTargets.clear();
+        setBriefInputsEnabled(true);
+        renderTargetOptions();
+    }
+
+    private String importFailureMessage(PublicArticleRepository.Failure failure) {
+        switch (failure) {
+            case INVALID_URL: return getString(R.string.source_reason_invalid);
+            case PRIVATE_HOST: return getString(R.string.source_reason_private);
+            case LOGIN_REQUIRED: return getString(R.string.source_reason_login);
+            case PAYWALL: return getString(R.string.source_reason_paywall);
+            case RATE_LIMIT: return getString(R.string.source_reason_rate);
+            case NON_HTML: return getString(R.string.source_reason_non_html);
+            case TOO_LARGE: return getString(R.string.source_reason_too_large);
+            case EMPTY_METADATA: return getString(R.string.source_reason_empty);
+            case REDIRECT_LIMIT: return getString(R.string.source_reason_redirect);
+            case HTTP_ERROR: return getString(R.string.source_reason_http);
+            default: return getString(R.string.source_reason_network);
+        }
+    }
+
+
 
     private void handleOAuthIntent(Intent intent) {
         if (intent == null || intent.getData() == null) return;
@@ -1013,6 +1234,12 @@ public final class MainActivity extends AppCompatActivity {
 
     private void postNetworkRefresh() {
         new Handler(Looper.getMainLooper()).post(this::refreshNetworkStatus);
+    }
+
+    private boolean isOnline() {
+        ConnectivityManager manager = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        NetworkCapabilities caps = manager == null ? null : manager.getNetworkCapabilities(manager.getActiveNetwork());
+        return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 
     private void refreshNetworkStatus() {

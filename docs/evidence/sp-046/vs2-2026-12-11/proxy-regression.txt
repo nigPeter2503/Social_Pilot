@@ -1,0 +1,7 @@
+PASS direct invalid
+PASS nested invalid
+PASS fragmented nested invalid
+PASS unarmed Graph
+PASS excess local wrapper
+PASS wrong inner port
+6/6 PASS; only loopback sockets, zero upstream/Meta

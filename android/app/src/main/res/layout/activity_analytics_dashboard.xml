@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="16dp">
+    <Button android:id="@+id/analyticsBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sp_back" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_title" android:textAppearance="@style/TextAppearance.SocialPilot.Title" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_cache_hint" />
+    <Spinner android:id="@+id/analyticsSelector" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/analytics_selector" />
+    <Spinner android:id="@+id/analyticsGrouping" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/analytics_groups" />
+    <Button android:id="@+id/analyticsReload" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_reload" />
+    <TextView android:id="@+id/analyticsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
+    <com.socialpilot.app.ui.AnalyticsGrowthView android:id="@+id/analyticsChart" android:layout_width="match_parent" android:layout_height="180dp" android:contentDescription="@string/analytics_growth" />
+    <LinearLayout android:id="@+id/analyticsTopChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" />
+    <TextView android:id="@+id/analyticsDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:layout_marginTop="16dp" />
+  </LinearLayout>
+</ScrollView>

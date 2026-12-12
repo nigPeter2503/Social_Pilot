@@ -1,0 +1,313 @@
+{
+  "status": "PASS_OFFLINE_PROPOSED_POLICY_ONLY",
+  "newMetaGet": 0,
+  "productionEnabled": false,
+  "policyAccepted": false,
+  "realCurrentFollowerSampleAvailable": false,
+  "realNumericRateAccepted": false,
+  "legacyStrictProductionFormulaChanged": false,
+  "oldRawTimesRewritten": false,
+  "netObservedEngagementChange": 0,
+  "realCounterProposalCandidates": [
+    {
+      "context": {
+        "scope": {
+          "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+          "accountId": "1427548503779474",
+          "revision": 1,
+          "apiVersion": "v27.0",
+          "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+        },
+        "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+        "externalPostId": "1427548503779474_122117042619532657"
+      },
+      "engagementDefinitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+      "rateDefinitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+      "observedEngagement": 1,
+      "engagementReason": null,
+      "perCurrentFollowerPercent": null,
+      "rateReason": "MISSING_COMPONENT",
+      "engagementObservationWindow": {
+        "start": 1797065237682,
+        "end": 1797065255492
+      },
+      "rateObservationWindow": null,
+      "inputs": [
+        {
+          "kind": "COMMENT_TOPLEVEL",
+          "scope": {
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "accountId": "1427548503779474",
+            "revision": 1,
+            "apiVersion": "v27.0",
+            "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+          },
+          "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "value": 0,
+          "missingReason": null,
+          "observedAt": 1797065246315,
+          "collectedAt": 1797065246315,
+          "observedAtBasis": "COLLECTION",
+          "source": "API_THAT",
+          "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+          "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+          "sourceRef": "SP-045:app-post-v1"
+        },
+        {
+          "kind": "REACTION",
+          "scope": {
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "accountId": "1427548503779474",
+            "revision": 1,
+            "apiVersion": "v27.0",
+            "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+          },
+          "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "value": 0,
+          "missingReason": null,
+          "observedAt": 1797065237682,
+          "collectedAt": 1797065237682,
+          "observedAtBasis": "COLLECTION",
+          "source": "API_THAT",
+          "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+          "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+          "sourceRef": "SP-045:app-post-v1"
+        },
+        {
+          "kind": "SHARE",
+          "scope": {
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "accountId": "1427548503779474",
+            "revision": 1,
+            "apiVersion": "v27.0",
+            "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+          },
+          "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "value": 1,
+          "missingReason": null,
+          "observedAt": 1797065255492,
+          "collectedAt": 1797065255492,
+          "observedAtBasis": "COLLECTION",
+          "source": "API_THAT",
+          "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+          "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+          "sourceRef": "SP-045:app-post-v1"
+        }
+      ],
+      "acceptance": "PROPOSED_NOT_ACCEPTED_NOT_PRODUCTION",
+      "timeSemantics": "CLIENT_OBSERVATION_WINDOW_NOT_PROVIDER_MEASUREMENT_TIME",
+      "providerAtomicSnapshot": false
+    },
+    {
+      "context": {
+        "scope": {
+          "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+          "accountId": "1427548503779474",
+          "revision": 1,
+          "apiVersion": "v27.0",
+          "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+        },
+        "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+        "externalPostId": "1427548503779474_122117042619532657"
+      },
+      "engagementDefinitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+      "rateDefinitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+      "observedEngagement": 1,
+      "engagementReason": null,
+      "perCurrentFollowerPercent": null,
+      "rateReason": "MISSING_COMPONENT",
+      "engagementObservationWindow": {
+        "start": 1797065324732,
+        "end": 1797065342709
+      },
+      "rateObservationWindow": null,
+      "inputs": [
+        {
+          "kind": "COMMENT_TOPLEVEL",
+          "scope": {
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "accountId": "1427548503779474",
+            "revision": 1,
+            "apiVersion": "v27.0",
+            "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+          },
+          "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "value": 0,
+          "missingReason": null,
+          "observedAt": 1797065333453,
+          "collectedAt": 1797065333453,
+          "observedAtBasis": "COLLECTION",
+          "source": "API_THAT",
+          "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+          "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+          "sourceRef": "SP-045:app-post-v1"
+        },
+        {
+          "kind": "REACTION",
+          "scope": {
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "accountId": "1427548503779474",
+            "revision": 1,
+            "apiVersion": "v27.0",
+            "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+          },
+          "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "value": 0,
+          "missingReason": null,
+          "observedAt": 1797065324732,
+          "collectedAt": 1797065324732,
+          "observedAtBasis": "COLLECTION",
+          "source": "API_THAT",
+          "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+          "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+          "sourceRef": "SP-045:app-post-v1"
+        },
+        {
+          "kind": "SHARE",
+          "scope": {
+            "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+            "accountId": "1427548503779474",
+            "revision": 1,
+            "apiVersion": "v27.0",
+            "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+          },
+          "entityId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+          "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "value": 1,
+          "missingReason": null,
+          "observedAt": 1797065342709,
+          "collectedAt": 1797065342709,
+          "observedAtBasis": "COLLECTION",
+          "source": "API_THAT",
+          "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+          "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+          "sourceRef": "SP-045:app-post-v1"
+        }
+      ],
+      "acceptance": "PROPOSED_NOT_ACCEPTED_NOT_PRODUCTION",
+      "timeSemantics": "CLIENT_OBSERVATION_WINDOW_NOT_PROVIDER_MEASUREMENT_TIME",
+      "providerAtomicSnapshot": false
+    }
+  ],
+  "labelledSyntheticFollowerRateFixture": {
+    "context": {
+      "scope": {
+        "channelId": "MO_PHONG_CHANNEL",
+        "accountId": "MO_PHONG_PAGE",
+        "revision": 1,
+        "apiVersion": "v27.0",
+        "grantDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "localPostId": "MO_PHONG_POST",
+      "externalPostId": "MO_PHONG_EXTERNAL_POST"
+    },
+    "engagementDefinitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+    "rateDefinitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+    "observedEngagement": 10,
+    "engagementReason": null,
+    "perCurrentFollowerPercent": 50.0,
+    "rateReason": null,
+    "engagementObservationWindow": {
+      "start": 1000,
+      "end": 1000
+    },
+    "rateObservationWindow": {
+      "start": 1000,
+      "end": 2000
+    },
+    "inputs": [
+      {
+        "kind": "REACTION",
+        "scope": {
+          "channelId": "MO_PHONG_CHANNEL",
+          "accountId": "MO_PHONG_PAGE",
+          "revision": 1,
+          "apiVersion": "v27.0",
+          "grantDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "entityId": "MO_PHONG_POST",
+        "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+        "value": 2,
+        "missingReason": null,
+        "observedAt": 1000,
+        "collectedAt": 1000,
+        "observedAtBasis": "COLLECTION",
+        "source": "MO_PHONG",
+        "snapshotId": "MO_PHONG_SNAPSHOT",
+        "collectionId": "MO_PHONG_COLLECTION",
+        "sourceRef": "NO_PROVIDER"
+      },
+      {
+        "kind": "COMMENT_TOPLEVEL",
+        "scope": {
+          "channelId": "MO_PHONG_CHANNEL",
+          "accountId": "MO_PHONG_PAGE",
+          "revision": 1,
+          "apiVersion": "v27.0",
+          "grantDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "entityId": "MO_PHONG_POST",
+        "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+        "value": 3,
+        "missingReason": null,
+        "observedAt": 1000,
+        "collectedAt": 1000,
+        "observedAtBasis": "COLLECTION",
+        "source": "MO_PHONG",
+        "snapshotId": "MO_PHONG_SNAPSHOT",
+        "collectionId": "MO_PHONG_COLLECTION",
+        "sourceRef": "NO_PROVIDER"
+      },
+      {
+        "kind": "SHARE",
+        "scope": {
+          "channelId": "MO_PHONG_CHANNEL",
+          "accountId": "MO_PHONG_PAGE",
+          "revision": 1,
+          "apiVersion": "v27.0",
+          "grantDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "entityId": "MO_PHONG_POST",
+        "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+        "value": 5,
+        "missingReason": null,
+        "observedAt": 1000,
+        "collectedAt": 1000,
+        "observedAtBasis": "COLLECTION",
+        "source": "MO_PHONG",
+        "snapshotId": "MO_PHONG_SNAPSHOT",
+        "collectionId": "MO_PHONG_COLLECTION",
+        "sourceRef": "NO_PROVIDER"
+      },
+      {
+        "kind": "FOLLOWER",
+        "scope": {
+          "channelId": "MO_PHONG_CHANNEL",
+          "accountId": "MO_PHONG_PAGE",
+          "revision": 1,
+          "apiVersion": "v27.0",
+          "grantDigest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "entityId": "MO_PHONG_CHANNEL",
+        "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+        "value": 20,
+        "missingReason": null,
+        "observedAt": 2000,
+        "collectedAt": 2000,
+        "observedAtBasis": "COLLECTION",
+        "source": "MO_PHONG",
+        "snapshotId": "MO_PHONG_FOLLOWER_SNAPSHOT",
+        "collectionId": "MO_PHONG_COLLECTION",
+        "sourceRef": "NO_PROVIDER"
+      }
+    ],
+    "acceptance": "PROPOSED_NOT_ACCEPTED_NOT_PRODUCTION",
+    "timeSemantics": "CLIENT_OBSERVATION_WINDOW_NOT_PROVIDER_MEASUREMENT_TIME",
+    "providerAtomicSnapshot": false
+  }
+}

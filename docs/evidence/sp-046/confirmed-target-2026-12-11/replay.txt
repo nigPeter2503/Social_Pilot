@@ -1,0 +1,2 @@
+FACEBOOK calculator delta=0 growth=0.0% provenance=EXACT zone=PASS
+INSTAGRAM calculator delta=0 growth=0.0% provenance=EXACT zone=PASS

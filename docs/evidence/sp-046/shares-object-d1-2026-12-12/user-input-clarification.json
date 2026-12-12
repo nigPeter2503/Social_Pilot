@@ -1,0 +1,24 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "source": "USER_CHAT_CLARIFICATION_AFTER_D1_NOT_PROVIDER_RESPONSE",
+  "postId": "1427548503779474_122117042619532657",
+  "action": "MESSENGER_SEND",
+  "counterChecked": true,
+  "counterSeen": false,
+  "displayedCount": null,
+  "counterContext": "UNKNOWN",
+  "userStatements": [
+    "gửi mess",
+    "Chỉ đã gửi Messenger, chưa nhìn thấy con số lượt chia sẻ",
+    "không thấy hiện"
+  ],
+  "lastStatementContext": "User opened requested canonical post link after D1 and reported no visible share counter; no exact UI timestamp or numeric zero inferred",
+  "supersedes": "Earlier user share>0 assertion was not a numeric UI counter observation",
+  "doesNotEstablish": [
+    "The provider count is zero",
+    "Messenger is universally included in or excluded from Graph Post shares.count",
+    "The provider omission is a permission fault, bug or removed field"
+  ],
+  "newMetaGet": 0
+}

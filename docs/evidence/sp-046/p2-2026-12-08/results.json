@@ -1,0 +1,71 @@
+{
+  "ticket": "SP-046",
+  "owner": "Tô Lãng Nghị (TV4)",
+  "assessmentDate": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "productionDatabaseVersion": 5,
+  "mainDatabaseVersion": 6,
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
+  "production8Registered": false,
+  "jvm": {
+    "tests": 735,
+    "suites": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 8
+  },
+  "analytics": "75/75 PASS",
+  "devices": {
+    "api23": {
+      "cases": 37,
+      "offlineRestartPhases": 6,
+      "totalInvocations": 43,
+      "provider": "FAKE/MO_PHONG",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-046/p2-2026-12-08/api23.txt"
+    },
+    "api36": {
+      "cases": 37,
+      "offlineRestartPhases": 6,
+      "totalInvocations": 43,
+      "provider": "FAKE/MO_PHONG",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-046/p2-2026-12-08/api36.txt"
+    }
+  },
+  "findings": {
+    "missingDurablePlan": "FIXED_CANDIDATE_RED_TO_GREEN",
+    "mixedJobOutsideCohort": "FIXED_CANDIDATE_RED_TO_GREEN"
+  },
+  "regressionCases": [
+    "missing/deleted/malformed plan preserves previous sequence/payload with no provider call",
+    "plan deleted after collect cannot materialize",
+    "unbound mapper cannot use cache path for durable UUID",
+    "committed replay needs no finished plan and never promotes old commit",
+    "valid-plan provider failure commits errors plus retained good",
+    "mixed follower/post empty cohort keeps follower",
+    "two cohorts filter exact owned targets with collection/startedAt/scope/version intact",
+    "irrelevant/foreign/missing/stale targets create no empty plan/commit",
+    "one query commit failure does not block another cohort",
+    "historical registry API version is not relevance to a currently pinned query/scope",
+    "existing post-window attempts, metadata hooks, B/r+1, rollback, cleanup, retention, restart"
+  ],
+  "productionFreshAnd1Through7To8": "NOT_RUN_GATE_CLOSED",
+  "combinedAppContainerAndHandoffConflicts": "NOT_RESOLVED_BEFORE_GATE",
+  "followerInputs": {
+    "status": "REAL_AUTHORIZED_CLONE_INPUTS_AVAILABLE",
+    "sourceCommit": "076a16f706350ea03e9b0a220d0380f521fe172c",
+    "reconciliationPR": "https://github.com/nigPeter2503/Social_Pilot/pull/119",
+    "projectionConsumer": "NOT_RUN_PRODUCTION_V8"
+  },
+  "ticketComplete": false,
+  "sourceOverlaySha256": "493fe1bbd8a69ccb8e769ee413eaec62d334f8db7555903d3c26839b41da9f49",
+  "publicationAssessmentDate": "2026-12-09",
+  "fullUiInstrumentation": "NOT_RUN"
+}

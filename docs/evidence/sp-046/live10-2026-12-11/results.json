@@ -1,0 +1,96 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "ebe16a013b9aa88c6237d5a7af9bb46420a50593",
+  "status": "STOPPED_PREFLIGHT_TARGET_MISSING",
+  "approvedMaxGet": 10,
+  "usedGet": 0,
+  "remainingCeiling": 10,
+  "expectedTarget": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "postId": "1427548503779474_122109617565532657",
+    "ownedStatus": "MISSING",
+    "localPostId": null
+  },
+  "actualCloneFacebookRoot": {
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "externalPostId": "1427548503779474_122117042619532657"
+  },
+  "initialPreflight": "APP_TEST_APK_SIGNER_V7_ROOT14_SCOPE_REVISION_VERSION_SCOPES_EXPIRY_GRANT_DIGEST_PENDING0_PASS",
+  "failingGate": "EXACT_CURRENT_OWNED_LOCAL_POST_REQUIRED_NO_TARGET_SUBSTITUTION_OR_ROOT_IMPORT_ON_MISMATCH",
+  "proxy": {
+    "loopbackRegression": "6/6 PASS_NO_UPSTREAM",
+    "androidClosedProbe": "NOT_RUN",
+    "androidOpenProbe": "NOT_RUN",
+    "reason": "STOPPED_AT_EARLIER_OWNED_TARGET_GATE",
+    "liveHostLedgerEntries": 0,
+    "wholeAppZeroIoClaim": false
+  },
+  "tests": {
+    "currentBranch": {
+      "tests": 800,
+      "suites": 57,
+      "failures": 0,
+      "errors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 74,
+      "build": "PASS_EXECUTED_JVM"
+    },
+    "pinnedV7Harness": {
+      "tests": 780,
+      "suites": 55,
+      "failures": 0,
+      "errors": 0,
+      "lintErrors": 0,
+      "lintWarnings": 74,
+      "build": "PASS_INITIAL_JVM_EXECUTED_FINAL_JVM_CACHED_UNCHANGED"
+    },
+    "device": "ONE_OPT_IN_LOCAL_PREFLIGHT_EXPECTED_MISMATCH_WITH_ZERO_WIRE",
+    "historicalScopedDeviceSuite": "88+6/API23_AND36_ON_458AC44_NOT_RERUN_THIS_SESSION"
+  },
+  "noNewOwnerVerifySampleAttemptOrT1T2": true,
+  "preservation": "14_ROOT_COUNTS_AND_6_EXISTING_SNAPSHOTS_6_ATTEMPTS_EXACT_PASS",
+  "cleanup": {
+    "productionAppUnchanged": true,
+    "baselineTestRestored": true,
+    "originalFileLength": 9702211584,
+    "gateArmed": false,
+    "metaGet": 0,
+    "originalHashRecomputed": false,
+    "gateListener": false,
+    "cloneStopped": true,
+    "originalLastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "originalLengthAndMtimeUnchanged": true
+  },
+  "remainingTechnical": [
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "input": "RESOLVE_TARGET_SELECTION_OR_EXPLICIT_LOCAL_OWNER_IMPORT_PATH_BEFORE_RESUMING;_DIFFERENT_POST_REQUIRES_NEW_EXACT_URL_AUTHORIZATION"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "input": "COMPATIBLE_REAL_COMPONENT_INPUTS_AND_INDEPENDENT_ALIGNMENT"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-066",
+        "SP-020"
+      ],
+      "input": "SUPPORTED_EQUIVALENT_IMPRESSION_DENOMINATOR_OR_RETAIN_DOCUMENTED_NULL_LIMIT"
+    }
+  ],
+  "ticketComplete": false
+}

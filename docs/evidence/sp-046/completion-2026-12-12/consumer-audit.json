@@ -1,0 +1,22 @@
+{
+  "ticket": "SP-046",
+  "assessedConsumer": {
+    "pr": 85,
+    "sourceHead": "5ecafecfed07b863cd7a10815a9d2b74a3c8d5e0",
+    "file": "android/app/src/main/java/com/socialpilot/app/ui/DashboardViewModel.java",
+    "sha256Lf": "e427ac0eadd62f800c911f1e6951fdd37631a55046331ef07cdae83e15a6b031",
+    "evidenceUrl": "https://github.com/nigPeter2503/Social_Pilot/blob/5ecafecfed07b863cd7a10815a9d2b74a3c8d5e0/android/app/src/main/java/com/socialpilot/app/ui/DashboardViewModel.java"
+  },
+  "observed": {
+    "label": "Fixture-only presentation state until SP-046 supplies the analytics repository.",
+    "constructor": "SavedStateHandle only; no repository parameter",
+    "followerPreview": 100,
+    "previewSource": "MO_PHONG",
+    "productionRepositorySubscribed": false
+  },
+  "sp046TechnicalProviderBoundary": "PASS_REAL_CAPTURE_ROOM8_DEFAULT_FACTORY_REPOSITORY_DTOS_TWO_API_RESTART_FILTER_CANCEL_REVISION_CLOSE",
+  "sp047ScreenIntegration": "NOT_IMPLEMENTED_IN_PR85_CURRENT_HEAD",
+  "scope": "READ_ONLY_NO_SP047_OR_SP048_FILES_OR_BRANCHES_MODIFIED",
+  "humanAckByThien": false,
+  "noImpersonatedReview": true
+}

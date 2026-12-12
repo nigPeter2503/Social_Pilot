@@ -1,0 +1,38 @@
+{
+  "ticket": "SP-046",
+  "kind": "OFFLINE_EVIDENCE_INVESTIGATION",
+  "newMetaGet": 0,
+  "priorGetUsed": 4,
+  "oldCollectionPhasesBlocked": 6,
+  "established": [
+    "EXACT_OWNER_LOCAL_ROOT_PERSISTS",
+    "REACTION_COMMENT_QUERY_VERIFIED_NOT_MEASUREMENTS",
+    "SHARE_PARTIAL_PROVIDER_OMITTED_NO_AVAILABLE",
+    "SIX_OLD_SNAPSHOTS_AND_ATTEMPTS_PRESERVED"
+  ],
+  "exactWireShapeKnown": false,
+  "possibleShapesConsistentWithParser": [
+    "shares absent",
+    "shares null",
+    "shares.count absent",
+    "shares.count null"
+  ],
+  "providerCause": "UNRESOLVED_NO_CURRENT_CONCLUSIVE_OMISSION_SEMANTICS",
+  "zeroSharesHypothesis": "HISTORICAL_COMMUNITY_REPORT_ONLY_NOT_CURRENT_MEASUREMENT",
+  "authPermissionDenialObserved": false,
+  "rawT1T2Present": false,
+  "numericEngagementAccepted": false,
+  "numericRateAccepted": false,
+  "alignment": "NULL_NO_INDEPENDENT_PROOF",
+  "denominator": "UNVERIFIED_NO_EQUIVALENT_IMPRESSION",
+  "proposed": {
+    "newGet": 1,
+    "phase": "VS2",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+    "approved": 0,
+    "conditionalOldSlots": 6,
+    "nextRunMax": 7,
+    "cumulativeMax": 11,
+    "automaticResume": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "apkHashes": [
+    {
+      "sha256": "eb56d50ef671e13a80120416b24d4928b497ce617940f7ced1bb8cac9a65149f",
+      "file": "sp045-seven-manualqa-test.apk"
+    },
+    {
+      "sha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+      "file": "sp045-seven-manualqa-app.apk"
+    },
+    {
+      "sha256": "51d9f5f96794eef44a3f88e143d8f351a193ed617096b65b31f7c43aad3ffb26",
+      "file": "sp046-vs2-manualqa-test.apk"
+    }
+  ],
+  "sourceOverlay": "MATCH",
+  "certificates": [
+    {
+      "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+      "file": "sp045-seven-manualqa-app.apk"
+    },
+    {
+      "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+      "file": "sp046-vs2-manualqa-test.apk"
+    }
+  ],
+  "sourceCommit": "b0ed3a7ae21d2c25797747fa4f998cda7f06a604"
+}

@@ -13,6 +13,8 @@
       <meta-data android:name="autoStoreLocales" android:value="true" />
     </service>
     <activity android:name=".ui.PrototypeActivity" android:exported="false" />
+    <activity android:name=".ui.TopicSuggestionsActivity" android:exported="false" android:label="@string/suggestions_title" />
+    <activity android:name=".ui.AnalyticsDashboardActivity" android:exported="false" android:label="@string/analytics_title" />
     <activity android:name=".ui.DashboardActivity" android:exported="false"
         android:label="@string/dashboard_title" />
     <activity android:name=".ui.AgentRunActivity" android:exported="false"
@@ -32,6 +34,11 @@
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
         <data android:scheme="socialpilot" android:host="oauth" android:path="/callback" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
       </intent-filter>
     </activity>
     <activity android:name=".ui.AiKeysActivity" android:exported="false"
