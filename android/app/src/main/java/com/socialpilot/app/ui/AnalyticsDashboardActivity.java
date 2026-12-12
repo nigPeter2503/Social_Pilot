@@ -26,8 +26,10 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         findViewById(R.id.analyticsBack).setOnClickListener(v -> finish());
         findViewById(R.id.analyticsReload).setOnClickListener(v -> model.reloadChoices());
         model.choices().observe(this, options -> {
-            ArrayAdapter<AnalyticsDashboardViewModel.Selection> adapter = new ArrayAdapter<>(this,
-                    android.R.layout.simple_spinner_item, options);
+            List<String> labels = new ArrayList<>();
+            for (var option : options) labels.add(choiceLabel(option));
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                    android.R.layout.simple_spinner_item, labels);
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             selector.setAdapter(adapter);
             selector.setSelection(Math.min(model.selection(), Math.max(0, options.size() - 1)));
@@ -66,6 +68,13 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         int id = getResources().getIdentifier("analytics_reason_" + code.toLowerCase(Locale.ROOT), "string", getPackageName());
         return getString(id == 0 ? R.string.dashboard_reason_unknown : id);
     }
+    private String choiceLabel(AnalyticsDashboardViewModel.Selection selection) {
+        if (selection == null) return getString(R.string.analytics_selector);
+        int id = getResources().getIdentifier("analytics_metric_" + selection.metricKey().toLowerCase(Locale.ROOT),
+                "string", getPackageName());
+        return selection.label() + " · " + getString(id == 0 ? R.string.analytics_selector : id);
+    }
+    private String metricLabel(String definitionId) { return choiceLabel(model.choice(definitionId)); }
     private String reading(MetricReading reading) {
         if (reading == null) return "—";
         return value(reading.value(), reading.missingReason(), reading.freshness(), reading.provenance(), model.unit(reading.definitionId()));
@@ -101,8 +110,8 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         text.append(getString(R.string.analytics_posts)).append("\n");
         for (var post : data.postMetrics()) {
             text.append(post.post().title() == null ? post.post().postId() : post.post().title()).append("\n");
-            for (var metric : post.readings()) text.append(model.label(metric.definitionId())).append(": ").append(reading(metric)).append("\n");
-            for (var metric : post.calculated()) text.append(model.label(metric.definitionId())).append(": ").append(calculated(metric)).append("\n");
+            for (var metric : post.readings()) text.append(metricLabel(metric.definitionId())).append(": ").append(reading(metric)).append("\n");
+            for (var metric : post.calculated()) text.append(metricLabel(metric.definitionId())).append(": ").append(calculated(metric)).append("\n");
         }
         text.append("\n").append(getString(R.string.analytics_growth)).append("\n");
         for (var point : data.growthPoints()) text.append(time(point.observedAt())).append(": ")

@@ -21,6 +21,59 @@ import org.junit.Test;
 
 /** Synthetic inputs on a private QA installation, through the default Room production binding. */
 public final class AnalyticsDashboardDeviceTest {
+    @Test public void vietnameseMetricLabelsFollowActivityLocaleAfterRecreation() throws Exception {
+        var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        org.junit.Assume.assumeTrue("Private QA only", context.getPackageName().equals("com.socialpilot.app.sp047qa"));
+        var app = ((SocialPilotApplication) context.getApplicationContext()).container();
+        var connection = app.channels.save(new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
+                UUID.randomUUID().toString(), "FACEBOOK", "QA-" + UUID.randomUUID(), "PAGE", "MO_PHONG locale",
+                "QA-fixture-not-real-token", null, "bearer", null));
+        var row = app.database.channels().find(connection.info.channelId); row.graphApiVersion = "v27.0";
+        app.database.channels().save(row);
+        try (ActivityScenario<AnalyticsDashboardActivity> activity = ActivityScenario.launch(AnalyticsDashboardActivity.class)) {
+            var previous = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales();
+            boolean[] selected = {false};
+            try {
+                for (int i = 0; i < 300 && !selected[0]; i++) {
+                    activity.onActivity(screen -> {
+                        var choices = new ViewModelProvider(screen).get(AnalyticsDashboardViewModel.class).choices().getValue();
+                        if (choices == null) return;
+                        for (int index = 0; index < choices.size(); index++) {
+                            if (choices.get(index).metricKey().equals("REACTION_COUNT")) {
+                                ((android.widget.Spinner) screen.findViewById(R.id.analyticsSelector)).setSelection(index);
+                                selected[0] = true; break;
+                            }
+                        }
+                    });
+                    if (!selected[0]) Thread.sleep(25);
+                }
+                assertTrue(selected[0]);
+                activity.onActivity(screen -> androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                        androidx.core.os.LocaleListCompat.forLanguageTags("vi")));
+                awaitVietnameseReaction(activity);
+                activity.recreate(); awaitVietnameseReaction(activity);
+            } finally {
+                activity.onActivity(screen -> androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(previous));
+            }
+        } finally {
+            app.channels.disconnect(connection.scope);
+            app.database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId=?", new Object[]{row.channelId});
+        }
+    }
+
+    private static void awaitVietnameseReaction(ActivityScenario<AnalyticsDashboardActivity> activity) throws Exception {
+        boolean[] ready = {false};
+        for (int i = 0; i < 300 && !ready[0]; i++) {
+            activity.onActivity(screen -> {
+                Object label = ((android.widget.Spinner) screen.findViewById(R.id.analyticsSelector)).getSelectedItem();
+                ready[0] = "vi".equals(screen.getResources().getConfiguration().locale.getLanguage())
+                        && label != null && label.toString().contains("Cảm xúc");
+            });
+            if (!ready[0]) Thread.sleep(25);
+        }
+        assertTrue("Metric label must use Activity locale, not Application resources", ready[0]);
+    }
+
     @Test public void cachedZeroSurvivesRecreationAndReloadWithoutCollection() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         org.junit.Assume.assumeTrue("Private QA package required", context.getPackageName().equals("com.socialpilot.app.sp047qa"));
@@ -34,7 +87,7 @@ public final class AnalyticsDashboardDeviceTest {
         long now = System.currentTimeMillis() - 1000;
         var scope = new DashboardQuery.ChannelScope(Platform.FACEBOOK, row.channelId, 1);
         var registry = app.analytics.registryProvider().forScopes(List.of(scope));
-        var definition = registry.definitions().stream().filter(d -> d.metricKey().equals("FOLLOWER_COUNT")).findFirst().orElseThrow();
+        MetricDefinition definition = followerDefinition(registry.definitions());
         String collection = UUID.randomUUID().toString();
         var sample = new MetricSample(definition, 0L, null, now, "COLLECTION", now,
                 null, null, null, null, null, "v27.0", FollowerResult.Source.API_THAT, "QA-synthetic-no-network");
@@ -124,13 +177,19 @@ public final class AnalyticsDashboardDeviceTest {
         for (int i = 0; i < 300 && !ready[0]; i++) {
             activity.onActivity(screen -> {
                 DashboardData data = new ViewModelProvider(screen).get(AnalyticsDashboardViewModel.class).data().getValue();
-                ready[0] = data != null && data.channelCards().stream().anyMatch(card ->
-                        card.follower() != null && Long.valueOf(0).equals(card.follower().value()))
-                        && ((TextView) screen.findViewById(R.id.analyticsDetails)).getText().toString().contains("MO_PHONG SP047");
+                boolean zero = false;
+                if (data != null) for (var card : data.channelCards())
+                    zero |= card.follower() != null && Long.valueOf(0).equals(card.follower().value());
+                ready[0] = zero && ((TextView) screen.findViewById(R.id.analyticsDetails))
+                        .getText().toString().contains("MO_PHONG SP047");
             });
             if (!ready[0]) Thread.sleep(20);
         }
         assertTrue("Expected cached zero from default repository", ready[0]);
+    }
+    private static MetricDefinition followerDefinition(List<MetricDefinition> definitions) {
+        for (MetricDefinition definition : definitions) if (definition.metricKey().equals("FOLLOWER_COUNT")) return definition;
+        throw new AssertionError("Canonical follower definition required");
     }
     private static int attempts(Context context) {
         try (Cursor rows = ((SocialPilotApplication) context.getApplicationContext()).container().database
