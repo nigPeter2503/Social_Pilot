@@ -415,4 +415,9 @@
 <string name="analytics_reason_invalid_target">Mục tiêu không hợp lệ</string>
 <string name="analytics_goal_followers">Mục tiêu follower</string>
 <string name="analytics_goal_engagement">Mục tiêu tăng tương tác</string>
+<string name="suggestions_effective_open">Chọn từ bài hiệu quả đã lưu</string>
+<string name="suggestions_effective_use">Dùng chủ đề từ: %1$s</string>
+<string name="suggestions_effective_empty">Chưa có bài đủ dữ liệu cho chỉ số và kỳ đã chọn. Thử chỉ số hoặc kênh khác.</string>
+<string name="suggestions_effective_checking">Đang kiểm tra bài và nguồn đã lưu…</string>
+<string name="suggestions_effective_unavailable">Bài hoặc kết nối đã đổi, hoặc chưa có link nguồn hợp lệ. Chọn lại bài khác.</string>
 </resources>

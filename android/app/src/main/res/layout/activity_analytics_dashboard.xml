@@ -11,6 +11,7 @@
     <Button android:id="@+id/analyticsReload" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_reload" />
     <TextView android:id="@+id/analyticsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
     <com.socialpilot.app.ui.AnalyticsGrowthView android:id="@+id/analyticsChart" android:layout_width="match_parent" android:layout_height="180dp" android:contentDescription="@string/analytics_growth" />
+    <LinearLayout android:id="@+id/analyticsTopChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" />
     <TextView android:id="@+id/analyticsDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:layout_marginTop="16dp" />
   </LinearLayout>
 </ScrollView>

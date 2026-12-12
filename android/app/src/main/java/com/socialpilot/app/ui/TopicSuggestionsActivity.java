@@ -22,6 +22,12 @@ import java.util.List;
 public final class TopicSuggestionsActivity extends AppCompatActivity {
     public static final String TOPIC = "suggestedTopic";
     public static final String SOURCE_URL = "suggestedSourceUrl";
+    private final androidx.activity.result.ActivityResultLauncher<Intent> effective = registerForActivityResult(
+            new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    setResult(RESULT_OK, result.getData()); finish();
+                }
+            });
 
     private EditText feedInput;
     private Button refresh;
@@ -39,6 +45,8 @@ public final class TopicSuggestionsActivity extends AppCompatActivity {
         status = findViewById(R.id.suggestionStatus);
         list = findViewById(R.id.suggestionList);
         cache = new FeedSuggestionCache(this);
+        findViewById(R.id.effectiveSuggestions).setOnClickListener(view -> effective.launch(
+                new Intent(this, AnalyticsDashboardActivity.class).putExtra(AnalyticsDashboardActivity.PICK_TOPIC, true)));
         if (savedInstanceState == null) feedInput.setText(cache.lastFeedUrl());
         showCache();
         feedInput.addTextChangedListener(new TextWatcher() {

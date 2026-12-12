@@ -13,10 +13,15 @@ import java.util.*;
 
 /** SP-047/SP-049 read-side UI: displays repository values without recomputing metrics. */
 public final class AnalyticsDashboardActivity extends AppCompatActivity {
+    public static final String PICK_TOPIC = "pickEffectiveTopic";
     private AnalyticsDashboardViewModel model;
     private Spinner selector;
     private TextView status, details;
     private boolean active;
+    private long sourceGeneration;
+    private boolean picking;
+    private DashboardQuery displayedQuery;
+    private List<DashboardData.TopPost> displayedTopPosts = Collections.emptyList();
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state); setContentView(R.layout.activity_analytics_dashboard);
         PrototypeChrome.applyInsets(getWindow(), findViewById(android.R.id.content));
@@ -53,7 +58,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         model.data().observe(this, this::render);
     }
     @Override protected void onStart() { super.onStart(); active = true; model.select(model.selection()); }
-    @Override protected void onStop() { active = false; model.stop(); super.onStop(); }
+    @Override protected void onStop() { active = false; sourceGeneration++; picking = false; model.stop(); super.onStop(); }
     private String time(Long value) {
         if (value == null) return getString(R.string.dashboard_time_unknown);
         DateFormat format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT,
@@ -85,11 +90,34 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         return result;
     }
     private void render(DashboardData data) {
+        if (data == null || !Objects.equals(displayedQuery, data.query()) || !displayedTopPosts.equals(data.topPosts())) {
+            sourceGeneration++; picking = false;
+        }
+        displayedQuery = data == null ? null : data.query();
+        displayedTopPosts = data == null ? Collections.emptyList() : data.topPosts();
+        LinearLayout topChoices = findViewById(R.id.analyticsTopChoices);
+        topChoices.removeAllViews();
+        boolean picker = getIntent().getBooleanExtra(PICK_TOPIC, false);
+        topChoices.setVisibility(picker ? View.VISIBLE : View.GONE);
         details.setText("");
         ((AnalyticsGrowthView) findViewById(R.id.analyticsChart)).setPoints(
                 data == null ? Collections.emptyList() : data.growthPoints());
         findViewById(R.id.analyticsChart).setVisibility(data == null || data.growthPoints().isEmpty() ? View.GONE : View.VISIBLE);
         if (data == null) return;
+        if (picker && data.source() == EvidenceSource.API_THAT) {
+            for (var post : data.topPosts()) {
+                if (post.selectedMetric() == null || post.selectedMetric().value() == null) continue;
+                Button use = new Button(this);
+                use.setText(getString(R.string.suggestions_effective_use,
+                        post.post().title() == null ? getString(R.string.analytics_posts) : post.post().title()));
+                use.setOnClickListener(view -> chooseTopic(data.query(), post));
+                topChoices.addView(use);
+            }
+            if (topChoices.getChildCount() == 0) {
+                TextView empty = new TextView(this); empty.setText(R.string.suggestions_effective_empty);
+                topChoices.addView(empty);
+            }
+        }
         if (data.contentState() == DashboardData.ContentState.UNAVAILABLE) {
             status.setText(R.string.analytics_unavailable);
         } else status.setText(getString(R.string.analytics_cache_status,
@@ -120,5 +148,52 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         if (data.goals().isEmpty()) text.append(getString(R.string.analytics_no_goals));
         if (!data.errors().isEmpty()) text.append("\n\n").append(getString(R.string.analytics_cached_error));
         details.setText(text.toString());
+    }
+
+    private void chooseTopic(DashboardQuery query, DashboardData.TopPost top) {
+        if (picking || !active || !query.scopes().contains(top.post().scope())
+                || !query.cohort().cohortPostIds().contains(top.post().postId())) return;
+        picking = true;
+        long ticket = sourceGeneration;
+        status.setText(R.string.suggestions_effective_checking);
+        var app = ((com.socialpilot.app.SocialPilotApplication) getApplication()).container();
+        app.io.execute(() -> {
+            String topic = null, url = null;
+            try {
+                var scope = top.post().scope();
+                var row = app.database.channels().find(scope.channelId());
+                if (row != null && row.connectionRevision == scope.connectionRevision()
+                        && row.platform.equals(scope.platform().name())) {
+                    var storedScope = new com.socialpilot.app.data.local.publishedpost.PublishedPostScope(scope.platform(),
+                            com.socialpilot.app.domain.contract.social.AccountType.valueOf(row.accountType),
+                            row.channelId, row.connectionRevision, row.externalAccountId);
+                    var repository = com.socialpilot.app.data.local.publishedpost.PublishedPostRepository.forProduction(
+                            new com.socialpilot.app.data.local.commentsync.CommentRoomStore(app.database).posts);
+                    var result = repository.lookupByLocalId(storedScope, top.post().postId());
+                    if (result.status == com.socialpilot.app.data.local.publishedpost.PublishedPostRepository.Status.FOUND
+                            && result.post != null && result.post.permalink != null
+                            && result.post.permalink.equals(com.socialpilot.app.domain.editor.SharedUrlParser.firstPublicWebUrl(result.post.permalink))) {
+                        url = result.post.permalink;
+                        topic = top.post().title();
+                        if (topic == null || topic.trim().isEmpty()) topic = result.post.content;
+                        if (topic != null && topic.codePointCount(0, topic.length()) > 300)
+                            topic = topic.substring(0, topic.offsetByCodePoints(0, 300));
+                    }
+                }
+            } catch (RuntimeException unavailable) { /* Keep the form intact; never substitute a fabricated URL. */ }
+            String selectedTopic = topic, selectedUrl = url;
+            runOnUiThread(() -> {
+                if (!active || ticket != sourceGeneration || isFinishing() || isDestroyed()) return;
+                picking = false;
+                DashboardData current = model.data().getValue();
+                if (selectedTopic == null || selectedTopic.trim().isEmpty() || selectedUrl == null
+                        || current == null || !query.equals(current.query()) || !current.topPosts().contains(top)) {
+                    status.setText(R.string.suggestions_effective_unavailable); return;
+                }
+                setResult(RESULT_OK, new android.content.Intent().putExtra(TopicSuggestionsActivity.TOPIC, selectedTopic)
+                        .putExtra(TopicSuggestionsActivity.SOURCE_URL, selectedUrl));
+                finish();
+            });
+        });
     }
 }

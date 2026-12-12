@@ -416,4 +416,9 @@
 <string name="analytics_reason_invalid_target">Invalid target</string>
 <string name="analytics_goal_followers">Follower target</string>
 <string name="analytics_goal_engagement">Engagement increase target</string>
+<string name="suggestions_effective_open">Choose from saved top posts</string>
+<string name="suggestions_effective_use">Use topic from: %1$s</string>
+<string name="suggestions_effective_empty">No eligible post for this metric and period. Try another metric or channel.</string>
+<string name="suggestions_effective_checking">Checking the saved post and source…</string>
+<string name="suggestions_effective_unavailable">The post or connection changed, or no valid source link is saved. Choose another post.</string>
 </resources>
