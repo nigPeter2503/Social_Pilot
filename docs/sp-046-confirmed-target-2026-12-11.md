@@ -1,3 +1,5 @@
+> Cập nhật 12/12/2026: đã nhận [đối chiếu của Minh](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161). Cùng grant revision1 khớp từ SP045/NEW_VS; metadata tháng 11 chưa nối được với credential hiện hành. [Báo cáo và đề xuất riêng1GET debug_token](sp-046-oauth-follow-up-2026-12-12.md): approved0/used0, runtime bảo mật/binding chưa sẵn sàng. Không Graph GET mới;7/21 và14slots khóa giữ nguyên.
+
 # SP-046: ngân sách đã duyệt, NEW_VS dừng vì provider thiếu shares
 
 **Phần thực thi hợp lệ trong lượt này đã hoàn tất; chưa đủ bằng chứng để báo SP-046 hoàn thành nghiệp vụ.** User duyệt toàn bộ ngân sách hiện hành trong chat, được bind vào proposal9GET/3URL/9phase của target đã xác nhận. NEW_VS chạy đầu tiên, **HTTP200 / exact ID / no error / shares ABSENT**, adapter `PARTIAL / PROVIDER_OMITTED`, `verified=false`. Đã dùng **1/9 GET mới**, tổng SP-046 **7/21**; **8 phase mới và6 slots cũ bị khóa**. Không retry, redirect, paging, đổi endpoint/target/grant hoặc chạy phase sau để vượt gate.

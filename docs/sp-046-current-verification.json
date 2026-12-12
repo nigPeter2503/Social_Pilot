@@ -1,7 +1,7 @@
 {
   "ticket": "SP-046",
   "owner": "Tô Lãng Nghị (TV4)",
-  "assessmentDate": "2026-12-11",
+  "assessmentDate": "2026-12-12",
   "timezone": "Asia/Saigon",
   "sourceCommit": "33beea61d74c4eb4b88d95c994da302466ae671c",
   "main": "6939a62afb22adf01c04f87620819b6afd7c9537",
@@ -712,6 +712,18 @@
     "approvedNewGet": 9,
     "unusedNewSlotsFrozen": 8,
     "shareCountVerified": false,
+    "ticketComplete": false
+  },
+  "oauthFollowUp20261212": {
+    "report": "docs/sp-046-oauth-follow-up-2026-12-12.md",
+    "results": "docs/evidence/sp-046/oauth-follow-up-2026-12-12/results.json",
+    "newMetaGet": 0,
+    "minhInputStatus": "RESPONSE_RECEIVED_CURRENT_PROVIDER_METADATA_NOT_CAPTURED",
+    "shareCountVerified": false,
+    "proposedMetadataGet": 1,
+    "approvedMetadataGet": 0,
+    "usedMetadataGet": 0,
+    "runtimeBinding": "NOT_READY",
     "ticketComplete": false
   }
 }

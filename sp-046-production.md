@@ -1,3 +1,15 @@
+## Tiếp nhận phản hồi Minh · 12/12/2026
+
+- [x] Đọc hai comment mới trên Issue48, xác minh author và đối chiếu cùng grant giữa SP045/NEW_VS.
+- [x] Ghi local photo-post lineage và metadata còn thiếu; không coi capture tháng 11 là current revision1 proof.
+- [x] Chuẩn bị [metadata proposal1GET](docs/contracts/sp046-oauth-metadata-proposal.json), approved0/used0; runtime bảo mật/binding chưa sẵn sàng, không Graph GET.
+- [x] Cập nhật provider packet, manifests, consumer handoff và review draft; không gửi comment/escalation/request review.
+- [x] Hoàn tất gói docs và đối chiếu offline; JSON/link/secret/diff/self-review trước commit. Publication dùng một commit docs; head/push/PR body/receipt/master và exact-head CI/reviews ghi ở receipt workspace sau publication, không relabel kết quả test cũ.
+
+[Report hiện hành](docs/sp-046-oauth-follow-up-2026-12-12.md). Ngân sách7/21 và14slots frozen giữ nguyên; chưa hoàn thành numeric E/ER. Các kết quả test/live dưới đây giữ đúng source/ngày cũ.
+
+---
+
 ## Hoàn tất phần có thể làm ngay · 11/12/2026
 
 Mục tiêu: thực thi đúng ngân sách hiện hành và chuẩn bị bằng chứng review; không hạ tiêu chí numeric thật hoặc ghi Done khi chưa đủ đầu vào.

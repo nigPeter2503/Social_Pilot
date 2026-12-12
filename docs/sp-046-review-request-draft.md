@@ -1,3 +1,5 @@
+> Cập nhật 12/12/2026: đã nhận [đối chiếu của Minh](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161). Cùng grant revision1 khớp từ SP045/NEW_VS; metadata tháng 11 chưa nối được với credential hiện hành. [Báo cáo và đề xuất riêng1GET debug_token](sp-046-oauth-follow-up-2026-12-12.md): approved0/used0, runtime bảo mật/binding chưa sẵn sàng. Không Graph GET mới;7/21 và14slots khóa giữ nguyên.
+
 # SP-046 review draft · chưa gửi
 
 Production source458ac44: schema8/migration7→8 từ main6939a62/v7, default Provider/registry/shared store/planner, durable UUID/cohort/replay/cleanup và DTO/query0.1.0 đã implement/QA. Hai P2 cũ (missing frozen plan và mixed job/cohort) đã có guards/regression; human re-review còn chờ.

@@ -2,6 +2,12 @@
 
 Mục tiêu là làm rõ field omission và semantics còn thiếu mà không lặp lại GET hoặc đưa bí mật ra ngoài. Bản này là tài liệu để Nghị/Minh dùng, không phải tin nhắn đã gửi hoặc budget mới.
 
+## Đầu vào Minh đã trả · 12/12/2026
+
+[Comment mới nhất](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161) xác nhận cùng grant từ SP045 ngày10/12 qua NEW_VS11/12; chưa có provider principal/app/validity/granular targets/tasks nối current revision1. Mode/role/access level và backend deploy lúc cấp chưa có capture. Metadata Page/app/expiry tháng11 chỉ là lịch sử, không thay proof hiện hành. Nghị đã đối chiếu grant/scopes/expiry của hai receipt, và local job/image/source cho thấy Page photo-post lineage; independent provider media classification vẫn chưa có. [Báo cáo/đầu vào còn thiếu](sp-046-oauth-follow-up-2026-12-12.md).
+
+Đề xuất riêng **OAUTH_METADATA_READONLY, tối đa1GET debug_token**, approved0/used0; runtime bảo mật và cách bind đúng credential clone chưa xác minh. Đây chưa phải lệnh chạy hoặc quyền dùng slots khóa. Cần approval rõ runtime/budget và preflight/proxy; không reconnect hay chuyển app secret vào Android. [Contract đề xuất](contracts/sp046-oauth-metadata-proposal.json).
+
 ## Điều đã xác minh và điều chưa biết
 
 - Target `1427548503779474_122117042619532657`, owner1427548503779474, Graphv27.0, Channel177aaa57/revision1; user xác nhận đúng bài có UI shares>0. Rootabbd6400 đã có. L1 owner/numeric permalink có provider readback; chưa có provider pfbid mapping riêng.
@@ -26,8 +32,8 @@ Code hiện tại yêu cầu cùng scope/entity/source/version, compatible defin
 
 ## Escalation draft cho Provider — chưa gửi
 
-> Graph v27.0 trả HTTP200 cho Page post `1427548503779474_122117042619532657`. Request được kiểm soát `https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares` trả exact ID nhưng không có trường shares, không có error. Page owner đã được đọc riêng; người quản lý xác nhận đúng bài đang thấy share>0 trong UI. Grant còn hạn/scopes ổn định; không có retry hoặc paging. Xin xác nhận: điều kiện field/loại post và Page token/task/access-level nào áp dụng; omission trong case này mang nghĩa gì; có supported equivalent total share count cùng semantics không; có provider observation/window nào được bảo đảm để phối hợp counters không? Credentials/headers/raw user data đã được loại khỏi packet.
+> Graph v27.0 trả HTTP200 cho Page post `1427548503779474_122117042619532657`. Request được kiểm soát `https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares` trả exact ID nhưng không có trường shares, không có error. Page owner đã được đọc riêng; người quản lý xác nhận đúng bài đang thấy share>0 trong UI. Grant còn hạn/scopes ổn định; không có retry hoặc paging. Xin xác nhận: điều kiện field/loại post và Page token/task/access-level nào áp dụng; omission trong case này mang nghĩa gì; có supported equivalent total share count cùng semantics không; có provider observation/window nào được bảo đảm để phối hợp counters không? Local publish job SUCCESS/image version và source APK dùng Page /photos, lưu post_id; chưa có provider media classification độc lập. Cùng grant revision1 đã đối chiếu từ10/12 qua11/12. Provider principal/app/validity/granular targets/tasks của chính revision1 chưa được capture; metadata tháng11 chưa nối được. Xin phân biệt field availability, grant entitlements và count semantics; chưa xác lập lỗi OAuth hoặc unsupported cố định. Credentials/headers/raw user data đã được loại khỏi packet.
 
 Không gửi token, Authorization, Keystore, cursor hoặc raw DB. Không gửi draft này bằng tool khi chưa được chỉ định gửi. Metadata app cụ thể nếu Provider cần do Minh bổ sung qua kênh được phép; tài liệu hiện tại không invent app ID hoặc kết luận entitlement.
 
-Không có GET bổ sung được đề xuất trong bản này; prior ceilings/consumption không reset. Khi có đầu vào provider mới, Nghị lập exact URL/phase/max GET và preflight phù hợp để xin quyền riêng; tám phase mới còn khóa không phải quyền retry.
+Đã bổ sung proposal metadata1GET riêng ngày12/12 ở trên, chưa được duyệt và chưa có runtime binding. Prior ceilings/consumption không reset. Khi có đầu vào provider mới, Nghị lập exact URL/phase/max GET và preflight phù hợp để xin quyền riêng; tám phase mới còn khóa không phải quyền retry.
