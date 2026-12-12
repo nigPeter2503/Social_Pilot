@@ -61,6 +61,8 @@ public class WeeklyReportTest {
         WeeklySource.Query q=query("vi","bounds");WeeklySource.Metric a=delta("a"),b=delta("b"),r=new WeeklySource.Metric("rate","ratio","v1","PERCENT",WeeklySource.Kind.RATE,"a","b");
         WeeklySource s=WeeklySource.freeze(q,Arrays.asList(a,b,r),Arrays.asList(sample(q,a,"a1","0",q.end-1,q.start,q.end,true),sample(q,b,"b1","0",q.end-1,q.start,q.end,true)));
         assertEquals(BigDecimal.ZERO,s.rows.get("a").value);assertNull(s.rows.get("rate").value);assertEquals("ZERO_DENOMINATOR",s.rows.get("rate").reason);WeeklyReportValidator.validate(output(s),s);
+        WeeklySource zeroInterval=WeeklySource.freeze(q,Collections.singletonList(a),Collections.singletonList(sample(q,a,"zero-span","999",q.start+1,q.start,q.start,true)));
+        assertNull(zeroInterval.rows.get("a").value);assertEquals("INVALID_BOUNDS",zeroInterval.excluded.get(0).reason);
         WeeklySource.Sample duplicate=sample(q,a,"same","1",q.end-1,q.start,q.end,true);s=WeeklySource.freeze(q,Collections.singletonList(a),Arrays.asList(duplicate,duplicate));assertNull(s.rows.get("a").value);assertEquals("CONFLICT",s.rows.get("a").reason);
         WeeklySource.Metric level=new WeeklySource.Metric("lifetime","lifetime-definition","v1","COUNT",WeeklySource.Kind.LEVEL,null,null);
         s=WeeklySource.freeze(q,Collections.singletonList(level),Arrays.asList(sample(q,level,"l1","100",q.start+1,q.start,q.start+1,true),sample(q,level,"l2","110",q.end-1,q.start,q.end-1,true)));

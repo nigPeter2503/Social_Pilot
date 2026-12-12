@@ -84,7 +84,7 @@ public final class WeeklySource {
             if(!q.scope.equals(s.scope)||s.revision!=q.revision)reason="SCOPE_REVISION";
             else if(m==null||!m.definition.equals(s.definition)||!m.version.equals(s.version)||!m.unit.equals(s.unit)||m.kind!=s.kind)reason="DEFINITION_UNIT";
             else if(s.eventAt<q.start||s.eventAt>=q.end)reason="OUTSIDE_WEEK";
-            else if(s.actualStart<q.start||s.actualEnd>q.end||s.actualEnd<s.actualStart||s.collectedAt<s.eventAt)reason="INVALID_BOUNDS";
+            else if(s.actualStart<q.start||s.actualEnd>q.end||s.actualEnd<s.actualStart||m.kind==Kind.DELTA&&s.actualEnd==s.actualStart||s.collectedAt<s.eventAt)reason="INVALID_BOUNDS";
             else if(!ids.add(s.id)){reason="DUPLICATE_SOURCE";conflicted.add(s.metric);}
             if(reason!=null){excluded.add(new Exclusion(s.id,reason));continue;}
             included.add(s);
