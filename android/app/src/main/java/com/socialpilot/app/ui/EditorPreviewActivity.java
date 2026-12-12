@@ -38,6 +38,8 @@ import com.socialpilot.app.data.local.PublishJobEntity;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.databinding.ActivityEditorPreviewBinding;
 import com.socialpilot.app.domain.editor.ContentVersion;
+import com.socialpilot.app.domain.editor.PublicationProfile;
+import com.socialpilot.app.data.repository.PreviewImageInspector;
 import com.socialpilot.app.domain.contract.social.PublishRequest;
 import java.io.File;
 import java.util.Collections;
@@ -73,6 +75,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private boolean applyingLoadedText;
     private Bitmap currentImage;
     private boolean imageMissing;
+    private PreviewImageInspector.Image inspectedImage;
     private List<BriefTargetEntity> channels = Collections.emptyList();
     private List<ContentVersionEntity> versions = Collections.emptyList();
     private Set<String> approvedHistory = Collections.emptySet();
@@ -180,6 +183,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         errorStatus = 0;
         publishFeedback = 0;
         currentImage = null;
+        inspectedImage = null;
         imageMissing = false;
         binding.editorImage.setImageBitmap(null);
         renderPreview();
@@ -199,12 +203,15 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 ChannelRepository.Snapshot account = container.channels.find(channelId);
                 String accountName = account == null ? null : account.info.displayName;
                 Bitmap foundImage = null;
+                PreviewImageInspector.Image foundInspection = null;
                 boolean missingImage = false;
                 if (foundVersion != null && foundVersion.imageReference != null) {
                     File imageFile = container.imageStore.file(foundVersion.imageReference);
-                    foundImage = imageFile == null ? null : decodePreview(imageFile);
+                    foundInspection = PreviewImageInspector.inspect(imageFile);
+                    foundImage = foundInspection == null ? null : foundInspection.bitmap;
                     missingImage = foundImage == null;
                 }
+                PreviewImageInspector.Image previewInspection = foundInspection;
                 Bitmap previewImage = foundImage;
                 boolean previewMissing = missingImage;
                 main.post(() -> {
@@ -224,6 +231,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                     hasEarlierApproval = !approvals.isEmpty();
                     displayedAccount = account;
                     currentImage = previewImage;
+                    inspectedImage = previewInspection;
                     imageMissing = previewMissing;
                     binding.editorImage.setImageBitmap(previewImage);
                     binding.editorTitle.setText(foundBrief.topic);
@@ -272,19 +280,28 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         String text = binding.editorText.getText() == null
                 ? "" : binding.editorText.getText().toString();
         String savedText = current == null ? "" : current.text;
-        boolean changed = !text.equals(savedText);
-        int count = text.codePointCount(0, text.length());
-        binding.editorCount.setText(getResources().getQuantityString(
-                R.plurals.editor_character_count, count, count));
-        binding.editorPreview.setText(text.trim().isEmpty() ? getString(R.string.editor_preview_empty) : text);
+        String platform = target == null ? "FACEBOOK" : target.platform;
+        String caption = PublicationProfile.caption(platform, text);
+        boolean changed = !text.equals(savedText) || !text.equals(caption);
+        boolean captionAllowed = PublicationProfile.captionAllowed(platform, caption);
+        boolean imageAllowed = imageAllowed();
+        int count = caption.codePointCount(0, caption.length());
+        binding.editorCount.setText(getString(R.string.editor_profile_count,
+                getString("INSTAGRAM".equals(platform) ? R.string.agent_instagram : R.string.agent_facebook),
+                count, PublicationProfile.CAPTION_LIMIT));
+        binding.editorPreview.setText(caption.trim().isEmpty() ? getString(R.string.editor_preview_empty) : caption);
         binding.editorImage.setVisibility(currentImage == null ? View.GONE : View.VISIBLE);
         binding.editorViewImage.setVisibility(currentImage == null ? View.GONE : View.VISIBLE);
-        binding.editorImageStatus.setVisibility(imageMissing ? View.VISIBLE : View.GONE);
-        if (imageMissing) binding.editorImageStatus.setText(R.string.editor_image_missing);
+        binding.editorImageDetails.setVisibility(inspectedImage != null ? View.VISIBLE : View.GONE);
+        if (inspectedImage != null) binding.editorImageDetails.setText(getString(R.string.editor_image_details,
+                inspectedImage.mime, inspectedImage.bytes, inspectedImage.width, inspectedImage.height));
+        binding.editorImageStatus.setVisibility(imageMissing || !imageAllowed ? View.VISIBLE : View.GONE);
+        binding.editorImageStatus.setText(imageMissing ? R.string.editor_image_missing : R.string.editor_image_profile_help);
         if (errorStatus != 0) {
             binding.editorStatus.setText(errorStatus);
         } else if (brief != null && target != null) {
-            binding.editorStatus.setText(draftConflict ? R.string.editor_draft_conflict
+            binding.editorStatus.setText(!captionAllowed ? R.string.editor_caption_invalid
+                    : !imageAllowed ? R.string.editor_image_profile_help : draftConflict ? R.string.editor_draft_conflict
                     : saveFailed ? R.string.editor_save_error
                     : changed ? R.string.editor_unsaved
                     : current == null ? R.string.editor_no_version
@@ -295,11 +312,11 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.saveVersion.setEnabled(!busy && errorStatus == 0 && brief != null && target != null
                 && (changed || draftConflict) && !text.trim().isEmpty());
         binding.approveVersion.setEnabled(!busy && errorStatus == 0 && current != null && !changed
-                && !draftConflict && !imageMissing
+                && !draftConflict && !imageMissing && captionAllowed && imageAllowed
                 && target != null && !current.versionId.equals(target.approvedVersionId));
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
         boolean approved = current != null && target != null && current.versionId.equals(target.approvedVersionId);
-        boolean problem = changed || draftConflict || errorStatus != 0 || saveFailed;
+        boolean problem = changed || draftConflict || errorStatus != 0 || saveFailed || !captionAllowed || !imageAllowed;
         int statusColor = problem ? R.color.sp_warning : approved ? R.color.sp_success : R.color.sp_muted;
         binding.editorStatus.setTextColor(androidx.core.content.ContextCompat.getColor(this, statusColor));
         PrototypeChrome.setStatusMark(binding.editorStatus, problem ? R.drawable.sp_warn
@@ -534,8 +551,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
 
     private void renderPublish(boolean changed) {
         boolean canHandoff = loaded && !busy && !enqueueing
-                && !changed && !draftConflict && !imageMissing
-                && target != null && current != null && current.versionId.equals(target.approvedVersionId);
+                && !changed && !draftConflict && !imageMissing && imageAllowed()
+                && target != null && current != null && PublicationProfile.captionAllowed(target.platform, current.text)
+                && current.text.equals(PublicationProfile.caption(target.platform, current.text))
+                && current.versionId.equals(target.approvedVersionId);
         boolean instagram = target != null && "INSTAGRAM".equals(target.platform);
         int status = publishFeedback;
         if (instagram) {
@@ -710,8 +729,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     private void save(boolean leaveAfterSave) {
         if (busy || !loaded || brief == null || target == null) return;
         String text = binding.editorText.getText() == null
-                ? "" : binding.editorText.getText().toString().trim();
-        if (text.isEmpty()) { binding.editorText.setError(getString(R.string.editor_text_required)); return; }
+                ? "" : PublicationProfile.caption(target.platform, binding.editorText.getText().toString());
+        if (text.trim().isEmpty()) { binding.editorText.setError(getString(R.string.editor_text_required)); return; }
         if (draftConflict) {
             new AlertDialog.Builder(this).setTitle(R.string.editor_draft_conflict_title)
                     .setMessage(R.string.editor_draft_conflict_message)
@@ -762,7 +781,9 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void confirmApproval() {
-        if (busy || imageMissing || current == null || target == null) return;
+        if (busy || imageMissing || current == null || target == null || !imageAllowed()
+                || !PublicationProfile.captionAllowed(target.platform, current.text)
+                || !current.text.equals(PublicationProfile.caption(target.platform, current.text))) return;
         if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
         new AlertDialog.Builder(this).setTitle(binding.approveVersion.getText())
                 .setMessage(R.string.editor_approve_message)
@@ -772,15 +793,26 @@ public final class EditorPreviewActivity extends AppCompatActivity {
     }
 
     private void approve() {
-        if (busy || imageMissing || current == null || target == null) return;
+        if (busy || imageMissing || current == null || target == null || !imageAllowed()
+                || !PublicationProfile.captionAllowed(target.platform, current.text)
+                || !current.text.equals(PublicationProfile.caption(target.platform, current.text))) return;
         if (!current.text.equals(String.valueOf(binding.editorText.getText()))) return;
         String versionId = current.versionId;
         String imageRef = current.imageReference;
+        String expectedHash = inspectedImage == null ? null : inspectedImage.sha256;
+        String approvalPlatform = target.platform;
         busy = true;
         renderPreview();
         container.io.execute(() -> {
             try {
-                if (imageRef != null && !imageReadable(imageRef)) {
+                PreviewImageInspector.Image checked = imageRef == null ? null
+                        : PreviewImageInspector.inspect(container.imageStore.file(imageRef));
+                boolean validImage = imageRef == null || checked != null
+                        && Objects.equals(expectedHash, checked.sha256)
+                        && PublicationProfile.imageAllowed(approvalPlatform, checked.mime,
+                                checked.bytes, checked.width, checked.height);
+                if (checked != null) checked.bitmap.recycle();
+                if (!validImage) {
                     main.post(() -> {
                         if (isFinishing() || isDestroyed()) return;
                         busy = false;
@@ -805,13 +837,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         });
     }
 
-    private boolean imageReadable(String ref) {
-        File file = container.imageStore.file(ref);
-        if (file == null) return false;
-        BitmapFactory.Options bounds = new BitmapFactory.Options();
-        bounds.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
-        return bounds.outWidth > 0 && bounds.outHeight > 0;
+    private boolean imageAllowed() {
+        return inspectedImage == null ? !imageMissing : target != null
+                && PublicationProfile.imageAllowed(target.platform, inspectedImage.mime,
+                        inspectedImage.bytes, inspectedImage.width, inspectedImage.height);
     }
 
     private static Bitmap decodePreview(File file) {

@@ -326,4 +326,9 @@
   <string name="dashboard_time_unknown">chưa rõ thời điểm</string>
   <string name="dashboard_no_growth">Tăng trưởng: chưa tính được vì thiếu mốc đầu.</string>
   <string name="dashboard_no_posts">Bài nổi bật: chưa có mẫu tương thích.</string>
+  <string name="editor_profile_count">%1$s · %2$d / %3$d ký tự Unicode</string>
+  <string name="editor_caption_invalid">Caption cần 1–2.200 ký tự Unicode. Có thể lưu bản nháp quá dài; chỉnh lại trước khi duyệt hoặc gửi.</string>
+  <string name="editor_image_details">%1$s · %2$d byte · %3$d × %4$d px</string>
+  <string name="editor_image_profile_invalid">Ảnh ngoài giới hạn đăng: %1$s · %2$d byte · %3$d × %4$d px</string>
+  <string name="editor_image_profile_help">Facebook: JPEG/PNG tối đa 10 MB. Instagram: JPEG tối đa 8 MB, rộng 320–1.440 px, tỷ lệ 4:5–1,91:1. Cần ảnh hợp lệ trước khi duyệt.</string>
 </resources>
