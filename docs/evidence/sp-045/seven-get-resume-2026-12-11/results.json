@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "status": "PASS_APPROVED7_EXACT_PHASES_OFFLINE_RESTART",
+  "authorization": "Same explicit7GET/3URL approval continued by user after proxy stop; not an additional7",
+  "approvedGet": 7,
+  "usedGet": 7,
+  "unusedGet": 0,
+  "phases": [
+    {
+      "phase": "M1",
+      "url": "https://graph.facebook.com/v27.0/18111630677338097?fields=id%2Cowner%7Bid%7D%2Cmedia_type%2Cmedia_product_type",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:29:23.612Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "EXACT_MEDIA_OWNER_TYPE_READBACK"
+    },
+    {
+      "phase": "F1",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:29:46.244Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "CAPABILITY_VERIFIED_NOT_T1"
+    },
+    {
+      "phase": "I1",
+      "url": "https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:29:49.208Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "CAPABILITY_VERIFIED_NOT_T1"
+    },
+    {
+      "phase": "F2",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:30:04.963Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "COLLECTION_ATTEMPT_FINISHED"
+    },
+    {
+      "phase": "I2",
+      "url": "https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:30:08.957Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "COLLECTION_ATTEMPT_FINISHED"
+    },
+    {
+      "phase": "F3",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:31:42.493Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "COLLECTION_ATTEMPT_FINISHED"
+    },
+    {
+      "phase": "I3",
+      "url": "https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count",
+      "approved": 1,
+      "used": 1,
+      "unused": 0,
+      "at": "2026-12-10T19:31:45.751Z",
+      "counters": {
+        "admitted": 1,
+        "network": 1,
+        "sent": 1
+      },
+      "status": "COLLECTION_ATTEMPT_FINISHED"
+    }
+  ],
+  "androidHarnessSource": "140a2ad134243b7db0d3c9641ff71fbaf7debec2",
+  "productionSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "preRunPublication": "0ef5e6661cd5ed7935e5c75443135bd2905f4046",
+  "androidSourceChanged": false,
+  "schemaChanged": false,
+  "hostOnlyChange": "Unwrap exactly one emulator-local CONNECT127.0.0.1:18888 wrapper without upstream before applying existing exact HTTPS/SNI phase policy",
+  "proxy": {
+    "android": "10.0.2.2:18888",
+    "emulator": "http://127.0.0.1:18888",
+    "rootCause": "Double proxy: emulator -http-proxy wrapped Android explicit proxy socket; old host gate rejected CONNECT127.0.0.1:18888 before seeing inner probe",
+    "diagnosticRed": "ConnectException + host diagnosticAuthority127.0.0.1:18888",
+    "hostRegression": "6/6 loopback PASS; no Graph arm/upstream",
+    "closedProbe": {
+      "pid": 5959,
+      "at": 1796930957093,
+      "appDatabaseVersion": 7,
+      "packageName": "com.socialpilot.app.manualqa",
+      "phase": "proxyProbe",
+      "status": "PROXY_PROBE_REJECTED",
+      "failureType": "ConnectException",
+      "proxy": "10.0.2.2:18888",
+      "probeHost": "sp045-probe.invalid",
+      "admittedOperations": 1,
+      "networkAttempts": 0,
+      "sentRequests": 0
+    },
+    "openProbe": {
+      "pid": 6047,
+      "at": 1796930960448,
+      "appDatabaseVersion": 7,
+      "packageName": "com.socialpilot.app.manualqa",
+      "phase": "proxyProbe",
+      "status": "PROXY_PROBE_REJECTED",
+      "failureType": "IOException",
+      "proxy": "10.0.2.2:18888",
+      "probeHost": "sp045-probe.invalid",
+      "admittedOperations": 1,
+      "networkAttempts": 0,
+      "sentRequests": 0
+    },
+    "hostProbe403": true,
+    "hostGraphReserved": 7,
+    "hostGraphConnected": 7,
+    "unexpectedTlsDenialsOrUpstreamFailures": 0,
+    "httpUrlEnforcement": "Client exact GET; host pins phase URL receipt and one SNI tunnel, cannot inspect encrypted HTTP path",
+    "wholeAppZeroIoClaim": false
+  },
+  "preflight": {
+    "appDatabaseVersion": 7,
+    "rootTablesMatched": 14,
+    "pendingPublishJobs": 0,
+    "currentGrants": [
+      {
+        "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+        "providerAccountId": "1427548503779474",
+        "revision": 1,
+        "apiVersion": "v27.0",
+        "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+      },
+      {
+        "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+        "providerAccountId": "17841459976957663",
+        "revision": 1,
+        "apiVersion": "v27.0",
+        "currentGrantSha256": "210863fc6c222fbb02ba3046550eb29590a991386aa090233bfba77b3d31082e"
+      }
+    ],
+    "apkHashAndSignature": "MATCH_PRIOR_SEALED140a2ad",
+    "source": "Android source unchanged; no reinstall",
+    "roomBaseline": "Previous stop-session offline readback exact"
+  },
+  "metadata": {
+    "httpStatus": 200,
+    "status": "EXACT_MEDIA_OWNER_TYPE_READBACK",
+    "mediaId": "18111630677338097",
+    "ownerId": "17841459976957663",
+    "mediaType": "IMAGE",
+    "mediaProductType": "FEED"
+  },
+  "productionMediaVerification": "UNVERIFIED_CALLER_INPUT; independent M1 proof is report-only, no enum/capability promotion",
+  "verifyReadback": "PASS_NO_NEW_ROOM_SAMPLES_ATTEMPTS_OR_T1_AFTER_F1_I1",
+  "followers": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "providerAccountId": "1427548503779474",
+      "definition": {
+        "aggregation": "LATEST",
+        "componentDefinitionIds": [],
+        "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+        "entityType": "CHANNEL",
+        "measurementKind": "GAUGE",
+        "metricKey": "FOLLOWER_COUNT",
+        "permitsNegative": false,
+        "providerMetricName": "followers_count",
+        "unit": "COUNT"
+      },
+      "source": "API_THAT",
+      "sourceRef": "SP-045:app-follower-v1",
+      "observedAtBasis": "COLLECTION",
+      "T1": {
+        "collectionId": "d855ff07-9891-4a1c-bf0e-b5e61a096722",
+        "snapshotId": "b91d4155-88db-4db0-a145-9cbd1d5530c9",
+        "attemptId": "3fabfe2f-5fae-4f19-920d-d7b238e3ad66",
+        "startedAt": 1796931004568,
+        "collectedAt": 1796931006328,
+        "observedAt": 1796931006328,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "T2": {
+        "collectionId": "d97deb19-aa49-4bd9-b223-f3b0d0fc531f",
+        "snapshotId": "83534a4c-d849-40a3-9bb8-2e1fe0d24316",
+        "attemptId": "0e878739-32b4-4498-b4fd-eb3f7c6f4d70",
+        "startedAt": 1796931101832,
+        "collectedAt": 1796931103145,
+        "observedAt": 1796931103145,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "spacingMs": 96817,
+      "arithmeticDelta": 0,
+      "gapReason": null,
+      "basis": "Scoped arithmetic reconciliation of exact Room readbacks; not a new AnalyticsCalculator execution or multi-day schedule history"
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "providerAccountId": "17841459976957663",
+      "definition": {
+        "aggregation": "LATEST",
+        "componentDefinitionIds": [],
+        "definitionId": "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1",
+        "entityType": "CHANNEL",
+        "measurementKind": "GAUGE",
+        "metricKey": "FOLLOWER_COUNT",
+        "permitsNegative": false,
+        "providerMetricName": "followers_count",
+        "unit": "COUNT"
+      },
+      "source": "API_THAT",
+      "sourceRef": "SP-045:app-follower-v1",
+      "observedAtBasis": "COLLECTION",
+      "T1": {
+        "collectionId": "9d937820-7a27-4378-bb3f-4bd8a9baeeeb",
+        "snapshotId": "2bd526a1-65d6-44d7-bbff-b59d8ed1f7a8",
+        "attemptId": "73ebaf96-d28a-44e2-b1ff-8a1e8a572ff8",
+        "startedAt": 1796931008511,
+        "collectedAt": 1796931010131,
+        "observedAt": 1796931010131,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "T2": {
+        "collectionId": "be4f3d75-b188-4fd0-a126-10ccec7226c8",
+        "snapshotId": "4c8dcd9e-c47d-4c87-8c93-afa3df5c2ae5",
+        "attemptId": "acdb05b8-ab43-436f-bf1d-7dc1014efe36",
+        "startedAt": 1796931105375,
+        "collectedAt": 1796931106705,
+        "observedAt": 1796931106705,
+        "value": 1,
+        "status": "SUCCESS"
+      },
+      "spacingMs": 96574,
+      "arithmeticDelta": 0,
+      "gapReason": null,
+      "basis": "Scoped arithmetic reconciliation of exact Room readbacks; not a new AnalyticsCalculator execution or multi-day schedule history"
+    }
+  ],
+  "reachPreservation": "PASS_EXACT_OLD2_COLLECTIONS_IDS_TIMESTAMPS_SAMPLES_ATTEMPTS_LOCAL_ROOT",
+  "restartReadback": "PASS_NEW_PID_OFFLINE_REBOOT_EXACT4_FOLLOWER_PLUS2_REACH",
+  "snapshotAttemptCounts": {
+    "facebook": {
+      "before": 0,
+      "after": 2
+    },
+    "instagram": {
+      "before": 2,
+      "after": 4
+    }
+  },
+  "finalCloneState": {
+    "avd": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "airplane": 1,
+    "wifi": 0,
+    "mobileData": 0,
+    "gate": "CLOSED_LISTENER_STOPPED",
+    "emulator": "STOPPED",
+    "originalBooted": false,
+    "originalDataImported": false
+  },
+  "checks": {
+    "newHostRegression": 6,
+    "newAndroidTestExecutions": 0,
+    "priorJVM": "778/778/54 suites PASS on140a2ad, not rerun because Android source unchanged",
+    "priorLint": "0errors/74warnings on140a2ad",
+    "priorUi": "66 executions on0e672b9 API23/36; not rerun"
+  },
+  "missingNullGap": {
+    "newCaptures": "NONE; all4 follower samples non-null1, SUCCESS; never fill missing as0",
+    "livePermissionFailure": "NOT_RUN; no permission denial occurred and no extra endpoint/error-provoking GET authorized",
+    "multiDaySchedule": "NOT_RUN; two moments~97seconds apart, no claim of multi-day history",
+    "impression": "NO_NEW_GET; existing reach stays separate definition/source"
+  },
+  "historicalEvidence": {
+    "follower6": "source076a16f discarded clone, historical; fresh follower6 in this7GET now retained on continuous clone",
+    "reach4": "source3117e35 retained clone, unchanged",
+    "priorProxyStop": "same authorization used0 before this resume; not extra budget"
+  },
+  "reviewReady": "YES_SCOPED_IMPLEMENTATION_AND_EVIDENCE; not Done",
+  "remaining": [
+    "Channel/OAuth human consumer confirmation",
+    "2 human approvals on final publication head",
+    "Normal authorized merge/mainv7 integrated acceptance and tracker update",
+    "Reviewer acceptance of fixture-only error/missed-schedule coverage and report-only independent metadata proof; any requested new live GET needs separate exact approval"
+  ],
+  "ticketComplete": false
+}

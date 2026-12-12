@@ -20,6 +20,8 @@ android {
     }
     // The snapshot DAO fixture is shared by the two test source sets.
     sourceSets.androidTest.java.srcDir 'src/test/java/com/socialpilot/app/data/local/snapshot'
+    sourceSets.test.java.srcDir 'src/metricTest/java'
+    sourceSets.androidTest.java.srcDir 'src/metricTest/java'
     buildFeatures { viewBinding true; buildConfig true }
     // Both test environments use the same transactional MO_PHONG stores.
     sourceSets.androidTest.java.srcDir 'src/test/java/com/socialpilot/app/data/local/publishedpost'

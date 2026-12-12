@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/issues/comments/7474854456",
+    "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7474854456",
+    "issue_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/issues/127",
+    "id": 7474854456,
+    "node_id": "IC_kwDOVe8iEM8AAAABvYk6OA",
+    "user": {
+      "login": "PhuocThien06",
+      "id": 203953737,
+      "node_id": "U_kgDODCgWSQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhuocThien06",
+      "html_url": "https://github.com/PhuocThien06",
+      "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+      "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+      "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+      "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-07T07:19:21Z",
+    "updated_at": "2026-12-07T07:19:21Z",
+    "body": "Tôi đã đọc bàn giao #127 (bc1872f) cho UI SP-047/SP-049: DTO/query 0.1.0 dùng được cho phần đọc; goal vẫn là read-side shape và chưa có SP-048 write repository. Main hiện 3682615/AppDatabase v6 sau #126; đề xuất combined Snapshot/projection từ root v5/candidate v6 trong PR đã cũ. Nhờ Nghị đồng bộ root v6 và chốt slot với Đạt, giữ publish_jobs/request keys cùng editor khi nâng cấp; cấp AppContainer.analytics trên production sau khi đủ persistence/grant. Từ phía Thiện, tôi sẽ dùng groupedMetrics/goals từ DTO, không tính lại metric trong View. Cần bàn giao thêm write contract goal (metric/target/deadline/validation/result), một bộ expected nhóm theo zone và live T1/T2 cho lần bind cuối. Tôi chưa coi PR candidate là dashboard dữ liệu thật.",
+    "author_association": "COLLABORATOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/issues/comments/7474854456/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "sourceState": "UNCOMMITTED_REVIEWABLE_DIFF",
+  "head": "131da6cdc599657f061a328e3963e87b45e2b187",
+  "branch": "feat/sp-045-production-snapshots",
+  "mergeBaseWithMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "sourceOverlaySha256": "52846e65c0be422510f7ab9ef996581925741527d832832a5468fccacafd1d56",
+  "sourcePatchSha256": "323aeeecc1e358492cb49844e0985ac45463e32b238199950c43e005ba85454e",
+  "files": [
+    {
+      "path": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/7.json",
+      "sha256": "673112571e903e16391bf6ac8709ebcb88cbbc988d3b87d79b7d98ee0f4a3aa0",
+      "gitBlobSha1": "76c6b4ffc07d09612858994039623ac89d1565a5"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/CommentLiveInstrumentedTest.java",
+      "sha256": "a0006b0f37e74b7663c4c6662f42f47676c4778aed5d80a4d39d73ceb0b84550",
+      "gitBlobSha1": "e1150eaf30c587ed9ed43f0d21fabdbd0545f19c"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/MetricRoomWorkerDeviceTest.java",
+      "sha256": "25ca5f6e840b104df9dce5262830cd97b27bfdf0507d69e91ced7d51765e9bc3",
+      "gitBlobSha1": "bdf0777c4dc13c4feee198c50145bb2ebc5ee336"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/ProductionCommentWiringDeviceTest.java",
+      "sha256": "36728ecea9b02b81533952ab64d314d45fd4a4df80a7c287e0c110d4da92ccfe",
+      "gitBlobSha1": "0198d840a7e4aa02d8ec4bbc43f0d6d11f10e66e"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/ProductionMetricWiringDeviceTest.java",
+      "sha256": "5a7034cde288911818f94cd2ee55eae9f6c9f20a63deb538dc7ec3a824aee501",
+      "gitBlobSha1": "13910de94a4f78c0a0a9b5e715f194605febd308"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/CommentMigrationInstrumentedTest.java",
+      "sha256": "9c57ad25fd9a66aa27bcaa805bdb5e2088b28218aac5898ac6ae721f95889c6e",
+      "gitBlobSha1": "7ebc01391c79533bc7ccee6f852da58c230dfc10"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/commentsync/CommentCandidateDatabase.java",
+      "sha256": "7926cb6e1321a7eaf56a8a9e1a5a961e14747c78eb3db5f1ba7cf5b29c809cfa",
+      "gitBlobSha1": "668079197b24c48a5cfcffc12e918bc83368be20"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/snapshot/SnapshotCandidateDatabase.java",
+      "sha256": "72647364ea818f8cd453079e2c70912e276c6c2f20bc96ec95719cb9840c8710",
+      "gitBlobSha1": "2a2a20d76e4921636611da00300fc441a8ed9126"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/local/snapshot/SnapshotRoomDeviceTest.java",
+      "sha256": "b4b44d673003a41e400bc9c0f588fe66f7f75d3694332bd20ffd1c2ebd9721a6",
+      "gitBlobSha1": "c81482cf2ce3925c6b756f744377d6421718bdb7"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/metrics/ChannelMetricBindingDeviceTest.java",
+      "sha256": "41b908a810b1d6afb1c05c44950874ccd98078e33936bc77a817fc1a7c070bd6",
+      "gitBlobSha1": "87f88836bebb9375ec386459af5f0d9eeeca6633"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+      "sha256": "2dceacc89c9f2032885e82c67364553f7c94e0cb79315e69b342b6ab3f329d3b",
+      "gitBlobSha1": "6449a74a4c99922970b4d9b25e616d4b45a57c7d"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/AppDatabase.java",
+      "sha256": "6ed8688f2758b41a37d5638c9e30a84fdd49e3da1f03a729aad26b415aa7ff4e",
+      "gitBlobSha1": "b317d5ba3632f8ceaf46497b9075dd49c99d1083"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomSnapshotDao.java",
+      "sha256": "aa4c263732e90d6af412f34e5ee8b355d501adb31110ae2d618754fc07eefb70",
+      "gitBlobSha1": "dad3e037465c9f2bba2f8e07bfe96b1eb04ee640"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRows.java",
+      "sha256": "ba525a25658e8e4af23497854677bd94d6fec70d4cfe10eb0327dad44ac73eba",
+      "gitBlobSha1": "f1ab131bf100ceaff9065e2711113f039eec835b"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotSchema.java",
+      "sha256": "f22afccd95328cf7d93c80c19b5153a2808abfa1eac6e611ce735f967c6d9e41",
+      "gitBlobSha1": "1446edc17f825266b2f88da9d6fbfe0efcb47f86"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "23123e022efe20d35003daa6f58c91bb6ceb1887cc12a4ebfca9bd123789fc44"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "3d2e5a28022001489e9ad013489c5d1778355b6403a70e011b854392a19b205c"
+    }
+  ]
+}

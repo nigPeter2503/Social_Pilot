@@ -329,4 +329,23 @@
     <string name="agent_step_image">Image or template</string>
     <string name="agent_step_package">Packaging</string>
     <string name="agent_open_for">Generate for %1$s</string>
+  <string name="dashboard_open">Preview sample dashboard</string>
+  <string name="dashboard_title">Analytics dashboard</string>
+  <string name="dashboard_fixture">SIMULATED DATA (MO_PHONG) — for UI review only; no live API connected.</string>
+  <string name="dashboard_offline">Offline: only saved data can be viewed.</string>
+  <string name="dashboard_online">Online: this preview still has no live sync.</string>
+  <string name="dashboard_metric">Metric</string>
+  <string name="dashboard_followers">Followers</string>
+  <string name="dashboard_engagement">Weekly engagement</string>
+  <string name="dashboard_channel">Channel: sample Facebook Page</string>
+  <string name="dashboard_observed_at">Observed: %1$s</string>
+  <string name="dashboard_missing_reason">No compatible measurement yet (%1$s); this is not zero.</string>
+  <string name="dashboard_timeline">Timeline (UTC+7)</string>
+  <string name="dashboard_gap_at">%1$s — measurement missing: %2$s</string>
+  <string name="dashboard_sample_at">%1$s — %2$d (sample)</string>
+  <string name="dashboard_reason_not_synced">not synced</string>
+  <string name="dashboard_reason_unknown">reason unknown</string>
+  <string name="dashboard_time_unknown">time unknown</string>
+  <string name="dashboard_no_growth">Growth unavailable: baseline measurement is missing.</string>
+  <string name="dashboard_no_posts">Top posts: no compatible sample yet.</string>
 </resources>

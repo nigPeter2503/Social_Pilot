@@ -1,0 +1,149 @@
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.channels.MyChannelsNavigationTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=opensAiKeysFromTheSameHomeScreen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=opensAiKeysFromTheSameHomeScreen
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=selectsChannelsTabAndOpensAccountManagement
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=selectsChannelsTabAndOpensAccountManagement
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=connectionShortcutsReachTheirProvidersWithoutLaunchingOAuthOnRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=connectionShortcutsReachTheirProvidersWithoutLaunchingOAuthOnRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=remainsOpenAfterActivityRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=remainsOpenAfterActivityRecreation
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleCallbackWithoutPendingSessionKeepsHomeAvailable
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=5
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleCallbackWithoutPendingSessionKeepsHomeAvailable
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.channels.MyChannelsNavigationTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+Time: 5,231
+
+OK (5 tests)
+
+INSTRUMENTATION_CODE: -1

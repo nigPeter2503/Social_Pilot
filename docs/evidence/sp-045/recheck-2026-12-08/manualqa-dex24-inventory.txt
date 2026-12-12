@@ -1,0 +1,110 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.MetricLiveInstrumentedTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.MetricLiveInstrumentedTest:
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.MetricLiveInstrumentedTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.NoClassDefFoundError: Failed resolution of: Lcom/socialpilot/app/data/repository/metrics/ChannelMetricProvider;
+	at java.lang.reflect.Executable.getParameterTypesInternal(Native Method)
+	at java.lang.reflect.Method.getParameterTypes(Method.java:185)
+	at java.lang.Class.getDeclaredMethods(Class.java:2738)
+	at org.junit.internal.MethodSorter.getDeclaredMethods(MethodSorter.java:54)
+	at org.junit.runners.model.TestClass.scanAnnotatedMembers(TestClass.java:65)
+	at org.junit.runners.model.TestClass.<init>(TestClass.java:57)
+	at org.junit.runners.ParentRunner.createTestClass(ParentRunner.java:111)
+	at org.junit.runners.ParentRunner.<init>(ParentRunner.java:91)
+	at org.junit.runners.BlockJUnit4ClassRunner.<init>(BlockJUnit4ClassRunner.java:74)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:50)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4Builder.runnerForClass(AndroidJUnit4Builder.java:81)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at org.junit.internal.builders.AllDefaultPossibilitiesBuilder.runnerForClass(AllDefaultPossibilitiesBuilder.java:37)
+	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:152)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.data.repository.metrics.ChannelMetricProvider" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~dfk7M_5J9_t1bl8naujMFw==/com.socialpilot.app.manualqa.test-xZ5CYMQAKPqSIO66L-Kkhg==/base.apk", zip file "/data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/base.apk"],nativeLibraryDirectories=[/data/app/~~dfk7M_5J9_t1bl8naujMFw==/com.socialpilot.app.manualqa.test-xZ5CYMQAKPqSIO66L-Kkhg==/lib/x86_64, /data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 21 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in initializationError(com.socialpilot.app.core.MetricLiveInstrumentedTest):
+java.lang.NoClassDefFoundError: Failed resolution of: Lcom/socialpilot/app/data/repository/metrics/ChannelMetricProvider;
+	at java.lang.reflect.Executable.getParameterTypesInternal(Native Method)
+	at java.lang.reflect.Method.getParameterTypes(Method.java:185)
+	at java.lang.Class.getDeclaredMethods(Class.java:2738)
+	at org.junit.internal.MethodSorter.getDeclaredMethods(MethodSorter.java:54)
+	at org.junit.runners.model.TestClass.scanAnnotatedMembers(TestClass.java:65)
+	at org.junit.runners.model.TestClass.<init>(TestClass.java:57)
+	at org.junit.runners.ParentRunner.createTestClass(ParentRunner.java:111)
+	at org.junit.runners.ParentRunner.<init>(ParentRunner.java:91)
+	at org.junit.runners.BlockJUnit4ClassRunner.<init>(BlockJUnit4ClassRunner.java:74)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:50)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4Builder.runnerForClass(AndroidJUnit4Builder.java:81)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at org.junit.internal.builders.AllDefaultPossibilitiesBuilder.runnerForClass(AllDefaultPossibilitiesBuilder.java:37)
+	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:152)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.data.repository.metrics.ChannelMetricProvider" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~dfk7M_5J9_t1bl8naujMFw==/com.socialpilot.app.manualqa.test-xZ5CYMQAKPqSIO66L-Kkhg==/base.apk", zip file "/data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/base.apk"],nativeLibraryDirectories=[/data/app/~~dfk7M_5J9_t1bl8naujMFw==/com.socialpilot.app.manualqa.test-xZ5CYMQAKPqSIO66L-Kkhg==/lib/x86_64, /data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 21 more
+
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0,067
+There was 1 failure:
+1) initializationError(com.socialpilot.app.core.MetricLiveInstrumentedTest)
+java.lang.NoClassDefFoundError: Failed resolution of: Lcom/socialpilot/app/data/repository/metrics/ChannelMetricProvider;
+	at java.lang.reflect.Executable.getParameterTypesInternal(Native Method)
+	at java.lang.reflect.Method.getParameterTypes(Method.java:185)
+	at java.lang.Class.getDeclaredMethods(Class.java:2738)
+	at org.junit.internal.MethodSorter.getDeclaredMethods(MethodSorter.java:54)
+	at org.junit.runners.model.TestClass.scanAnnotatedMembers(TestClass.java:65)
+	at org.junit.runners.model.TestClass.<init>(TestClass.java:57)
+	at org.junit.runners.ParentRunner.createTestClass(ParentRunner.java:111)
+	at org.junit.runners.ParentRunner.<init>(ParentRunner.java:91)
+	at org.junit.runners.BlockJUnit4ClassRunner.<init>(BlockJUnit4ClassRunner.java:74)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner.<init>(AndroidJUnit4ClassRunner.java:50)
+	at androidx.test.internal.runner.junit4.AndroidJUnit4Builder.runnerForClass(AndroidJUnit4Builder.java:81)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at org.junit.internal.builders.AllDefaultPossibilitiesBuilder.runnerForClass(AllDefaultPossibilitiesBuilder.java:37)
+	at androidx.test.internal.runner.AndroidRunnerBuilder.runnerForClass(AndroidRunnerBuilder.java:152)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:70)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:45)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.data.repository.metrics.ChannelMetricProvider" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~dfk7M_5J9_t1bl8naujMFw==/com.socialpilot.app.manualqa.test-xZ5CYMQAKPqSIO66L-Kkhg==/base.apk", zip file "/data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/base.apk"],nativeLibraryDirectories=[/data/app/~~dfk7M_5J9_t1bl8naujMFw==/com.socialpilot.app.manualqa.test-xZ5CYMQAKPqSIO66L-Kkhg==/lib/x86_64, /data/app/~~aPWQURUkxtg2SFffXGuDrg==/com.socialpilot.app.manualqa-DHTwsWKPIwaSCuhMBVIz2A==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 21 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

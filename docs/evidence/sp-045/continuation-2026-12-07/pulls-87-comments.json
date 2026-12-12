@@ -1,0 +1,72 @@
+{
+  "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4732955808",
+  "pull_request_review_id": 6104567487,
+  "id": 4732955808,
+  "node_id": "PRRC_kwDOVe8iEM8AAAABGhssoA",
+  "diff_hunk": "@@ -0,0 +1,99 @@\n+package com.socialpilot.app.data.local.comment;\n+\n+import com.socialpilot.app.data.remote.social.CommentContinuation;\n+import com.socialpilot.app.data.remote.social.CommentPageRequest;\n+import com.socialpilot.app.domain.contract.social.ConnectionStatus;\n+import java.util.ArrayList;\n+import java.util.Collections;\n+import java.util.List;\n+\n+/** Synchronous IO operations. Scope, query membership, metadata and checkpoint share a transaction. */\n+public final class CommentCache {\n+    public record Snapshot(List<StoredComment> rows, CommentCheckpoint checkpoint,\n+            CommentAttempt attempt, ConnectionStatus connection, boolean queryHasRows) {}\n+    public record WorkKey(String fingerprint, long revision, long completedBefore) {}\n+\n+    public final CommentPageWriter writer;\n+    public CommentCache(CommentPageWriter writer) { this.writer = writer; }\n+\n+    public WorkKey remember(CommentPageRequest q) {\n+        if (!CommentContinuation.isFirstPage(q)) throw new IllegalArgumentException(\"first page required\");\n+        return writer.transaction(tx -> {\n+            writer.requirePost(tx, q, true);\n+            tx.remember(q);\n+            CommentCheckpoint cp = tx.checkpoint(new CommentCheckpoint.Key(q));\n+            return new WorkKey(q.queryFingerprint, q.connectionRevision, cp == null ? 0 : cp.completedChains);\n+        });\n+    }\n+\n+    public CommentPageRequest resolve(WorkKey key) {\n+        return writer.transaction(tx -> {\n+            CommentPageRequest q = tx.query(key.fingerprint());\n+            if (q == null || !key.fingerprint().equals(q.queryFingerprint)\n+                    || key.revision() != q.connectionRevision || !CommentContinuation.isFirstPage(q)) return null;\n+            var channel = tx.channel(q.channelId);\n+            return channel != null && channel.scope.connectionRevision == key.revision()\n+                    && channel.status != ConnectionStatus.DISCONNECTED ? q : null;\n+        });\n+    }\n+\n+    public List<String> retiredWork(String channel, long revision) {\n+        return writer.transaction(tx -> {\n+            requireRetired(tx, channel, revision);\n+            return new ArrayList<>(tx.workFingerprints(channel, revision));\n+        });\n+    }\n+\n+    public void cleanRetired(String channel, long revision) {\n+        writer.transaction(tx -> {\n+            requireRetired(tx, channel, revision);\n+            tx.deleteRevision(channel, revision);\n+            return null;\n+        });\n+    }\n+\n+    private static void requireRetired(CommentStore.Transaction tx, String channel, long revision) {\n+        var current = tx.channel(channel);\n+        if (revision < 1 || current == null || current.scope.connectionRevision <= revision)",
+  "path": "android/app/src/main/java/com/socialpilot/app/data/local/comment/CommentCache.java",
+  "commit_id": "e0380e1ec6ee2961ad9887baad15235fb054d8c5",
+  "original_commit_id": "e0380e1ec6ee2961ad9887baad15235fb054d8c5",
+  "user": {
+    "login": "dat532006",
+    "id": 241463751,
+    "node_id": "U_kgDODmRxxw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/241463751?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/dat532006",
+    "html_url": "https://github.com/dat532006",
+    "followers_url": "https://api.github.com/users/dat532006/followers",
+    "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+    "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+    "organizations_url": "https://api.github.com/users/dat532006/orgs",
+    "repos_url": "https://api.github.com/users/dat532006/repos",
+    "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/dat532006/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "body": "**[P2] Cleanup từ chối kênh đã ngắt khi tombstone giữ nguyên revision.** Guard này đòi `current.connectionRevision > retiredRevision`. [#108](https://github.com/nigPeter2503/Social_Pilot/pull/108) lưu `DISCONNECTED` ngay ở revision r, rồi mới gọi hook cleanup. Reconnect lên r+1 còn chờ cleanup thành công. Probe JVM ghi một comment và WorkKey ở r, đặt Channel thành `DISCONNECTED` cùng r rồi gọi `afterInvalidation`. Kết quả là **REVISION_NOT_RETIRED**, chưa tới cancel/xóa. Khi nối hai PR, điều kiện này có thể giữ kênh ở `CLEANUP_PENDING` và chặn reconnect. Nhờ thống nhất với Minh việc nhận tombstone `DISCONNECTED` đúng r hoặc đặt mốc retired rõ ràng. Test ba trạng thái CONNECTED r (từ chối), DISCONNECTED r (dọn), CONNECTED r+1 (chỉ dọn r).",
+  "created_at": "2026-11-29T20:05:48Z",
+  "updated_at": "2026-11-29T20:05:48Z",
+  "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/87#discussion_r4732955808",
+  "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87",
+  "_links": {
+    "self": {
+      "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4732955808"
+    },
+    "html": {
+      "href": "https://github.com/nigPeter2503/Social_Pilot/pull/87#discussion_r4732955808"
+    },
+    "pull_request": {
+      "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/87"
+    }
+  },
+  "reactions": {
+    "url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/comments/4732955808/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "start_line": null,
+  "original_start_line": null,
+  "start_side": null,
+  "line": null,
+  "original_line": 57,
+  "side": "RIGHT",
+  "author_association": "COLLABORATOR",
+  "original_position": 57,
+  "position": 1,
+  "subject_type": "line",
+  "is_copilot_code_review": false,
+  "copilot_code_review_severity": null,
+  "copilot_code_review_sources": []
+}
