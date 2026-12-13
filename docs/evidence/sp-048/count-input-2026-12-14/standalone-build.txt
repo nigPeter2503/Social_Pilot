@@ -79,7 +79,7 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':app:lintDebug'.
 > Lint found errors in the project; aborting build.
-  
+
   Fix the issues identified by lint, or create a baseline to see only new errors.
   To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
   ```
@@ -90,13 +90,13 @@ Execution failed for task ':app:lintDebug'.
   }
   ```
   For more details, see https://developer.android.com/studio/write/lint#snapshot
-  
+
   Lint found 42 errors, 74 warnings. First failure:
-  
+
   C:\Users\ASUS\.codex\worktrees\sp048\Social_Pilot\android\app\src\main\res\values\inbox_strings.xml:2: Error: "inbox_title" is not translated in "vi" (Vietnamese) [MissingTranslation]
    <string name="inbox_title">Hộp thư bình luận</string>
            ~~~~~~~~~~~~~~~~~~
-  
+
   The full lint text report is located at:
     C:\Users\ASUS\.codex\worktrees\sp048\Social_Pilot\android\app\build\intermediates\lint_intermediate_text_report\debug\lintReportDebug\lint-results-debug.txt
 
