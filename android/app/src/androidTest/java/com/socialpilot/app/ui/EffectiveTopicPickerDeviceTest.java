@@ -48,8 +48,7 @@ public final class EffectiveTopicPickerDeviceTest {
         assertEquals(PublishedPostRepository.Status.COMMITTED, written.status);
         String postId = written.entries.get(0).post.id;
         var queryScope = new DashboardQuery.ChannelScope(Platform.FACEBOOK, channel.info.channelId, channel.scope.connectionRevision);
-        String metricId = app.analytics.registryProvider().forScopes(List.of(queryScope)).definitions().stream()
-                .filter(definition -> definition.metricKey().equals("REACTION_COUNT")).findFirst().orElseThrow().definitionId();
+        String metricId = reactionDefinition(app.analytics.registryProvider().forScopes(List.of(queryScope)).definitions());
         try (ActivityScenario<MainActivity> main = ActivityScenario.launch(MainActivity.class)) {
             main.onActivity(screen -> screen.findViewById(R.id.openSuggestionsButton).performClick());
             onView(withId(R.id.effectiveSuggestions)).perform(scrollTo(), click());
@@ -115,6 +114,10 @@ public final class EffectiveTopicPickerDeviceTest {
             app.database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM published_posts WHERE id=?", new Object[]{postId});
             app.database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId=?", new Object[]{channel.info.channelId});
         }
+    }
+    private static String reactionDefinition(List<com.socialpilot.app.data.local.snapshot.MetricDefinition> definitions) {
+        for (var definition : definitions) if (definition.metricKey().equals("REACTION_COUNT")) return definition.definitionId();
+        throw new AssertionError("REACTION_COUNT definition required");
     }
     private static <T extends Activity> T resumed(Class<T> type) {
         for (Activity activity : ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED))

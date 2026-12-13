@@ -2,6 +2,7 @@ package com.socialpilot.app.data.repository;
 
 import com.socialpilot.app.domain.editor.SharedUrlParser;
 import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.UnknownHostException;
@@ -116,11 +117,16 @@ public final class FeedSuggestionRepository {
                         bytes.write(buffer, 0, count);
                     }
                 }
-                Charset charset = body.contentType().charset(StandardCharsets.UTF_8);
-                String xml = bytes.toString(charset.name());
+                byte[] xml = bytes.toByteArray();
+                Charset charset = body.contentType().charset();
                 List<Item> items;
                 try {
-                    items = parse(url.toString(), xml, now);
+                    InputSource source = new InputSource(new ByteArrayInputStream(xml));
+                    if (charset != null) source.setEncoding(charset.name());
+                    // Reject DTDs before parsing, including UTF-16/32 ASCII code units.
+                    String markup = new String(xml, StandardCharsets.ISO_8859_1).replace("\u0000", "");
+                    items = markup.toUpperCase(Locale.ROOT).contains("<!DOCTYPE") ? null
+                            : parse(url.toString(), source, now);
                 } catch (RuntimeException malformed) {
                     return failed(input, Failure.NON_FEED);
                 }
@@ -142,6 +148,10 @@ public final class FeedSuggestionRepository {
         if (xml == null || xml.length() > MAX_BYTES || xml.toUpperCase(Locale.ROOT).contains("<!DOCTYPE")) {
             return null;
         }
+        return parse(feedUrl, new InputSource(new StringReader(xml)), now);
+    }
+
+    private static List<Item> parse(String feedUrl, InputSource source, long now) {
         Document document;
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
@@ -153,8 +163,9 @@ public final class FeedSuggestionRepository {
                 @Override public void error(SAXParseException error) throws SAXException { throw error; }
                 @Override public void fatalError(SAXParseException error) throws SAXException { throw error; }
             });
-            document = builder.parse(new InputSource(new StringReader(xml)));
+            document = builder.parse(source);
         } catch (Exception malformed) { return null; }
+        if (document.getDoctype() != null) return null;
         Element root = document.getDocumentElement();
         boolean rss = "rss".equals(local(root));
         boolean atom = "feed".equals(local(root)) && (namespace(root).isEmpty()

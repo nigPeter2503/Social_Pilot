@@ -15,6 +15,32 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class FeedSuggestionRepositoryTest {
+    @Test public void fetchHonorsXmlDeclarationBomAndExplicitHttpCharset() throws Exception {
+        try (MockWebServer server = new MockWebServer()) {
+            String[] encodings = {"ISO-8859-1", "UTF-16", "ISO-8859-1"};
+            for (int i=0;i<encodings.length;i++) {
+                String declaration = i == 2 ? "UTF-8" : encodings[i];
+                String xml = "<?xml version='1.0' encoding='"+declaration+"'?><rss><channel><item>"
+                        + "<title>Café</title><link>https://news.example.com/cafe</link></item></channel></rss>";
+                server.enqueue(new MockResponse().addHeader("Content-Type", "application/rss+xml"
+                        + (i == 2 ? "; charset=ISO-8859-1" : ""))
+                        .setBody(new okio.Buffer().write(xml.getBytes(java.nio.charset.Charset.forName(encodings[i])))));
+            }
+            server.start();
+            var client = new OkHttpClient.Builder().dns(host -> Collections.singletonList(InetAddress.getByName("127.0.0.1"))).build();
+            var repository = new FeedSuggestionRepository(client);
+            String url = server.url("/feed").newBuilder().host("news.example.com").build().toString();
+            for (int i=0;i<encodings.length;i++) {
+                var result = repository.fetch(url,100);
+                assertTrue("Encoding "+encodings[i]+": "+result.failure,result.isSuccess());
+                assertEquals("Café", result.items.get(0).title);
+            }
+            server.enqueue(new MockResponse().addHeader("Content-Type","application/rss+xml")
+                    .setBody(new okio.Buffer().write(("<?xml version='1.0' encoding='UTF-16'?>"
+                            + "<!DOCTYPE rss [<!ENTITY x 'external'>]><rss><channel/></rss>").getBytes(java.nio.charset.StandardCharsets.UTF_16))));
+            assertEquals(FeedSuggestionRepository.Failure.NON_FEED,repository.fetch(url,101).failure);
+        }
+    }
     @Test public void atomTitleUsesItsDeclaredTextConstruct() {
         String[] titles = {
                 "<title type='text'>Release &lt;beta&gt; notes</title>",
