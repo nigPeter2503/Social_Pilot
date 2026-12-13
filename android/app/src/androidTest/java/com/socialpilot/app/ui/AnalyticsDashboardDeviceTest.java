@@ -21,6 +21,43 @@ import org.junit.Test;
 
 /** Synthetic inputs on a private QA installation, through the default Room production binding. */
 public final class AnalyticsDashboardDeviceTest {
+    @Test public void sharedDefinitionKeepsSelectedPageLabelAndPostValue() throws Exception {
+        try (var activity = ActivityScenario.launch(AnalyticsDashboardActivity.class)) {
+            activity.onActivity(screen -> {
+                var model = new ViewModelProvider(screen).get(AnalyticsDashboardViewModel.class);
+                long now = System.currentTimeMillis();
+                var coverage = new Coverage(CoverageLevel.PARTIAL, CoverageLevel.PARTIAL, 1, 1, List.of());
+                List<AnalyticsDashboardViewModel.Selection> options = new ArrayList<>();
+                for (String page : List.of("Page B", "Page A")) {
+                    var scope = new DashboardQuery.ChannelScope(Platform.FACEBOOK, page, 1);
+                    var query = new DashboardQuery(List.of(scope), "shared-reactions", now-1000, now,
+                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(List.of(page+"-post")), DashboardQuery.Grouping.TOPIC, 10);
+                    options.add(new AnalyticsDashboardViewModel.Selection(page, query, "COUNT", "REACTION_COUNT"));
+                }
+                try {
+                    var field = AnalyticsDashboardViewModel.class.getDeclaredField("choices"); field.setAccessible(true);
+                    ((androidx.lifecycle.MutableLiveData<List<AnalyticsDashboardViewModel.Selection>>)field.get(model)).setValue(options);
+                    var render = AnalyticsDashboardActivity.class.getDeclaredMethod("render", DashboardData.class); render.setAccessible(true);
+                    for (int index : new int[]{1,0}) {
+                        ((android.widget.Spinner)screen.findViewById(R.id.analyticsSelector)).setSelection(index);
+                        model.select(index); model.stop();
+                        var chosen = options.get(index); var scope = chosen.query().scopes().get(0);
+                        long count = index == 1 ? 17L : 83L;
+                        var post = new DashboardData.PostMetadata(scope, chosen.label()+"-post", chosen.label()+" content", now, null, "PHOTO");
+                        var reading = new MetricReading("shared-reactions", count, null, null, new Freshness(false, now), List.of());
+                        var data = new DashboardData(chosen.query(), EvidenceSource.MO_PHONG, DashboardData.ContentState.CONTENT,
+                                List.of(), List.of(new DashboardData.PostMetrics(post,List.of(reading),List.of())),
+                                List.of(),List.of(),List.of(),List.of(),List.of(),List.of(),coverage,now,now,SyncState.IDLE,false,List.of());
+                        render.invoke(screen,data);
+                        String text = ((TextView)screen.findViewById(R.id.analyticsDetails)).getText().toString();
+                        assertEquals(chosen.label(), model.choice("shared-reactions").label());
+                        assertTrue(text.contains(chosen.label()+" · ")); assertTrue(text.contains(Long.toString(count)));
+                        assertFalse(text.contains(options.get(1-index).label()+" · "));
+                    }
+                } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
+            });
+        }
+    }
     @Test public void vietnameseMetricLabelsFollowActivityLocaleAfterRecreation() throws Exception {
         var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         org.junit.Assume.assumeTrue("Private QA only", context.getPackageName().equals("com.socialpilot.app.sp047qa"));

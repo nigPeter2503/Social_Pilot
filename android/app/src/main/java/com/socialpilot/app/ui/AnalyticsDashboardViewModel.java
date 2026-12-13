@@ -100,14 +100,16 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
         if (grouping != next) { grouping = next; select(selection); }
     }
     public String unit(String definitionId) {
-        List<Selection> values = choices.getValue();
-        if (values != null) for (Selection value : values) if (value.query().metricDefinitionId().equals(definitionId)) return value.unit();
-        return "";
+        Selection value = choice(definitionId);
+        return value == null ? "" : value.unit();
     }
     public Selection choice(String definitionId) {
         List<Selection> values = choices.getValue();
-        if (values != null) for (Selection value : values)
-            if (value.query().metricDefinitionId().equals(definitionId)) return value;
+        if (values == null || selection < 0 || selection >= values.size()) return null;
+        var scopes = values.get(selection).query().scopes();
+        for (Selection value : values)
+            if (value.query().scopes().equals(scopes)
+                    && value.query().metricDefinitionId().equals(definitionId)) return value;
         return null;
     }
     public void stop() { generation++; if (observer != null) observer.cancel(); observer = null; }
