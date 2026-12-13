@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-13T10:00:13.564Z",
+  "zone": "Asia/Ho_Chi_Minh",
+  "base": "6dd2987ab01faba168753ee55ecdf50989caab69",
+  "testedCodeCommit": "2049861798448a757a946120e400c1679352fb16",
+  "source": [
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/InboxRefresh.java",
+      "sha256": "f99a5ba2f381d70aa6fa6b854260bb264a0aec5f3d5f7f40b29cd85b4a35ea75"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/comment/InboxRefreshConcurrencyTest.java",
+      "sha256": "c2151d5c887f509bfb264915d4ac5106a855c17c6fe8a43adfce39c2019f59bb"
+    }
+  ],
+  "jvm": {
+    "tests": 807,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 58
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "devices": [
+    {
+      "api": 23,
+      "avd": "SPReadiness23",
+      "package": "com.socialpilot.app.sp042qa",
+      "executions": 22,
+      "kind": "MO_PHONG",
+      "noNetworkRoutes": true
+    },
+    {
+      "api": 36,
+      "avd": "SPReadiness36",
+      "package": "com.socialpilot.app.sp042qa",
+      "executions": 22,
+      "kind": "MO_PHONG",
+      "noNetworkRoutes": true
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "production-app",
+      "sha256": "f38ac059f2d37f99e8b7ccf315c424ad829ba762e36c34b504d513761bf839da",
+      "bytes": 9226789
+    },
+    {
+      "name": "production-test",
+      "sha256": "8e1bb0b45b121eaaf0624643c30d55a2d57a73834d0a4b6b65e75fc4404ba7bc",
+      "bytes": 1353704
+    },
+    {
+      "name": "qa-app",
+      "sha256": "140a2fcb7ed5d6316b6fd63dfee38925eae09ed11ac70a873050ac8bd15ca914",
+      "bytes": 9226804
+    },
+    {
+      "name": "qa-test",
+      "sha256": "666798d34f5e9e08ab08f6bf15cc226c605f8d110e6d9100211eb59c61cb6e20",
+      "bytes": 1353702
+    }
+  ],
+  "regression": {
+    "before": "FAIL: completion=BLOCKED/cancel=BLOCKED using actual coordinator listeners",
+    "after": "PASS: both terminate; cancelled batch0callbacks; other consumer1completion; reentrant cancel once and outside batch monitor"
+  },
+  "budget": {
+    "MetaGET": 0,
+    "MetaWrite": 0,
+    "realAI": 0
+  },
+  "NOT_RUN": [
+    "Live two-thread acceptance/B0",
+    "New worker-specific runner test; earlier worker result retains historical source"
+  ],
+  "iterations": "red.log: initial missing fixture import; red-2.log actual reproduction; green.log: edit script rejected before source write, reran old implementation; green-2.log final fixed implementation PASS"
+}
