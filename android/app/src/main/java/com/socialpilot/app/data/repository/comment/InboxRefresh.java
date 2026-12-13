@@ -18,16 +18,25 @@ public final class InboxRefresh implements Cancelable {
                 Cancelable handle = port.refresh(query, result -> {
                     synchronized (batch) { if (!batch.cancelled) changed.run(); }
                 });
+                boolean cancelHandle;
                 synchronized (batch) {
-                    if (batch.cancelled) handle.cancel(); else batch.listeners.add(handle);
+                    cancelHandle = batch.cancelled;
+                    if (!cancelHandle) batch.listeners.add(handle);
                 }
+                if (cancelHandle) handle.cancel();
             }
             return batch;
         } catch (RuntimeException failure) { batch.cancel(); throw failure; }
     }
-    @Override public synchronized void cancel() {
-        cancelled = true;
-        for (Cancelable listener : listeners) listener.cancel();
-        listeners.clear();
+    @Override public void cancel() {
+        List<Cancelable> detached;
+        synchronized (this) {
+            cancelled = true;
+            detached = new ArrayList<>(listeners);
+            listeners.clear();
+        }
+        // Coordinator completion owns a listener monitor before entering the batch callback.
+        // Never wait for that monitor while holding the batch monitor (inverse lock order).
+        for (Cancelable listener : detached) listener.cancel();
     }
 }
