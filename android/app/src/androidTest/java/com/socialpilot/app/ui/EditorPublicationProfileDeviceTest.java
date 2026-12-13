@@ -26,6 +26,50 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class EditorPublicationProfileDeviceTest {
+    @Test public void instagramSp032PngCanBeApprovedAndPreviouslyApprovedPngStillOpensUrlForm() throws Exception {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        byte[] png;
+        try (var input = instrumentation.getContext().getAssets().open("sp036/instagram-draft.png");
+                var output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096]; int read;
+            while ((read = input.read(buffer)) != -1) output.write(buffer,0,read);
+            png = output.toByteArray();
+        }
+        for (boolean previouslyApproved : new boolean[]{false,true}) {
+            try (Fixture f = new Fixture("INSTAGRAM", "Instagram draft", png)) {
+                if (previouslyApproved) f.app.container().database.editor().approve(f.brief,f.channel,f.version,System.currentTimeMillis());
+                var monitor = instrumentation.addMonitor(MainActivity.class.getName(),null,false);
+                try (var activity = f.open()) {
+                    awaitLoaded(activity,"Instagram draft");
+                    if (!previouslyApproved) {
+                        activity.onActivity(screen -> {
+                            assertTrue(screen.findViewById(R.id.approveVersion).isEnabled());
+                            screen.findViewById(R.id.approveVersion).performClick();
+                        });
+                        onView(withText(R.string.editor_approve_button)).inRoot(isDialog()).perform(click());
+                    }
+                    boolean[] ready = {false};
+                    for (int i=0;i<200&&!ready[0];i++) {
+                        activity.onActivity(screen -> ready[0] = screen.findViewById(R.id.publishVersion).isShown()
+                                && screen.findViewById(R.id.publishVersion).isEnabled());
+                        if (!ready[0]) Thread.sleep(25);
+                    }
+                    assertTrue("Local PNG must not block the separate URL form",ready[0]);
+                    assertEquals(f.version,f.app.container().database.editor().link(f.brief,f.channel).approvedVersionId);
+                    activity.onActivity(screen -> screen.findViewById(R.id.publishVersion).performClick());
+                    MainActivity form = (MainActivity)monitor.waitForActivityWithTimeout(5000);
+                    assertNotNull(form);
+                    instrumentation.runOnMainSync(() -> {
+                        try {
+                            assertEquals("",((EditText)form.findViewById(R.id.instagramImageUrl)).getText().toString());
+                            assertFalse(form.findViewById(R.id.instagramApprove).isEnabled());
+                            assertFalse(form.findViewById(R.id.instagramPublish).isEnabled());
+                        } finally { form.finish(); }
+                    });
+                } finally { instrumentation.removeMonitor(monitor); }
+            }
+        }
+    }
     @Test public void overlongFacebookDraftIsSavedExactlyButCannotBeApproved() throws Exception {
         try (Fixture f = new Fixture("FACEBOOK", "Original", null);
                 ActivityScenario<EditorPreviewActivity> activity = f.open()) {

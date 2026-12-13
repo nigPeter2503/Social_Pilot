@@ -809,8 +809,7 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                         : PreviewImageInspector.inspect(container.imageStore.file(imageRef));
                 boolean validImage = imageRef == null || checked != null
                         && Objects.equals(expectedHash, checked.sha256)
-                        && PublicationProfile.imageAllowed(approvalPlatform, checked.mime,
-                                checked.bytes, checked.width, checked.height);
+                        && draftImageAllowed(approvalPlatform, checked);
                 if (checked != null) checked.bitmap.recycle();
                 if (!validImage) {
                     main.post(() -> {
@@ -839,8 +838,14 @@ public final class EditorPreviewActivity extends AppCompatActivity {
 
     private boolean imageAllowed() {
         return inspectedImage == null ? !imageMissing : target != null
-                && PublicationProfile.imageAllowed(target.platform, inspectedImage.mime,
-                        inspectedImage.bytes, inspectedImage.width, inspectedImage.height);
+                && draftImageAllowed(target.platform, inspectedImage);
+    }
+
+    private static boolean draftImageAllowed(String platform, PreviewImageInspector.Image image) {
+        // SP032 local PNG is a draft asset. The independent Instagram URL form validates
+        // the actual public JPEG before payload approval; this approval never approves that URL.
+        return "INSTAGRAM".equals(platform) || PublicationProfile.imageAllowed(platform, image.mime,
+                image.bytes, image.width, image.height);
     }
 
     private static Bitmap decodePreview(File file) {
