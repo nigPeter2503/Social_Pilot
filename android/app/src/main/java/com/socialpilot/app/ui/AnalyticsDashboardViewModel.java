@@ -16,7 +16,7 @@ import java.util.*;
 
 /** Cached production consumer. Opening, rotating and reloading never invoke refresh/transport. */
 public final class AnalyticsDashboardViewModel extends AndroidViewModel {
-    public record Selection(String label, DashboardQuery query, String unit) { @Override public String toString() { return label; } }
+    public record Selection(String label, DashboardQuery query, String unit, String metricKey) { @Override public String toString() { return label; } }
     private final AppContainer app;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<List<Selection>> choices = new MutableLiveData<>(Collections.emptyList());
@@ -64,14 +64,14 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
                             while (rows.moveToNext()) cohort.add(rows.getString(0));
                         }
                         for (var definition : registry.definitions()) {
-                            result.add(new Selection(channel.displayName + " · " + metricName(definition.metricKey()),
+                            result.add(new Selection(channel.displayName,
                                     new DashboardQuery(List.of(scope), definition.definitionId(), start.getTimeInMillis(), end,
-                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10), definition.unit()));
+                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10), definition.unit(), definition.metricKey()));
                         }
                         for (var definition : registry.derived()) {
-                            result.add(new Selection(channel.displayName + " · " + metricName(definition.key().name()),
+                            result.add(new Selection(channel.displayName,
                                     new DashboardQuery(List.of(scope), definition.id(), start.getTimeInMillis(), end,
-                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10), definition.unit()));
+                                            "Asia/Ho_Chi_Minh", new DashboardQuery.Cohort(cohort), DashboardQuery.Grouping.TOPIC, 10), definition.unit(), definition.key().name()));
                         }
                     } catch (RuntimeException unavailableChannel) {
                         // A revoked/expired channel cannot publish cached values into another scope.
@@ -104,15 +104,11 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
         if (values != null) for (Selection value : values) if (value.query().metricDefinitionId().equals(definitionId)) return value.unit();
         return "";
     }
-    public String label(String definitionId) {
+    public Selection choice(String definitionId) {
         List<Selection> values = choices.getValue();
-        if (values != null) for (Selection value : values) if (value.query().metricDefinitionId().equals(definitionId)) return value.label();
-        return getApplication().getString(com.socialpilot.app.R.string.analytics_selector);
-    }
-    private String metricName(String key) {
-        String name = "analytics_metric_" + key.toLowerCase(java.util.Locale.ROOT);
-        int id = getApplication().getResources().getIdentifier(name, "string", getApplication().getPackageName());
-        return id == 0 ? getApplication().getString(com.socialpilot.app.R.string.analytics_selector) : getApplication().getString(id);
+        if (values != null) for (Selection value : values)
+            if (value.query().metricDefinitionId().equals(definitionId)) return value;
+        return null;
     }
     public void stop() { generation++; if (observer != null) observer.cancel(); observer = null; }
     @Override protected void onCleared() { cleared = true; stop(); main.removeCallbacksAndMessages(null); }
