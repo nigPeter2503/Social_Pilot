@@ -1,3 +1,5 @@
+> Current cancellation fix and retest (13/12): [packet](sp-042-refresh-cancel-fix-2026-12-13.md). Code source 2049861798448a757a946120e400c1679352fb16;807JVM and44 API23/36 fixture executions. The12/12 sources/counts below remain historical.
+
 # SP-042 — readiness cho review code, 12/12/2026
 
 **Đủ đầu vào để review code trong phạm vi đã triển khai; chưa đủ nghiệm thu toàn bộ SP.** 
