@@ -1,0 +1,13 @@
+# SP042 — Vietnamese inbox integration
+
+14/12/2026 · Asia/Ho_Chi_Minh. Code source **793fc86629bdc59ebfdbf74b1244bb091ab13e52**; main **1580f453a9325badc02ae75aa078822ec8e38eba** includes merged PR143. Publication adds this packet only. [Results and hashes](evidence/sp-042/locale-integration-2026-12-14/results.json).
+
+Copied the existing Vietnamese inbox resource byte-for-byte into values-vi/inbox_strings.xml. Direct XML count: **42 keys in 37 physical lines**, 42 EN keys, no duplicates, same placeholders, no plurals/arrays. Default and EN resources are unchanged. No deadlock/concurrency code changes. AppCompat VI/EN selection and persisted locale configuration are unchanged.
+
+Before: export of approved 47750f5 plus only the two values-vi files from PR143 8293420 reproduced **42 MissingTranslation diagnostics for 42 unique keys**. After: same export plus inbox VI passed all four offline Gradle tasks, **807 JVM/58 suites, 0 failure/error/skip**, lint **0 errors/74 warnings**, API23/36 each **18 suite + 2 seed + 2 resume = 22 executed phases**. Consumer/editor overlays were unnecessary.
+
+Adding only inbox VI before PR143 merged caused 467 standalone MissingTranslation errors for other modules; this failed attempt remains in results, never counted as final PASS. User reported PR143 merged; GitHub confirmed merge commit1580f45 at2026-12-13T17:21:41Z. Synced that main on the SP042 branch, then final standalone four checks PASS, lint0/74, **807 JVM real executions including 2 InboxRefreshConcurrencyTest cases**. Final API23/36 each22 executed cases/phases PASS, with the two no-argument phase-only tests excluded from the suite and run explicitly through separate processes. Earlier-source device results are separated, not added to the final44. Installed QA app/test APK hashes match built APKs; signer recorded. VI/EN screenshots are in this packet.
+
+QA package com.socialpilot.app.sp042qa on verified SPReadiness23/36, no network routes and closed proxy. Fixtures cover title/filter/state matrix/loading/empty/error/offline/VI–EN, selected-context repository validation, refresh/loading rendering, cancellation/lifecycle, rotation and restart. Actual provider refresh, live selected threads and Worker-specific runner remain NOT_RUN. 0MetaGET/0write/0realAI. Original/live AVDs untouched.
+
+Approvals by Minh/Thiện belong to47750f5, **not this new source**. Keep PR148 Ready; reviewer confirmation needed for new head. B0 auth/expiry/READ_COMMENTS/bootstrap remains with Minh; live acceptance stays blocked and requires separate explicit authorization. No merge, Done, comment or reviewer request.
