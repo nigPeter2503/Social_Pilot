@@ -122,7 +122,9 @@ public final class ChannelPackageHandoffDeviceTest {
         persist(instagram, "ig-generated", "ig-prior", UPDATED_AT);
         assertGenerated(instagram, "ig-generated");
         assertEquals(8, ledger.forMonth("1970-01").size());
-        assertTrue(ledger.forMonth("1970-01").stream().allMatch(row -> row.taskType == AiTaskType.CONTENT_TEXT));
+        for (var row : ledger.forMonth("1970-01")) {
+            assertEquals(AiTaskType.CONTENT_TEXT, row.taskType);
+        }
     }
 
     @Test public void taggedPackagesRefuseChangedInputAndRoomRejectsStaleWrites() {
