@@ -19,6 +19,16 @@ public final class TextRevisionTest {
                 TextRevision.replace(before, 0, TextRevision.openingEnd(before), "Mở đầu mới"));
     }
 
+    @Test public void singleLineHookKeepsFollowingSentencesAndTheirSeparators() {
+        for (String caption : new String[]{"New coffee is here. Save 10% until Sunday.",
+                "New coffee is here!  Save 10% until Sunday.\nDetails 😀", "Cà phê mới! Ưu đãi 10%."}) {
+            int end = caption.indexOf(caption.startsWith("New coffee is here.") ? '.' : '!') + 1;
+            assertEquals(end, TextRevision.openingEnd(caption));
+            assertEquals("Try our coffee!" + caption.substring(end),
+                    TextRevision.replace(caption, 0, TextRevision.openingEnd(caption), "Try our coffee!"));
+        }
+    }
+
     @Test public void exactlyThreeDistinctSingleLineHooksAreRequired() {
         assertEquals(3, TextRevision.hooks("[\"A\",\"B\",\"C\"]").size());
         for (String json : new String[] {"[]", "[\"A\",\"B\"]", "[\"A\",\"A\",\"C\"]",

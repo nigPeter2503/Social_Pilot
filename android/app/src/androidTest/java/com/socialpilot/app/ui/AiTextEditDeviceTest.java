@@ -39,6 +39,7 @@ public final class AiTextEditDeviceTest {
     @Test public void delayedOldSubmitCannotHideNewHandleFromCancel() throws Exception { exercise(false, false, false, 1); }
     @Test public void delayedOldSubmitCannotHideNewHandleFromDestroy() throws Exception { exercise(false, false, false, 2); }
     @Test public void reservationExceptionUnlocksUiWithoutDispatchOrVersionChange() throws Exception { exercise(false, false, false, 3); }
+    @Test public void singleLineHookKeepsOfferAndRequiresApprovalAgain() throws Exception { exercise(false, false, false, 4); }
 
     private void exercise(boolean stale, boolean budgetBlocked, boolean imageMode) throws Exception {
         exercise(stale, budgetBlocked, imageMode, 0);
@@ -63,7 +64,7 @@ public final class AiTextEditDeviceTest {
                 null, "Other channel", null, now), null, now);
         app.container().database.editor().approve(brief, sibling, siblingVersion, now);
         app.container().database.editor().saveVersion(new ContentVersion(v1, brief, channel, null,
-                "Old opening\n\nBody 😀 unchanged.", null, now), null, now);
+                mode == 4 ? "New coffee is here. Save 10% until Sunday." : "Old opening\n\nBody 😀 unchanged.", null, now), null, now);
         app.container().database.editor().approve(brief, channel, v1, now);
         Field gatewayField = app.container().getClass().getField("ai");
         gatewayField.setAccessible(true);
@@ -224,7 +225,7 @@ public final class AiTextEditDeviceTest {
             assertEquals(2, app.container().database.editor().history(brief, channel).size());
             if (stale) { assertEquals(v2, target.currentVersionId); assertEquals(v2, target.approvedVersionId); }
             else {
-                assertEquals("Hook B\n\nBody 😀 unchanged.", app.container().database.editor().version(target.currentVersionId).text);
+                assertEquals(mode == 4 ? "Hook B Save 10% until Sunday." : "Hook B\n\nBody 😀 unchanged.", app.container().database.editor().version(target.currentVersionId).text);
                 assertNull(target.approvedVersionId);
             }
             assertEquals(1, dispatches.get());

@@ -27,7 +27,14 @@ public final class TextRevision {
 
     public static int openingEnd(String text) {
         int newline = text.indexOf('\n');
-        return newline < 0 ? text.length() : newline;
+        int limit = newline < 0 ? text.length() : newline;
+        java.text.BreakIterator sentences = java.text.BreakIterator.getSentenceInstance(java.util.Locale.ROOT);
+        sentences.setText(text.substring(0, limit));
+        int first = sentences.next();
+        int end = first == java.text.BreakIterator.DONE ? limit : first;
+        // Preserve the separator along with the untouched body.
+        while (end > 0 && Character.isWhitespace(text.charAt(end - 1))) end--;
+        return end;
     }
 
     /** A malformed response is never silently converted into fewer or extra choices. */
