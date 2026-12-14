@@ -1,5 +1,6 @@
 package com.socialpilot.app.data.ai;
 
+import androidx.core.util.Supplier;
 import com.socialpilot.app.domain.contract.AiProvider;
 import com.socialpilot.app.domain.contract.BudgetManager;
 import com.socialpilot.app.domain.contract.ai.AttemptLedger;
@@ -210,7 +211,14 @@ public final class AiGateway {
      * Shared by the pipeline (SP-031), which reserves through its own coordinator.
      */
     public Resolution resolve(Call call) {
-        ModelEntry entry = selections.selected(call.taskType);
+        return resolve(call, selections.selected(call.taskType));
+    }
+
+    ContentFallback.Choices fallbackChoices() {
+        return selections instanceof ContentFallback.Choices ? (ContentFallback.Choices) selections : null;
+    }
+
+    private Resolution resolve(Call call, ModelEntry entry) {
         if (entry == null) return new Resolution(null, null, Rejection.NO_MODEL_SELECTED, null);
         ModelEntry.Block block = entry.blockFor(call.taskType, call.maxOutputTokens);
         if (block != ModelEntry.Block.NONE) return new Resolution(null, entry, Rejection.MODEL_BLOCKED, block);
@@ -226,8 +234,12 @@ public final class AiGateway {
 
     /** Resolves, reserves and starts one attempt. Does I/O; call from a worker. */
     public Submission submit(Call call, Callback callback) {
+        return submit(call, callback, selections.selected(call.taskType), () -> true);
+    }
+
+    Submission submit(Call call, Callback callback, ModelEntry model, Supplier<Boolean> activeScope) {
         Objects.requireNonNull(callback);
-        Resolution resolution = resolve(call);
+        Resolution resolution = resolve(call, model);
         if (resolution.rejection != null) return new Submission(null, resolution.rejection, resolution.block, null);
         if (ledger == null) return new Submission(null, Rejection.BUDGET_NOT_CONFIGURED, null, null);
         AttemptLedger.Limits limits = ledger.limits();
@@ -235,7 +247,7 @@ public final class AiGateway {
         AiRequest request = resolution.request;
         // Registered before reserve: a cap lowered right after the reservation commits must find
         // this run. The period is pinned by the ledger inside reserve; the gateway never derives one.
-        Run run = new Run(request, resolution.entry, callback);
+        Run run = new Run(request, resolution.entry, callback, activeScope);
         active.add(run);
         BudgetManager.Admission admission;
         try {
@@ -259,7 +271,7 @@ public final class AiGateway {
             return new Submission(request.requestId, Rejection.BUDGET_LIMIT_REACHED, null, null);
         }
         try {
-            run.attempt = Objects.requireNonNull(providers.get(request.provider).prepare(request, run));
+            run.attempt = Objects.requireNonNull(providers.get(request.provider).prepare(request, run.guardedListener()));
         } catch (RuntimeException failed) {
             run.abandon(false); // prepare() does not dispatch.
             return new Submission(request.requestId, Rejection.PROVIDER_PREPARE_FAILED, null, null);
@@ -280,6 +292,7 @@ public final class AiGateway {
         private final AiRequest request;
         private final ModelEntry entry;
         private final Callback callback;
+        private final Supplier<Boolean> activeScope;
         private final AtomicInteger state = new AtomicInteger(NEW);
         private final AtomicBoolean finished = new AtomicBoolean();
         private final StringBuilder text = new StringBuilder();
@@ -289,7 +302,8 @@ public final class AiGateway {
         private volatile boolean budgetStopped;
         private volatile AiProvider.Attempt attempt;
 
-        Run(AiRequest request, ModelEntry entry, Callback callback) {
+        Run(AiRequest request, ModelEntry entry, Callback callback, Supplier<Boolean> activeScope) {
+            this.activeScope = activeScope;
             this.request = request;
             this.entry = entry;
             this.callback = callback;
@@ -303,6 +317,19 @@ public final class AiGateway {
         boolean arm() {
             if (!state.compareAndSet(NEW, PENDING)) return false;
             return !(cancelled && state.compareAndSet(PENDING, ABANDONED));
+        }
+
+        /** Read only in-memory consent and branch state when the HTTP adapter attaches its call. */
+        private AiProvider.Listener guardedListener() {
+            return new AiProvider.Listener() {
+                @Override public boolean mayDispatch() {
+                    return !cancelled && !finished.get() && activeScope.get() && Run.this.mayDispatch();
+                }
+
+                @Override public void onEvent(AiEvent event) {
+                    Run.this.onEvent(event);
+                }
+            };
         }
 
         /** Worker refused the job: true when this call, not the queued job, must finalize. */
@@ -322,6 +349,10 @@ public final class AiGateway {
             }
             if (!state.compareAndSet(PENDING, RUNNING)) return;
             boolean permitted;
+            if (!activeScope.get()) {
+                abandon(true);
+                return;
+            }
             try {
                 permitted = ledger.claimDispatch(request.requestId);
             } catch (RuntimeException failed) {
@@ -330,7 +361,7 @@ public final class AiGateway {
                 return;
             }
             if (!permitted) budgetStopped = true;
-            if (!permitted || cancelled) {
+            if (!permitted || cancelled || !activeScope.get()) {
                 abandon(true);
                 return;
             }
