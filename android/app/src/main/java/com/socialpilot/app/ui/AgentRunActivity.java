@@ -36,6 +36,8 @@ import java.util.Set;
 public final class AgentRunActivity extends AppCompatActivity {
     static final String BRIEF_ID = "briefId";
     static final String START_NOW = "startNow";
+    private static final String SESSION_ID = "agentSessionId";
+    private AgentHistoryDialog history;
     private static final String EXPANDED = "expandedBranches";
     private final Map<String, BranchViews> rows = new HashMap<>();
     private final Set<String> expanded = new HashSet<>();
@@ -86,7 +88,15 @@ public final class AgentRunActivity extends AppCompatActivity {
                     .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId)
                     .putExtra(EditorPreviewActivity.SHOW_PREVIEW, true));
         });
-        if (state == null && getIntent().getBooleanExtra(START_NOW, false)) {
+        if (app.agentHistory != null) {
+            history = new AgentHistoryDialog(this, app.agentHistory, app.io, briefId, app.channels::wasRetired);
+            binding.agentHistory.setVisibility(View.VISIBLE);
+            binding.agentHistory.setOnClickListener(v -> history.open());
+        }
+        String savedId = state == null ? null : state.getString(SESSION_ID);
+        if (savedId != null && app.agentHistory != null) {
+            model.loadSession(app, briefId, app.pipeline, savedId);
+        } else if (state == null && getIntent().getBooleanExtra(START_NOW, false)) {
             model.startForBrief(app, briefId, app.pipeline);
         }
         getIntent().removeExtra(START_NOW);
@@ -113,7 +123,13 @@ public final class AgentRunActivity extends AppCompatActivity {
         model.refresh();
     }
 
+    @Override protected void onStop() {
+        if (history != null) history.close();
+        super.onStop();
+    }
+
     @Override protected void onSaveInstanceState(Bundle out) {
+        out.putString(SESSION_ID, model.currentSessionId());
         out.putStringArrayList(EXPANDED, new ArrayList<>(expanded));
         super.onSaveInstanceState(out);
     }

@@ -1,0 +1,17 @@
+<resources>
+    <string name="agent_history">Nhật ký phiên</string>
+    <string name="agent_no_history">Chưa có phiên đã lưu.</string>
+    <string name="agent_log_unavailable">Không đọc được nhật ký. Hãy thử lại.</string>
+    <string name="agent_log_deleted">Đã xóa nhật ký và điểm khôi phục của phiên.</string>
+    <string name="agent_log_delete">Xóa phiên</string>
+    <string name="agent_log_confirm">Xóa nhật ký và điểm khôi phục này? Các bản nháp và sổ chi phí được giữ nguyên.</string>
+    <string name="agent_log_hidden">Nội dung đã ẩn</string>
+    <string name="agent_log_missing">Chưa có số liệu</string>
+    <string name="agent_log_cost">Ước tính %1$s %2$s</string>
+    <string name="agent_log_uncertain">Chờ đối soát</string>
+    <string name="agent_log_released">Chưa gửi · đã hoàn khoản giữ trước</string>
+    <string name="agent_log_local">Bước cục bộ</string>
+    <string name="agent_log_topic">Yêu cầu · %1$s</string>
+    <string name="agent_log_tokens">Token vào %1$s · ra %2$s · tổng %3$s</string>
+    <string name="agent_log_attempt">%1$s · lượt %2$d · %3$s</string>
+</resources>

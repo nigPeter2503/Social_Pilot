@@ -1,0 +1,17 @@
+<resources>
+    <string name="agent_history">Session history</string>
+    <string name="agent_no_history">No saved sessions yet.</string>
+    <string name="agent_log_unavailable">History unavailable. Try again.</string>
+    <string name="agent_log_deleted">Session log and checkpoint deleted.</string>
+    <string name="agent_log_delete">Delete session</string>
+    <string name="agent_log_confirm">Delete this log and checkpoint? Drafts and budget records will be kept.</string>
+    <string name="agent_log_hidden">Content withheld</string>
+    <string name="agent_log_missing">Missing</string>
+    <string name="agent_log_cost">Estimated %1$s %2$s</string>
+    <string name="agent_log_uncertain">Pending reconciliation</string>
+    <string name="agent_log_released">Unsent · hold released</string>
+    <string name="agent_log_local">Local step</string>
+    <string name="agent_log_topic">Prompt · %1$s</string>
+    <string name="agent_log_tokens">Input tokens %1$s · output %2$s · total %3$s</string>
+    <string name="agent_log_attempt">%1$s · attempt %2$d · %3$s</string>
+</resources>
