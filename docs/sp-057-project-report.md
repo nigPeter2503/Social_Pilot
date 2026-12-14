@@ -2,6 +2,8 @@
 
 Bản dự thảo do Nguyễn Đức Đạt lập ngày 01/12/2026 cho [SP-057](https://github.com/nigPeter2503/Social_Pilot/issues/59). Cập nhật ngày 07/12/2026 theo `main` tại [`b5dc95fe`](https://github.com/nigPeter2503/Social_Pilot/commit/b5dc95fee71c52e07222c64a8a8c05cc401e19b1) và trạng thái GitHub trong ngày. Số giờ thực tế của từng thành viên đang chờ nguồn xác nhận.
 
+> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks.
+
 ## Sản phẩm và cách tái lập
 
 SocialPilot là ứng dụng Android Java/XML cho quy trình lập brief, tạo nội dung, duyệt từng phiên bản và quản lý kênh Facebook Page hoặc Instagram Professional. Android dùng ViewModel/LiveData, repository, Room và WorkManager. AI đi trực tiếp từ Android tới provider qua BYOK và ngân sách dùng chung. Backend Spring Boot giữ bí mật ứng dụng OAuth và xử lý phiên/handoff. Phạm vi sản phẩm và cách chia ownership có trong [đề xuất dự án](SocialPilot_Proposal_Java.md), [yêu cầu](requirements.md), [kiến trúc](architecture.md) và [hợp đồng Room](room-schema-contract.md).
