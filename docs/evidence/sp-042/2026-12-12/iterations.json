@@ -1,0 +1,24 @@
+{
+  "iterations": [
+    {
+      "phase": "initial build",
+      "result": "FAIL NewApi java.util.function.Consumer on API23",
+      "resolution": "Custom callback interface; final build PASS"
+    },
+    {
+      "phase": "initial API23 suite",
+      "result": "19/20 passed, one wrong-runner ClassCastException",
+      "resolution": "Split FixtureApp method into custom runner; final default18 +restart4 +custom1 pass per API"
+    },
+    {
+      "phase": "initial overlay cache clone",
+      "result": "Namespace absent; rejected as evidence about original cache",
+      "resolution": "Independent full disk copy; offline SQL inventory; original hashes unchanged; copy deleted"
+    },
+    {
+      "phase": "initial view capture",
+      "result": "Transparent background / capture before layout",
+      "resolution": "Actual theme background and post-render capture; only final images included"
+    }
+  ]
+}
