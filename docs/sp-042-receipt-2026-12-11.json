@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-11",
+  "baseline": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "branch": "feat/sp-042-unified-comment-inbox",
+  "worktree": "C:/Users/ASUS/.codex/worktrees/sp042/Social_Pilot",
+  "sourceStatus": "UNCOMMITTED_LOCAL_CANDIDATE",
+  "gradle": "PASS assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest; final invocation12executed/72up-to-date",
+  "jvm": {
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "tests": 755,
+    "suites": 51,
+    "newInboxTests": 6
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 75
+  },
+  "deviceTests": "NOT_RUN; adb devices empty; device test APK compile/assemble PASS only",
+  "providerRequests": 0,
+  "schema": "v6 unchanged",
+  "apkSha256": "2C7848D219F3DE4FB4543A2B8927D87AC1B7D8555EF63EA8EDDA656310E65713",
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/core/InboxDiscoveryDeviceTest.java",
+      "sha256": "B08F069A27C0FD58D21DB1BB745EAD5BF50C9BA169F028362980D8FA7DC9C15B"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "139828283065CE583125A528D509424B2460DDB43E17D6C928D3726DEFD5FD8E"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/commentsync/CommentRoomStore.java",
+      "sha256": "49ED535A91B5CE0DD28E9FA0FF05687D5BEED2BD9A1679E8AC40BD08D45FD38E"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/commentsync/CommentSyncDao.java",
+      "sha256": "C613036E48D6B441F309237C9AF7DBBBCA60C09713A65954F4B8ABB49ED5FB51"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/CommentInbox.java",
+      "sha256": "E14E2AC448FF71AA8B8EAF359D3BF62B31C658529DAADD970A962EB812389543"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxActivity.java",
+      "sha256": "27BFB7EBBB08429A5833EE590A01633627BB6D4EEDF2AE0C6781CF34AB9C88DD"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxViewModel.java",
+      "sha256": "882850C721A96AA0F3CD3722F0861422348C548226774C49823323F74A9B877F"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java",
+      "sha256": "C377C505CD6EDB5D0501603B8434D67A99CD9787AF76B5151D60ACA833D82DE9"
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_inbox.xml",
+      "sha256": "48ED48453B3C0D5E1C0D7F9BF958B8848F7438C400ABD982927498F9AAFA43D7"
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_main.xml",
+      "sha256": "DF2A21BEE2807F2C4B6D981C63158622DDA61F46F56DC21640B9C1A587FB7EA2"
+    },
+    {
+      "path": "android/app/src/main/res/values-en/inbox_strings.xml",
+      "sha256": "43D82F2723292EA418C93A327702942BE548E79962FEBF832E706545F8C1C066"
+    },
+    {
+      "path": "android/app/src/main/res/values/inbox_strings.xml",
+      "sha256": "DBBBFC501F181C8166426616A249D8F04309BF6C134C9F2C3E5AB3C226053A9F"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/comment/CommentInboxTest.java",
+      "sha256": "ADE9DCF8A2F09529F9375B440D3FA034017071A94FAD01AB528F0C38193A0437"
+    }
+  ]
+}
