@@ -1,3 +1,5 @@
+> Hiện tại15/12/2026: [packet mapping/claim/UNKNOWN dùng chung SP043+044](handoffs/sp043-reply-identity-storage-2026-12-15.md) thay phần đề xuất identity/retention chưa đầy đủ bên dưới. Source main5937fa6 đã có PR148/154; các mô tả base/PR unmerged bên dưới là lịch sử. Không có composer/Room/send runtime mới.
+
 # SP-043 offline comment core — draft v1
 
 Issue #45 / F6.B3–B4. Base main 45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1; PR148 6dd2987 unmerged. MO_PHONG only; Meta reads/writes=0, real AI=0. No runtime binding, UI, schema, database, worker or provider registration added.
