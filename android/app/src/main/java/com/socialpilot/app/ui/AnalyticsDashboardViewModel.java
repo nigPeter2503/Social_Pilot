@@ -26,6 +26,7 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     private Cancelable observer;
     private long generation;
     private int selection;
+    private Selection preferredSelection;
     private DashboardQuery.Grouping grouping = DashboardQuery.Grouping.TOPIC;
     private volatile boolean cleared;
     private long choicesGeneration;
@@ -52,9 +53,9 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     public long scopeVersion() { return scopeEpoch.get(); }
     public void reloadChoices() {
         var values = choices.getValue();
-        Selection previous = values != null && selection >= 0 && selection < values.size() ? values.get(selection) : null;
+        if (values != null && selection >= 0 && selection < values.size()) preferredSelection = values.get(selection);
         stop(); data.setValue(null); choices.setValue(Collections.emptyList()); failed.setValue(false);
-        loadChoices(previous);
+        loadChoices(preferredSelection);
     }
     private void loadChoices(Selection preferred) {
         long catalogTicket = ++choicesGeneration;
@@ -103,6 +104,7 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
                         if (candidate.scopes().equals(preferred.query().scopes())
                                 && candidate.metricDefinitionId().equals(preferred.query().metricDefinitionId())) { selection = i; break; }
                     }
+                    if (!result.isEmpty()) preferredSelection = result.get(selection);
                     choices.setValue(Collections.unmodifiableList(result));
                 });
             } catch (RuntimeException unavailable) { main.post(() -> { if (!cleared && catalogTicket == choicesGeneration && epoch == scopeEpoch.get()) failed.setValue(true); }); }
@@ -112,6 +114,7 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
         stop(); selection = position; failed.setValue(false); data.setValue(null);
         List<Selection> current = choices.getValue();
         if (current == null || position < 0 || position >= current.size()) return;
+        preferredSelection = current.get(position);
         long ticket = generation;
         long epoch = scopeEpoch.get();
         try {
