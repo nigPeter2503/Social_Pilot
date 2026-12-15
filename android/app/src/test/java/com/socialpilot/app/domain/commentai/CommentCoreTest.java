@@ -77,4 +77,40 @@ public class CommentCoreTest {
         predictions.put("unknown", "SPAM");
         try { ClassificationEvaluator.evaluate(gold, predictions); fail(); } catch (IllegalArgumentException expected) { }
     }
+
+    private final CommentContext root = context("a", 1, CommentContext.Parent.ROOT);
+
+    private void rejectLabels(String first, String second) {
+        String input = response(root, true).replace("\"QUESTION\"", "\"" + first + "\",\"label\":\"" + second + "\"");
+        assertThrows(IllegalArgumentException.class, () -> CommentResponse.parse(input, root, true));
+    }
+
+    @Test public void negativeThenPraiseIsAmbiguous() { rejectLabels("NEGATIVE", "PRAISE"); }
+    @Test public void praiseThenNegativeIsAmbiguous() { rejectLabels("PRAISE", "NEGATIVE"); }
+
+    @Test public void decodedNamesMustBeUniqueAndValuesMustBeStrings() {
+        String valid = response(root, true);
+        for (String field : Arrays.asList("label", "la\\u0062el", "contextKey", "language", "suggestion")) {
+            String duplicate = "{\"" + field + "\":\"QUESTION\"," + valid.substring(1);
+            assertThrows(IllegalArgumentException.class, () -> CommentResponse.parse(duplicate, root, true));
+        }
+        for (String value : Arrays.asList("null", "false", "9", "[]", "{}", "\" \"")) {
+            String bad = valid.replace("\"Thanks, please see the workshop schedule.\"", value);
+            assertThrows(IllegalArgumentException.class, () -> CommentResponse.parse(bad, root, true));
+        }
+    }
+
+    @Test public void oneCompleteObjectInEitherOrderAndMode() {
+        for (boolean reply : new boolean[]{true, false}) {
+            String valid = response(root, reply);
+            String reordered = valid.replace("\"label\":\"QUESTION\",", "").replaceFirst("\\}$", ",\"label\":\"QUESTION\"} \n\t");
+            CommentResponse parsed = CommentResponse.parse(reordered, root, reply);
+            assertEquals(CommentResponse.Label.QUESTION, parsed.label);
+            assertEquals(reply ? "Thanks, please see the workshop schedule." : null, parsed.suggestion);
+            assertThrows(IllegalArgumentException.class, () -> CommentResponse.parse(valid, root, !reply));
+            for (String suffix : Arrays.asList(valid, " trailing", " null", " //comment")) {
+                assertThrows(IllegalArgumentException.class, () -> CommentResponse.parse(valid + suffix, root, reply));
+            }
+        }
+    }
 }

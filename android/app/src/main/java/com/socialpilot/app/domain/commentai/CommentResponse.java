@@ -1,7 +1,12 @@
 package com.socialpilot.app.domain.commentai;
 
 import com.google.gson.*;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import java.io.IOException;
+import java.io.StringReader;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 
 /** Strict structured output; never infers a target or repairs an invalid label. */
@@ -12,27 +17,31 @@ public final class CommentResponse {
     private CommentResponse(Label label, String suggestion) { this.label = label; this.suggestion = suggestion; }
 
     public static CommentResponse parse(String text, CommentContext context, boolean reply) {
-        try {
-            JsonElement parsed = JsonParser.parseString(text);
-            if (!parsed.isJsonObject()) throw new IllegalArgumentException("object required");
-            JsonObject o = parsed.getAsJsonObject();
-            HashSet<String> fields = new HashSet<>(Arrays.asList("label", "contextKey", "language"));
-            if (reply) fields.add("suggestion");
-            if (!o.keySet().equals(fields)) throw new IllegalArgumentException("shape");
-            if (!string(o, "contextKey").equals(context.key())
-                    || !string(o, "language").equals(context.language)) throw new IllegalArgumentException("context");
-            Label label = Label.valueOf(string(o, "label"));
-            return new CommentResponse(label, reply ? string(o, "suggestion") : null);
-        } catch (RuntimeException invalid) {
+        try (JsonReader reader = new JsonReader(new StringReader(text))) {
+            HashSet<String> remaining = new HashSet<>(Arrays.asList("label", "contextKey", "language"));
+            if (reply) remaining.add("suggestion");
+            HashMap<String, String> values = new HashMap<>();
+            reader.beginObject();
+            while (reader.hasNext()) {
+                String name = reader.nextName();
+                if (!remaining.remove(name) || reader.peek() != JsonToken.STRING) {
+                    throw new IllegalArgumentException("unexpected field or type");
+                }
+                String value = reader.nextString();
+                if (value.trim().isEmpty()) throw new IllegalArgumentException("empty field");
+                values.put(name, value);
+            }
+            reader.endObject();
+            if (!remaining.isEmpty() || reader.peek() != JsonToken.END_DOCUMENT) {
+                throw new IllegalArgumentException("shape");
+            }
+            if (!context.key().equals(values.get("contextKey")) || !context.language.equals(values.get("language"))) {
+                throw new IllegalArgumentException("context");
+            }
+            return new CommentResponse(Label.valueOf(values.get("label")), values.get("suggestion"));
+        } catch (IOException | RuntimeException invalid) {
             throw new IllegalArgumentException("Invalid comment response", invalid);
         }
-    }
-
-    private static String string(JsonObject o, String field) {
-        JsonElement e = o.get(field);
-        if (e == null || !e.isJsonPrimitive() || !e.getAsJsonPrimitive().isString()
-                || e.getAsString().trim().isEmpty()) throw new IllegalArgumentException(field);
-        return e.getAsString();
     }
 
     public static String prompt(CommentContext c, boolean reply) {

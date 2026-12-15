@@ -1,6 +1,7 @@
 package com.socialpilot.app.data.commentai;
 
 import com.socialpilot.app.data.ai.AiGateway;
+import java.util.UUID;
 import com.socialpilot.app.domain.commentai.*;
 import com.socialpilot.app.domain.contract.ai.*;
 
@@ -8,6 +9,7 @@ import com.socialpilot.app.domain.contract.ai.*;
 public final class CommentAiService implements AutoCloseable {
     public interface Current { boolean matches(CommentContext context); }
     public interface Listener { void finished(CommentResponse response, String error); }
+    private final String sessionId = UUID.randomUUID().toString();
     private final AiGateway gateway;
     private final Current current;
     private long generation;
@@ -23,7 +25,7 @@ public final class CommentAiService implements AutoCloseable {
         if (!deliver(operation, context)) { listener.finished(null, "STALE_CONTEXT"); return; }
         AiTaskType task = reply ? AiTaskType.COMMENT_REPLY : AiTaskType.COMMENT_CLASSIFICATION;
         try {
-            AiGateway.Submission submission = gateway.submit(new AiGateway.Call("sp043", context.channelId,
+            AiGateway.Submission submission = gateway.submit(new AiGateway.Call(sessionId, context.channelId,
                     context.connectionRevision, task.name(), task, CommentResponse.prompt(context, reply), 256),
                     new AiGateway.Callback() {
                         @Override public void onEvent(AiEvent event) { /* Partial stream is never a suggestion. */ }

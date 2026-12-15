@@ -103,4 +103,34 @@ public class CommentAiServiceTest {
         start(s, true); s.close(); queue.remove(0).run();
         assertEquals(Collections.singletonList("QUESTION"), received);
     }
+
+    @Test public void ambiguousOutputProducesNoSuggestionOrRetry() {
+        output = "{\"label\":\"NEGATIVE\"," + response(c, true).substring(1);
+        service().start(c, true, (result, error) -> {
+            assertNull(result);
+            received.add(error);
+        });
+        queue.remove(0).run();
+        assertEquals(Collections.singletonList("MALFORMED"), received);
+        assertEquals(1, requests.size());
+        assertTrue(queue.isEmpty());
+    }
+
+    @Test public void independentComposersKeepSeparateSessionsAndLedgerIds() {
+        CommentAiService first = service();
+        start(first, true);
+        queue.remove(0).run();
+        start(first, true);
+        queue.remove(0).run();
+        start(service(), true);
+        queue.remove(0).run();
+        assertEquals(requests.get(0).sessionId, requests.get(1).sessionId);
+        assertNotEquals(requests.get(0).sessionId, requests.get(2).sessionId);
+        assertEquals(3, ledger.seen.size());
+        for (AiRequest request : requests) {
+            assertNotEquals(request.sessionId, request.requestId);
+            assertTrue(ledger.seen.contains(request.requestId));
+            assertEquals(request.sessionId, ledger.usage.records.get(request.requestId).sessionId);
+        }
+    }
 }
