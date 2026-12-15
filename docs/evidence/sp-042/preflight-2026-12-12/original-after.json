@@ -1,0 +1,42 @@
+[
+  {
+    "mtimeMatches": true,
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img",
+    "currentMtime": "2026-10-10T15:02:06.8487004Z",
+    "expectedMtime": "2026-10-10T15:02:06.8487004Z",
+    "bytesMatch": true,
+    "hashMatches": true
+  },
+  {
+    "mtimeMatches": true,
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\userdata-qemu.img.qcow2",
+    "currentMtime": "2026-12-09T10:44:22.9214360Z",
+    "expectedMtime": "2026-12-09T10:44:22.9214360Z",
+    "bytesMatch": true,
+    "hashMatches": true
+  },
+  {
+    "mtimeMatches": true,
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\encryptionkey.img",
+    "currentMtime": "2026-10-10T15:00:34.4350464Z",
+    "expectedMtime": "2026-10-10T15:00:34.4350464Z",
+    "bytesMatch": true,
+    "hashMatches": true
+  },
+  {
+    "mtimeMatches": true,
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\encryptionkey.img.qcow2",
+    "currentMtime": "2026-12-09T09:58:19.5480151Z",
+    "expectedMtime": "2026-12-09T09:58:19.5480151Z",
+    "bytesMatch": true,
+    "hashMatches": true
+  },
+  {
+    "mtimeMatches": true,
+    "path": "C:\\Users\\ASUS\\.android\\avd\\Pixel_9.avd\\config.ini",
+    "currentMtime": "2026-10-10T15:01:56.0385503Z",
+    "expectedMtime": "2026-10-10T15:01:56.0385503Z",
+    "bytesMatch": true,
+    "hashMatches": true
+  }
+]
