@@ -16,6 +16,14 @@ public final class WeeklyReportService implements AutoCloseable {
         void finished(AttemptTrace trace, String validatedJson, String error);
     }
 
+    public interface EnvelopeListener { void finished(WeeklyReportEnvelope result); }
+    /** Typed read path. Missing producer identity fails before gateway admission. */
+    public AttemptTrace startEnveloped(WeeklySource source, EnvelopeListener listener) {
+        WeeklyReportEnvelope.requireTyped(source);
+        return startTraced(source, (trace, json, error) -> listener.finished(WeeklyReportEnvelope.map(source,
+                new WeeklyReportEnvelope.Trace(trace.reportId(),trace.logicalRequestId(),trace.gatewayRequestId()),json,error)));
+    }
+
     public AttemptTrace start(WeeklySource source, Listener listener) {
         return startTraced(source, (trace, json, error) -> listener.finished(json, error));
     }

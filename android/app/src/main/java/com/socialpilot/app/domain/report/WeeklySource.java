@@ -35,16 +35,33 @@ public final class WeeklySource {
     }
     public static final class Sample {
         public final String id, scope, metric, definition, version, unit, collectionId;
+        public final WeeklyLeafIdentity identity;
         public final long revision, eventAt, actualStart, actualEnd, collectedAt;
         public final Kind kind;
         public final BigDecimal value;
         public final boolean stale, full;
         public Sample(String id,String scope,long revision,Metric metric,BigDecimal value,long eventAt,
                 long start,long end,long collectedAt,String collectionId,boolean stale,boolean full){
+            this(id, scope, revision, metric, value, eventAt, start, end, collectedAt, collectionId, stale, full, null);
+        }
+        private Sample(String id,String scope,long revision,Metric metric,BigDecimal value,long eventAt,
+                long start,long end,long collectedAt,String collectionId,boolean stale,boolean full,WeeklyLeafIdentity identity){
+            this.identity=identity;
             if(empty(id)||empty(collectionId)||metric.kind==Kind.RATE)throw new IllegalArgumentException("sample");
             this.id=id;this.scope=scope;this.revision=revision;this.metric=metric.id;definition=metric.definition;
             version=metric.version;unit=metric.unit;kind=metric.kind;this.value=value;this.eventAt=eventAt;
             actualStart=start;actualEnd=end;this.collectedAt=collectedAt;this.collectionId=collectionId;this.stale=stale;this.full=full;
+        }
+    }
+    /** Producer mapper; all duplicate identities reach freeze unchanged for CONFLICT handling. */
+    public record Reading(WeeklyLeafIdentity identity, Metric metric, BigDecimal value, long eventAt,
+                          long actualStart, long actualEnd, long collectedAt, boolean stale, boolean full) {
+        Sample sample() {
+            if(identity==null || metric==null || !identity.definitionId().equals(metric.definition)
+                    || !identity.definitionVersion().equals(metric.version) || !identity.unit().equals(metric.unit)
+                    || identity.kind()!=metric.kind) throw new IllegalArgumentException("Leaf/metric mismatch");
+            return new Sample(identity.key(),identity.scope().scopeKey(),identity.scope().channel().connectionRevision(),
+                    metric,value,eventAt,actualStart,actualEnd,collectedAt,identity.collectionId(),stale,full,identity);
         }
     }
     public static final class Row {
@@ -60,18 +77,25 @@ public final class WeeklySource {
     }
     public static final class Exclusion {
         public final String sampleId, metricId, collectionId, reason;
+        public final Sample source;
         Exclusion(Sample sample, String reason) {
+            source = sample;
             sampleId = sample.id;
             metricId = sample.metric;
             collectionId = sample.collectionId;
             this.reason = reason;
         }
     }
+    public final WeeklyLeafIdentity.Scope typedScope;
     public final Query query;
     public final Map<String,Row> rows;
     public final List<Exclusion> excluded;
     public final List<Sample> included;
     private WeeklySource(Query query,Map<String,Row> rows,List<Exclusion> excluded,List<Sample> included){
+        this(query,rows,excluded,included,null);
+    }
+    private WeeklySource(Query query,Map<String,Row> rows,List<Exclusion> excluded,List<Sample> included,WeeklyLeafIdentity.Scope scope){
+        typedScope=scope;
         this.query=query;this.rows=Collections.unmodifiableMap(new LinkedHashMap<>(rows));this.excluded=immutable(excluded);this.included=immutable(included);
     }
     public String key(){
@@ -81,6 +105,22 @@ public final class WeeklySource {
     }
     private static boolean empty(String s){return s==null||s.trim().isEmpty();}
     private static <T> List<T> immutable(List<T> values){return Collections.unmodifiableList(new ArrayList<>(values));}
+    /** Opt-in typed freeze, independent of the unmerged producer and shared registry. */
+    public static WeeklySource freeze(Query q,WeeklyLeafIdentity.Scope scope,List<Metric> metrics,List<Reading> readings){
+        if(scope==null || !q.scope.equals(scope.scopeKey()) || !q.channelId.equals(scope.channel().channelId())
+                || q.revision!=scope.channel().connectionRevision()) throw new IllegalArgumentException("Query/scope mismatch");
+        List<Sample> samples=new ArrayList<>();
+        for(Reading reading:readings){
+            if(reading==null || reading.identity()==null || !scope.equals(reading.identity().scope()))
+                throw new IllegalArgumentException("Missing/mismatched leaf scope");
+            samples.add(reading.sample());
+        }
+        // Metric selection order must not change the frozen key.
+        List<Metric> ordered=new ArrayList<>(metrics);
+        Collections.sort(ordered,(a,b)->a.id.compareTo(b.id));
+        WeeklySource frozen=freeze(q,ordered,samples);
+        return new WeeklySource(q,frozen.rows,frozen.excluded,frozen.included,scope);
+    }
     public static WeeklySource freeze(Query q,List<Metric> metrics,List<Sample> samples){
         if(metrics.isEmpty())throw new IllegalArgumentException("empty metric selection");
         Map<String,Metric> definitions=new LinkedHashMap<>();for(Metric m:metrics)if(definitions.put(m.id,m)!=null)throw new IllegalArgumentException("duplicate metric");
@@ -109,7 +149,9 @@ public final class WeeklySource {
         Collections.sort(excluded, (a, b) -> {
             int order = a.sampleId.compareTo(b.sampleId);
             if (order == 0) order = a.metricId.compareTo(b.metricId);
-            return order != 0 ? order : a.collectionId.compareTo(b.collectionId);
+            if (order == 0) order = a.collectionId.compareTo(b.collectionId);
+            // Full excluded evidence is frozen too; conflicting payloads need a deterministic tie-break.
+            return order != 0 ? order : new Gson().toJson(a.source).compareTo(new Gson().toJson(b.source));
         });
         Map<String,Row> rows=new LinkedHashMap<>();
         for(Metric m:metrics){if(m.kind==Kind.RATE)continue;

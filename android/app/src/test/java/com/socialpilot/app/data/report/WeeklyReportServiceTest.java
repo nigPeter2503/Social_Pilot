@@ -63,6 +63,34 @@ public class WeeklyReportServiceTest {
         assertEquals(Collections.singletonList("STALE_CONTEXT"),received);assertTrue(ledger.seen.isEmpty());assertTrue(requests.isEmpty());}
     @Test public void responseFromWrongFrozenRequestIsRejected(){WeeklyReportService s=service();json=output(vi);start(s,en);queue.remove(0).run();assertEquals(Collections.singletonList("INVALID_REPORT"),received);}
 
+    private WeeklySource typed() {
+        var scope = new WeeklyLeafIdentity.Scope("opaque",new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                com.socialpilot.app.domain.contract.social.Platform.FACEBOOK,"channel",1),
+                com.socialpilot.app.domain.contract.social.AccountType.PAGE,"account");
+        var q = new WeeklySource.Query("report","logical","opaque","channel",1,"vi",1704067200000L,"UTC");
+        var m = new WeeklySource.Metric("likes","likes","v1","COUNT",WeeklySource.Kind.LEVEL,null,null);
+        var id = new WeeklyLeafIdentity("producer",scope,"snapshot","collection","post","local","native","likes","v1","COUNT",WeeklySource.Kind.LEVEL);
+        return WeeklySource.freeze(q,scope,Arrays.asList(m),Arrays.asList(new WeeklySource.Reading(id,m,BigDecimal.ZERO,q.start+1,q.start+1,q.start+1,q.start+2,false,true)));
+    }
+    @Test public void envelopedReadUsesValidatedFrozenSourceAndCancelsLateCallbacks() {
+        WeeklySource source=typed();json=output(source);WeeklyReportService s=service();
+        List<WeeklyReportEnvelope> results=new ArrayList<>();
+        s.startEnveloped(source,results::add);queue.remove(0).run();
+        assertEquals(1,results.size());assertEquals(json,results.get(0).validatedJson);
+        assertEquals(source.key(),results.get(0).frozenKey);assertSame(source,results.get(0).source);
+        assertEquals(requests.get(0).requestId,results.get(0).trace.gatewayRequestId());
+        s.startEnveloped(source,results::add);s.cancel();queue.remove(0).run();assertEquals(1,results.size());
+        json="<a href='https://ai.invalid'>invented</a>";s.startEnveloped(source,results::add);queue.remove(0).run();
+        assertNull(results.get(1).validatedJson);assertEquals("INVALID_REPORT",results.get(1).error);
+    }
+    @Test public void missingTypedSourceNeverAdmitsAndAbsentGatewayIdStaysNull() {
+        WeeklyReportService s=service();List<WeeklyReportEnvelope> results=new ArrayList<>();
+        assertThrows(IllegalArgumentException.class,()->s.startEnveloped(vi,results::add));assertTrue(queue.isEmpty());
+        noModel=true;s.startEnveloped(typed(),results::add);
+        assertEquals(1,results.size());assertNull(results.get(0).trace.gatewayRequestId());
+        assertEquals("NO_MODEL_SELECTED",results.get(0).error);assertTrue(requests.isEmpty());assertTrue(ledger.seen.isEmpty());
+    }
+
     private void checkTrace(WeeklyReportService.AttemptTrace trace, WeeklySource table, int index) {
         AiRequest request = requests.get(index);
         assertEquals(table.query.reportId, trace.reportId());
