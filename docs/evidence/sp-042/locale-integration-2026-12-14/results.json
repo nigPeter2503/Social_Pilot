@@ -1,0 +1,1557 @@
+{
+  "date": "2026-12-14",
+  "zone": "Asia/Ho_Chi_Minh",
+  "recordedAt": "2026-12-13T17:25:53.111Z",
+  "source": "793fc86629bdc59ebfdbf74b1244bb091ab13e52",
+  "main": "1580f453a9325badc02ae75aa078822ec8e38eba",
+  "originalApprovedHead": "47750f5c4b716cf859123b55620b19ee26a94b59",
+  "approvalCarryForward": false,
+  "resource": {
+    "keysVI": 42,
+    "keysEN": 42,
+    "physicalLines": 37,
+    "duplicates": 0,
+    "placeholderParity": true,
+    "path": "android/app/src/main/res/values-vi/inbox_strings.xml",
+    "sha256": "6a0931efadcb67d1d4ac4d7f7255315d2a583f6d3d7507db6bb5e1e3899536eb"
+  },
+  "integration": {
+    "base": "47750f5c4b716cf859123b55620b19ee26a94b59",
+    "pr143": "82934207dd73d491c01755fbb14ad16e3dfd4755",
+    "contents": "Only the two PR143 values-vi XML files overlaid on SP042 export; no editor or consumer sources",
+    "before": {
+      "errors": 42,
+      "warnings": 74,
+      "missingTranslation": 42,
+      "sha256": "f855605ca395c6d3ad2e12b1d66575c81207c32399b6808f991e53b0c3391f3c"
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 74,
+      "missingTranslation": 0,
+      "sha256": "d2b09e37d771d27201b0b0ea8ec0ce088254728d1618acf60fdb53df3c533025"
+    },
+    "jvm": {
+      "totals": {
+        "suites": 58,
+        "tests": 807,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "com.socialpilot.app.core.MetricMediaMetadataTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:18:59.843Z",
+          "hostname": "BOB35306",
+          "time": "0.266",
+          "sha256": "f8513b54422430814bc7a318f0fb57c3ff78f61795fe5dd033c2e53229c7c7c0"
+        },
+        {
+          "name": "com.socialpilot.app.core.MetricWireBudgetTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:00.111Z",
+          "hostname": "BOB35306",
+          "time": "0.071",
+          "sha256": "3ba71a3dda5cfb1292a5fba09f6bac1b121e8a6950bfada073439b224f0ec402"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AgentLogScopeFixtureTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:00.185Z",
+          "hostname": "BOB35306",
+          "time": "0.013",
+          "sha256": "c8dad3c56002328f60a97c6aa5efaa774c21af83ae178094016e6f6f11820825"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AiGatewayTest",
+          "tests": "26",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:00.214Z",
+          "hostname": "BOB35306",
+          "time": "0.178",
+          "sha256": "f5d25b6684e7a733ff96099d4c9dbce5bcabf16f9bbb208fc7490dd5f8c2d74d"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AiKeyRepositoryTest",
+          "tests": "21",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:00.407Z",
+          "hostname": "BOB35306",
+          "time": "1.494",
+          "sha256": "a752d06cc9a2b359a9fdaf7d900a8f5beadca04c91773061c3a1cdd56efdf5af"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AiProvidersTest",
+          "tests": "19",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:01.904Z",
+          "hostname": "BOB35306",
+          "time": "6.126",
+          "sha256": "c230e0c858b4bf4c363523ca634023f64c163ecef040a28d6ad635da40090109"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.ByokKeyVerifierTest",
+          "tests": "14",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:08.032Z",
+          "hostname": "BOB35306",
+          "time": "1.52",
+          "sha256": "b1446bb2935147517a12af647bdd5ac4dd2488c0e77d83c4ebb9521ed4312f8b"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.ChannelPipelineHttpTest",
+          "tests": "1",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:09.554Z",
+          "hostname": "BOB35306",
+          "time": "0.017",
+          "sha256": "5f3a1359edbe83eac5d28b5601135176d11bdd182abb14c7dffa9ac36dd154d0"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.DualStreamHttpTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:09.575Z",
+          "hostname": "BOB35306",
+          "time": "10.076",
+          "sha256": "4a8c3634369c6a7c000b1066a89d6223dde96e542717c2c962f489684ea0ce66"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.image.ImageServiceTest",
+          "tests": "25",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:19.654Z",
+          "hostname": "BOB35306",
+          "time": "0.083",
+          "sha256": "a80dcfb4bf29c8e602df3a4b1acab209656ff5a9454133425eb61b633c0bf0e4"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest",
+          "tests": "10",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:19.739Z",
+          "hostname": "BOB35306",
+          "time": "0.05",
+          "sha256": "7c6a17187516f4a8fbeaca7a5715fed0230d2f0fcd6d33767ace496b75d2fe13"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.ledger.BudgetLedgerTest",
+          "tests": "21",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:19.790Z",
+          "hostname": "BOB35306",
+          "time": "0.014",
+          "sha256": "6a60dc0aa49b82190de129810aa5a4a99fa9b54278a415ed76687ba9e23f0c44"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest",
+          "tests": "35",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:19.812Z",
+          "hostname": "BOB35306",
+          "time": "0.15",
+          "sha256": "cd0718dd26eb1a89ad60e5ead5b3e411d0f89b42cf644c3b0babda47ca40ea51"
+        },
+        {
+          "name": "com.socialpilot.app.data.local.publishedpost.PublishedPostRepositoryTest",
+          "tests": "63",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:19.967Z",
+          "hostname": "BOB35306",
+          "time": "0.025",
+          "sha256": "86a4d218dad2530b6947fa1d862fe8dcf79ad50c06fd2c68efb8004043844e6d"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.instagram.CommentOwnershipTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:19.995Z",
+          "hostname": "BOB35306",
+          "time": "0.013",
+          "sha256": "f6c35948dcfd3f165f3a17190317b302fc51dfa9463ab640d0f871569200aeb9"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:20.010Z",
+          "hostname": "BOB35306",
+          "time": "0.024",
+          "sha256": "8d1f0717d624af6016c1ef34e55df1ee06178809d6bcfaa544b081863f453bf9"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.CommentAdapterTest",
+          "tests": "82",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:20.040Z",
+          "hostname": "BOB35306",
+          "time": "1.706",
+          "sha256": "c412b65be3b0acae8544c82100ae3b7d9c7d2650ca6a8b01d2e25b58ac836865"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.CommentPageWriterTest",
+          "tests": "20",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:21.748Z",
+          "hostname": "BOB35306",
+          "time": "0.037",
+          "sha256": "fec458b115f5f4c988753cf2b54d2c0e1b1d89645331420c01d7af8a9f13ec30"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.CommentSyncTest",
+          "tests": "31",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:21.790Z",
+          "hostname": "BOB35306",
+          "time": "2.383",
+          "sha256": "99870a4b5d7534b0922c005c0307c8734baa05578e213928b7bbf66542eb190c"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest",
+          "tests": "42",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:24.180Z",
+          "hostname": "BOB35306",
+          "time": "1.622",
+          "sha256": "7986a8c649bac2082cc8cc7698fd2b58007374a7f591d7b5bb1af04804d14237"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.MetricCollectionTest",
+          "tests": "30",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:25.810Z",
+          "hostname": "BOB35306",
+          "time": "0.223",
+          "sha256": "a1944256e864dbf96c7b0c9c0d932025ca897bfa4bf3731a3faa6cd6ea7828ac"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.PostMetricAdapterTest",
+          "tests": "59",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:26.040Z",
+          "hostname": "BOB35306",
+          "time": "1.661",
+          "sha256": "c09af5b1dfe73d9a79d0d229f65ac92cf1c7400b866b14d868929455c830e721"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.SnapshotStorageTest",
+          "tests": "13",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.702Z",
+          "hostname": "BOB35306",
+          "time": "0.009",
+          "sha256": "09f6cb4cef2c25d83a2c50d9a5dc132a7e74513d09a1377ac195aa0173783c53"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsDashboardConsumerTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.722Z",
+          "hostname": "BOB35306",
+          "time": "0.047",
+          "sha256": "87d049dadd709448c9e108b11480baa4d4e2bfc8bc65c99e1397bc85270ba68d"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.770Z",
+          "hostname": "BOB35306",
+          "time": "0.006",
+          "sha256": "d723059bfbc1594066655e717b783cefbfcf278d204d35e3089f192eb312640b"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest",
+          "tests": "16",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.777Z",
+          "hostname": "BOB35306",
+          "time": "0.007",
+          "sha256": "72dce11d841276d77f81127a78267ef30c0b3244573695b7437b550c81e06dcb"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest",
+          "tests": "26",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.787Z",
+          "hostname": "BOB35306",
+          "time": "0.029",
+          "sha256": "892580d3fcc40ae9f1bd902a6ae1db62cb11a2215d79a1c655466132374eef58"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest",
+          "tests": "19",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.817Z",
+          "hostname": "BOB35306",
+          "time": "0.016",
+          "sha256": "2eda896f3c15d9f89396a2a2971f188ce9c46216ef081049b3c288dc3b2b590f"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.ChannelCapabilityStateTest",
+          "tests": "6",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.712Z",
+          "hostname": "BOB35306",
+          "time": "0.005",
+          "sha256": "d0f7e46a8c0842953bc8cf444220c4594acbcc793e65aacc328d8276eb1b75fa"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.ChannelDirectoryTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.718Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "a99cc0a3f30cb8056179b89f0374f1837da7b03554176f59af34a2c4588dcc09"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.comment.CommentInboxTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.835Z",
+          "hostname": "BOB35306",
+          "time": "0.014",
+          "sha256": "a7758e86e5cfe44b4c7a87f5dccd436bc4a0c2e646afedf9046fe69f64ae7eb5"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.comment.InboxRefreshConcurrencyTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.851Z",
+          "hostname": "BOB35306",
+          "time": "0.007",
+          "sha256": "218efec3772c54bfc303cc922e62f1242fabd1f93a7705c13452d427c55217b5"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.comment.InboxRefreshTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.858Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "9dc0a676b66379964e19571a01d25dcf6a29fc47b79fa9313d150d6a8c3533be"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest",
+          "tests": "6",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.862Z",
+          "hostname": "BOB35306",
+          "time": "0.015",
+          "sha256": "e45af260fc8a8d604df08f7bbde81d7572b97c1a02d98b019f065a5e7c3a472b"
+        },
+        {
+          "name": "com.socialpilot.app.data.security.BackupExclusionTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.878Z",
+          "hostname": "BOB35306",
+          "time": "0.03",
+          "sha256": "d3ca1cce4e22c7400000825f5271a4f3253df9521fb0229589c423ce33819d90"
+        },
+        {
+          "name": "com.socialpilot.app.data.security.EncryptedOAuthStoreTest",
+          "tests": "16",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.910Z",
+          "hostname": "BOB35306",
+          "time": "0.017",
+          "sha256": "1059df1fe30ecb15fa9827b33a42a707bc89b85696d4a0e3bda08c8e73a92917"
+        },
+        {
+          "name": "com.socialpilot.app.data.security.EncryptedSecretStoreTest",
+          "tests": "15",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:27.928Z",
+          "hostname": "BOB35306",
+          "time": "1.012",
+          "sha256": "b331f91c925944fc6e0cdbfc9f0577db143e28624307990d3664ef31f7d85615"
+        },
+        {
+          "name": "com.socialpilot.app.domain.agent.CheckpointPolicyTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.942Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "bbedde8ea7062f215351dcbeb8ae0f373632bc3d28df3bde49517a46860d6d0c"
+        },
+        {
+          "name": "com.socialpilot.app.domain.agent.TextStagesTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.943Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "1973899488e6e373caf28e90f374c146798dd394f7e38dd50b4cb4248d89b4fb"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.BudgetInputTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.946Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "195faa7f94de84773d7f40cb7c3067ce38c139ccbbd3c0db0ba38de96843c229"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.DualStreamCoordinatorTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.949Z",
+          "hostname": "BOB35306",
+          "time": "0.008",
+          "sha256": "b693f77b88cadaa8c126deb3e58c200a55df626e9d956e3fc357965cb1fa5134"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.DualStreamReviewRegressionTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.959Z",
+          "hostname": "BOB35306",
+          "time": "0.013",
+          "sha256": "e7fd1dba11897069915f7ebab949bf0b906db35e9cb2c97afcf2860ecdd7e1f9"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.UsageSummaryTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.973Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "c2c72dc9fba3a03bc282544ca2c18443534d444a0ecd79ff73a2bd4f1b2edb9c"
+        },
+        {
+          "name": "com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.975Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "e01ef648ec080baf5821c9fbdce92c3671a9c95c838f10b558ec1c6481093f06"
+        },
+        {
+          "name": "com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest",
+          "tests": "16",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.977Z",
+          "hostname": "BOB35306",
+          "time": "0.003",
+          "sha256": "671ba5347d6d6b7af7b9a695b307b31a6e87b25aed09733f14de1b68fbb10bef"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.ai.BudgetContractTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.982Z",
+          "hostname": "BOB35306",
+          "time": "0.01",
+          "sha256": "c48962c6be75a511ff15af0ffd5bad039a79ca80b26763435d6f11e5eea034d4"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.ai.ModelPricingTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.993Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "84529c92325b290e3b20b1f87acb86c1d36af8aa178fb553188aecdddb9498d1"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.025Z",
+          "hostname": "BOB35306",
+          "time": "0.005",
+          "sha256": "6464c342285e8cb7703c318a2a41b8e4c78aa557f42b67218a331877db3ac695"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.oauth.OAuthContractTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.031Z",
+          "hostname": "BOB35306",
+          "time": "0.017",
+          "sha256": "9157ef35748acebf1f49ee55aa476df27de68b726776ad4014b2fd05b6b7d135"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.social.ChannelCapabilityTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.048Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "aaa4fd6fbbc44203fc7830bd335ba308c73a025374bf124288d9d01b23cf17ed"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.social.ConnectionLifecycleTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.052Z",
+          "hostname": "BOB35306",
+          "time": "0.006",
+          "sha256": "7af3e01cb14f2ee37eac4ccbfeb910484c5e49cc89c1c3aca9411ecda48a61a0"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.social.PublishContractTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.059Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "89627e9ba139b618d4a07fd8a0881bce276f5ee1782e989d8f43db128d14a1e7"
+        },
+        {
+          "name": "com.socialpilot.app.domain.DraftValidatorTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:28.941Z",
+          "hostname": "BOB35306",
+          "time": "0.0",
+          "sha256": "a0510a3b608f6b0bdcab1c124d3b8f6d33e8f681e74447b3d942c0a75d5f4f36"
+        },
+        {
+          "name": "com.socialpilot.app.domain.editor.BriefFormValidatorTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.062Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "39ab871c1379091ffaa9a30ba9612c3aa201544bd34320f861c03c8d1edd93c5"
+        },
+        {
+          "name": "com.socialpilot.app.domain.editor.BriefTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.064Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "add32c3f9547d82f4b4658dfab181553087b8a7bf171797549370adc3628e408"
+        },
+        {
+          "name": "com.socialpilot.app.domain.editor.VersionApprovalStateTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.066Z",
+          "hostname": "BOB35306",
+          "time": "0.003",
+          "sha256": "f96eb58b2eca071b28f4e94a459ae0748cfeed11d934cb8e92502ca3c9fd2888"
+        },
+        {
+          "name": "com.socialpilot.app.prototype.DemoStreamCoordinatorTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.070Z",
+          "hostname": "BOB35306",
+          "time": "0.004",
+          "sha256": "ea545ae3ce679f0cdbf8fe5b607c9ef8c0ece3d54ba62666c09b188270f420d7"
+        },
+        {
+          "name": "com.socialpilot.app.qa.inbox.InboxRequestGateTest",
+          "tests": "10",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:19:29.076Z",
+          "hostname": "BOB35306",
+          "time": "0.028",
+          "sha256": "3f63e9987b0a6448f7a960c4a10f817b98718ed2c7f64333cb9d2a9cc0696cb7"
+        }
+      ]
+    }
+  },
+  "historicalStandaloneAttempt": {
+    "source": "47750f5 + inbox VI patch, before PR143 merged",
+    "lint": {
+      "errors": 467,
+      "warnings": 73,
+      "missingTranslation": 467,
+      "sha256": "483e127c69e25378822856c83e273c20bf3f9c253d539e70e598a96a58eeb02b"
+    },
+    "outcome": "FAIL; not final source"
+  },
+  "standalone": {
+    "source": "793fc86629bdc59ebfdbf74b1244bb091ab13e52",
+    "gradle": "--offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+    "lint": {
+      "errors": 0,
+      "warnings": 74,
+      "missingTranslation": 0,
+      "sha256": "98d095175d7c6da5c38fa8fa9bcd539992f187a3b88433890c6261ef37325c73"
+    },
+    "jvm": {
+      "totals": {
+        "suites": 58,
+        "tests": 807,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "com.socialpilot.app.core.MetricMediaMetadataTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:23:52.189Z",
+          "hostname": "BOB35306",
+          "time": "0.19",
+          "sha256": "428510adf6ad52ec2e4e775b3f240af02655bad81038118a15f076ce822df06d"
+        },
+        {
+          "name": "com.socialpilot.app.core.MetricWireBudgetTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:23:52.381Z",
+          "hostname": "BOB35306",
+          "time": "0.044",
+          "sha256": "d1ca927ce1ec8061b6c923f8cda419a5d5dcbb3f4b7f91545ab7a54a5b8eec45"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AgentLogScopeFixtureTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:23:52.428Z",
+          "hostname": "BOB35306",
+          "time": "0.008",
+          "sha256": "f5c2fcb78d13e3683de1e1cfcf87069bfc6aa488cb3e9d205dd6fdc27ba169f9"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AiGatewayTest",
+          "tests": "26",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:23:52.448Z",
+          "hostname": "BOB35306",
+          "time": "0.086",
+          "sha256": "422c9ac1473ac96d8a2f681c4fe2e2f60df2e2c5f324c60767240506b3902a1e"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AiKeyRepositoryTest",
+          "tests": "21",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:23:52.539Z",
+          "hostname": "BOB35306",
+          "time": "1.377",
+          "sha256": "d2c50e089628021b18675c33c446158089e384c511c9cc4cecb9e95dd761c97b"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.AiProvidersTest",
+          "tests": "19",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:23:53.918Z",
+          "hostname": "BOB35306",
+          "time": "6.115",
+          "sha256": "ea0f93dbafcc769274f22a033f8fe82f9077e01f15f055be4baa12d50a9baab0"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.ByokKeyVerifierTest",
+          "tests": "14",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:00.036Z",
+          "hostname": "BOB35306",
+          "time": "1.514",
+          "sha256": "de397ba36143a067672c3e68b45d9e0f0be5d4686e250f2e6f23f42fba89ff2a"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.ChannelPipelineHttpTest",
+          "tests": "1",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:01.552Z",
+          "hostname": "BOB35306",
+          "time": "0.017",
+          "sha256": "46ea7f54f1a0b484168778546931d8929fea2393cfa66fe9ffc2748a7b606b3b"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.DualStreamHttpTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:01.573Z",
+          "hostname": "BOB35306",
+          "time": "10.069",
+          "sha256": "a3fd919b57e42795f314c6e433551aad65b7856a7a7e0373a18f39413504810b"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.image.ImageServiceTest",
+          "tests": "25",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.646Z",
+          "hostname": "BOB35306",
+          "time": "0.082",
+          "sha256": "260f8b080f6c720553860dc1703a36921ece97e465356737df6dcb59e7c60dc3"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest",
+          "tests": "10",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.729Z",
+          "hostname": "BOB35306",
+          "time": "0.048",
+          "sha256": "f2c352e55ba6920e62cd9fff630444922429c15b36be2faa66d608b853578b8b"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.ledger.BudgetLedgerTest",
+          "tests": "21",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.779Z",
+          "hostname": "BOB35306",
+          "time": "0.016",
+          "sha256": "0dff3b276322bb8b3dd31e17cee69f6cc59f0674a20f717e33f484c568a5341f"
+        },
+        {
+          "name": "com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest",
+          "tests": "35",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.803Z",
+          "hostname": "BOB35306",
+          "time": "0.15",
+          "sha256": "4d5e4e9ebd068878d83a034d48e6f389f9661b23e3f7b0aefdb10abff51fdc76"
+        },
+        {
+          "name": "com.socialpilot.app.data.local.publishedpost.PublishedPostRepositoryTest",
+          "tests": "63",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.957Z",
+          "hostname": "BOB35306",
+          "time": "0.024",
+          "sha256": "4dc0cd44ecf652b54f8213ee07a4318b8b7436d6d44df958243e5af1a9c342f9"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.instagram.CommentOwnershipTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.983Z",
+          "hostname": "BOB35306",
+          "time": "0.012",
+          "sha256": "8d890313fd45aa12367e493c59237ad6e92c6e5a54e5b8ddd3bb79cc0b8a60be"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:11.997Z",
+          "hostname": "BOB35306",
+          "time": "0.022",
+          "sha256": "d2e79cbe15886c6c83118f7462b93507bb61ac690b4580e5b31c8214fe10d034"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.CommentAdapterTest",
+          "tests": "82",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:12.025Z",
+          "hostname": "BOB35306",
+          "time": "1.573",
+          "sha256": "e71f65903c57b0e5bcdebecab0c2ebd7d114793ce58b54cf3d829436de995ed2"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.CommentPageWriterTest",
+          "tests": "20",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:13.601Z",
+          "hostname": "BOB35306",
+          "time": "0.042",
+          "sha256": "ba089057b1b578dceabf8c72f14a09eea0bd85fa3eb6225d71d6c33644e2a69f"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.CommentSyncTest",
+          "tests": "31",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:13.647Z",
+          "hostname": "BOB35306",
+          "time": "2.387",
+          "sha256": "c1c1a061ca9dd4a86c06f27cd36cf6ccf27b1f2d6ac5e78c0f391d1647612be3"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest",
+          "tests": "42",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:16.039Z",
+          "hostname": "BOB35306",
+          "time": "1.61",
+          "sha256": "41719ecbfd77724cf4abc054bb4b594b72caae53061e2470ebf4ba1e2fd006fa"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.MetricCollectionTest",
+          "tests": "30",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:17.655Z",
+          "hostname": "BOB35306",
+          "time": "0.205",
+          "sha256": "f8bd289c10646ecfc103a793c2a30335b8f8e67fcbf758bef88f00debabe6213"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.PostMetricAdapterTest",
+          "tests": "59",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:17.865Z",
+          "hostname": "BOB35306",
+          "time": "1.61",
+          "sha256": "b1b1a04d30c6299d03eaf627aa2a35084814a9908e256854020693e6420aa0b4"
+        },
+        {
+          "name": "com.socialpilot.app.data.remote.social.SnapshotStorageTest",
+          "tests": "13",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.477Z",
+          "hostname": "BOB35306",
+          "time": "0.007",
+          "sha256": "11b12edb11360dafaf2bccec95a2cb4ccc9873821666a0aa485c00bc1ce8f25c"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsDashboardConsumerTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.495Z",
+          "hostname": "BOB35306",
+          "time": "0.042",
+          "sha256": "1e7e8aae69b478f6667a1d9f95ddb18329d67fd17673e8ad9bfd115bc0f38423"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.539Z",
+          "hostname": "BOB35306",
+          "time": "0.005",
+          "sha256": "e9f3a3de8e842ef926f2dc656a8e1a55fdcedf9f2236b1211d2965b62bac6651"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest",
+          "tests": "16",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.546Z",
+          "hostname": "BOB35306",
+          "time": "0.008",
+          "sha256": "bf6b0b4ebb77847369197359b15a20755e11abc51c277a8c2d36317351c75712"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest",
+          "tests": "26",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.557Z",
+          "hostname": "BOB35306",
+          "time": "0.024",
+          "sha256": "d36d57708491e01802f97636838246500365f75c51b77fca491cff19822c4916"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest",
+          "tests": "19",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.583Z",
+          "hostname": "BOB35306",
+          "time": "0.014",
+          "sha256": "8c9d909763405d8c3ffef609b2c72aa27f6bae7103ef91f1d4916f428c1eb3fb"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.ChannelCapabilityStateTest",
+          "tests": "6",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.485Z",
+          "hostname": "BOB35306",
+          "time": "0.005",
+          "sha256": "736c69404498810ff7d70be374be1ea3d3df850fe34c629755a7c1912caf89c8"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.ChannelDirectoryTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.490Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "408a729a9b9fefb0f41e564c0db24d23e0cb5e93a1db7b7b7112c743a5b30b50"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.comment.CommentInboxTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.599Z",
+          "hostname": "BOB35306",
+          "time": "0.009",
+          "sha256": "a6bd928d2d2557ae00804c77592e5194631b15d7226fa97432d96aaff8637005"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.comment.InboxRefreshConcurrencyTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.610Z",
+          "hostname": "BOB35306",
+          "time": "0.004",
+          "sha256": "c7c896c003c1d1691888bfa2258287b5ef5e87036f0fe318c9cdbf5b0a2c9ca7"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.comment.InboxRefreshTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.615Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "fd210c1c4b67c06ea1243b73625e06bae68f56602e32e0c48c2e257e65caf7c9"
+        },
+        {
+          "name": "com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest",
+          "tests": "6",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.619Z",
+          "hostname": "BOB35306",
+          "time": "0.012",
+          "sha256": "7bbdb63726f468c0ebc463b92ee3c740514e6867aec45c6081df4199f3ade42c"
+        },
+        {
+          "name": "com.socialpilot.app.data.security.BackupExclusionTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.633Z",
+          "hostname": "BOB35306",
+          "time": "0.025",
+          "sha256": "e25a653386488669c2ca423b7970767d2c5fb1884e787003da320b84ccbadf3a"
+        },
+        {
+          "name": "com.socialpilot.app.data.security.EncryptedOAuthStoreTest",
+          "tests": "16",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.660Z",
+          "hostname": "BOB35306",
+          "time": "0.014",
+          "sha256": "cdd51dd47cf71e86b3124b97c563d2c2027fcd6d6fbe4a923a3b54ff5782328a"
+        },
+        {
+          "name": "com.socialpilot.app.data.security.EncryptedSecretStoreTest",
+          "tests": "15",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:19.677Z",
+          "hostname": "BOB35306",
+          "time": "1.013",
+          "sha256": "b2bdb84e13013f300283c17929359c62996fdf903dfa32e24874e84d046b3a92"
+        },
+        {
+          "name": "com.socialpilot.app.domain.agent.CheckpointPolicyTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.692Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "c001d49f1c6b0cb9238d40397b4bbe03ad54930fd76db95d0a38efe2081e3614"
+        },
+        {
+          "name": "com.socialpilot.app.domain.agent.TextStagesTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.694Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "2378cb4ecea04a9eea2fa35cd2fcd7a7b3e76e9509fd7a6f801d0847b7d519e2"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.BudgetInputTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.696Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "59cabd1dbe309007faacfcd926a388fe64d02b982372197481c5a05aabb80891"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.DualStreamCoordinatorTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.699Z",
+          "hostname": "BOB35306",
+          "time": "0.006",
+          "sha256": "201231067df38c6630c20a770116a775cfb1b8b252373390eeaabc6bb7c08997"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.DualStreamReviewRegressionTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.708Z",
+          "hostname": "BOB35306",
+          "time": "0.011",
+          "sha256": "91453f55ea8f99d8dd58be7dc8407b133336e3eb166ca72a80fcb3939f61114a"
+        },
+        {
+          "name": "com.socialpilot.app.domain.ai.UsageSummaryTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.720Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "19aa179ac9d5c2a2e9d790ae714d48338683d693f58aeaeac1358cc5fb250940"
+        },
+        {
+          "name": "com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.722Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "87b352dbc67c863d5593b09b69d8fee222cca69cb2c0e22fce96c22641499926"
+        },
+        {
+          "name": "com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest",
+          "tests": "16",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.724Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "7ba5653e7450fcca1f24da6369a1769ae677549e960aa6680444165dbb5ec3ff"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.ai.BudgetContractTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.727Z",
+          "hostname": "BOB35306",
+          "time": "0.006",
+          "sha256": "7c302143ed00d7744a9b03cc9025133212158c872e15121cbb21c19a5f39a8a4"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.ai.ModelPricingTest",
+          "tests": "9",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.734Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "4e521c8fce839f8beeaa5dbd3bf65881eafa1f901eb203e0e1a29c1dfbbc7919"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.741Z",
+          "hostname": "BOB35306",
+          "time": "0.005",
+          "sha256": "cfb2de689c313cccf9e7df2cae675210916afc33c241b3eff09899102f56ab64"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.oauth.OAuthContractTest",
+          "tests": "4",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.747Z",
+          "hostname": "BOB35306",
+          "time": "0.006",
+          "sha256": "571d3913782eb0da62970a83f71e0307f948dcc6ac0e1f8da4681b745ea0b116"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.social.ChannelCapabilityTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.753Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "f4628ecf35f524ba4cd296620c0c31bf94010840fbb399067ac469a4d907cb67"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.social.ConnectionLifecycleTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.756Z",
+          "hostname": "BOB35306",
+          "time": "0.005",
+          "sha256": "3c282fa88153cf78673edf6007de81dac2f9bafc39848f9b750021a9611350dd"
+        },
+        {
+          "name": "com.socialpilot.app.domain.contract.social.PublishContractTest",
+          "tests": "7",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.762Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "1915acdcbfed11ace5d2913acdc8883993c4b898bf99dd09bdc84c6b872b7ddf"
+        },
+        {
+          "name": "com.socialpilot.app.domain.DraftValidatorTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.691Z",
+          "hostname": "BOB35306",
+          "time": "0.0",
+          "sha256": "db23029044827c006e195f367988bdc08def13145c1ada45c39f9daacfd4f3ec"
+        },
+        {
+          "name": "com.socialpilot.app.domain.editor.BriefFormValidatorTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.764Z",
+          "hostname": "BOB35306",
+          "time": "0.001",
+          "sha256": "ba2c1f00c7477bebe68780a4dfa3cd15ec84daf9b4022013bfb5852838dc8ec4"
+        },
+        {
+          "name": "com.socialpilot.app.domain.editor.BriefTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.766Z",
+          "hostname": "BOB35306",
+          "time": "0.0",
+          "sha256": "122c890935669108be73c4f38d9090d2a489eda21513357b86120eec96862e1b"
+        },
+        {
+          "name": "com.socialpilot.app.domain.editor.VersionApprovalStateTest",
+          "tests": "8",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.767Z",
+          "hostname": "BOB35306",
+          "time": "0.003",
+          "sha256": "e4961dd1a1d915ae5b16129f0eabe6df836a4a5d2cc8814a51eb49d3be1fbe1e"
+        },
+        {
+          "name": "com.socialpilot.app.prototype.DemoStreamCoordinatorTest",
+          "tests": "2",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.771Z",
+          "hostname": "BOB35306",
+          "time": "0.002",
+          "sha256": "62d321d1cf3e0b6f5981ff0e1d56d11324b639e28c37c7ed81cc6f5e01d2d7d1"
+        },
+        {
+          "name": "com.socialpilot.app.qa.inbox.InboxRequestGateTest",
+          "tests": "10",
+          "skipped": "0",
+          "failures": "0",
+          "errors": "0",
+          "timestamp": "2026-12-13T17:24:20.776Z",
+          "hostname": "BOB35306",
+          "time": "0.034",
+          "sha256": "ec5dee6e3f89ec67d7438c5501674b311a666fd47549e36c46f0d9ff102bcdc3"
+        }
+      ]
+    },
+    "jvmExecution": "Forced real execution using external QA init outputs.upToDateWhen=false; no skipped tests",
+    "productionApks": [
+      {
+        "file": "current-main-production-app.apk",
+        "sha256": "ede6e322b64f6f0eee929fdace38fe9d79f6a12c81969a650186b6345532a04e"
+      },
+      {
+        "file": "current-main-production-test.apk",
+        "sha256": "f71997188142f8210b17e443a572bd7f4e9fe7190a6bfecaa3403ab1b373edde"
+      }
+    ]
+  },
+  "devices": [
+    {
+      "source": "standalone",
+      "api": 23,
+      "avd": "SPReadiness23",
+      "package": "com.socialpilot.app.sp042qa",
+      "evidence": "MO_PHONG",
+      "phases": [
+        {
+          "phase": "suite",
+          "executed": 18,
+          "pass": 18,
+          "skip": 0,
+          "sha256": "25fdd80f26151f5ff1890a2ace614d0dfa957a4cb1187ad3cf6357af24cbf068"
+        },
+        {
+          "phase": "restart-seed",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "62aaedfdbc7e089dddc7d0a319bed4ee630e97f5ddceb7f9b13015fdd3f62055"
+        },
+        {
+          "phase": "restart-resume",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "5cd17211da8e676ff6352b52f4ef2ed411915050c20257ace16501f0f6aed0b4"
+        }
+      ]
+    },
+    {
+      "source": "standalone",
+      "api": 36,
+      "avd": "SPReadiness36",
+      "package": "com.socialpilot.app.sp042qa",
+      "evidence": "MO_PHONG",
+      "phases": [
+        {
+          "phase": "suite",
+          "executed": 18,
+          "pass": 18,
+          "skip": 0,
+          "sha256": "d163cca4adf1e3875d7b691d5c0041469bc3f4a19a0f8a117149a1123af8a39b"
+        },
+        {
+          "phase": "restart-seed",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "c369bb051744e17175dd8b856534ff7502f27dfde0ac40eb764fed555d0b1ebe"
+        },
+        {
+          "phase": "restart-resume",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "423f1957641092960e0ee524060cf40ccc4bccaea66300e6196189f6c6ca9623"
+        }
+      ]
+    },
+    {
+      "source": "integration",
+      "api": 23,
+      "avd": "SPReadiness23",
+      "package": "com.socialpilot.app.sp042qa",
+      "evidence": "MO_PHONG",
+      "phases": [
+        {
+          "phase": "suite",
+          "executed": 18,
+          "pass": 18,
+          "skip": 0,
+          "sha256": "96ccd161e2d6b243d9f83fb6441d114e5a3893c53fd16bf6e1e99f1eaef76596"
+        },
+        {
+          "phase": "restart-seed",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "9369dfec569bc8d706cb5ac782f64f2990df9f0a1149b6f2a9d49de94535dba2"
+        },
+        {
+          "phase": "restart-resume",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "b5f1a79434b8328c91a29d4ce252a2170aa66e7181fc61b6cc37b39ba10a36bd"
+        }
+      ]
+    },
+    {
+      "source": "integration",
+      "api": 36,
+      "avd": "SPReadiness36",
+      "package": "com.socialpilot.app.sp042qa",
+      "evidence": "MO_PHONG",
+      "phases": [
+        {
+          "phase": "suite",
+          "executed": 18,
+          "pass": 18,
+          "skip": 0,
+          "sha256": "cac4373c1c756fd9023a5a2fe585e8fe89bdf7671424506c73ba36d11ea2ebd9"
+        },
+        {
+          "phase": "restart-seed",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "3cbfacf01341724c4af526863498026f98df509828bc98be2660f05462c7d382"
+        },
+        {
+          "phase": "restart-resume",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "773db3105c6a852f73acd4016b03c27b2b21e63bc5f1579ac825b017a1cc912e"
+        }
+      ]
+    },
+    {
+      "source": "current-main",
+      "api": 23,
+      "avd": "SPReadiness23",
+      "package": "com.socialpilot.app.sp042qa",
+      "evidence": "MO_PHONG",
+      "phases": [
+        {
+          "phase": "suite",
+          "executed": 18,
+          "pass": 18,
+          "skip": 0,
+          "sha256": "fd5b76c1786cc97f78c84cab67d37927cb6a53d52d9c15361c921558f47c4d5b"
+        },
+        {
+          "phase": "restart-seed",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "79974cc6c00bd634fa1ee40713cdce39a3ef6d19b5639f3b234b6b33b8fbc1c5"
+        },
+        {
+          "phase": "restart-resume",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "df5560e1ef6812e8d217419df98e72546c372d7237520ddb88201b60b81589a9"
+        }
+      ]
+    },
+    {
+      "source": "current-main",
+      "api": 36,
+      "avd": "SPReadiness36",
+      "package": "com.socialpilot.app.sp042qa",
+      "evidence": "MO_PHONG",
+      "phases": [
+        {
+          "phase": "suite",
+          "executed": 18,
+          "pass": 18,
+          "skip": 0,
+          "sha256": "9119a020e15de8b4def3af9e976ee07b22f4eb89483e749ea3310a15abf1f170"
+        },
+        {
+          "phase": "restart-seed",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "bcd5f961fa93c37aaa8898e3fa95cb6c8a4234953d9bbc20ac119323a897faee"
+        },
+        {
+          "phase": "restart-resume",
+          "executed": 2,
+          "pass": 2,
+          "skip": 0,
+          "sha256": "286eb16696310b49185547f31ac565ed074972d520b9f8f988ebfa77efa205a8"
+        }
+      ]
+    }
+  ],
+  "notRun": [
+    "B0/live thread acceptance",
+    "Meta provider refresh",
+    "OAuth/reconnect",
+    "AI provider",
+    "Worker-specific runner"
+  ],
+  "metaGET": 0,
+  "metaWrite": 0,
+  "realAI": 0,
+  "liveAVDChanges": 0
+}
