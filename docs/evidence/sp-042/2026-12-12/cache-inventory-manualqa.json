@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-12-12T11:26:03.592Z",
+  "source": "Offline read-only SQLite from independent full qcow2 disk copy of original AVD. Original hashes match; copy removed after audit.",
+  "avd": "SP042_CacheAudit",
+  "package": "com.socialpilot.app.manualqa",
+  "packages": [
+    "package:com.socialpilot.app.manualqa",
+    "package:com.socialpilot.app.test",
+    "package:com.socialpilot.app"
+  ],
+  "databaseVersion": 6,
+  "channels": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "platform": "FACEBOOK",
+      "accountType": "PAGE",
+      "externalAccountId": "1427548503779474",
+      "status": "CONNECTED",
+      "connectionRevision": 1,
+      "effectiveExpiresAtMillis": 1804000072000,
+      "capabilitiesJson": []
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "platform": "INSTAGRAM",
+      "accountType": "PROFESSIONAL",
+      "externalAccountId": "17841459976957663",
+      "status": "CONNECTED",
+      "connectionRevision": 1,
+      "effectiveExpiresAtMillis": 1804000084000,
+      "capabilitiesJson": []
+    }
+  ],
+  "posts": [
+    {
+      "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "externalPostId": "1427548503779474_122117042619532657",
+      "revision": 1,
+      "source": "API_THAT"
+    }
+  ],
+  "queries": [],
+  "comments": [],
+  "network": {
+    "wifi": "0",
+    "mobile": "0",
+    "proxy": "10.0.2.2:18896",
+    "airplane": "enabled"
+  },
+  "livePhase": "NOT_RUN",
+  "providerForwarding": "Deny-only proxy has no upstream implementation; read-only SQL only"
+}
