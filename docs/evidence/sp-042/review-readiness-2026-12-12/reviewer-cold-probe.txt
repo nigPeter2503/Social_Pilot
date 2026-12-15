@@ -1,0 +1,8 @@
+
+com.socialpilot.app.core.InboxColdObserverProbeTest:.
+
+Time: 0.051
+
+OK (1 test)
+
+

@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-12-12T10:12:51.074Z",
+  "issue": {
+    "state": "open",
+    "assignees": [],
+    "url": "https://github.com/nigPeter2503/Social_Pilot/issues/44"
+  },
+  "comments": [],
+  "pullSearch": "100 most recently updated + branch search pending",
+  "pulls": [],
+  "pr87": {
+    "merged": true,
+    "merge": "8af857a400346f888b7c985c9653edb3dfc51b47"
+  },
+  "pr119": {
+    "merged": true,
+    "merge": "4d195c07922073ea55d4f6d080983389716765e3"
+  }
+}
