@@ -1,3 +1,5 @@
+> Hiện tại15/12/2026: [shared claim mapping](handoffs/sp044-shared-claim-mapping-2026-12-15.md) dẫn định nghĩa gốc SP043 bằng commit; thay phần unique theo approved decision trong đề xuất cũ. OFF/pure core giữ nguyên, runtime/retention còn WAIT. Phần dưới là lịch sử source ban đầu.
+
 # SP044 policy draft v0.1 — default OFF
 
 Issue46/F6.B5; base main45cb2f9. Independent pure policy; no imports from unmerged SP043, no production send/WorkManager/AppContainer/persistence. Zero Meta/AI calls. The policy's ELIGIBLE is a proposal, not write permission. Trusted input ports must resolve full scoped/versioned context, current credentials/REPLY_COMMENT/parent and classifier evaluation provenance. Comments/model output cannot construct trusted config/FAQ/grants.
