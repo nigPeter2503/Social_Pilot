@@ -65,4 +65,15 @@ assert(qa.cases.length===10&&new Set(qa.cases.map(c=>c.id)).size===10&&qa.cases.
 assert(m.qaMappings.length===qa.cases.length&&m.qaMappings.every(q=>q.evidence===qaEntry.id&&q.associationOnly===true&&q.acceptance===false&&qa.cases.some(c=>c.id===q.case&&JSON.stringify(c.relatedRequirements)===JSON.stringify(q.requirements))&&q.requirements.every(id=>required.includes(id))),'QA requirement association');
 for(const file of ['docs/evidence/sp-056/updates-2026-12-15/qa-sp052.md'])for(const match of read(file).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,file)),target.split('#')[0])),'missing QA link '+target);}
 
+// Documentary mapping packets never count as runtime or acceptance evidence.
+const designCapture=JSON.parse(read(evidenceIndex.documentaryCapture));
+assert(designCapture.locked===false&&designCapture.rc===null&&designCapture.artifacts.length===4,'design capture boundary');
+assert(m.documentaryMappings.length===4,'design mapping count');
+for(const a of designCapture.artifacts){
+ const e=index.find(e=>e.id===a.id),mapping=m.documentaryMappings.find(d=>d.evidence===a.id);
+ assert(e&&mapping&&e.kind==='DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME'&&e.status==='HANDOFF_READY'&&e.runtimeImplemented===false&&e.acceptance===false&&e.remoteBytesVerified===true,'design evidence classification');
+ assert(e.sourceSha===a.sourceSha&&e.contentSha256===a.contentSha256&&e.url===a.url&&/^[a-f0-9]{40}$/.test(e.gitBlob),'design source identity');
+ assert(mapping.kind===e.kind&&mapping.status==='HANDOFF_READY'&&mapping.runtimeImplemented===false&&mapping.acceptance===false&&JSON.stringify(mapping.requirements)===JSON.stringify(a.requirements)&&mapping.requirements.every(id=>required.includes(id)),'design requirement links');
+}
+
 const result={commitments:44,B:33,N:11,optional:2,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),locked:false};assert(result.total===44,'status sum');console.log(JSON.stringify(result,null,2));

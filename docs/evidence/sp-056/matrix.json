@@ -1199,5 +1199,51 @@
       "associationOnly": true,
       "acceptance": false
     }
+  ],
+  "documentaryMappings": [
+    {
+      "evidence": "E043",
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false
+    },
+    {
+      "evidence": "E044",
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false
+    },
+    {
+      "evidence": "E045",
+      "requirements": [
+        "F6.B5"
+      ],
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false
+    },
+    {
+      "evidence": "E046",
+      "requirements": [
+        "F7.N2"
+      ],
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false
+    }
   ]
 }

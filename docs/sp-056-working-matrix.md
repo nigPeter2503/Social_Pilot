@@ -2,7 +2,7 @@
 
 44 commitments and2 Optional. NOT_LOCKED; rc=null. No acceptance status is promoted by this evidence update. Earlier packets remain associated with their original source. New owner-reported fixtures and execution summaries are distinguished from common-RC acceptance.
 
-[Bộ QA SP052 E01–E10 — đã có, chưa phải RC](evidence/sp-056/updates-2026-12-15/qa-sp052.md) · [Update and provenance boundaries](evidence/sp-056/updates-2026-12-15/README.md) · [Captured handoffs](evidence/sp-056/updates-2026-12-15/capture.json).
+[Documentary mapping E043–E046](evidence/sp-056/updates-2026-12-15/available-handoffs.md) · [Bộ QA SP052 E01–E10 — đã có, chưa phải RC](evidence/sp-056/updates-2026-12-15/qa-sp052.md) · [Update and provenance boundaries](evidence/sp-056/updates-2026-12-15/README.md) · [Captured handoffs](evidence/sp-056/updates-2026-12-15/capture.json).
 
 Totals: {"MỘT_PHẦN":19,"CHƯA_KẾT_LUẬN":20,"BỊ_CHẶN":5}; ĐẠT=0.
 

@@ -13,5 +13,13 @@
   "total": 44,
   "locked": false,
   "validation": "PASS",
-  "at": "2026-12-12T17:27:06.574Z"
+  "at": "2026-12-15T12:24:31.614Z",
+  "sourceKind": "Working tree docs; publication head in external execution receipt",
+  "qaEvidence": "E042",
+  "documentaryEvidence": [
+    "E043",
+    "E044",
+    "E045",
+    "E046"
+  ]
 }

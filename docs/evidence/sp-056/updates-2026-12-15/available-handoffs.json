@@ -1,0 +1,101 @@
+{
+  "schema": "sp056-documentary-handoff-capture/1",
+  "capturedAt": "2026-12-15T12:23:58.360Z",
+  "main": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+  "locked": false,
+  "rc": null,
+  "artifacts": [
+    {
+      "id": "E043",
+      "sp": "SP046",
+      "sourcePr": 127,
+      "file": "docs/handoffs/sp046-observed-storage-readback-2026-12-15.md",
+      "sourceSha": "fd6aaaba488a13eb6e87cb5a499d8dd956fac35f",
+      "gitBlob": "eb0dfe8fce45d46836ccfe8d264849ea41080826",
+      "contentSha256": "a928fbceabc8ea2f206c7798c06a1965743a5f5207248bea2c80cd08f837d403",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/fd6aaaba488a13eb6e87cb5a499d8dd956fac35f/docs/handoffs/sp046-observed-storage-readback-2026-12-15.md",
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "executor": "Nghị / bob35306",
+      "actualExecutionSource": "Document-only; no runtime execution",
+      "observedAt": "2026-12-15T12:23:58.360Z",
+      "remoteBytesVerified": true,
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false,
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "rc": null
+    },
+    {
+      "id": "E044",
+      "sp": "SP043",
+      "sourcePr": 149,
+      "file": "docs/handoffs/sp043-reply-identity-storage-2026-12-15.md",
+      "sourceSha": "4b85e1ad04f51c7be0cd2e28197559495f95e0f3",
+      "gitBlob": "c9f6dd3c67544fc3a0537f1a273a5f94dd300cbc",
+      "contentSha256": "9da6feca1b9af4dc73e8a401e1f65070cd0f3f878047d174707fae28f71beca1",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/4b85e1ad04f51c7be0cd2e28197559495f95e0f3/docs/handoffs/sp043-reply-identity-storage-2026-12-15.md",
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "executor": "Nghị / bob35306",
+      "actualExecutionSource": "Document-only; no runtime execution",
+      "observedAt": "2026-12-15T12:23:58.075Z",
+      "remoteBytesVerified": true,
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false,
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "rc": null
+    },
+    {
+      "id": "E045",
+      "sp": "SP044",
+      "sourcePr": 151,
+      "file": "docs/handoffs/sp044-shared-claim-mapping-2026-12-15.md",
+      "sourceSha": "08c136c232d863fbee02a76d72b72d56944ae626",
+      "gitBlob": "28e3972a6056afe46ba566188fb4f487ff174fec",
+      "contentSha256": "2c7219b34553ddfaa6563421c51da0dc15b5af7edf8d3b18c563e012311d51fd",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/08c136c232d863fbee02a76d72b72d56944ae626/docs/handoffs/sp044-shared-claim-mapping-2026-12-15.md",
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "executor": "Nghị / bob35306",
+      "actualExecutionSource": "Document-only; no runtime execution",
+      "observedAt": "2026-12-15T12:23:57.877Z",
+      "remoteBytesVerified": true,
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false,
+      "requirements": [
+        "F6.B5"
+      ],
+      "rc": null
+    },
+    {
+      "id": "E046",
+      "sp": "SP050",
+      "sourcePr": 152,
+      "file": "docs/handoffs/sp050-source-mapping-inventory-2026-12-15.md",
+      "sourceSha": "906263c3cefd1a8ec8c762c33b1fde56e571caec",
+      "gitBlob": "f7beb61e8c454076c15a6b78300e29b6b8c5efb1",
+      "contentSha256": "3553b8ea100232673237d66e1decb9b4f63e35e2db5953df5e40c8b96d37cf7d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/906263c3cefd1a8ec8c762c33b1fde56e571caec/docs/handoffs/sp050-source-mapping-inventory-2026-12-15.md",
+      "kind": "DOCUMENTARY_DESIGN_HANDOFF_NOT_RUNTIME",
+      "executor": "Nghị / bob35306",
+      "actualExecutionSource": "Document-only; no runtime execution",
+      "observedAt": "2026-12-15T12:23:57.840Z",
+      "remoteBytesVerified": true,
+      "status": "HANDOFF_READY",
+      "runtimeImplemented": false,
+      "acceptance": false,
+      "requirements": [
+        "F7.N2"
+      ],
+      "rc": null
+    }
+  ]
+}
