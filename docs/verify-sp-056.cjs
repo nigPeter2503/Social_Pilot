@@ -16,4 +16,32 @@ for(const r of m.rows){assert(statuses.has(r.status),'unknown status');assert(r.
 for(const e of index){assert(/^[a-f0-9]{40}$/.test(e.sourceSha)&&/^[a-f0-9]{64}$/.test(e.contentSha256),'source hashes');assert(e.url.includes('/blob/'+e.sourceSha+'/'),'unpinned link');}
 const d=JSON.parse(read('docs/evidence/sp-056/dataset-index.json'));assert(d.briefs.count===20&&d.briefs.VI===10&&d.briefs.EN===10,'brief counts');assert(new Set(d.briefs.rows.map(x=>x.sampleId)).size===20,'brief duplicate');assert(d.comments.count===60,'comment count');const actual=d.comments.actual;assert(actual.valid+actual.errors===60,'comment valid/error sum');let matrixSum=0,offDiagonal=0;for(let i=0;i<5;i++){assert(actual.matrix[i].length===5,'matrix shape');for(let j=0;j<5;j++){matrixSum+=actual.matrix[i][j];if(i!==j)offDiagonal+=actual.matrix[i][j];}}assert(matrixSum===actual.valid&&offDiagonal===actual.wrong,'matrix accounting');const branches=d.briefs.rows.flatMap(r=>r.actualBranches);assert(branches.length===28&&branches.filter(b=>b.state==='COMPLETE').length===26&&branches.filter(b=>b.state==='FAILED').length===2,'brief actual trace totals');
 for(const file of ['docs/sp-056-working-matrix.md','docs/sp-056-storyboard.md'])for(const match of read(file).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,file)),target.split('#')[0])),'missing local link '+target);}
+
+// New owner inputs are captured separately from acceptance and immutable source identities.
+assert(m.locked===false&&m.rc===null,'working matrix must stay unlocked/no RC');
+assert(new Set(index.map(e=>e.id)).size===index.length,'duplicate evidence ID');
+const crypto=require('crypto');
+for(const e of index.filter(e=>e.resultSnapshot)){
+ const ref=e.resultSnapshot;
+ const absolute=path.resolve(root,ref.file);
+ assert(absolute.startsWith(root+path.sep),'snapshot outside repository');
+ const text=fs.readFileSync(absolute,'utf8').replace(/\r\n/g,'\n');
+ assert(ref.hashNormalization==='UTF8-LF','unknown snapshot normalization');
+ assert(crypto.createHash('sha256').update(text).digest('hex')===ref.contentSha256,'snapshot content hash mismatch');
+ assert(crypto.createHash('sha1').update(Buffer.from('blob '+Buffer.byteLength(text)+'\0')).update(text).digest('hex')===ref.gitBlob,'snapshot Git blob mismatch');
+ assert(/^[a-f0-9]{40}$/.test(ref.sourceSha)&&ref.url.endsWith('/blob/'+ref.sourceSha+'/'+ref.file),'snapshot URL mismatch');
+ const capture=JSON.parse(text);
+ const artifact=capture.artifacts.find(a=>a.path===e.file&&a.sourceSha===e.sourceSha&&a.pr===e.sourcePr);
+ assert(artifact&&artifact.gitBlobVerified&&artifact.sha256===e.contentSha256&&artifact.gitBlob===e.gitBlob&&artifact.url===e.url,'captured source mismatch');
+ assert(capture.rc===null&&capture.locked===false&&capture.prs.some(p=>p.number===e.sourcePr&&p.head===e.sourceSha),'captured PR/source mismatch');
+}
+for(const run of d.briefs.additionalRuns||[]){
+ assert(run.sumWithHistoricalRun===false&&run.fixture===true,'additional runs must remain separate fixtures');
+ assert(run.count===20&&run.VI===10&&run.EN===10&&new Set(run.branches.map(b=>b.sampleId)).size===20,'additional run sample totals');
+ assert(run.branches.length===28&&run.branches.filter(b=>b.state==='COMPLETE').length===26&&run.branches.filter(b=>b.state==='FAILED').length===2,'additional run branch totals');
+ for(const id of run.evidence)assert(ids.has(id),'additional run dangling evidence');
+}
+for(const item of d.comments.additionalValidation||[])assert(item.changesGoldOrPredictions===false&&item.evidence.every(id=>ids.has(id)),'parser validation is not new model evaluation');
+for(const file of ['docs/evidence/sp-056/updates-2026-12-15/README.md'])for(const match of read(file).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,file)),target.split('#')[0])),'missing update link '+target);}
+
 const result={commitments:44,B:33,N:11,optional:2,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),locked:false};assert(result.total===44,'status sum');console.log(JSON.stringify(result,null,2));

@@ -21,3 +21,7 @@ Draft to Minh #54 (not posted): please supply pinned Android/backend RC, APK SHA
 Draft to Đạt #59 and Thiện #60 (not posted): working44 matrix, totals in JSON, zero accepted. Two Optional separate. 20brief historical packet indexed; 60comment synthetic bookkeeping only. Need owner packets/confirmations, common RC and replayable video before final lock.
 
 Owner blockers: Minh RC/SP052 and send/bootstrap; Đạt AI real evaluation/FAQ threshold/schema slot and AI pipeline owner artifacts; Thiện VI/EN/editor/dashboard and Goal consumer decisions; Nghị live comment/reply/analytics source packets after gates. Estimated remaining SP056 aggregation/recording4–8h plus RC/owner wait.
+
+## Evidence refresh15/12
+
+[New working evidence](evidence/sp-056/updates-2026-12-15/README.md) adds M2 combined/branch packets and four correction heads. This changes reference material, not the storyboard recording state: NOT_RECORDED; no common RC/signoff/video supplied.
