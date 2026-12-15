@@ -1,3 +1,5 @@
+> Hiện tại15/12/2026: typed identity/envelope/startEnveloped đã có87d4bf18. [Mapping nguồn + inventory](handoffs/sp050-source-mapping-inventory-2026-12-15.md) HANDOFF_READY; **hai kỳ dữ liệu thật WAIT**, chưa có đủ metadata/coverage/rights. Phần source/base/test dưới đây là lịch sử, không nhận là binding/runtime mới.
+
 # SP050 frozen weekly source/report draft v0.1
 
 Issue52/F7.N2. Main45cb2f9; PR127 producer1bf441e unmerged/DTO0.2 unapproved. Scope single-channel report domain, fake source port and gateway adapter; no Room/UI/runtime registry/binding. Independent of SP048. Real AI/Meta0. NOT_DONE;050.4–6 history/UI/restart/live gates remain.
