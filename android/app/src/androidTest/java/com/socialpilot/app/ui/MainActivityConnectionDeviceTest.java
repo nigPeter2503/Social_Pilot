@@ -33,6 +33,8 @@ import android.view.View;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
@@ -71,7 +73,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.Supplier;
 import okhttp3.Protocol;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
@@ -146,13 +147,15 @@ public final class MainActivityConnectionDeviceTest {
             app.unregisterActivityLifecycleCallbacks(installModel);
             worker.shutdownNow();
             database.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
-            app.deleteSharedPreferences(prefix + "oauth_secure_v1");
-            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
     @Test public void openConfirmationCannotAcknowledgeAfterSessionChanges() throws Exception {
+        // The fixture installs its ViewModel via ActivityLifecycleCallbacks.onActivityPreCreated.
+        assumeTrue(Build.VERSION.SDK_INT >= 29);
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         String prefix = "sp024_ack_" + UUID.randomUUID() + "_";
@@ -210,9 +213,9 @@ public final class MainActivityConnectionDeviceTest {
             app.unregisterActivityLifecycleCallbacks(installModel);
             worker.shutdownNow();
             database.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
-            app.deleteSharedPreferences(prefix + "oauth_secure_v1");
-            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "oauth_secure_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -311,8 +314,8 @@ public final class MainActivityConnectionDeviceTest {
             app.unregisterActivityLifecycleCallbacks(callbacks);
             worker.shutdownNow();
             db.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
-            app.deleteSharedPreferences(prefix + "instagram_feed_spike");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
+            app.getSharedPreferences(prefix + "instagram_feed_spike", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -343,7 +346,7 @@ public final class MainActivityConnectionDeviceTest {
                     .code(403).message("Fixture")
                     .body(ResponseBody.create("{\"error\":{\"code\":200}}", null)).build();
         });
-        Supplier<MainViewModel> createModel = () -> new MainViewModel(app,
+        ModelFactory createModel = () -> new MainViewModel(app,
                 new DraftRepository(database.drafts(), worker),
                 new BriefRepository(database.briefs(), worker),
                 new FacebookOAuthCoordinator(store, worker, "https://127.0.0.1/"),
@@ -354,11 +357,11 @@ public final class MainActivityConnectionDeviceTest {
             channels.save(connection("permission", null));
             channels.importLegacy(new OAuthExchangeResponse("expired-page", "FACEBOOK", "1234567890", "PAGE",
                     "Test Page", "expired-fake", null, "bearer", "2020-01-01T00:00:00Z"));
-            setTestLocale(app, locales, "vi");
+            setTestLocale(app, "vi");
             assertPermissionAfterApproval(worker, "Đã duyệt nội dung hiện tại. Chỉnh sửa sẽ hủy duyệt.",
                     "Thiếu quyền cho thao tác Instagram này. Kiểm tra quyền đã cấp cho ứng dụng.",
                     "Cần kết nối lại Facebook Page Test Page.");
-            setTestLocale(app, locales, "en");
+            setTestLocale(app, "en");
             assertPermissionAfterApproval(worker, "Current content approved. Editing it clears the approval.",
                     "Permission is required for this Instagram action. Review the access granted to the app.",
                     "Reconnect Facebook Page Test Page.");
@@ -368,7 +371,7 @@ public final class MainActivityConnectionDeviceTest {
             locales.setApplicationLocales(original);
             worker.shutdownNow();
             database.close();
-            app.deleteSharedPreferences(prefix + "secrets_social_v1");
+            app.getSharedPreferences(prefix + "secrets_social_v1", Context.MODE_PRIVATE).edit().clear().commit();
         }
     }
 
@@ -394,9 +397,9 @@ public final class MainActivityConnectionDeviceTest {
         }
     }
 
-    private static void setTestLocale(Application app, LocaleManager locales, String language)
+    private static void setTestLocale(Application app, String language)
             throws InterruptedException {
-        locales.setApplicationLocales(LocaleList.forLanguageTags(language));
+        app.getSystemService(LocaleManager.class).setApplicationLocales(LocaleList.forLanguageTags(language));
         for (int i = 0; i < 60; i++) {
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             if (language.equals(app.getResources().getConfiguration().getLocales().get(0).getLanguage())) return;
@@ -405,14 +408,18 @@ public final class MainActivityConnectionDeviceTest {
         assertEquals(language, app.getResources().getConfiguration().getLocales().get(0).getLanguage());
     }
 
-    private static Application.ActivityLifecycleCallbacks installMainViewModel(Supplier<MainViewModel> createModel) {
+    private interface ModelFactory {
+        MainViewModel create();
+    }
+
+    private static Application.ActivityLifecycleCallbacks installMainViewModel(ModelFactory createModel) {
         return new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityPreCreated(@NonNull Activity activity, Bundle state) {
                 if (!(activity instanceof MainActivity)) return;
                 MainActivity mainActivity = (MainActivity) activity;
                 new ViewModelProvider(mainActivity.getViewModelStore(), new ViewModelProvider.Factory() {
                     @NonNull @Override public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
-                        return modelClass.cast(createModel.get());
+                        return modelClass.cast(createModel.create());
                     }
                 }).get(MainViewModel.class);
             }
@@ -436,14 +443,14 @@ public final class MainActivityConnectionDeviceTest {
         LocaleManager locales = app.getSystemService(LocaleManager.class);
         LocaleList original = locales.getApplicationLocales();
         try {
-            setTestLocale(app, locales, "vi");
+            setLocaleFromActivity("vi");
             assertInstagramState("Chưa kết nối Instagram.", false);
             Snapshot expired = container.channels.importLegacy(connection("expired", "2020-01-01T00:00:00Z"));
             assertInstagramState("Cần kết nối lại Instagram fixture.", true);
 
             Snapshot revoked = container.channels.save(connection("revoked", null));
             assertTrue(container.channels.requireReconnect(revoked.scope));
-            setTestLocale(app, locales, "en");
+            setLocaleFromActivity("en");
             assertInstagramState("Reconnect Instagram account fixture.", true);
         } finally {
             Snapshot selected = container.channels.selected(Platform.INSTAGRAM);
@@ -454,6 +461,21 @@ public final class MainActivityConnectionDeviceTest {
                 container.channels.restore();
             }
             locales.setApplicationLocales(original);
+        }
+    }
+
+    private static void setLocaleFromActivity(String language) throws InterruptedException {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> AppCompatDelegate.setApplicationLocales(
+                    LocaleListCompat.forLanguageTags(language)));
+            AtomicReference<String> observed = new AtomicReference<>();
+            for (int attempt = 0; attempt < 60; attempt++) {
+                scenario.onActivity(activity -> observed.set(
+                        activity.getResources().getConfiguration().getLocales().get(0).getLanguage()));
+                if (language.equals(observed.get())) return;
+                Thread.sleep(50);
+            }
+            assertEquals(language, observed.get());
         }
     }
 
