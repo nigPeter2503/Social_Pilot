@@ -1,0 +1,27 @@
+package com.socialpilot.app.core;
+import static org.junit.Assert.*;
+import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.repository.comment.InboxRepository;
+import com.socialpilot.app.domain.contract.Cancelable;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+import org.junit.Test;
+public class InboxColdObserverProbeTest {
+ @Test public void observeColdDatabaseMustNotOpenRoomOnMain() { check(false); }
+ @Test public void observeAlreadyOpenedDatabaseMustBeSafeOnMain() { check(true); }
+ private void check(boolean warm) {
+  var instrumentation=InstrumentationRegistry.getInstrumentation();
+  var context=instrumentation.getTargetContext();String name="sp042-cold-probe-"+UUID.randomUUID()+".db";
+  var db=AppDatabase.open(context,name);
+  if(warm) db.getOpenHelper().getWritableDatabase();
+  var error=new AtomicReference<Throwable>();var handle=new AtomicReference<Cancelable>();
+  try {
+   instrumentation.runOnMainSync(()->{
+    try{handle.set(new InboxRepository(db,()->{throw new AssertionError("No provider");}).observe(changed->{}));}
+    catch(Throwable failure){error.set(failure);}
+   });
+   assertNull("observe on unopened Room must be safe from UI: "+error.get(),error.get());
+  } finally {if(handle.get()!=null)handle.get().cancel();db.close();context.deleteDatabase(name);}
+ }
+}

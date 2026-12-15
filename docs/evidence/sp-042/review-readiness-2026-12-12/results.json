@@ -1,0 +1,69 @@
+{
+  "ticket": "SP-042",
+  "testedCommit": "4e1ff9dc7a6d339975862e5c6203adba7d0b1e75",
+  "codeReviewReady": true,
+  "scope": "IMPLEMENTED_INBOX_AND_LOCKED_QA_GATE",
+  "fullTicketAcceptanceReady": false,
+  "sharedOptIn020Ready": false,
+  "jvm": {
+    "tests": 805,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 57
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "nodeTests": null,
+  "devices": {
+    "23": {
+      "avd": "SPReadiness23",
+      "package": "com.socialpilot.app.sp042qa",
+      "counts": [
+        18,
+        2,
+        2,
+        1
+      ],
+      "total": 23
+    },
+    "36": {
+      "avd": "SPReadiness36",
+      "package": "com.socialpilot.app.sp042qa",
+      "counts": [
+        18,
+        2,
+        2,
+        1
+      ],
+      "total": 23
+    }
+  },
+  "apk": {
+    "appSha256": "83ce5cf15c5abe07ff123f607535971073747fafb134e0df13f6ab94a2f86dda",
+    "testSha256": "c4fcdf4928af9f7cec3dcbe1e944320ee114ee3bda364a2969c308e5512f3813",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "workerTestSha256": "0bb4ce1f791ac96d6e3b234ad1b29aab6a33d3263f78f4dd0cbb197946036101"
+  },
+  "installedApksMatchBothApis": true,
+  "unitTask": "> Task :app:testDebugUnitTest",
+  "newMetaGET": 0,
+  "newMetaWrite": 0,
+  "liveAllowed": false,
+  "limitations": [
+    "Synthetic fixture/filtered real-input replay, not new live collection",
+    "No default route, closed proxy; no whole-app packet-capture claim",
+    "Human approvals and live acceptance remain separate from code-review readiness"
+  ],
+  "outstanding": [
+    "Minh: same-scope READ_COMMENTS/expiry/bootstrap evidence",
+    "Nghi: bootstrap/phase receipts after input",
+    "User: separate exact B0/P1/P2/P3 GET approval only after preflight"
+  ],
+  "extraProbe": {
+    "status": "PASS_2_API36",
+    "scope": "Reviewer-only cold/open Room observation probe; excluded from final test APK"
+  }
+}
