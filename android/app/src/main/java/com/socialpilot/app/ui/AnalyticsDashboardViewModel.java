@@ -13,6 +13,7 @@ import com.socialpilot.app.domain.contract.Cancelable;
 import com.socialpilot.app.domain.contract.analytics.*;
 import com.socialpilot.app.domain.contract.social.Platform;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicLong;
 
 /** Cached production consumer. Opening, rotating and reloading never invoke refresh/transport. */
 public final class AnalyticsDashboardViewModel extends AndroidViewModel {
@@ -28,19 +29,34 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     private DashboardQuery.Grouping grouping = DashboardQuery.Grouping.TOPIC;
     private volatile boolean cleared;
     private long choicesGeneration;
+    private final AtomicLong scopeEpoch = new AtomicLong();
+    private final androidx.room.InvalidationTracker.Observer channelChanges;
 
     public AnalyticsDashboardViewModel(Application application) {
         super(application);
         app = ((SocialPilotApplication) application).container();
-        loadChoices();
+        channelChanges = new androidx.room.InvalidationTracker.Observer("channels") {
+            @Override public void onInvalidated(Set<String> tables) {
+                long epoch = scopeEpoch.incrementAndGet();
+                main.post(() -> { if (!cleared && epoch == scopeEpoch.get()) reloadChoices(); });
+            }
+        };
+        app.database.getInvalidationTracker().addObserver(channelChanges);
+        loadChoices(null);
     }
     public LiveData<List<Selection>> choices() { return choices; }
     public LiveData<DashboardData> data() { return data; }
     public LiveData<Boolean> failed() { return failed; }
     public int selection() { return selection; }
-    public void reloadChoices() { stop(); data.setValue(null); loadChoices(); }
-    private void loadChoices() {
+    public void reloadChoices() {
+        var values = choices.getValue();
+        Selection previous = values != null && selection >= 0 && selection < values.size() ? values.get(selection) : null;
+        stop(); data.setValue(null); choices.setValue(Collections.emptyList()); failed.setValue(false);
+        loadChoices(previous);
+    }
+    private void loadChoices(Selection preferred) {
         long catalogTicket = ++choicesGeneration;
+        long epoch = scopeEpoch.get();
         app.io.execute(() -> {
             try {
                 if (app.analytics.repository() == null || app.analytics.registryProvider() == null)
@@ -77,8 +93,17 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
                         // A revoked/expired channel cannot publish cached values into another scope.
                     }
                 }
-                main.post(() -> { if (!cleared && catalogTicket == choicesGeneration) choices.setValue(Collections.unmodifiableList(result)); });
-            } catch (RuntimeException unavailable) { main.post(() -> { if (!cleared && catalogTicket == choicesGeneration) failed.setValue(true); }); }
+                main.post(() -> {
+                    if (cleared || catalogTicket != choicesGeneration || epoch != scopeEpoch.get()) return;
+                    selection = 0;
+                    if (preferred != null) for (int i = 0; i < result.size(); i++) {
+                        var candidate = result.get(i).query();
+                        if (candidate.scopes().equals(preferred.query().scopes())
+                                && candidate.metricDefinitionId().equals(preferred.query().metricDefinitionId())) { selection = i; break; }
+                    }
+                    choices.setValue(Collections.unmodifiableList(result));
+                });
+            } catch (RuntimeException unavailable) { main.post(() -> { if (!cleared && catalogTicket == choicesGeneration && epoch == scopeEpoch.get()) failed.setValue(true); }); }
         });
     }
     public void select(int position) {
@@ -86,13 +111,16 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
         List<Selection> current = choices.getValue();
         if (current == null || position < 0 || position >= current.size()) return;
         long ticket = generation;
+        long epoch = scopeEpoch.get();
         try {
             DashboardQuery base = current.get(position).query();
             DashboardQuery query = new DashboardQuery(base.scopes(), base.metricDefinitionId(), base.requestedStart(),
                     base.requestedEnd(), base.zoneId(), base.cohort(), grouping, base.topLimit());
-            observer = app.analytics.repository().observeCachedDashboard(query, value ->
-                    main.post(() -> { if (ticket == generation) data.setValue(value); }));
+            observer = app.analytics.repository().observeCachedDashboard(query, value -> publish(ticket, epoch, value));
         } catch (RuntimeException error) { failed.setValue(true); }
+    }
+    private void publish(long ticket, long epoch, DashboardData value) {
+        main.post(() -> { if (!cleared && ticket == generation && epoch == scopeEpoch.get()) data.setValue(value); });
     }
     public int grouping() { return grouping.ordinal(); }
     public void group(int position) {
@@ -113,5 +141,9 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
         return null;
     }
     public void stop() { generation++; if (observer != null) observer.cancel(); observer = null; }
-    @Override protected void onCleared() { cleared = true; stop(); main.removeCallbacksAndMessages(null); }
+    @Override protected void onCleared() {
+        cleared = true; scopeEpoch.incrementAndGet();
+        app.database.getInvalidationTracker().removeObserver(channelChanges);
+        stop(); main.removeCallbacksAndMessages(null);
+    }
 }
