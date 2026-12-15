@@ -72,7 +72,10 @@ public class InboxRequestGateTest {
     }
     @Test public void actualHttpRedirect429AndSecondAttemptNeverEscapeBudget() throws Exception {
         for(int status:new int[]{302,429,503})try(var server=new MockWebServer()) {
-            server.start(InetAddress.getByName("127.0.0.1"),0);String local=server.url("/phase").toString().replace("localhost","127.0.0.1");
+            server.start(InetAddress.getByName("127.0.0.1"),0);
+            HttpUrl phase = server.url("/phase").newBuilder().host("127.0.0.1").build();
+            assertEquals("127.0.0.1", phase.host());
+            String local = phase.toString();
             var p=proof(1,900L,true,"local");var gate=InboxRequestGate.simulation(local,1,p,()->p);
             server.enqueue(new MockResponse().setResponseCode(status).setHeader("Retry-After","0")
                     .setHeader("Location",server.url("/never-follow")).setBody("MO_PHONG"));
@@ -88,7 +91,10 @@ public class InboxRequestGateTest {
     }
     @Test public void transportFailureConsumesPermitAndCannotRetry() throws Exception {
         try(var server=new MockWebServer()) {
-            server.start(InetAddress.getByName("127.0.0.1"),0);String local=server.url("/phase").toString().replace("localhost","127.0.0.1");
+            server.start(InetAddress.getByName("127.0.0.1"),0);
+            HttpUrl phase = server.url("/phase").newBuilder().host("127.0.0.1").build();
+            assertEquals("127.0.0.1", phase.host());
+            String local = phase.toString();
             var p=proof(1,900L,true,"local");var gate=InboxRequestGate.simulation(local,1,p,()->p);
             server.enqueue(new MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START));
             var client=gate.client(new Proxy(Proxy.Type.HTTP,new InetSocketAddress("127.0.0.1",server.getPort())));
