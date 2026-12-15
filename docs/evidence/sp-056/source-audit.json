@@ -62,5 +62,139 @@
     "MetaGET": 0,
     "MetaWrite": 0,
     "realAI": 0
+  },
+  "nextContentExecution": {
+    "at": "2026-12-15T09:04:28.176Z",
+    "main": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+    "prs": [
+      {
+        "number": 127,
+        "head": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127"
+      },
+      {
+        "number": 149,
+        "head": "f054f34e3c900512cc2253fb2c944bbec1d8fa4a",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149"
+      },
+      {
+        "number": 150,
+        "head": "e96ae29ed4eda7e12511a2acb048f0f08cfd99dc",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150"
+      },
+      {
+        "number": 151,
+        "head": "3fb9111917c9dc0209b4783c1cb5e91df28ed100",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/151"
+      },
+      {
+        "number": 152,
+        "head": "87d4bf182ca1243bec5e66ae000eb2482028c222",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152"
+      },
+      {
+        "number": 153,
+        "head": "1affb512cb68ed397339b34a363864ea9a268170",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/153"
+      }
+    ],
+    "checks": [
+      {
+        "sp": "sp048",
+        "counts": {
+          "failures": 0,
+          "skipped": 0,
+          "errors": 0,
+          "tests": 836
+        },
+        "lintErrors": 0,
+        "lintWarnings": 73,
+        "fullCommand": "--offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+        "suites": [
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.goal.GoalCalculatorTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 13
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.goal.GoalReadEnvelopeTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 3
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.goal.GoalRevisionEditorTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 13
+          }
+        ],
+        "apkSha256": "ABE258DA1953F260F356CFDC24F92C2D21BCF9DD4F8EC3F92323FF7DBF43F1EC",
+        "deviceRun": false,
+        "metaCalls": 0,
+        "realAi": 0,
+        "log": "sp048-final-checks.log"
+      },
+      {
+        "sp": "sp050",
+        "counts": {
+          "failures": 0,
+          "skipped": 0,
+          "errors": 0,
+          "tests": 833
+        },
+        "lintErrors": 0,
+        "lintWarnings": 73,
+        "fullCommand": "--offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+        "suites": [
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.data.report.WeeklyReportServiceTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 12
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.report.WeeklyLeafIdentityTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 3
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.report.WeeklyReportTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 11
+          }
+        ],
+        "apkSha256": "EFB56BA037B2C2058C33ABCF815D4998096E9CF92A713F7EDCE4547FF0083050",
+        "deviceRun": false,
+        "metaCalls": 0,
+        "realAi": 0,
+        "log": "sp050-final-checks.log"
+      }
+    ],
+    "accepted": 0,
+    "rc": null,
+    "locked": false,
+    "historyPreserved": true
   }
 }

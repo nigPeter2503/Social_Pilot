@@ -26,3 +26,7 @@ For the four fixes, local branch/full/integration outcomes remain separate. #150
 Run `node docs/verify-sp-056.cjs` and `git diff --check`. The validator checks matrix/dataset totals, local references, immutable URL metadata and the captured snapshot hash/manifest consistency. It does not refetch every historical remote artifact or certify a common-RC acceptance. No Android/backend/device test is rerun for this docs-only aggregation.
 
 Keep19 PARTIAL,5 BLOCKED,20 UNDETERMINED and0 accepted until owners provide acceptance evidence on a shared RC. Minh supplies RC/SP052 and source/right decisions; Đạt and Thiện reconcile owner packets, report/packaging and consumer requirements. A final video must be recorded/replayed and opened with the receiver. APK/signer, execution source/date, owners and video must agree. Storyboard remains NOT_RECORDED, unknown contribution hours stay unknown and two Optional requirements stay separate.
+
+## Current supplement
+
+[Next content execution](next-content.md) records the later SP048/SP050 heads and full checks. The locale wait and CI above are historical; main already contains PR154. Matrix remains unlocked, no RC and zero accepted.

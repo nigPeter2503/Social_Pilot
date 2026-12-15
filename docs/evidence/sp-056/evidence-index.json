@@ -549,6 +549,62 @@
       },
       "executionSummary": "Nghị reports47 focused/803 JVM on1f19ee68; merge CI remains blocked by inbox locale",
       "limitations": "Artifact identity verified during capture. Source code/document hash does not certify test success, production integration or common-RC acceptance."
+    },
+    {
+      "id": "E038",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalReadEnvelope.java",
+      "sourceSha": "e96ae29ed4eda7e12511a2acb048f0f08cfd99dc",
+      "sourcePr": 150,
+      "contentSha256": "5345d2d94d8c1106f6c318db917792289e1b1d97d9410a2b0a0680fce7da52ff",
+      "gitBlob": "66f6649c49e695a7ee9ea65c673563f77e5c64ad",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/e96ae29ed4eda7e12511a2acb048f0f08cfd99dc/android/app/src/main/java/com/socialpilot/app/domain/goal/GoalReadEnvelope.java",
+      "kind": "MODULE_LOCAL_SOURCE",
+      "executor": "Nghị / Codex; fake gateway only",
+      "actualExecutionSource": "Source code; not a test result",
+      "observedAt": "2026-12-15T09:04:28.176Z",
+      "rc": null
+    },
+    {
+      "id": "E039",
+      "file": "docs/evidence/sp-048/read-envelope-execution-2026-12-15.json",
+      "sourceSha": "e96ae29ed4eda7e12511a2acb048f0f08cfd99dc",
+      "sourcePr": 150,
+      "contentSha256": "8ac4f453ae8ef8dc3e2a99a681d3ecc2bca519dbffd8c0d37027a3e2316bb660",
+      "gitBlob": "d914738242aec28eb08d98edda114d2484b193b4",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/e96ae29ed4eda7e12511a2acb048f0f08cfd99dc/docs/evidence/sp-048/read-envelope-execution-2026-12-15.json",
+      "kind": "MODULE_LOCAL_FULL_JVM_RECEIPT",
+      "executor": "Nghị / Codex; fake gateway only",
+      "actualExecutionSource": "Exact content manifest in receipt; final publication commit contains the unchanged tested source",
+      "observedAt": "2026-12-15T09:04:28.176Z",
+      "rc": null
+    },
+    {
+      "id": "E040",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "sourceSha": "87d4bf182ca1243bec5e66ae000eb2482028c222",
+      "sourcePr": 152,
+      "contentSha256": "e6080738b1a4596342819df7f6816c14c216a1384bf649d4175c2864948fabd3",
+      "gitBlob": "5914901d092dbebc01c6d3d3808607976504486c",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/87d4bf182ca1243bec5e66ae000eb2482028c222/android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "kind": "MODULE_LOCAL_SOURCE",
+      "executor": "Nghị / Codex; fake gateway only",
+      "actualExecutionSource": "Source code; not a test result",
+      "observedAt": "2026-12-15T09:04:28.176Z",
+      "rc": null
+    },
+    {
+      "id": "E041",
+      "file": "docs/evidence/sp-050/read-envelope-execution-2026-12-15.json",
+      "sourceSha": "87d4bf182ca1243bec5e66ae000eb2482028c222",
+      "sourcePr": 152,
+      "contentSha256": "5b2f695400c111a3eae5c3a0e7a59fd978be012cfcfa8ed4999e001c98441eb2",
+      "gitBlob": "4ffb17eb2f84767fc4c866ce22b1d31ce30f91e5",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/87d4bf182ca1243bec5e66ae000eb2482028c222/docs/evidence/sp-050/read-envelope-execution-2026-12-15.json",
+      "kind": "MODULE_LOCAL_FULL_JVM_RECEIPT",
+      "executor": "Nghị / Codex; fake gateway only",
+      "actualExecutionSource": "Exact content manifest in receipt; final publication commit contains the unchanged tested source",
+      "observedAt": "2026-12-15T09:04:28.176Z",
+      "rc": null
     }
   ],
   "latestUpdate": {
