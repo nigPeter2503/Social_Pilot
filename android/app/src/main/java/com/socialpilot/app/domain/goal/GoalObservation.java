@@ -18,5 +18,10 @@ public final class GoalObservation {
                 || !selected.sameRevision(current) || result == null || !selected.sameRevision(result.goal)) return false;
         value = result; return true;
     }
+    /** Maps only the currently delivered generation; cancel/select immediately remove its read value. */
+    public synchronized GoalReadEnvelope.Result envelope(GoalReadEnvelope.Metadata metadata,
+            Map<String, GoalReadEnvelope.Source> sources) {
+        return GoalReadEnvelope.map(value, metadata, sources);
+    }
     public synchronized GoalCalculator.Progress value() { return value; }
 }

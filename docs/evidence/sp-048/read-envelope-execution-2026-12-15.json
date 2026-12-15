@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-15",
+  "zone": "Asia/Saigon",
+  "main": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+  "baseHead": "1084e87eb67d88f7d2673708d8d68f28c6266b25",
+  "sourceKind": "Working tree content manifest; publication commit recorded by external execution receipt",
+  "sp": "sp048",
+  "counts": {
+    "failures": 0,
+    "skipped": 0,
+    "errors": 0,
+    "tests": 836
+  },
+  "lintErrors": 0,
+  "lintWarnings": 73,
+  "fullCommand": "--offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "suites": [
+    {
+      "failures": 0,
+      "name": "com.socialpilot.app.domain.goal.GoalCalculatorTest",
+      "skipped": 0,
+      "errors": 0,
+      "tests": 13
+    },
+    {
+      "failures": 0,
+      "name": "com.socialpilot.app.domain.goal.GoalReadEnvelopeTest",
+      "skipped": 0,
+      "errors": 0,
+      "tests": 3
+    },
+    {
+      "failures": 0,
+      "name": "com.socialpilot.app.domain.goal.GoalRevisionEditorTest",
+      "skipped": 0,
+      "errors": 0,
+      "tests": 13
+    }
+  ],
+  "apkSha256": "ABE258DA1953F260F356CFDC24F92C2D21BCF9DD4F8EC3F92323FF7DBF43F1EC",
+  "deviceRun": false,
+  "metaCalls": 0,
+  "realAi": 0,
+  "log": "sp048-final-checks.log",
+  "sourceManifest": [
+    {
+      "sp": "sp048",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalCalculator.java",
+      "sha256": "4faa9e67cc3930c4470be8a6a7a6190fab91a3aaf683d3c6eec1f630a301ce4f"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalDefinition.java",
+      "sha256": "b372f55fe299c59306b0874e9fb471df7876ded0f370cd2d1b6ab95588130c5b"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalObservation.java",
+      "sha256": "5b53deea23c4ebea6e24c9651ef851a0105c7cb136575c56dd30c4011e80a9d7"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalReadEnvelope.java",
+      "sha256": "5345d2d94d8c1106f6c318db917792289e1b1d97d9410a2b0a0680fce7da52ff"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalRevisionEditor.java",
+      "sha256": "477c88d11445b1582286238a0b93e892e0e54acda7fc93445a0dcd9927ab758d"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalSample.java",
+      "sha256": "a5ca0af03add776d1f1edcb299ddb690ec6cfff14ad6cdc18b998a4a01395dd1"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/goal/GoalCalculatorTest.java",
+      "sha256": "62a537c62cecdb61cca61cd3d5d41be2d064e4dcda1fc95bd9463cacae987394"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/goal/GoalReadEnvelopeTest.java",
+      "sha256": "9a2677d17c2a1484b28064916091ab09bdc81cded65ab031daac5f538854bb3e"
+    },
+    {
+      "sp": "sp048",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/goal/GoalRevisionEditorTest.java",
+      "sha256": "0eb8d23a0632d43ddd19b76006d736d0b67b1cc52f71233e70b37bbf3837c3b9"
+    }
+  ],
+  "priorFailure": null,
+  "roomRestart": "NOT_RUN",
+  "ui": "NOT_RUN",
+  "sharedSchemaChanged": false
+}
