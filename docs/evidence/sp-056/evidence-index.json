@@ -605,6 +605,19 @@
       "actualExecutionSource": "Exact content manifest in receipt; final publication commit contains the unchanged tested source",
       "observedAt": "2026-12-15T09:04:28.176Z",
       "rc": null
+    },
+    {
+      "id": "E042",
+      "file": "docs/evidence/sp-056/updates-2026-12-15/qa-sp052.json",
+      "sourceSha": "2dc8d4258c03403ec157900fec062a29e37974b1",
+      "contentSha256": "712a6b3c2d20de555efa6f70c8d67a0e03a0bcb9dad810fed9277c29e5b51f87",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2dc8d4258c03403ec157900fec062a29e37974b1/docs/evidence/sp-056/updates-2026-12-15/qa-sp052.json",
+      "kind": "OWNER_REPORTED_QA_CAPTURE",
+      "executor": "Minh / nigPeter2503; Nghị verifies GitHub metadata only",
+      "actualExecutionSource": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+      "observedAt": "2026-12-15T12:10:46.235Z",
+      "rc": null,
+      "commentUrl": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7733210186"
     }
   ],
   "latestUpdate": {
@@ -627,5 +640,12 @@
       152
     ],
     "preserveHistoricalEntries": true
+  },
+  "qaCapture": {
+    "evidence": "E042",
+    "file": "docs/evidence/sp-056/updates-2026-12-15/qa-sp052.json",
+    "sourceSha": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+    "cases": "E01–E10",
+    "acceptance": false
   }
 }

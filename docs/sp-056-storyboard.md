@@ -1,6 +1,6 @@
 # SP056 proposed storyboard and handoff
 
-NOT_RECORDED. Common RC Android/backend/APK/signer, device, execution date and owner signoff: NOT_SUPPLIED. No existing video is claimed as final RC evidence. No video editing or fabricated user actions.
+NOT_RECORDED. Bộ QA main5937fa6 đã có: [SP052](evidence/sp-056/updates-2026-12-15/qa-sp052.md); không phải RC/video nghiệm thu. Common RC Android/backend/APK/signer, device, execution date and owner signoff: NOT_SUPPLIED. No existing video is claimed as final RC evidence. No video editing or fabricated user actions.
 
 | Planned time | Requirements | Recording/retest needed |
 |---|---|---|

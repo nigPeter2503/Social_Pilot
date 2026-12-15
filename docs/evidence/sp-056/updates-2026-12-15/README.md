@@ -30,3 +30,5 @@ Keep19 PARTIAL,5 BLOCKED,20 UNDETERMINED and0 accepted until owners provide acce
 ## Current supplement
 
 [Next content execution](next-content.md) records the later SP048/SP050 heads and full checks. The locale wait and CI above are historical; main already contains PR154. Matrix remains unlocked, no RC and zero accepted.
+
+[QA SP052 current supplement](qa-sp052.md): đã có bộ QA main5937fa6 và E01–E10; không thay đổi lịch sử ở trên hoặc khóa RC.

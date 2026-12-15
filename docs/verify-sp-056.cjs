@@ -44,4 +44,25 @@ for(const run of d.briefs.additionalRuns||[]){
 for(const item of d.comments.additionalValidation||[])assert(item.changesGoldOrPredictions===false&&item.evidence.every(id=>ids.has(id)),'parser validation is not new model evaluation');
 for(const file of ['docs/evidence/sp-056/updates-2026-12-15/README.md'])for(const match of read(file).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,file)),target.split('#')[0])),'missing update link '+target);}
 
+// QA owner capture is documentary evidence, separate from acceptance and branch results.
+const evidenceIndex=JSON.parse(read('docs/evidence/sp-056/evidence-index.json'));
+const qaRef=evidenceIndex.qaCapture;
+const qaEntry=index.find(e=>e.id===qaRef.evidence);
+const qaText=read(qaRef.file).replace(/\r\n/g,'\n');
+const qa=JSON.parse(qaText);
+assert(qaEntry&&qaEntry.file===qaRef.file&&qaEntry.kind==='OWNER_REPORTED_QA_CAPTURE','QA evidence entry');
+assert(crypto.createHash('sha256').update(qaText).digest('hex')===qaEntry.contentSha256,'QA capture hash');
+assert(qa.sourceSha===qaRef.sourceSha&&qa.ci.headSha===qa.sourceSha&&qaEntry.actualExecutionSource===qa.sourceSha,'QA source mismatch');
+assert(qa.comment.url.endsWith('#issuecomment-'+qa.comment.id)&&qa.comment.author&&qa.comment.createdAt&&qa.comment.updatedAt,'QA owner provenance');
+assert(qa.ci.kind==='GITHUB_API_VERIFIED'&&qa.ci.status==='completed'&&qa.ci.conclusion==='success'&&qa.ci.jobs.length===2&&qa.ci.jobs.every(j=>j.conclusion==='success'),'QA CI source/result');
+assert(qa.rc===null&&qa.locked===false&&qa.acceptance===false&&qaRef.acceptance===false,'QA is not RC acceptance');
+assert(qa.artifacts.some(a=>a.id===16858210554&&a.name==='socialpilot-debug-apk'),'QA artifact identity');
+for(const hash of [qa.ownerReported.apkSha256,qa.ownerReported.debugCertificateSha256])assert(/^[a-f0-9]{64}$/.test(hash),'QA owner hash format');
+assert(qa.ownerReported.apkHashTarget.includes('NOT the artifact ZIP'),'APK/ZIP distinction');
+assert(qa.independentActions.apiRunAndArtifactMetadataVerified===true&&['apkDownloaded','apkInstalled','apkHashVerified','signerVerified','deviceTestsRun'].every(k=>qa.independentActions[k]===false),'QA independent/owner boundary');
+assert(qa.ownerReported.devices.length===2&&qa.ownerReported.devices.every(d=>[23,36].includes(d.api)&&d.fixtureCasesPassed===75&&d.checkpoint.includes('excluded')),'QA device/count boundary');
+assert(qa.cases.length===10&&new Set(qa.cases.map(c=>c.id)).size===10&&qa.cases.every((c,i)=>c.id==='E'+String(i+1).padStart(2,'0')&&c.kind==='OWNER_REPORTED_QA_FIXTURE'&&c.associationOnly===true&&c.acceptance===false&&c.observed&&c.notRunAndDependencies),'QA E01-E10');
+assert(m.qaMappings.length===qa.cases.length&&m.qaMappings.every(q=>q.evidence===qaEntry.id&&q.associationOnly===true&&q.acceptance===false&&qa.cases.some(c=>c.id===q.case&&JSON.stringify(c.relatedRequirements)===JSON.stringify(q.requirements))&&q.requirements.every(id=>required.includes(id))),'QA requirement association');
+for(const file of ['docs/evidence/sp-056/updates-2026-12-15/qa-sp052.md'])for(const match of read(file).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,file)),target.split('#')[0])),'missing QA link '+target);}
+
 const result={commitments:44,B:33,N:11,optional:2,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),locked:false};assert(result.total===44,'status sum');console.log(JSON.stringify(result,null,2));

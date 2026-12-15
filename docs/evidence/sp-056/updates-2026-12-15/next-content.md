@@ -16,4 +16,4 @@ SP046: production0.1 remains separate review; observed0.2 semantics ACK is suffi
 
 SP050 renderer WAIT concrete approved VI/EN code-to-template mapping from Thiện; consumer identity ACK is already sufficient. Producer127/rights, persistence/retention and paid-model inputs remain separate gates.
 
-SP056 WAIT Minh shared RC/source/SP052/APK/hash/signer, owners' receipts, SP057 sync, recorded/replayed video and eight-product manifest. Module JVM receipts do not establish acceptance. No device/live/provider calls, schema edits or runtime history; Meta GET/write=0, real AI=0.
+SP056 current: đã có bộ QA SP052/source/APK/hash/signer owner-reported tại main5937fa6; xem [QA supplement](qa-sp052.md). WAIT RC/HTTPS ngoài máy/callback/APK endpoint mới/kết quả liên thông/owners' receipts/SP057/video/eight-product manifest. Module JVM receipts do not establish acceptance. No device/live/provider calls, schema edits or runtime history; Meta GET/write=0, real AI=0.
