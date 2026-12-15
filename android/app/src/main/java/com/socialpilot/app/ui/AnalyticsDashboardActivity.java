@@ -164,6 +164,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
                 || !query.cohort().cohortPostIds().contains(top.post().postId())) return;
         picking = true;
         long ticket = sourceGeneration;
+        long scopeVersion = model.scopeVersion();
         status.setText(R.string.suggestions_effective_checking);
         var app = ((com.socialpilot.app.SocialPilotApplication) getApplication()).container();
         app.io.execute(() -> {
@@ -192,7 +193,8 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
             } catch (RuntimeException unavailable) { /* Keep the form intact; never substitute a fabricated URL. */ }
             String selectedTopic = topic, selectedUrl = url;
             runOnUiThread(() -> {
-                if (!active || ticket != sourceGeneration || isFinishing() || isDestroyed()) return;
+                if (!active || ticket != sourceGeneration || scopeVersion != model.scopeVersion()
+                        || isFinishing() || isDestroyed()) return;
                 picking = false;
                 DashboardData current = model.data().getValue();
                 if (selectedTopic == null || selectedTopic.trim().isEmpty() || selectedUrl == null
