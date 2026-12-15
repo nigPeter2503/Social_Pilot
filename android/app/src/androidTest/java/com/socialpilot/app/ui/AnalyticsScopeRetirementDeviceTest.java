@@ -80,7 +80,8 @@ public final class AnalyticsScopeRetirementDeviceTest {
             assertEquals(attemptsBefore,attempts(app));
         } finally {
             for(var row:List.of(a,b)) {
-                app.snapshots.deleteRetired("FACEBOOK",row.channelId,Long.MAX_VALUE);
+                row.status="DISCONNECTED";app.database.channels().save(row);
+                app.snapshots.deleteRetired("FACEBOOK",row.channelId,row.connectionRevision);
                 app.database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId=?",new Object[]{row.channelId});
             }
         }
