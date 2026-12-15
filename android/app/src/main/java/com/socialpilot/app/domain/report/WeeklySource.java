@@ -59,8 +59,13 @@ public final class WeeklySource {
         }
     }
     public static final class Exclusion {
-        public final String sampleId, reason;
-        Exclusion(String id,String reason){sampleId=id;this.reason=reason;}
+        public final String sampleId, metricId, collectionId, reason;
+        Exclusion(Sample sample, String reason) {
+            sampleId = sample.id;
+            metricId = sample.metric;
+            collectionId = sample.collectionId;
+            this.reason = reason;
+        }
     }
     public final Query query;
     public final Map<String,Row> rows;
@@ -79,24 +84,44 @@ public final class WeeklySource {
     public static WeeklySource freeze(Query q,List<Metric> metrics,List<Sample> samples){
         if(metrics.isEmpty())throw new IllegalArgumentException("empty metric selection");
         Map<String,Metric> definitions=new LinkedHashMap<>();for(Metric m:metrics)if(definitions.put(m.id,m)!=null)throw new IllegalArgumentException("duplicate metric");
-        Map<String,List<Sample>> groups=new HashMap<>();List<Exclusion> excluded=new ArrayList<>();Set<String> ids=new HashSet<>();Set<String> conflicted=new HashSet<>();List<Sample> included=new ArrayList<>();
+        Map<String,List<Sample>> groups = new HashMap<>();
+        List<Exclusion> excluded = new ArrayList<>();
+        List<Sample> included = new ArrayList<>();
+        Set<String> seen = new HashSet<>(), duplicates = new HashSet<>(), conflicted = new HashSet<>();
+        // Sample IDs are unique across this freeze, even for identical replays.
+        for (Sample sample : samples) {
+            if (!seen.add(sample.id)) duplicates.add(sample.id);
+        }
         for(Sample s:samples){Metric m=definitions.get(s.metric);String reason=null;
-            if(!q.scope.equals(s.scope)||s.revision!=q.revision)reason="SCOPE_REVISION";
+            if (duplicates.contains(s.id)) {
+                reason = "DUPLICATE_SOURCE";
+                conflicted.add(s.metric);
+            } else if(!q.scope.equals(s.scope)||s.revision!=q.revision)reason="SCOPE_REVISION";
             else if(m==null||!m.definition.equals(s.definition)||!m.version.equals(s.version)||!m.unit.equals(s.unit)||m.kind!=s.kind)reason="DEFINITION_UNIT";
             else if(s.eventAt<q.start||s.eventAt>=q.end)reason="OUTSIDE_WEEK";
             else if(s.actualStart<q.start||s.actualEnd>q.end||s.actualEnd<s.actualStart||m.kind==Kind.DELTA&&s.actualEnd==s.actualStart||s.collectedAt<s.eventAt)reason="INVALID_BOUNDS";
-            else if(!ids.add(s.id)){reason="DUPLICATE_SOURCE";conflicted.add(s.metric);}
-            if(reason!=null){excluded.add(new Exclusion(s.id,reason));continue;}
+            if(reason!=null){excluded.add(new Exclusion(s,reason));continue;}
             included.add(s);
             List<Sample> list=groups.get(s.metric);if(list==null){list=new ArrayList<>();groups.put(s.metric,list);}list.add(s);
         }
+        // Canonicalize audit lists too: the frozen key covers more than the rows.
+        Collections.sort(included, (a, b) -> a.id.compareTo(b.id));
+        Collections.sort(excluded, (a, b) -> {
+            int order = a.sampleId.compareTo(b.sampleId);
+            if (order == 0) order = a.metricId.compareTo(b.metricId);
+            return order != 0 ? order : a.collectionId.compareTo(b.collectionId);
+        });
         Map<String,Row> rows=new LinkedHashMap<>();
         for(Metric m:metrics){if(m.kind==Kind.RATE)continue;
+            if (conflicted.contains(m.id)) {
+                rows.put(m.id, missing(m, "CONFLICT"));
+                continue;
+            }
             List<Sample> group=groups.get(m.id);if(group==null||group.isEmpty()){rows.put(m.id,missing(m,"MISSING"));continue;}
             Collections.sort(group,(a,b)->{int order=Long.compare(a.eventAt,b.eventAt);return order==0?a.id.compareTo(b.id):order;});
             if(m.kind==Kind.LEVEL)group=Collections.singletonList(group.get(group.size()-1));
             List<String> sources=new ArrayList<>(),collections=new ArrayList<>();BigDecimal value=BigDecimal.ZERO;
-            long first=group.get(0).actualStart,last=first;String reason=conflicted.contains(m.id)?"CONFLICT":"NONE";
+            long first=group.get(0).actualStart,last=first;String reason="NONE";
             for(Sample s:group){sources.add(s.id);collections.add(s.collectionId);
                 if(s.value==null){reason="MISSING";value=null;}
                 else if(s.value.signum()<0){reason="COUNTER_RESET";value=null;}
@@ -106,12 +131,13 @@ public final class WeeklySource {
                 last=s.actualEnd;
             }
             if(m.kind==Kind.DELTA&&(first!=q.start||last!=q.end)&&reason.equals("NONE"))reason="PARTIAL";
-            if(reason.equals("CONFLICT"))value=null;
             rows.put(m.id,new Row(m,value,reason,first,last,sources,collections));
         }
         for(Metric m:metrics){if(m.kind!=Kind.RATE)continue;Row a=rows.get(m.numerator),b=rows.get(m.denominator);
             String reason="NONE";BigDecimal value=null;List<String> sources=new ArrayList<>(),collections=new ArrayList<>();
-            if(a==null||b==null||a.value==null||b.value==null)reason="MISSING_DENOMINATOR_OR_NUMERATOR";
+            if ((a != null && "CONFLICT".equals(a.reason)) || (b != null && "CONFLICT".equals(b.reason))) {
+                reason = "CONFLICT";
+            } else if(a==null||b==null||a.value==null||b.value==null)reason="MISSING_DENOMINATOR_OR_NUMERATOR";
             else if(b.value.signum()==0)reason="ZERO_DENOMINATOR";
             else if(a.actualStart!=b.actualStart||a.actualEnd!=b.actualEnd)reason="INCOMPATIBLE_WINDOW";
             else {value=a.value.multiply(new BigDecimal("100")).divide(b.value,MathContext.DECIMAL128);

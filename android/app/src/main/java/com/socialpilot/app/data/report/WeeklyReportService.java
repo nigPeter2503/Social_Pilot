@@ -10,24 +10,79 @@ public final class WeeklyReportService implements AutoCloseable {
     private final AiGateway gateway;private final Current current;
     private long generation;private boolean closed;private AiGateway.Submission active;
     public WeeklyReportService(AiGateway gateway,Current current){this.gateway=gateway;this.current=current;}
-    public synchronized void start(WeeklySource source,Listener listener){
-        if(closed)throw new IllegalStateException("closed");cancel();final long op=generation;
-        if(!deliver(op,source)){listener.finished(null,"STALE_CONTEXT");return;}
-        try{
-            AiGateway.Submission submission=gateway.submit(new AiGateway.Call(source.query.reportId,source.query.channelId,
-                source.query.revision,source.query.requestId,AiTaskType.ANALYTICS_REPORT,WeeklyReportValidator.prompt(source),512),new AiGateway.Callback(){
-                public void onEvent(AiEvent e){/* Partial stream is not a validated report. */}
-                public void onFinished(AiGateway.Finished f){synchronized(WeeklyReportService.this){
-                    if(!deliver(op,source))return;
-                    if(f.ledgerWriteFailed||f.budgetStopped||f.terminal.type!=AiEvent.Type.COMPLETED||f.terminal.partial){listener.finished(null,
-                        f.ledgerWriteFailed?"LEDGER_WRITE_FAILED":f.budgetStopped?"BUDGET_STOPPED":"PROVIDER_"+f.terminal.type);return;}
-                    try{WeeklyReportValidator.validate(f.text,source);}catch(IllegalArgumentException invalid){listener.finished(null,"INVALID_REPORT");return;}
-                    listener.finished(f.text,null);
-                }}
-            });
-            if(deliver(op,source)){active=submission;if(!submission.accepted())listener.finished(null,submission.rejection.name());}else submission.cancel();
-        }catch(RuntimeException admission){if(deliver(op,source))listener.finished(null,"ADMISSION_EXCEPTION");}
+    /** Per-call receipt. The gateway ID is absent if admission exposed no Submission. */
+    public record AttemptTrace(String reportId, String logicalRequestId, String gatewayRequestId) {}
+    public interface TraceListener {
+        void finished(AttemptTrace trace, String validatedJson, String error);
     }
+
+    public AttemptTrace start(WeeklySource source, Listener listener) {
+        return startTraced(source, (trace, json, error) -> listener.finished(json, error));
+    }
+
+    private static AttemptTrace trace(WeeklySource source, String gatewayId) {
+        return new AttemptTrace(source.query.reportId, source.query.requestId, gatewayId);
+    }
+
+    public synchronized AttemptTrace startTraced(WeeklySource source, TraceListener listener) {
+        if (closed) throw new IllegalStateException("closed");
+        cancel();
+        final long op = generation;
+        if (!deliver(op, source)) {
+            AttemptTrace rejected = trace(source, null);
+            listener.finished(rejected, null, "STALE_CONTEXT");
+            return rejected;
+        }
+        class Completion implements AiGateway.Callback {
+            boolean finished;
+            public void onEvent(AiEvent event) { /* Never publish partial text. */ }
+
+            public void onFinished(AiGateway.Finished result) {
+                synchronized (WeeklyReportService.this) {
+                    if (!deliver(op, source)) return;
+                    // Completion can run inline, before submit returns or a listener starts a new query.
+                    finished = true;
+                    active = null;
+                    AttemptTrace completed = trace(source, result.requestId);
+                    String error = failure(result, source);
+                    listener.finished(completed, error == null ? result.text : null, error);
+                }
+            }
+        }
+        Completion completion = new Completion();
+        AiGateway.Submission submission;
+        try {
+            submission = gateway.submit(new AiGateway.Call(source.query.reportId, source.query.channelId,
+                    source.query.revision, source.query.requestId, AiTaskType.ANALYTICS_REPORT,
+                    WeeklyReportValidator.prompt(source), 512), completion);
+        } catch (RuntimeException admission) {
+            if (completion.finished) throw admission;
+            AttemptTrace failed = trace(source, null);
+            if (deliver(op, source)) listener.finished(failed, null, "ADMISSION_EXCEPTION");
+            return failed;
+        }
+        AttemptTrace submitted = trace(source, submission.requestId);
+        if (completion.finished) return submitted;
+        if (!deliver(op, source)) submission.cancel();
+        else if (!submission.accepted()) listener.finished(submitted, null, submission.rejection.name());
+        else active = submission;
+        return submitted;
+    }
+
+    private static String failure(AiGateway.Finished result, WeeklySource source) {
+        if (result.ledgerWriteFailed) return "LEDGER_WRITE_FAILED";
+        if (result.budgetStopped) return "BUDGET_STOPPED";
+        if (result.terminal.type != AiEvent.Type.COMPLETED || result.terminal.partial) {
+            return "PROVIDER_" + result.terminal.type;
+        }
+        try {
+            WeeklyReportValidator.validate(result.text, source);
+            return null;
+        } catch (IllegalArgumentException invalid) {
+            return "INVALID_REPORT";
+        }
+    }
+
     private boolean deliver(long op,WeeklySource source){
         if(closed||generation!=op)return false;
         try{return current.matches(source)&&gateway.canDeliver(source.query.channelId,source.query.revision);}catch(RuntimeException absent){return false;}

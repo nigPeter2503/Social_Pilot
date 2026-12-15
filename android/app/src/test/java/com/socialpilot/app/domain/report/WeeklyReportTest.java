@@ -86,4 +86,89 @@ public class WeeklyReportTest {
         WeeklySource source=fixture("en",false);try{source.rows.clear();fail();}catch(UnsupportedOperationException expected){}
         assertNotEquals(source.key(),fixture("vi",false).key());
     }
+
+    private final WeeklySource.Query week = query("vi", "collision");
+    private final WeeklySource.Metric m = delta("m");
+    private final WeeklySource.Metric z = new WeeklySource.Metric("z", "level", "v1", "COUNT",
+            WeeklySource.Kind.LEVEL, null, null);
+    private final WeeklySource.Metric ratio = new WeeklySource.Metric("r", "ratio", "v1", "PERCENT",
+            WeeklySource.Kind.RATE, "m", "z");
+
+    private WeeklySource.Sample source(WeeklySource.Metric metric, String id, String value) {
+        return sample(week, metric, id, value, week.end - 1, week.start, week.end, true);
+    }
+
+    private WeeklySource freeze(WeeklySource.Sample... samples) {
+        return WeeklySource.freeze(week, Arrays.asList(m, z, ratio), Arrays.asList(samples));
+    }
+
+    private void conflicts(WeeklySource table, String... metrics) {
+        for (String id : metrics) {
+            WeeklySource.Row row = table.rows.get(id);
+            assertEquals(id + " value=" + row.value, "CONFLICT", row.reason);
+            assertNull(row.value);
+            assertFalse(row.sourceIds.contains("one"));
+        }
+    }
+
+    @Test public void deltaFirstDoesNotWin() {
+        conflicts(freeze(source(m, "one", "5"), source(z, "one", "42")), "m", "z", "r");
+    }
+
+    @Test public void levelFirstDoesNotWin() {
+        conflicts(freeze(source(z, "one", "42"), source(m, "one", "5")), "z", "m", "r");
+    }
+
+    @Test public void collisionsAreExcludedFromBothSidesAndCannotBeCited() {
+        WeeklySource.Sample a = source(m, "one", "5"), b = source(z, "one", "42");
+        WeeklySource table = freeze(a, b);
+        assertEquals(table.key(), freeze(b, a).key());
+        assertTrue(table.included.isEmpty());
+        assertEquals(2, table.excluded.size());
+        for (WeeklySource.Exclusion e : table.excluded) assertEquals("DUPLICATE_SOURCE", e.reason);
+        WeeklyReportValidator.validate(output(table), table);
+        JsonObject report = JsonParser.parseString(output(table)).getAsJsonObject();
+        JsonObject claim = report.getAsJsonArray("claims").get(0).getAsJsonObject();
+        claim.getAsJsonArray("sourceIds").add("one");
+        invalid(report, table);
+        claim.add("sourceIds", new JsonArray());
+        claim.addProperty("value", 5);
+        invalid(report, table);
+    }
+
+    @Test public void repeatedValueOrMetadataInvalidatesDependentRates() {
+        for (WeeklySource.Metric metric : Arrays.asList(m, z)) {
+            WeeklySource.Sample a = source(metric, "one", "5");
+            WeeklySource.Sample other = source(metric == m ? z : m, "good", "10");
+            for (WeeklySource.Sample b : Arrays.asList(a, source(metric, "one", "6"),
+                    sample(week, metric, "one", "5", week.end - 1, week.start, week.end, false))) {
+                WeeklySource table = freeze(a, other, b);
+                conflicts(table, metric.id, "r");
+                assertEquals(Collections.singletonList(other), table.included);
+                assertEquals(Collections.singletonList("good"), table.rows.get("r").sourceIds);
+                assertEquals(table.key(), freeze(b, a, other).key());
+            }
+        }
+    }
+
+    @Test public void sourcePermutationPreservesKeyExclusionsAndCitations() {
+        WeeklySource.Sample a = source(m, "a", "5"), b = source(z, "b", "42");
+        WeeklySource.Sample c = source(delta("unknown"), "c", "5");
+        WeeklySource.Sample d = sample(week, m, "d", "7", week.end, week.start, week.end, true);
+        WeeklySource left = freeze(b, c, d, a), right = freeze(a, d, c, b);
+        assertEquals(left.key(), right.key());
+        assertEquals(output(left), output(right));
+        assertThrows(UnsupportedOperationException.class, () -> left.excluded.clear());
+        assertThrows(UnsupportedOperationException.class, () -> left.included.clear());
+        assertThrows(UnsupportedOperationException.class, () -> left.rows.get("r").sourceIds.clear());
+    }
+
+    @Test public void springForwardWeekEndsAtLocalMondayMidnight() {
+        Calendar start = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"), Locale.ROOT);
+        start.clear();
+        start.set(2026, Calendar.MARCH, 2);
+        WeeklySource.Query q = new WeeklySource.Query("report", "dst", "scope", "a", 1,
+                "en", start.getTimeInMillis(), "America/New_York");
+        assertEquals(167L * 3600000, q.end - q.start);
+    }
 }

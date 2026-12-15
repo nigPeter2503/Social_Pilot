@@ -14,7 +14,7 @@ public class WeeklyReportServiceTest {
     private final List<Runnable> queue=new ArrayList<>();private final RecordingBudget ledger=new RecordingBudget();
     private final List<AiRequest> requests=new ArrayList<>();private final List<String> received=new ArrayList<>();
     private final WeeklySource vi=fixture("vi",false),en=fixture("en",true);
-    private boolean noModel,admissionFailure,partial,stop,current=true;private String json;
+    private boolean inline, noModel,admissionFailure,partial,stop,current=true;private String json;
     private final AiProvider provider=(request,listener)->{
         requests.add(request);String result=json;
         return new AiProvider.Attempt(){boolean cancelled;public void cancel(){cancelled=true;}
@@ -33,7 +33,7 @@ public class WeeklyReportServiceTest {
             try{return method.invoke(ledger,args);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause();}
         });
         Map<AiRequest.Provider,AiProvider> providers=new EnumMap<>(AiRequest.Provider.class);providers.put(AiRequest.Provider.OPENAI,provider);
-        return new WeeklyReportService(new AiGateway(task->noModel?null:entry,providers,key->true,fault,queue::add,
+        return new WeeklyReportService(new AiGateway(task->noModel?null:entry,providers,key->true,fault,job -> { if (inline) job.run(); else queue.add(job); },
                 ()->1797123600000L,(channel,rev)->current),source->current);
     }
     private void start(WeeklyReportService service,WeeklySource source){service.start(source,(result,error)->received.add(error==null?source.query.requestId:error));}
@@ -62,4 +62,91 @@ public class WeeklyReportServiceTest {
     @Test public void staleInputNeverReservesOrPrepares(){WeeklyReportService s=service();current=false;json=output(vi);start(s,vi);
         assertEquals(Collections.singletonList("STALE_CONTEXT"),received);assertTrue(ledger.seen.isEmpty());assertTrue(requests.isEmpty());}
     @Test public void responseFromWrongFrozenRequestIsRejected(){WeeklyReportService s=service();json=output(vi);start(s,en);queue.remove(0).run();assertEquals(Collections.singletonList("INVALID_REPORT"),received);}
+
+    private void checkTrace(WeeklyReportService.AttemptTrace trace, WeeklySource table, int index) {
+        AiRequest request = requests.get(index);
+        assertEquals(table.query.reportId, trace.reportId());
+        assertEquals(table.query.requestId, trace.logicalRequestId());
+        assertNotEquals(trace.logicalRequestId(), trace.gatewayRequestId());
+        assertEquals(request.requestId, trace.gatewayRequestId());
+        assertTrue(ledger.seen.contains(trace.gatewayRequestId()));
+        UsageRecord record = ledger.usage.records.get(trace.gatewayRequestId());
+        assertEquals(trace.reportId(), record.sessionId);
+        assertEquals(trace.logicalRequestId(), record.stepId);
+    }
+
+    @Test public void inlineCompletionCanStartAnotherAttemptBeforeSubmitReturns() {
+        inline = true;
+        WeeklyReportService service = service();
+        json = output(vi);
+        List<WeeklyReportService.AttemptTrace> finished = new ArrayList<>();
+        WeeklyReportService.AttemptTrace first = service.startTraced(vi, (trace, result, error) -> {
+            assertNull(error);
+            assertEquals(json, result);
+            finished.add(trace);
+            service.startTraced(vi, (next, text, failure) -> finished.add(next));
+        });
+        assertEquals(first, finished.get(0));
+        checkTrace(first, vi, 0);
+        checkTrace(finished.get(1), vi, 1);
+        assertNotEquals(first.gatewayRequestId(), finished.get(1).gatewayRequestId());
+    }
+
+    @Test public void cancelledAttemptKeepsItsReceiptWithoutOverwritingNewLanguage() {
+        WeeklyReportService service = service();
+        List<WeeklyReportService.AttemptTrace> finished = new ArrayList<>();
+        WeeklyReportService.TraceListener listener = (trace, text, error) -> finished.add(trace);
+        json = output(vi);
+        WeeklyReportService.AttemptTrace first = service.startTraced(vi, listener);
+        json = output(en);
+        WeeklyReportService.AttemptTrace second = service.startTraced(en, listener);
+        queue.remove(1).run();
+        queue.remove(0).run();
+        assertEquals(Collections.singletonList(second), finished);
+        checkTrace(first, vi, 0);
+        checkTrace(second, en, 1);
+    }
+
+    @Test public void rejectionOnlyExposesAnIdWhenGatewayReturnsOne() {
+        WeeklyReportService service = service();
+        List<WeeklyReportService.AttemptTrace> finished = new ArrayList<>();
+        WeeklyReportService.TraceListener listener = (trace, text, error) -> {
+            assertNull(text);
+            assertNotNull(error);
+            finished.add(trace);
+        };
+        noModel = true;
+        assertNull(service.startTraced(vi, listener).gatewayRequestId());
+        noModel = false;
+        ledger.next = BudgetManager.Admission.LIMIT_REACHED;
+        WeeklyReportService.AttemptTrace denied = service.startTraced(en, listener);
+        assertTrue(ledger.seen.contains(denied.gatewayRequestId()));
+        assertEquals(denied, finished.get(1));
+        admissionFailure = true;
+        assertNull(service.startTraced(vi, listener).gatewayRequestId());
+        assertEquals(3, finished.size());
+        assertTrue(requests.isEmpty());
+    }
+
+    @Test public void newReportAndConnectionRevisionKeepTheirOwnTrace() {
+        WeeklyReportService service = service();
+        WeeklySource.Query q = new WeeklySource.Query("new-report", "next", vi.query.scope,
+                vi.query.channelId, 2, "vi", vi.query.start, vi.query.zone);
+        WeeklySource next = WeeklySource.freeze(q, Collections.singletonList(delta("m")), Collections.emptyList());
+        List<WeeklyReportService.AttemptTrace> finished = new ArrayList<>();
+        WeeklyReportService.TraceListener listener = (trace, text, error) -> {
+            assertNull(error);
+            finished.add(trace);
+        };
+        json = output(vi);
+        WeeklyReportService.AttemptTrace previous = service.startTraced(vi, listener);
+        json = output(next);
+        WeeklyReportService.AttemptTrace latest = service.startTraced(next, listener);
+        queue.remove(1).run();
+        queue.remove(0).run();
+        assertEquals(Collections.singletonList(latest), finished);
+        checkTrace(previous, vi, 0);
+        checkTrace(latest, next, 1);
+        assertEquals(Long.valueOf(2), requests.get(1).connectionRevision);
+    }
 }
