@@ -24,7 +24,8 @@ import org.junit.Test;
 public final class RestoreQueueRestartDeviceTest {
     private Context context() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        org.junit.Assume.assumeTrue("Private QA only", context.getPackageName().equals("com.socialpilot.app.sp040qa"));
+        org.junit.Assume.assumeTrue("Private QA only", context.getPackageName().equals("com.socialpilot.app.sp040qa")
+                || context.getPackageName().equals("com.socialpilot.app.sp047qa"));
         assertFalse("Disable AVD Wi-Fi and mobile data before either phase", com.socialpilot.app.core.NetworkStatus.of(context).isOnline());
         return context;
     }
