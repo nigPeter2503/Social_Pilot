@@ -107,6 +107,12 @@ public final class EditorHistoryInstrumentedTest {
     }
     @Test public void restoreFromHistoryKeepsOldVersionsAndImageWithoutApproval()
             throws Exception {
+        restoreSharedImage(false);
+    }
+    @Test public void restoreFacebookCaptionKeepsOuterWhitespaceAndSharedImage() throws Exception {
+        restoreSharedImage(true);
+    }
+    private void restoreSharedImage(boolean whitespace) throws Exception {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry
                 .getInstrumentation().getTargetContext().getApplicationContext();
         AppDatabase db = app.container().database;
@@ -114,6 +120,7 @@ public final class EditorHistoryInstrumentedTest {
         String channelId = UUID.randomUUID().toString();
         String first = UUID.randomUUID().toString();
         String second = UUID.randomUUID().toString();
+        String firstText = whitespace ? "  First text\n  " : "First text";
         byte[] png = validPng();
         String imageRef = app.container().imageStore.save(png).ref;
         long revision = System.currentTimeMillis();
@@ -128,7 +135,7 @@ public final class EditorHistoryInstrumentedTest {
                 new Object[] {briefId, channelId});
         try {
             db.editor().saveVersion(new ContentVersion(first, briefId, channelId, null,
-                    "First text", imageRef, revision + 1), null, revision);
+                    firstText, imageRef, revision + 1), null, revision);
             db.editor().saveVersion(new ContentVersion(second, briefId, channelId, first,
                     "Second text", imageRef, revision + 2), first, revision);
             db.editor().approve(briefId, channelId, second, revision + 3);
@@ -154,7 +161,7 @@ public final class EditorHistoryInstrumentedTest {
                 assertNull(target.approvedVersionId);
                 ContentVersionEntity restored = db.editor().version(target.currentVersionId);
                 assertEquals(first, restored.parentVersionId);
-                assertEquals("First text", restored.text);
+                assertEquals(firstText, restored.text);
                 assertEquals(imageRef, restored.imageReference);
                 assertNotNull(app.container().imageStore.file(restored.imageReference));
                 assertEquals(1, db.editor().approvalCount(second));
@@ -162,8 +169,9 @@ public final class EditorHistoryInstrumentedTest {
                         .requireEnqueueable(briefId, channelId, target.currentVersionId));
                 activity.recreate();
                 assertEquals(3, db.editor().history(briefId, channelId).size());
-                assertTrue(db.editor().history(briefId, channelId).stream()
-                        .anyMatch(version -> version.versionId.equals(first)));
+                boolean found = false;
+                for (var version : db.editor().history(briefId, channelId)) found |= version.versionId.equals(first);
+                assertTrue(found);
             }
         } finally {
             db.getOpenHelper().getWritableDatabase().execSQL(
