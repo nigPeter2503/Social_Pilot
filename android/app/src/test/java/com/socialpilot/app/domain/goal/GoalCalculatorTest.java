@@ -90,4 +90,79 @@ public class GoalCalculatorTest {
                 newer.baseline,newer.baselineIds,newer.target,newer.start,newer.end,newer.zoneId,newer.cohort,newer.createdAt);
         assertFalse(observer.deliver(b,secondGoal,newerResult)); observer.cancel(); assertFalse(observer.deliver(b,newer,result));assertNull(observer.value());
     }
+
+    private GoalDefinition period() {
+        GoalDefinition g = new GoalDefinition("goal", 1, "a", 1, "engagement", "v1", "COUNT",
+                GoalDefinition.Kind.ENGAGEMENT_INCREASE, BigDecimal.ZERO, Collections.singletonList("base"),
+                BigDecimal.valueOf(60), 1000, 2000, "UTC", Collections.singletonList("post1"), 1000);
+        baselines.put("base", sample(g, "base", "0", 1000, 1000, 1000, true, false, false));
+        return g;
+    }
+
+    private GoalCalculator.Progress finish(GoalDefinition g, GoalSample... samples) {
+        return GoalCalculator.calculate(g, "a", 1, baselines, Arrays.asList(samples), 2001);
+    }
+
+    private void reachesAt(long at) {
+        GoalDefinition g = period();
+        GoalCalculator.Progress p = finish(g, sample(g, "all", "60", at, 1000, 2000, true, false, false));
+        assertEquals(p.reason.name(), GoalCalculator.Completion.REACHED, p.completion);
+        assertEquals(Arrays.asList("base", "all"), p.sourceIds);
+    }
+
+    @Test public void finalDeltaAtEnd() { reachesAt(2000); }
+    @Test public void finalDeltaRecordedLate() { reachesAt(2001); }
+
+    @Test public void exactShortfallAndGapAreDifferent() {
+        GoalDefinition g = period();
+        assertEquals(GoalCalculator.Completion.NOT_REACHED,
+                finish(g, sample(g, "all", "59", 2000, 1000, 2000, true, false, false)).completion);
+        GoalSample first = sample(g, "first", "30", 2001, 1000, 1500, true, false, false);
+        GoalSample last = sample(g, "last", "30", 2000, 1501, 2000, true, false, false);
+        GoalCalculator.Progress p = finish(g, last, first);
+        assertEquals(GoalCalculator.Completion.UNKNOWN, p.completion);
+        assertEquals(GoalCalculator.Reason.PARTIAL_COVERAGE, p.reason);
+    }
+
+    @Test public void contributionOrderIsIndependentOfArrival() {
+        GoalDefinition g = period();
+        GoalSample first = sample(g, "z", "20", 2001, 1000, 1500, true, false, false);
+        GoalSample last = sample(g, "a", "40", 2000, 1500, 2000, true, false, false);
+        for (GoalCalculator.Progress p : Arrays.asList(finish(g, first, last), finish(g, last, first))) {
+            assertEquals(GoalCalculator.Completion.REACHED, p.completion);
+            assertEquals(BigDecimal.valueOf(60), p.actual);
+            assertEquals(Arrays.asList("base", "z", "a"), p.sourceIds);
+        }
+        assertEquals(GoalCalculator.Reason.INCOMPATIBLE_SOURCE, finish(g, first, first).reason);
+    }
+
+    @Test public void invalidIntervalsAndMismatchedProvenanceNeverContribute() {
+        GoalDefinition g = period();
+        for (long[] row : new long[][]{{1999,1000,2000}, {2001,999,2000}, {2001,1000,2001},
+                {2001,2000,2001}, {2000,1500,1500}}) {
+            assertEquals(GoalCalculator.Reason.INCOMPATIBLE_SOURCE,
+                    finish(g, sample(g, "x", "60", row[0], row[1], row[2], true, false, false)).reason);
+        }
+        assertEquals(GoalCalculator.Reason.MISSING_CURRENT,
+                finish(g, sample(g, "x", "60", 2002, 1000, 2000, true, false, false)).reason);
+        for (int i = 0; i < 6; i++) {
+            GoalSample wrong = new GoalSample("x", i == 0 ? "b" : g.scope, i == 1 ? 2 : 1,
+                    i == 2 ? "other" : g.definition, i == 3 ? "v2" : g.definitionVersion,
+                    i == 4 ? "other" : g.unit, g.kind, g.target, 2001, 1000, 2000, true, false, false,
+                    i == 5 ? Collections.singletonList("post2") : g.cohort);
+            assertEquals(GoalCalculator.Reason.INCOMPATIBLE_SOURCE, finish(g, wrong).reason);
+        }
+    }
+
+    @Test public void unreliableFinalDeltaKeepsReason() {
+        GoalDefinition g = period();
+        for (GoalCalculator.Reason reason : Arrays.asList(GoalCalculator.Reason.STALE,
+                GoalCalculator.Reason.PARTIAL_COVERAGE, GoalCalculator.Reason.COUNTER_RESET)) {
+            GoalCalculator.Progress p = finish(g, sample(g, "all", "60", 2001, 1000, 2000,
+                    reason != GoalCalculator.Reason.PARTIAL_COVERAGE, reason == GoalCalculator.Reason.STALE,
+                    reason == GoalCalculator.Reason.COUNTER_RESET));
+            assertEquals(reason, p.reason);
+            assertEquals(GoalCalculator.Completion.UNKNOWN, p.completion);
+        }
+    }
 }

@@ -53,18 +53,22 @@ public final class GoalCalculator {
         Reason invalid = validate(g, scope, revision, baselines, now);
         if (invalid != Reason.NONE) return unknown(g, invalid, now);
         List<GoalSample> samples = new ArrayList<>(); Set<String> ids = new HashSet<>();
+        boolean level = g.kind == GoalDefinition.Kind.FOLLOWER_LEVEL;
         for (GoalSample sample : observations) {
-            // Half-open eventInWindow: never borrow the latest point from the next period.
-            if (sample.at < g.start || sample.at >= g.end || sample.at > now) continue;
+            // LEVEL belongs to the observation time. A DELTA may arrive after its interval closes.
+            if (sample.at > now || (level && (sample.at < g.start || sample.at >= g.end))) continue;
             if (!sample.compatible(g) || !text(sample.id) || !ids.add(sample.id)) return unknown(g, Reason.INCOMPATIBLE_SOURCE, now);
             samples.add(sample);
         }
-        Collections.sort(samples, (a, b) -> { int order = Long.compare(a.at, b.at); return order == 0 ? a.id.compareTo(b.id) : order; });
+        Collections.sort(samples, (a, b) -> {
+            int order = level ? Long.compare(a.at, b.at) : Long.compare(a.actualStart, b.actualStart);
+            return order == 0 ? a.id.compareTo(b.id) : order;
+        });
         if (samples.isEmpty()) return unknown(g, Reason.MISSING_CURRENT, now);
         List<String> used = new ArrayList<>(g.baselineIds);
         BigDecimal actual = BigDecimal.ZERO; Reason reason = Reason.NONE;
         long coveredUntil = g.start;
-        if (g.kind == GoalDefinition.Kind.FOLLOWER_LEVEL) samples = Collections.singletonList(samples.get(samples.size() - 1));
+        if (level) samples = Collections.singletonList(samples.get(samples.size() - 1));
         for (GoalSample s : samples) {
             used.add(s.id);
             if (s.value == null) return unknown(g, Reason.MISSING_CURRENT, now);
@@ -72,7 +76,7 @@ public final class GoalCalculator {
             if (s.value.signum() < 0) return unknown(g, Reason.INCOMPATIBLE_SOURCE, now);
             if (s.stale) reason = Reason.STALE;
             else if (!s.fullCoverage && reason == Reason.NONE) reason = Reason.PARTIAL_COVERAGE;
-            if (g.kind == GoalDefinition.Kind.FOLLOWER_LEVEL) actual = s.value;
+            if (level) actual = s.value;
             else {
                 if (s.actualStart < g.start || s.actualEnd > g.end || s.actualEnd <= s.actualStart
                         || s.actualEnd > s.at || s.actualStart < coveredUntil) return unknown(g, Reason.INCOMPATIBLE_SOURCE, now);
@@ -80,7 +84,7 @@ public final class GoalCalculator {
                 coveredUntil = s.actualEnd; actual = actual.add(s.value);
             }
         }
-        if (g.kind == GoalDefinition.Kind.ENGAGEMENT_INCREASE && coveredUntil < Math.min(now, g.end)
+        if (!level && coveredUntil < Math.min(now, g.end)
                 && reason == Reason.NONE) reason = Reason.PARTIAL_COVERAGE;
         BigDecimal denominator = g.target.subtract(g.baseline);
         if (denominator.signum() == 0) return unknown(g, Reason.ZERO_DENOMINATOR, now);
