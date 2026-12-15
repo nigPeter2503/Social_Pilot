@@ -48,6 +48,8 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     public LiveData<DashboardData> data() { return data; }
     public LiveData<Boolean> failed() { return failed; }
     public int selection() { return selection; }
+    /** Invalidates an in-flight selection even before its UI clear runnable executes. */
+    public long scopeVersion() { return scopeEpoch.get(); }
     public void reloadChoices() {
         var values = choices.getValue();
         Selection previous = values != null && selection >= 0 && selection < values.size() ? values.get(selection) : null;
