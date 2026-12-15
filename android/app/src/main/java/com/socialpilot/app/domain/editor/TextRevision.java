@@ -28,10 +28,18 @@ public final class TextRevision {
     public static int openingEnd(String text) {
         int newline = text.indexOf('\n');
         int limit = newline < 0 ? text.length() : newline;
-        java.text.BreakIterator sentences = java.text.BreakIterator.getSentenceInstance(java.util.Locale.ROOT);
-        sentences.setText(text.substring(0, limit));
-        int first = sentences.next();
-        int end = first == java.text.BreakIterator.DONE ? limit : first;
+        int end = limit;
+        // BreakIterator can merge a lower-case second sentence into the opening.
+        // Stop at explicit sentence punctuation and retain the exact following separator/body.
+        for (int i = 0; i < limit; i++) {
+            char punctuation = text.charAt(i);
+            if (punctuation != '.' && punctuation != '!' && punctuation != '?') continue;
+            int boundary = i + 1;
+            while (boundary < limit && "\"'’”)]".indexOf(text.charAt(boundary)) >= 0) boundary++;
+            if (boundary == limit || Character.isWhitespace(text.charAt(boundary))) {
+                end = boundary; break;
+            }
+        }
         // Preserve the separator along with the untouched body.
         while (end > 0 && Character.isWhitespace(text.charAt(end - 1))) end--;
         return end;

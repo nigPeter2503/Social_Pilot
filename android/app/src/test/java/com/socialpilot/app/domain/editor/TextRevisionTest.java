@@ -21,6 +21,7 @@ public final class TextRevisionTest {
 
     @Test public void singleLineHookKeepsFollowingSentencesAndTheirSeparators() {
         for (String caption : new String[]{"New coffee is here. Save 10% until Sunday.",
+                "New coffee is here. save 10% until Sunday.",
                 "New coffee is here!  Save 10% until Sunday.\nDetails 😀", "Cà phê mới! Ưu đãi 10%."}) {
             int end = caption.indexOf(caption.startsWith("New coffee is here.") ? '.' : '!') + 1;
             assertEquals(end, TextRevision.openingEnd(caption));
