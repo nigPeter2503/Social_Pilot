@@ -310,6 +310,98 @@ public final class AiGatewayTest {
         assertEquals(UsageRecord.Settlement.UNCERTAIN, usage.records.get(partial.requestId).settlement);
     }
 
+    @Test public void replayedDeltaDoesNotDuplicateStreamOrFinalText() {
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            @Override public void cancel() {}
+            @Override public void run() {
+                listener.onEvent(AiEvent.started(request, 1));
+                listener.onEvent(AiEvent.text(request, 2, "Xin "));
+                listener.onEvent(AiEvent.text(request, 2, "Xin "));
+                listener.onEvent(AiEvent.text(request, 3, "chào"));
+                listener.onEvent(AiEvent.terminal(request, 4, AiEvent.Type.COMPLETED,
+                        null, AiUsage.MISSING, false, true));
+            }
+        });
+        Collector result = new Collector();
+        gateway(budget, manual).submit(call("draft"), result);
+        queued.remove(0).run();
+        assertEquals("Xin chào", result.finished.get().text);
+        assertEquals(4, result.events.size());
+        assertEquals(AiEvent.Type.COMPLETED, result.finished.get().terminal.type);
+    }
+
+    @Test public void missingDeltaCannotProduceAnApparentlyCompleteDraft() {
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            @Override public void cancel() {}
+            @Override public void run() {
+                listener.onEvent(AiEvent.started(request, 1));
+                listener.onEvent(AiEvent.text(request, 2, "prefix"));
+                listener.onEvent(AiEvent.text(request, 4, "suffix"));
+                listener.onEvent(AiEvent.terminal(request, 5, AiEvent.Type.COMPLETED,
+                        null, AiUsage.MISSING, false, true));
+            }
+        });
+        Collector result = new Collector();
+        gateway(budget, manual).submit(call("draft"), result);
+        queued.remove(0).run();
+        AiGateway.Finished finished = result.finished.get();
+        assertEquals(AiEvent.Type.FAILED, finished.terminal.type);
+        assertEquals(AiError.Code.PROTOCOL_ERROR, finished.terminal.error.code);
+        assertTrue(finished.terminal.partial);
+        assertEquals("prefix", finished.text);
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, finished.usage.settlement);
+    }
+
+    @Test public void cancelFreezesTextButLateProviderOutputStillHoldsBudget() {
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AtomicReference<AiGateway.Submission> handle = new AtomicReference<>();
+        AtomicInteger cancels = new AtomicInteger();
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            @Override public void cancel() { cancels.incrementAndGet(); }
+            @Override public void run() {
+                listener.onEvent(AiEvent.started(request, 1));
+                handle.get().cancel();
+                listener.onEvent(AiEvent.text(request, 2, "late"));
+                listener.onEvent(AiEvent.terminal(request, 3, AiEvent.Type.CANCELLED,
+                        null, AiUsage.MISSING, false, false));
+            }
+        });
+        Collector result = new Collector();
+        handle.set(gateway(budget, manual).submit(call("draft"), result));
+        queued.remove(0).run();
+        assertEquals(1, cancels.get());
+        assertEquals("", result.finished.get().text);
+        assertEquals(2, result.events.size());
+        assertEquals(AiEvent.Type.CANCELLED, result.finished.get().terminal.type);
+        assertTrue(result.finished.get().terminal.mayHaveDispatched);
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, result.finished.get().usage.settlement);
+        assertEquals(0, budget.count("release:"));
+    }
+
+    @Test public void cancelClosesInFlightHttpCallAndKeepsOneUnknownCharge() throws Exception {
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses"),
+                () -> "mock-credential", registry.capabilities(AiRequest.Provider.OPENAI), 20_000));
+        server.enqueue(new MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.NO_RESPONSE));
+        ExecutorService worker = Executors.newSingleThreadExecutor();
+        try {
+            Collector collector = new Collector();
+            AiGateway.Submission submission = gateway(budget, worker).submit(call("draft"), collector);
+            assertNotNull(server.takeRequest(5, TimeUnit.SECONDS));
+            submission.cancel();
+            submission.cancel();
+            assertTrue(collector.done.await(5, TimeUnit.SECONDS));
+            assertEquals(AiEvent.Type.CANCELLED, collector.finished.get().terminal.type);
+            assertEquals(1, server.getRequestCount());
+            assertEquals(1, budget.count("uncertain:" + submission.requestId));
+            assertEquals(0, budget.count("release:"));
+        } finally {
+            worker.shutdownNow();
+        }
+    }
+
     @Test public void cancelBeforeWorkerRunsReleasesExactlyOnce() {
         selections.select(AiTaskType.CONTENT_TEXT, openAi);
         Scripted provider = new Scripted();
