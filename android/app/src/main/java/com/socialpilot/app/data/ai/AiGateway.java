@@ -19,7 +19,9 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -265,7 +267,7 @@ public final class AiGateway {
             return new Submission(request.requestId, Rejection.PROVIDER_PREPARE_FAILED, null, null);
         }
         try {
-            workers.execute(run::execute);
+            workers.execute(run::runQueued);
         } catch (RejectedExecutionException full) {
             if (!run.disarm()) return new Submission(request.requestId, null, null, run); // Already finished.
             run.abandon(false);
@@ -282,8 +284,11 @@ public final class AiGateway {
         private final Callback callback;
         private final AtomicInteger state = new AtomicInteger(NEW);
         private final AtomicBoolean finished = new AtomicBoolean();
+        private final FutureTask<Void> work = new FutureTask<>(this::execute, null);
         private final StringBuilder text = new StringBuilder();
         private long lastSequence;
+        private boolean sequenceGap;
+        private boolean sawProviderOutput;
         private volatile boolean cancelled;
         private volatile boolean retired;
         private volatile boolean budgetStopped;
@@ -315,12 +320,33 @@ public final class AiGateway {
          * that called {@link #cancel}: release, usage and the callback are ledger I/O and must not run
          * on the UI thread or throw into it.
          */
-        void execute() {
-            if (cancelled && state.compareAndSet(PENDING, ABANDONED)) {
+        void runQueued() {
+            work.run();
+            // A Future cancelled before entry skips execute(). Its owner must still settle
+            // on this worker, even if cancellation originated from the UI.
+            if (work.isCancelled()) {
+                if (disarm()) abandon(true);
+                return;
+            }
+            // FutureTask captures exceptions. Keep unexpected callback errors visible to the executor.
+            try {
+                work.get();
+            } catch (ExecutionException failed) {
+                Throwable cause = failed.getCause();
+                if (cause instanceof Error) throw (Error) cause;
+                if (cause instanceof RuntimeException) throw (RuntimeException) cause;
+                throw new IllegalStateException(cause);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
+        private void execute() {
+            if (!state.compareAndSet(PENDING, RUNNING)) return;
+            if (cancelled) {
                 abandon(true);
                 return;
             }
-            if (!state.compareAndSet(PENDING, RUNNING)) return;
             boolean permitted;
             try {
                 permitted = ledger.claimDispatch(request.requestId);
@@ -351,8 +377,14 @@ public final class AiGateway {
         /** Safe on any thread, including the UI thread: it only flags and forwards; it does no I/O. */
         void cancel() {
             cancelled = true;
+            // Never interrupt the ledger transaction. Attempt.cancel closes an attached Call.
+            work.cancel(false);
             AiProvider.Attempt current = attempt;
             if (current != null) current.cancel();
+        }
+
+        @Override public boolean mayDispatch() {
+            return !cancelled && !finished.get();
         }
 
         void retire() {
@@ -374,14 +406,28 @@ public final class AiGateway {
         @Override
         public void onEvent(AiEvent event) {
             if (!request.requestId.equals(event.requestId) || finished.get()) return;
-            if (event.type == AiEvent.Type.COMPLETED || event.type == AiEvent.Type.FAILED
-                    || event.type == AiEvent.Type.CANCELLED) {
-                finish(event, true);
-            } else if (!retired && canDeliver(request.channelId, request.connectionRevision)) {
-                lastSequence = Math.max(lastSequence, event.sequence);
+            if (event.type == AiEvent.Type.STARTED || event.type == AiEvent.Type.TEXT_DELTA) {
+                // The adapter serializes events per attempt. Even a discarded delta is evidence
+                // of a possible charge and must prevent release as an undispatched attempt.
+                sawProviderOutput |= event.type == AiEvent.Type.TEXT_DELTA;
+                if (event.sequence <= lastSequence) return;
+                sequenceGap |= event.sequence != lastSequence + 1;
+                lastSequence = event.sequence;
+                if (sequenceGap || !canDeliver(request.channelId, request.connectionRevision) || cancelled) return;
                 if (event.type == AiEvent.Type.TEXT_DELTA) text.append(event.delta);
                 callback.onEvent(event);
+                return;
             }
+            boolean dispatched = event.mayHaveDispatched || sawProviderOutput;
+            if (cancelled || event.type == AiEvent.Type.CANCELLED) {
+                event = AiEvent.terminal(request, event.sequence, AiEvent.Type.CANCELLED, null,
+                        event.usage, text.length() > 0, dispatched);
+            } else if (sequenceGap || (sawProviderOutput && (event.sequence != lastSequence + 1
+                    || !event.mayHaveDispatched))) {
+                event = AiEvent.terminal(request, event.sequence, AiEvent.Type.FAILED,
+                        new AiError(AiError.Code.PROTOCOL_ERROR, null), event.usage, text.length() > 0, dispatched);
+            }
+            finish(event, true);
         }
 
         private void finish(AiEvent terminal, boolean notify) {
