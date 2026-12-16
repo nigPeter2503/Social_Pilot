@@ -1,0 +1,10 @@
+
+com.socialpilot.app.ui.SharedUrlInstrumentedTest:......
+com.socialpilot.app.ui.SharedUrlSessionDeviceTest:.....
+com.socialpilot.app.ui.BriefFormInstrumentedTest:...
+
+Time: 33.206
+
+OK (14 tests)
+
+
