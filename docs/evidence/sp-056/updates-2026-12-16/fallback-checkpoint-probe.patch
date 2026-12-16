@@ -1,0 +1,57 @@
+diff --git a/android/app/src/test/java/com/socialpilot/app/data/ai/pipeline/ChannelPipelineTest.java b/android/app/src/test/java/com/socialpilot/app/data/ai/pipeline/ChannelPipelineIntegrationProbeTest.java
+index 306dc81..9b125a5 100644
+--- a/android/app/src/test/java/com/socialpilot/app/data/ai/pipeline/ChannelPipelineTest.java
++++ b/android/app/src/test/java/com/socialpilot/app/data/ai/pipeline/ChannelPipelineIntegrationProbeTest.java
+@@ -79 +79 @@ import org.junit.rules.TemporaryFolder;
+-public final class ChannelPipelineTest {
++public final class ChannelPipelineIntegrationProbeTest {
+@@ -102,0 +103 @@ public final class ChannelPipelineTest {
++    private CheckpointStore probeStore = CheckpointStore.NONE;
+@@ -120 +121 @@ public final class ChannelPipelineTest {
+-                worker, clock::incrementAndGet);
++                worker, clock::incrementAndGet, probeStore);
+@@ -242,0 +244,44 @@ public final class ChannelPipelineTest {
++
++    @Test public void reviewBackupFirstPartialAndBatchesUseOnlyBackupRequest() {
++        provider.unsentStep = "*/outline";
++        secondary.outlineDeltas = Arrays.asList("Backup", " next", "x".repeat(512), " tail");
++        CountingStore store = new CountingStore(); probeStore = store;
++        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
++        String backup = secondary.prepared.get(0).requestId;
++        List<String> partials = new ArrayList<>();
++        for (PipelineSnapshot saved : store.saved) {
++            StageResult outline = saved.branch("page-1").stage(PipelineStage.OUTLINE);
++            if (outline.status == StageResult.Status.RUNNING && !outline.text.isEmpty()) {
++                assertEquals(backup, outline.requestId); assertEquals(2, outline.attempt);
++                partials.add(outline.text);
++            }
++        }
++        assertEquals(Arrays.asList("Backup", "Backup next" + "x".repeat(512)), partials);
++        assertEquals(ChannelBranch.Status.TEXT_READY, store.load(session.sessionId).branch("page-1").status);
++        assertEquals(1, budget.count("release:"));
++    }
++
++    @Test public void reviewBackupPartialRestoresWithoutNewReservationOrDispatch() throws Exception {
++        provider.unsentStep = "*/outline"; secondary.hangStep = "page-1/outline";
++        CountingStore store = new CountingStore(); probeStore = store;
++        ChannelPipeline.Session dead = withBackup(pool(), p -> true).start(input(FACEBOOK), new Recorder());
++        assertTrue(secondary.hanging.await(5, TimeUnit.SECONDS));
++        PipelineSnapshot checkpoint = store.load(dead.sessionId);
++        StageResult outline = checkpoint.branch("page-1").stage(PipelineStage.OUTLINE);
++        assertEquals(2, outline.attempt);
++        assertEquals(secondary.prepared.get(0).requestId, outline.requestId);
++        assertEquals("partial page-1", outline.text);
++        assertEquals(StageResult.Status.RUNNING, outline.status);
++        dead.cancel(); assertTrue(secondary.hungAttemptFinished.await(5, TimeUnit.SECONDS));
++        long reserves = budget.count("reserve:");
++        int primaryRequests = provider.prepared.size(), backups = secondary.prepared.size();
++        MemoryCheckpointStore recovered = new MemoryCheckpointStore(); recovered.save(checkpoint);
++        ChannelPipeline.Session restored = pipeline(inline, recovered).restore(input(FACEBOOK), checkpoint, new Recorder());
++        StageResult result = restored.snapshot().branch("page-1").stage(PipelineStage.OUTLINE);
++        assertEquals(StageResult.Status.INTERRUPTED, result.status);
++        assertEquals(outline.requestId, result.requestId); assertEquals(outline.text, result.text);
++        assertEquals(2, result.attempt);
++        assertEquals(reserves, budget.count("reserve:"));
++        assertEquals(primaryRequests, provider.prepared.size()); assertEquals(backups, secondary.prepared.size());
++    }
++
