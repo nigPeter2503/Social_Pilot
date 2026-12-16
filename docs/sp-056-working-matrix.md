@@ -1,4 +1,6 @@
-# SP056 working acceptance matrix — 15/12/2026
+# SP056 working acceptance matrix — 16/12/2026
+
+[Main sync and independent review E047–E049](evidence/sp-056/updates-2026-12-16/README.md) — source-pinned branch QA, not common-RC acceptance.
 
 44 commitments and2 Optional. NOT_LOCKED; rc=null. No acceptance status is promoted by this evidence update. Earlier packets remain associated with their original source. New owner-reported fixtures and execution summaries are distinguished from common-RC acceptance.
 

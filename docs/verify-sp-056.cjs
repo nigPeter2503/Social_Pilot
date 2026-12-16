@@ -76,4 +76,31 @@ for(const a of designCapture.artifacts){
  assert(mapping.kind===e.kind&&mapping.status==='HANDOFF_READY'&&mapping.runtimeImplemented===false&&mapping.acceptance===false&&JSON.stringify(mapping.requirements)===JSON.stringify(a.requirements)&&mapping.requirements.every(id=>required.includes(id)),'design requirement links');
 }
 
+
+// Source-pinned integration captures, 2026-12-16. Branch QA never changes acceptance.
+const integration=evidenceIndex.integrationCapture;
+const integrationText=read(integration.file).replace(/\r\n/g,'\n');
+const integrationEntry=index.find(e=>e.id===integration.evidence);
+const integrationData=JSON.parse(integrationText);
+assert(integrationEntry&&integrationEntry.kind==='SOURCE_PINNED_BRANCH_INTEGRATION_NOT_RC','integration evidence kind');
+assert(crypto.createHash('sha256').update(integrationText).digest('hex')===integrationEntry.contentSha256,'integration capture hash');
+assert(integrationData.acceptance===false&&integrationData.locked===false&&integrationData.rc===null&&integration.acceptance===false,'integration not acceptance');
+assert(integrationData.main===integration.main&&integrationData.checks.length===6&&new Set(integrationData.checks.map(c=>c.pr)).size===6,'integration source/branch count');
+for(const c of integrationData.checks){
+ assert(/^[a-f0-9]{40}$/.test(c.source)&&c.sourceAfter===c.source&&/^[a-f0-9]{40}$/.test(c.androidTree),'integration immutable execution source');
+ assert(c.exit===0&&c.jvm.tests>0&&c.jvm.suites>0&&c.jvm.failures===0&&c.jvm.errors===0&&c.jvm.skipped===0&&c.sumAcrossBranches===false&&c.lint.errors===0,'integration local check result');
+}
+assert(integrationData.device.source===integrationData.checks.find(c=>c.pr===127).source&&integrationData.device.ordinaryCasesPerApi===46&&integrationData.device.phasePairsPerApi===3&&integrationData.device.sumPhasesWithOrdinary===false&&integrationData.device.logs.length===14,'device evidence boundary');
+for(const log of integrationData.device.logs)assert(/^[a-f0-9]{64}$/.test(log.sha256)&&/^OK \(\d+ tests?\)$/.test(log.result),'device log identity/result');
+const reviewEntry=index.find(e=>e.id===integration.reviewEvidence);
+const reviewText=read(reviewEntry.file).replace(/\r\n/g,'\n');const reviewData=JSON.parse(reviewText);
+assert(reviewEntry.kind==='INDEPENDENT_BRANCH_REVIEW_NOT_RC'&&crypto.createHash('sha256').update(reviewText).digest('hex')===reviewEntry.contentSha256,'review capture kind/hash');
+assert(reviewData.acceptance===false&&reviewData.rc===null&&reviewData.locked===false&&reviewData.metaCalls===0&&reviewData.realAiCalls===0,'review fixture boundary');
+const review146=reviewData.runs.find(r=>r.pr===146),review157=reviewData.runs.find(r=>r.pr===157);
+assert(review146.devices.find(d=>d.api===36).failed===1&&review146.devices.find(d=>d.api===36).profileTestsPassed===7&&review146.limitation.includes('NOT'),'retain original Espresso failure');
+assert(review157.containsMain155===false&&review157.extraJvmProbes.sumWithFull===false&&review157.extraJvmProbes.passed===2,'review157 not current main/count boundary');
+assert(m.integrationMappings.length===3&&m.integrationMappings.every(q=>ids.has(q.evidence)&&q.associationOnly===true&&q.acceptance===false&&q.requirements.every(id=>required.includes(id))),'integration requirement association');
+for(const id of ['E047','E048','E049']){const e=index.find(e=>e.id===id);assert(e&&e.acceptance===false&&e.rc===null&&/^[a-f0-9]{40}$/.test(e.gitBlob),'integration indexed provenance');}
+for(const f of [integration.readme,'docs/sp-056-working-matrix.md'])for(const match of read(f).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,f)),target.split('#')[0])),'missing integration link '+target);}
+
 const result={commitments:44,B:33,N:11,optional:2,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),locked:false};assert(result.total===44,'status sum');console.log(JSON.stringify(result,null,2));

@@ -1,5 +1,5 @@
 {
-  "version": "working-2026-12-15-v5",
+  "version": "working-2026-12-16-v6",
   "zone": "Asia/Ho_Chi_Minh",
   "rc": null,
   "locked": false,
@@ -1244,6 +1244,47 @@
       "status": "HANDOFF_READY",
       "runtimeImplemented": false,
       "acceptance": false
+    }
+  ],
+  "integrationMappings": [
+    {
+      "evidence": "E047",
+      "requirements": [],
+      "associationOnly": true,
+      "acceptance": false,
+      "kind": "MERGED_DOCUMENTARY_REPORT_NOT_RC"
+    },
+    {
+      "evidence": "E048",
+      "requirements": [
+        "F4.B2",
+        "F2.B3",
+        "F2.B4",
+        "F2.B5",
+        "F8.N2"
+      ],
+      "associationOnly": true,
+      "acceptance": false,
+      "kind": "INDEPENDENT_BRANCH_REVIEW_NOT_RC"
+    },
+    {
+      "evidence": "E049",
+      "requirements": [
+        "F2.B4",
+        "F2.B5",
+        "F6.B3",
+        "F6.B4",
+        "F6.B5",
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1",
+        "F7.N2",
+        "F7.N3"
+      ],
+      "associationOnly": true,
+      "acceptance": false,
+      "kind": "SOURCE_PINNED_BRANCH_INTEGRATION_NOT_RC"
     }
   ]
 }

@@ -710,6 +710,69 @@
         "F7.N2"
       ],
       "rc": null
+    },
+    {
+      "id": "E047",
+      "file": "docs/sp-057-project-report.md",
+      "sourceSha": "e637dccf6315e97a8517b7f01d3c246753959671",
+      "gitBlob": "1047029e46a071fd98aa39256cb323670ea514c7",
+      "contentSha256": "713e6bd5001d2b3ec8162ec12f15ba89f165229955dce9f9259b0deabc9eca33",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/e637dccf6315e97a8517b7f01d3c246753959671/docs/sp-057-project-report.md",
+      "kind": "MERGED_DOCUMENTARY_REPORT_NOT_RC",
+      "executor": "Nghị / bob35306 (aggregation and independently identified checks)",
+      "actualExecutionSource": "Historical source baselines stated in SP057; merge is not execution",
+      "observedAt": "2026-12-16T12:46:43.031Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": []
+    },
+    {
+      "id": "E048",
+      "file": "docs/evidence/sp-056/updates-2026-12-16/independent-review.json",
+      "sourceSha": "c2fde56fca1a1cd5e554e96013e4265a6f59c938",
+      "gitBlob": "8a924091a3f3e6e2dc8d037016b82f7df93092d8",
+      "contentSha256": "cee3ef0231a5e6b4684bec6ad90784e12e336f5f2682426d34544d5554fac6f3",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c2fde56fca1a1cd5e554e96013e4265a6f59c938/docs/evidence/sp-056/updates-2026-12-16/independent-review.json",
+      "kind": "INDEPENDENT_BRANCH_REVIEW_NOT_RC",
+      "executor": "Nghị / bob35306 (aggregation and independently identified checks)",
+      "actualExecutionSource": "PR146 ee807456; PR1574cb73ca4; exact commits and test boundaries in capture",
+      "observedAt": "2026-12-16T12:46:43.072Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F4.B2",
+        "F2.B3",
+        "F2.B4",
+        "F2.B5",
+        "F8.N2"
+      ]
+    },
+    {
+      "id": "E049",
+      "file": "docs/evidence/sp-056/updates-2026-12-16/sync-checks.json",
+      "sourceSha": "c2fde56fca1a1cd5e554e96013e4265a6f59c938",
+      "gitBlob": "0fbc00ba6d655bc866fe11b75f86c732a74dfe47",
+      "contentSha256": "6828a1507f0bea18fe30445da2410affec35907dbaba40348652ec407957c391",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c2fde56fca1a1cd5e554e96013e4265a6f59c938/docs/evidence/sp-056/updates-2026-12-16/sync-checks.json",
+      "kind": "SOURCE_PINNED_BRANCH_INTEGRATION_NOT_RC",
+      "executor": "Nghị / bob35306 (aggregation and independently identified checks)",
+      "actualExecutionSource": "Six separate merge sources and Android trees; PR127 device evidence only",
+      "observedAt": "2026-12-16T12:46:43.111Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F2.B4",
+        "F2.B5",
+        "F6.B3",
+        "F6.B4",
+        "F6.B5",
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1",
+        "F7.N2",
+        "F7.N3"
+      ]
     }
   ],
   "latestUpdate": {
@@ -740,5 +803,14 @@
     "cases": "E01–E10",
     "acceptance": false
   },
-  "documentaryCapture": "docs/evidence/sp-056/updates-2026-12-15/available-handoffs.json"
+  "documentaryCapture": "docs/evidence/sp-056/updates-2026-12-15/available-handoffs.json",
+  "integrationCapture": {
+    "file": "docs/evidence/sp-056/updates-2026-12-16/sync-checks.json",
+    "sourceSha": "c2fde56fca1a1cd5e554e96013e4265a6f59c938",
+    "evidence": "E049",
+    "reviewEvidence": "E048",
+    "main": "6e84da91945ee21a90299cda7a44044a604747b1",
+    "readme": "docs/evidence/sp-056/updates-2026-12-16/README.md",
+    "acceptance": false
+  }
 }
