@@ -831,18 +831,38 @@ public final class ChannelPipelineTest {
         @Override public void delete(String sessionId) { delegate.delete(sessionId); }
     }
 
-    @Test public void structuralChangesAreCheckpointedButStreamedDeltasAreNot() {
+    @Test public void checkpointsFirstPartialAndBatchesLaterChunksWithoutSkippingUiUpdates() {
+        String largeDelta = "x".repeat(512);
+        provider.outlineDeltas = Arrays.asList("Đầu", " tiên", largeDelta, " cuối");
         CountingStore store = new CountingStore();
         Recorder recorder = new Recorder();
         ChannelPipeline.Session session = pipeline(inline, store).start(input(FACEBOOK), recorder);
-        // The fake streams one delta per text stage.
-        assertEquals(recorder.snapshots.size() - 3, store.saved.size());
+        List<String> partials = new ArrayList<>();
+        String requestId = provider.prepared.get(0).requestId;
+        for (PipelineSnapshot saved : store.saved) {
+            StageResult outline = saved.branch(FACEBOOK.channelId).stage(PipelineStage.OUTLINE);
+            if (outline.status == StageResult.Status.RUNNING && !outline.text.isEmpty()) {
+                assertEquals(requestId, outline.requestId);
+                partials.add(outline.text);
+            }
+        }
+        assertEquals(Arrays.asList("Đầu", "Đầu tiên" + largeDelta), partials);
+        List<String> displayed = new ArrayList<>();
+        for (PipelineSnapshot update : recorder.snapshots) {
+            StageResult outline = update.branch(FACEBOOK.channelId).stage(PipelineStage.OUTLINE);
+            if (outline.status == StageResult.Status.RUNNING && !outline.text.isEmpty()) displayed.add(outline.text);
+        }
+        assertEquals(Arrays.asList("Đầu", "Đầu tiên", "Đầu tiên" + largeDelta,
+                "Đầu tiên" + largeDelta + " cuối"), displayed);
+        assertEquals(recorder.snapshots.size() - 2, store.saved.size());
         for (int i = 1; i < store.saved.size(); i++) {
             assertTrue(store.saved.get(i).revision > store.saved.get(i - 1).revision);
         }
         PipelineSnapshot last = store.load(session.sessionId);
         assertEquals(recorder.last().revision, last.revision);
         assertEquals(ChannelBranch.Status.TEXT_READY, last.branch("page-1").status);
+        assertEquals("Đầu tiên" + largeDelta + " cuối",
+                last.branch(FACEBOOK.channelId).stage(PipelineStage.OUTLINE).text);
     }
 
     @Test public void restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest() throws Exception {
@@ -1076,6 +1096,7 @@ public final class ChannelPipelineTest {
         volatile Runnable releaseHang;
         volatile boolean completeAfterCancel;
         volatile String emptyStep;
+        List<String> outlineDeltas;
 
         private boolean matches(String rule, AiRequest request) {
             if (rule == null) return false;
@@ -1126,6 +1147,13 @@ public final class ChannelPipelineTest {
                     if (matches(failStep, request)) {
                         listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.FAILED,
                                 new AiError(AiError.Code.PROVIDER_UNAVAILABLE, null), AiUsage.MISSING, true, false));
+                        return;
+                    }
+                    if (outlineDeltas != null && request.stepId.equals("outline")) {
+                        long sequence = 2;
+                        for (String delta : outlineDeltas) listener.onEvent(AiEvent.text(request, sequence++, delta));
+                        listener.onEvent(AiEvent.terminal(request, sequence, AiEvent.Type.COMPLETED, null,
+                                new AiUsage(10L, 5L, 15L, 0L, null), false, true));
                         return;
                     }
                     String text = matches(emptyStep, request) ? "" : answer(request);
