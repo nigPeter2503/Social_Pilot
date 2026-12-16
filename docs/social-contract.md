@@ -279,7 +279,7 @@ bỏ kết quả revision cũ. Việc kiểm tra revision và ghi dữ liệu ph
 | Dữ liệu | Xử lý | Owner |
 |---|---|---|
 | Token | Xóa kho bí mật/tham chiếu | Minh phối hợp phần lưu bí mật |
-| Job chưa gửi | Hủy | Minh |
+| Job chưa gửi | Xóa trong transaction thu hồi kết nối của đúng kênh/revision khi chưa có dấu dispatch hoặc kết quả. Room xóa kèm khóa request. Worker đã lên lịch sẽ kết thúc khi đọc thấy job đã xóa. | Minh |
 | Publish SUCCESS/PUBLISHED_URL_PENDING/UNKNOWN | Giữ dấu vết tối thiểu tối đa 30 ngày. UNKNOWN cần đối soát trước khi gửi tiếp | Minh |
 | Comment/snapshot riêng kênh | Xóa cục bộ, chặn callback ghi lại | Nghị |
 | Tác vụ AI kênh | Hủy Future + HTTP, chặn callback | Đạt |
