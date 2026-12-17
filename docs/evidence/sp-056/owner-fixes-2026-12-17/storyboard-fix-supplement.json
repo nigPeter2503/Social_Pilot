@@ -1,0 +1,38 @@
+{
+  "schema": "sp056-storyboard-owner-fix/1",
+  "rc": null,
+  "video": "NOT_RECORDED",
+  "baseStoryboard": "docs/evidence/sp-056/updates-2026-12-17/storyboard-steps.json",
+  "cases": [
+    {
+      "requirement": "F7.N3",
+      "evidence": "E056",
+      "plannedClicks": [
+        "Mở mục tiêu trên RC đã bind",
+        "Chọn goal có baseline cũng là point tại start",
+        "Mở source details"
+      ],
+      "input": "baseline100,target120,start1000,only actual=baseline100,now1600",
+      "expected": "actual100/progress0, baselineSources và actualSources cùng ref; UNKNOWN không bịa ref",
+      "provider": "Nghị/Thiện",
+      "sourceKind": "SYNTHETIC_CORE_FIXTURE",
+      "runtimeUi": "NOT_RUN_WAIT_BINDING_RC",
+      "video": "NOT_RECORDED"
+    },
+    {
+      "requirement": "F7.N2",
+      "evidence": "E057",
+      "plannedClicks": [
+        "Mở report trên RC đã bind",
+        "Dùng controlled provider fixture trả duplicate language/claim value",
+        "Quan sát error"
+      ],
+      "input": "duplicate same/different decoded field trước/sau ở mọi object",
+      "expected": "INVALID_REPORT, không publish JSON mâu thuẫn; callback generation/current source giữ nguyên",
+      "provider": "Nghị/Đạt",
+      "sourceKind": "SYNTHETIC_VALIDATOR_AND_FAKE_GATEWAY",
+      "runtimeUi": "NOT_RUN_WAIT_BINDING_RC",
+      "video": "NOT_RECORDED"
+    }
+  ]
+}

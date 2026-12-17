@@ -885,6 +885,100 @@
         "F7.N2"
       ],
       "remoteBytesVerified": true
+    },
+    {
+      "id": "E056",
+      "file": "docs/evidence/sp-048/owner-fix-2026-12-17/execution.json",
+      "sourceSha": "afd105dab63e67f1b63ce07d8460350c1347d1ee",
+      "gitBlob": "ac5602672c8ed1b5e8e3c534b8c03590a385d0e3",
+      "contentSha256": "655e8de17d0f2d2ccbfe64e1e210949c0e290934e31580574080ef176765ee7e",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/afd105dab63e67f1b63ce07d8460350c1347d1ee/docs/evidence/sp-048/owner-fix-2026-12-17/execution.json",
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "actualExecutionSource": "be07c145857755b8ca5fd412e46705350e563728 + workingTreeManifest 3e44e100793bb58b3323ed0369cffa9962371784eccadf5b6f7ffea119171587",
+      "executor": "Nghị/bob35306 local synthetic JVM checks; SQL candidate only for E060",
+      "observedAt": "2026-12-17T15:21:37.962Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.N3"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E057",
+      "file": "docs/evidence/sp-050/owner-fix-2026-12-17/execution.json",
+      "sourceSha": "2785ce5399f8c798c0b55291da5ee83051e436d8",
+      "gitBlob": "a3ceb48b945cb195fe3def51a339ff4b53c8d6b0",
+      "contentSha256": "da9e1a433c8d5642ec031391e763f264a1a6282b2d336ca11548dd5ae852d754",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2785ce5399f8c798c0b55291da5ee83051e436d8/docs/evidence/sp-050/owner-fix-2026-12-17/execution.json",
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "actualExecutionSource": "40698d654ec491053ddc0c07577daf41c5363e2e + workingTreeManifest f3968114a83100af3ada82a80bd8ce9b906b3476210bb28dfd04df23e23c035e",
+      "executor": "Nghị/bob35306 local synthetic JVM checks; SQL candidate only for E060",
+      "observedAt": "2026-12-17T15:21:37.962Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.N2"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E058",
+      "file": "docs/evidence/sp-043/owner-fix-2026-12-17/execution.json",
+      "sourceSha": "90ca6ac527b5c98e06351e74ad4d9af239bedf87",
+      "gitBlob": "cde49be992a93bb31a9bcbda20280cf73bdc6383",
+      "contentSha256": "bb66b34033e120347501c3113a6ec603dca60967da9d2353192cfdab3a96028d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/90ca6ac527b5c98e06351e74ad4d9af239bedf87/docs/evidence/sp-043/owner-fix-2026-12-17/execution.json",
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "actualExecutionSource": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09 + workingTreeManifest d7c487461ddf3185870ce47d9a1404038aa4e83a503ffb89d63ef82a2b082414",
+      "executor": "Nghị/bob35306 local synthetic JVM checks; SQL candidate only for E060",
+      "observedAt": "2026-12-17T15:21:37.962Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E059",
+      "file": "docs/evidence/sp-044/owner-fix-2026-12-17/execution.json",
+      "sourceSha": "07b67ce811a14a8564335b6e5854a3bd33b0a904",
+      "gitBlob": "8247f5f7ea0aa77c41ebd6a9c5222af1363afe16",
+      "contentSha256": "565368017b53f6cdc1c17695efcaf5fee2d6766c346793ca08d1d0b78855efd0",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/07b67ce811a14a8564335b6e5854a3bd33b0a904/docs/evidence/sp-044/owner-fix-2026-12-17/execution.json",
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "actualExecutionSource": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd + workingTreeManifest 1a6a32888731a0c46995ae238dff9864e5c2eb1ecb690d274263cbbdbc952bce",
+      "executor": "Nghị/bob35306 local synthetic JVM checks; SQL candidate only for E060",
+      "observedAt": "2026-12-17T15:21:37.962Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F6.B5"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E060",
+      "file": "docs/evidence/sp-046/owner-fix-2026-12-17/execution.json",
+      "sourceSha": "2e63d5b0d55525532eac5f72fc2a3f0e9186c18f",
+      "gitBlob": "36ca94d4b1c2fca6def3b3afb92de987b155589e",
+      "contentSha256": "a27c2149567b401e040d7cc31b0ede9566fd419f53af0a3d98675597fd492fd8",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2e63d5b0d55525532eac5f72fc2a3f0e9186c18f/docs/evidence/sp-046/owner-fix-2026-12-17/execution.json",
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "actualExecutionSource": "4e0b8d013dba422e1f69e23167541afd828925ff + workingTreeManifest 7d17a127b283233f9e33c64d8b835ec5b87c407d438f14997ce7c1f12f781d70",
+      "executor": "Nghị/bob35306 local synthetic JVM checks; SQL candidate only for E060",
+      "observedAt": "2026-12-17T15:21:37.962Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "remoteBytesVerified": true
     }
   ],
   "latestUpdate": {
@@ -928,6 +1022,11 @@
   "readyInputCapture": {
     "file": "docs/evidence/sp-056/updates-2026-12-17/capture.json",
     "sourceBaseSha": "9498a743eddab47927d748049a60f4e47da8f279",
+    "acceptance": false
+  },
+  "ownerFixCapture": {
+    "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/capture.json",
+    "base": "b7fb84ddef24d5b1c4c61c0eb5398845e054efa5",
     "acceptance": false
   }
 }

@@ -1,0 +1,77 @@
+{
+  "schema": "sp056-owner-fix-execution/1",
+  "sp": "sp056",
+  "pr": 153,
+  "sourceBaseSha": "b7fb84ddef24d5b1c4c61c0eb5398845e054efa5",
+  "workingTreeManifest": [
+    {
+      "file": "docs/evidence/sp-056/evidence-index.json",
+      "sha256Utf8Lf": "4d0738d2b017145e1920ac4b4c9f2b59f18cce0d98ef88ba033ef591648d99c1"
+    },
+    {
+      "file": "docs/evidence/sp-056/matrix.json",
+      "sha256Utf8Lf": "83675a0cf15ad96a94774a0dabcc159311ce7d9a3e64c464a1db2a0c2dd24746"
+    },
+    {
+      "file": "docs/sp-056-storyboard.md",
+      "sha256Utf8Lf": "a54394fc34a71cd818078367d1fa4111e897fbe47d390d141028586561c58bd7"
+    },
+    {
+      "file": "docs/sp-056-working-matrix.md",
+      "sha256Utf8Lf": "bb3b57fe6bd3e70036e83bede85aca9da0e89e66ef530a75f618c20c061720fa"
+    },
+    {
+      "file": "docs/verify-sp-056.cjs",
+      "sha256Utf8Lf": "d7db049353ef0ce1fcc9f908eb53053c2222905abf6c2d64bc8c8a6ee04b1810"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/README.md",
+      "sha256Utf8Lf": "f2e236cb5dcc9272d15d171a362c4c44ad6478b41358c65053ca2c50eafb3c59"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/capture.json",
+      "sha256Utf8Lf": "0e583766aeb0ab79b54d9754cc65ab20a9d3da6263ca2953d14434ef61925f27"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E056.json",
+      "sha256Utf8Lf": "655e8de17d0f2d2ccbfe64e1e210949c0e290934e31580574080ef176765ee7e"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E057.json",
+      "sha256Utf8Lf": "da9e1a433c8d5642ec031391e763f264a1a6282b2d336ca11548dd5ae852d754"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E058.json",
+      "sha256Utf8Lf": "bb66b34033e120347501c3113a6ec603dca60967da9d2353192cfdab3a96028d"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E059.json",
+      "sha256Utf8Lf": "565368017b53f6cdc1c17695efcaf5fee2d6766c346793ca08d1d0b78855efd0"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E060.json",
+      "sha256Utf8Lf": "a27c2149567b401e040d7cc31b0ede9566fd419f53af0a3d98675597fd492fd8"
+    },
+    {
+      "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/storyboard-fix-supplement.json",
+      "sha256Utf8Lf": "a379e27743c766abb4d1ca8a84286c498fff251327b0e174b20748fa2695ed93"
+    },
+    {
+      "file": "docs/verify-sp056-owner-fixes.cjs",
+      "sha256Utf8Lf": "79d2831d3051c15aadbf740ecc92bf73255a41d6d34d12a6bc781afb73ac16cb"
+    }
+  ],
+  "workingTreeManifestSha256": "31b14e62d812b0633f3a79ffecaa60b2214a9633442ca262c763b3ded79d628b",
+  "actual": "PASS",
+  "command": "node docs/verify-sp-056.cjs; GitHub bytes/Git blob/source manifest readback; git diff --check",
+  "output": "{\n  \"commitments\": 44,\n  \"B\": 33,\n  \"N\": 11,\n  \"optional\": 2,\n  \"counts\": {\n    \"MỘT_PHẦN\": 19,\n    \"CHƯA_KẾT_LUẬN\": 20,\n    \"BỊ_CHẶN\": 5\n  },\n  \"total\": 44,\n  \"locked\": false\n}\n{\"status\":\"PASS\",\"sources\":6,\"preservedEvidence\":49,\"totalEvidence\":60,\"storyboardSteps\":44,\"products\":8,\"rc\":null,\"locked\":false,\"video\":\"NOT_RECORDED\",\"accepted\":0}\n{\"status\":\"PASS\",\"preservedEvidence\":55,\"totalEvidence\":60,\"unchangedRows\":46,\"fixEvidence\":5,\"accepted\":0,\"rc\":null,\"locked\":false,\"video\":\"NOT_RECORDED\"}\n",
+  "device": "NOT_RUN_DOCS_ONLY",
+  "room": "NOT_RUN",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "metaCalls": 0,
+  "realAi": 0,
+  "at": "2026-12-17T15:21:41.927Z"
+}

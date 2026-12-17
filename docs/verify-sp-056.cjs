@@ -107,3 +107,5 @@ const result={commitments:44,B:33,N:11,optional:2,counts,total:Object.values(cou
 
 // New source/result capture and storyboard must preserve all historical acceptance rows.
 require("./verify-sp056-ready-inputs.cjs");
+
+require("./verify-sp056-owner-fixes.cjs");

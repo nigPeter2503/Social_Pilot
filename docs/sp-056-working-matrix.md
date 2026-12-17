@@ -1,3 +1,5 @@
+> Owner fixes17/12: [E056–E060 và storyboard supplement](evidence/sp-056/owner-fixes-2026-12-17/README.md); không đổi nghiệm thu/RC/video.
+
 > Cập nhật17/12: [E050–E055 source/result mới, storyboard44bước và manifest](evidence/sp-056/updates-2026-12-17/README.md); status/RC/signoff giữ nguyên.
 
 # SP056 working acceptance matrix — 16/12/2026
