@@ -1,6 +1,7 @@
 package com.socialpilot.app.core;
 
 import android.content.Context;
+import android.graphics.BitmapFactory;
 import androidx.annotation.NonNull;
 import androidx.work.Constraints;
 import androidx.work.Data;
@@ -17,6 +18,7 @@ import com.socialpilot.app.data.local.PublishJobEntity;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostInput;
 import com.socialpilot.app.data.local.publishedpost.PublishedPostScope;
 import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
+import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.ChannelRepository;
 import com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse;
 import com.socialpilot.app.domain.contract.social.CapabilityAvailability;
@@ -47,9 +49,13 @@ public final class PublishJobWorker extends Worker {
     }
 
     @NonNull @Override public Result doWork() {
+        AppContainer app = ((SocialPilotApplication) getApplicationContext()).container();
+        return runJob(app, app.metaPublish);
+    }
+
+    Result runJob(AppContainer app, MetaPublishAdapter publisher) {
         String id = getInputData().getString(JOB_ID);
         if (id == null) return Result.failure();
-        AppContainer app = ((SocialPilotApplication) getApplicationContext()).container();
         PublishJobDao dao = app.database.publishJobs();
         PublishJobEntity job = dao.job(id);
         if (job == null) return Result.success();
@@ -64,11 +70,11 @@ public final class PublishJobWorker extends Worker {
         }
         OAuthExchangeResponse credential = app.channels.credential(channel.scope);
         if (credential == null) return reject(dao, id, SocialError.Code.AUTH_REQUIRED);
-        if ("QUEUED".equals(job.state)) return sendPhoto(app, dao, job, channel, credential);
-        return readCompletion(app, dao, job, channel, credential);
+        if ("QUEUED".equals(job.state)) return sendPhoto(app, publisher, dao, job, channel, credential);
+        return readCompletion(app, publisher, dao, job, channel, credential);
     }
 
-    private Result sendPhoto(AppContainer app, PublishJobDao dao, PublishJobEntity job,
+    private Result sendPhoto(AppContainer app, MetaPublishAdapter publisher, PublishJobDao dao, PublishJobEntity job,
             ChannelRepository.Snapshot channel, OAuthExchangeResponse credential) {
         if (channel.info.platform != Platform.FACEBOOK) return reject(dao, job.jobId, SocialError.Code.UNSUPPORTED_OPERATION);
         CapabilityAvailability capability = channel.capability(SocialOperation.PUBLISH_IMAGE).availability;
@@ -86,8 +92,17 @@ public final class PublishJobWorker extends Worker {
         if (image == null || image.length() == 0 || image.length() > 10_000_000L) {
             return reject(dao, job.jobId, SocialError.Code.INVALID_CONTENT);
         }
+        // ImageStore references end in .png even when the approved bytes encode a JPEG.
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(image.getAbsolutePath(), bounds);
+        String mimeType = bounds.outMimeType;
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0
+                || !("image/jpeg".equals(mimeType) || "image/png".equals(mimeType))) {
+            return reject(dao, job.jobId, SocialError.Code.INVALID_CONTENT);
+        }
         try {
-            app.metaPublish.verifyFacebookPage(credential);
+            publisher.verifyFacebookPage(credential);
         } catch (InstagramGraphClient.AuthorizationExpired expired) {
             app.channels.requireReconnect(channel.scope);
             return reject(dao, job.jobId, SocialError.Code.AUTH_REQUIRED);
@@ -102,21 +117,21 @@ public final class PublishJobWorker extends Worker {
         if (dispatch == null) return reject(dao, job.jobId, SocialError.Code.APPROVAL_REQUIRED);
         if (isStopped()) return Result.success();
         // The claim is durable. A restart in the following window goes to UNKNOWN.
-        PublishResult sent = app.metaPublish.publishFacebook(dispatch, credential, image, "image/png", version.text);
+        PublishResult sent = publisher.publishFacebook(dispatch, credential, image, mimeType, version.text);
         if (!dao.recordResult(job.jobId, sent)) return Result.success();
         if (sent.outcome != PublishResult.Outcome.PUBLISHED_URL_PENDING) return Result.success();
-        return readCompletion(app, dao, dao.job(job.jobId), channel, credential);
+        return readCompletion(app, publisher, dao, dao.job(job.jobId), channel, credential);
     }
 
-    private Result readCompletion(AppContainer app, PublishJobDao dao, PublishJobEntity job,
+    private Result readCompletion(AppContainer app, MetaPublishAdapter publisher, PublishJobDao dao, PublishJobEntity job,
             ChannelRepository.Snapshot channel, OAuthExchangeResponse credential) {
         if (job == null || isStopped()) return Result.success();
         PublishRequest dispatch = new PublishRequest(job.dispatchId, job.channelId,
                 job.connectionRevision, job.approvedVersionId);
-        PublishResult result = app.metaPublish.readPermalink(dispatch, credential, job.postId);
+        PublishResult result = publisher.readPermalink(dispatch, credential, job.postId);
         if (result.outcome != PublishResult.Outcome.SUCCESS) return retryRead();
         try {
-            PublishedPostInput post = app.metaPublish.verifyPublishedPost(result,
+            PublishedPostInput post = publisher.verifyPublishedPost(result,
                     PublishedPostScope.from(channel.info), credential, System.currentTimeMillis());
             return dao.complete(job.jobId, result, post, app.publishedPosts) != null ? Result.success() : retryRead();
         } catch (IOException readFailed) {
