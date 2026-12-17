@@ -1,0 +1,372 @@
+{
+  "schema": "sp050-template-proposal/1",
+  "status": "PROPOSED_FOR_THIEN_CONFIRMATION",
+  "principleAckAlreadyReceived": "https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7727855595",
+  "screenOwner": "Nghi",
+  "templates": [
+    {
+      "code": "OBSERVATION",
+      "vi": "Quan sát: {metric} = {value} {unit} trong {period}.",
+      "en": "Observation: {metric} = {value} {unit} during {period}.",
+      "placeholders": [
+        "metric",
+        "value",
+        "unit",
+        "period"
+      ],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "INSUFFICIENT_DATA",
+      "vi": "Chưa đủ dữ liệu cho {metric}: {reason}.",
+      "en": "Insufficient data for {metric}: {reason}.",
+      "placeholders": [
+        "metric",
+        "reason"
+      ],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "CONTENT_MAY_CONTRIBUTE",
+      "vi": "Giả thuyết chưa được chứng minh: nội dung có thể liên quan đến thay đổi của {metric}.",
+      "en": "Unproven hypothesis: content may relate to the change in {metric}.",
+      "placeholders": [
+        "metric"
+      ],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "COLLECT_MORE",
+      "vi": "Cần bổ sung dữ liệu có quyền sử dụng cho {metric}.",
+      "en": "Obtain permitted additional data for {metric}.",
+      "placeholders": [
+        "metric"
+      ],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "REVIEW_CONTENT",
+      "vi": "Xem lại nội dung cùng bằng chứng của {metric}.",
+      "en": "Review content alongside evidence for {metric}.",
+      "placeholders": [
+        "metric"
+      ],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "NONE",
+      "vi": "Đủ dữ liệu trong phạm vi đã khai báo.",
+      "en": "Data available for the declared scope.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "MISSING",
+      "vi": "Chưa có dữ liệu.",
+      "en": "Data missing.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "PARTIAL",
+      "vi": "Dữ liệu một phần; không coi là tổng đầy đủ.",
+      "en": "Partial data; this is not a complete total.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "STALE",
+      "vi": "Dữ liệu cũ tại {timestamp}.",
+      "en": "Stale data as of {timestamp}.",
+      "placeholders": [
+        "timestamp"
+      ],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "CONFLICT",
+      "vi": "Nguồn xung đột; chưa thể công bố giá trị.",
+      "en": "Conflicting sources; value unavailable.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "COUNTER_RESET",
+      "vi": "Bộ đếm đã reset.",
+      "en": "Counter reset.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "OVERLAP",
+      "vi": "Khoảng đo chồng lấn.",
+      "en": "Measurement intervals overlap.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "MISSING_DENOMINATOR_OR_NUMERATOR",
+      "vi": "Thiếu tử số hoặc mẫu số.",
+      "en": "Numerator or denominator missing.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "ZERO_DENOMINATOR",
+      "vi": "Không tính tỷ lệ vì mẫu số bằng 0.",
+      "en": "Rate unavailable because the denominator is zero.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "INCOMPATIBLE_WINDOW",
+      "vi": "Khoảng đo không tương thích.",
+      "en": "Incompatible measurement windows.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "DUPLICATE_SOURCE",
+      "vi": "Nguồn bị trùng định danh.",
+      "en": "Duplicate source identity.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "SCOPE_REVISION",
+      "vi": "Sai phạm vi hoặc revision.",
+      "en": "Scope or revision mismatch.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "DEFINITION_UNIT",
+      "vi": "Sai định nghĩa hoặc đơn vị.",
+      "en": "Definition or unit mismatch.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "OUTSIDE_WEEK",
+      "vi": "Nguồn ngoài kỳ.",
+      "en": "Source outside the week.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "INVALID_BOUNDS",
+      "vi": "Mốc thời gian không hợp lệ.",
+      "en": "Invalid time bounds.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT_FROM_VALIDATED_OUTPUT_ONLY",
+      "citation": "frozen row.sourceIds only; no AI-supplied URL",
+      "confirmedBy": null
+    },
+    {
+      "code": "STALE_CONTEXT",
+      "vi": "Ngữ cảnh đã thay đổi; hãy chọn lại nguồn.",
+      "en": "Context changed; select the source again.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "ADMISSION_EXCEPTION",
+      "vi": "Không thể tiếp nhận yêu cầu.",
+      "en": "Unable to admit the request.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "LEDGER_WRITE_FAILED",
+      "vi": "Chưa ghi được usage; cần đối soát.",
+      "en": "Usage could not be recorded; reconciliation required.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "BUDGET_STOPPED",
+      "vi": "Đã dừng theo ngân sách.",
+      "en": "Stopped by the budget gate.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "INVALID_REPORT",
+      "vi": "Kết quả không khớp nguồn đã đóng băng.",
+      "en": "Result does not match the frozen sources.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "NO_MODEL_SELECTED",
+      "vi": "Chưa chọn model.",
+      "en": "No model selected.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "MODEL_BLOCKED",
+      "vi": "Model chưa đủ điều kiện.",
+      "en": "Model is blocked.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_NOT_REGISTERED",
+      "vi": "Provider chưa sẵn sàng.",
+      "en": "Provider is not registered.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "KEY_NOT_USABLE",
+      "vi": "Thông tin xác thực provider chưa dùng được.",
+      "en": "Provider credential is not usable.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "BUDGET_NOT_CONFIGURED",
+      "vi": "Chưa có sổ ngân sách production.",
+      "en": "Production budget ledger is not configured.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "BUDGET_NOT_SET",
+      "vi": "Chưa đặt trần ngân sách.",
+      "en": "Budget caps are not set.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "BUDGET_LIMIT_REACHED",
+      "vi": "Đã chạm trần ngân sách.",
+      "en": "Budget limit reached.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "DUPLICATE_REQUEST",
+      "vi": "Yêu cầu đã tồn tại; cần đối soát trước khi thử lại.",
+      "en": "Request already exists; reconcile before retrying.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "STALE_CHANNEL",
+      "vi": "Kết nối kênh đã thay đổi.",
+      "en": "Channel connection changed.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "WORKER_UNAVAILABLE",
+      "vi": "Tác vụ nền chưa sẵn sàng.",
+      "en": "Worker is unavailable.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_PREPARE_FAILED",
+      "vi": "Chưa chuẩn bị được yêu cầu provider.",
+      "en": "Provider request preparation failed.",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_STARTED",
+      "vi": "Provider chưa trả kết quả hoàn chỉnh hợp lệ (STARTED).",
+      "en": "Provider did not return a valid complete result (STARTED).",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_TEXT_DELTA",
+      "vi": "Provider chưa trả kết quả hoàn chỉnh hợp lệ (TEXT_DELTA).",
+      "en": "Provider did not return a valid complete result (TEXT_DELTA).",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_COMPLETED",
+      "vi": "Provider chưa trả kết quả hoàn chỉnh hợp lệ (COMPLETED).",
+      "en": "Provider did not return a valid complete result (COMPLETED).",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_FAILED",
+      "vi": "Provider chưa trả kết quả hoàn chỉnh hợp lệ (FAILED).",
+      "en": "Provider did not return a valid complete result (FAILED).",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    },
+    {
+      "code": "PROVIDER_CANCELLED",
+      "vi": "Provider chưa trả kết quả hoàn chỉnh hợp lệ (CANCELLED).",
+      "en": "Provider did not return a valid complete result (CANCELLED).",
+      "placeholders": [],
+      "rendering": "PLAIN_TEXT",
+      "confirmedBy": null
+    }
+  ]
+}
