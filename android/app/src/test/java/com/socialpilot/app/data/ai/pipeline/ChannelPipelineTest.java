@@ -231,6 +231,22 @@ public final class ChannelPipelineTest {
         assertEquals(0, budget.count("release:"));
     }
 
+    @Test public void failedDispatchClaimReleasesPrimaryWithoutPreparingBackup() {
+        budget.failNextClaim = true;
+        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
+        ChannelBranch branch = session.snapshot().branch("page-1");
+        StageResult stage = branch.stage(PipelineStage.OUTLINE);
+        assertEquals(ChannelBranch.Status.FAILED, branch.status);
+        assertEquals(StageResult.Status.FAILED, stage.status);
+        assertEquals(1, stage.attempt);
+        assertEquals(1, provider.prepared.size());
+        assertEquals(provider.prepared.get(0).requestId, stage.requestId);
+        assertEquals(UsageRecord.Settlement.RELEASED, stage.settlement);
+        assertEquals(1, budget.count("reserve:"));
+        assertEquals(1, budget.count("release:"));
+        assertTrue(secondary.prepared.isEmpty());
+    }
+
     @Test public void ledgerFailurePreventsFallbackEvenForAnAvailabilityError() {
         provider.unsentStep = "*/outline";
         budget.failNextComplete = true;

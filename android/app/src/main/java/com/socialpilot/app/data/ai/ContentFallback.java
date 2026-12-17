@@ -41,7 +41,7 @@ public final class ContentFallback {
         AiEvent event = first.terminal;
         UsageRecord row = first.usage;
         if (request == null || request.task != AiRequest.Task.TEXT || first.budgetStopped
-                || first.ledgerWriteFailed || event.type != AiEvent.Type.FAILED
+                || first.dispatchClaimFailed || first.ledgerWriteFailed || event.type != AiEvent.Type.FAILED
                 || event.mayHaveDispatched || event.partial || !first.text.isEmpty()
                 || event.usage.state != AiUsage.State.MISSING
                 || row == null || row.settlement != UsageRecord.Settlement.RELEASED

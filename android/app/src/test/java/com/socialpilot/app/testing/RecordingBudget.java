@@ -28,6 +28,7 @@ public final class RecordingBudget implements AttemptLedger {
     /** Clock the fake pins each reservation's period with, like the ledger does inside reserve. */
     public Clock clock = System::currentTimeMillis;
     /** Fault injection: the next complete() throws and stores nothing. */
+    public volatile boolean failNextClaim;
     public volatile boolean failNextComplete;
     /** Runs right after an admitted reserve, like another thread changing the caps. */
     public volatile Runnable afterReserve;
@@ -72,6 +73,10 @@ public final class RecordingBudget implements AttemptLedger {
     }
 
     @Override public synchronized boolean claimDispatch(String requestId) {
+        if (failNextClaim) {
+            failNextClaim = false;
+            throw new IllegalStateException("fixture: dispatch claim failed");
+        }
         return pinned.containsKey(requestId) && !usage.records.containsKey(requestId);
     }
 

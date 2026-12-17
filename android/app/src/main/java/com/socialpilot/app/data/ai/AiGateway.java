@@ -133,9 +133,11 @@ public final class AiGateway {
          * held (recovered as UNCERTAIN at next start); never treat it as free or settled.
          */
         public final boolean ledgerWriteFailed;
+        // A failed dispatch claim can still be followed by a successful release.
+        final boolean dispatchClaimFailed;
 
         Finished(AiRequest request, String requestId, AiEvent terminal, String text, UsageRecord usage, boolean budgetStopped,
-                 boolean ledgerWriteFailed) {
+                 boolean ledgerWriteFailed, boolean dispatchClaimFailed) {
             this.request = request;
             this.requestId = requestId;
             this.terminal = terminal;
@@ -143,6 +145,7 @@ public final class AiGateway {
             this.usage = usage;
             this.budgetStopped = budgetStopped;
             this.ledgerWriteFailed = ledgerWriteFailed;
+            this.dispatchClaimFailed = dispatchClaimFailed;
         }
     }
 
@@ -300,6 +303,7 @@ public final class AiGateway {
         private volatile boolean cancelled;
         private volatile boolean retired;
         private volatile boolean budgetStopped;
+        private boolean dispatchClaimFailed;
         private volatile AiProvider.Attempt attempt;
 
         Run(AiRequest request, ModelEntry entry, Callback callback, Supplier<Boolean> activeScope) {
@@ -356,6 +360,7 @@ public final class AiGateway {
             try {
                 permitted = ledger.claimDispatch(request.requestId);
             } catch (RuntimeException failed) {
+                dispatchClaimFailed = true;
                 finish(AiEvent.terminal(request, 1, AiEvent.Type.FAILED,
                         new AiError(AiError.Code.PROVIDER_UNAVAILABLE, null), AiUsage.MISSING, false, false), true);
                 return;
@@ -437,7 +442,7 @@ public final class AiGateway {
             } finally {
                 callback.onFinished(new Finished(discard ? null : request, request.requestId, delivered,
                         discard ? "" : text.toString(), discard ? null : record, budgetStopped,
-                        record == null));
+                        record == null, dispatchClaimFailed));
             }
         }
     }
