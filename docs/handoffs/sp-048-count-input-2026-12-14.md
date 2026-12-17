@@ -1,3 +1,5 @@
+> Cập nhật 17/12: envelope đã triển khai tại GoalReadEnvelope; phần DRAFT bên dưới là lịch sử. Xem [mapping nguồn SP046 → goal hiện tại](sp048-sp046-source-mapping-2026-12-17.md) cho mapper, metadata còn thiếu và giới hạn DELTA.
+
 # SP048 — count input and metadata handoff
 
 14/12/2026 · Asia/Ho_Chi_Minh. Uses [Thiện's consumer decision](https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7675912491). This is implemented module input behavior plus a **DRAFT metadata proposal**, not Room/restart acceptance.
