@@ -33,10 +33,11 @@ public final class TextRevision {
         // Stop at explicit sentence punctuation and retain the exact following separator/body.
         for (int i = 0; i < limit; i++) {
             char punctuation = text.charAt(i);
-            if (punctuation != '.' && punctuation != '!' && punctuation != '?') continue;
+            if (punctuation != '.' && punctuation != '!' && punctuation != '?' && punctuation != '…') continue;
             int boundary = i + 1;
             while (boundary < limit && "\"'’”)]".indexOf(text.charAt(boundary)) >= 0) boundary++;
-            if (boundary == limit || Character.isWhitespace(text.charAt(boundary))) {
+            if (boundary == limit || Character.isWhitespace(text.charAt(boundary))
+                    || (punctuation != '.' && Character.getType(text.codePointAt(boundary)) == Character.OTHER_SYMBOL)) {
                 end = boundary; break;
             }
         }

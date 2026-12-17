@@ -37,4 +37,13 @@ public final class TextRevisionTest {
             assertThrows(RuntimeException.class, () -> TextRevision.hooks(json));
         }
     }
+
+    @Test public void hookPreservesOfferAfterEllipsisOrAdjacentEmoji() {
+        for (String suffix : new String[]{" Giảm 10% đến Chủ nhật.", "🔥 Giảm 10% đến Chủ nhật."}) {
+            String opening = suffix.startsWith(" ") ? "Cà phê mới đây…" : "Sắp mở bán!";
+            String caption = opening + suffix;
+            assertEquals("Hook B" + suffix,
+                    TextRevision.replace(caption, 0, TextRevision.openingEnd(caption), "Hook B"));
+        }
+    }
 }
