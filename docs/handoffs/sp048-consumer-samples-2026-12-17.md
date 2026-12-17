@@ -20,3 +20,5 @@ Thiện/SP049: nạp theo case.id; format progressExact, giữ completion/reason
 Đạt: payload cho goal_revisions + baseline refs composite FK; cần quyết định model cuối theo đề xuất đã có: cache key sourceSetHash/queryKey, current-scope+CAS transaction, rollback revision/refs, retention referenced source và disconnect A≤r giữ B/r+1. Lịch12→13 chỉ dự kiến, không xin lại precision/envelope ACK. WritePort trong test chỉ xác thực write intent, không là Room. Runtime save/observe/restart NOT_RUN.
 
 Nghị producer: current scope/registry authoritative version và quality binding còn thiếu ở runtime; sample không cấp authority. ENGAGEMENT_INCREASE từ raw cumulative/observed total trả DELTA_EVIDENCE_REQUIRED: cần interval đóng góp, cohort/ownership, source refs và coverage/reset proof, không tự lấy total làm mức tăng. Giữ gate hiện hành của Minh.
+
+Bộ29ca tách missing-baseline lúc save (INVALID/INVALID_SOURCE, không ghi) và read-missing-baseline cho goal đã có nhưng thiếu baseline refs (UNKNOWN/MISSING_BASELINE, actual/progress=null). readOnlyExisting là chế độ fixture đọc domain, không tuyên bố dữ liệu Room đã tồn tại.

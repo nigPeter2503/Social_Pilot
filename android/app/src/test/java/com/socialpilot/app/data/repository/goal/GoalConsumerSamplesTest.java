@@ -76,11 +76,16 @@ public class GoalConsumerSamplesTest {
         GoalDefinition g = goal(r, omitted ? List.of() : List.of(bm.value().source().sample().id));
         Map<String, GoalSample> baselines = Map.of(bm.value().source().sample().id, bm.value().source().sample());
         // SAVED here means the editor reached a test WritePort; it makes no durability claim.
+        boolean readOnly = r.has("readOnlyExisting") && r.get("readOnlyExisting").getAsBoolean();
+        GoalDefinition calculationGoal = g;
+        if (!readOnly) {
         var edit = new GoalRevisionEditor((revision, previous, key, connection) -> GoalRevisionEditor.WriteOutcome.SAVED)
                 .saveRevision(new GoalRevisionEditor.Input(g, string(r, "baseline"), string(r, "target")),
                         0, g.scope, g.connectionRevision, baselines, number(r, "now"));
         if (edit.status() != GoalRevisionEditor.Status.SAVED) return response("EDITOR", edit);
-        var p = GoalCalculator.calculate(edit.revision().goal, g.scope, g.connectionRevision,
+        calculationGoal = edit.revision().goal;
+        }
+        var p = GoalCalculator.calculate(calculationGoal, g.scope, g.connectionRevision,
                 baselines, List.of(am.value().source().sample()), number(r, "now"));
         var metadata = new GoalReadEnvelope.Metadata(g.goalId,
                 r.has("envelopeRevision") ? number(r, "envelopeRevision") : g.revision,
