@@ -1,3 +1,5 @@
+> Cập nhật17/12: [E050–E055 source/result mới, storyboard44bước và manifest](evidence/sp-056/updates-2026-12-17/README.md); status/RC/signoff giữ nguyên.
+
 # SP056 working acceptance matrix — 16/12/2026
 
 [Main sync and independent review E047–E049](evidence/sp-056/updates-2026-12-16/README.md) — source-pinned branch QA, not common-RC acceptance.

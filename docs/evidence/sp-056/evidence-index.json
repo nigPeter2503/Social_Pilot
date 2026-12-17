@@ -773,6 +773,118 @@
         "F7.N2",
         "F7.N3"
       ]
+    },
+    {
+      "id": "E050",
+      "file": "docs/evidence/sp-048/source-mapping-2026-12-17/results.json",
+      "sourceSha": "1f74454e8a49155520e423a8b1e46a76a5f8cf2a",
+      "gitBlob": "b59c2083a440cbde19d5fbbef7a536ff7ce2b913",
+      "contentSha256": "2d4000c9143d092078b93894d1d44962a5fd4c7091e79fe6f686a8f83d2dd6f4",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f74454e8a49155520e423a8b1e46a76a5f8cf2a/docs/evidence/sp-048/source-mapping-2026-12-17/results.json",
+      "kind": "LOCAL_SOURCE_MAPPER_FIXTURE_NOT_ROOM",
+      "executor": "Nghị/bob35306 local checks; no owner signoff",
+      "actualExecutionSource": "f13257fe8a711014e0af31898cc39bbc96ffdace + receipt.sourceManifest (865 JVM historical, not additive)",
+      "observedAt": "2026-12-17T14:52:24.122Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.N3"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E051",
+      "file": "docs/evidence/sp-048/consumer-2026-12-17/execution.json",
+      "sourceSha": "be07c145857755b8ca5fd412e46705350e563728",
+      "gitBlob": "ff606f91cd3db2544d086967532056ea31612317",
+      "contentSha256": "8179ad86f5812bab4718eec6097e8f92ade0c6665b94aa539dfeb22eba020cea",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/be07c145857755b8ca5fd412e46705350e563728/docs/evidence/sp-048/consumer-2026-12-17/execution.json",
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "executor": "Nghị/bob35306 local checks; no owner signoff",
+      "actualExecutionSource": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "observedAt": "2026-12-17T14:52:24.122Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.N3"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E052",
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/execution.json",
+      "sourceSha": "4e0b8d013dba422e1f69e23167541afd828925ff",
+      "gitBlob": "4db7094b4afafcc4f3633ec3e58a598bba12bb8c",
+      "contentSha256": "5a66a26910d5743f7bea2b6574bae4b731b5c29d0bf1ff8a90e92de75e4ec080",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/4e0b8d013dba422e1f69e23167541afd828925ff/docs/evidence/sp-046/handoff-2026-12-17/execution.json",
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "executor": "Nghị/bob35306 local checks; no owner signoff",
+      "actualExecutionSource": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "observedAt": "2026-12-17T14:52:24.122Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E053",
+      "file": "docs/evidence/sp-043/handoff-2026-12-17/execution.json",
+      "sourceSha": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+      "gitBlob": "977f9dc4139a09c2322ebad0183597c046825b6e",
+      "contentSha256": "91628b35636f4662fd2a20c8c8e540d5cf142bdcf007c37eb36c880d2435bc74",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09/docs/evidence/sp-043/handoff-2026-12-17/execution.json",
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "executor": "Nghị/bob35306 local checks; no owner signoff",
+      "actualExecutionSource": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "observedAt": "2026-12-17T14:52:24.122Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E054",
+      "file": "docs/evidence/sp-044/handoff-2026-12-17/execution.json",
+      "sourceSha": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+      "gitBlob": "df8c4ba2eb0db7d12e0b399b05f7fff0911956dc",
+      "contentSha256": "07e5952d89107ae3545752d216fcb36c2a179f4e925d797cf19d1c86703c2a1b",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3a1002e7d3f3c078c2758166059d2bb2d6f168cd/docs/evidence/sp-044/handoff-2026-12-17/execution.json",
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "executor": "Nghị/bob35306 local checks; no owner signoff",
+      "actualExecutionSource": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "observedAt": "2026-12-17T14:52:24.122Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F6.B5"
+      ],
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E055",
+      "file": "docs/evidence/sp-050/handoff-2026-12-17/execution.json",
+      "sourceSha": "40698d654ec491053ddc0c07577daf41c5363e2e",
+      "gitBlob": "ab791cb83c3273bd1d893ea1761c250ebb2fe5cb",
+      "contentSha256": "0cae9f98bdb28eb9eed325dd6912fd1ab077a7075efda5f644ba5ae7e0509488",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/40698d654ec491053ddc0c07577daf41c5363e2e/docs/evidence/sp-050/handoff-2026-12-17/execution.json",
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "executor": "Nghị/bob35306 local checks; no owner signoff",
+      "actualExecutionSource": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "observedAt": "2026-12-17T14:52:24.122Z",
+      "acceptance": false,
+      "rc": null,
+      "requirements": [
+        "F7.N2"
+      ],
+      "remoteBytesVerified": true
     }
   ],
   "latestUpdate": {
@@ -811,6 +923,11 @@
     "reviewEvidence": "E048",
     "main": "6e84da91945ee21a90299cda7a44044a604747b1",
     "readme": "docs/evidence/sp-056/updates-2026-12-16/README.md",
+    "acceptance": false
+  },
+  "readyInputCapture": {
+    "file": "docs/evidence/sp-056/updates-2026-12-17/capture.json",
+    "sourceBaseSha": "9498a743eddab47927d748049a60f4e47da8f279",
     "acceptance": false
   }
 }

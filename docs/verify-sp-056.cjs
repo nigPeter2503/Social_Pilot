@@ -104,3 +104,6 @@ for(const id of ['E047','E048','E049']){const e=index.find(e=>e.id===id);assert(
 for(const f of [integration.readme,'docs/sp-056-working-matrix.md'])for(const match of read(f).matchAll(/\]\(([^)]+)\)/g)){const target=match[1];if(!/^https?:/.test(target))assert(fs.existsSync(path.resolve(path.dirname(path.join(root,f)),target.split('#')[0])),'missing integration link '+target);}
 
 const result={commitments:44,B:33,N:11,optional:2,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),locked:false};assert(result.total===44,'status sum');console.log(JSON.stringify(result,null,2));
+
+// New source/result capture and storyboard must preserve all historical acceptance rows.
+require("./verify-sp056-ready-inputs.cjs");

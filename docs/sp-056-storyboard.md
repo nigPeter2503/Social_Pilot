@@ -1,3 +1,5 @@
+> Cập nhật17/12: [44 bước chi tiết và manifest8sản phẩm](evidence/sp-056/updates-2026-12-17/README.md). PREPARED/NOT_RECORDED; các đoạn dự kiến cần RC và UI binding thật.
+
 # SP056 proposed storyboard and handoff
 
 NOT_RECORDED. Bộ QA main5937fa6 đã có: [SP052](evidence/sp-056/updates-2026-12-15/qa-sp052.md); không phải RC/video nghiệm thu. Common RC Android/backend/APK/signer, device, execution date and owner signoff: NOT_SUPPLIED. No existing video is claimed as final RC evidence. No video editing or fabricated user actions.

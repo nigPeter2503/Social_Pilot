@@ -1,0 +1,188 @@
+{
+  "schema": "sp056-ready-input-capture/1",
+  "at": "2026-12-17T14:52:24.122Z",
+  "sourceBaseSha": "9498a743eddab47927d748049a60f4e47da8f279",
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "initialRowsHash": "f2d271fcbd537840f53552aeca6001c21762062e38d1fa10dfba3907239688e4",
+  "initialEvidenceHash": "2b5e4b2a66ba49329f6459835574f3c2a9caf8146b6f685364a7f7d7af421252",
+  "sumAcrossBranches": false,
+  "artifacts": [
+    {
+      "id": "E050",
+      "sp": "sp048",
+      "pr": 150,
+      "commit": "1f74454e8a49155520e423a8b1e46a76a5f8cf2a",
+      "file": "docs/evidence/sp-048/source-mapping-2026-12-17/results.json",
+      "requirements": [
+        "F7.N3"
+      ],
+      "kind": "LOCAL_SOURCE_MAPPER_FIXTURE_NOT_ROOM",
+      "execution": "f13257fe8a711014e0af31898cc39bbc96ffdace + receipt.sourceManifest (865 JVM historical, not additive)",
+      "sourceSha": "1f74454e8a49155520e423a8b1e46a76a5f8cf2a",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f74454e8a49155520e423a8b1e46a76a5f8cf2a/docs/evidence/sp-048/source-mapping-2026-12-17/results.json",
+      "gitBlob": "b59c2083a440cbde19d5fbbef7a536ff7ce2b913",
+      "contentSha256": "2d4000c9143d092078b93894d1d44962a5fd4c7091e79fe6f686a8f83d2dd6f4",
+      "capturedFile": "docs/evidence/sp-056/updates-2026-12-17/source-captures/E050.json",
+      "remoteBytesVerified": true,
+      "hashNormalization": "UTF8-LF",
+      "acceptance": false,
+      "rc": null,
+      "executionType": "LOCAL_JVM_FIXTURE",
+      "runtime": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E051",
+      "sp": "sp048",
+      "pr": 150,
+      "commit": "be07c145857755b8ca5fd412e46705350e563728",
+      "file": "docs/evidence/sp-048/consumer-2026-12-17/execution.json",
+      "requirements": [
+        "F7.N3"
+      ],
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "execution": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "sourceSha": "be07c145857755b8ca5fd412e46705350e563728",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/be07c145857755b8ca5fd412e46705350e563728/docs/evidence/sp-048/consumer-2026-12-17/execution.json",
+      "gitBlob": "ff606f91cd3db2544d086967532056ea31612317",
+      "contentSha256": "8179ad86f5812bab4718eec6097e8f92ade0c6665b94aa539dfeb22eba020cea",
+      "capturedFile": "docs/evidence/sp-056/updates-2026-12-17/source-captures/E051.json",
+      "remoteBytesVerified": true,
+      "hashNormalization": "UTF8-LF",
+      "acceptance": false,
+      "rc": null,
+      "executionType": "LOCAL_JVM_FIXTURE",
+      "runtime": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E052",
+      "sp": "sp046",
+      "pr": 127,
+      "commit": "4e0b8d013dba422e1f69e23167541afd828925ff",
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/execution.json",
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "execution": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "sourceSha": "4e0b8d013dba422e1f69e23167541afd828925ff",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/4e0b8d013dba422e1f69e23167541afd828925ff/docs/evidence/sp-046/handoff-2026-12-17/execution.json",
+      "gitBlob": "4db7094b4afafcc4f3633ec3e58a598bba12bb8c",
+      "contentSha256": "5a66a26910d5743f7bea2b6574bae4b731b5c29d0bf1ff8a90e92de75e4ec080",
+      "capturedFile": "docs/evidence/sp-056/updates-2026-12-17/source-captures/E052.json",
+      "remoteBytesVerified": true,
+      "hashNormalization": "UTF8-LF",
+      "acceptance": false,
+      "rc": null,
+      "executionType": "LOCAL_JVM_FIXTURE",
+      "runtime": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E053",
+      "sp": "sp043",
+      "pr": 149,
+      "commit": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+      "file": "docs/evidence/sp-043/handoff-2026-12-17/execution.json",
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "execution": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "sourceSha": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09/docs/evidence/sp-043/handoff-2026-12-17/execution.json",
+      "gitBlob": "977f9dc4139a09c2322ebad0183597c046825b6e",
+      "contentSha256": "91628b35636f4662fd2a20c8c8e540d5cf142bdcf007c37eb36c880d2435bc74",
+      "capturedFile": "docs/evidence/sp-056/updates-2026-12-17/source-captures/E053.json",
+      "remoteBytesVerified": true,
+      "hashNormalization": "UTF8-LF",
+      "acceptance": false,
+      "rc": null,
+      "executionType": "LOCAL_JVM_FIXTURE",
+      "runtime": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E054",
+      "sp": "sp044",
+      "pr": 151,
+      "commit": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+      "file": "docs/evidence/sp-044/handoff-2026-12-17/execution.json",
+      "requirements": [
+        "F6.B5"
+      ],
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "execution": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "sourceSha": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3a1002e7d3f3c078c2758166059d2bb2d6f168cd/docs/evidence/sp-044/handoff-2026-12-17/execution.json",
+      "gitBlob": "df8c4ba2eb0db7d12e0b399b05f7fff0911956dc",
+      "contentSha256": "07e5952d89107ae3545752d216fcb36c2a179f4e925d797cf19d1c86703c2a1b",
+      "capturedFile": "docs/evidence/sp-056/updates-2026-12-17/source-captures/E054.json",
+      "remoteBytesVerified": true,
+      "hashNormalization": "UTF8-LF",
+      "acceptance": false,
+      "rc": null,
+      "executionType": "LOCAL_JVM_FIXTURE",
+      "runtime": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E055",
+      "sp": "sp050",
+      "pr": 152,
+      "commit": "40698d654ec491053ddc0c07577daf41c5363e2e",
+      "file": "docs/evidence/sp-050/handoff-2026-12-17/execution.json",
+      "requirements": [
+        "F7.N2"
+      ],
+      "kind": "LOCAL_BRANCH_CONSUMER_FIXTURE_NOT_RC",
+      "execution": "receipt.sourceBaseSha + receipt.workingTreeManifest; new tests/samples only, no Room/device/live",
+      "sourceSha": "40698d654ec491053ddc0c07577daf41c5363e2e",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/40698d654ec491053ddc0c07577daf41c5363e2e/docs/evidence/sp-050/handoff-2026-12-17/execution.json",
+      "gitBlob": "ab791cb83c3273bd1d893ea1761c250ebb2fe5cb",
+      "contentSha256": "0cae9f98bdb28eb9eed325dd6912fd1ab077a7075efda5f644ba5ae7e0509488",
+      "capturedFile": "docs/evidence/sp-056/updates-2026-12-17/source-captures/E055.json",
+      "remoteBytesVerified": true,
+      "hashNormalization": "UTF8-LF",
+      "acceptance": false,
+      "rc": null,
+      "executionType": "LOCAL_JVM_FIXTURE",
+      "runtime": "NOT_RUN",
+      "sumWithOtherRuns": false
+    }
+  ],
+  "sp041_042_045": {
+    "classification": "ALREADY_IMPLEMENTED_REUSED",
+    "sources": [
+      {
+        "pr": 154,
+        "scope": "Inbox/SelectedComment/cache/VI-EN already merged; no new live refresh",
+        "file": "docs/handoffs/sp-042-selected-comment.md"
+      },
+      {
+        "commit": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+        "file": "docs/sp-041-live-verification-2026-12-01.md",
+        "scope": "historical two-channel thread/cache evidence, preserve original scope/revision/source/timestamp"
+      },
+      {
+        "commit": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+        "file": "docs/evidence/sp-045/seven-get-resume-2026-12-11/follower-reconciliation.json",
+        "scope": "historical follower points only, not weekly coverage"
+      }
+    ],
+    "newRuntime": "NOT_RUN",
+    "D1_D2": "ALREADY_DECIDED; no new request; future B0 must pin installer/channel/revision/target/GET list under existing gate"
+  },
+  "acceptanceCounts": {
+    "MỘT_PHẦN": 19,
+    "CHƯA_KẾT_LUẬN": 20,
+    "BỊ_CHẶN": 5
+  }
+}
