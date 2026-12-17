@@ -70,6 +70,7 @@ public class GoalConsumerSamplesTest {
                 new Sp046GoalSourceMapper.Quality(true, false, false));
         var am = Sp046GoalSourceMapper.map(seed, scope, snapshot(r, a, false), a, registry,
                 new Sp046GoalSourceMapper.Quality(bool(r, "fullCoverage"), bool(r, "stale"), bool(r, "reset")));
+        if (r.has("reuseBaselineAsActual") && r.get("reuseBaselineAsActual").getAsBoolean()) am = bm;
         if (bm.value() == null || am.value() == null)
             return response("MAPPER", bm.value() == null ? bm : am);
         boolean omitted = r.has("omitBaseline") && r.get("omitBaseline").getAsBoolean();
@@ -91,8 +92,10 @@ public class GoalConsumerSamplesTest {
                 r.has("envelopeRevision") ? number(r, "envelopeRevision") : g.revision,
                 r.has("envelopeDefinition") ? string(r, "envelopeDefinition") : g.definition,
                 g.definitionVersion, g.unit, scope);
-        var envelope = GoalReadEnvelope.map(p, metadata,
-                Map.of(bm.value().source().sample().id, bm.value().source(), am.value().source().sample().id, am.value().source()));
+        Map<String, GoalReadEnvelope.Source> sources = new HashMap<>();
+        sources.put(bm.value().source().sample().id, bm.value().source());
+        sources.put(am.value().source().sample().id, am.value().source());
+        var envelope = GoalReadEnvelope.map(p, metadata, sources);
         JsonObject out = response(envelope.value() == null ? "ENVELOPE_UNAVAILABLE" : "ENVELOPE", envelope);
         out.add("rawBaseline", tree(bm.value())); out.add("rawActual", tree(am.value()));
         return out;

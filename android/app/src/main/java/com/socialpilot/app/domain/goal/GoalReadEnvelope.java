@@ -50,6 +50,15 @@ public final class GoalReadEnvelope {
                 || !Objects.equals(metadata.definitionVersion, g.definitionVersion) || !Objects.equals(metadata.unit, g.unit)
                 || !scope.scopeKey.equals(g.scope) || scope.channel.connectionRevision() != g.connectionRevision)
             return absent(Unavailable.IDENTITY_MISMATCH);
+        // Successful/numeric calculations prefix sourceIds with baselineIds. The suffix
+        // records actual observations, which can include the very same start-time leaf.
+        List<String> actualIds = Collections.emptyList();
+        if (!p.sourceIds.isEmpty()) {
+            int prefix = g.baselineIds.size();
+            if (p.sourceIds.size() < prefix || !p.sourceIds.subList(0, prefix).equals(g.baselineIds))
+                return absent(Unavailable.SOURCE_MISMATCH);
+            actualIds = p.sourceIds.subList(prefix, p.sourceIds.size());
+        }
         List<Source> baselines = new ArrayList<>(), actuals = new ArrayList<>();
         Set<String> ids = new LinkedHashSet<>(g.baselineIds);
         ids.addAll(p.sourceIds);
@@ -61,8 +70,10 @@ public final class GoalReadEnvelope {
                 return absent(Unavailable.MISSING_METADATA);
             if (!id.equals(source.sample.id) || !scope.equals(source.scope) || !source.sample.compatible(g)
                     || source.collectedAt < source.sample.at) return absent(Unavailable.SOURCE_MISMATCH);
-            (g.baselineIds.contains(id) ? baselines : actuals).add(source);
+
         }
+        for (String id : g.baselineIds) baselines.add(sources.get(id));
+        for (String id : new LinkedHashSet<>(actualIds)) actuals.add(sources.get(id));
         try {
             return new Result(new GoalReadEnvelope(p, metadata, g.baseline.longValueExact(),
                     g.target.longValueExact(), baselines, actuals), null);

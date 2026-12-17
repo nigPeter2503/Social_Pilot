@@ -65,4 +65,37 @@ public class GoalReadEnvelopeTest {
         assertEquals(GoalReadEnvelope.Unavailable.SOURCE_MISMATCH,observer.envelope(metadata(g),refs).unavailable());
         observer.cancel();assertEquals(GoalReadEnvelope.Unavailable.NO_PROGRESS,observer.envelope(metadata(g),refs).unavailable());assertFalse(observer.deliver(ticket,g,p));
     }
+
+    @Test public void sameStartReadingCanBeBothBaselineAndActualWithoutLosingItsRole() {
+        GoalDefinition g=goal("100","120");
+        GoalSample base=sample(g,"base","100",1000,false,true,false);
+        GoalReadEnvelope.Source source=ref(base);
+        GoalCalculator.Progress p=GoalCalculator.calculate(g,g.scope,1,Map.of("base",base),List.of(base),1600);
+        GoalReadEnvelope e=GoalReadEnvelope.map(p,metadata(g),Map.of("base",source)).value();
+        assertEquals("100",e.progressExact.actualDecimal());
+        assertEquals("0",e.progressExact.rawProgressDecimal());
+        assertEquals(GoalCalculator.Completion.IN_PROGRESS,e.progressExact.completion());
+        assertEquals(List.of(source),e.baselineSources);
+        assertEquals(List.of(source),e.actualSources);
+        assertSame(e.baselineSources.get(0),e.actualSources.get(0));
+    }
+    @Test public void unusedBaselineIsNotActualAndUnknownNeverInventsActualReferences() {
+        GoalDefinition g=goal("100","120");GoalSample base=sample(g,"base","100",1000,false,true,false);
+        GoalSample actual=sample(g,"actual","110",1500,false,true,false);
+        var sources=Map.of("base",ref(base),"actual",ref(actual));
+        var p=GoalCalculator.calculate(g,g.scope,1,Map.of("base",base),List.of(actual),1600);
+        var e=GoalReadEnvelope.map(p,metadata(g),sources).value();
+        assertEquals(List.of(sources.get("base")),e.baselineSources);
+        assertEquals(List.of(sources.get("actual")),e.actualSources);
+        var absent=GoalReadEnvelope.map(GoalCalculator.calculate(g,g.scope,1,Map.of("base",base),List.of(),1600),metadata(g),sources).value();
+        assertEquals(GoalCalculator.Completion.UNKNOWN,absent.progressExact.completion());
+        assertEquals(List.of(sources.get("base")),absent.baselineSources);assertTrue(absent.actualSources.isEmpty());
+        for(boolean reset:new boolean[]{false,true}) {
+            GoalSample missing=sample(g,"attempt",reset?"125":null,1500,false,true,reset);
+            var unknown=GoalReadEnvelope.map(GoalCalculator.calculate(g,g.scope,1,Map.of("base",base),List.of(missing),1600),metadata(g),sources).value();
+            assertEquals(GoalCalculator.Completion.UNKNOWN,unknown.progressExact.completion());
+            assertTrue(unknown.actualSources.isEmpty());
+        }
+    }
+
 }

@@ -1159,6 +1159,48 @@
         "completion": "UNKNOWN",
         "reason": "MISSING_BASELINE"
       }
+    },
+    {
+      "id": "baseline-also-current-at-start",
+      "request": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "evidence": "SYNTHETIC_MO_PHONG",
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "platform": "FACEBOOK",
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "definitionId": "synthetic-follower-definition",
+        "definitionVersion": "synthetic-reviewed-version",
+        "unit": "COUNT",
+        "namespace": "MO_PHONG",
+        "apiVersion": "v25.0",
+        "zone": "Asia/Ho_Chi_Minh",
+        "start": 1796576400000,
+        "end": 1797181200000,
+        "baselineAt": 1796576400000,
+        "actualAt": 1796576400000,
+        "now": 1796662800001,
+        "baseline": "100",
+        "target": "120",
+        "actual": "100",
+        "fullCoverage": true,
+        "stale": false,
+        "reset": false,
+        "sourceRef": "synthetic/source-only",
+        "registryVersion": "synthetic-reviewed-version",
+        "reuseBaselineAsActual": true
+      },
+      "expected": {
+        "stage": "ENVELOPE",
+        "actualDecimal": "100",
+        "rawProgressDecimal": "0",
+        "completion": "IN_PROGRESS",
+        "reason": "NONE"
+      }
     }
   ]
 }
