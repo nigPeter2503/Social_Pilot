@@ -1,0 +1,107 @@
+{
+  "schema": "tv4-runtime-evidence-index/1",
+  "sp": "sp056",
+  "pr": 153,
+  "sourceBaseSha": "4e3543a98b6be4e4c216340c7e2e44b2bd91a65c",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "docs/evidence/sp-056/evidence-index.json",
+      "sha256Utf8Lf": "ce9fdf4d4eccdd98a1a90ad2380150f1a31bbc028f65c23261c380863d519d4c"
+    },
+    {
+      "file": "docs/evidence/sp-056/matrix.json",
+      "sha256Utf8Lf": "1dfdb6eb5275047b3f98d607d341866409c361b6167ef90797e46f53432db51f"
+    },
+    {
+      "file": "docs/verify-sp056-owner-fixes.cjs",
+      "sha256Utf8Lf": "b89b26b45a2bf62efe8b3541bcde6e4c2ccf504110062da9fd413cb5b9605897"
+    },
+    {
+      "file": "docs/verify-sp-056.cjs",
+      "sha256Utf8Lf": "b536041589db9c1425fe03d023c2dacd96cb32488a686929f0ebcf7de2cb9b13"
+    },
+    {
+      "file": "docs/verify-sp056-runtime-implementation.cjs",
+      "sha256Utf8Lf": "c62031f727005692e8be97cf5a0e757be9628c5f5cf5b863fc0d399d7daa1ca4"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/capture.json",
+      "sha256Utf8Lf": "2f28967fd9b22b8bfcdf43f3590f9bd624c6a2646d112a321f0df16b693e8410"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/README.md",
+      "sha256Utf8Lf": "16a0e681b0957b4b8db82f0e6c04cc25f2ed3622c4fd338d3dce6c4b75570ef7"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp043-api23.txt",
+      "sha256Utf8Lf": "733749d763843a3450aba5121439a45e588eea0495a201b7d25b0e77a8c80735"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp043-api36.txt",
+      "sha256Utf8Lf": "73d9b18ed788b9c8d377bd46c06a64770cdff18c4a1d7e7f4e0cf6c3eccf2a6b"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp043-execution.json",
+      "sha256Utf8Lf": "1facff3df6f0457ec1842d57622264aae541aa2b21a81d399f0b3838032e6623"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp044-api23.txt",
+      "sha256Utf8Lf": "b174103ff162582b48127acf666bb1de0eb561b5c776c19b1326d9c387c1cd82"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp044-api36.txt",
+      "sha256Utf8Lf": "803709aeb56359874abae37ef14f133f66daf0a220377ab8c7fa4e1d6f1b2e59"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp044-execution.json",
+      "sha256Utf8Lf": "08f97bb5294ac9a7b560848578ebf5b939b58e97df10b6b937913e2826c3ed5c"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp046-api23.txt",
+      "sha256Utf8Lf": "f051a3a57d422ba5e239465a1fabdb1963fc4d47b8aa27c1a8ea9e9d709ae1ca"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp046-api36.txt",
+      "sha256Utf8Lf": "11a14e65541881d2e972bee54b83c07be018a150d93bfc517ecc8e23e55ec999"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp046-execution.json",
+      "sha256Utf8Lf": "fab4323d7d703402dae29e207106b37caa4a43c8dc6001a5b3ed183193f6fce9"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp048-api23.txt",
+      "sha256Utf8Lf": "3c4c086b8790ad6739d74f8989138a293abc21be067b1a737b6aaa1181e439ac"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp048-api36.txt",
+      "sha256Utf8Lf": "3283e8d8a06b2285c917b47e068132fcd5ce817e9b1b14b3b3fe6079490e87db"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp048-execution.json",
+      "sha256Utf8Lf": "8d5f085f16c0487948ec38fd5d14004b9954bfd430bdcc99afb3acdb87d533ef"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp050-api23.txt",
+      "sha256Utf8Lf": "3a707a13243c6b10470ad549705144239717490c1c2d35168157c0c2d32d12a0"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp050-api36.txt",
+      "sha256Utf8Lf": "473f097913e50e11a5088b7b5212a30ac93581b385080d7c3ee1dcc3fed50788"
+    },
+    {
+      "file": "docs/evidence/sp-056/implementation-2026-12-17/sp050-execution.json",
+      "sha256Utf8Lf": "14ae7cbc3a20be07ac7f05a666a5b002087606414f727f3515ed82996f38bfd6"
+    }
+  ],
+  "workingTreeManifestSha256": "6850d44a4231c72d57526c9e1481dc7c843f0115332f5544ca1c8dd269f483f0",
+  "validation": "node docs/verify-sp-056.cjs required by publication before commit",
+  "android": "NOT_RERUN_DOCS_ONLY",
+  "priorEvidence": 60,
+  "totalEvidence": 65,
+  "rowsPreserved": 46,
+  "rc": null,
+  "locked": false,
+  "accepted": 0,
+  "video": "NOT_RECORDED"
+}

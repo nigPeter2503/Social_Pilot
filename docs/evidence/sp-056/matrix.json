@@ -1,5 +1,5 @@
 {
-  "version": "working-2026-12-17-v8",
+  "version": "working-2026-12-17-v9",
   "zone": "Asia/Ho_Chi_Minh",
   "rc": null,
   "locked": false,
@@ -1396,6 +1396,52 @@
       "associationOnly": true,
       "acceptance": false,
       "productionBinding": "NOT_RUN"
+    }
+  ],
+  "implementationMappings": [
+    {
+      "evidence": "E061",
+      "requirements": [
+        "F7.N2"
+      ],
+      "associationOnly": true,
+      "acceptance": false
+    },
+    {
+      "evidence": "E062",
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "associationOnly": true,
+      "acceptance": false
+    },
+    {
+      "evidence": "E063",
+      "requirements": [
+        "F7.N3"
+      ],
+      "associationOnly": true,
+      "acceptance": false
+    },
+    {
+      "evidence": "E064",
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "associationOnly": true,
+      "acceptance": false
+    },
+    {
+      "evidence": "E065",
+      "requirements": [
+        "F6.B5"
+      ],
+      "associationOnly": true,
+      "acceptance": false
     }
   ]
 }

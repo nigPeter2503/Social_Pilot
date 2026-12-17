@@ -979,6 +979,211 @@
         "F7.N1"
       ],
       "remoteBytesVerified": true
+    },
+    {
+      "id": "E061",
+      "sourcePr": 152,
+      "sourceSha": "36d8518de0d9777877645ea32693e5cb2c1847f5",
+      "file": "docs/evidence/sp-050/implementation-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/implementation-2026-12-17/sp050-execution.json",
+      "contentSha256": "14ae7cbc3a20be07ac7f05a666a5b002087606414f727f3515ed82996f38bfd6",
+      "gitBlob": "5509f8a08769f321a09792ebfd319e2f0cb547ca",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/36d8518de0d9777877645ea32693e5cb2c1847f5/docs/evidence/sp-050/implementation-2026-12-17/execution.json",
+      "kind": "CANDIDATE_SQLITE_RUNTIME_AND_SYNTHETIC_UI_NOT_RC",
+      "remoteBytesVerified": true,
+      "deviceLogsVerified": true,
+      "runtimeImplemented": true,
+      "productionSchemaRegistered": false,
+      "roomMigration": "NOT_RUN_UNRELEASED",
+      "actualExecutionSource": "2785ce5399f8c798c0b55291da5ee83051e436d8 + manifest 33720e7c1b4e02c76472f1268186b765317c6fe669712a9e87a3b6eddfa0b766",
+      "executionManifest": "33720e7c1b4e02c76472f1268186b765317c6fe669712a9e87a3b6eddfa0b766",
+      "devices": [
+        {
+          "api": 23,
+          "tests": 4,
+          "sha256": "3a707a13243c6b10470ad549705144239717490c1c2d35168157c0c2d32d12a0",
+          "gitBlob": "6173891fee69523de4ece1726f3f454d1cc5c83b",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp050-api23.txt",
+          "sourceFile": "docs/evidence/sp-050/implementation-2026-12-17/device-api23.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/36d8518de0d9777877645ea32693e5cb2c1847f5/docs/evidence/sp-050/implementation-2026-12-17/device-api23.txt"
+        },
+        {
+          "api": 36,
+          "tests": 4,
+          "sha256": "473f097913e50e11a5088b7b5212a30ac93581b385080d7c3ee1dcc3fed50788",
+          "gitBlob": "340f32f927eef9516ca4110095c199f07eeba420",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp050-api36.txt",
+          "sourceFile": "docs/evidence/sp-050/implementation-2026-12-17/device-api36.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/36d8518de0d9777877645ea32693e5cb2c1847f5/docs/evidence/sp-050/implementation-2026-12-17/device-api36.txt"
+        }
+      ],
+      "acceptance": false,
+      "rc": null,
+      "sumWithOtherBranches": false
+    },
+    {
+      "id": "E062",
+      "sourcePr": 149,
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "file": "docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/implementation-2026-12-17/sp043-execution.json",
+      "contentSha256": "1facff3df6f0457ec1842d57622264aae541aa2b21a81d399f0b3838032e6623",
+      "gitBlob": "862efcff8e4b3764cefa75b541b19e177dc88cc0",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+      "kind": "CANDIDATE_SQLITE_RUNTIME_AND_SYNTHETIC_UI_NOT_RC",
+      "remoteBytesVerified": true,
+      "deviceLogsVerified": true,
+      "runtimeImplemented": true,
+      "productionSchemaRegistered": false,
+      "roomMigration": "NOT_RUN_UNRELEASED",
+      "actualExecutionSource": "90ca6ac527b5c98e06351e74ad4d9af239bedf87 + manifest 89a8469cd918897d938b06aa33c25e4d1a7da9d5bed0e4b54a4a879658c1a3ba",
+      "executionManifest": "89a8469cd918897d938b06aa33c25e4d1a7da9d5bed0e4b54a4a879658c1a3ba",
+      "devices": [
+        {
+          "api": 23,
+          "tests": 4,
+          "sha256": "733749d763843a3450aba5121439a45e588eea0495a201b7d25b0e77a8c80735",
+          "gitBlob": "03a57912792b008e680ac9d99f91370fe53f0d29",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp043-api23.txt",
+          "sourceFile": "docs/evidence/sp-043/implementation-2026-12-17/device-api23.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/docs/evidence/sp-043/implementation-2026-12-17/device-api23.txt"
+        },
+        {
+          "api": 36,
+          "tests": 4,
+          "sha256": "73d9b18ed788b9c8d377bd46c06a64770cdff18c4a1d7e7f4e0cf6c3eccf2a6b",
+          "gitBlob": "b83499df6e8e1ff92a99a4e99eee54368de4b427",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp043-api36.txt",
+          "sourceFile": "docs/evidence/sp-043/implementation-2026-12-17/device-api36.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/docs/evidence/sp-043/implementation-2026-12-17/device-api36.txt"
+        }
+      ],
+      "acceptance": false,
+      "rc": null,
+      "sumWithOtherBranches": false
+    },
+    {
+      "id": "E063",
+      "sourcePr": 150,
+      "sourceSha": "70b1770b8422c0b18c8821a00e5998c2dfd4229d",
+      "file": "docs/evidence/sp-048/implementation-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/implementation-2026-12-17/sp048-execution.json",
+      "contentSha256": "8d5f085f16c0487948ec38fd5d14004b9954bfd430bdcc99afb3acdb87d533ef",
+      "gitBlob": "14474c264c54c175a8f5295e6387d695eb05d5e9",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/70b1770b8422c0b18c8821a00e5998c2dfd4229d/docs/evidence/sp-048/implementation-2026-12-17/execution.json",
+      "kind": "CANDIDATE_SQLITE_RUNTIME_AND_SYNTHETIC_UI_NOT_RC",
+      "remoteBytesVerified": true,
+      "deviceLogsVerified": true,
+      "runtimeImplemented": true,
+      "productionSchemaRegistered": false,
+      "roomMigration": "NOT_RUN_UNRELEASED",
+      "actualExecutionSource": "afd105dab63e67f1b63ce07d8460350c1347d1ee + manifest 50da2a98ed15380ef83a2bd9eb863bbd87a25012411724bf455a5d1d326478a3",
+      "executionManifest": "50da2a98ed15380ef83a2bd9eb863bbd87a25012411724bf455a5d1d326478a3",
+      "devices": [
+        {
+          "api": 23,
+          "tests": 4,
+          "sha256": "3c4c086b8790ad6739d74f8989138a293abc21be067b1a737b6aaa1181e439ac",
+          "gitBlob": "ef20d0274379a80f9aaf850ac199d5cc31514898",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp048-api23.txt",
+          "sourceFile": "docs/evidence/sp-048/implementation-2026-12-17/device-api23.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/70b1770b8422c0b18c8821a00e5998c2dfd4229d/docs/evidence/sp-048/implementation-2026-12-17/device-api23.txt"
+        },
+        {
+          "api": 36,
+          "tests": 4,
+          "sha256": "3283e8d8a06b2285c917b47e068132fcd5ce817e9b1b14b3b3fe6079490e87db",
+          "gitBlob": "c91bf67f8e1d0f1881c11b76c124e3e2aedbb4a9",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp048-api36.txt",
+          "sourceFile": "docs/evidence/sp-048/implementation-2026-12-17/device-api36.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/70b1770b8422c0b18c8821a00e5998c2dfd4229d/docs/evidence/sp-048/implementation-2026-12-17/device-api36.txt"
+        }
+      ],
+      "acceptance": false,
+      "rc": null,
+      "sumWithOtherBranches": false
+    },
+    {
+      "id": "E064",
+      "sourcePr": 127,
+      "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+      "file": "docs/evidence/sp-046/implementation-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/implementation-2026-12-17/sp046-execution.json",
+      "contentSha256": "fab4323d7d703402dae29e207106b37caa4a43c8dc6001a5b3ed183193f6fce9",
+      "gitBlob": "5fb6e601530a287efcfb801928d107a726303cf1",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/implementation-2026-12-17/execution.json",
+      "kind": "CANDIDATE_SQLITE_RUNTIME_AND_SYNTHETIC_UI_NOT_RC",
+      "remoteBytesVerified": true,
+      "deviceLogsVerified": true,
+      "runtimeImplemented": true,
+      "productionSchemaRegistered": false,
+      "roomMigration": "NOT_RUN_UNRELEASED",
+      "actualExecutionSource": "2e63d5b0d55525532eac5f72fc2a3f0e9186c18f + manifest 1495d87c49bb9dec6448ac2ae3bb83063c9aa523c34d04e53794e33a920496fc",
+      "executionManifest": "1495d87c49bb9dec6448ac2ae3bb83063c9aa523c34d04e53794e33a920496fc",
+      "devices": [
+        {
+          "api": 23,
+          "tests": 3,
+          "sha256": "f051a3a57d422ba5e239465a1fabdb1963fc4d47b8aa27c1a8ea9e9d709ae1ca",
+          "gitBlob": "e5c82693a61967ee2e91450cf5657748e86e4d16",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp046-api23.txt",
+          "sourceFile": "docs/evidence/sp-046/implementation-2026-12-17/device-api23.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/implementation-2026-12-17/device-api23.txt"
+        },
+        {
+          "api": 36,
+          "tests": 3,
+          "sha256": "11a14e65541881d2e972bee54b83c07be018a150d93bfc517ecc8e23e55ec999",
+          "gitBlob": "3b3fd5c3243410c32450d82b24941722cb63c074",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp046-api36.txt",
+          "sourceFile": "docs/evidence/sp-046/implementation-2026-12-17/device-api36.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/implementation-2026-12-17/device-api36.txt"
+        }
+      ],
+      "acceptance": false,
+      "rc": null,
+      "sumWithOtherBranches": false
+    },
+    {
+      "id": "E065",
+      "sourcePr": 151,
+      "sourceSha": "1f203ce9ce81714a70efded835856d86c63e0a9c",
+      "file": "docs/evidence/sp-044/implementation-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/implementation-2026-12-17/sp044-execution.json",
+      "contentSha256": "08f97bb5294ac9a7b560848578ebf5b939b58e97df10b6b937913e2826c3ed5c",
+      "gitBlob": "f214a106afa07bf37aea66b0cc32e702de047813",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f203ce9ce81714a70efded835856d86c63e0a9c/docs/evidence/sp-044/implementation-2026-12-17/execution.json",
+      "kind": "CANDIDATE_SQLITE_RUNTIME_AND_SYNTHETIC_UI_NOT_RC",
+      "remoteBytesVerified": true,
+      "deviceLogsVerified": true,
+      "runtimeImplemented": true,
+      "productionSchemaRegistered": false,
+      "roomMigration": "NOT_RUN_UNRELEASED",
+      "actualExecutionSource": "07b67ce811a14a8564335b6e5854a3bd33b0a904 + manifest 80478ef67276989b239f37d839fa32d4f616977dcdf82bfa7d4d31bb9e21d242",
+      "executionManifest": "80478ef67276989b239f37d839fa32d4f616977dcdf82bfa7d4d31bb9e21d242",
+      "devices": [
+        {
+          "api": 23,
+          "tests": 7,
+          "sha256": "b174103ff162582b48127acf666bb1de0eb561b5c776c19b1326d9c387c1cd82",
+          "gitBlob": "79920b8305f08e30fd46cde8d7eaa6429753346e",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp044-api23.txt",
+          "sourceFile": "docs/evidence/sp-044/implementation-2026-12-17/device-api23.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f203ce9ce81714a70efded835856d86c63e0a9c/docs/evidence/sp-044/implementation-2026-12-17/device-api23.txt"
+        },
+        {
+          "api": 36,
+          "tests": 7,
+          "sha256": "803709aeb56359874abae37ef14f133f66daf0a220377ab8c7fa4e1d6f1b2e59",
+          "gitBlob": "67bd7d486c05059ddc6df32f263912544876ce5e",
+          "file": "docs/evidence/sp-056/implementation-2026-12-17/sp044-api36.txt",
+          "sourceFile": "docs/evidence/sp-044/implementation-2026-12-17/device-api36.txt",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f203ce9ce81714a70efded835856d86c63e0a9c/docs/evidence/sp-044/implementation-2026-12-17/device-api36.txt"
+        }
+      ],
+      "acceptance": false,
+      "rc": null,
+      "sumWithOtherBranches": false
     }
   ],
   "latestUpdate": {
@@ -1027,6 +1232,18 @@
   "ownerFixCapture": {
     "file": "docs/evidence/sp-056/owner-fixes-2026-12-17/capture.json",
     "base": "b7fb84ddef24d5b1c4c61c0eb5398845e054efa5",
+    "acceptance": false
+  },
+  "runtimeImplementationCapture": {
+    "file": "docs/evidence/sp-056/implementation-2026-12-17/capture.json",
+    "base": "4e3543a98b6be4e4c216340c7e2e44b2bd91a65c",
+    "evidence": [
+      "E061",
+      "E062",
+      "E063",
+      "E064",
+      "E065"
+    ],
     "acceptance": false
   }
 }
