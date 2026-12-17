@@ -1,0 +1,10 @@
+<resources>
+    <string name="reply_title">Soạn trả lời</string>
+    <string name="reply_text">Nội dung trả lời</string>
+    <string name="reply_suggest">Gợi ý trả lời</string>
+    <string name="reply_approve">Duyệt nội dung này</string>
+    <string name="reply_confirm">Xác nhận nội dung trả lời</string>
+    <string name="reply_generating">Đang tạo gợi ý…</string>
+    <string name="reply_approved">Đã duyệt nội dung.</string>
+    <string name="reply_unavailable">Bạn có thể soạn nội dung. Gợi ý và gửi chưa khả dụng khi ngữ cảnh và quyền của bình luận chưa được xác minh.</string>
+</resources>

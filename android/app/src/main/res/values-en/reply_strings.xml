@@ -1,0 +1,10 @@
+<resources>
+    <string name="reply_title">Reply draft</string>
+    <string name="reply_text">Your reply</string>
+    <string name="reply_suggest">Suggest a reply</string>
+    <string name="reply_approve">Approve this text</string>
+    <string name="reply_confirm">Confirm the exact reply</string>
+    <string name="reply_generating">Preparing a suggestion…</string>
+    <string name="reply_approved">Reply approved.</string>
+    <string name="reply_unavailable">You can edit this draft. Suggestions and sending are unavailable until the comment context and permissions are verified.</string>
+</resources>
