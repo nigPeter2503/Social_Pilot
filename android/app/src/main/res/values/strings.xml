@@ -420,4 +420,9 @@
 <string name="suggestions_effective_empty">Chưa có bài đủ dữ liệu cho chỉ số và kỳ đã chọn. Thử chỉ số hoặc kênh khác.</string>
 <string name="suggestions_effective_checking">Đang kiểm tra bài và nguồn đã lưu…</string>
 <string name="suggestions_effective_unavailable">Bài hoặc kết nối đã đổi, hoặc chưa có link nguồn hợp lệ. Chọn lại bài khác.</string>
+  <string name="editor_profile_count">%1$s · %2$d / %3$d ký tự Unicode</string>
+  <string name="editor_caption_invalid">Caption cần 1–2.200 ký tự Unicode. Có thể lưu bản nháp quá dài; chỉnh lại trước khi duyệt hoặc gửi.</string>
+  <string name="editor_image_details">%1$s · %2$d byte · %3$d × %4$d px</string>
+  <string name="editor_image_profile_invalid">Ảnh ngoài giới hạn đăng: %1$s · %2$d byte · %3$d × %4$d px</string>
+  <string name="editor_image_profile_help">Ảnh nháp nội bộ: JPEG/PNG tối đa 10 MB. Instagram cần duyệt riêng URL JPEG công khai (tối đa 8 MB, rộng 320–1.440 px, tỷ lệ 4:5–1,91:1).</string>
 </resources>
