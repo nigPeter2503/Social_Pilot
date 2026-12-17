@@ -1,0 +1,5209 @@
+{
+  "half": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "110",
+          "rawProgressDecimal": "50",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "IN_PROGRESS",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 110,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "negative": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "95",
+          "rawProgressDecimal": "-25",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "IN_PROGRESS",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 95,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 95,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 95,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 95,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "over-target": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "125",
+          "rawProgressDecimal": "125",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "REACHED",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 125,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 125,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 125,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 125,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "at-target": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "120",
+          "rawProgressDecimal": "100",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "REACHED",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 120,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 120,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 120,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 120,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "expired": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "110",
+          "rawProgressDecimal": "50",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "NOT_REACHED",
+          "calculatedAt": 1797181200000
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 110,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "missing-baseline": {
+    "stage": "EDITOR",
+    "result": {
+      "status": "INVALID",
+      "errors": [
+        {
+          "field": "BASELINE_SOURCE",
+          "code": "INVALID_SOURCE",
+          "sourceReason": "MISSING_BASELINE"
+        }
+      ],
+      "input": {
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "revision": 1,
+          "connectionRevision": 7,
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "createdAt": 1796576400000,
+          "kind": "FOLLOWER_LEVEL",
+          "baseline": 100,
+          "target": 120,
+          "baselineIds": [],
+          "cohort": []
+        },
+        "baseline": "100",
+        "target": "120"
+      },
+      "revision": null
+    }
+  },
+  "null-current": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": null,
+          "rawProgressDecimal": null,
+          "precision": "DECIMAL128",
+          "reason": "MISSING_CURRENT",
+          "completion": "UNKNOWN",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": []
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": null,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": null,
+            "missingReason": "PROVIDER_OMITTED",
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": null,
+        "missingReason": "PROVIDER_OMITTED",
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "stale": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "110",
+          "rawProgressDecimal": "50",
+          "precision": "DECIMAL128",
+          "reason": "STALE",
+          "completion": "UNKNOWN",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 110,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": true,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": true,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "partial": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "110",
+          "rawProgressDecimal": "50",
+          "precision": "DECIMAL128",
+          "reason": "PARTIAL_COVERAGE",
+          "completion": "UNKNOWN",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 110,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": false,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": false,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "reset": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": null,
+          "rawProgressDecimal": null,
+          "precision": "DECIMAL128",
+          "reason": "COUNTER_RESET",
+          "completion": "UNKNOWN",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": []
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": true,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "target-equal": {
+    "stage": "EDITOR",
+    "result": {
+      "status": "INVALID",
+      "errors": [
+        {
+          "field": "TARGET",
+          "code": "TARGET_NOT_GREATER",
+          "sourceReason": null
+        }
+      ],
+      "input": {
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "revision": 1,
+          "connectionRevision": 7,
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "createdAt": 1796576400000,
+          "kind": "FOLLOWER_LEVEL",
+          "baseline": 100,
+          "target": 100,
+          "baselineIds": [
+            "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b"
+          ],
+          "cohort": []
+        },
+        "baseline": "100",
+        "target": "100"
+      },
+      "revision": null
+    }
+  },
+  "target-below": {
+    "stage": "EDITOR",
+    "result": {
+      "status": "INVALID",
+      "errors": [
+        {
+          "field": "TARGET",
+          "code": "TARGET_NOT_GREATER",
+          "sourceReason": null
+        }
+      ],
+      "input": {
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "revision": 1,
+          "connectionRevision": 7,
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "createdAt": 1796576400000,
+          "kind": "FOLLOWER_LEVEL",
+          "baseline": 100,
+          "target": 99,
+          "baselineIds": [
+            "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b"
+          ],
+          "cohort": []
+        },
+        "baseline": "100",
+        "target": "99"
+      },
+      "revision": null
+    }
+  },
+  "fractional-target": {
+    "stage": "EDITOR",
+    "result": {
+      "status": "INVALID",
+      "errors": [
+        {
+          "field": "TARGET",
+          "code": "FRACTIONAL",
+          "sourceReason": null
+        }
+      ],
+      "input": {
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "revision": 1,
+          "connectionRevision": 7,
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "createdAt": 1796576400000,
+          "kind": "FOLLOWER_LEVEL",
+          "baseline": 100,
+          "target": 120.5,
+          "baselineIds": [
+            "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b"
+          ],
+          "cohort": []
+        },
+        "baseline": "100",
+        "target": "120.5"
+      },
+      "revision": null
+    }
+  },
+  "overflow-target": {
+    "stage": "EDITOR",
+    "result": {
+      "status": "INVALID",
+      "errors": [
+        {
+          "field": "TARGET",
+          "code": "OUT_OF_LONG_RANGE",
+          "sourceReason": null
+        }
+      ],
+      "input": {
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "revision": 1,
+          "connectionRevision": 7,
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "createdAt": 1796576400000,
+          "kind": "FOLLOWER_LEVEL",
+          "baseline": 100,
+          "target": 9223372036854775808,
+          "baselineIds": [
+            "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b"
+          ],
+          "cohort": []
+        },
+        "baseline": "100",
+        "target": "9223372036854775808"
+      },
+      "revision": null
+    }
+  },
+  "missing-registry-version": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "MISSING_METADATA"
+    }
+  },
+  "missing-quality-fullCoverage": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "MISSING_METADATA"
+    }
+  },
+  "missing-quality-stale": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "MISSING_METADATA"
+    }
+  },
+  "missing-quality-reset": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "MISSING_METADATA"
+    }
+  },
+  "account-mismatch": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "SCOPE_MISMATCH"
+    }
+  },
+  "connection-revision-mismatch": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "SCOPE_MISMATCH"
+    }
+  },
+  "registry-definition-mismatch": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "DEFINITION_MISMATCH"
+    }
+  },
+  "envelope-revision-mismatch": {
+    "stage": "ENVELOPE_UNAVAILABLE",
+    "result": {
+      "value": null,
+      "unavailable": "IDENTITY_MISMATCH"
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "envelope-definition-mismatch": {
+    "stage": "ENVELOPE_UNAVAILABLE",
+    "result": {
+      "value": null,
+      "unavailable": "IDENTITY_MISMATCH"
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "large-count": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 9007199254740992,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 9007199254741012,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "9007199254741002",
+          "rawProgressDecimal": "50",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "IN_PROGRESS",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 9007199254740992,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 9007199254741002,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 9007199254740992,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 9007199254740992,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 9007199254740992,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 9007199254741002,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 9007199254741002,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 9007199254741002,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "max-long": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 9223372036854775787,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 9223372036854775807,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "9223372036854775797",
+          "rawProgressDecimal": "50",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "IN_PROGRESS",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 9223372036854775787,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 9223372036854775797,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 9223372036854775787,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 9223372036854775787,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 9223372036854775787,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 9223372036854775797,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 9223372036854775797,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 9223372036854775797,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "third": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 0,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 3,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": "1",
+          "rawProgressDecimal": "33.33333333333333333333333333333333",
+          "precision": "DECIMAL128",
+          "reason": "NONE",
+          "completion": "IN_PROGRESS",
+          "calculatedAt": 1796662800001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 0,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": [
+          {
+            "sample": {
+              "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796662800000,
+              "actualStart": 1796662800000,
+              "actualEnd": 1796662800000,
+              "value": 1,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-actual",
+            "collectionId": "synthetic-collection-synthetic-actual",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796662800000
+          }
+        ]
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 0,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 0,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:c8035155860ac8f0ad778ac45a4af5ca58bae785f26a2a8c87128c4bf3061650",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796662800000,
+          "actualStart": 1796662800000,
+          "actualEnd": 1796662800000,
+          "value": 1,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796662800000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796662800000,
+        "collectedAt": 1796662800000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 1796662800000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796662800000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 1,
+        "missingReason": null,
+        "observedAt": 1796662800000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796662800000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "level-at-exclusive-end": {
+    "stage": "ENVELOPE",
+    "result": {
+      "value": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "goal": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "scope": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "kind": "FOLLOWER_LEVEL",
+          "metricDefinitionId": "synthetic-follower-definition",
+          "baselineValue": 100,
+          "baselineSnapshotIds": [
+            "synthetic-baseline"
+          ],
+          "targetValue": 120,
+          "periodStart": 1796576400000,
+          "periodEnd": 1797181200000,
+          "zoneId": "Asia/Ho_Chi_Minh",
+          "cohortPostIds": [],
+          "createdAt": 1796576400000,
+          "progress": null
+        },
+        "metadata": {
+          "goalId": "synthetic-goal",
+          "revision": 1,
+          "definitionId": "synthetic-follower-definition",
+          "definitionVersion": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "scope": {
+            "scopeKey": "synthetic|opaque/goal",
+            "channel": {
+              "platform": "FACEBOOK",
+              "channelId": "synthetic-channel",
+              "connectionRevision": 7
+            },
+            "accountType": "PAGE",
+            "externalAccountId": "synthetic-account"
+          }
+        },
+        "progressExact": {
+          "actualDecimal": null,
+          "rawProgressDecimal": null,
+          "precision": "DECIMAL128",
+          "reason": "MISSING_CURRENT",
+          "completion": "UNKNOWN",
+          "calculatedAt": 1797181200001
+        },
+        "baselineSources": [
+          {
+            "sample": {
+              "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+              "scope": "synthetic|opaque/goal",
+              "definition": "synthetic-follower-definition",
+              "version": "synthetic-reviewed-version",
+              "unit": "COUNT",
+              "connectionRevision": 7,
+              "at": 1796576400000,
+              "actualStart": 1796576400000,
+              "actualEnd": 1796576400000,
+              "value": 100,
+              "kind": "FOLLOWER_LEVEL",
+              "fullCoverage": true,
+              "stale": false,
+              "reset": false,
+              "cohort": []
+            },
+            "scope": {
+              "scopeKey": "synthetic|opaque/goal",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "namespace": "MO_PHONG",
+            "snapshotId": "synthetic-baseline",
+            "collectionId": "synthetic-collection-synthetic-baseline",
+            "sourceRef": "synthetic/source-only",
+            "collectedAt": 1796576400000
+          }
+        ],
+        "actualSources": []
+      },
+      "unavailable": null
+    },
+    "rawBaseline": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:f64e0a2e2ef658324fe86c6fdb881f993a3e90a530797e0c038c996a2e6fa14b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1796576400000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576400000,
+          "value": 100,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-baseline",
+        "collectionId": "synthetic-collection-synthetic-baseline",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1796576400000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-baseline",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-baseline"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1796576400000,
+        "collectedAt": 1796576400000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 100,
+            "missingReason": null,
+            "observedAt": 1796576400000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1796576400000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 100,
+        "missingReason": null,
+        "observedAt": 1796576400000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1796576400000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    },
+    "rawActual": {
+      "source": {
+        "sample": {
+          "id": "sp048-source:9d180aa8afd3b6ac916806fa1138d27988c61a5076f763bd1470c58519bf6f7b",
+          "scope": "synthetic|opaque/goal",
+          "definition": "synthetic-follower-definition",
+          "version": "synthetic-reviewed-version",
+          "unit": "COUNT",
+          "connectionRevision": 7,
+          "at": 1797181200000,
+          "actualStart": 1797181200000,
+          "actualEnd": 1797181200000,
+          "value": 110,
+          "kind": "FOLLOWER_LEVEL",
+          "fullCoverage": true,
+          "stale": false,
+          "reset": false,
+          "cohort": []
+        },
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "channel": {
+            "platform": "FACEBOOK",
+            "channelId": "synthetic-channel",
+            "connectionRevision": 7
+          },
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account"
+        },
+        "namespace": "MO_PHONG",
+        "snapshotId": "synthetic-actual",
+        "collectionId": "synthetic-collection-synthetic-actual",
+        "sourceRef": "synthetic/source-only",
+        "collectedAt": 1797181200000
+      },
+      "snapshot": {
+        "snapshotId": "synthetic-actual",
+        "key": {
+          "channelId": "synthetic-channel",
+          "subjectType": "CHANNEL",
+          "subjectId": "synthetic-channel",
+          "collectionId": "synthetic-collection-synthetic-actual"
+        },
+        "scope": {
+          "platform": "FACEBOOK",
+          "account": "FACEBOOK_PAGE",
+          "channelId": "synthetic-channel",
+          "externalAccountId": "synthetic-account",
+          "connectionRevision": 7
+        },
+        "source": "MO_PHONG",
+        "collectionStartedAt": 1797181200000,
+        "collectedAt": 1797181200000,
+        "samples": [
+          {
+            "definition": {
+              "definitionId": "synthetic-follower-definition",
+              "metricKey": "FOLLOWER_COUNT",
+              "unit": "COUNT",
+              "entityType": "CHANNEL",
+              "measurementKind": "GAUGE",
+              "aggregation": "LATEST",
+              "providerMetricName": "followers_count",
+              "providerFilter": null,
+              "measurementWindow": null,
+              "permitsNegative": false,
+              "componentDefinitionIds": []
+            },
+            "value": 110,
+            "missingReason": null,
+            "observedAt": 1797181200000,
+            "observedAtBasis": "COLLECTION",
+            "collectedAt": 1797181200000,
+            "providerPeriodStart": null,
+            "providerPeriodEnd": null,
+            "periodEvidenceRef": null,
+            "requestedPeriodStart": null,
+            "requestedPeriodEnd": null,
+            "providerApiVersion": "v25.0",
+            "source": "MO_PHONG",
+            "sourceRef": "synthetic/source-only"
+          }
+        ]
+      },
+      "raw": {
+        "definition": {
+          "definitionId": "synthetic-follower-definition",
+          "metricKey": "FOLLOWER_COUNT",
+          "unit": "COUNT",
+          "entityType": "CHANNEL",
+          "measurementKind": "GAUGE",
+          "aggregation": "LATEST",
+          "providerMetricName": "followers_count",
+          "providerFilter": null,
+          "measurementWindow": null,
+          "permitsNegative": false,
+          "componentDefinitionIds": []
+        },
+        "value": 110,
+        "missingReason": null,
+        "observedAt": 1797181200000,
+        "observedAtBasis": "COLLECTION",
+        "collectedAt": 1797181200000,
+        "providerPeriodStart": null,
+        "providerPeriodEnd": null,
+        "periodEvidenceRef": null,
+        "requestedPeriodStart": null,
+        "requestedPeriodEnd": null,
+        "providerApiVersion": "v25.0",
+        "source": "MO_PHONG",
+        "sourceRef": "synthetic/source-only"
+      }
+    }
+  },
+  "engagement-without-interval": {
+    "stage": "MAPPER",
+    "result": {
+      "value": null,
+      "unavailable": "DELTA_EVIDENCE_REQUIRED"
+    }
+  }
+}
