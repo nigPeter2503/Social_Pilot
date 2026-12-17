@@ -1,5 +1,9 @@
 package com.socialpilot.app.domain.report;
 import com.google.gson.*;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import java.io.IOException;
+import java.io.StringReader;
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -7,8 +11,10 @@ import java.util.*;
 public final class WeeklyReportValidator {
     private WeeklyReportValidator(){}
     public static void validate(String json,WeeklySource frozen){
-        try{
-            JsonObject root=JsonParser.parseString(json).getAsJsonObject();
+        try(JsonReader reader=new JsonReader(new StringReader(json))){
+            reader.setLenient(false);
+            JsonObject root=readUnique(reader,0).getAsJsonObject();
+            if(reader.peek()!=JsonToken.END_DOCUMENT)invalid();
             shape(root,"sourceKey","language","claims","interpretations","hypotheses","actions");
             if(!str(root,"sourceKey").equals(frozen.key())||!str(root,"language").equals(frozen.query.language))invalid();
             JsonArray claims=array(root,"claims");Set<String> seen=new HashSet<>();
@@ -27,7 +33,30 @@ public final class WeeklyReportValidator {
             sections(root,"interpretations",new HashSet<>(Arrays.asList("OBSERVATION","INSUFFICIENT_DATA")),frozen);
             sections(root,"hypotheses",Collections.singleton("CONTENT_MAY_CONTRIBUTE"),frozen);
             sections(root,"actions",new HashSet<>(Arrays.asList("COLLECT_MORE","REVIEW_CONTENT")),frozen);
-        }catch(RuntimeException bad){throw new IllegalArgumentException("Invalid weekly report",bad);}
+        }catch(IOException | RuntimeException bad){throw new IllegalArgumentException("Invalid weekly report",bad);}
+    }
+    /** Reject decoded duplicate names before a tree can erase them. Sets are per object. */
+    private static JsonElement readUnique(JsonReader reader,int depth) throws IOException {
+        if(depth>64)throw new IllegalArgumentException("Report nesting");
+        switch(reader.peek()) {
+            case BEGIN_OBJECT:
+                JsonObject object=new JsonObject();Set<String> names=new HashSet<>();reader.beginObject();
+                while(reader.hasNext()) {
+                    String name=reader.nextName();
+                    if(!names.add(name))throw new IllegalArgumentException("Duplicate report field");
+                    object.add(name,readUnique(reader,depth+1));
+                }
+                reader.endObject();return object;
+            case BEGIN_ARRAY:
+                JsonArray array=new JsonArray();reader.beginArray();
+                while(reader.hasNext())array.add(readUnique(reader,depth+1));
+                reader.endArray();return array;
+            case STRING:return new JsonPrimitive(reader.nextString());
+            case NUMBER:return new JsonPrimitive(new BigDecimal(reader.nextString()));
+            case BOOLEAN:return new JsonPrimitive(reader.nextBoolean());
+            case NULL:reader.nextNull();return JsonNull.INSTANCE;
+            default:throw new IllegalArgumentException("Report JSON value required");
+        }
     }
     private static void sections(JsonObject root,String section,Set<String> codes,WeeklySource source){
         JsonArray entries=array(root,section);

@@ -177,4 +177,13 @@ public class WeeklyReportServiceTest {
         checkTrace(latest, next, 1);
         assertEquals(Long.valueOf(2), requests.get(1).connectionRevision);
     }
+
+    @Test public void duplicateLanguageNeverPublishesRawAmbiguousReport() {
+        WeeklyReportService s=service();
+        for(String language:List.of("en","vi")) {
+            json="{\"language\":\""+language+"\","+output(vi).substring(1);
+            start(s,vi);queue.remove(0).run();
+        }
+        assertEquals(List.of("INVALID_REPORT","INVALID_REPORT"),received);
+    }
 }
