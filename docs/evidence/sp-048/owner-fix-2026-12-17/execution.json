@@ -3,34 +3,22 @@
   "sp": "sp048",
   "pr": 150,
   "kind": "finding-fix",
-  "sourceBaseSha": "be07c145857755b8ca5fd412e46705350e563728",
+  "sourceBaseSha": "8a06889eaa745c5352792b057b8c9054d53088d0",
   "workingTreeManifest": [
     {
-      "file": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalReadEnvelope.java",
-      "sha256Utf8Lf": "d9ea761bfe7d1125f750b1099437027ff7134fc3f4fe9e65809bdf2a4fa68594"
+      "file": "docs/evidence/sp-048/owner-fix-2026-12-17/goal-red.txt",
+      "sha256Utf8Lf": "f09036a60b2cc0965c1f735aeb37230fde876c4b2819335d90050ab8511bfb40"
     },
     {
-      "file": "android/app/src/test/java/com/socialpilot/app/data/repository/goal/GoalConsumerSamplesTest.java",
-      "sha256Utf8Lf": "c94d9a40a1baec0d7e7b5848eaa560c14e59e4360a9f980184370cb740bc34dc"
+      "file": "docs/evidence/sp-048/owner-fix-2026-12-17/goal-green.txt",
+      "sha256Utf8Lf": "51083845807e5207742a534605eb642c84bda20e54f187212b9dbc5e1fee7719"
     },
     {
-      "file": "android/app/src/test/java/com/socialpilot/app/domain/goal/GoalReadEnvelopeTest.java",
-      "sha256Utf8Lf": "4a4ef13498e6df64641460e4fbaf09816d93911c16b647cbac6e1ab0d14b3959"
-    },
-    {
-      "file": "docs/evidence/sp-048/consumer-2026-12-17/requests-oracle.json",
-      "sha256Utf8Lf": "4cfe3244845cde589f09e559aa60de74926419dc8334df0b7866c69365b4d18e"
-    },
-    {
-      "file": "docs/evidence/sp-048/consumer-2026-12-17/responses.json",
-      "sha256Utf8Lf": "35bd2de5d066a54703f71e3dfdd6f765ecb84420d1144e4e10b1b4fc9f2447ed"
-    },
-    {
-      "file": "docs/handoffs/sp048-owner-decisions-2026-12-17.md",
-      "sha256Utf8Lf": "a1bb9f38f4fbf612b310c51c8c82cc537f2b11a3e3bb28fa3909f67885b59bc0"
+      "file": "docs/evidence/sp-048/owner-fix-2026-12-17/goal-full.txt",
+      "sha256Utf8Lf": "9cea7190dccc562809d0ea4a304cb5be43f3a2bd073be9cc71a4ad4967d55e50"
     }
   ],
-  "workingTreeManifestSha256": "3e44e100793bb58b3323ed0369cffa9962371784eccadf5b6f7ffea119171587",
+  "workingTreeManifestSha256": "61677313af38976c5f7bb7392cacd2f21ed3ddde7dbbb495cb629bedf978df7e",
   "hashNormalization": "UTF8-LF",
   "command": "gradlew.bat --offline --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
   "actual": "PASS",
@@ -511,7 +499,7 @@
   },
   "regression": {
     "red": "EXPECTED_FAILURE_BEFORE_FIX",
-    "log": "docs/evidence/sp-048/owner-fix-2026-12-17/goal-red.log",
+    "log": "docs/evidence/sp-048/owner-fix-2026-12-17/goal-red.txt",
     "green": "PASS",
     "baseline": "be07c145857755b8ca5fd412e46705350e563728"
   },
@@ -528,5 +516,39 @@
   "ci": "READ_AFTER_PUSH_ON_EXACT_HEAD",
   "acceptance": false,
   "sumWithOtherSuites": false,
-  "at": "2026-12-17T15:10:00.248Z"
+  "at": "2026-12-17T15:10:00.248Z",
+  "originalExecution": {
+    "sourceBaseSha": "be07c145857755b8ca5fd412e46705350e563728",
+    "workingTreeManifest": [
+      {
+        "file": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalReadEnvelope.java",
+        "sha256Utf8Lf": "d9ea761bfe7d1125f750b1099437027ff7134fc3f4fe9e65809bdf2a4fa68594"
+      },
+      {
+        "file": "android/app/src/test/java/com/socialpilot/app/data/repository/goal/GoalConsumerSamplesTest.java",
+        "sha256Utf8Lf": "c94d9a40a1baec0d7e7b5848eaa560c14e59e4360a9f980184370cb740bc34dc"
+      },
+      {
+        "file": "android/app/src/test/java/com/socialpilot/app/domain/goal/GoalReadEnvelopeTest.java",
+        "sha256Utf8Lf": "4a4ef13498e6df64641460e4fbaf09816d93911c16b647cbac6e1ab0d14b3959"
+      },
+      {
+        "file": "docs/evidence/sp-048/consumer-2026-12-17/requests-oracle.json",
+        "sha256Utf8Lf": "4cfe3244845cde589f09e559aa60de74926419dc8334df0b7866c69365b4d18e"
+      },
+      {
+        "file": "docs/evidence/sp-048/consumer-2026-12-17/responses.json",
+        "sha256Utf8Lf": "35bd2de5d066a54703f71e3dfdd6f765ecb84420d1144e4e10b1b4fc9f2447ed"
+      },
+      {
+        "file": "docs/handoffs/sp048-owner-decisions-2026-12-17.md",
+        "sha256Utf8Lf": "a1bb9f38f4fbf612b310c51c8c82cc537f2b11a3e3bb28fa3909f67885b59bc0"
+      }
+    ],
+    "workingTreeManifestSha256": "3e44e100793bb58b3323ed0369cffa9962371784eccadf5b6f7ffea119171587",
+    "at": "2026-12-17T15:10:00.248Z"
+  },
+  "androidTreeSha": "1709ab482cf262d33808580465264d5241f41908",
+  "captureNote": "Evidence attachment only; original full execution reused with identical Android tree; no repeated JVM run or added count.",
+  "capturedAt": "2026-12-17T15:17:20.515Z"
 }
