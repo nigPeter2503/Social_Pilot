@@ -32,7 +32,14 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    buildTypes { release { minifyEnabled false } }
+    buildTypes {
+        debug {
+            def qaSuffix = providers.gradleProperty('socialpilotQaSuffix').getOrElse('')
+            if (qaSuffix && !(qaSuffix ==~ /\.qa\.[a-z][a-z0-9]*/)) throw new GradleException('Invalid QA package suffix')
+            if (qaSuffix) applicationIdSuffix qaSuffix
+        }
+        release { minifyEnabled false }
+    }
 }
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
