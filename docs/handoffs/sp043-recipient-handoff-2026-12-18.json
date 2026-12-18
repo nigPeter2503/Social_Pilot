@@ -309,5 +309,23 @@
       "field": "released schema and minimal keyed marker lifecycle implementation",
       "reason": "shared claim design already decided; no new namespace"
     }
-  ]
+  ],
+  "currentImplementationSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+  "currentInputPacket": "docs/handoffs/sp043-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true,
+  "currentProducerAudit": {
+    "localFacts": "query/scope/localPostId/nativePostId/nativeCommentId/parent/sourceRef/post content/observed message are compared in resolve()",
+    "selectionBinding": "compose -> asynchronous resolver -> contextGeneration/active guard -> durable composer.select; implemented",
+    "defaultAuthority": "replyContextAuthority facts -> null; no authoritative stamps issued",
+    "defaultStorage": "replyDrafts unavailable until production registration",
+    "stampRule": "SelectedCommentContext.Stamps must attest exact Facts; timestamps/sourceRef hashes cannot stand in for source/content/tone version",
+    "requiredStampFields": [
+      "sourceVersion",
+      "contentVersion",
+      "toneVersion",
+      "tone",
+      "language"
+    ],
+    "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions"
+  }
 }
