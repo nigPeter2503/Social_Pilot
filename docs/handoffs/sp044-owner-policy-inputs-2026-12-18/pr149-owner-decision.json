@@ -1,0 +1,22 @@
+{
+  "schema": "tv4-owner-decision/1",
+  "id": "OWNER-DEMO-REPLY-TONE-20261218-01",
+  "state": "OWNER_DECISION_RECEIVED",
+  "owner": "bob35306",
+  "recordedAt": "2026-12-18T12:16:14.733Z",
+  "source": {
+    "kind": "EXPLICIT_USER_MESSAGE_IN_CURRENT_CHAT",
+    "quote": "Đồng ý dùng dữ liệu demo FB/IG cho báo cáo và AI, lưu đến khi ngắt kênh thì xóa; duyệt giọng trả lời như đề xuất. Cập nhật các PR rồi tiếp tục việc đủ đầu vào, ưu tiên #152 rồi #149.",
+    "exactUserSubmissionTimestamp": null,
+    "timestampMeaning": "recordedAt is receipt-recording time, not exact user submission time"
+  },
+  "appliesTo": "Polite, concise VI/EN reply according to comment; confirmed information only; human handoff on missing information",
+  "notGranted": [
+    "New live Meta/API collection or reply/send/auto enablement",
+    "Current installation/grant/source/parent/continuity proof or authoritative source stamps",
+    "Model VERIFIED/price/budget/evaluation approval",
+    "Candidate schema/release or commonRC/acceptance"
+  ],
+  "acceptance": false,
+  "liveCalls": 0
+}
