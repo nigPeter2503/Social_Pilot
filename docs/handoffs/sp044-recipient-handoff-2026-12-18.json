@@ -85,5 +85,11 @@
   ],
   "currentImplementationSha": "3310439c0da304d515bbb28a33a22420060cca92",
   "currentInputPacket": "docs/handoffs/sp044-unblock-inputs-2026-12-18.json",
-  "historicalArtifactReferencesRetained": true
+  "historicalArtifactReferencesRetained": true,
+  "currentOwnerFaqDraft": {
+    "file": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-faq-draft.json",
+    "candidateVersion": "socialpilot-demo-owner-review-v1",
+    "contentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe",
+    "state": "PENDING_OWNER_REVIEW"
+  }
 }

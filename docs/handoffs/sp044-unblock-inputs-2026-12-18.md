@@ -1,3 +1,7 @@
+<!-- owner-faq-current -->
+> Cập nhật: Nghị đã xác nhận có quyền duyệt Page và yêu cầu tự soạn nội dung. [Bộ6FAQVI–EN để duyệt](./sp044-owner-faq-2026-12-18/README.md) thay yêu cầu tự cung cấp toàn bộ nội dung từ đầu. Current binding/IG authority và model/evaluation/marker/schema vẫn riêng.
+<!-- /owner-faq-current -->
+
 # SP044 — phiếu gỡ chờ theo owner
 
 Tách FAQ nghiệp vụ thật khỏi illustrative fixture; chốt evidence/config và binding trusted clock/marker để có thể triển khai tiếp.
