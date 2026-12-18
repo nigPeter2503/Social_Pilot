@@ -150,5 +150,23 @@
       "receiptFile": "docs/handoffs/sp056-owner-inputs-2026-12-18/faq-input-receipt.json",
       "scope": "Not RC signoff or acceptance"
     }
+  ],
+  "receivedCrossPrOwnerPolicies": [
+    {
+      "pr": 152,
+      "sourceSha": "736dd6e5bce7288a70bfb9794a0c5054921d3f10",
+      "policyVersion": "demo-fb-ig-report-ai-consent-v1",
+      "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389",
+      "sourceUrl": "https://github.com/nigPeter2503/Social_Pilot/blob/736dd6e5bce7288a70bfb9794a0c5054921d3f10/docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
+      "scope": "Owner decision only; technical proofs remain pending"
+    },
+    {
+      "pr": 149,
+      "sourceSha": "edbcf8623a1ff51bf11d6fbd67539da0aad4fece",
+      "policyVersion": "socialpilot-demo-reply-tone-v1",
+      "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3",
+      "sourceUrl": "https://github.com/nigPeter2503/Social_Pilot/blob/edbcf8623a1ff51bf11d6fbd67539da0aad4fece/docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+      "scope": "Owner decision only; technical proofs remain pending"
+    }
   ]
 }
