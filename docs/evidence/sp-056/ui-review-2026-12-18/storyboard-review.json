@@ -1,0 +1,20 @@
+{
+  "reviewer": "author-agent",
+  "status": "REVIEWED_PREPARATION_ONLY",
+  "requiredSteps": 44,
+  "optionalMatrixRows": 2,
+  "products": 8,
+  "coverageExact": true,
+  "sourceHashes": {
+    "storyboard-steps.json": "faab01fbb1142e46026ad0ef4688fd2520f1a37f7e684abcd3b31dd2ae8fc513",
+    "handoff-manifest.json": "5185363868e31a88b084a435f0249b5640056b55d7d8f6c2e2e5b9ceceb3eb2d"
+  },
+  "offlineRehearsalOnly": [
+    "F7.N2: scoped report resume and deny regression",
+    "F6.B1/F6.B3: composer VI/EN edit and approval status"
+  ],
+  "rc": null,
+  "videoRecorded": false,
+  "acceptanceGranted": false,
+  "ownerSignoff": null
+}

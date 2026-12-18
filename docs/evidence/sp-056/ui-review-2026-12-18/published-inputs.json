@@ -1,0 +1,24 @@
+{
+  "status": "CANDIDATE_QA_HANDOFF_NOT_COMMON_RC",
+  "prs": [
+    {
+      "pr": 152,
+      "head": "aee72fe9b8a2f4e1021bd6a0f5d57b36b1c5d9f0",
+      "receipt": "docs/evidence/sp-050/ui-review-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152"
+    },
+    {
+      "pr": 149,
+      "head": "68ff806e169d652a883e1afb58a9978f7eeee557",
+      "receipt": "docs/evidence/sp-043/ui-review-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149"
+    },
+    {
+      "pr": 151,
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "receipt": "docs/evidence/sp-044/ui-review-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/151"
+    }
+  ],
+  "productionAccepted": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS_REVIEW_SCOPE_ONLY",
+  "base": "b2e1fd19be5a40d89c30fe5304402b97dd3cbd0b",
+  "unit": null,
+  "lint": null,
+  "workingTreeManifest": [],
+  "workingTreeManifestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "evidence": [],
+  "deviceLimits": null,
+  "productionAcceptance": false
+}
