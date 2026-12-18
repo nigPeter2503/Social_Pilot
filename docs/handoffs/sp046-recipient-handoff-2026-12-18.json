@@ -1,0 +1,702 @@
+{
+  "capturedAt": "2026-12-18T05:06:28.653Z",
+  "timezone": "Asia/Saigon",
+  "metaCalls": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "productionRegistration": false,
+  "schema": "sp046-recipient-handoff/1",
+  "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+  "recipients": [
+    {
+      "owner": "Thien",
+      "sp": [
+        "SP047",
+        "SP049",
+        "SP038"
+      ],
+      "status": "READY",
+      "use": "production0.1 read-cache and fixture DTO; candidate0.2 requires explicit authority/schema binding"
+    },
+    {
+      "owner": "Minh",
+      "sp": [
+        "SP026",
+        "SP024"
+      ],
+      "status": "WAIT",
+      "use": "receive released main v8/export and projection cleanup after127 merges"
+    },
+    {
+      "owner": "Dat",
+      "sp": [
+        "SP012"
+      ],
+      "status": "PARTIAL",
+      "use": "candidate DDL/FK/index/order/CAS/recovery evidence ready; release base still WAIT"
+    }
+  ],
+  "queries": [
+    {
+      "id": "complete",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=complete]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "complete"
+      },
+      "expected": {
+        "weekly": 20,
+        "groupValues": [
+          5
+        ],
+        "top": [
+          "a"
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "zero",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=zero]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "zero"
+      },
+      "expected": {
+        "weekly": 0,
+        "groupValues": [
+          0
+        ],
+        "top": [
+          "a"
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "zero-denominator",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=zero-denominator]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "zero-denominator"
+      },
+      "expected": {
+        "weekly": 3,
+        "groupValues": [
+          null
+        ],
+        "groupReason": "MISSING_COMPONENT",
+        "top": [],
+        "postReason": "ZERO_DENOMINATOR"
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "above100",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=above100]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "above100"
+      },
+      "expected": {
+        "weekly": 3,
+        "groupValues": [
+          150
+        ],
+        "top": [
+          "a"
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "missing-cohort",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "new"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=missing-cohort]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "missing-cohort"
+      },
+      "expected": {
+        "weekly": 20,
+        "weeklyReason": "PARTIAL_COVERAGE"
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "topic-weighted",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=topic-weighted]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "topic-weighted"
+      },
+      "expected": {
+        "weekly": 30,
+        "groupKeys": [
+          "t"
+        ],
+        "groupValues": [
+          6
+        ],
+        "top": [
+          "b",
+          "a"
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "format",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "FORMAT",
+        "zone": "UTC",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=format]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "format"
+      },
+      "expected": {
+        "weekly": 21,
+        "groupKeys": [
+          "UNKNOWN",
+          "image"
+        ],
+        "groupValues": [
+          1,
+          20
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "hour-local",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "PUBLISH_HOUR",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=hour-local]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "hour-local"
+      },
+      "expected": {
+        "weekly": 21,
+        "groupKeys": [
+          "0",
+          "UNKNOWN"
+        ],
+        "groupValues": [
+          20,
+          1
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "hour-utc",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "PUBLISH_HOUR",
+        "zone": "UTC",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=hour-utc]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "hour-utc"
+      },
+      "expected": {
+        "weekly": 21,
+        "groupKeys": [
+          "17",
+          "UNKNOWN"
+        ],
+        "groupValues": [
+          20,
+          1
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "tie",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": [
+          "z",
+          "a"
+        ]
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=tie]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "tie"
+      },
+      "expected": {
+        "weekly": 40,
+        "top": [
+          "a",
+          "z"
+        ]
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "empty",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": []
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=empty]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "empty"
+      },
+      "expected": {
+        "contentState": "EMPTY"
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "permission",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "follower-v1",
+        "cohort": []
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=permission]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "permission"
+      },
+      "expected": {
+        "follower": null,
+        "followerReason": "PERMISSION_REQUIRED"
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    },
+    {
+      "id": "chart-gap",
+      "contract": "analytics0.1",
+      "scope": [
+        {
+          "platform": "FACEBOOK",
+          "channelId": "Channel:00A",
+          "connectionRevision": 1
+        }
+      ],
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "follower-v1",
+        "cohort": []
+      },
+      "source": "MO_PHONG",
+      "input": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+        "sha256Utf8Lf": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146",
+        "selector": "cases[id=chart-gap]"
+      },
+      "response": {
+        "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+        "sha256Utf8Lf": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987",
+        "selector": "chart-gap"
+      },
+      "expected": {
+        "follower": 95,
+        "growthCount": 8,
+        "gapHasNoSnapshot": true
+      },
+      "bindingStatus": "PRODUCTION_0_1_BRANCH_READ_CACHE; SYNTHETIC_SAMPLE_NOT_LIVE"
+    }
+  ],
+  "symbols": {
+    "readCache": "AnalyticsRepository.observeCachedDashboard(DashboardQuery,DashboardObserver)",
+    "refresh": "AnalyticsRepository.refresh(DashboardQuery,RefreshCallback)",
+    "factory": "AnalyticsProductionFactory",
+    "candidate": "SqlObservedStore.admit/complete/latest/lastGood/interruptGeneration/deleteRetired",
+    "rawRefs": "ObservedInputReferenceMapper"
+  },
+  "candidateScope": [
+    "source",
+    "platform",
+    "accountType",
+    "accountId",
+    "channelId",
+    "connectionRevision",
+    "grantDigest",
+    "apiVersion",
+    "localPostId",
+    "nativePostId",
+    "contractVersion"
+  ],
+  "contracts": {
+    "production": "0.1",
+    "observed": "proposed0.2; not default registered",
+    "preserve": [
+      "raw input refs",
+      "definition/version/unit",
+      "event/collection timestamp",
+      "coverage",
+      "scope",
+      "per-metric latest and lastGood"
+    ]
+  },
+  "observedOracle": {
+    "file": "docs/evidence/sp-046/handoff-2026-12-17/observed-storage-oracle.json",
+    "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/observed-storage-oracle.json",
+    "sha256Utf8Lf": "4d59f198ecff22a391211fbc39ab2145139ad34e39088520a7d8d4efc6afe931"
+  },
+  "candidateOracle": "O05 latest u2 E10 + null ZERO_DENOMINATOR/PARTIAL; lastGood rate150% carries u1/time3000; never retime as u2",
+  "candidateDdl": {
+    "file": "docs/contracts/sp046-observed-storage-m2-2026-12-17.sql",
+    "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/contracts/sp046-observed-storage-m2-2026-12-17.sql",
+    "sha256Utf8Lf": "4290f7786464f61e6ae0a354103f8a7c7b32cf45d1a471d6b1910dadaf8010fc"
+  },
+  "protocol": {
+    "file": "docs/handoffs/sp046-m2-protocol-2026-12-17.md",
+    "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/handoffs/sp046-m2-protocol-2026-12-17.md",
+    "sha256Utf8Lf": "1254c8863997b9eb90d3f4e6d1d00058d35b2cae9ebfc804fc21c40f4c5a4438"
+  },
+  "runtime": {
+    "file": "docs/evidence/sp-046/implementation-2026-12-17/execution.json",
+    "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/implementation-2026-12-17/execution.json",
+    "sha256Utf8Lf": "fab4323d7d703402dae29e207106b37caa4a43c8dc6001a5b3ed183193f6fce9"
+  },
+  "replay": {
+    "file": "docs/evidence/sp-046/handoff-2026-12-17/permitted-replay-manifest.json",
+    "sourceSha": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/77391a30b00b806e8ba9152dbc5c3c942d4ff323/docs/evidence/sp-046/handoff-2026-12-17/permitted-replay-manifest.json",
+    "sha256Utf8Lf": "b9d4956fa1abefcd88d26e60828162b5373e337b3d61651730c29eeca6c1e7bb"
+  },
+  "release": {
+    "status": "WAIT",
+    "owner": "Dat/SP012 + Minh/SP026",
+    "mainSha": "3829250c3d3a2b753ad76f63c6b0456fb9c61c50",
+    "mainExportVersion": 7,
+    "mainV8Sha": null,
+    "order": [
+      "127 projection7→8",
+      "Minh queue8→9",
+      "later candidates only after released base/export/owner slot"
+    ],
+    "requested": [
+      "released main SHA and matching schema export",
+      "migration slot/release order for candidate tables"
+    ],
+    "alreadyDecided": "M2 PK/FK/CAS/order/rollback/cleanup; do not request again"
+  },
+  "missingBindings": [
+    {
+      "symbol": "SqlObservedStore.Authority.current(Scope)",
+      "owner": "Minh authority; Nghi binding",
+      "missing": "current grantDigest/ownership/revision/reuse/delete policy bound to source snapshot",
+      "failure": "deny; no invented digest/version/sourceRef"
+    },
+    {
+      "symbol": "ObservedInputReferenceMapper",
+      "owner": "Nghi producer",
+      "missing": "production collector integration with raw attempts/samples in same transaction",
+      "failure": "unavailable at attempt; no fabricated metric refs"
+    },
+    {
+      "symbol": "SqlObservedStore",
+      "owner": "Dat schema + Nghi",
+      "missing": "registered production migration/collector/lifecycle",
+      "failure": "candidate only; no createCandidateSchema on app DB"
+    }
+  ]
+}
