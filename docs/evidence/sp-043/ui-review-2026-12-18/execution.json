@@ -47,7 +47,7 @@
   "evidence": [
     {
       "file": "sp043-final.log",
-      "sha256": "b1bcff59dc944818af60c919afa42145bcd174a7c0090a059c31bb1266944b79"
+      "sha256": "4023392f1796d8ef7ade67837bbbc7b8bdd941261dcf3ba4ebff47c4b03d1169"
     },
     {
       "file": "sp043-emulator-5588-final-composer.json",
@@ -107,5 +107,6 @@
     }
   ],
   "deviceLimits": "API23 fresh task AVD; API36 existing QA AVD read-only overlay. Fake scoped authority, no network/model/send. Installed APK bytes verified.",
-  "productionAcceptance": false
+  "productionAcceptance": false,
+  "buildLogNormalization": "UTF-16LE BOM decoded to UTF-8 LF; trailing whitespace removed per line; original raw build log retained locally"
 }
