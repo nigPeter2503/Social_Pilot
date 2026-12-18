@@ -139,5 +139,16 @@
   "acceptance": false,
   "rc": null,
   "locked": false,
-  "liveCalls": 0
+  "liveCalls": 0,
+  "receivedCrossPrInputs": [
+    {
+      "id": "R044-FAQ",
+      "pr": 151,
+      "state": "OWNER_CONTENT_APPROVED_RUNTIME_GATES_PENDING",
+      "faqVersion": "socialpilot-demo-owner-approved-v1",
+      "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+      "receiptFile": "docs/handoffs/sp056-owner-inputs-2026-12-18/faq-input-receipt.json",
+      "scope": "Not RC signoff or acceptance"
+    }
+  ]
 }
