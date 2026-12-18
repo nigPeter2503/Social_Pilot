@@ -1,0 +1,50 @@
+{
+  "schema": "sp056-owner-qa-capture/1",
+  "evidence": "E067",
+  "kind": "OWNER_REPORTED_QA_NOT_INTEGRATED_ACCEPTANCE",
+  "capturedAt": "2026-12-18T05:06:28.711Z",
+  "comment": {
+    "id": 7827612448,
+    "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448",
+    "author": "nigPeter2503",
+    "createdAt": "2026-12-18T02:01:34Z",
+    "updatedAt": "2026-12-18T02:01:34Z",
+    "originalBodySha256Utf8Lf": "4172162347c48bc81a42b7fa29ab13a781d0b6bae94667a55b33d06a2e370477"
+  },
+  "package": "com.socialpilot.app.manualqa",
+  "device": "Samsung (model/API not supplied)",
+  "executionDate": "2026-12-18",
+  "zone": "Asia/Ho_Chi_Minh",
+  "operation": "REPLY_COMMENT",
+  "connections": [
+    {
+      "platform": "FACEBOOK",
+      "revision": 1,
+      "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448 (Facebook row; IDs retained only at source)",
+      "at": "08:52",
+      "status": "AVAILABLE",
+      "count": 1
+    },
+    {
+      "platform": "INSTAGRAM",
+      "revision": 2,
+      "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448 (Instagram row; IDs retained only at source)",
+      "at": "09:00",
+      "status": "AVAILABLE",
+      "count": 1
+    }
+  ],
+  "observed": "one reply per platform, HTTP200 and readback correct parent/ID/content",
+  "androidSourceSha": null,
+  "apkSha256": null,
+  "signerSha256": null,
+  "independentlyRun": false,
+  "independentlyVerifiedApk": false,
+  "inboxComposerOrTimeoutVerified": false,
+  "autoReplyVerified": false,
+  "additionalLivePermission": false,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "containsCopiedNativeIds": false
+}

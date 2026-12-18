@@ -1,0 +1,11 @@
+# SP056 → Đạt / Thiện / Minh — delta QA và gói đóng gói
+
+Source code: `ea44ac0d7f4e6ac703b2949135b34600ef69bb49`. Tài liệu bàn giao mới; không đổi code/schema/registry.
+
+Giữ nguyên **65 evidence lịch sử,46rows (44+2)**; 0ĐẠT/19MỘT_PHẦN/20CHƯA_KẾT_LUẬN/5BỊ_CHẶN, rc=null,locked=false. Bổ sung E066/E067 trong **delta documentary riêng** cho READ_COMMENTS/REPLY_COMMENT Samsung/manualqa18/12: source là comment Minh, có created/updated/body hash; execution source/APK/signer chưa được cấp → null, không suy từ branch hoặc main. Không thêm native IDs hoặc nâng trạng thái dòng.
+
+**Đạt/SP057:** nhận indexDelta/new IDs/source-result mapping và giới hạn để đồng bộ báo cáo139 đã merge, không lập lại báo cáo. **Thiện/SP058:** nhận manifest8nhóm sản phẩm và storyboard44bước đã mở parse/link; artifact còn thiếu giữ null, không lấy candidateAPK thay RC. **Minh/SP052/SP059:** JSON liệt kê theo từng mãF, provider và evidence path; dùng ca QA mới chỉ theo đúng scope.
+
+Capture/checksum/link/count là kiểm documentary; không có lượt live/device mới trong Prompt2. RC/HTTPS/callback/APK/hash/signer/owner signoff/video mở thử còn WAIT.
+
+[Manifest máy đọc được](sp056-recipient-handoff-2026-12-18.json). Bằng chứng runtime dẫn trong manifest thuộc lượt 17/12, không phải kiểm thử mới ngày 18/12.
