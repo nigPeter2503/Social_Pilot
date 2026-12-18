@@ -23,6 +23,10 @@ public final class SqlObservedStore {
             List<ContentValues> copied=new ArrayList<>();for(ContentValues row:inputs)copied.add(new ContentValues(row));inputs=Collections.unmodifiableList(copied); }
     }
     public record Read(String attemptId,long order,String value,String nullReason,String status,long completedAt,boolean stale) {}
+    public record Key(String definition,int version,String unit) {public Key{required(definition);required(unit);if(version<1)throw new IllegalArgumentException("version");}}
+    public record StoredMetric(Read reading,Long start,Long end,List<Map<String,Object>> inputs) {}
+    public record Pair(StoredMetric latest,StoredMetric lastGood) {}
+    public record Bundle(String attemptId,long order,String state,String error,Map<Key,Pair> metrics) {}
     public interface Authority { boolean current(Scope scope); }
     private final SupportSQLiteDatabase db;private final Authority authority;
     public SqlObservedStore(SupportSQLiteDatabase db,Authority authority){this.db=Objects.requireNonNull(db);this.authority=Objects.requireNonNull(authority);}
@@ -71,6 +75,18 @@ public final class SqlObservedStore {
                 return row.moveToFirst()?new Read(row.getString(0),row.getLong(1),row.isNull(2)?null:row.getString(2),row.isNull(3)?null:row.getString(3),row.getString(4),row.getLong(5),row.getLong(1)!=latest):null;
             }
         });
+    }
+    /** A single SQLite snapshot for all requested metrics, including absent/failed latest leaves. */
+    public Bundle bundle(Scope scope,List<Key> keys){return transaction(db,()->{
+        if(!authority.current(scope))return null;String attempt=null,state=null,error=null;long order=0;
+        try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT attemptId,attemptOrder,state,errorCode FROM observed_attempts WHERE scopeKey=? ORDER BY attemptOrder DESC LIMIT 1",new Object[]{scope.key()}))){if(row.moveToFirst()){attempt=row.getString(0);order=row.getLong(1);state=row.getString(2);error=row.isNull(3)?null:row.getString(3);}}
+        Map<Key,Pair> values=new LinkedHashMap<>();for(Key key:keys){if(values.containsKey(key))throw new IllegalArgumentException("duplicate metric");values.put(key,new Pair(detail(read(scope,key.definition(),key.version(),key.unit(),false),key),detail(read(scope,key.definition(),key.version(),key.unit(),true),key)));}
+        return authority.current(scope)?new Bundle(attempt,order,state,error,Collections.unmodifiableMap(values)):null;
+    });}
+    private StoredMetric detail(Read reading,Key key){if(reading==null)return null;
+        Long start=null,end=null;try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT windowStart,windowEnd FROM observed_metrics WHERE attemptId=? AND definitionId=? AND definitionVersion=? AND unit=?",new Object[]{reading.attemptId(),key.definition(),key.version(),key.unit()}))){if(row.moveToFirst()){start=row.isNull(0)?null:row.getLong(0);end=row.isNull(1)?null:row.getLong(1);}}
+        List<Map<String,Object>> inputs=new ArrayList<>();try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT * FROM observed_inputs WHERE attemptId=? AND definitionId=? AND definitionVersion=? ORDER BY ordinal",new Object[]{reading.attemptId(),key.definition(),key.version()}))){while(row.moveToNext()){ContentValues fields=new ContentValues();android.database.DatabaseUtils.cursorRowToContentValues(row,fields);Map<String,Object> values=new LinkedHashMap<>();for(var entry:fields.valueSet())values.put(entry.getKey(),entry.getValue());inputs.add(Collections.unmodifiableMap(values));}}
+        return new StoredMetric(reading,start,end,Collections.unmodifiableList(inputs));
     }
     public void deleteRetired(String channel,long throughRevision){transaction(db,()-> {
         update(db,"UPDATE observed_attempts SET state='RETIRED' WHERE channelId=? AND connectionRevision<=?",channel,throughRevision);
