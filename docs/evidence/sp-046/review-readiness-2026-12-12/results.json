@@ -1,0 +1,65 @@
+{
+  "ticket": "SP-046",
+  "testedCommit": "248078653184137d36d13f71c47b69175ab2c46a",
+  "codeReviewReady": true,
+  "scope": "PRODUCTION_0_1_0_ONLY_WITH_0_2_0_TEST_DRAFT_DEFERRED",
+  "fullTicketAcceptanceReady": false,
+  "sharedOptIn020Ready": false,
+  "jvm": {
+    "tests": 856,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 65
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 71
+  },
+  "nodeTests": 45,
+  "devices": {
+    "23": {
+      "avd": "SPReadiness23",
+      "package": "com.socialpilot.app.sp046v8qa",
+      "counts": [
+        37,
+        1,
+        1,
+        1
+      ],
+      "total": 40
+    },
+    "36": {
+      "avd": "SPReadiness36",
+      "package": "com.socialpilot.app.sp046v8qa",
+      "counts": [
+        37,
+        1,
+        1,
+        1
+      ],
+      "total": 40
+    }
+  },
+  "apk": {
+    "appSha256": "3bda1bea7beee1cf188edd1b6818c0563dd4cc11522de8f3442d637811412cb9",
+    "testSha256": "e1a93a19349d9592fac8b6f1bcae795f968a755f238236515144aa9f809584a5",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  },
+  "installedApksMatchBothApis": true,
+  "unitTask": "> Task :app:testDebugUnitTest",
+  "newMetaGET": 0,
+  "newMetaWrite": 0,
+  "liveAllowed": false,
+  "limitations": [
+    "Synthetic fixture/filtered real-input replay, not new live collection",
+    "No default route, closed proxy; no whole-app packet-capture claim",
+    "Human approvals and live acceptance remain separate from code-review readiness"
+  ],
+  "outstanding": [
+    "Dat and Thien: final versioned DTO 0.2.0 decision",
+    "Nghi: opt-in collector/Room/repository/readback after contract decision",
+    "Thien: PR147 Page-label finding and integrated consumer acceptance",
+    "User: six new GET remain approved0/used0; runtime.ready=false"
+  ]
+}
