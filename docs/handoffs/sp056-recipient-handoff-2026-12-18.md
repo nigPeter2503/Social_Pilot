@@ -1,6 +1,10 @@
+<!-- current-unblock-20261218 -->
+> Packet hiện tại: [SP056 — phiếu đầu vào](./sp056-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
+<!-- /current-unblock-20261218 -->
+
 # SP056 → Đạt / Thiện / Minh — delta QA và gói đóng gói
 
-Source code: `ea44ac0d7f4e6ac703b2949135b34600ef69bb49`. Tài liệu bàn giao mới; không đổi code/schema/registry.
+Source code hiện tại: `58d0e139613faefe255ec9f8de793e23813fa556`. Các link receipt/source cũ trong JSON giữ đúng phạm vi lịch sử. Tài liệu bàn giao mới; không đổi code/schema/registry.
 
 Giữ nguyên **65 evidence lịch sử,46rows (44+2)**; 0ĐẠT/19MỘT_PHẦN/20CHƯA_KẾT_LUẬN/5BỊ_CHẶN, rc=null,locked=false. Bổ sung E066/E067 trong **delta documentary riêng** cho READ_COMMENTS/REPLY_COMMENT Samsung/manualqa18/12: source là comment Minh, có created/updated/body hash; execution source/APK/signer chưa được cấp → null, không suy từ branch hoặc main. Không thêm native IDs hoặc nâng trạng thái dòng.
 
