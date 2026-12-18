@@ -1,0 +1,415 @@
+{
+  "schema": "tv4-lifecycle/1",
+  "sp": "sp050",
+  "pr": 152,
+  "actual": "PASS",
+  "at": "2026-12-18T11:08:59.691Z",
+  "sourceBaseSha": "30eb6ab01849b60d8d9764ac7760e009ab2d4354",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/build.gradle",
+      "sha256Utf8Lf": "565366e9dab4ee61b5709ff5918a931233983df158c87f81d60eb9a66f763f4c",
+      "originalSha256Utf8Lf": "67234ac2a54f3b36f8bddf32e91a867cb817030a3e9701d1c2be22c448b4ef36"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/LifecycleProbeRunner.java",
+      "sha256Utf8Lf": "1f012e451dd05507d808a251d4edcafeab82f4d51ad6a2e2d649e6254cccd105",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportOrdinaryBuildGateDeviceTest.java",
+      "sha256Utf8Lf": "5966bb9009eeefc0212141e9e2581a9f272dc52c27784f21f7d32c18dd9fb3e6",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportUiKillDeviceTest.java",
+      "sha256Utf8Lf": "de1a0c89bd95504b0bf1f88b1c11197b6484a2eba36ad00369ad0a0845483680",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/lifecycleQa/java/com/socialpilot/app/qa/ReportLifecycleQaApplication.java",
+      "sha256Utf8Lf": "b7ea152e06b0dcf1800dc21994866e5dd8355103b21282b5a9cb4bcec362d79c",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/lifecycleQa/java/com/socialpilot/app/qa/ReportLifecycleQaLauncherActivity.java",
+      "sha256Utf8Lf": "3e67eff382b5e0a824373bb154e3658ea0c8b569da5e46bb11a6eef83c6d2ebe",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/lifecycleQa/report-AndroidManifest.xml",
+      "sha256Utf8Lf": "066fab161b6c11b4a1984d313d684b1fd04ba543b1473d974382190f2787a9df",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/report/WeeklyReportActivity.java",
+      "sha256Utf8Lf": "d65ec54f07205401438fa0143288ae51e0ab0df2385af247580954ad1e36234a",
+      "originalSha256Utf8Lf": "4561baf05fd4bec66e4ceffc9d64cb63071a60fc482a86fa277ee67626ed27d5"
+    }
+  ],
+  "workingTreeManifestSha256": "b09be042c864a8e087ca82554fba24ddf15074bc65f48b21891534f1dffb85ed",
+  "jvm": {
+    "tests": 950,
+    "suites": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 116
+  },
+  "builds": [
+    {
+      "file": "docs/evidence/sp-050/lifecycle-2026-12-18/sp050-full.txt",
+      "sha256": "0430bfb320e94c74fd31970f617574a58855dc2e39e1a5d326019e7ea647e57b"
+    },
+    {
+      "file": "docs/evidence/sp-050/lifecycle-2026-12-18/sp050-ordinary.txt",
+      "sha256": "20bc506fb4b20ad2e089ce2e2a0aa18dafde7b86f177a06648ffbc862f37b607"
+    }
+  ],
+  "devices": [
+    {
+      "sp": "sp050",
+      "serial": "emulator-5580",
+      "package": "com.socialpilot.app.qa.sp050",
+      "runId": "sp050-1797591833575",
+      "denied": false,
+      "actual": "PASS",
+      "expected": "PASS",
+      "seedPid": 6620,
+      "uiPid": 6690,
+      "recoverPid": 6765,
+      "frameworkSavedState": true,
+      "ui": {
+        "pid": 6690,
+        "frameworkSavedState": true,
+        "ready": true,
+        "loadCalls": 0,
+        "channel": "zz-report-sp050-1797591833575",
+        "week": "2026-11-30",
+        "zone": "UTC",
+        "result": "Tuần: 7 thg 12, 2026 00:00:00 → 14 thg 12, 2026 00:00:00 (Asia/Ho_Chi_Minh)\n\ndefinition: 30 COUNT\nDữ liệu đã xác minh\nNguồn: 7a7604a2bc81f77485ff6e07f86e090d8b7cb7f9b83129350d909184d2177051\n\nQuan sát — engagement\nTuần tới: xem lại nội dung — engagement\n",
+        "languagePosition": 1,
+        "reportId": "report-zz-report-sp050-17975918335751",
+        "sourceKey": "a0273f5c4a0bdf2daa12d445ec1b2f7b035fdcad3e056a0b2ff8e4ee2d5bb80f",
+        "detail": "Snapshot: s1\nCollection: collection\nMetric: definition (v1), COUNT\nObserved: Dec 13, 2026 11:59:59 PM\nCollected: Dec 14, 2026 12:00:00 AM"
+      },
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.sp050",
+          "apkPath": "/data/app/~~phyHykSb25pIiE0JniA3Jg==/com.socialpilot.app.qa.sp050-JdvtehzYk7qX7RCRUR6Brw==/base.apk",
+          "sha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+          "bytes": 10878975,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.sp050.test",
+          "apkPath": "/data/app/~~vn-3vgMqYlZFMucSxpuohg==/com.socialpilot.app.qa.sp050.test-D8GY_IeFhWRyfdX2GCOuFA==/base.apk",
+          "sha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+          "bytes": 1899488,
+          "verified": true
+        }
+      ],
+      "stoppedBeforeKill": true,
+      "kill": "SIGKILL via same UID; ordinary app process without instrumentation",
+      "taskRestoreAttempt": true,
+      "log": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ui-allow.txt",
+      "logSha256": "e6ea27972e68a9ab1976973cc60d08556f43b8cd42433c6bbc7b6df4e7d7560e",
+      "screenshot": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ui-allow.png",
+      "screenshotSha256": "7a853bf07e8b59a49cb67c63f1ca8a2f3628fd0e87828c6d5f36db5538fd3a98",
+      "apkSha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+      "testApkSha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+      "at": "2026-12-18T11:04:01.870Z",
+      "api": 36,
+      "hierarchy": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ui-allow.xml",
+      "hierarchySha256": "26b61b8773f442cf1560731f1ba7afa484300590090137824ed2b94dbc899bc7"
+    },
+    {
+      "sp": "sp050",
+      "serial": "emulator-5580",
+      "package": "com.socialpilot.app.qa.sp050",
+      "runId": "sp050-1797591841938",
+      "denied": true,
+      "actual": "PASS",
+      "expected": "PASS",
+      "seedPid": 6865,
+      "uiPid": 6941,
+      "recoverPid": 7015,
+      "frameworkSavedState": true,
+      "ui": {
+        "pid": 6941,
+        "frameworkSavedState": true,
+        "ready": true,
+        "loadCalls": 0,
+        "channel": "zz-report-sp050-1797591841938",
+        "week": "2026-11-30",
+        "zone": "UTC",
+        "result": "Saved reports are not available yet.",
+        "languagePosition": 1
+      },
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.sp050",
+          "apkPath": "/data/app/~~wlbS8qpqC4hCCpcH58coNQ==/com.socialpilot.app.qa.sp050-VhTUEoeQfOgoLRTFDYuF5A==/base.apk",
+          "sha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+          "bytes": 10878975,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.sp050.test",
+          "apkPath": "/data/app/~~4dDFv81RK3lA9jX72OM_oQ==/com.socialpilot.app.qa.sp050.test-Ye8kizBf9alEOieqhqLRaA==/base.apk",
+          "sha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+          "bytes": 1899488,
+          "verified": true
+        }
+      ],
+      "stoppedBeforeKill": true,
+      "kill": "SIGKILL via same UID; ordinary app process without instrumentation",
+      "taskRestoreAttempt": true,
+      "log": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ui-deny.txt",
+      "logSha256": "e36f9e8eab37cd2a4b365f9cb66ccf58963ff184865681ed657322aa1d7a4e39",
+      "screenshot": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ui-deny.png",
+      "screenshotSha256": "98a6b2b335a6c0659350000566f02721f95a8910bab8d7721fe785e2ccb989d2",
+      "apkSha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+      "testApkSha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+      "at": "2026-12-18T11:04:10.565Z",
+      "api": 36,
+      "hierarchy": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ui-deny.xml",
+      "hierarchySha256": "9eabe8cd99efa35bd37d9fb24661e1e179bdfd57699891825b3b57205954edb0"
+    },
+    {
+      "sp": "sp050",
+      "serial": "emulator-5580",
+      "package": "com.socialpilot.app.qa.sp050",
+      "actual": "PASS",
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.sp050",
+          "apkPath": "/data/app/~~eiKSRXCBJ0Wbf5W7JGAjwg==/com.socialpilot.app.qa.sp050-YRVlysCSlakq8THEc0CVVg==/base.apk",
+          "sha256": "ac1ff78eafab60f571a5a26b88ed7c402cc218f5d37093857fdadefef74c6712",
+          "bytes": 10876043,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.sp050.test",
+          "apkPath": "/data/app/~~aMY8P0Yf4NpkRLD-JXBONw==/com.socialpilot.app.qa.sp050.test-JpHJl_uF908SATLr4WWGvQ==/base.apk",
+          "sha256": "7692a150cc9a8c079655ab73c296cfe725cfa33fcbcd38a9c58ad3c87b7d5293",
+          "bytes": 1899488,
+          "verified": true
+        }
+      ],
+      "passes": [
+        {
+          "classes": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest",
+          "extra": [
+            "-e",
+            "ordinary",
+            "true"
+          ],
+          "passed": 1,
+          "skipped": 0
+        },
+        {
+          "classes": "com.socialpilot.app.feature.ReportFlowDeviceTest,com.socialpilot.app.feature.ReportStoreDeviceTest,com.socialpilot.app.feature.ReportUiDeviceTest",
+          "extra": [],
+          "passed": 6,
+          "skipped": 0
+        }
+      ],
+      "ordinaryBootstrapAbsent": true,
+      "defaultPortBlocks": true,
+      "apkSha256": "ac1ff78eafab60f571a5a26b88ed7c402cc218f5d37093857fdadefef74c6712",
+      "testApkSha256": "7692a150cc9a8c079655ab73c296cfe725cfa33fcbcd38a9c58ad3c87b7d5293",
+      "log": "docs/evidence/sp-050/lifecycle-2026-12-18/api36-ordinary.txt",
+      "logSha256": "78d1218ac372416004022b7a5bfb046ce03055005a93bc2f577e38bcd6e1af8a",
+      "at": "2026-12-18T11:05:51.519Z",
+      "api": 36
+    },
+    {
+      "sp": "sp050",
+      "serial": "emulator-5582",
+      "package": "com.socialpilot.app.qa.sp050",
+      "runId": "sp050-1797591848214",
+      "denied": false,
+      "actual": "PASS",
+      "expected": "PASS",
+      "seedPid": 5849,
+      "uiPid": 5914,
+      "recoverPid": 5977,
+      "frameworkSavedState": true,
+      "ui": {
+        "pid": 5914,
+        "frameworkSavedState": true,
+        "ready": true,
+        "loadCalls": 0,
+        "channel": "zz-report-sp050-1797591848214",
+        "week": "2026-11-30",
+        "zone": "UTC",
+        "result": "Tuần: 07-12-2026 12:00:00 SA → 14-12-2026 12:00:00 SA (Asia/Ho_Chi_Minh)\n\ndefinition: 30 COUNT\nDữ liệu đã xác minh\nNguồn: 18c832cff858326afecb995cef617f7ffb5bfc0c7d155cd7ce11df7507e3709c\n\nQuan sát — engagement\nTuần tới: xem lại nội dung — engagement\n",
+        "languagePosition": 1,
+        "reportId": "report-zz-report-sp050-17975918482141",
+        "sourceKey": "0cbe9b1f2c628f011a7547221220eb0a66cc862604432d5a165c0ff11c1e127e",
+        "detail": "Snapshot: s1\nCollection: collection\nMetric: definition (v1), COUNT\nObserved: Dec 13, 2026 11:59:59 PM\nCollected: Dec 14, 2026 12:00:00 AM"
+      },
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.sp050",
+          "apkPath": "/data/app/com.socialpilot.app.qa.sp050-1/base.apk",
+          "sha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+          "bytes": 10878975,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.sp050.test",
+          "apkPath": "/data/app/com.socialpilot.app.qa.sp050.test-1/base.apk",
+          "sha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+          "bytes": 1899488,
+          "verified": true
+        }
+      ],
+      "stoppedBeforeKill": true,
+      "kill": "SIGKILL via same UID; ordinary app process without instrumentation",
+      "taskRestoreAttempt": true,
+      "log": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ui-allow.txt",
+      "logSha256": "49ccb4d81659cdc619911f5a9cd952204748a54b6fd0b5286d83051e8575b88e",
+      "screenshot": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ui-allow.png",
+      "screenshotSha256": "2111a5a4af8430c0a82b93308fad477175bad89fb9dd1d047c0f2644485d7741",
+      "apkSha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+      "testApkSha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+      "at": "2026-12-18T11:04:20.363Z",
+      "api": 23,
+      "hierarchy": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ui-allow.xml",
+      "hierarchySha256": "3a2791e6fa094c9f0714bc66908340ad1e33fea38ffc12cfa6223b1c49deb15e"
+    },
+    {
+      "sp": "sp050",
+      "serial": "emulator-5582",
+      "package": "com.socialpilot.app.qa.sp050",
+      "runId": "sp050-1797591860424",
+      "denied": true,
+      "actual": "PASS",
+      "expected": "PASS",
+      "seedPid": 6121,
+      "uiPid": 6194,
+      "recoverPid": 6257,
+      "frameworkSavedState": true,
+      "ui": {
+        "pid": 6194,
+        "frameworkSavedState": true,
+        "ready": true,
+        "loadCalls": 0,
+        "channel": "zz-report-sp050-1797591860424",
+        "week": "2026-11-30",
+        "zone": "UTC",
+        "result": "Saved reports are not available yet.",
+        "languagePosition": 1
+      },
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.sp050",
+          "apkPath": "/data/app/com.socialpilot.app.qa.sp050-2/base.apk",
+          "sha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+          "bytes": 10878975,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.sp050.test",
+          "apkPath": "/data/app/com.socialpilot.app.qa.sp050.test-2/base.apk",
+          "sha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+          "bytes": 1899488,
+          "verified": true
+        }
+      ],
+      "stoppedBeforeKill": true,
+      "kill": "SIGKILL via same UID; ordinary app process without instrumentation",
+      "taskRestoreAttempt": true,
+      "log": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ui-deny.txt",
+      "logSha256": "ff68dc1ec86ff564b64dba0533308ce30b9cec61772195c0ce1395aa028c7690",
+      "screenshot": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ui-deny.png",
+      "screenshotSha256": "86ea6a631cb2166b0fdf71a3fffcdf70f5e9311e81627d6a53d101fe813225c0",
+      "apkSha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+      "testApkSha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+      "at": "2026-12-18T11:04:34.132Z",
+      "api": 23,
+      "hierarchy": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ui-deny.xml",
+      "hierarchySha256": "33017cd52a4764392ae425297b4d1e873e8ea081b03b9c6a8afb51c00e2391c6"
+    },
+    {
+      "sp": "sp050",
+      "serial": "emulator-5582",
+      "package": "com.socialpilot.app.qa.sp050",
+      "actual": "PASS",
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.sp050",
+          "apkPath": "/data/app/com.socialpilot.app.qa.sp050-1/base.apk",
+          "sha256": "ac1ff78eafab60f571a5a26b88ed7c402cc218f5d37093857fdadefef74c6712",
+          "bytes": 10876043,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.sp050.test",
+          "apkPath": "/data/app/com.socialpilot.app.qa.sp050.test-1/base.apk",
+          "sha256": "7692a150cc9a8c079655ab73c296cfe725cfa33fcbcd38a9c58ad3c87b7d5293",
+          "bytes": 1899488,
+          "verified": true
+        }
+      ],
+      "passes": [
+        {
+          "classes": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest",
+          "extra": [
+            "-e",
+            "ordinary",
+            "true"
+          ],
+          "passed": 1,
+          "skipped": 0
+        },
+        {
+          "classes": "com.socialpilot.app.feature.ReportFlowDeviceTest,com.socialpilot.app.feature.ReportStoreDeviceTest,com.socialpilot.app.feature.ReportUiDeviceTest",
+          "extra": [],
+          "passed": 6,
+          "skipped": 0
+        }
+      ],
+      "ordinaryBootstrapAbsent": true,
+      "defaultPortBlocks": true,
+      "apkSha256": "ac1ff78eafab60f571a5a26b88ed7c402cc218f5d37093857fdadefef74c6712",
+      "testApkSha256": "7692a150cc9a8c079655ab73c296cfe725cfa33fcbcd38a9c58ad3c87b7d5293",
+      "log": "docs/evidence/sp-050/lifecycle-2026-12-18/api23-ordinary.txt",
+      "logSha256": "ed65620cf4ece920f92ec39a5d4f918302cfc451d36ad220df887bf857e2b327",
+      "at": "2026-12-18T11:05:57.307Z",
+      "api": 23
+    }
+  ],
+  "qa": {
+    "package": "com.socialpilot.app.qa.sp050",
+    "apk": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/sp050/lifecycle/app-debug.apk",
+    "testApk": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/sp050/lifecycle/app-debug-androidTest.apk",
+    "apkSha256": "86ec27e80da75c7238271cfde20f8d71fd0a990bb29eff2399fc760aa66c1e12",
+    "testApkSha256": "5d874ae50f21670b7503a3a0a86720f35ab6d450bee39db1e0f1057eceac9b1e",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "kind": "EXPLICIT_LIFECYCLE_QA_NOT_RC",
+    "mode": "report"
+  },
+  "description": "Sửa mất channel/form và báo cáo lịch sử sau ordinary-app SIGKILL. Bundle chỉ chứa định danh; nạp lại lịch sử từ SQLite qua current authority. Lịch sử khác kỳ/zone/ngôn ngữ với form vẫn khôi phục đúng; không generate/AI lại.",
+  "productionCodeChanged": true,
+  "ordinaryBuildDefaultPortsUnavailable": true,
+  "productionSchemaRegistered": false,
+  "newMigration": false,
+  "realAiCalls": 0,
+  "liveMetaCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "limitations": [
+    "Synthetic authority/candidate database, not producer rights or production acceptance.",
+    "QA Application/launcher require explicit lifecycle property and isolated package; absent from ordinary debug APK.",
+    "Composer recovery explicitly reselects the synthetic comment as a QA user; automatic selected-comment restoration and real producer binding are not claimed.",
+    "Manual race uses SqlReplyStore adapter boundary; only the auto side executes the existing SqlAutoReplyExecutor with fake transport.",
+    "Host validates textual install Success and hashes both installed APK files before runtime; stale APK results after insufficient-storage are excluded."
+  ]
+}

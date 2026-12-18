@@ -381,6 +381,10 @@ public final class MainActivity extends AppCompatActivity {
         });
         binding.saveButton.setOnClickListener(view -> saveBrief(false));
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
+        android.widget.Button weeklyReport = new android.widget.Button(this);
+        weeklyReport.setText(R.string.report_title);
+        ((android.view.ViewGroup) binding.openDashboardButton.getParent()).addView(weeklyReport);
+        weeklyReport.setOnClickListener(view -> startActivity(new Intent(this, com.socialpilot.app.ui.report.WeeklyReportActivity.class)));
         binding.openSuggestionsButton.setOnClickListener(view -> suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
         binding.openDashboardButton.setOnClickListener(view ->
                 startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
