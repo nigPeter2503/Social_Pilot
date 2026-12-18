@@ -1,0 +1,555 @@
+{
+  "at": "2026-12-18T11:27:05.652Z",
+  "since": "2026-12-18T11:19:06.714Z",
+  "prs": [
+    {
+      "number": 153,
+      "title": "docs(evidence): index working 44-case acceptance matrix [SP-056]",
+      "author": "bob35306",
+      "state": "open",
+      "merged": false,
+      "head": "15cf3b3e8ddd43ffb62604e1691cb0b3691152a1",
+      "priorHead": "15cf3b3e8ddd43ffb62604e1691cb0b3691152a1",
+      "requested": [
+        "nigPeter2503",
+        "PhuocThien06"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "1affb512cb68ed397339b34a363864ea9a268170",
+          "at": "2026-12-15T08:06:34Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6346812576"
+        },
+        {
+          "user": "dat532006",
+          "state": "DISMISSED",
+          "head": "9498a743eddab47927d748049a60f4e47da8f279",
+          "at": "2026-12-17T14:47:46Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6393594783"
+        }
+      ],
+      "checks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283846136/job/155096624334"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283846136/job/155096624292"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283833828/job/155096581356"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283833828/job/155096581020"
+        }
+      ]
+    },
+    {
+      "number": 151,
+      "title": "feat(autoreply): default deny with reviewed FAQ and quota policy [SP-044]",
+      "author": "bob35306",
+      "state": "open",
+      "merged": false,
+      "head": "3310439c0da304d515bbb28a33a22420060cca92",
+      "priorHead": "3310439c0da304d515bbb28a33a22420060cca92",
+      "requested": [
+        "nigPeter2503",
+        "dat532006"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "3fb9111917c9dc0209b4783c1cb5e91df28ed100",
+          "at": "2026-12-15T08:06:31Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6346811888"
+        },
+        {
+          "user": "dat532006",
+          "state": "DISMISSED",
+          "head": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+          "at": "2026-12-17T14:48:35Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6393610441"
+        }
+      ],
+      "checks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283071948/job/155093977905"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283071948/job/155093977173"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283067538/job/155093962829"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50283067538/job/155093962581"
+        }
+      ]
+    },
+    {
+      "number": 127,
+      "title": "feat(analytics): bind engagement formulas and guard unverified rates [SP-046]",
+      "author": "bob35306",
+      "state": "open",
+      "merged": false,
+      "head": "1865e71913220e36aa01d2e35b732a37a2f09404",
+      "priorHead": "1865e71913220e36aa01d2e35b732a37a2f09404",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+          "at": "2026-12-08T08:55:38Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6237096602"
+        },
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+          "at": "2026-12-13T16:38:25Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6320942246"
+        },
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+          "at": "2026-12-17T13:40:24Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6392402848"
+        },
+        {
+          "user": "dat532006",
+          "state": "DISMISSED",
+          "head": "4e0b8d013dba422e1f69e23167541afd828925ff",
+          "at": "2026-12-17T14:48:49Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6393615184"
+        }
+      ],
+      "checks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282947167/job/155093563272"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282947167/job/155093562638"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282943255/job/155093551823"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282943255/job/155093551172"
+        }
+      ]
+    },
+    {
+      "number": 150,
+      "title": "feat(goal): validate source revisions and calculate raw progress [SP-048]",
+      "author": "bob35306",
+      "state": "open",
+      "merged": false,
+      "head": "29735d7961d08185a495308933fc8158a08e76f6",
+      "priorHead": "29735d7961d08185a495308933fc8158a08e76f6",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "4f5d93196350a33690e9b46f59a0cc7e1779e51c",
+          "at": "2026-12-14T18:31:25Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6337102560"
+        },
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "1084e87eb67d88f7d2673708d8d68f28c6266b25",
+          "at": "2026-12-15T08:06:29Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6346811518"
+        },
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "350db99e2f53de095e195f741c070a25540310e9",
+          "at": "2026-12-17T14:48:30Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6393608810"
+        }
+      ],
+      "checks": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282926944/job/155093499123"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282926944/job/155093498610"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282921645/job/155093481772"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282921645/job/155093481274"
+        }
+      ]
+    },
+    {
+      "number": 149,
+      "title": "feat(commentai): offline classification and approved reply core [SP-043]",
+      "author": "bob35306",
+      "state": "open",
+      "merged": false,
+      "head": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "priorHead": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "b97979ce1b63285fb18d66af071cc5cfd8f10144",
+          "at": "2026-12-14T18:34:43Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6337154935"
+        },
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "f054f34e3c900512cc2253fb2c944bbec1d8fa4a",
+          "at": "2026-12-15T08:06:27Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6346811164"
+        },
+        {
+          "user": "dat532006",
+          "state": "DISMISSED",
+          "head": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+          "at": "2026-12-17T14:48:26Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6393607407"
+        }
+      ],
+      "checks": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282906354/job/155093431786"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282906354/job/155093431323"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282899111/job/155093406569"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282899111/job/155093406024"
+        }
+      ]
+    },
+    {
+      "number": 152,
+      "title": "feat(report): freeze weekly sources and validate structured claims [SP-050]",
+      "author": "bob35306",
+      "state": "open",
+      "merged": false,
+      "head": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
+      "priorHead": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "dd1022cde63c956b4d305817743ea361bed382e3",
+          "at": "2026-12-14T18:34:48Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6337156093"
+        },
+        {
+          "user": "PhuocThien06",
+          "state": "DISMISSED",
+          "head": "414b3dfa1b4e3f68d34bc0639bfb3477ddfdcc99",
+          "at": "2026-12-15T08:06:33Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6346812258"
+        },
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "40698d654ec491053ddc0c07577daf41c5363e2e",
+          "at": "2026-12-17T14:48:39Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6393611879"
+        }
+      ],
+      "checks": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282880885/job/155093345943"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282880885/job/155093345374"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282876508/job/155093331420"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50282876508/job/155093330952"
+        }
+      ]
+    },
+    {
+      "number": 160,
+      "title": "docs(project): lập kế hoạch hoàn thiện 44 yêu cầu theo backlog hiện có [SP-055]",
+      "author": "nigPeter2503",
+      "state": "open",
+      "merged": false,
+      "head": "45346cc49b6303b4f5496caa0a8a71674a4780b7",
+      "requested": [
+        "dat532006"
+      ],
+      "newExternal": [],
+      "reviews": [
+        {
+          "user": "dat532006",
+          "state": "COMMENTED",
+          "head": "67b27bb18b3a31286e21f9f966b651f3e1b99218",
+          "at": "2026-12-17T14:47:50Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/160#pullrequestreview-6393596031"
+        },
+        {
+          "user": "bob35306",
+          "state": "DISMISSED",
+          "head": "194ac19c82aa558d854c04ec4fdf948c9b21527f",
+          "at": "2026-12-18T04:59:22Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/160#pullrequestreview-6404978895"
+        },
+        {
+          "user": "bob35306",
+          "state": "APPROVED",
+          "head": "45346cc49b6303b4f5496caa0a8a71674a4780b7",
+          "at": "2026-12-18T10:18:51Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/160#pullrequestreview-6408653715"
+        }
+      ],
+      "checks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50250240922/job/154983593717"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50250240922/job/154983593400"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50250233761/job/154983569691"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50250233761/job/154983569354"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "number": 14,
+      "title": "[SP-012] Chốt quy ước Room, quyền sở hữu dữ liệu và thứ tự migration",
+      "updated": "2026-12-07T03:27:17Z",
+      "newExternal": []
+    },
+    {
+      "number": 15,
+      "title": "[SP-013] Chốt hợp đồng AI và đo tác vụ thật trên hai provider",
+      "updated": "2026-12-07T03:27:19Z",
+      "newExternal": []
+    },
+    {
+      "number": 26,
+      "title": "[SP-024] Ngắt kênh, hủy tác vụ và xóa dữ liệu có chọn lọc",
+      "updated": "2026-12-11T08:40:13Z",
+      "newExternal": []
+    },
+    {
+      "number": 28,
+      "title": "[SP-026] Hàng đợi bền vững và đối soát chống đăng trùng",
+      "updated": "2026-12-18T11:17:18Z",
+      "newExternal": []
+    },
+    {
+      "number": 44,
+      "title": "[SP-042] Inbox hợp nhất với bộ lọc và dữ liệu offline",
+      "updated": "2026-12-18T02:01:32Z",
+      "newExternal": []
+    },
+    {
+      "number": 45,
+      "title": "[SP-043] Phân loại comment và gửi trả lời đã chỉnh sửa",
+      "updated": "2026-12-18T02:01:34Z",
+      "newExternal": []
+    },
+    {
+      "number": 48,
+      "title": "[SP-046] Repository công thức, dashboard và phân tích nhóm",
+      "updated": "2026-12-11T23:39:45Z",
+      "newExternal": []
+    },
+    {
+      "number": 50,
+      "title": "[SP-048] Mục tiêu lưu bền vững và tính tiến độ từ dữ liệu thật",
+      "updated": "2026-11-04T06:14:11Z",
+      "newExternal": []
+    },
+    {
+      "number": 51,
+      "title": "[SP-049] Giao diện phân tích theo nhóm và mục tiêu",
+      "updated": "2026-12-13T16:52:52Z",
+      "newExternal": []
+    },
+    {
+      "number": 52,
+      "title": "[SP-050] Báo cáo tuần AI dựa trên snapshot và giao diện báo cáo",
+      "updated": "2026-11-04T06:14:16Z",
+      "newExternal": []
+    },
+    {
+      "number": 54,
+      "title": "[SP-052] Nghiệm thu liên thông, phục hồi, migration và bảo mật",
+      "updated": "2026-12-18T11:17:20Z",
+      "newExternal": []
+    },
+    {
+      "number": 55,
+      "title": "[SP-053] Triển khai backend HTTPS và hướng dẫn vận hành OAuth",
+      "updated": "2026-12-14T02:19:39Z",
+      "newExternal": []
+    },
+    {
+      "number": 56,
+      "title": "[SP-054] Rà quy trình hai approval và nhịp báo cáo nhóm",
+      "updated": "2026-12-12T06:52:51Z",
+      "newExternal": []
+    },
+    {
+      "number": 57,
+      "title": "[SP-055] Điều phối demo và theo dõi blocker Tuần 2–5",
+      "updated": "2026-12-12T06:52:42Z",
+      "newExternal": []
+    },
+    {
+      "number": 58,
+      "title": "[SP-056] Tổng hợp ma trận 44 yêu cầu và video dự phòng",
+      "updated": "2026-12-07T17:37:44Z",
+      "newExternal": []
+    },
+    {
+      "number": 59,
+      "title": "[SP-057] Báo cáo dự án và bằng chứng đóng góp từng thành viên",
+      "updated": "2026-12-14T18:37:30Z",
+      "newExternal": []
+    },
+    {
+      "number": 60,
+      "title": "[SP-058] Đóng gói APK, slide và bộ bàn giao có thể tái lập",
+      "updated": "2026-12-15T08:14:02Z",
+      "newExternal": []
+    },
+    {
+      "number": 61,
+      "title": "[SP-059] Kịch bản demo và xác nhận bàn giao cuối kỳ",
+      "updated": "2026-12-12T06:52:55Z",
+      "newExternal": []
+    },
+    {
+      "number": 91,
+      "title": "[SP-066] Kiểm chứng bình luận, trả lời và Insights trên Instagram Professional",
+      "updated": "2026-12-18T05:15:53Z",
+      "newExternal": []
+    }
+  ],
+  "otherUpdatedPrs": []
+}
