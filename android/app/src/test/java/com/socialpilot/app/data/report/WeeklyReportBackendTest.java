@@ -16,16 +16,24 @@ public class WeeklyReportBackendTest {
         var leaf=new WeeklyLeafIdentity("qa",scope,"s1","collection","POST","local","native","likes","v1","COUNT",WeeklySource.Kind.LEVEL);
         return WeeklySource.freeze(q,scope,List.of(metric),List.of(new WeeklySource.Reading(leaf,metric,BigDecimal.TEN,q.start+1,q.start+1,q.start+1,q.start+2,false,true)));}
     class Access implements WeeklyReportAccess {
-        int loads,admissions,cancels,completes;boolean fresh=true;
+        int loads,admissions,cancels,completes;boolean fresh=true,failComplete;
         public WeeklySource load(WeeklyReportController.Selection selection){loads++;return source;}
         public boolean matches(WeeklySource source){return true;}
         public SqlReportStore.Ticket admit(WeeklySource source){admissions++;return new SqlReportStore.Ticket("report",1,1,"scope",1,source.key(),WeeklySourceManifest.hash(source),fresh);}
-        public boolean complete(SqlReportStore.Ticket ticket,WeeklyReportEnvelope report){completes++;return true;}
+        public boolean complete(SqlReportStore.Ticket ticket,WeeklyReportEnvelope report){completes++;if(failComplete)throw new IllegalStateException("synthetic storage failure");return true;}
         public void cancel(SqlReportStore.Ticket ticket){cancels++;}
         public History history(WeeklyReportController.Selection selection){return new History(false,List.of());}
     }
     private WeeklyReportBackend backend(Access access){var gateway=new AiGateway(task->null,new EnumMap<com.socialpilot.app.domain.contract.ai.AiRequest.Provider,com.socialpilot.app.domain.contract.AiProvider>(com.socialpilot.app.domain.contract.ai.AiRequest.Provider.class),key->false,new RecordingBudget(),Runnable::run,()->source.query.end,(channel,revision)->true);
         return new WeeklyReportBackend(gateway,access,io::addLast,Runnable::run);}
+    @Test public void storageFailureAfterValidatedGenerationCancelsThePendingRevision(){
+        var access=new Access();access.failComplete=true;
+        var entry=new com.socialpilot.app.domain.contract.ai.ModelEntry(new com.socialpilot.app.domain.contract.ai.ModelCapabilities(com.socialpilot.app.domain.contract.ai.AiRequest.Provider.OPENAI,"MO_PHONG",com.socialpilot.app.domain.contract.ai.ModelCapabilities.Support.SUPPORTED,com.socialpilot.app.domain.contract.ai.ModelCapabilities.Support.SUPPORTED,com.socialpilot.app.domain.contract.ai.ModelCapabilities.Support.UNSUPPORTED,com.socialpilot.app.domain.contract.ai.ModelCapabilities.Support.SUPPORTED,512),java.util.EnumSet.of(com.socialpilot.app.domain.contract.ai.AiTaskType.ANALYTICS_REPORT),com.socialpilot.app.domain.contract.ai.ModelEntry.Verification.VERIFIED,new com.socialpilot.app.domain.contract.ai.PriceSheet(java.util.Currency.getInstance("USD"),java.math.BigDecimal.ONE,java.math.BigDecimal.ZERO,java.math.BigDecimal.ONE,"fixture","MO_PHONG","2026-12-18T00:00:00Z"),"fixture");
+        Map<com.socialpilot.app.domain.contract.ai.AiRequest.Provider,com.socialpilot.app.domain.contract.AiProvider> providers=new EnumMap<>(com.socialpilot.app.domain.contract.ai.AiRequest.Provider.class);
+        providers.put(com.socialpilot.app.domain.contract.ai.AiRequest.Provider.OPENAI,(request,listener)->new com.socialpilot.app.domain.contract.AiProvider.Attempt(){public void cancel(){}public void run(){assertTrue(listener.mayDispatch());listener.onEvent(com.socialpilot.app.domain.contract.ai.AiEvent.text(request,1,com.socialpilot.app.domain.report.WeeklyReportTest.output(source)));listener.onEvent(com.socialpilot.app.domain.contract.ai.AiEvent.terminal(request,2,com.socialpilot.app.domain.contract.ai.AiEvent.Type.COMPLETED,null,com.socialpilot.app.domain.contract.ai.AiUsage.MISSING,false,true));}});
+        var gateway=new AiGateway(task->entry,providers,key->true,new RecordingBudget(),Runnable::run,()->source.query.end,(channel,revision)->true);
+        var backend=new WeeklyReportBackend(gateway,access,io::addLast,Runnable::run);backend.generate(selection(),(report,error)->errors.add(error));drain();assertEquals(List.of("STORAGE_UNAVAILABLE"),errors);assertEquals(1,access.cancels);
+    }
     private WeeklyReportController.Selection selection(){return new WeeklyReportController.Selection("a",1,source.query.start,source.query.zone,"vi");}
     private void drain(){while(!io.isEmpty())io.removeFirst().run();}
     @Test public void cancellationBeforeQueuedStartDoesNotLoadOrAdmit(){var access=new Access();var backend=backend(access);

@@ -1,0 +1,85 @@
+{
+  "schema": "tv4-continue-runtime/1",
+  "at": "2026-12-18T05:59:41.188Z",
+  "sp": "sp050",
+  "pr": 152,
+  "sourceBaseSha": "e270df7e293df92459bee9501f9e52aeaada8c89",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportFlowDeviceTest.java",
+      "sha256Utf8Lf": "779eab372e6b1dd3fa20744a54f9bbbc7457694d755c6546f076754398ef94d1",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/report/WeeklyReportBackend.java",
+      "sha256Utf8Lf": "803ed11e26c5c283ae782b25fb4f3661f9e1e3ed29a1b37cae0819630737594f",
+      "originalSha256Utf8Lf": "9d4a1f6f9be9a09cadbfad3593c19348fdf427d5578c2c457c0b90d17b9a10bf"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/report/WeeklyReportActivity.java",
+      "sha256Utf8Lf": "4561baf05fd4bec66e4ceffc9d64cb63071a60fc482a86fa277ee67626ed27d5",
+      "originalSha256Utf8Lf": "42d127bca6d5648455fe8e1e627ee3158caea265fd7b97f7bc6f75973428d7f6"
+    },
+    {
+      "file": "android/app/src/test/java/com/socialpilot/app/data/report/WeeklyReportBackendTest.java",
+      "sha256Utf8Lf": "1f68432daa8415ece9e0d1b49780b0a464a0f484e149ca59eff31d22459848ea",
+      "originalSha256Utf8Lf": "4f72eefe67e670ed8c6cfa21bc546a3eaf9e1b701898a0ab7072e23491dc8a98"
+    }
+  ],
+  "workingTreeManifestSha256": "cc39a410c6855cc5d2137b3f93ff8bce03e7872119f3aef1d5261caf7ba28ea6",
+  "jvm": {
+    "tests": 869,
+    "suites": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 75
+  },
+  "devices": [
+    {
+      "api": 36,
+      "serial": "emulator-5580",
+      "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 6,
+      "skipped": 0,
+      "result": "OK (6 tests)",
+      "file": "docs/evidence/sp-050/continue-2026-12-18/api36.txt",
+      "sha256Utf8Lf": "c8196fb96bee7e6a4037423cfcb9af9f11987651703f8a6f9f141c4426c623a7",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false
+    },
+    {
+      "api": 23,
+      "serial": "emulator-5582",
+      "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 6,
+      "skipped": 0,
+      "result": "OK (6 tests)",
+      "file": "docs/evidence/sp-050/continue-2026-12-18/api23.txt",
+      "sha256Utf8Lf": "298909fd53815b9578483afbdd4e318749a9313b3fe97e9b10d273d9148aceec",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false
+    }
+  ],
+  "apk": {
+    "applicationId": "com.socialpilot.app.qa.sp050",
+    "sha256": "d07bc0caf63ab7acfa4b016abcd77ba577ceac48e2bcb35adde1f293cdba1df6",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  },
+  "command": "gradlew --offline --no-daemon --max-workers=2 -PsocialpilotQaSuffix=.qa.sp050 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "description": "Cancel pending report after completion storage failure; reject stale queued history clicks; actual screen→fake gateway→SQLite→offline history/replay integration.",
+  "waiting": "Full-week authoritative same-scope dataset/coverage/rights inclAI reuse, release schema and registered producer; default access unavailable. Wording not owner-approved.",
+  "productionSchemaRegistered": false,
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "processDeathTested": false,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "sumAcrossBranches": false,
+  "sourceHashNormalization": "UTF8-LF"
+}

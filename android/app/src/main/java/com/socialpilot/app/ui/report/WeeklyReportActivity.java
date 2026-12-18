@@ -56,9 +56,14 @@ public final class WeeklyReportActivity extends AppCompatActivity {
             if(loaded==null)return;
             if(!loaded.available()){result.setText(R.string.report_history_unavailable);return;}
             if(loaded.reports().isEmpty()){result.setText(R.string.report_history_empty);return;}
+            var historySelection=model.controller.state().selection();
             String[] names=loaded.reports().stream().map(report->report.source.query.language+" · "+report.source.query.start).toArray(String[]::new);
             activeDialog=new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.report_history).setItems(names,(dialog,index)->{
-                var report=loaded.reports().get(index);render(new WeeklyReportController.State(WeeklyReportController.Status.READY,model.controller.state().selection(),report,null));
+                if(!getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+                    ||loaded!=model.history.getValue()||historySelection==null||!historySelection.equals(model.controller.state().selection()))return;
+                var report=loaded.reports().get(index);
+                if(!historySelection.channelId().equals(report.source.query.channelId)||historySelection.revision()!=report.source.query.revision)return;
+                render(new WeeklyReportController.State(WeeklyReportController.Status.READY,historySelection,report,null));
             }).create();activeDialog.show();
         });
         generate.setOnClickListener(v -> start()); cancel.setOnClickListener(v -> model.cancel());

@@ -54,7 +54,11 @@ public final class WeeklyReportBackend implements WeeklyReportController.Backend
                 if(report.error!=null||report.validatedJson==null){sources.cancel(ticket);active=null;deliver(operation,callback,null,report.error);return;}
                 boolean saved=sources.complete(ticket,report);active=null;
                 deliver(operation,callback,saved?report:null,saved?null:"STALE_CONTEXT");
-            }catch(RuntimeException failed){active=null;deliver(operation,callback,null,"STORAGE_UNAVAILABLE");}
+            }catch(RuntimeException failed){
+                active=null;
+                try{sources.cancel(ticket);}catch(RuntimeException unavailable){/* Preserve storage-unavailable; no success or retry is inferred. */}
+                deliver(operation,callback,null,"STORAGE_UNAVAILABLE");
+            }
         }
     }
     private void deliver(long operation,WeeklyReportController.Completion callback,WeeklyReportEnvelope report,String error){ui.execute(()->{if(operation==generation)callback.finish(report,error);});}
