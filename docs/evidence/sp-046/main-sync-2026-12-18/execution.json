@@ -1,0 +1,91 @@
+{
+  "schema": "tv4-main-sync/1",
+  "actual": "PASS",
+  "at": "2026-12-18T09:58:01.491Z",
+  "sp": "sp046",
+  "pr": 127,
+  "sourceParentSha": "cb7eddfcedbf271e2c1e7fda82a69d16c67286cf",
+  "mainSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+  "testedSourceTreeSha": "e97105aad31f046360c6cf4c365c90a971ff698b",
+  "testedAndroidTreeSha": "a3bdb045a1151c4ba21bd7a173c80a3819f3ee5c",
+  "conflicts": [
+    "docs/contracts/sp046-completion-policy-2026-12-12.json",
+    "docs/handoffs/sp-046-dashboard-contract.md",
+    "docs/sp-046-current-verification.json",
+    "docs/sp-046-numeric-options-2026-12-12.md",
+    "docs/sp-046-review-request-draft.md",
+    "scripts/sp046-observed-follower-protocol.cjs",
+    "scripts/sp046-observed-follower-protocol.test.cjs",
+    "sp-046-production.md"
+  ],
+  "resolution": "Preserve newer own semantics followup and stricter versioned contract approval protocol; main only had older snapshots",
+  "jvm": {
+    "tests": 924,
+    "suites": 77,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 113
+  },
+  "devices": [
+    {
+      "sp": "sp046",
+      "serial": "emulator-5580",
+      "package": "com.socialpilot.app.qa.sp046",
+      "runId": "sp046-1797587816934",
+      "actual": "PASS",
+      "negativeControl": "unseeded recover rejected",
+      "seedPid": 3573,
+      "recoverPid": 3618,
+      "persistedSeedPid": 3573,
+      "forceStopped": true,
+      "log": "sp046-emulator-5580-main-merge-process.txt",
+      "logSha256": "23a150741bf067aa3c9b4b786b43cb97b31fb525d46b3c6b1430ed4b23c3804e",
+      "apkSha256": "9a2b04d10dd7803ca025b9cad472726bc142796ee58b4b831560022f8709d32e",
+      "testApkSha256": "6a4b8ab30f5711e6e146bc17a4b118213e432da94d859c2f84d6786bf9089502",
+      "at": "2026-12-18T09:57:06.119Z",
+      "api": 36,
+      "processLog": "docs/evidence/sp-046/main-sync-2026-12-18/api36-process.txt",
+      "featureTests": 7,
+      "featureLog": "docs/evidence/sp-046/main-sync-2026-12-18/api36-feature.txt",
+      "featureSha256": "f1389491d4a4483939f0bcbcc8494519590cea9e8c8e5ba6cd7428a16e5e21de"
+    },
+    {
+      "sp": "sp046",
+      "serial": "emulator-5582",
+      "package": "com.socialpilot.app.qa.sp046",
+      "runId": "sp046-1797587827977",
+      "actual": "PASS",
+      "negativeControl": "unseeded recover rejected",
+      "seedPid": 4185,
+      "recoverPid": 4237,
+      "persistedSeedPid": 4185,
+      "forceStopped": true,
+      "log": "sp046-emulator-5582-main-merge-process.txt",
+      "logSha256": "780a30827af552bcc062676be942bcf7013e5e046eaa15225cbd40c6946d26c6",
+      "apkSha256": "9a2b04d10dd7803ca025b9cad472726bc142796ee58b4b831560022f8709d32e",
+      "testApkSha256": "6a4b8ab30f5711e6e146bc17a4b118213e432da94d859c2f84d6786bf9089502",
+      "at": "2026-12-18T09:57:21.043Z",
+      "api": 23,
+      "processLog": "docs/evidence/sp-046/main-sync-2026-12-18/api23-process.txt",
+      "featureTests": 7,
+      "featureLog": "docs/evidence/sp-046/main-sync-2026-12-18/api23-feature.txt",
+      "featureSha256": "c69b7bd24937883d3b19870ee0442178462e3d1ea7389a8962ae0e4350e7045b"
+    }
+  ],
+  "productionVersion": 8,
+  "newMigration": false,
+  "defaultGatesChanged": false,
+  "realAiCalls": 0,
+  "liveMetaCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "notes": [
+    "Main has v8 export/migration7to8 through115; no new candidate slot or live permission inferred.",
+    "Seed exits before force-stop; no abrupt mid-transaction kill/Activity restore claim.",
+    "Whitespace in imported historical main evidence preserved; diff-check applies to resolved files and added packet only."
+  ]
+}
