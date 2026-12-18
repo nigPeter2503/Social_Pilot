@@ -18,6 +18,6 @@ SelectedComment được revalidate trong InboxRepository.select, mang query/com
 
 [B0 JSON](sp043-b0-proposal-2026-12-18.json) ghim APK candidate/source manifest/hash/signer sẵn có; APK được rehash lại và khớp receipt. Có phase offline0/0, đề xuất read tối đa4GET, reply tối đa2POST+2GET, retry0, rule cancel/UNKNOWN và evidence path. Bản tích hợp/package/grants hiện hành chưa có nên live phases=WAIT, không chạy. QAmanualqa không chuyển quyền sang qa.sp043.
 
-**Trả lời tại #149:** Minh bổ sung source/APK/hash/signer chính xác của manualqa (chưa có trong nguồn), parent/continuity/dispatch authority; Đạt trả candidate slot và marker/key lifecycle theo phiếu cụ thể, mainv8/export đã có. Nghị bổ sung producer stamps và binding khi đủ. Không xin lại tuple/M2 hay quyết định UNKNOWN/TTL đã ghi ở #160.
+**Trả lời tại #149:** Minh chọn đúng installation/source/APK/hash/signer cho lượt tích hợp, parent/continuity/dispatch authority; manualqa metadata còn thiếu chỉ thuộc receipt lịch sử, không mặc định chọn nó làm bản kiểm mới; Đạt trả candidate slot và marker/key lifecycle theo phiếu cụ thể, mainv8/export đã có. Nghị bổ sung producer stamps và binding khi đủ. Không xin lại tuple/M2 hay quyết định UNKNOWN/TTL đã ghi ở #160.
 
 [Manifest máy đọc được](sp043-recipient-handoff-2026-12-18.json). Bằng chứng runtime dẫn trong manifest thuộc lượt 17/12, không phải kiểm thử mới ngày 18/12.

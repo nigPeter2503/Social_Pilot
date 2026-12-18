@@ -185,14 +185,14 @@
     },
     {
       "field": "sourceVersion",
-      "symbol": "CommentContext required stamps; InboxViewModel.compose leaves verifiedComposerContext=null",
+      "symbol": "InboxViewModel.compose -> SelectedCommentContext.resolve(selected,replyContextAuthority) -> contextGeneration/active guarded result -> DurableReplyComposer.select; default authority returns null without real stamps",
       "status": "MISSING_AUTHORITATIVE_PRODUCER_STAMP",
       "provider": "Nghi source/content producer",
       "failClosed": "suggest/approve remain unavailable; no version1 or locally invented source hash"
     },
     {
       "field": "contentVersion",
-      "symbol": "CommentContext required stamps; InboxViewModel.compose leaves verifiedComposerContext=null",
+      "symbol": "InboxViewModel.compose -> SelectedCommentContext.resolve(selected,replyContextAuthority) -> contextGeneration/active guarded result -> DurableReplyComposer.select; default authority returns null without real stamps",
       "status": "MISSING_AUTHORITATIVE_PRODUCER_STAMP",
       "provider": "Nghi source/content producer",
       "failClosed": "suggest/approve remain unavailable; no version1 or locally invented source hash"
