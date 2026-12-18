@@ -147,8 +147,14 @@ public final class InboxActivity extends AppCompatActivity {
         androidx.lifecycle.Observer<com.socialpilot.app.domain.commentai.ReplyComposer.State> observer = state -> {
             if(!text.getText().toString().equals(state.text())) { text.setText(state.text()); text.setSelection(text.length()); }
             suggest.setEnabled(state.canSuggest()); approve.setEnabled(state.canApprove());
-            status.setText(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.GENERATING?R.string.reply_generating
-                :state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.APPROVED?R.string.reply_approved:R.string.reply_unavailable);
+            int message;
+            if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.GENERATING)message=R.string.reply_generating;
+            else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.APPROVED)message=R.string.reply_approved;
+            else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.SUGGESTED)message=R.string.reply_suggested;
+            else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.BLOCKED)message=R.string.reply_failed;
+            else if(state.canSuggest()||state.canApprove())message=R.string.reply_ready;
+            else message=R.string.reply_unavailable;
+            status.setText(message);
         };
         model.composerState.observe(this,observer);
         composerDialog=new AlertDialog.Builder(this).setTitle(R.string.reply_title).setView(panel)

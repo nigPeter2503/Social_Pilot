@@ -27,4 +27,26 @@ public class DurableComposerDeviceTest extends CandidateDatabaseTest {
   assertTrue(store.saveDraft("b",context("b",1),0,1,"keepB"));assertTrue(store.saveDraft("a2",context("a",2),0,1,"keepR2"));store.deleteRetired("a",1);assertNull(store.loadDraft("a",c));assertNotNull(store.loadDraft("b",context("b",1)));assertNotNull(store.loadDraft("a2",context("a",2)));
   allowed.set(false);assertFalse(store.current(context("b",1)));assertNull(store.loadDraft("b",context("b",1)));assertFalse(store.saveDraft("denied",context("a",1),0,1,"x"));assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_attempts"));
  }
+ private String dialogText(android.view.View v){var b=new StringBuilder();if(v instanceof android.widget.TextView t)b.append(t.getText()).append('\n');if(v instanceof android.view.ViewGroup g)for(int i=0;i<g.getChildCount();i++)b.append(dialogText(g.getChildAt(i)));return b.toString();}
+
+ private androidx.appcompat.app.AlertDialog dialog(InboxActivity a){try{var f=InboxActivity.class.getDeclaredField("composerDialog");f.setAccessible(true);return (androidx.appcompat.app.AlertDialog)f.get(a);}catch(Exception e){throw new AssertionError(e);}}
+ private void awaitStatus(ActivityScenario<InboxActivity> screen,ReplyComposer.Status status)throws Exception{for(int i=0;i<250;i++){boolean[] ready={false};screen.onActivity(a->ready[0]=model(a).composer.state().status()==status);if(ready[0])return;Thread.sleep(20);}fail("Composer status timeout: "+status);}
+ private void captureDialog(ActivityScenario<InboxActivity> screen,String name)throws Exception{for(int i=0;i<250;i++){boolean[] ready={false};screen.onActivity(a->{var d=dialog(a);ready[0]=d!=null&&d.isShowing()&&d.getWindow().getDecorView().getWidth()>0&&d.getWindow().getDecorView().getHeight()>0;});if(ready[0]){screen.onActivity(a->UiReviewCapture.save(a,dialog(a).getWindow().getDecorView(),name));return;}Thread.sleep(20);}fail("Composer dialog layout timeout");}
+ @Test public void verifiedEditableDraftDoesNotDisplayUnavailableWarning()throws Exception{verifiedStatusMatrix("en");}
+ @Test public void vietnameseVerifiedDraftStatusAndApprovalAreConsistent()throws Exception{verifiedStatusMatrix("vi");}
+ private void verifiedStatusMatrix(String language)throws Exception{
+  var inst=InstrumentationRegistry.getInstrumentation();var app=(SocialPilotApplication)inst.getTargetContext().getApplicationContext();var old=app.container().replyDrafts;app.container().replyDrafts=new SqlReplyDraftAccess(store());
+  inst.runOnMainSync(()->androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags(language)));
+  try(var screen=ActivityScenario.launch(InboxActivity.class)){
+   screen.onActivity(a->{model(a).composer.select("status-draft",context("a",1));model(a).composer.edit("approved context text");});await(screen,"approved context text");
+   screen.onActivity(a->{try{assertTrue(model(a).composer.state().canSuggest());assertTrue(model(a).composer.state().canApprove());var show=InboxActivity.class.getDeclaredMethod("showComposer",String.class);show.setAccessible(true);show.invoke(a,"MO_PHONG verified context");assertFalse("Enabled composer controls contradict unavailable status",dialogText(dialog(a).getWindow().getDecorView()).contains(a.getString(com.socialpilot.app.R.string.reply_unavailable)));}catch(Exception e){throw new AssertionError(e);}});
+   captureDialog(screen,"sp043-verified-composer-"+language+".png");
+   screen.onActivity(a->model(a).composer.approve("approved context text"));awaitStatus(screen,ReplyComposer.Status.APPROVED);
+   screen.onActivity(a->assertTrue(dialogText(dialog(a).getWindow().getDecorView()).contains(a.getString(com.socialpilot.app.R.string.reply_approved))));captureDialog(screen,"sp043-approved-composer-"+language+".png");
+   allowed.set(false);screen.onActivity(a->model(a).composer.invalidate());awaitStatus(screen,ReplyComposer.Status.STALE);
+   screen.onActivity(a->{assertFalse(model(a).composer.state().canSuggest());assertFalse(model(a).composer.state().canApprove());assertTrue(dialogText(dialog(a).getWindow().getDecorView()).contains(a.getString(com.socialpilot.app.R.string.reply_unavailable)));});
+   assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_attempts"));
+  }finally{app.container().replyDrafts=old;inst.runOnMainSync(()->androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.getEmptyLocaleList()));}
+ }
+
 }

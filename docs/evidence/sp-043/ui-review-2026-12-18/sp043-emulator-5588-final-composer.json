@@ -1,0 +1,30 @@
+{
+  "sp": "sp043",
+  "serial": "emulator-5588",
+  "mode": "final-composer",
+  "classes": "com.socialpilot.app.feature.DurableComposerDeviceTest,com.socialpilot.app.feature.ComposerUiDeviceTest,com.socialpilot.app.feature.ReplyStoreDeviceTest,com.socialpilot.app.core.InboxCacheDeviceTest#threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel,com.socialpilot.app.core.InboxDiscoveryDeviceTest,com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+  "actual": "PASS",
+  "expected": "PASS",
+  "installed": [
+    {
+      "package": "com.socialpilot.app.qa.sp043",
+      "apkPath": "/data/app/com.socialpilot.app.qa.sp043-2/base.apk",
+      "sha256": "0e346b7e18a9873d9c4c74727ff1c2a8446a0dc4b2753a0110b5375514cb5714",
+      "bytes": 11915901,
+      "verified": true
+    },
+    {
+      "package": "com.socialpilot.app.qa.sp043.test",
+      "apkPath": "/data/app/com.socialpilot.app.qa.sp043.test-2/base.apk",
+      "sha256": "96fcdb87a420155b5b18ce421ee98bd3d86604b88d795837075a4247c541c070",
+      "bytes": 1507155,
+      "verified": true
+    }
+  ],
+  "passed": 17,
+  "skipped": 0,
+  "failed": 0,
+  "log": "sp043-emulator-5588-final-composer.txt",
+  "logSha256": "1aea1ebf8deb5d817e55972cdbdc6590a8768cf9ef108da83cdd3ff28318a652",
+  "at": "2026-12-18T12:48:15.463Z"
+}

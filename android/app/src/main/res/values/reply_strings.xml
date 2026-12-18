@@ -5,6 +5,9 @@
     <string name="reply_approve">Approve this text</string>
     <string name="reply_confirm">Confirm the exact reply</string>
     <string name="reply_generating">Preparing a suggestion…</string>
-    <string name="reply_approved">Reply approved.</string>
+    <string name="reply_approved">Draft approved. No reply has been sent.</string>
     <string name="reply_unavailable">You can edit this draft. Suggestions and sending are unavailable until the comment context and permissions are verified.</string>
+    <string name="reply_ready">You can edit this draft or request a suggestion. Approving text does not send a reply.</string>
+    <string name="reply_suggested">Suggestion ready. Review and edit it before approving. Approval does not send a reply.</string>
+    <string name="reply_failed">The suggestion or approval could not be completed. Review this draft and try again when available.</string>
 </resources>

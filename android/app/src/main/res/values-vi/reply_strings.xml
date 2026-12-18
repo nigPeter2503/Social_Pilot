@@ -5,6 +5,9 @@
     <string name="reply_approve">Duyệt nội dung này</string>
     <string name="reply_confirm">Xác nhận nội dung trả lời</string>
     <string name="reply_generating">Đang tạo gợi ý…</string>
-    <string name="reply_approved">Đã duyệt nội dung.</string>
+    <string name="reply_approved">Đã duyệt bản nháp. Chưa gửi trả lời.</string>
     <string name="reply_unavailable">Bạn có thể soạn nội dung. Gợi ý và gửi chưa khả dụng khi ngữ cảnh và quyền của bình luận chưa được xác minh.</string>
+    <string name="reply_ready">Bạn có thể sửa bản nháp hoặc yêu cầu gợi ý. Duyệt nội dung không gửi trả lời.</string>
+    <string name="reply_suggested">Đã có gợi ý. Hãy kiểm tra và sửa trước khi duyệt. Duyệt nội dung không gửi trả lời.</string>
+    <string name="reply_failed">Chưa thể hoàn tất gợi ý hoặc duyệt. Hãy kiểm tra bản nháp và thử lại khi khả dụng.</string>
 </resources>
