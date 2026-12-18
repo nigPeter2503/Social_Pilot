@@ -34,6 +34,9 @@ public final class MetricCollectionWorker extends Worker {
                 .putBoolean("gap", true).build());
         try {
             MetricCollectionCoordinator.Result result = coordinator.run(job, getRunAttemptCount(), control);
+            if (getApplicationContext() instanceof SocialPilotApplication app
+                    && coordinator == app.container().metrics.coordinator)
+                app.container().afterMetricCollection(job);
             boolean retry = result.state() == MetricCollectionCoordinator.State.WAIT
                     || result.state() == MetricCollectionCoordinator.State.BUSY;
             if (retry && getRunAttemptCount() + 1 < MetricCollectionCoordinator.MAX_WORK_STARTS) return Result.retry();

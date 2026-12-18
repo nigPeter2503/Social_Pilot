@@ -1,0 +1,167 @@
+{
+  "approvalId": "SP046_PUBLIC_SHARE_RESUME_20261212_ONE_PLUS8",
+  "approval": "EXPLICIT_USER_CHAT_PUBLIC_SHARE_ONE_GET",
+  "approvedNewGet": 1,
+  "priorUsedGet": 8,
+  "cumulativeCeiling": 23,
+  "budgetReset": false,
+  "oldDifferentTargetSlotsFrozen": 6,
+  "releaseExistingEight": true,
+  "target": {
+    "postId": "1427548503779474_122117042619532657",
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "pageId": "1427548503779474",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "revision": 1,
+    "graphApiVersion": "v27.0",
+    "grantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "phases": [
+    {
+      "id": "PUBLIC_VS",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "budgetSource": "NEW_ONE_GET",
+      "createsMeasurement": false,
+      "requires": [
+        "EXPLICIT_NEW_APPROVAL",
+        "USER_OBSERVED_POSITIVE_ORIGINAL_FEED_COUNTER",
+        "CURRENT_GRANT_AND_D1_OWNER_EVIDENCE"
+      ]
+    },
+    {
+      "id": "NEW_VR",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "PUBLIC_VS"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_VC",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "NEW_VR"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T1R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_VC"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T1C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1R"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T1S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1C"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T2R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1S"
+      ],
+      "baseline": "NEW_T1R",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T2C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T2R"
+      ],
+      "baseline": "NEW_T1C",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T2S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T2C"
+      ],
+      "baseline": "NEW_T1S",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    }
+  ],
+  "failedHistory": {
+    "newVsUsed": true,
+    "newVsPassed": false,
+    "d1Used": true,
+    "d1Passed": false,
+    "d1ReceivedAtMillis": 1797060381836,
+    "resetAllowed": false,
+    "keepFailedReceiptsUnchanged": true
+  },
+  "userUiControl": {
+    "postId": "1427548503779474_122117042619532657",
+    "action": "PUBLIC_FEED",
+    "context": "POST_FEED",
+    "count": 1,
+    "checkedAt": 1797064966000,
+    "observationTimeSource": "LATEST_USER_MESSAGE_PRESENT_TENSE_RECEIVED_AT_START_OF_TURN_NOT_EXACT_USER_CLOCK",
+    "contextSource": "ONGOING_ORIGINAL_FEED_PUBLIC_SHARE_CONTROL_REQUEST",
+    "userText": "rồi hiện chia sẻ là 1 rồi bắt đầu làm SP-046 đi",
+    "accountRoleAndAppMode": "NOT_CONFIRMED_NO_ASSUMPTION"
+  },
+  "receivedDate": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "approvalText": "Duyệt thêm tối đa 1 GET PUBLIC_VS theo URL S; nếu đạt thì tiếp tục 8 phase cũ đúng bảng. Chỉ chạy trên clone khi có counter dương và preflight/proxy/probe đạt, không retry/redirect; dừng nếu thiếu/null, mismatch hoặc lỗi quyền.",
+  "status": "APPROVED_UI_COUNTER_RECEIVED_PREFLIGHT_PENDING",
+  "usedNewGet": 0,
+  "existingSlotsActuallyReleased": 0,
+  "maximumUpcomingGet": 9,
+  "cloneBooted": false,
+  "testApkInstalled": false,
+  "hostGateArmed": false,
+  "preflightProxyProbeRuntime": "NOT_RUN",
+  "preparedSourceHead": "76b6ce796949ed0997071eb476a7f533afd55d27"
+}

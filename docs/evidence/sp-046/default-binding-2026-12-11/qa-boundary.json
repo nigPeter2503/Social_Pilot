@@ -1,0 +1,18 @@
+{
+  "reason": "Offline QA only; no gate armed; not a claim of zero whole-app IO",
+  "proxyListeners": 0,
+  "qaProcesses": [
+    {
+      "pid": 27412,
+      "closedProxy": true,
+      "avd": "SP045_Review23",
+      "noSnapshotSave": true
+    },
+    {
+      "pid": 22552,
+      "closedProxy": true,
+      "avd": "SP045_Review36",
+      "noSnapshotSave": true
+    }
+  ]
+}

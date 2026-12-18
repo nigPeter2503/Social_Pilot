@@ -1,0 +1,26 @@
+✔ historical real follower reconciliation is distinct from new GET authority (3.9258ms)
+✔ four exact URLs have a bounded ten-phase budget; self approval is rejected (1.0884ms)
+✔ URL expansion, filter change, follower and retry are rejected (2.8799ms)
+✔ verify never becomes a measurement and cannot be reordered (0.6442ms)
+✔ permission refusal or omitted verify terminates the run, without promoting AVAILABLE (1.0002ms)
+✔ a full raw ledger still proves neither alignment nor numeric E/ER (0.2873ms)
+✔ replay, duplicate wire calls, early T2 and secret-bearing ledger fields fail closed (3.6605ms)
+✔ user link and positive UI observation are inputs, never provider proof or approval (0.6225ms)
+✔ one exact published_posts URL, no new post URL guessed and no old slots transferred (0.109ms)
+✔ pfbid mapping needs provider permalink plus exact owner, not numeric string arithmetic (5.2849ms)
+✔ missing/null shares or provider errors stop rather than assign zero or retry (0.5402ms)
+✔ no fallback for empty, multiple or wrong post/alias; cursors and counts are not exported (0.3013ms)
+✔ future nine GETs have three URLs only after numeric target is resolved, no old VS3 (0.5668ms)
+✔ new receipt keeps four prior calls immutable and permits only the seven exact phases (2.2356ms)
+✔ new approval cannot reset or enlarge old/new budgets or target (1.629ms)
+✔ URL changes, parameter expansion and reordering are rejected (0.7535ms)
+✔ host cannot arm a collection after failed or missing VS2 result (0.3262ms)
+✔ stale nonce window, excess budget, duplicate and out-of-order phases fail closed (0.3237ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.9988

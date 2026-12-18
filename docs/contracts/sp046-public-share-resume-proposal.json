@@ -1,0 +1,209 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "approvalIdIfAuthorized": "SP046_PUBLIC_SHARE_RESUME_20261212_ONE_PLUS8",
+  "newMetaGetApproved": 0,
+  "newMetaGetUsed": 0,
+  "request": {
+    "additionalGet": 1,
+    "releaseEightPreviouslyApprovedSlotsOnlyAfterPublicVsPass": true,
+    "maximumUpcomingGet": 9,
+    "cumulativeCeilingIfApproved": 23,
+    "maximumCumulativeUsedIfAllPass": 17,
+    "oldDifferentTargetSlotsRemainFrozen": 6
+  },
+  "currentBudget": {
+    "approved": 22,
+    "used": 8,
+    "frozen": 14
+  },
+  "target": {
+    "postId": "1427548503779474_122117042619532657",
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "pageId": "1427548503779474",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "revision": 1,
+    "graphApiVersion": "v27.0",
+    "grantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "uiControl": {
+    "source": "USER_DECLARED_UI_NOT_PROVIDER_MEASUREMENT",
+    "action": "PUBLIC_FEED",
+    "counterContext": "POST_FEED",
+    "originalPostLink": "https://www.facebook.com/1427548503779474/posts/122117042619532657",
+    "requireVisiblePositiveIntegerCounter": true,
+    "checkedAfterD1AtMillis": 1797060381836,
+    "maximumCounterObservationAgeMillis": 900000,
+    "exactUiApiEqualityNotAssumed": true,
+    "ifCounterStillNotVisible": "STOP_BEFORE_ANY_GRAPH_GET"
+  },
+  "phases": [
+    {
+      "id": "PUBLIC_VS",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "budgetSource": "NEW_ONE_GET",
+      "createsMeasurement": false,
+      "requires": [
+        "EXPLICIT_NEW_APPROVAL",
+        "USER_OBSERVED_POSITIVE_ORIGINAL_FEED_COUNTER",
+        "CURRENT_GRANT_AND_D1_OWNER_EVIDENCE"
+      ]
+    },
+    {
+      "id": "NEW_VR",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "PUBLIC_VS"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_VC",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "NEW_VR"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T1R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_VC"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T1C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1R"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T1S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1C"
+      ],
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T2R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1S"
+      ],
+      "baseline": "NEW_T1R",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T2C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T2R"
+      ],
+      "baseline": "NEW_T1C",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    },
+    {
+      "id": "NEW_T2S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T2C"
+      ],
+      "baseline": "NEW_T1S",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true,
+      "budgetSource": "EXISTING_CONFIRMED9_UNUSED_SLOT"
+    }
+  ],
+  "history": {
+    "newVsUsed": true,
+    "newVsPassed": false,
+    "d1Used": true,
+    "d1Passed": false,
+    "d1ReceivedAtMillis": 1797060381836,
+    "resetAllowed": false,
+    "keepFailedReceiptsUnchanged": true
+  },
+  "execution": {
+    "clone": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "databaseVersion": 7,
+    "productionApkUnchanged": true,
+    "appSecretOrBackendRequired": false,
+    "preflight": "PIN_NEW_HARNESS_SOURCE_APK_SIGNER_SAVED_GRANT_SCOPES_EXPIRY_14ROOT_ALL_COLUMNS_ROOM_PENDING0",
+    "proxy": "LISTENER_BEFORE_BOOT_ANDROID10.0.2.2:18888_CLOSED_FAIL_CLOSED_OPEN_CONNECT403",
+    "exactClientUrlAndHostMaxOnePerPhase": true,
+    "noRetry": true,
+    "noRedirect": true,
+    "noPaging": true,
+    "stopOnMissingNullMismatchPermissionOrCounterAnomaly": true,
+    "publicVsRequiresExplicitPositiveApiCountBeforeAnyJournalCommit": true,
+    "publicVsMayCreateScopedPostMetricJournalOnly": true,
+    "publicVsCreatesSampleAttemptOrT1": false,
+    "t2MinimumRealDelayPerMatchingT1Millis": 60000,
+    "offlineRestartAndExactReadbackRequired": true,
+    "preserveExistingRootFieldsExceptExplicitScopedJournalChanges": true,
+    "oldEightMayCreateAuthorizedJournalsAndTwoRawCollections": true,
+    "expectedNewRawDataIfAllSixCollectionsReadsSucceed": {
+      "collectionIds": 2,
+      "postSnapshots": 2,
+      "metricSamples": 6,
+      "attempts": 6
+    }
+  },
+  "notIncluded": [
+    "owner import",
+    "NEW_VS retry",
+    "D1 retry",
+    "old different-target six slots",
+    "follower",
+    "debug_token",
+    "Photo/sharedposts/Insights",
+    "numeric E/ER or media verification inferred from collection tag"
+  ],
+  "completionLimits": [
+    "Raw counts do not prove independent compatible observedAt/basis/bounds",
+    "Supported equivalent impression/definition decision and consumer ACK still required",
+    "Current stored mediaVerification remains UNVERIFIED_CALLER_INPUT",
+    "This request is preparation, not approval or an instruction to publish/share via tools"
+  ]
+}

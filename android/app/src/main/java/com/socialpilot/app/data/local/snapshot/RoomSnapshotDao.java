@@ -11,6 +11,7 @@ import java.util.*;
 /** Durable adapter. The supplied Room database MUST also own Channel and PublishedPost.
  * No database/file is created here. AppDatabase v7 implements Schema in production. */
 public final class RoomSnapshotDao implements SnapshotDao {
+    public boolean belongsTo(RoomDatabase db, Source source) { return database == db && namespace == source; }
     public interface Schema {
         ChannelDao snapshotChannels();
         SnapshotRoomQueries snapshotQueries();

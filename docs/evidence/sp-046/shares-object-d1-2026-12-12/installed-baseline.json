@@ -1,0 +1,10 @@
+[
+  {
+    "sha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+    "package": "com.socialpilot.app.manualqa"
+  },
+  {
+    "sha256": "eb56d50ef671e13a80120416b24d4928b497ce617940f7ced1bb8cac9a65149f",
+    "package": "com.socialpilot.app.manualqa.test"
+  }
+]

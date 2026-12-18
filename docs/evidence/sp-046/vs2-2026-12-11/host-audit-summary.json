@@ -1,0 +1,15 @@
+{
+  "events": 417,
+  "currentGraphTlsReservations": 1,
+  "currentUpstreamConnections": 1,
+  "priorGraphUsed": 4,
+  "cumulativeGraphUsed": 5,
+  "clientCounters": {
+    "admitted": 1,
+    "network": 1,
+    "sent": 1
+  },
+  "filteredOtherRejectedConnects": 155,
+  "wholeAppZeroIoClaim": false,
+  "hostDoesNotInspectEncryptedPath": "EXACT_URL_ENFORCED_BY_CLIENT_METRIC_WIRE_BUDGET_PLUS_PHASE_ARM"
+}
