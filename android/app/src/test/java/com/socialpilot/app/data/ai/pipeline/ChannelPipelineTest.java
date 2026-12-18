@@ -99,6 +99,163 @@ public final class ChannelPipelineTest {
         provider = new Scripted();
     }
 
+    private final Scripted secondary = new Scripted();
+    private ModelEntry alternate;
+
+    private ChannelPipeline withBackup(Executor worker, AiGateway.KeyGate keys) {
+        ModelEntry primary = selections.selected(AiTaskType.CONTENT_TEXT);
+        alternate = new ModelEntry(new ModelCapabilities(AiRequest.Provider.GEMINI, "fixture-backup",
+                SUPPORTED, SUPPORTED, UNSUPPORTED, SUPPORTED, 4096), EnumSet.of(AiTaskType.CONTENT_TEXT),
+                ModelEntry.Verification.VERIFIED, PRICE, "fixture");
+        selections = new ModelSelectionStore(new MemoryPreferences(),
+                new ModelRegistry("fixture", Arrays.asList(primary, alternate)));
+        assertTrue(selections.select(AiTaskType.CONTENT_TEXT, primary));
+        assertNull(selections.fallbackFor(primary.provider(), primary.model()));
+        assertFalse(selections.selectFallback(primary, primary));
+        assertTrue(selections.selectFallback(primary, alternate));
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(primary.provider(), provider);
+        providers.put(alternate.provider(), secondary);
+        return new ChannelPipeline(new AiGateway(selections, providers, keys, budget, worker, clock::get),
+                worker, clock::incrementAndGet);
+    }
+
+    @Test public void contentFallbackReplacesOnlyTheUnsentStageAcrossTwoBranches() {
+        provider.unsentStep = "page-1/draft";
+        ChannelPipeline.Session session = withBackup(inline, p -> true)
+                .start(input(FACEBOOK, INSTAGRAM), new Recorder());
+        assertEquals(ChannelBranch.Status.TEXT_READY, session.snapshot().branch("page-1").status);
+        assertEquals(ChannelBranch.Status.TEXT_READY, session.snapshot().branch("ig-1").status);
+        assertEquals(1, secondary.prepared.size());
+        AiRequest replacement = secondary.prepared.get(0);
+        AiRequest first = provider.prepared.get(1);
+        assertNotEquals(first.requestId, replacement.requestId);
+        assertEquals(first.sessionId, replacement.sessionId);
+        assertEquals(first.prompt, replacement.prompt);
+        assertEquals("page-1", replacement.channelId);
+        assertEquals("draft", replacement.stepId);
+        StageResult result = session.snapshot().branch("page-1").stage(PipelineStage.DRAFT);
+        assertEquals(2, result.attempt);
+        assertEquals(replacement.requestId, result.requestId);
+        assertEquals("post for page-1", result.text);
+        assertEquals(7, budget.count("reserve:"));
+        assertEquals(1, budget.count("release:"));
+        assertEquals(6, budget.count("settle:"));
+        assertEquals(AiRequest.Provider.OPENAI, selections.selected(AiTaskType.CONTENT_TEXT).provider());
+        assertFalse(session.retry("page-1"));
+    }
+
+    @Test public void secondaryFailureCannotBounceBackToTheFirstProvider() {
+        provider.unsentStep = secondary.unsentStep = "*/outline";
+        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
+        assertEquals(ChannelBranch.Status.FAILED, session.snapshot().branch("page-1").status);
+        assertEquals(2, budget.count("reserve:"));
+        assertEquals(2, budget.count("release:"));
+        assertEquals(1, secondary.prepared.size());
+    }
+
+    @Test public void missingSecondaryKeyStopsAtTheGateway() {
+        provider.unsentStep = "*/outline";
+        ChannelPipeline.Session session = withBackup(inline, p -> p == AiRequest.Provider.OPENAI)
+                .start(input(FACEBOOK), new Recorder());
+        StageResult result = session.snapshot().branch("page-1").stage(PipelineStage.OUTLINE);
+        assertEquals("KEY_NOT_USABLE", result.rejection);
+        assertEquals(1, budget.count("reserve:"));
+        assertTrue(secondary.prepared.isEmpty());
+    }
+
+    @Test public void cancellationInTheHandoffWindowPreventsTheSecondReservation() {
+        ArrayDeque<Runnable> jobs = new ArrayDeque<>();
+        provider.unsentStep = "*/outline";
+        ChannelPipeline.Session session = withBackup(jobs::addLast, p -> true)
+                .start(input(FACEBOOK), new Recorder());
+        while (budget.count("release:") == 0) jobs.removeFirst().run();
+        assertTrue(session.cancelBranch("page-1"));
+        while (!jobs.isEmpty()) jobs.removeFirst().run();
+        assertEquals(ChannelBranch.Status.CANCELLED, session.snapshot().branch("page-1").status);
+        assertEquals(1, budget.count("reserve:"));
+        assertTrue(secondary.prepared.isEmpty());
+    }
+
+    @Test public void changingThePrimaryInvalidatesConsentForPendingFallback() {
+        ArrayDeque<Runnable> jobs = new ArrayDeque<>();
+        provider.unsentStep = "*/outline";
+        ChannelPipeline.Session session = withBackup(jobs::addLast, p -> true)
+                .start(input(FACEBOOK), new Recorder());
+        while (budget.count("release:") == 0) jobs.removeFirst().run();
+        ModelEntry primary = selections.selected(AiTaskType.CONTENT_TEXT);
+        assertTrue(selections.select(AiTaskType.CONTENT_TEXT, alternate));
+        assertTrue(selections.select(AiTaskType.CONTENT_TEXT, primary));
+        assertNull(selections.fallbackFor(primary.provider(), primary.model()));
+        while (!jobs.isEmpty()) jobs.removeFirst().run();
+        assertEquals(ChannelBranch.Status.FAILED, session.snapshot().branch("page-1").status);
+        assertTrue(secondary.prepared.isEmpty());
+        assertEquals(1, budget.count("reserve:"));
+    }
+
+    @Test public void revokedThenRestoredConsentCannotDispatchAnAlreadyReservedBackup() {
+        ArrayDeque<Runnable> jobs = new ArrayDeque<>();
+        provider.unsentStep = "*/outline";
+        ChannelPipeline.Session session = withBackup(jobs::addLast, p -> true)
+                .start(input(FACEBOOK), new Recorder());
+        while (secondary.prepared.isEmpty()) jobs.removeFirst().run();
+        ModelEntry primary = selections.selected(AiTaskType.CONTENT_TEXT);
+        assertTrue(selections.selectFallback(primary, null));
+        assertTrue(selections.selectFallback(primary, alternate));
+        while (!jobs.isEmpty()) jobs.removeFirst().run();
+        assertEquals(StageResult.Status.CANCELLED,
+                session.snapshot().branch("page-1").stage(PipelineStage.OUTLINE).status);
+        assertEquals(2, budget.count("reserve:"));
+        assertEquals(2, budget.count("release:"));
+        assertEquals(0, budget.count("settle:"));
+    }
+
+    @Test public void budgetCapStopsTheReplacementBeforeItIsPrepared() {
+        provider.unsentStep = "*/outline";
+        budget.afterReserve = () -> budget.next = com.socialpilot.app.domain.contract.BudgetManager.Admission.LIMIT_REACHED;
+        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
+        StageResult result = session.snapshot().branch("page-1").stage(PipelineStage.OUTLINE);
+        assertEquals("BUDGET_LIMIT_REACHED", result.rejection);
+        assertTrue(secondary.prepared.isEmpty());
+        assertEquals(2, budget.count("reserve:"));
+        assertEquals(1, budget.count("release:"));
+    }
+
+    @Test public void ambiguousPrimaryWithPartialTextNeverCallsBackup() {
+        provider.throwStep = "*/outline";
+        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
+        StageResult result = session.snapshot().branch("page-1").stage(PipelineStage.OUTLINE);
+        assertEquals("partial before exception", result.text);
+        assertTrue(secondary.prepared.isEmpty());
+        assertEquals(1, budget.count("reserve:"));
+        assertEquals(0, budget.count("release:"));
+    }
+
+    @Test public void failedDispatchClaimReleasesPrimaryWithoutPreparingBackup() {
+        budget.failNextClaim = true;
+        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
+        ChannelBranch branch = session.snapshot().branch("page-1");
+        StageResult stage = branch.stage(PipelineStage.OUTLINE);
+        assertEquals(ChannelBranch.Status.FAILED, branch.status);
+        assertEquals(StageResult.Status.FAILED, stage.status);
+        assertEquals(1, stage.attempt);
+        assertEquals(1, provider.prepared.size());
+        assertEquals(provider.prepared.get(0).requestId, stage.requestId);
+        assertEquals(UsageRecord.Settlement.RELEASED, stage.settlement);
+        assertEquals(1, budget.count("reserve:"));
+        assertEquals(1, budget.count("release:"));
+        assertTrue(secondary.prepared.isEmpty());
+    }
+
+    @Test public void ledgerFailurePreventsFallbackEvenForAnAvailabilityError() {
+        provider.unsentStep = "*/outline";
+        budget.failNextComplete = true;
+        ChannelPipeline.Session session = withBackup(inline, p -> true).start(input(FACEBOOK), new Recorder());
+        assertEquals(ChannelBranch.Status.FAILED, session.snapshot().branch("page-1").status);
+        assertTrue(secondary.prepared.isEmpty());
+        assertEquals(1, budget.count("reserve:"));
+    }
+
     @After public void tearDown() {
         for (ExecutorService pool : pools) pool.shutdownNow();
     }
@@ -1090,6 +1247,7 @@ public final class ChannelPipelineTest {
         final CountDownLatch hungAttemptFinished = new CountDownLatch(1);
         volatile CyclicBarrier barrier;
         volatile String failStep;
+        volatile String unsentStep;
         volatile String failPrepareStep;
         volatile String throwStep;
         volatile String hangStep;
@@ -1143,6 +1301,11 @@ public final class ChannelPipelineTest {
                         } catch (Exception broken) {
                             throw new AssertionError("branches did not overlap", broken);
                         }
+                    }
+                    if (matches(unsentStep, request)) {
+                        listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.FAILED,
+                                new AiError(AiError.Code.CONNECTION_FAILED, null), AiUsage.MISSING, false, false));
+                        return;
                     }
                     if (matches(failStep, request)) {
                         listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.FAILED,

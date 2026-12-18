@@ -1,6 +1,7 @@
 package com.socialpilot.app.data.ai.pipeline;
 
 import com.socialpilot.app.data.ai.AiGateway;
+import com.socialpilot.app.data.ai.ContentFallback;
 import com.socialpilot.app.data.ai.image.ImageService;
 import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.CheckpointPolicy;
@@ -34,8 +35,8 @@ import java.util.logging.Logger;
  * and the same budget ledger. Packaging is local.
  *
  * <p>One target runs exactly one branch. Two targets run two independent branches at the same
- * time; a failure, rejection or cancel in one never touches the other. Branches never retry on
- * their own: {@link Session#retry} is an explicit user action that reserves again.
+ * time; a failure, rejection or cancel in one never touches the other. An opt-in fallback
+ * can replace one definitely unsent attempt. {@link Session#retry} always requires explicit action.
  *
  * <p>Checkpoints (SP-033, partial): a {@link CheckpointStore} receives structural changes and
  * bounded partial text during streaming. {@link #restore} rebuilds a stored snapshot through
@@ -145,8 +146,8 @@ public final class ChannelPipeline {
         final ChannelTarget target;
         ChannelBranch branch;
         /** Bumped by retry so callbacks of an older attempt can never write. */
-        int generation;
-        boolean cancelled;
+        volatile int generation;
+        volatile boolean cancelled;
         Cancelable current;
         final StringBuilder streamed = new StringBuilder();
         int checkpointedChars;
@@ -229,8 +230,12 @@ public final class ChannelPipeline {
         }
 
         private void schedule(Run run, PipelineStage stage, int generation) {
+            schedule(run, stage, generation, null);
+        }
+
+        private void schedule(Run run, PipelineStage stage, int generation, ContentFallback fallback) {
             try {
-                workers.execute(() -> runStage(run, stage, generation));
+                workers.execute(() -> runStage(run, stage, generation, fallback));
             } catch (RejectedExecutionException full) {
                 synchronized (lock) {
                     if (run.generation != generation) return;
@@ -244,7 +249,7 @@ public final class ChannelPipeline {
         }
 
         /** Worker thread: builds the prompt from earlier stages and submits one attempt. */
-        private void runStage(Run run, PipelineStage stage, int generation) {
+        private void runStage(Run run, PipelineStage stage, int generation, ContentFallback fallback) {
             if (stage == PipelineStage.IMAGE || stage == PipelineStage.PACKAGE) {
                 runOutputStage(run, stage, generation);
                 return;
@@ -282,7 +287,9 @@ public final class ChannelPipeline {
 
             AiGateway.Submission submission;
             try {
-                submission = gateway.submit(call, new StageCallback(run, stage, generation));
+                StageCallback callback = new StageCallback(run, stage, generation, fallback == null);
+                submission = fallback == null ? gateway.submit(call, callback)
+                        : fallback.submit(call, callback, () -> !run.cancelled && generation == run.generation);
             } catch (RuntimeException failure) {
                 synchronized (lock) {
                     StageResult result = run.branch.stage(stage);
@@ -417,7 +424,11 @@ public final class ChannelPipeline {
             private final PipelineStage stage;
             private final int generation;
 
-            StageCallback(Run run, PipelineStage stage, int generation) {
+            private final boolean primary;
+            private final long consent = ContentFallback.revision(gateway);
+
+            StageCallback(Run run, PipelineStage stage, int generation, boolean primary) {
+                this.primary = primary;
                 this.run = run;
                 this.stage = stage;
                 this.generation = generation;
@@ -446,6 +457,15 @@ public final class ChannelPipeline {
             @Override
             public void onFinished(AiGateway.Finished finished) {
                 PipelineStage next = null;
+                ContentFallback fallback = null;
+                if (primary && !run.cancelled && run.generation == generation) {
+                    try {
+                        fallback = ContentFallback.plan(gateway, finished, consent);
+                    } catch (RuntimeException unreadableSettings) {
+                        // Keep the primary failure when the opt-in cannot be verified.
+                    }
+                }
+                int replacement = -1;
                 synchronized (lock) {
                     // A retry started after this attempt: its result must not overwrite the new one.
                     if (run.generation != generation) return;
@@ -468,6 +488,11 @@ public final class ChannelPipeline {
                         result = result.finished(stageStatus, requestId, partial, terminal.error,
                                 finished.usage, finished.budgetStopped, now());
                         run.branch = run.branch.withStatus(result, branchStatus, stage);
+                    } else if (fallback != null) {
+                        // Invalidate the primary handle even if its worker completed before submit returned.
+                        run.branch = run.branch.withStage(result.finished(StageResult.Status.FAILED,
+                                finished.requestId, "", finished.terminal.error, finished.usage, false, now()));
+                        replacement = ++run.generation;
                     } else if (finished.terminal.type == AiEvent.Type.COMPLETED && !finished.text.trim().isEmpty()) {
                         result = result.finished(StageResult.Status.COMPLETED, finished.requestId, finished.text, null,
                                 finished.usage, false, now());
@@ -498,7 +523,8 @@ public final class ChannelPipeline {
                     publish();
                 }
                 dispatchSnapshots();
-                if (next != null) schedule(run, next, generation);
+                if (replacement >= 0) schedule(run, stage, replacement, fallback);
+                else if (next != null) schedule(run, next, generation);
             }
         }
 
