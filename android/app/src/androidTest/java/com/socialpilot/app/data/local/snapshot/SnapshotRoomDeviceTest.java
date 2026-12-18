@@ -278,11 +278,11 @@ public class SnapshotRoomDeviceTest {
         assertEquals(1, history(0, Long.MAX_VALUE).snapshots().size());
     }
 
-    @Test public void sharedProductionV7RegistersSnapshotAndExistingPorts() {
+    @Test public void sharedProductionV8RegistersSnapshotAndExistingPorts() {
         assertNotNull(new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
         AppDatabase current = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         try {
-            assertEquals(7, current.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(8, current.getOpenHelper().getWritableDatabase().getVersion());
             assertNotNull(new RoomSnapshotDao(current, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
             assertNotNull(current.commentSync()); assertNotNull(current.publishJobs());
         }
@@ -391,7 +391,7 @@ public class SnapshotRoomDeviceTest {
 
     @Test public void productionBuilderUpgradesEverySupportedRootAndPreservesAllRows() throws Exception {
         database.close(); database = null;
-        for (int version = 1; version <= 6; version++) {
+        for (int version = 1; version <= 7; version++) {
             context.deleteDatabase(name);
             SupportSQLiteDatabase old = helper.createDatabase(name, version);
             old.execSQL("INSERT INTO drafts(id, topic, createdAt) VALUES (7, 'MO_PHONG', 1795060800000), (11, 'MO_PHONG', 1795060800000), (42, NULL, 1795060800001), (50, 'deleted', 1795060800002)");
@@ -412,7 +412,7 @@ public class SnapshotRoomDeviceTest {
             if (version >= 6) seedQueue(old);
             old.close();
             open();
-            assertEquals(7, database.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(8, database.getOpenHelper().getWritableDatabase().getVersion());
             try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("SELECT id,topic,createdAt FROM drafts ORDER BY createdAt DESC,id DESC")) {
                 assertEquals(3, rows.getCount()); assertTrue(rows.moveToFirst()); assertEquals(42, rows.getInt(0));
                 assertTrue(rows.isNull(1)); assertEquals(AT + 1, rows.getLong(2));
@@ -476,7 +476,7 @@ public class SnapshotRoomDeviceTest {
         }
         AppDatabase production = AppDatabase.open(context, name);
         try {
-            assertEquals(7, production.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(8, production.getOpenHelper().getWritableDatabase().getVersion());
             assertQueue(production.getOpenHelper().getWritableDatabase());
         } finally { production.close(); }
     }

@@ -1,0 +1,71 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-01",
+  "timezone": "Asia/Saigon",
+  "mainFetchedAndRemoteVerified": "8f1438f8a1a861d5bfd79a92b260ddc2e581ede5",
+  "branch": "feat/sp-046-production-projection",
+  "workingTreeChanges": true,
+  "sourceManifest": "sp-046-production-file-manifest.json",
+  "candidateCompared": "bfa61be799ef96a1c4543c50c407d470c8405c94",
+  "candidateDependencyMerged": false,
+  "jdk": "Temurin 21.0.13+9",
+  "gradle": "8.13 offline",
+  "minSdk": 23,
+  "buildPassed": true,
+  "jvm": {
+    "suites": 49,
+    "tests": 735,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintPassed": true,
+  "lintErrors": 0,
+  "lintWarnings": 9,
+  "devices": [
+    {
+      "device": "emulator-5590",
+      "api": 23,
+      "roomTests": 16,
+      "roomPassed": true,
+      "processDeathInvocations": 2,
+      "processDeathPassed": true,
+      "offlineVerified": true,
+      "provider": "MO_PHONG",
+      "persistence": "Room projection candidate over full v5 roots; Snapshot history port simulated"
+    },
+    {
+      "device": "emulator-5592",
+      "api": 36,
+      "roomTests": 16,
+      "roomPassed": true,
+      "processDeathInvocations": 2,
+      "processDeathPassed": true,
+      "offlineVerified": true,
+      "provider": "MO_PHONG",
+      "persistence": "Room projection candidate over full v5 roots; Snapshot history port simulated"
+    }
+  ],
+  "analyticsFixtureChecks": 75,
+  "productionDatabaseVersion": 5,
+  "productionSnapshotRegistered": false,
+  "productionProjectionRegistered": false,
+  "defaultBinding": "DEPENDENCIES_UNAVAILABLE",
+  "combinedSnapshotProjectionMigration": "NOT_RUN_PENDING_ASSIGNED_SLOT",
+  "projectionOnlyCandidateMigration": "PROPOSED_5_6_TEST_ONLY",
+  "queryPlan": "Projection latest(queryKey,sequence) composite index; Snapshot SQL NOT_RUN on this branch",
+  "liveReconciliation": "NOT_RUN",
+  "metaRequests": 0,
+  "limitations": [
+    "SnapshotDao mapper history is simulated, not the unmerged RoomSnapshotDao.",
+    "Production combined schema, collector/lifecycle bridge and cleanup are not enabled.",
+    "No live compatible T1/T2 or SP-047 production ACK.",
+    "Full UI instrumentation not run."
+  ],
+  "correctedFailures": [
+    "JDK25 unit-test task creation; switched to locked JDK21.",
+    "Test database close used try-with-resources; corrected to finally.",
+    "API24 Map helpers removed; minSdk remains23.",
+    "Nullable attempt timestamp unboxing reproduced on both APIs and fixed; registration tests include empty history."
+  ]
+}

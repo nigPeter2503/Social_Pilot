@@ -1,0 +1,10 @@
+
+com.socialpilot.app.ui.AnalyticsDashboardDeviceTest:
+com.socialpilot.app.ui.AnalyticsDashboardDeviceTest:..
+com.socialpilot.app.data.repository.analytics.DefaultAnalyticsBindingDeviceTest:.............
+
+Time: 6.553
+
+OK (16 tests)
+
+

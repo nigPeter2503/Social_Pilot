@@ -70,6 +70,7 @@ public final class FrozenMetricCollection {
 
     private final MetricCollectionCoordinator coordinator;
     private final SnapshotDao snapshots;
+    public boolean usesStore(SnapshotDao store) { return snapshots == store; }
     public FrozenMetricCollection(MetricCollectionCoordinator coordinator) {
         this.coordinator = Objects.requireNonNull(coordinator);
         this.snapshots = coordinator.snapshotStore();

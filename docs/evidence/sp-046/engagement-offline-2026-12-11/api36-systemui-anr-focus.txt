@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{e69d61c u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=ActivityRecord{110611096 u0 com.socialpilot.app.sp046v8qa/com.socialpilot.app.ui.MainActivity t258}
