@@ -19,11 +19,15 @@ public final class WeeklyReportActivity extends AppCompatActivity {
     private TextView result;
     private Button generate;
     private WeeklyReportEnvelope visibleReport;
+    private Bundle pendingRestore;
+    private String lastReportId, restoreReportId;
+    private boolean restoring;
     private androidx.appcompat.app.AlertDialog activeDialog;
     private List<ChannelEntity> channels = Collections.emptyList();
     private LinearLayout root;
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        pendingRestore = saved == null ? null : saved.getBundle("report-ui-v1");
         ScrollView scroll = new ScrollView(this); root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         int padding = (int)(16 * getResources().getDisplayMetrics().density); root.setPadding(padding,padding,padding,padding);
         scroll.addView(root); setContentView(scroll);
@@ -49,14 +53,21 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         model.channels.observe(this, loaded -> { channels = loaded; List<String> names = new ArrayList<>();
             for (var c : loaded) names.add(c.displayName == null ? c.platform : c.displayName);
             if (names.isEmpty()) names.add(getString(R.string.report_no_channel));
-            channel.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names)); });
+            channel.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names)); channel.post(this::restoreIfReady); });
         model.state.observe(this,this::render);
         history.setOnClickListener(v->{if(select())model.loadHistory();});
         model.history.observe(this,loaded->{
             if(loaded==null)return;
-            if(!loaded.available()){result.setText(R.string.report_history_unavailable);return;}
-            if(loaded.reports().isEmpty()){result.setText(R.string.report_history_empty);return;}
+            if(!loaded.available()){restoreReportId=null;lastReportId=null;result.setText(R.string.report_history_unavailable);return;}
+            if(loaded.reports().isEmpty()){restoreReportId=null;lastReportId=null;result.setText(R.string.report_history_empty);return;}
             var historySelection=model.controller.state().selection();
+            if(restoreReportId!=null){
+                String expected=restoreReportId;restoreReportId=null;
+                for(var report:loaded.reports())if(expected.equals(report.source.query.reportId)&&matches(report,historySelection)){
+                    render(new WeeklyReportController.State(WeeklyReportController.Status.READY,historySelection,report,null));return;
+                }
+                lastReportId=null;result.setText(R.string.report_history_unavailable);return;
+            }
             String[] names=loaded.reports().stream().map(report->report.source.query.language+" · "+report.source.query.start).toArray(String[]::new);
             activeDialog=new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.report_history).setItems(names,(dialog,index)->{
                 if(!getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
@@ -66,15 +77,23 @@ public final class WeeklyReportActivity extends AppCompatActivity {
                 render(new WeeklyReportController.State(WeeklyReportController.Status.READY,historySelection,report,null));
             }).create();activeDialog.show();
         });
-        generate.setOnClickListener(v -> start()); cancel.setOnClickListener(v -> model.cancel());
+        generate.setOnClickListener(v -> start()); cancel.setOnClickListener(v -> {clearRestoration();model.cancel();});
         AdapterView.OnItemSelectedListener changed = new AdapterView.OnItemSelectedListener() {
-            public void onNothingSelected(AdapterView<?> parent) { model.cancel(); }
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { model.cancel(); }
+            public void onNothingSelected(AdapterView<?> parent) { if(!restoring&&pendingRestore==null){clearRestoration();model.cancel();} }
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if(restoring||pendingRestore!=null)return;
+                var selected=model.controller.state().selection();int index=channel.getSelectedItemPosition();
+                if(selected!=null&&index>=0&&index<channels.size()){
+                    var c=channels.get(index);String lang=language.getSelectedItemPosition()==0?"vi":"en";
+                    if(selected.channelId().equals(c.channelId)&&selected.revision()==c.connectionRevision&&selected.language().equals(lang))return;
+                }
+                clearRestoration();model.cancel();
+            }
         };
         channel.setOnItemSelectedListener(changed); language.setOnItemSelectedListener(changed);
         android.text.TextWatcher edits = new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
-            public void onTextChanged(CharSequence s,int start,int before,int count) { model.cancel(); }
+            public void onTextChanged(CharSequence s,int start,int before,int count) { if(!restoring&&pendingRestore==null){clearRestoration();model.cancel();} }
             public void afterTextChanged(android.text.Editable s) {}
         };
         week.addTextChangedListener(edits); zone.addTextChangedListener(edits);
@@ -99,6 +118,7 @@ public final class WeeklyReportActivity extends AppCompatActivity {
     private void render(WeeklyReportController.State state) {
         if(state.status()!=WeeklyReportController.Status.READY&&activeDialog!=null)activeDialog.dismiss();
         visibleReport=state.report();
+        if(visibleReport!=null)lastReportId=visibleReport.source.query.reportId;
         generate.setEnabled(state.status()!=WeeklyReportController.Status.LOADING);
         if(state.status()==WeeklyReportController.Status.READY) {
             var query=state.report().source.query;
@@ -143,5 +163,31 @@ public final class WeeklyReportActivity extends AppCompatActivity {
     private int sectionText(String code) { return switch(code) { case "OBSERVATION" -> R.string.report_observation;
         case "INSUFFICIENT_DATA" -> R.string.report_insufficient; case "CONTENT_MAY_CONTRIBUTE" -> R.string.report_hypothesis;
         case "COLLECT_MORE" -> R.string.report_collect; default -> R.string.report_review; }; }
+    private void clearRestoration(){pendingRestore=null;restoreReportId=null;lastReportId=null;}
+    private boolean matches(WeeklyReportEnvelope report,WeeklyReportController.Selection selected){
+        if(selected==null)return false;var q=report.source.query;
+        // History may intentionally show a different period/language than the generation form.
+        return selected.channelId().equals(q.channelId)&&selected.revision()==q.revision;
+    }
+    private void restoreIfReady(){
+        if(pendingRestore==null||channels.isEmpty()||!getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED))return;
+        Bundle saved=pendingRestore;pendingRestore=null;restoring=true;
+        try{
+            int chosen=-1;for(int i=0;i<channels.size();i++)if(channels.get(i).channelId.equals(saved.getString("channel"))&&channels.get(i).connectionRevision==saved.getLong("revision")){chosen=i;break;}
+            if(chosen<0){lastReportId=null;result.setText(R.string.report_changed);return;}
+            channel.setSelection(chosen);week.setText(saved.getString("week",""));zone.setText(saved.getString("zone",""));language.setSelection("en".equals(saved.getString("language"))?1:0);
+            if(select()){restoreReportId=saved.getString("reportId");if(restoreReportId!=null)model.loadHistory();}
+        }finally{restoring=false;}
+    }
+    @Override protected void onStart(){super.onStart();channel.post(this::restoreIfReady);}
+    @Override protected void onSaveInstanceState(Bundle out){
+        int index=channel.getSelectedItemPosition();
+        if(index>=0&&index<channels.size()){
+            var c=channels.get(index);Bundle state=new Bundle();state.putString("channel",c.channelId);state.putLong("revision",c.connectionRevision);
+            state.putString("week",week.getText().toString());state.putString("zone",zone.getText().toString());state.putString("language",language.getSelectedItemPosition()==0?"vi":"en");
+            state.putString("reportId",lastReportId);out.putBundle("report-ui-v1",state);
+        }
+        super.onSaveInstanceState(out);
+    }
     @Override protected void onStop() { model.cancel(); super.onStop(); }
 }
