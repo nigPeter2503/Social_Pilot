@@ -537,7 +537,18 @@
       "known": {
         "ownerDemoAiConsentReceived": true,
         "ownerConsentRef": "https://github.com/nigPeter2503/Social_Pilot/blob/736dd6e5bce7288a70bfb9794a0c5054921d3f10/docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
-        "ownerTonePolicyRef": "https://github.com/nigPeter2503/Social_Pilot/blob/edbcf8623a1ff51bf11d6fbd67539da0aad4fece/docs/handoffs/sp043-owner-tone-2026-12-18/approval.json"
+        "ownerTonePolicyRef": "https://github.com/nigPeter2503/Social_Pilot/blob/edbcf8623a1ff51bf11d6fbd67539da0aad4fece/docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+        "agentCorpusReview": {
+          "version": "owner-faq-evaluation-review-v2",
+          "file": "docs/handoffs/sp044-owner-faq-2026-12-18/evaluation-review-corpus-v2.json",
+          "cases": 60,
+          "finalGoldReviewed": false,
+          "labelSuggestions": {
+            "QUESTION": 48,
+            "NEGATIVE": 2,
+            "PENDING": 10
+          }
+        }
       },
       "requestedFields": [
         "Model/config/price/budget and actual provider/input restrictions; owner demo AI consent already received. Review split/goldVersion/hash/runner/output perID; owner consent is not adjudicated gold or evaluation approval.",
