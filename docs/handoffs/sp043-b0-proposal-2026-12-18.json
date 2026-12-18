@@ -1,0 +1,122 @@
+{
+  "schema": "sp043-b0-proposal/1",
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "candidate": {
+    "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+    "buildSourceBase": "90ca6ac527b5c98e06351e74ad4d9af239bedf87",
+    "sourceManifestSha256": "89a8469cd918897d938b06aa33c25e4d1a7da9d5bed0e4b54a4a879658c1a3ba",
+    "receipt": {
+      "file": "docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+      "sha256Utf8Lf": "1facff3df6f0457ec1842d57622264aae541aa2b21a81d399f0b3838032e6623"
+    },
+    "package": "com.socialpilot.app.qa.sp043",
+    "apkSha256": "39451a1326e5205aca6380e20681cd18589975d900805d98804de8ee71c2cc75",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "signerEvidence": "prior17/12 apksigner output; APK bytes rehashed18/12",
+    "apkDelivery": "local tmp/implement-now-20261217/source/sp043/android/app/build/outputs/apk/debug/app-debug.apk; not a published RC download",
+    "productionReplyBound": false
+  },
+  "integrationApk": {
+    "sourceSha": null,
+    "apkSha256": null,
+    "signerSha256": null,
+    "package": null,
+    "owner": "Minh/Thien after integration",
+    "status": "WAIT"
+  },
+  "targets": [
+    {
+      "operation": "READ_COMMENTS",
+      "package": "com.socialpilot.app.manualqa",
+      "connections": [
+        {
+          "platform": "FACEBOOK",
+          "revision": 1,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873 (Facebook row; IDs retained only at source)",
+          "at": "08:48",
+          "status": "AVAILABLE",
+          "count": 4
+        },
+        {
+          "platform": "INSTAGRAM",
+          "revision": 2,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873 (Instagram row; IDs retained only at source)",
+          "at": "08:59",
+          "status": "AVAILABLE",
+          "count": 4
+        }
+      ],
+      "source": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873",
+      "inheritToCandidate": false
+    },
+    {
+      "operation": "REPLY_COMMENT",
+      "package": "com.socialpilot.app.manualqa",
+      "connections": [
+        {
+          "platform": "FACEBOOK",
+          "revision": 1,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448 (Facebook row; IDs retained only at source)",
+          "at": "08:52",
+          "status": "AVAILABLE",
+          "count": 1
+        },
+        {
+          "platform": "INSTAGRAM",
+          "revision": 2,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448 (Instagram row; IDs retained only at source)",
+          "at": "09:00",
+          "status": "AVAILABLE",
+          "count": 1
+        }
+      ],
+      "source": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448",
+      "inheritToCandidate": false
+    }
+  ],
+  "phases": [
+    {
+      "id": "B0-OFFLINE",
+      "operations": [
+        "install hash-verified candidate in isolated device",
+        "inspect inbox selection/composer unavailable",
+        "filter/cache/cancel using approved local fixture"
+      ],
+      "readCount": 0,
+      "writeCount": 0,
+      "retry": 0,
+      "expected": "source/stamp unavailable stays blocked, no transport"
+    },
+    {
+      "id": "B1-READ-PROPOSAL",
+      "operations": [
+        "GET comments for approved FB post twice",
+        "GET comments for approved IG media twice",
+        "local filter/restart/offline-cache; no extra requests"
+      ],
+      "maxGet": 4,
+      "maxPost": 0,
+      "pagination": "no auto pagination/retry; any additional request needs revised owner-approved phase",
+      "status": "WAIT exact integrated APK/package grants/current channel+revision and owner phase approval",
+      "expected": "same4 IDs/platform if owner confirms unchanged dataset; no duplicates; sync timestamps persist offline"
+    },
+    {
+      "id": "B2-REPLY-PROPOSAL",
+      "operations": [
+        "POST one exact user-approved root reply per platform",
+        "GET readback under exact parent once per platform"
+      ],
+      "maxPost": 2,
+      "maxGet": 2,
+      "retry": 0,
+      "status": "WAIT production parent/stamps/claim/quota/transport + exact APK + separate owner approval; current candidate cannot execute",
+      "expected": "one reply/platform; no send on stale parent/approval; readback ID/content/parent match"
+    }
+  ],
+  "cancelRule": "before dispatch revoke with shared CAS; possible-dispatch timeout/cancel remains UNKNOWN across restart/reconnect; no retry from empty list/missing ID",
+  "evidencePath": "private redacted b0-20261218/{apk-hash,scope,phase,request-counts,expected-actual,readback,cache}.json; not created until authorized execution",
+  "executed": false,
+  "additionalPermission": false
+}
