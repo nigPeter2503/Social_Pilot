@@ -39,12 +39,44 @@ public final class SqlReplyStore {
             return true;
         });}catch(Conflict conflict){return false;}
     }
+    /** Exact context and current authority are checked in the same read transaction. */
+    public record OpenedDraft(String id,com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.Draft draft) {}
+    /** Private context lookup never stores a native selection key in retained draft/attempt IDs. */
+    public OpenedDraft openDraft(CommentContext context){
+        if(context==null)return null;
+        try{return transaction(db,()->{
+            if(!authority.permits(context))return null;
+            String id=text(db,"SELECT draftId FROM reply_drafts WHERE channelId=? AND connectionRevision=? AND contextJson=? ORDER BY contentRevision DESC,draftId LIMIT 1",context.channelId,context.connectionRevision,gson.toJson(context));
+            if(id==null){id="draft-"+UUID.randomUUID();if(!saveDraft(id,context,0,0,""))throw new Conflict();}
+            var draft=loadDraft(id,context);if(draft==null)throw new Conflict();return new OpenedDraft(id,draft);
+        });}catch(Conflict unavailable){return null;}
+    }
+    public record ApprovedReply(CommentContext context,String exactText) {}
+    public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
+    /** Read the exact approved payload only for the committed, still-current dispatch ticket. */
+    public ApprovedReply dispatchPayload(Ticket ticket){return transaction(db,()->{
+        if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state='DISPATCHING'",ticket.actionKey(),ticket.attemptId(),ticket.casVersion())!=1)return null;
+        try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT a.contextJson,a.exactText,a.approvedHash FROM reply_attempt_payload p JOIN reply_approvals a ON p.draftId=a.draftId AND p.approvedVersion=a.approvedVersion JOIN reply_drafts d ON d.draftId=a.draftId AND d.contentRevision=a.approvedVersion AND d.generation=a.generation AND d.text=a.exactText WHERE p.attemptId=? AND a.generation=?",new Object[]{ticket.attemptId(),ticket.generation()}))){
+            if(!row.moveToFirst()||!ticket.approvedHash().equals(row.getString(2)))return null;var context=gson.fromJson(row.getString(0),CommentContext.class);return authority.permits(context)?new ApprovedReply(context,row.getString(1)):null;
+        }
+    });}
+    public boolean current(CommentContext context){return context!=null&&transaction(db,()->authority.permits(context));}
+    public com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.Draft loadDraft(String id,CommentContext expected){
+        if(expected==null)return null;
+        return transaction(db,()->{
+            if(!authority.permits(expected))return null;
+            try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT contentRevision,generation,text FROM reply_drafts WHERE draftId=? AND contextJson=? AND channelId=? AND connectionRevision=?",new Object[]{id,gson.toJson(expected),expected.channelId,expected.connectionRevision}))){
+                return row.moveToFirst()?new com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.Draft(row.getLong(0),row.getLong(1),row.getString(2)):null;
+            }
+        });
+    }
     public boolean approve(String draftId,long contentRevision,long generation,String exactText) {
         if(exactText==null||exactText.trim().isEmpty())return false;
         try{return transaction(db,()-> {
             String contextJson=text(db,"SELECT contextJson FROM reply_drafts WHERE draftId=? AND contentRevision=? AND generation=? AND text=?",draftId,contentRevision,generation,exactText);
             if(contextJson==null)throw new Conflict();CommentContext context=gson.fromJson(contextJson,CommentContext.class);
             if(!authority.permits(context))throw new Conflict();
+            if(number(db,"SELECT COUNT(*) FROM reply_approvals WHERE draftId=? AND approvedVersion=? AND generation=? AND exactText=? AND contextJson=?",draftId,contentRevision,generation,exactText,contextJson)==1)return true;
             db.execSQL("INSERT INTO reply_approvals VALUES(?,?,?,?,?,?)",new Object[]{draftId,contentRevision,generation,exactText,hash(exactText),contextJson});return true;
         });}catch(Conflict conflict){return false;}
     }

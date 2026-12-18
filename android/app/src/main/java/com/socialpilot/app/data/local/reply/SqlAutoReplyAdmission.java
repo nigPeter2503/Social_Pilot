@@ -14,6 +14,7 @@ public final class SqlAutoReplyAdmission {
     private final SupportSQLiteDatabase db;private final SqlAutoReplyConfig configs;private final SqlQuotaStore quota;
     private final Context contexts;private final SqlReplyStore replies;private final AutoReplyPolicy policy=new AutoReplyPolicy();private final Gson gson=new Gson();
     public SqlAutoReplyAdmission(SupportSQLiteDatabase db,SqlAutoReplyConfig configs,SqlQuotaStore quota,Context contexts,SqlReplyStore replies){this.db=Objects.requireNonNull(db);this.configs=configs;this.quota=quota;this.contexts=contexts;this.replies=replies;}
+    public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     public static void createCandidateSchema(SupportSQLiteDatabase db){db.execSQL(SCHEMA);}
     public SqlReplyStore.Reservation reservation(String channel,long revision,AutoReplyPolicy.Decision proposed){return (connection,attempt)-> {
         if(connection!=db||!db.inTransaction())throw new IllegalStateException("Shared claim transaction required");

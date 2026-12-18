@@ -16,6 +16,7 @@ public final class SqlQuotaStore {
     };
     private static final String WHERE="namespace=? AND platform=? AND accountType=? AND accountId=? AND localDate=? AND zoneId=?";
     public SqlQuotaStore(SupportSQLiteDatabase db,Authority authority){this.db=Objects.requireNonNull(db);this.authority=Objects.requireNonNull(authority);}
+    public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     public static void createCandidateSchema(SupportSQLiteDatabase db){for(String sql:SCHEMA)db.execSQL(sql);}
     public SqlReplyStore.Reservation reservation(QuotaProtocol.Bucket bucket,int limit) {
         Objects.requireNonNull(bucket);
