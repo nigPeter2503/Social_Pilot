@@ -43,6 +43,10 @@ Source base `3310439c0da304d515bbb28a33a22420060cca92`; đây là phiếu đầu
 - `SCHEMA-RELEASE@127`: trả một lần tại PR nguồn, các PR còn lại dẫn cùng receipt; không xin lặp.
 - `R043-B0@149`: trả một lần tại PR nguồn, các PR còn lại dẫn cùng receipt; không xin lặp.
 
+## FAQ: cách cung cấp thông tin ngắn gọn
+
+Nghị/chủ kênh điền [phiếu4mục](./sp044-channel-faq-intake-2026-12-18.md); có thể trả bằng văn bản trong chat, không cần tự viết JSON.
+
 ## Mẫu phản hồi
 
 Trả lời comment tại PR bằng ID, không cần gửi lại toàn packet. Mỗi mục có thể PROVIDED/MISSING/BLOCKED riêng; không dùng ACK chung thay artifact/decision. FAQ và wording có thể trả quyết định từng item/resource. Khi gửi artifact có dữ liệu nhạy cảm, dẫn nơi chia sẻ phù hợp, không đăng token/private payload lên GitHub.

@@ -191,7 +191,8 @@
         "businessSource": null,
         "channelOwner": null
       }
-    ]
+    ],
+    "faqIntakeFile": "docs/handoffs/sp044-channel-faq-intake-2026-12-18.md"
   },
   "requests": [
     {
@@ -352,7 +353,8 @@
             "businessSource": null,
             "channelOwner": null
           }
-        ]
+        ],
+        "intakeFile": "docs/handoffs/sp044-channel-faq-intake-2026-12-18.md"
       },
       "requestedFields": [
         "Nghị điền URL nội dung nghiệp vụ đã được phép dùng, scope/ngôn ngữ/hiệu lực/chủ kênh cho từng FAQ cần dùng; không tái xác nhận fixture là FAQ thật",
