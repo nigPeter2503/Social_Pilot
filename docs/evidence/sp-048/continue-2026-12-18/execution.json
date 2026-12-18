@@ -43,9 +43,10 @@
       "skipped": 0,
       "result": "OK (6 tests)",
       "file": "docs/evidence/sp-048/continue-2026-12-18/api36.txt",
-      "sha256Utf8Lf": "78c1974bb6068b5cbe55e1b83e3e5580771e948d001435d696650415f41345ca",
+      "sha256Utf8Lf": "f80f0b31766441b1bbe2bc90869e24c4f1b4cc184da6d5a2e5764f3a05816c01",
       "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
-      "processDeath": false
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
     },
     {
       "api": 23,
@@ -55,9 +56,10 @@
       "skipped": 0,
       "result": "OK (6 tests)",
       "file": "docs/evidence/sp-048/continue-2026-12-18/api23.txt",
-      "sha256Utf8Lf": "46e5fe28bb3395b430419c78f577f61ab6f2f82c0ed0546a3ee3933fa47a7539",
+      "sha256Utf8Lf": "ed51c5362e4175a890410777c64a84fd1dc145bf8e33dd8e143225999aa42064",
       "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
-      "processDeath": false
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
     }
   ],
   "apk": {
