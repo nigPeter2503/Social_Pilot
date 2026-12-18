@@ -1,5 +1,7 @@
 # SP-034 — Mapping event và phạm vi xóa nhật ký
 
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md) · The registry remains blocked and the shared database stays on v7.
+
 Phần chuẩn bị của [SP-034](https://github.com/nigPeter2503/Social_Pilot/issues/36). Nguồn là [hợp đồng AI](ai-provider-contract.md), [pipeline](agent-pipeline-text-stages.md), [ledger](ai-budget-ledger-contract.md) và [ownership Room](room-schema-contract.md). Fixture dùng hai kênh với `AiEvent` và `UsageRecord`, chưa đăng ký log repository hoặc migration.
 
 ## Mapping

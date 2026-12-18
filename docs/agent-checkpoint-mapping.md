@@ -1,5 +1,7 @@
 # SP-033 — Mapping checkpoint và khôi phục pipeline
 
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md) · The registry remains blocked and the shared database stays on v7.
+
 Issue [#35](https://github.com/nigPeter2503/Social_Pilot/issues/35) · F2.B4/B5 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-031 ([pipeline văn bản](agent-pipeline-text-stages.md)), SP-029 ([ledger](ai-budget-ledger-contract.md)). Người cần chốt cùng: Thiện (schema/boundary), Minh (sự kiện ngắt kênh).
 
 > **Trạng thái: PARTIAL.** Đã có policy, giữ phiên qua tạo lại Activity và kiểm chứng Room thử qua hai tiến trình, gồm gói sáu bước của nhánh đã hoàn tất. Store Room production, khôi phục UI sau process death và thử tiếp tục phiên từ ứng dụng còn mở trong #35.
