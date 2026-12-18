@@ -554,21 +554,28 @@
     "sha256Utf8Lf": "14ae7cbc3a20be07ac7f05a666a5b002087606414f727f3515ed82996f38bfd6"
   },
   "release": {
-    "status": "WAIT",
+    "status": "WAIT_CANDIDATE_SLOT_ONLY",
     "owner": "Dat/SP012 + Minh/SP026",
-    "mainSha": "3829250c3d3a2b753ad76f63c6b0456fb9c61c50",
-    "mainExportVersion": 7,
-    "mainV8Sha": null,
+    "mainSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "mainExportVersion": 8,
+    "mainV8Sha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
     "order": [
-      "127 projection7→8",
-      "Minh queue8→9",
-      "later candidates only after released base/export/owner slot"
+      "production7→8 already merged through115",
+      "Minh owns queue8→9; no slot assigned by this packet",
+      "later candidates require owner release/order"
     ],
     "requested": [
-      "released main SHA and matching schema export",
-      "migration slot/release order for candidate tables"
+      "SCHEMA-RELEASE: candidate allocation/order and actual future released base/export when assigned; known mainv8/export is not missing"
     ],
-    "alreadyDecided": "M2 PK/FK/CAS/order/rollback/cleanup; do not request again"
+    "alreadyDecided": "M2 PK/FK/CAS/order/rollback/cleanup; mainv8/export; do not ask again",
+    "mainExport": {
+      "main": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "file": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+      "gitBlob": "151fcc12a2e40618ad5caf681a22358ddd8571f9",
+      "sha256": "f043a3e62fd5cc4e1a8b53baef777c03e0b5bf0d438288e4ec53e801ddbf9eed",
+      "version": 8,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json"
+    }
   },
   "requests": [
     {
@@ -596,9 +603,12 @@
     {
       "owner": "Dat",
       "fields": [
-        "release base/export/slot"
+        "SCHEMA-RELEASE candidate allocation/order; no repeat mainv8 request"
       ],
       "answer": "Storage M2 already settled; PK/FK/ordinal/CAS/trace/runtime candidate evidence supplied."
     }
-  ]
+  ],
+  "currentImplementationSha": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
+  "currentInputPacket": "docs/handoffs/sp050-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true
 }
