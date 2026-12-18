@@ -1,0 +1,4 @@
+Sunday Asia/Ho_Chi_Minh: expected last completed week 2026-12-07, actual 2026-12-14
+
+Exception in thread "main" java.lang.AssertionError: Sunday default selected ongoing week
+	at DateDefaultsProbe.main(DateDefaultsProbe.java:3)

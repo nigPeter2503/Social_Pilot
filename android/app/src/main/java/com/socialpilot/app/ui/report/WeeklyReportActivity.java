@@ -38,9 +38,7 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         text(getString(R.string.report_week)); week = input("yyyy-MM-dd", R.id.report_week_field);
         text(getString(R.string.report_zone)); zone = input("Asia/Ho_Chi_Minh", R.id.report_zone_field);
         zone.setText("Asia/Ho_Chi_Minh");
-        Calendar monday = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
-        monday.set(Calendar.DAY_OF_WEEK,Calendar.MONDAY); monday.add(Calendar.WEEK_OF_YEAR,-1);
-        SimpleDateFormat date = new SimpleDateFormat("yyyy-MM-dd",Locale.ROOT); date.setTimeZone(monday.getTimeZone()); week.setText(date.format(monday.getTime()));
+        week.setText(WeeklyReportDateDefaults.previousWeekMonday(System.currentTimeMillis(),"Asia/Ho_Chi_Minh"));
         language = new Spinner(this); language.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"VI","EN"}));
         language.setId(R.id.report_language_field); root.addView(language);
         generate = new Button(this); generate.setText(R.string.report_generate); root.addView(generate);
@@ -79,10 +77,10 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         });
         generate.setOnClickListener(v -> start()); cancel.setOnClickListener(v -> {clearRestoration();model.cancel();});
         AdapterView.OnItemSelectedListener changed = new AdapterView.OnItemSelectedListener() {
-            public void onNothingSelected(AdapterView<?> parent) { if(!restoring&&pendingRestore==null){clearRestoration();model.cancel();} }
+            public void onNothingSelected(AdapterView<?> parent) { if(!restoring&&pendingRestore==null&&model.controller.state().selection()!=null){clearRestoration();model.cancel();} }
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 if(restoring||pendingRestore!=null)return;
-                var selected=model.controller.state().selection();int index=channel.getSelectedItemPosition();
+                var selected=model.controller.state().selection();if(selected==null)return;int index=channel.getSelectedItemPosition();
                 if(selected!=null&&index>=0&&index<channels.size()){
                     var c=channels.get(index);String lang=language.getSelectedItemPosition()==0?"vi":"en";
                     if(selected.channelId().equals(c.channelId)&&selected.revision()==c.connectionRevision&&selected.language().equals(lang))return;
@@ -93,7 +91,7 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         channel.setOnItemSelectedListener(changed); language.setOnItemSelectedListener(changed);
         android.text.TextWatcher edits = new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
-            public void onTextChanged(CharSequence s,int start,int before,int count) { if(!restoring&&pendingRestore==null){clearRestoration();model.cancel();} }
+            public void onTextChanged(CharSequence s,int start,int before,int count) { if(!restoring&&pendingRestore==null&&model.controller.state().selection()!=null){clearRestoration();model.cancel();} }
             public void afterTextChanged(android.text.Editable s) {}
         };
         week.addTextChangedListener(edits); zone.addTextChangedListener(edits);
@@ -180,14 +178,21 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         }finally{restoring=false;}
     }
     @Override protected void onStart(){super.onStart();channel.post(this::restoreIfReady);}
-    @Override protected void onSaveInstanceState(Bundle out){
+
+    private Bundle captureUiState(){
+        if(pendingRestore!=null)return new Bundle(pendingRestore);
         int index=channel.getSelectedItemPosition();
-        if(index>=0&&index<channels.size()){
-            var c=channels.get(index);Bundle state=new Bundle();state.putString("channel",c.channelId);state.putLong("revision",c.connectionRevision);
-            state.putString("week",week.getText().toString());state.putString("zone",zone.getText().toString());state.putString("language",language.getSelectedItemPosition()==0?"vi":"en");
-            state.putString("reportId",lastReportId);out.putBundle("report-ui-v1",state);
-        }
-        super.onSaveInstanceState(out);
+        if(index<0||index>=channels.size())return null;
+        var c=channels.get(index);Bundle state=new Bundle();state.putString("channel",c.channelId);state.putLong("revision",c.connectionRevision);
+        state.putString("week",week.getText().toString());state.putString("zone",zone.getText().toString());state.putString("language",language.getSelectedItemPosition()==0?"vi":"en");state.putString("reportId",lastReportId);return state;
     }
-    @Override protected void onStop() { model.cancel(); super.onStop(); }
+    @Override protected void onSaveInstanceState(Bundle out){
+        Bundle state=captureUiState();if(state!=null)out.putBundle("report-ui-v1",state);super.onSaveInstanceState(out);
+    }
+    @Override protected void onStop() {
+        // A displayed history report is reloaded through current authority on return, just as after process death.
+        if(visibleReport!=null)pendingRestore=captureUiState();
+        if(model.controller.state().selection()!=null)model.cancel();
+        super.onStop();
+    }
 }

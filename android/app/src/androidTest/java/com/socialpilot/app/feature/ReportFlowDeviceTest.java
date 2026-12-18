@@ -46,4 +46,25 @@ public class ReportFlowDeviceTest extends CandidateDatabaseTest {
    try(var screen=ActivityScenario.launch(WeeklyReportActivity.class)){select(screen,source);screen.onActivity(a->button(a.getWindow().getDecorView(),R.string.report_history).performClick());await(screen,a->field(a,"activeDialog") instanceof androidx.appcompat.app.AlertDialog d&&d.isShowing());screen.onActivity(a->{var dialog=(androidx.appcompat.app.AlertDialog)field(a,"activeDialog");dialog.getListView().performItemClick(null,0,0);assertNotNull(field(a,"visibleReport"));});assertEquals(1,sends.get());}
   }finally{app.container().weeklyReports=oldAccess;aiField.set(app.container(),oldAi);ledgerDb.close();app.container().database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId=?",new Object[]{channel});}
  }
+ @Test public void openingScreenDoesNotClaimAUserCancellation()throws Exception{
+  try(var screen=ActivityScenario.launch(WeeklyReportActivity.class)){
+   InstrumentationRegistry.getInstrumentation().waitForIdleSync();Thread.sleep(200);
+   screen.onActivity(a->{assertNotEquals("Opening a screen is not a cancelled report",a.getString(R.string.report_cancelled),((TextView)field(a,"result")).getText().toString());});
+  }
+ }
+ @Test public void backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority()throws Exception{
+  var app=(SocialPilotApplication)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();String channel="report-resume-"+UUID.randomUUID();var source=ReportStoreDeviceTest.source(channel,1,"resume-request");
+  var row=new ChannelEntity();row.channelId=channel;row.displayName=channel;row.platform="FACEBOOK";row.accountType="PAGE";row.externalAccountId="owner-"+channel;row.connectionRevision=1;row.status="CONNECTED";row.sessionId="MO_PHONG";row.tokenType="MO_PHONG";app.container().database.channels().save(row);
+  assertTrue(store().complete(store().admit(source,1,1),ReportStoreDeviceTest.envelope(source)));offline.set(true);var previous=app.container().weeklyReports;app.container().weeklyReports=access(source);
+  try(var screen=ActivityScenario.launch(WeeklyReportActivity.class)){
+   select(screen,source);screen.onActivity(a->button(a.getWindow().getDecorView(),R.string.report_history).performClick());await(screen,a->field(a,"activeDialog") instanceof androidx.appcompat.app.AlertDialog d&&d.isShowing());
+   screen.onActivity(a->{var d=(androidx.appcompat.app.AlertDialog)field(a,"activeDialog");d.getListView().performItemClick(null,0,0);assertNotNull(field(a,"visibleReport"));});
+   screen.moveToState(androidx.lifecycle.Lifecycle.State.CREATED);screen.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED);
+   await(screen,a->field(a,"visibleReport") instanceof WeeklyReportEnvelope e&&source.query.reportId.equals(e.source.query.reportId));
+   screen.onActivity(a->{assertEquals(source.query.reportId,((WeeklyReportEnvelope)field(a,"visibleReport")).source.query.reportId);UiReviewCapture.save(a,a.getWindow().getDecorView(),"sp050-resumed-report.png");});assertEquals(0,sends.get());
+   screen.moveToState(androidx.lifecycle.Lifecycle.State.CREATED);current.set(false);screen.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED);
+   await(screen,a->field(a,"visibleReport")==null&&((TextView)field(a,"result")).getText().toString().equals(a.getString(R.string.report_history_unavailable)));assertEquals(0,sends.get());
+  }finally{app.container().weeklyReports=previous;app.container().database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId=?",new Object[]{channel});}
+ }
+
 }

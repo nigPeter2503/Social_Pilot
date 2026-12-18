@@ -1,0 +1,94 @@
+{
+  "status": "PASS_REVIEW_SCOPE_ONLY",
+  "base": "736dd6e5bce7288a70bfb9794a0c5054921d3f10",
+  "unit": {
+    "tests": 953,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 116
+  },
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportFlowDeviceTest.java",
+      "sha256Utf8Lf": "9df68420dbb62a3b165ab3d4531bbefb8c0a54c31f0830a7418346ad69ba21c1",
+      "originalSha256Utf8Lf": "779eab372e6b1dd3fa20744a54f9bbbc7457694d755c6546f076754398ef94d1"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/UiReviewCapture.java",
+      "sha256Utf8Lf": "a7ba67641e5586662697810dd35b26d98306be93213a5dcb38bce7c0dda89314",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklyReportDateDefaults.java",
+      "sha256Utf8Lf": "2f39ec2b91f615054c094c726cce6b00bc8d5e5abf35dc6a021bf33492688cd8",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/report/WeeklyReportActivity.java",
+      "sha256Utf8Lf": "ebd97bfe8fed890c14f863854fd042983ed16cb139edb4ec8975911c3e2cbe1e",
+      "originalSha256Utf8Lf": "d65ec54f07205401438fa0143288ae51e0ab0df2385af247580954ad1e36234a"
+    },
+    {
+      "file": "android/app/src/test/java/com/socialpilot/app/domain/report/WeeklyReportDateDefaultsTest.java",
+      "sha256Utf8Lf": "8c57d75a49645db3a82471c3e42650074fdca0ef556dc005031c51d2a261cd79",
+      "originalSha256Utf8Lf": null
+    }
+  ],
+  "workingTreeManifestSha256": "775a8de2b1fba314e7d92c579879cce83b15a541167380b76359a04c4505d7bf",
+  "evidence": [
+    {
+      "file": "date-default-red.txt",
+      "sha256": "5fdb3b78ebac6fb48ecd4b04c9445b633023e4977de95fdd32c2dcb0b157a684"
+    },
+    {
+      "file": "date-default-red.json",
+      "sha256": "786495497f8c7ad5a28c17d6e998ac34a005e8c28c7b67bdc6308a1cac4f5d25"
+    },
+    {
+      "file": "DateDefaultsProbe.java",
+      "sha256": "8cd5e1dee4366ae010adfe934dce9244c62ef1cc2b85fc3fcacd7962ea6c9137"
+    },
+    {
+      "file": "sp050-green.log",
+      "sha256": "5be85fa0bec6cb72fb8a6a84ea2f1c928b4f9d89de85005c01e845753adcd432"
+    },
+    {
+      "file": "sp050-emulator-5588-green-report.json",
+      "sha256": "80f188dfa50555599a9236bd01f70172a1f78dfbdc96ffca3c3c581ab290ae7f"
+    },
+    {
+      "file": "sp050-emulator-5588-green-report.txt",
+      "sha256": "87aacf0b4ca858dc0ab74122f919e8aa84f748fe59ce3b5d6c22df2e6c5c5793"
+    },
+    {
+      "file": "sp050-emulator-5590-green-report.json",
+      "sha256": "cb2e96129a1b0ed5d9492f3fd68e7b02ab1ab3bbf9024c718f54813a9b6d5aab"
+    },
+    {
+      "file": "sp050-emulator-5590-green-report.txt",
+      "sha256": "858ce6499a6b769f2c40acbc4cf64e81727153f05cbdda4771b21dec22aca557"
+    },
+    {
+      "file": "sp050-emulator-5588-red-report.json",
+      "sha256": "012dd79d8699f05e77d40f9e276b0d5848143829b3bdc22d8a0e23adc2c41e76"
+    },
+    {
+      "file": "sp050-emulator-5588-red-report.txt",
+      "sha256": "1cc204fe5bd3187e84d42cb23511caf6f290e54212d6ba950d131155442aa82d"
+    },
+    {
+      "file": "emulator-5588-sp050-resumed-report.png",
+      "sha256": "0372f450e2dfa91cd136db57ab10a0b0db56b69f9942f9ebbe58d262de640f82"
+    },
+    {
+      "file": "emulator-5590-sp050-resumed-report.png",
+      "sha256": "552d0af76147259a3e30f1579ae029ff929ba2bd0a05fc936adaa7b8555fa783"
+    }
+  ],
+  "deviceLimits": "API23 fresh task AVD; API36 existing QA AVD read-only overlay. Fake scoped authority, no network/model/send. Installed APK bytes verified.",
+  "productionAcceptance": false
+}
