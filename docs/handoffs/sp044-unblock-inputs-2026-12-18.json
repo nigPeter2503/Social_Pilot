@@ -1,0 +1,443 @@
+{
+  "schema": "tv4-unblock-inputs/1",
+  "kind": "INPUT_REQUEST_NOT_EXECUTION_EVIDENCE",
+  "sp": "sp044",
+  "pr": 151,
+  "sourceBaseSha": "3310439c0da304d515bbb28a33a22420060cca92",
+  "createdAt": "2026-12-18T11:42:42.358Z",
+  "description": "Tách FAQ nghiệp vụ thật khỏi illustrative fixture; chốt evidence/config và binding trusted clock/marker để có thể triển khai tiếp.",
+  "knownReady": [
+    {
+      "file": "docs/handoffs/sp044-recipient-handoff-2026-12-18.json",
+      "sourceSha": "3310439c0da304d515bbb28a33a22420060cca92",
+      "sha256Utf8Lf": "a0b2a1c9db747dbea715d3f377275e2182ebd3953d7d313980c4812a08f9f172",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3310439c0da304d515bbb28a33a22420060cca92/docs/handoffs/sp044-recipient-handoff-2026-12-18.json"
+    },
+    {
+      "file": "docs/evidence/sp-044/handoff-2026-12-17/faq-candidates.json",
+      "sourceSha": "3310439c0da304d515bbb28a33a22420060cca92",
+      "sha256Utf8Lf": "e67873c269daa2a96563dcbf48a0158de5c37a28953268555e2cfa214db359fd",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3310439c0da304d515bbb28a33a22420060cca92/docs/evidence/sp-044/handoff-2026-12-17/faq-candidates.json"
+    },
+    {
+      "file": "docs/evidence/sp-044/lifecycle-2026-12-18/execution.json",
+      "sourceSha": "3310439c0da304d515bbb28a33a22420060cca92",
+      "sha256Utf8Lf": "379c0591a5e4ac25cb5c9616f229378ed0cf40786fc11382dce131286375704c",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3310439c0da304d515bbb28a33a22420060cca92/docs/evidence/sp-044/lifecycle-2026-12-18/execution.json"
+    }
+  ],
+  "knownMainV8": {
+    "main": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "file": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+    "gitBlob": "151fcc12a2e40618ad5caf681a22358ddd8571f9",
+    "sha256": "f043a3e62fd5cc4e1a8b53baef777c03e0b5bf0d438288e4ec53e801ddbf9eed",
+    "version": 8,
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json"
+  },
+  "completedByNghi": [
+    "Shared manual/auto race và open-transaction rollback/recover API23/36 đã có.",
+    "Chưa có nghiệp vụ thật để soạn FAQ thật; phiếu điền sẵn câu ứng viên nhưng giữ ILLUSTRATIVE_NOT_CHANNEL_FAQ."
+  ],
+  "preparedDetails": {
+    "faq": [
+      {
+        "id": "illustrative-schedule",
+        "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+        "questionVariants": {
+          "vi": [
+            "Lịch workshop ở đâu?",
+            "Mấy giờ bắt đầu?"
+          ],
+          "en": [
+            "Where is the workshop schedule?",
+            "What time does it start?"
+          ]
+        },
+        "answer": {
+          "vi": "Vui lòng xem lịch workshop đã công bố trong bài.",
+          "en": "Please see the workshop schedule published in the post."
+        },
+        "appliesTo": {
+          "channelId": null,
+          "postId": null,
+          "accountId": null,
+          "validFrom": null,
+          "validUntil": null,
+          "language": [
+            "vi",
+            "en"
+          ]
+        },
+        "ownerMustConfirm": [
+          "publishedPostRef",
+          "scheduleVersion",
+          "timeZone"
+        ],
+        "decision": null,
+        "exactReplacement": null,
+        "businessSource": null,
+        "channelOwner": null
+      },
+      {
+        "id": "illustrative-registration",
+        "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+        "questionVariants": {
+          "vi": [
+            "Đăng ký ở đâu?",
+            "Cho mình thông tin đăng ký."
+          ],
+          "en": [
+            "Where can I register?",
+            "How do I sign up?"
+          ]
+        },
+        "answer": {
+          "vi": "Vui lòng xem hướng dẫn đăng ký đã công bố trong bài.",
+          "en": "Please see the registration instructions published in the post."
+        },
+        "appliesTo": {
+          "channelId": null,
+          "postId": null,
+          "accountId": null,
+          "validFrom": null,
+          "validUntil": null,
+          "language": [
+            "vi",
+            "en"
+          ]
+        },
+        "ownerMustConfirm": [
+          "publishedPostRef",
+          "registrationInstructions",
+          "linkAllowlist"
+        ],
+        "decision": null,
+        "exactReplacement": null,
+        "businessSource": null,
+        "channelOwner": null
+      },
+      {
+        "id": "illustrative-fee",
+        "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+        "questionVariants": {
+          "vi": [
+            "Phí tham dự?",
+            "Lớp này miễn phí không?"
+          ],
+          "en": [
+            "What is the fee?",
+            "Is it free?"
+          ]
+        },
+        "answer": {
+          "vi": null,
+          "en": null
+        },
+        "appliesTo": {
+          "channelId": null,
+          "postId": null,
+          "accountId": null,
+          "validFrom": null,
+          "validUntil": null,
+          "language": [
+            "vi",
+            "en"
+          ]
+        },
+        "ownerMustConfirm": [
+          "fee",
+          "currency",
+          "effectiveDates",
+          "refundPolicy"
+        ],
+        "decision": null,
+        "exactReplacement": null,
+        "businessSource": null,
+        "channelOwner": null
+      },
+      {
+        "id": "illustrative-online",
+        "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+        "questionVariants": {
+          "vi": [
+            "Có học trực tuyến không?"
+          ],
+          "en": [
+            "Is there an online session?"
+          ]
+        },
+        "answer": {
+          "vi": null,
+          "en": null
+        },
+        "appliesTo": {
+          "channelId": null,
+          "postId": null,
+          "accountId": null,
+          "validFrom": null,
+          "validUntil": null,
+          "language": [
+            "vi",
+            "en"
+          ]
+        },
+        "ownerMustConfirm": [
+          "deliveryMode",
+          "region",
+          "capacity"
+        ],
+        "decision": null,
+        "exactReplacement": null,
+        "businessSource": null,
+        "channelOwner": null
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": "R044-FAQ",
+      "owner": "bob35306",
+      "known": {
+        "businessDataSupplied": false,
+        "productionApprovedFaq": [],
+        "items": [
+          {
+            "id": "illustrative-schedule",
+            "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+            "questionVariants": {
+              "vi": [
+                "Lịch workshop ở đâu?",
+                "Mấy giờ bắt đầu?"
+              ],
+              "en": [
+                "Where is the workshop schedule?",
+                "What time does it start?"
+              ]
+            },
+            "answer": {
+              "vi": "Vui lòng xem lịch workshop đã công bố trong bài.",
+              "en": "Please see the workshop schedule published in the post."
+            },
+            "appliesTo": {
+              "channelId": null,
+              "postId": null,
+              "accountId": null,
+              "validFrom": null,
+              "validUntil": null,
+              "language": [
+                "vi",
+                "en"
+              ]
+            },
+            "ownerMustConfirm": [
+              "publishedPostRef",
+              "scheduleVersion",
+              "timeZone"
+            ],
+            "decision": null,
+            "exactReplacement": null,
+            "businessSource": null,
+            "channelOwner": null
+          },
+          {
+            "id": "illustrative-registration",
+            "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+            "questionVariants": {
+              "vi": [
+                "Đăng ký ở đâu?",
+                "Cho mình thông tin đăng ký."
+              ],
+              "en": [
+                "Where can I register?",
+                "How do I sign up?"
+              ]
+            },
+            "answer": {
+              "vi": "Vui lòng xem hướng dẫn đăng ký đã công bố trong bài.",
+              "en": "Please see the registration instructions published in the post."
+            },
+            "appliesTo": {
+              "channelId": null,
+              "postId": null,
+              "accountId": null,
+              "validFrom": null,
+              "validUntil": null,
+              "language": [
+                "vi",
+                "en"
+              ]
+            },
+            "ownerMustConfirm": [
+              "publishedPostRef",
+              "registrationInstructions",
+              "linkAllowlist"
+            ],
+            "decision": null,
+            "exactReplacement": null,
+            "businessSource": null,
+            "channelOwner": null
+          },
+          {
+            "id": "illustrative-fee",
+            "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+            "questionVariants": {
+              "vi": [
+                "Phí tham dự?",
+                "Lớp này miễn phí không?"
+              ],
+              "en": [
+                "What is the fee?",
+                "Is it free?"
+              ]
+            },
+            "answer": {
+              "vi": null,
+              "en": null
+            },
+            "appliesTo": {
+              "channelId": null,
+              "postId": null,
+              "accountId": null,
+              "validFrom": null,
+              "validUntil": null,
+              "language": [
+                "vi",
+                "en"
+              ]
+            },
+            "ownerMustConfirm": [
+              "fee",
+              "currency",
+              "effectiveDates",
+              "refundPolicy"
+            ],
+            "decision": null,
+            "exactReplacement": null,
+            "businessSource": null,
+            "channelOwner": null
+          },
+          {
+            "id": "illustrative-online",
+            "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+            "questionVariants": {
+              "vi": [
+                "Có học trực tuyến không?"
+              ],
+              "en": [
+                "Is there an online session?"
+              ]
+            },
+            "answer": {
+              "vi": null,
+              "en": null
+            },
+            "appliesTo": {
+              "channelId": null,
+              "postId": null,
+              "accountId": null,
+              "validFrom": null,
+              "validUntil": null,
+              "language": [
+                "vi",
+                "en"
+              ]
+            },
+            "ownerMustConfirm": [
+              "deliveryMode",
+              "region",
+              "capacity"
+            ],
+            "decision": null,
+            "exactReplacement": null,
+            "businessSource": null,
+            "channelOwner": null
+          }
+        ]
+      },
+      "requestedFields": [
+        "Nghị điền URL nội dung nghiệp vụ đã được phép dùng, scope/ngôn ngữ/hiệu lực/chủ kênh cho từng FAQ cần dùng; không tái xác nhận fixture là FAQ thật",
+        "Chuyển chủ kênh có tên duyệt/sửa/từ chối từng mục; chỉ có receipt thực mới điền approver/time/version/content hash",
+        "Nếu Nghị không phải chủ kênh: cung cấp đầu mối owner thực và câu hỏi còn thiếu"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị chuyển FAQ thật thành immutable reviewed version; giữ policyOFF khi thiếu approval"
+      ]
+    },
+    {
+      "id": "R044-EVAL",
+      "owner": "dat532006",
+      "known": null,
+      "requestedFields": [
+        "Model/config/price/budget và dataset rights được phép; split calibration/holdout, goldVersion/hash, runner/output perID",
+        "Kết quả đánh giá thực hoặc ghi NOT_RUN; điều kiện false-positive/forbidden/uncertain và reviewed calibration receipt; không suy ngưỡng từ confidence"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị chạy evaluator khi đủ quyền; bind reviewed evaluation version trước admission"
+      ]
+    },
+    {
+      "id": "MARKER-BINDING",
+      "owner": "nigPeter2503",
+      "known": {
+        "storageCoOwner": "dat532006",
+        "maximumTtlDays": 30,
+        "unknown": "hold reservation and no automatic retry; proof + user confirmation before reopen"
+      },
+      "requestedFields": [
+        "Phối hợp Đạt trả trusted canonical owner/continuity, pinned IANA zone/trusted clock provider",
+        "Key authority/storage lifecycle và concrete marker retention/delete-on-disconnect binding trong maxTTL30ngày đã chốt",
+        "Receipt mapping proof→non-send/revoke/refund; UNKNOWN qua restart, thiếuID/emptylist/timeout không chứng minh chưa gửi"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị triển khai binding/expiry và shared claim/quota với reviewed proof; không đổi UNKNOWN thành NEVER_SENT khi expiry"
+      ]
+    }
+  ],
+  "sharedInputIds": [
+    "SCHEMA-RELEASE@127",
+    "R043-B0@149"
+  ],
+  "replyWhere": "https://github.com/nigPeter2503/Social_Pilot/pull/151",
+  "noRepeatRequests": [
+    "M2 PK/FK/CAS/ordinal/order/precision already settled",
+    "mainv8/export already available",
+    "READ/REPLY manualqa18/12 acknowledged; no authorization extended to another package",
+    "max markerTTL30days already settled",
+    "samples/oracles/datasets labeled synthetic are not requested again"
+  ],
+  "state": "FORMS_READY_SOURCE_INPUTS_PENDING",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "liveCalls": 0
+}

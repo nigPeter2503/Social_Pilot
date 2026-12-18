@@ -1,6 +1,10 @@
+<!-- current-unblock-20261218 -->
+> Packet hiện tại: [SP044 — phiếu đầu vào](./sp044-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
+<!-- /current-unblock-20261218 -->
+
 # SP044 → Minh / Đạt — shared claim, marker và quota
 
-Source code: `1f203ce9ce81714a70efded835856d86c63e0a9c`. Tài liệu bàn giao mới; không đổi code/schema/registry.
+Source code hiện tại: `3310439c0da304d515bbb28a33a22420060cca92`. Các link receipt/source cũ trong JSON giữ đúng phạm vi lịch sử. Tài liệu bàn giao mới; không đổi code/schema/registry.
 
 Minh đã báo REPLY_COMMENT AVAILABLE ở scope manualqa; không đồng nghĩa auto-ready. Dùng chung action identity/SqlReplyStore của #149, cùng DB/transaction; manifest ghi symbol claim/quota/admission/settle/recovery/cleanup cho Đạt nối release. Không mở namespace hoặc quota owner theo channel/revision/config.
 

@@ -82,5 +82,8 @@
       "field": "release schema/base/export",
       "failClosed": "candidate only"
     }
-  ]
+  ],
+  "currentImplementationSha": "3310439c0da304d515bbb28a33a22420060cca92",
+  "currentInputPacket": "docs/handoffs/sp044-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true
 }
