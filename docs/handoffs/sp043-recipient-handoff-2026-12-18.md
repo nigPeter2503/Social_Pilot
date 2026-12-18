@@ -1,3 +1,7 @@
+<!-- owner-policy-received-20261218 -->
+> **Đã nhận quyết định chủ kênh:** [Approval](./sp043-owner-tone-2026-12-18/approval.json) · [Policy/version/hash](./sp043-owner-tone-2026-12-18/policy.json) · [Binding ready](./sp043-owner-tone-2026-12-18/binding-ready.json). Owner tone policy/version received; authoritative current Facts/source/content and runtime config remain pending. Không hỏi lại phần owner đã duyệt.
+<!-- /owner-policy-received-20261218 -->
+
 <!-- current-unblock-20261218 -->
 > Packet hiện tại: [SP043 — phiếu đầu vào](./sp043-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
 <!-- /current-unblock-20261218 -->

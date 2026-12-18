@@ -49,7 +49,8 @@
   "completedByNghi": [
     "Nghị đã xác minh resolver/durable composer được nối; sửa packet cũ nói context luôn null.",
     "Đã phân biệt observation/local facts với authority; không còn xin READ/REPLY chung cho cả hai nền tảng.",
-    "Field trace và B0 proposal giữ nguyên artifact gốc; không tạo tuple hay schema mới."
+    "Field trace và B0 proposal giữ nguyên artifact gốc; không tạo tuple hay schema mới.",
+    "Owner tone approved: polite/concise,VI-EN by verified comment language,confirmed-context only,handoff missing; actual source/content authority remains pending."
   ],
   "preparedDetails": {
     "producerAudit": {
@@ -65,7 +66,22 @@
         "tone",
         "language"
       ],
-      "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions"
+      "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions",
+      "ownerTonePolicyReady": {
+        "toneVersion": "socialpilot-demo-reply-tone-v1",
+        "toneByLanguage": {
+          "vi": "Lịch sự, ngắn gọn. Trả lời bằng tiếng Việt. Chỉ dùng thông tin đã xác nhận trong ngữ cảnh; thiếu thông tin hoặc cần xác minh riêng thì chuyển người quản lý.",
+          "en": "Be polite and concise. Reply in English. Use only confirmed information in the context; refer missing information or requests needing individual verification to the channel manager."
+        },
+        "languageRule": {
+          "allowed": [
+            "vi",
+            "en"
+          ],
+          "selectFrom": "CURRENT_VERIFIED_COMMENT_LANGUAGE",
+          "unknownOrAmbiguous": "HUMAN_REVIEW_NO_GUESSED_LANGUAGE"
+        }
+      }
     }
   },
   "requests": [
@@ -101,9 +117,12 @@
     {
       "id": "R043-CONFIG",
       "owner": "dat532006",
-      "known": null,
+      "known": {
+        "ownerTonePolicyReceived": "socialpilot-demo-reply-tone-v1",
+        "ownerTonePolicySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+      },
       "requestedFields": [
-        "Reviewed tone/config source symbol + version/language mapping, scope và invalidate-on-change rule; Nghị làm adapter gắn Facts",
+        "Bind owner-approved toneVersion/tone/language policy to current verified comment Facts; do not ask owner to choose tone again. Return reviewed config/source symbol and invalidation mapping only.",
         "Nếu đề nghị chạy AI thật: chọn model/config/price/budget và receipt cho phép evaluation/dataset; không tự cấp VERIFIED/consent"
       ],
       "answer": {
@@ -120,6 +139,35 @@
         "Nghị hoàn thiện producer/config bridge, chạy regression với authoritative receipt khi đủ",
         "Actual AI/evaluation chỉ sau permission/budget/model prerequisites"
       ]
+    },
+    {
+      "id": "R043-OWNER-TONE",
+      "owner": "bob35306",
+      "known": {
+        "approvalId": "OWNER-DEMO-REPLY-TONE-20261218-01",
+        "policyVersion": "socialpilot-demo-reply-tone-v1",
+        "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+      },
+      "requestedFields": [
+        "CLOSED_OWNER_DECISION_RECEIVED_DO_NOT_REQUEST_AGAIN"
+      ],
+      "answer": {
+        "state": "PROVIDED",
+        "value": {
+          "approvalId": "OWNER-DEMO-REPLY-TONE-20261218-01",
+          "policyVersion": "socialpilot-demo-reply-tone-v1",
+          "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+        },
+        "artifactPath": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+        "artifactSha256": "a1781e33ee1ecf19727ed765cfdca8c39b606729f5cdd5de519213838dba9bbf",
+        "attestedBy": "bob35306",
+        "attestedAt": "2026-12-18T12:16:14.733Z",
+        "timestampMeaning": "recorded on receipt"
+      },
+      "unlocks": [
+        "Owner tone policy/version received; authoritative current Facts/source/content and runtime config remain pending",
+        "Authoritative source/runtime and budget/evaluation/release gates remain separate"
+      ]
     }
   ],
   "sharedInputIds": [
@@ -134,9 +182,16 @@
     "max markerTTL30days already settled",
     "samples/oracles/datasets labeled synthetic are not requested again"
   ],
-  "state": "FORMS_READY_SOURCE_INPUTS_PENDING",
+  "state": "PARTIAL_INPUTS_RECEIVED_OWNER_POLICY_READY_RUNTIME_BLOCKED",
   "acceptance": false,
   "rc": null,
   "locked": false,
-  "liveCalls": 0
+  "liveCalls": 0,
+  "receivedOwnerPolicy": {
+    "id": "R043-OWNER-TONE",
+    "approvalFile": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+    "policyFile": "docs/handoffs/sp043-owner-tone-2026-12-18/policy.json",
+    "policyVersion": "socialpilot-demo-reply-tone-v1",
+    "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+  }
 }

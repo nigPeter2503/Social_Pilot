@@ -199,16 +199,16 @@
     },
     {
       "field": "tone",
-      "symbol": "CommentContext required; real owner tone configuration binding",
-      "status": "MISSING_CONFIG_AUTHORITY",
-      "provider": "Nghi config + channel owner",
+      "symbol": "Approved tone policy socialpilot-demo-reply-tone-v1; SelectedCommentContext.Stamps still requires exact current Facts/sourceVersion/contentVersion",
+      "status": "OWNER_POLICY_READY_CURRENT_FACTS_LANGUAGE_BINDING_PENDING",
+      "provider": "bob35306 owner decision received; Nghi adapter/currentlanguage binding with Minh/Dat receipts",
       "failClosed": "do not invent toneVersion"
     },
     {
       "field": "toneVersion",
-      "symbol": "CommentContext required; real owner tone configuration binding",
-      "status": "MISSING_CONFIG_AUTHORITY",
-      "provider": "Nghi config + channel owner",
+      "symbol": "Approved tone policy socialpilot-demo-reply-tone-v1; SelectedCommentContext.Stamps still requires exact current Facts/sourceVersion/contentVersion",
+      "status": "OWNER_POLICY_READY_CURRENT_FACTS_LANGUAGE_BINDING_PENDING",
+      "provider": "bob35306 owner decision received; Nghi adapter/currentlanguage binding with Minh/Dat receipts",
       "failClosed": "do not invent toneVersion"
     },
     {
@@ -326,6 +326,28 @@
       "tone",
       "language"
     ],
-    "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions"
+    "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions",
+    "ownerTonePolicyReady": {
+      "toneVersion": "socialpilot-demo-reply-tone-v1",
+      "toneByLanguage": {
+        "vi": "Lịch sự, ngắn gọn. Trả lời bằng tiếng Việt. Chỉ dùng thông tin đã xác nhận trong ngữ cảnh; thiếu thông tin hoặc cần xác minh riêng thì chuyển người quản lý.",
+        "en": "Be polite and concise. Reply in English. Use only confirmed information in the context; refer missing information or requests needing individual verification to the channel manager."
+      },
+      "languageRule": {
+        "allowed": [
+          "vi",
+          "en"
+        ],
+        "selectFrom": "CURRENT_VERIFIED_COMMENT_LANGUAGE",
+        "unknownOrAmbiguous": "HUMAN_REVIEW_NO_GUESSED_LANGUAGE"
+      }
+    }
+  },
+  "currentOwnerPolicy": {
+    "id": "R043-OWNER-TONE",
+    "approvalFile": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+    "policyFile": "docs/handoffs/sp043-owner-tone-2026-12-18/policy.json",
+    "policyVersion": "socialpilot-demo-reply-tone-v1",
+    "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
   }
 }

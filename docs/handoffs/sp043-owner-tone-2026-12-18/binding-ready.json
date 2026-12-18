@@ -1,0 +1,33 @@
+{
+  "existingSymbols": [
+    "SelectedCommentContext.Stamps(observed,sourceVersion,contentVersion,toneVersion,tone,language)",
+    "InboxViewModel.compose -> resolve -> contextGeneration/active guard -> DurableReplyComposer",
+    "CommentContext.key includes toneVersion/tone/language; change invalidates old context"
+  ],
+  "bindingValues": {
+    "toneVersion": "socialpilot-demo-reply-tone-v1",
+    "toneByLanguage": {
+      "vi": "Lịch sự, ngắn gọn. Trả lời bằng tiếng Việt. Chỉ dùng thông tin đã xác nhận trong ngữ cảnh; thiếu thông tin hoặc cần xác minh riêng thì chuyển người quản lý.",
+      "en": "Be polite and concise. Reply in English. Use only confirmed information in the context; refer missing information or requests needing individual verification to the channel manager."
+    },
+    "languageRule": {
+      "allowed": [
+        "vi",
+        "en"
+      ],
+      "selectFrom": "CURRENT_VERIFIED_COMMENT_LANGUAGE",
+      "unknownOrAmbiguous": "HUMAN_REVIEW_NO_GUESSED_LANGUAGE"
+    }
+  },
+  "stillMissing": [
+    "authoritative sourceVersion/contentVersion and source provenance/current grant",
+    "verified current comment language (not a guessed language)",
+    "current parent/ownership/continuity and installation/package binding",
+    "reply store/key-marker/schema release"
+  ],
+  "doesNotDo": "Does not issue source/content/grant stamps and does not register a default authority",
+  "readyToBindAfterReceipts": true,
+  "ownerPolicyVersion": "socialpilot-demo-reply-tone-v1",
+  "ownerPolicySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3",
+  "sourceBaseSha": "b02bcac508536bd7c6fe75bcd4dce82dbd0d3059"
+}
