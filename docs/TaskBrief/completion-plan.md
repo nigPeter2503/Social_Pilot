@@ -13,7 +13,7 @@
 | Minh · TV1 | Chốt máy chạy backend, hostname, callback, quyền thử và khoản chi được phép. Xác nhận hạn và quyết định đổi LinkedIn sang Instagram với giảng viên. | Trước hết ngày 3 giao endpoint HTTPS chạy được, bằng chứng callback OAuth, Page và IG liên kết, revision và quyền theo từng thao tác. Thiện dựng và kiểm APK theo endpoint. Nghị xác minh bài, comment và dữ liệu đủ điều kiện thử. |
 | Đạt · TV2 | Review #127 trước, xác nhận thứ tự Room với các owner. Cùng Minh chốt ngân sách thử SP-013. | Giao danh sách model, giá và khả năng đã kiểm trước ngày 5. Chưa xác minh thì tiếp tục chặn gọi thật. |
 | Thiện · TV3 | Chuẩn bị máy thử, kiểm hướng nâng cấp, đồng bộ #114 trên nền #146. Xác nhận định nghĩa số liệu của SP-066. | Ngày 3 giao Minh profile caption, ảnh và yêu cầu alt text. Giao Nghị mẫu hiển thị số, lỗi và thiếu dữ liệu VI/EN trước ngày 7. |
-| Nghị · TV4 | Tiếp tục review #127 theo production 0.1 và migration 7→8. Kiểm đường tạo truy vấn comment và lịch thu số liệu trên bản cài sạch. Bắt đầu các việc độc lập với quyền Meta theo bảng dưới. | Sau khi Minh xác nhận quyền đọc, thu T1 trên Facebook Page demo trước nếu đủ quyền. Ghi thời điểm, định nghĩa, chủ bài và quyền. Tiếp tục thu hai kỳ đầy đủ và nghiệm thu Instagram theo phạm vi đã chốt. |
+| Nghị · TV4 | Tiếp tục review #127 theo production 0.1 và migration 7→8. Dùng kết quả quyền comment đã bàn giao để chuẩn bị kiểm Inbox trên hai kênh. Kiểm đường tạo truy vấn comment và lịch thu số liệu trên bản cài sạch. | Xác minh quyền đọc số liệu riêng trước khi thu T1 trên Facebook Page demo. Ghi thời điểm, định nghĩa, chủ bài và quyền. Tiếp tục thu hai kỳ đầy đủ và nghiệm thu Instagram theo phạm vi đã chốt. |
 
 ## Lịch điều phối đề xuất
 
@@ -50,13 +50,24 @@ Minh trực tiếp thử SP-022/053 với grant thật, đối chiếu quyền m
 5. **Nguồn thử cho mục tiêu và báo cáo tuần.** Bắt đầu bằng Facebook Page demo nếu đủ quyền đọc. Dùng `Asia/Ho_Chi_Minh` và hai tuần hoàn chỉnh liên tiếp có cùng kênh, tập bài và định nghĩa chỉ số. Hai kỳ trong hồ sơ hiện thiếu dữ liệu hoặc độ phủ nên Nghị tiếp tục đo và ghi rõ phần thiếu. Dùng số liệu tổng hợp đã xác minh cho báo cáo nội bộ. Chỉ chuyển dữ liệu tối thiểu cần cho báo cáo sang model sau khi xác nhận quyền sử dụng cho AI. Instagram tiếp tục theo phạm vi nghiệm thu. [Bàn giao #150](https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7809880825) · [Bàn giao #152](https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7809843345)
 6. **Bản ứng viên dùng hostname HTTPS cố định theo D3.** Minh bàn giao backend và callback. Thiện dựng APK trỏ đúng endpoint, ghi SHA nguồn, checksum và chữ ký, kiểm cài sạch và nâng cấp. Minh điều phối SP-052, mỗi owner xác nhận ca của mình trên cùng bản ứng viên. Nghị đưa các kết quả này vào SP-056. [D3 của SP-053](https://github.com/nigPeter2503/Social_Pilot/issues/55#issuecomment-7685427907) · [Bàn giao #153](https://github.com/nigPeter2503/Social_Pilot/pull/153#issuecomment-7809892679)
 
+#### Kết quả xác minh quyền comment trên bản QA ngày 18/12/2026
+
+| Kênh và kết nối QA | Đọc bình luận (`READ_COMMENTS`) | Gửi phản hồi (`REPLY_COMMENT`) |
+|---|---|---|
+| Facebook · Demo Page MD 24-31 · revision 1 | **Khả dụng · 08:48 (UTC+7).** Đọc 4 bình luận thật. Làm mới trả cùng 4 ID, không trùng. | **Khả dụng · 08:52 (UTC+7).** Gửi một phản hồi kiểm thử, đọc lại đúng bình luận cha, nội dung và Page gửi. |
+| Instagram Professional · revision 2 | **Khả dụng · 08:59 (UTC+7).** Đọc 4 bình luận cấp gốc trên một bài thật. | **Khả dụng · 09:00 (UTC+7).** Gửi một phản hồi kiểm thử và đọc lại đúng ID và nội dung dưới bình luận cha. |
+
+Minh đã bàn giao cho Nghị ID bài, phạm vi kết nối và kết quả đọc/gửi. Lượt gửi chạy qua APK kiểm thử riêng với grant của bản QA. [SP-042 · Bằng chứng đọc](https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873) · [SP-043 · Bằng chứng gửi và đọc lại](https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448)
+
+**Inbox còn chờ kiểm thử trên bản tích hợp.** Nghị kiểm hai kênh cùng hiển thị, lọc theo kênh/bài/trạng thái, làm mới và đồng bộ nền, giữ cache offline và đọc lại sau restart. Khi luồng soạn, sửa, duyệt và gửi từ Inbox đã nối, kiểm gửi đúng bình luận cha, mất quyền, timeout và chống gửi trùng. Giữ tự trả lời mặc định tắt theo điều kiện đã chốt.
+
 #### Việc Nghị có thể làm ngay và đầu vào còn chờ Minh
 
 | Phạm vi | Nghị có thể làm ngay | Đầu vào Minh còn phải xác minh hoặc bàn giao |
 |---|---|---|
 | #127 · Analytics | Tiếp tục review 0.1 với Đạt và Thiện. Đối chiếu migration 7→8, truy vấn và hiển thị khi thiếu số liệu. Chuẩn bị collector và ca kiểm 0.2 bằng dữ liệu mẫu có nhãn. | Trước lượt thu thật, giao tài khoản, kênh, revision, quyền hiện hành và phạm vi được lưu nguồn. Nghị xác minh bài thuộc kênh và giao snapshot có định nghĩa, thời điểm, độ phủ. |
-| #149 và #151 · Reply | Nối ngữ cảnh và soạn nháp, cùng Đạt tích hợp khóa gửi chung và quota. Dùng fixture kiểm parent chưa rõ, mất quyền, reconnect, `UNKNOWN` và các ca cấm của worker. Thiện hỗ trợ giao diện soạn và duyệt. | Trước khi gửi thật, Minh xác minh `REPLY_COMMENT` trên đúng Page/IG và revision, rồi giao bằng chứng quyền hiện hành đã che bí mật. Nghị xác minh comment cấp gốc thuộc đúng bài/kênh. Quyền gửi tay có thể được kiểm riêng trong lúc chờ FAQ và điều kiện tự trả lời. |
-| #150 và #152 · Mục tiêu, báo cáo | Chuẩn bị mapper, repository, giao diện và lịch thu theo hai tuần đã chốt. Thử trạng thái thiếu dữ liệu và đối soát nguồn bằng fixture có nhãn. Đạt chốt lưu trữ, truy vết và xóa theo kênh. Thiện nối form mục tiêu và xác nhận mẫu câu VI/EN. | Minh xác minh quyền đọc trên Facebook Page demo, phạm vi dùng nguồn thật và quyền chuyển dữ liệu tối thiểu sang model. Nghị bắt đầu thu khi có quyền đọc, kiểm đủ độ phủ và chỉ so hai kỳ tương thích. Khi chưa có quyền dùng cho AI, tiếp tục dùng dữ liệu mẫu có nhãn để kiểm phần AI. |
+| #149 và #151 · Reply | Nối ngữ cảnh và soạn nháp, cùng Đạt tích hợp khóa gửi chung và quota. Dùng fixture kiểm parent chưa rõ, mất quyền, reconnect, `UNKNOWN` và các ca cấm của worker. Thiện hỗ trợ giao diện soạn và duyệt. | Minh đã bàn giao bằng chứng quyền của Facebook r1 và Instagram r2. Trước khi thử từ Inbox, Nghị kiểm lại quyền hiện hành và bình luận cấp gốc thuộc đúng bài/kênh. Nếu đổi kết nối hoặc Meta từ chối quyền thì xác minh lại với Minh. |
+| #150 và #152 · Mục tiêu, báo cáo | Chuẩn bị mapper, repository, giao diện và lịch thu theo hai tuần đã chốt. Thử trạng thái thiếu dữ liệu và đối soát nguồn bằng fixture có nhãn. Đạt chốt lưu trữ, truy vết và xóa theo kênh. Thiện nối form mục tiêu và xác nhận mẫu câu VI/EN. | Minh xác minh quyền đọc **số liệu** trên Facebook Page demo, phạm vi dùng nguồn thật và quyền chuyển dữ liệu tối thiểu sang model. Bằng chứng quyền comment chỉ áp dụng cho comment. Nghị kiểm đủ độ phủ và chỉ so hai kỳ tương thích. Khi chưa có quyền dùng cho AI, tiếp tục dùng dữ liệu mẫu có nhãn. |
 | #153 · Ma trận | Cập nhật ma trận, nguồn bằng chứng và kịch bản video. Giữ kết luận theo trạng thái thực tế từng ca. | Minh giao hostname, endpoint HTTPS, SHA backend, thông tin JAR và kết quả callback Meta. Thiện bàn giao APK đúng endpoint, hash, chữ ký và kết quả cài đặt. Minh và Thiện đối chiếu OAuth trên APK, sau đó Nghị nhận kết quả SP-052 trên cùng bản ứng viên. |
 
 Biên bản bàn giao quyền Meta ghi nền tảng, tài khoản/kênh, revision, thao tác, thời điểm, nguồn bằng chứng đã che bí mật và trạng thái **đã xác minh**, **thiếu quyền** hoặc **chưa kiểm**. Việc duyệt quy tắc trong kế hoạch không thay kết quả xác minh quyền hoặc kết quả callback.
@@ -97,7 +108,7 @@ Nghị kiểm vị trí gọi manualRefresh và scheduleDailyFollower từ app c
 
 | Hạn mục tiêu | Người giao → người nhận | Phần phải có trước khi làm tiếp |
 |---|---|---|
-| Ngày 3 | Minh → Nghị | Bàn giao quyền Meta theo từng thao tác, tài khoản/kênh và revision, kèm phạm vi dùng nguồn. Nghị bắt đầu thu sau khi xác minh quyền đọc. Lượt gửi thật chờ quyền gửi và xác minh đích. |
+| Đã giao 18/12/2026 | Minh → Nghị | Quyền đọc/gửi comment trên Facebook r1 và Instagram r2 cùng bằng chứng tại SP-042/SP-043. Bước tiếp theo là kiểm Inbox trên bản tích hợp. Quyền đọc số liệu và phạm vi dùng nguồn cho AI theo dõi riêng. |
 | Khi có bản ứng viên | Minh và Thiện → Nghị | Backend HTTPS và callback đã kiểm, APK đúng endpoint, cùng SHA/hash và kết quả liên thông SP-052 để cập nhật SP-056. |
 | Ngày 5 | Đạt → Thiện, Nghị | Model dùng được cho từng tác vụ, lỗi chuẩn hóa và ngân sách. Trong lúc chờ dùng dữ liệu mẫu có nhãn. |
 | Ngày 6 | Minh → Đạt | Ghép phần lưu job 8→9 trước khi hoàn thiện worker. Đạt nhận lượt schema tiếp theo cho agent. Nếu chưa ghép, dời các mốc schema phụ thuộc. |
