@@ -1,0 +1,10 @@
+{
+  "package": "com.socialpilot.app.qa.sp043",
+  "apk": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/sp043/lifecycle/app-debug.apk",
+  "testApk": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/sp043/lifecycle/app-debug-androidTest.apk",
+  "apkSha256": "7f35f4fbc5414abc4826e807ac901573bcb33e8b044e6705863d35109eedab05",
+  "testApkSha256": "a78bf135089247eb0632c6042f5edcfdd4c5ccadc07d37a9be84deea02001d2b",
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "kind": "EXPLICIT_LIFECYCLE_QA_NOT_RC",
+  "mode": "composer"
+}
