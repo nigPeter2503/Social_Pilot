@@ -29,16 +29,33 @@ public class GoalStoreDeviceTest extends CandidateDatabaseTest {
     @Test public void persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection(){
         var revision=revision("observed","a",1,1);store().saveRevision(revision,0,"a",1);var g=revision.goal;
         long[] observed={110};
-        var reader=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),goal->{
+        com.socialpilot.app.data.repository.goal.PersistedGoalReader.Producer producer=goal->{
             var scope=new GoalReadEnvelope.Scope(goal.scope,new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(com.socialpilot.app.domain.contract.social.Platform.FACEBOOK,"a",1),com.socialpilot.app.domain.contract.social.AccountType.PAGE,"owner");
             var metadata=new GoalReadEnvelope.Metadata(goal.goalId,goal.revision,goal.definition,goal.definitionVersion,goal.unit,scope);
             var baseline=new GoalSample("leaf",goal.scope,1,goal.definition,goal.definitionVersion,goal.unit,goal.kind,new BigDecimal("100"),goal.start,goal.start,goal.start,true,false,false,List.of());
             var actual=new GoalSample("actual",goal.scope,1,goal.definition,goal.definitionVersion,goal.unit,goal.kind,BigDecimal.valueOf(observed[0]),goal.start+1000,goal.start+1000,goal.start+1000,true,false,false,List.of());
             return new com.socialpilot.app.data.repository.goal.PersistedGoalReader.Sources(metadata,Map.of("leaf",baseline),List.of(actual),Map.of("leaf",new GoalReadEnvelope.Source(baseline,scope,"qa","s1","collection","qa-source",goal.start),"actual",new GoalReadEnvelope.Source(actual,scope,"qa","s2","collection","qa-source",goal.start+1000)));
-        });
+        };
+        var reader=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),producer);
         reader.select("observed");var request=reader.prepare();var result=reader.calculate(request,"a",1,g.start+2000);assertEquals("50",result.value().progressExact.rawProgressDecimal());assertTrue(reader.deliver(request,result));
         observed[0]=125;var refreshed=reader.prepare();var updated=reader.calculate(refreshed,"a",1,g.start+2000);assertTrue(reader.deliver(refreshed,updated));assertEquals("125",reader.value().value().progressExact.rawProgressDecimal());
+        assertFalse("previous refresh cannot overwrite a newer one",reader.deliver(request,result));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM goal_cache"));
+        reopen();var restored=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),producer);
+        restored.select("observed");var cachedRequest=restored.prepare();assertTrue(restored.restore(cachedRequest));assertEquals("125",restored.value().value().progressExact.rawProgressDecimal());
+        var permitted=new java.util.concurrent.atomic.AtomicBoolean(true);var guarded=new SqlGoalStore(db,(scope,rev)->permitted.get(),(leaf,goal)->new SqlGoalStore.Reference(leaf,"s1","raw","period"));
+        var late=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(guarded,producer);late.select("observed");var lateRequest=late.prepare();var lateResult=late.calculate(lateRequest,"a",1,g.start+2000);permitted.set(false);assertFalse(late.deliver(lateRequest,lateResult));assertFalse(late.restore(lateRequest));
+        var older=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),producer);var newer=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),producer);older.select("observed");newer.select("observed");var oldRequest=older.prepare();var newRequest=newer.prepare();assertTrue(newer.deliver(newRequest,newer.calculate(newRequest,"a",1,g.start+4000)));assertFalse(older.deliver(oldRequest,older.calculate(oldRequest,"a",1,g.start+3000)));
         reader.cancel();assertFalse(reader.deliver(request,result));assertNull(reader.value().value());
+    }
+    @Test public void independentWritersHaveOneWinnerAndZeroRowHeadCasRollsBack()throws Exception{
+        var other=additionalConnection();var proposed=revision("race","a",1,1);var start=new java.util.concurrent.CountDownLatch(1);var pool=java.util.concurrent.Executors.newFixedThreadPool(2);
+        try{var one=pool.submit(()->{start.await();return store().saveRevision(proposed,0,"a",1);});var two=pool.submit(()->{start.await();return new SqlGoalStore(other,(scope,rev)->true,(leaf,g)->new SqlGoalStore.Reference(leaf,"s1","raw","period")).saveRevision(proposed,0,"a",1);});start.countDown();var a=one.get(10,java.util.concurrent.TimeUnit.SECONDS);var b=two.get(10,java.util.concurrent.TimeUnit.SECONDS);assertEquals(1,(a==GoalRevisionEditor.WriteOutcome.SAVED?1:0)+(b==GoalRevisionEditor.WriteOutcome.SAVED?1:0));assertEquals(1,number(db,"SELECT COUNT(*) FROM goal_revisions"));}finally{pool.shutdownNow();}
+        db.execSQL("DELETE FROM goal_heads WHERE goalId='race'");assertEquals(GoalRevisionEditor.WriteOutcome.CONFLICT,store().saveRevision(revision("race","a",1,2),1,"a",1));assertEquals(1,number(db,"SELECT COUNT(*) FROM goal_revisions"));assertEquals(1,number(db,"SELECT COUNT(*) FROM goal_baseline_refs"));
+    }
+    @Test public void cleanupPreservesOtherAccountAndReconnectedRevision(){
+        store().saveRevision(revision("a1","a",1,1),0,"a",1);store().saveRevision(revision("a2","a",2,1),0,"a",2);store().saveRevision(revision("b1","b",1,1),0,"b",1);
+        store().deleteRetired("a",1);assertNull(store().current("a1"));assertNotNull(store().current("a2"));assertNotNull(store().current("b1"));
     }
     @Test public void lostAuthorityWritesNothingAndHidesCurrentGoal(){
         var r=revision("retired","a",1,1);var denied=new SqlGoalStore(db,(s,c)->false,(leaf,g)->null);

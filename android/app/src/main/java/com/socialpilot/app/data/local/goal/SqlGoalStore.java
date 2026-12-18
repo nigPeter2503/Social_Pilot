@@ -59,14 +59,32 @@ public final class SqlGoalStore implements GoalRevisionEditor.WritePort {
         required(queryKey);required(sourceSetHash);required(envelopeJson);
         transaction(db,()-> {
             if(!guard.current(goal.scope,goal.connectionRevision)||number(db,"SELECT COUNT(*) FROM goal_heads WHERE goalId=? AND revision=? AND scope=? AND connectionRevision=?",goal.goalId,goal.revision,goal.scope,goal.connectionRevision)!=1)throw new Conflict();
+            db.execSQL("DELETE FROM goal_cache WHERE goalId=? AND revision=? AND queryKey=? AND sourceSetHash=?",new Object[]{goal.goalId,goal.revision,queryKey,sourceSetHash});
             db.execSQL("INSERT INTO goal_cache VALUES(?,?,?,?,?)",new Object[]{goal.goalId,goal.revision,queryKey,sourceSetHash,envelopeJson});
             for(var role:roles.entrySet()){
                 if(!role.getKey().equals("BASELINE")&&!role.getKey().equals("ACTUAL"))throw new IllegalArgumentException("role");int ordinal=0;
                 for(String leaf:role.getValue()){Reference ref=references.resolve(leaf,goal);if(ref==null||!leaf.equals(ref.leafId()))throw new IllegalArgumentException("Reference unavailable");
                     db.execSQL("INSERT INTO goal_cache_refs VALUES(?,?,?,?,?,?,?,?,?,?)",new Object[]{goal.goalId,goal.revision,queryKey,sourceSetHash,role.getKey(),ordinal++,leaf,ref.snapshotId(),ref.definitionId(),ref.periodKey()});}
-            }return null;
+            }if(!guard.current(goal.scope,goal.connectionRevision))throw new Conflict();return null;
         });
     }
+    /** Same source-set cache cannot move its calculated-at watermark backwards across readers. */
+    public boolean cacheProgress(GoalDefinition goal,String queryKey,String sourceSetHash,GoalReadEnvelope.Result result,Map<String,List<String>> roles){return transaction(db,()->{
+        if(result==null||result.value()==null)return false;
+        String payload=json.toJson(result),previous=cached(goal,queryKey,sourceSetHash);
+        if(previous!=null){
+            GoalReadEnvelope.Result old=json.fromJson(previous,GoalReadEnvelope.Result.class);
+            if(old==null||old.value()==null)return false;
+            long before=old.value().progressExact.calculatedAt(),after=result.value().progressExact.calculatedAt();
+            if(before>after||before==after&&!previous.equals(payload))return false;
+            if(before==after)return true;
+        }
+        cache(goal,queryKey,sourceSetHash,payload,roles);return true;
+    });}
+    public String cached(GoalDefinition goal,String queryKey,String sourceSetHash){return transaction(db,()->{
+        if(!guard.current(goal.scope,goal.connectionRevision)||number(db,"SELECT COUNT(*) FROM goal_heads WHERE goalId=? AND revision=? AND scope=? AND connectionRevision=?",goal.goalId,goal.revision,goal.scope,goal.connectionRevision)!=1)return null;
+        return text(db,"SELECT payload FROM goal_cache WHERE goalId=? AND revision=? AND queryKey=? AND sourceSetHash=?",goal.goalId,goal.revision,queryKey,sourceSetHash);
+    });}
     /** Caller invokes within its scope-invalidation transaction before deleting referenced raw rows. */
     public void deleteRetired(String scope,long throughRevision) {
         transaction(db,()-> {db.execSQL("DELETE FROM goal_heads WHERE goalId IN (SELECT goalId FROM goal_revisions WHERE scope=? AND connectionRevision<=?)",new Object[]{scope,throughRevision});
