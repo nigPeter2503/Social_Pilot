@@ -1,3 +1,7 @@
+<!-- owner-policy-received-20261218 -->
+> **Đã nhận quyết định chủ kênh:** [Approval](./sp050-owner-data-consent-2026-12-18/approval.json) · [Policy/version/hash](./sp050-owner-data-consent-2026-12-18/policy.json) · [Binding ready](./sp050-owner-data-consent-2026-12-18/binding-ready.json). Owner report/AI consent and deletion policy received; actual source/coverage/provider grant/release remain pending. Không hỏi lại phần owner đã duyệt.
+<!-- /owner-policy-received-20261218 -->
+
 <!-- current-unblock-20261218 -->
 > Packet hiện tại: [SP050 — phiếu đầu vào](./sp050-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
 <!-- /current-unblock-20261218 -->

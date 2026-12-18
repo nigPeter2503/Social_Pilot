@@ -37,7 +37,8 @@
   "completedByNghi": [
     "Nghị giữ màn report; flow/history/citations và ordinary-app SIGKILL API23/36 đã có proof.",
     "P1/P2 bounds và từng artifact present/missing đã điền; không cần owner lập lại manifest.",
-    "E090 ở153 chứng minh clean-install/smoke binaryCI; chưa phải report generation thật."
+    "E090 ở153 chứng minh clean-install/smoke binaryCI; chưa phải report generation thật.",
+    "Owner approved demoFB/IG report+AI reuse, delete at disconnect; immutable policy/version/hash and candidate delete mapping prepared."
   ],
   "preparedDetails": {
     "periods": [
@@ -162,14 +163,20 @@
           "event/provider bounds",
           "coverage and provenance",
           "reuse/delete receipt"
-        ]
+        ],
+        "ownerPolicyReceived": {
+          "reportReuse": true,
+          "aiReuse": true,
+          "deleteOnDisconnect": true,
+          "policyFile": "docs/handoffs/sp050-owner-data-consent-2026-12-18/policy.json"
+        }
       },
       "requestedFields": [
         "artifact URL + file SHA256, hoặc xác nhận MISSING/BLOCKED và người có thể cung cấp",
         "typed scope platform/accountType/nativeAccount/channel/revision, source grant/ownership attestation",
         "definitionId/version/unit/kind; leaf/snapshot/collection/sourceAttempt IDs",
         "eventAt/collectedAt/provider bounds/cohort/coverage/freshness; mô tả phần tuần thực sự bao phủ",
-        "report reuse allowed fields; AI reuse allowed fields; retention/delete-on-disconnect rule + receipt"
+        "Provider/API/source grant restrictions and technical attestation; owner report/AI reuse and deletion policy already approved here, do not ask again"
       ],
       "answer": {
         "state": "PENDING",
@@ -209,14 +216,20 @@
           "definitionVersion",
           "coverage/freshness attestation",
           "reuse/delete receipt"
-        ]
+        ],
+        "ownerPolicyReceived": {
+          "reportReuse": true,
+          "aiReuse": true,
+          "deleteOnDisconnect": true,
+          "policyFile": "docs/handoffs/sp050-owner-data-consent-2026-12-18/policy.json"
+        }
       },
       "requestedFields": [
         "artifact URL + file SHA256, hoặc xác nhận MISSING/BLOCKED và người có thể cung cấp",
         "typed scope platform/accountType/nativeAccount/channel/revision, source grant/ownership attestation",
         "definitionId/version/unit/kind; leaf/snapshot/collection/sourceAttempt IDs",
         "eventAt/collectedAt/provider bounds/cohort/coverage/freshness; mô tả phần tuần thực sự bao phủ",
-        "report reuse allowed fields; AI reuse allowed fields; retention/delete-on-disconnect rule + receipt"
+        "Provider/API/source grant restrictions and technical attestation; owner report/AI reuse and deletion policy already approved here, do not ask again"
       ],
       "answer": {
         "state": "PENDING",
@@ -300,6 +313,35 @@
       "unlocks": [
         "Nghị áp dụng đúng diff wording và kiểm lại hiển thị VI/EN"
       ]
+    },
+    {
+      "id": "R050-OWNER-CONSENT",
+      "owner": "bob35306",
+      "known": {
+        "approvalId": "OWNER-DEMO-REPORT-AI-20261218-01",
+        "policyVersion": "demo-fb-ig-report-ai-consent-v1",
+        "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389"
+      },
+      "requestedFields": [
+        "CLOSED_OWNER_DECISION_RECEIVED_DO_NOT_REQUEST_AGAIN"
+      ],
+      "answer": {
+        "state": "PROVIDED",
+        "value": {
+          "approvalId": "OWNER-DEMO-REPORT-AI-20261218-01",
+          "policyVersion": "demo-fb-ig-report-ai-consent-v1",
+          "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389"
+        },
+        "artifactPath": "docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
+        "artifactSha256": "1971a52e6167d96f04e7f78429f4c1da6fcb6c6a52435a6c64fb141fc7b23329",
+        "attestedBy": "bob35306",
+        "attestedAt": "2026-12-18T12:16:14.733Z",
+        "timestampMeaning": "recorded on receipt"
+      },
+      "unlocks": [
+        "Owner report/AI consent and deletion policy received; actual source/coverage/provider grant/release remain pending",
+        "Authoritative source/runtime and budget/evaluation/release gates remain separate"
+      ]
     }
   ],
   "sharedInputIds": [
@@ -313,9 +355,16 @@
     "max markerTTL30days already settled",
     "samples/oracles/datasets labeled synthetic are not requested again"
   ],
-  "state": "FORMS_READY_SOURCE_INPUTS_PENDING",
+  "state": "PARTIAL_INPUTS_RECEIVED_OWNER_POLICY_READY_RUNTIME_BLOCKED",
   "acceptance": false,
   "rc": null,
   "locked": false,
-  "liveCalls": 0
+  "liveCalls": 0,
+  "receivedOwnerPolicy": {
+    "id": "R050-OWNER-CONSENT",
+    "approvalFile": "docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
+    "policyFile": "docs/handoffs/sp050-owner-data-consent-2026-12-18/policy.json",
+    "policyVersion": "demo-fb-ig-report-ai-consent-v1",
+    "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389"
+  }
 }

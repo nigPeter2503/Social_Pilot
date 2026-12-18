@@ -1,0 +1,22 @@
+{
+  "producerInterface": "PersistedWeeklyReportAccess.Producer",
+  "ownerDecision": "report/AI reuse and delete-on-disconnect approved",
+  "metadataStillRequired": [
+    "typed scope/current grant/ownership/provider rights",
+    "P1/P2 actual raw leaves/snapshot/collection/attempt/metric/version/unit/kind",
+    "event/provider windows, cohort/coverage/freshness",
+    "released candidate slot + onDisconnect/consumer cancellation wiring"
+  ],
+  "existingDeletion": {
+    "symbol": "SqlReportStore.deleteRetired(scope,throughRevision)",
+    "effect": "candidate report revisions are deleted transactionally; cascading child graph must be wired into real disconnect lifecycle after release",
+    "sourceFile": "android/app/src/main/java/com/socialpilot/app/data/local/report/SqlReportStore.java",
+    "sourceSha": "fee515dd02016887e8225f634b5161bb86168b00",
+    "existingProof": "docs/evidence/sp-050/lifecycle-2026-12-18/execution.json",
+    "claim": "Existing candidate proof, not newly run production disconnect/AI deletion"
+  },
+  "readyToBindAfterReceipts": true,
+  "ownerPolicyVersion": "demo-fb-ig-report-ai-consent-v1",
+  "ownerPolicySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389",
+  "sourceBaseSha": "fee515dd02016887e8225f634b5161bb86168b00"
+}

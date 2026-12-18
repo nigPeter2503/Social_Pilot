@@ -610,5 +610,12 @@
   ],
   "currentImplementationSha": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
   "currentInputPacket": "docs/handoffs/sp050-unblock-inputs-2026-12-18.json",
-  "historicalArtifactReferencesRetained": true
+  "historicalArtifactReferencesRetained": true,
+  "currentOwnerPolicy": {
+    "id": "R050-OWNER-CONSENT",
+    "approvalFile": "docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
+    "policyFile": "docs/handoffs/sp050-owner-data-consent-2026-12-18/policy.json",
+    "policyVersion": "demo-fb-ig-report-ai-consent-v1",
+    "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389"
+  }
 }

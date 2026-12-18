@@ -1,0 +1,52 @@
+{
+  "schema": "sp050-owner-data-policy/1",
+  "version": "demo-fb-ig-report-ai-consent-v1",
+  "ownerApprovalId": "OWNER-DEMO-REPORT-AI-20261218-01",
+  "scope": {
+    "platforms": [
+      "FACEBOOK",
+      "INSTAGRAM"
+    ],
+    "targetReferences": [
+      {
+        "platform": "FACEBOOK",
+        "accountId": "1427548503779474",
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      },
+      {
+        "platform": "INSTAGRAM",
+        "accountId": "17841459976957663",
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      }
+    ],
+    "dataClass": "DEMO_FB_IG_DATA_ONLY",
+    "purpose": [
+      "REPORT",
+      "AI"
+    ],
+    "currentConnectionOrGrantAttested": false
+  },
+  "ownerConsent": {
+    "reportReuse": true,
+    "aiReuse": true
+  },
+  "retention": {
+    "until": "CHANNEL_DISCONNECT",
+    "deleteOnDisconnect": true,
+    "coveredData": [
+      "covered demo source/raw data copied into report/AI consumers",
+      "covered frozen report inputs, generated reports/history, citations/payload and consumer caches"
+    ],
+    "markerRule": "No marker TTL may be treated as permission to retain covered content after disconnect. If a marker includes covered data, require a compliant deletion/anti-duplicate design before release; missing history never means NEVER_SENT or automatic retry."
+  },
+  "runtime": {
+    "registered": false,
+    "providerRightsAttested": false,
+    "completeP1P2": false,
+    "modelSelected": false,
+    "budgetApproved": false,
+    "evaluationReviewed": false
+  },
+  "liveCalls": 0,
+  "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389"
+}
