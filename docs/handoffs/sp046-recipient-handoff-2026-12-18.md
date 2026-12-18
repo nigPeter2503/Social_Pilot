@@ -1,6 +1,10 @@
+<!-- current-unblock-20261218 -->
+> Packet hiện tại: [SP046 — phiếu đầu vào](./sp046-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
+<!-- /current-unblock-20261218 -->
+
 # SP046 → Thiện / Minh / Đạt — manifest query và release
 
-Source code: `77391a30b00b806e8ba9152dbc5c3c942d4ff323`. Tài liệu bàn giao mới; không đổi code/schema/registry.
+Source code hiện tại: `1865e71913220e36aa01d2e35b732a37a2f09404`. Các link receipt/source cũ trong JSON giữ đúng phạm vi lịch sử. Tài liệu bàn giao mới; không đổi code/schema/registry.
 
 ## Thiện / SP047, SP049, SP038 — READY theo phạm vi
 
