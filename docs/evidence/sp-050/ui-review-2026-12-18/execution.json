@@ -54,7 +54,7 @@
     },
     {
       "file": "sp050-green.log",
-      "sha256": "5be85fa0bec6cb72fb8a6a84ea2f1c928b4f9d89de85005c01e845753adcd432"
+      "sha256": "fadf6827b996f47e519f556de463f6c063cc19932ff1c1c2084ae77ca77321ba"
     },
     {
       "file": "sp050-emulator-5588-green-report.json",
@@ -90,5 +90,6 @@
     }
   ],
   "deviceLimits": "API23 fresh task AVD; API36 existing QA AVD read-only overlay. Fake scoped authority, no network/model/send. Installed APK bytes verified.",
-  "productionAcceptance": false
+  "productionAcceptance": false,
+  "buildLogNormalization": "UTF-16LE BOM decoded to UTF-8 LF; trailing whitespace removed per line; original raw build log retained locally"
 }

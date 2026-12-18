@@ -24,7 +24,7 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugResources UP-TO-DATE
 
 > Task :app:compileDebugJavaWithJavac
-gradlew.bat : Note: D:\CNTT\mobile\tmp\ui-corpus-review-20261218\source\sp050\android\app\src\main\java\com\socialpilo
+gradlew.bat : Note: D:\CNTT\mobile\tmp\ui-corpus-review-20261218\source\sp050\android\app\src\main\java\com\socialpilot
 \app\ui\MainActivity.java uses or overrides a deprecated API.
 At D:\CNTT\mobile\tmp\ui-corpus-review-20261218\build.ps1:5 char:6
 + try{ & .\gradlew.bat --offline --no-daemon --max-workers=2 "-Psocialp ...
@@ -62,7 +62,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:compileDebugUnitTestJavaWithJavac
 > Task :app:processDebugUnitTestJavaRes UP-TO-DATE
 > Task :app:packageDebug
-> Task :app:testDebugUnitTes
+> Task :app:testDebugUnitTest
 > Task :app:preDebugAndroidTestBuild SKIPPED
 > Task :app:generateDebugAndroidTestResValues UP-TO-DATE
 > Task :app:generateDebugAndroidTestLintModel
@@ -71,8 +71,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:extractProguardFiles UP-TO-DATE
 > Task :app:generateDebugLintReportModel
 > Task :app:generateDebugUnitTestLintModel
-> Task :app:lintAnalyzeDebugAndroidTes
-> Task :app:lintAnalyzeDebugUnitTes
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
 > Task :app:dataBindingMergeDependencyArtifactsDebugAndroidTest UP-TO-DATE
 > Task :app:generateDebugAndroidTestResources UP-TO-DATE
 > Task :app:mergeDebugAndroidTestResources UP-TO-DATE
@@ -97,7 +97,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:lintReportDebug
 Wrote HTML report to file:///D:/CNTT/mobile/tmp/ui-corpus-review-20261218/source/sp050/android/app/build/reports/lint-results-debug.html
 
-> Task :app:dexBuilderDebugAndroidTes
+> Task :app:dexBuilderDebugAndroidTest
 > Task :app:lintDebug
 > Task :app:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
 > Task :app:processDebugAndroidTestJavaRes UP-TO-DATE
@@ -110,10 +110,10 @@ Wrote HTML report to file:///D:/CNTT/mobile/tmp/ui-corpus-review-20261218/source
 > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
 > Task :app:validateSigningDebugAndroidTest UP-TO-DATE
 > Task :app:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
-> Task :app:mergeProjectDexDebugAndroidTes
-> Task :app:packageDebugAndroidTes
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
 > Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleDebugAndroidTes
+> Task :app:assembleDebugAndroidTest
 
 [Incubating] Problems report is available at: file:///D:/CNTT/mobile/tmp/ui-corpus-review-20261218/source/sp050/android/build/reports/problems/problems-report.html
 
