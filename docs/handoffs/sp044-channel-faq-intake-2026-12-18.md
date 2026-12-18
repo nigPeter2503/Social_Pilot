@@ -1,3 +1,7 @@
+<!-- owner-faq-approval-current -->
+> **ĐÃ DUYỆT NỘI DUNG:** Nghị duyệt6FAQ cho demoSocialPilot trên FB/IG hiện có đến khi sửa/thu hồi. [Approval](./sp044-owner-faq-2026-12-18/owner-approval.json) · [Exacttext/version/hash](./sp044-owner-faq-2026-12-18/approved-content.json). Không xin lại phê duyệt6câu. AutoOFF; evaluation/currentauthority/marker/schema vẫn riêng.
+<!-- /owner-faq-approval-current -->
+
 # FAQ cho kênh — phiếu điền ngắn
 
 FAQ là danh sách câu hỏi/câu trả lời mà ứng dụng được phép tự trả lời. Bộ hiện có chỉ minh hoạ workshop, chưa có nội dung được chủ kênh xác nhận. Không cần token hay dữ liệu khách hàng để soạn FAQ.

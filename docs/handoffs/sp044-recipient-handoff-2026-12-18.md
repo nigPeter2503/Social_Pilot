@@ -1,3 +1,7 @@
+<!-- owner-faq-approval-current -->
+> **ĐÃ DUYỆT NỘI DUNG:** Nghị duyệt6FAQ cho demoSocialPilot trên FB/IG hiện có đến khi sửa/thu hồi. [Approval](./sp044-owner-faq-2026-12-18/owner-approval.json) · [Exacttext/version/hash](./sp044-owner-faq-2026-12-18/approved-content.json). Không xin lại phê duyệt6câu. AutoOFF; evaluation/currentauthority/marker/schema vẫn riêng.
+<!-- /owner-faq-approval-current -->
+
 <!-- current-unblock-20261218 -->
 > Packet hiện tại: [SP044 — phiếu đầu vào](./sp044-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
 <!-- /current-unblock-20261218 -->

@@ -1,3 +1,7 @@
+<!-- owner-faq-approval-current -->
+> **ĐÃ DUYỆT NỘI DUNG:** Nghị duyệt6FAQ cho demoSocialPilot trên FB/IG hiện có đến khi sửa/thu hồi. [Approval](./sp044-owner-faq-2026-12-18/owner-approval.json) · [Exacttext/version/hash](./sp044-owner-faq-2026-12-18/approved-content.json). Không xin lại phê duyệt6câu. AutoOFF; evaluation/currentauthority/marker/schema vẫn riêng.
+<!-- /owner-faq-approval-current -->
+
 <!-- owner-faq-current -->
 > Cập nhật: Nghị đã xác nhận có quyền duyệt Page và yêu cầu tự soạn nội dung. [Bộ6FAQVI–EN để duyệt](./sp044-owner-faq-2026-12-18/README.md) thay yêu cầu tự cung cấp toàn bộ nội dung từ đầu. Current binding/IG authority và model/evaluation/marker/schema vẫn riêng.
 <!-- /owner-faq-current -->

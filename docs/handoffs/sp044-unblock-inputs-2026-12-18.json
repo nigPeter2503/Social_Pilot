@@ -38,7 +38,8 @@
     "Shared manual/auto race và open-transaction rollback/recover API23/36 đã có.",
     "Chưa có nghiệp vụ thật để soạn FAQ thật; phiếu điền sẵn câu ứng viên nhưng giữ ILLUSTRATIVE_NOT_CHANNEL_FAQ.",
     "Theo yêu cầu user, đã tự soạn6FAQVI–EN/36paraphrases/12deny groups từ projectscope và proposed channel policies; ownerPage đã nhận duyệt; không cần tìm ownerPage quaMinh.",
-    "132pure-policychecksPASS với0modelcall/dispatch; còn chờ exactcontentapproval và production gates."
+    "132pure-policychecksPASS với0modelcall/dispatch; còn chờ exactcontentapproval và production gates.",
+    "Owner approved six FAQ for existing FB/IG demoSocialPilot until edit/revoke; immutable content registry and60row evaluation review corpus prepared; evaluationgold/model/release remain pending."
   ],
   "preparedDetails": {
     "faq": [
@@ -67,10 +68,10 @@
           "en": "e5b9f991f79750ea3598d6b18ae7b6002de6ff11ec4c689e474ab09a06fefed9"
         },
         "ownerDecision": {
-          "state": "PENDING_REVIEW",
-          "replacement": null,
-          "approvedBy": null,
-          "approvedAt": null
+          "state": "APPROVED_BY_OWNER_FOR_DEMO_SCOPE",
+          "approvedBy": "bob35306",
+          "approvalRecordedAt": "2026-12-18T12:01:46.162Z",
+          "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json"
         },
         "scope": {
           "targetSet": "EXISTING_FB_PAGE_AND_IG_PROFESSIONAL",
@@ -109,10 +110,10 @@
           "en": "719de2ad5de1c312e3eea03ff8c7a55307019434754f5fac7e7ee01b34544c7f"
         },
         "ownerDecision": {
-          "state": "PENDING_REVIEW",
-          "replacement": null,
-          "approvedBy": null,
-          "approvedAt": null
+          "state": "APPROVED_BY_OWNER_FOR_DEMO_SCOPE",
+          "approvedBy": "bob35306",
+          "approvalRecordedAt": "2026-12-18T12:01:46.162Z",
+          "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json"
         },
         "scope": {
           "targetSet": "EXISTING_FB_PAGE_AND_IG_PROFESSIONAL",
@@ -151,10 +152,10 @@
           "en": "83cb40895754b764ceca391e1958a4214b9cd0c434f6504ce72df019d5d87f1c"
         },
         "ownerDecision": {
-          "state": "PENDING_REVIEW",
-          "replacement": null,
-          "approvedBy": null,
-          "approvedAt": null
+          "state": "APPROVED_BY_OWNER_FOR_DEMO_SCOPE",
+          "approvedBy": "bob35306",
+          "approvalRecordedAt": "2026-12-18T12:01:46.162Z",
+          "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json"
         },
         "scope": {
           "targetSet": "EXISTING_FB_PAGE_AND_IG_PROFESSIONAL",
@@ -193,10 +194,10 @@
           "en": "fda1f87f54a79dcaeb60966997fdba0a54ebf66e3113cd99e9cb436e50ebb8c8"
         },
         "ownerDecision": {
-          "state": "PENDING_REVIEW",
-          "replacement": null,
-          "approvedBy": null,
-          "approvedAt": null
+          "state": "APPROVED_BY_OWNER_FOR_DEMO_SCOPE",
+          "approvedBy": "bob35306",
+          "approvalRecordedAt": "2026-12-18T12:01:46.162Z",
+          "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json"
         },
         "scope": {
           "targetSet": "EXISTING_FB_PAGE_AND_IG_PROFESSIONAL",
@@ -235,10 +236,10 @@
           "en": "dd90f8187d0dadc333e8adead33d623a11117d6ed602db56184458251dfc0c5f"
         },
         "ownerDecision": {
-          "state": "PENDING_REVIEW",
-          "replacement": null,
-          "approvedBy": null,
-          "approvedAt": null
+          "state": "APPROVED_BY_OWNER_FOR_DEMO_SCOPE",
+          "approvedBy": "bob35306",
+          "approvalRecordedAt": "2026-12-18T12:01:46.162Z",
+          "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json"
         },
         "scope": {
           "targetSet": "EXISTING_FB_PAGE_AND_IG_PROFESSIONAL",
@@ -277,10 +278,10 @@
           "en": "8a1a93acc16eadd9e6acc0eb18b2db59e0c0584175f1fdc8f2ed19e2d2ebaafb"
         },
         "ownerDecision": {
-          "state": "PENDING_REVIEW",
-          "replacement": null,
-          "approvedBy": null,
-          "approvedAt": null
+          "state": "APPROVED_BY_OWNER_FOR_DEMO_SCOPE",
+          "approvedBy": "bob35306",
+          "approvalRecordedAt": "2026-12-18T12:01:46.162Z",
+          "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json"
         },
         "scope": {
           "targetSet": "EXISTING_FB_PAGE_AND_IG_PROFESSIONAL",
@@ -455,7 +456,13 @@
       "contentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe",
       "state": "PENDING_OWNER_REVIEW"
     },
-    "ownerContact": "bob35306 reports Page ownership and can review; current IG authority remains separately checked"
+    "ownerContact": "bob35306 reports Page ownership and can review; current IG authority remains separately checked",
+    "approvedFaq": {
+      "file": "docs/handoffs/sp044-owner-faq-2026-12-18/approved-content.json",
+      "approvalFile": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+      "faqVersion": "socialpilot-demo-owner-approved-v1",
+      "payloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9"
+    }
   },
   "requests": [
     {
@@ -471,25 +478,57 @@
           "vi",
           "en"
         ],
-        "status": "OWNER_DRAFT_READY_AWAIT_EXACT_CONTENT_APPROVAL"
+        "status": "OWNER_CONTENT_APPROVED_RUNTIME_GATES_PENDING"
       },
       "requestedFields": [
-        "Nghị duyệt/sửa/bỏ từng SP-DEMO-01..06 hoặc duyệt cả candidateVersion+contentSha256 sau khi đọc; không cần tự viết lại FAQ",
-        "Chọn phạm vi Facebook Page/Instagram hiện có, chỉ nội dung demoSocialPilot hay cần sửa; xác nhận các thông điệp/chính sách đề xuất04–06",
-        "Thời điểm hiệu lực và mốc hết hiệu lực/thu hồi; current grant/parent/installation/IG authority vẫn theo R043-B0/MARKER-BINDING"
+        "CLOSED_CONTENT_APPROVAL: six FAQ approved for demo SocialPilot on existing FB/IG until owner edits/revokes; do not ask again"
       ],
       "answer": {
-        "state": "PENDING",
-        "value": null,
+        "state": "PROVIDED",
+        "value": {
+          "approvalId": "OWNER-FAQ-20261218-01",
+          "faqVersion": "socialpilot-demo-owner-approved-v1",
+          "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+          "scope": {
+            "platforms": [
+              "FACEBOOK",
+              "INSTAGRAM"
+            ],
+            "targetIdentityReferences": [
+              {
+                "platform": "FACEBOOK",
+                "displayName": "Demo Page MD 24-31",
+                "accountId": "1427548503779474",
+                "historicalRevision": 1,
+                "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+              },
+              {
+                "platform": "INSTAGRAM",
+                "displayName": null,
+                "accountId": "17841459976957663",
+                "historicalRevision": 2,
+                "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+              }
+            ],
+            "topic": "DEMO_SOCIALPILOT_ONLY",
+            "appliesTo": "Existing Facebook Page and Instagram account referenced by the reviewed candidate; only demo SocialPilot content",
+            "effectiveFrom": "OWNER_APPROVAL_IN_CURRENT_CHAT",
+            "validUntil": null,
+            "expiresWhen": "OWNER_EDITS_OR_REVOKES",
+            "currentRuntimeAuthorityVerified": false
+          }
+        },
         "artifactUrl": null,
-        "artifactSha256": null,
-        "scope": null,
-        "attestedBy": null,
-        "attestedAt": null,
-        "reason": null
+        "artifactPath": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+        "artifactSha256": "c93cb5e8b80ec25dab8c26d235490709148818c87318dc2afdf1ad881906021b",
+        "attestedBy": "bob35306",
+        "attestedAt": "2026-12-18T12:01:46.162Z",
+        "timeBasis": "approval recorded on receipt; exact chat submission timestamp not available",
+        "reason": "Explicit owner approval of all six unchanged FAQ in user message; runtime gates not approved"
       },
       "unlocks": [
-        "Nghị chuyển FAQ thật thành immutable reviewed version; giữ policyOFF khi thiếu approval"
+        "Use immutable approved content registry/version/hash in evaluation and future binding; owner content approval no longer a blocker",
+        "Runtime still requires reviewed evaluation/current scope/grants/parent/continuity/marker/schema; enabled remains false"
       ]
     },
     {
@@ -554,7 +593,7 @@
     "max markerTTL30days already settled",
     "samples/oracles/datasets labeled synthetic are not requested again"
   ],
-  "state": "FORMS_READY_SOURCE_INPUTS_PENDING",
+  "state": "PARTIAL_INPUTS_RECEIVED_CONTENT_APPROVED_RUNTIME_BLOCKED",
   "acceptance": false,
   "rc": null,
   "locked": false,

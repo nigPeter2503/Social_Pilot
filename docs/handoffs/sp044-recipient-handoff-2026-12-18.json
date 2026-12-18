@@ -12,7 +12,8 @@
   "config": {
     "enabled": false,
     "evaluationReviewed": false,
-    "faqRealApproved": false
+    "faqRealApproved": true,
+    "productionFaqRegistered": false
   },
   "manualClaimSource": {
     "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
@@ -73,14 +74,14 @@
       "failClosed": "no automatic retry/expire-to-never-sent; do not ask maxTTL again"
     },
     {
-      "owner": "channel owner + Nghi",
-      "field": "real FAQ approval and reviewed calibration evidence",
-      "failClosed": "OFF/evaluationReviewed=false"
-    },
-    {
       "owner": "Dat",
       "field": "release schema/base/export",
       "failClosed": "candidate only"
+    },
+    {
+      "owner": "Dat",
+      "field": "review calibration/gold/model/price/budget and evaluate approved FAQ content; owner FAQ approval already received",
+      "failClosed": "OFF/evaluationReviewed=false"
     }
   ],
   "currentImplementationSha": "3310439c0da304d515bbb28a33a22420060cca92",
@@ -91,5 +92,13 @@
     "candidateVersion": "socialpilot-demo-owner-review-v1",
     "contentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe",
     "state": "PENDING_OWNER_REVIEW"
+  },
+  "currentOwnerFaqApproval": {
+    "state": "OWNER_CONTENT_APPROVED",
+    "approvalId": "OWNER-FAQ-20261218-01",
+    "faqVersion": "socialpilot-demo-owner-approved-v1",
+    "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+    "approvalFile": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+    "contentFile": "docs/handoffs/sp044-owner-faq-2026-12-18/approved-content.json"
   }
 }
