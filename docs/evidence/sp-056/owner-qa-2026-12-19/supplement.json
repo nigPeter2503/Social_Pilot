@@ -35,6 +35,41 @@
       "blobSha": "05a023cd21a0180f4de5c76079f0a6e89709ae5a",
       "contentSha256": "9e62b1f27dc83fbf1b76f5621cc8d96766b748fa1ae8e3981b80e44205c6bf75",
       "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1d51a72851b9e9bc6520c58495f1b0219fcadba5/docs/evidence/sp-037/public-url-2026-12-19/SP037-saved-editor-draft.png"
+    },
+    "PR161-README.md": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/README.md",
+      "sourceSha": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "blobSha": "b5ad56c0919eedd2b75ad8f8c4284f3214b30c02",
+      "contentSha256": "77892a6f865ba99cd1e61c03b18d7ce3d30a9870a0f886e565daf2ffe41875ee",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821/docs/evidence/sp-037/public-url-2026-12-19/README.md"
+    },
+    "SP058-QA-receipt.json": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/SP058-QA-receipt.json",
+      "sourceSha": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "blobSha": "2447e4540fd0f5e41422266c9a15458cbf735a9f",
+      "contentSha256": "0e761730c484bf137eecadf9e8bd94a44237fc33f05c67e3ad9af58cdf4ddb31",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821/docs/evidence/sp-037/public-url-2026-12-19/SP058-QA-receipt.json"
+    },
+    "Sp037PublicBackendEvidenceTest.java.txt": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/Sp037PublicBackendEvidenceTest.java.txt",
+      "sourceSha": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "blobSha": "7b7bce7dd3629fc428f59bd0325755b9418d1159",
+      "contentSha256": "90ab0f4c7dc872ce08db1e6292b4684616d7cc608a901d45374bd9298aba4584",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821/docs/evidence/sp-037/public-url-2026-12-19/Sp037PublicBackendEvidenceTest.java.txt"
+    },
+    "SP058-API23-retry.txt": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/SP058-API23-retry.txt",
+      "sourceSha": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "blobSha": "339bf8664ab51b1675a5665ee1b2e75b9cc0c904",
+      "contentSha256": "05baf6ae1a6753cabe85a2a7fd684be8de4c7614e77470c7f2c119989eecc1a9",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821/docs/evidence/sp-037/public-url-2026-12-19/SP058-API23-retry.txt"
+    },
+    "SP058-API23-smoke.txt": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/SP058-API23-smoke.txt",
+      "sourceSha": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "blobSha": "665a9da725f89933a854678f0c03d9b3af6a54ac",
+      "contentSha256": "a35026f24e38b1a8d99bc4d5e2d38db8fd559feb16b356be2825397993529a5f",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821/docs/evidence/sp-037/public-url-2026-12-19/SP058-API23-smoke.txt"
     }
   },
   "evidence": [
@@ -119,9 +154,48 @@
         "Reported rehearsal baseline"
       ],
       "pending": [
-        "Independent build logs and APK/hash/signer",
+        "Independent access to the original APK/JAR binaries and complete build logs",
         "Common RC Android/backend SHAs",
         "Install, upgrade, second device, owner signoff and video"
+      ]
+    },
+    {
+      "id": "E094",
+      "executor": "PhuocThien06",
+      "executionSourceSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "sourceSha": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "acceptance": false,
+      "workItems": ["SP-052", "SP-058"],
+      "supportsEvidence": ["E091", "E092", "E093"],
+      "kind": "OWNER_QA_RECEIPT_AND_DEVICE_LOGS",
+      "environment": "Android API23 AVD, package com.socialpilot.app.sp047qa, same package and versionCode 1",
+      "artifactIds": [
+        "PR161-README.md",
+        "SP058-QA-receipt.json",
+        "Sp037PublicBackendEvidenceTest.java.txt",
+        "SP058-API23-retry.txt",
+        "SP058-API23-smoke.txt"
+      ],
+      "reportUrl": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7868895408",
+      "reviewUrl": "https://github.com/nigPeter2503/Social_Pilot/pull/161#pullrequestreview-6424835897",
+      "reported": {
+        "api23Passed": 11,
+        "versionCode": 1,
+        "installMode": "SAME_PACKAGE_SAME_VERSION_CODE_REINSTALL",
+        "api36RunnerTotal": 25,
+        "api36NoOp": 1
+      },
+      "checked": [
+        "Source SHA, APK/JAR hashes and debug signer documented in the owner receipt",
+        "Two API36 harness methods and their QA reproduction steps archived",
+        "API23 QA file marker preserved and MainActivity opened after same-version reinstall",
+        "API23 RSS, URL and dashboard scope smoke passed 11/11"
+      ],
+      "pending": [
+        "Exact Gradle override for the QA package on a clean checkout",
+        "Independent access to the original APK/JAR binaries for hash comparison",
+        "Common RC, clean install, versioned upgrade and production migration",
+        "Real HTTPS hostname/callback, target device, owner signoff and video"
       ]
     }
   ]

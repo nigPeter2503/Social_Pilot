@@ -58,5 +58,29 @@ assert.equal(smoke.kind, 'OWNER_REPORT_ONLY');
 assert.deepEqual(smoke.artifactIds, []);
 assert.match(smoke.reportUrl, /#issuecomment-\d+$/);
 assert.deepEqual([smoke.reported.jvm, smoke.reported.api36], [913, 25]);
+const api23 = entries.get('E094');
+assert.deepEqual(api23.supportsEvidence, ['E091', 'E092', 'E093']);
+assert.deepEqual(api23.workItems, smoke.workItems);
+assert.equal(api23.executionSourceSha, smoke.executionSourceSha);
+assert.deepEqual(api23.reported, {
+  api23Passed: 11, versionCode: 1, installMode: 'SAME_PACKAGE_SAME_VERSION_CODE_REINSTALL',
+  api36RunnerTotal: 25, api36NoOp: 1
+});
+assert.equal(api23.artifactIds.length, 5);
+if (verifiedBytes) {
+  const readArtifact = name => Buffer.from(verifiedBytes[name], 'base64').toString('utf8');
+  const receipt = JSON.parse(readArtifact('SP058-QA-receipt.json'));
+  assert.equal(receipt.source, api23.executionSourceSha);
+  assert.equal(receipt.android.package, 'com.socialpilot.app.sp047qa');
+  assert.equal(receipt.android.api23.versionCode, api23.reported.versionCode);
+  assert.equal(receipt.android.api23.smokeTests, api23.reported.api23Passed);
+  for (const hash of [receipt.android.sha256, receipt.android.signerSha256, receipt.backend.sha256]) {
+    assert.match(hash, /^[a-f0-9]{64}$/);
+  }
+  assert.ok(Object.values(receipt.release).every(value => value === null));
+  assert.match(readArtifact('SP058-API23-retry.txt'), /API23 QA file marker retained/);
+  assert.match(readArtifact('SP058-API23-retry.txt'), /Status: ok/);
+  assert.match(readArtifact('SP058-API23-smoke.txt'), /OK \(11 tests\)/);
+}
 console.log(JSON.stringify({ evidence: entries.size, required: rows.length, optional: 2, accepted: 0,
   artifactBytesVerified: verifiedBytes ? Object.keys(packet.artifacts).length : 0, rc: null, locked: false, videoRecorded: false }));
