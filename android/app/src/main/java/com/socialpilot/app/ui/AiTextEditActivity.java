@@ -82,6 +82,7 @@ public final class AiTextEditActivity extends AppCompatActivity {
         text.setTag("aiEditText"); column.addView(text);
         instruction = new EditText(this); instruction.setHint(R.string.ai_edit_instruction); column.addView(instruction);
         rewrite = button(column, R.string.ai_edit_rewrite, () -> generate(false));
+        rewrite.setTag("aiEditRewrite");
         hooks = button(column, R.string.ai_edit_hooks, () -> generate(true)); hooks.setTag("aiEditHooks");
         regenerate = button(column, R.string.ai_edit_image, this::regenerateImage);
         regenerate.setTag("aiEditImage");

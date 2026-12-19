@@ -41,6 +41,8 @@ public final class AiTextEditDeviceTest {
     @Test public void reservationExceptionUnlocksUiWithoutDispatchOrVersionChange() throws Exception { exercise(false, false, false, 3); }
     @Test public void singleLineHookKeepsOfferAndRequiresApprovalAgain() throws Exception { exercise(false, false, false, 4); }
     @Test public void lowerCaseSecondSentenceSurvivesHookWithOtherChannelUnchanged() throws Exception { exercise(false, false, false, 5); }
+    @Test public void selectedRewriteKeepsSurroundingTextAfterReload() throws Exception { exercise(false, false, false, 6); }
+    @Test public void periodBeforeEmojiKeepsOfferAfterApply() throws Exception { exercise(false, false, false, 7); }
 
     private void exercise(boolean stale, boolean budgetBlocked, boolean imageMode) throws Exception {
         exercise(stale, budgetBlocked, imageMode, 0);
@@ -64,8 +66,14 @@ public final class AiTextEditDeviceTest {
         app.container().database.editor().saveVersion(new ContentVersion(siblingVersion, brief, sibling,
                 null, "Other channel", null, now), null, now);
         app.container().database.editor().approve(brief, sibling, siblingVersion, now);
+        String originalText = switch (mode) {
+            case 4 -> "New coffee is here. Save 10% until Sunday.";
+            case 5 -> "New coffee is here. save 10% until Sunday.";
+            case 7 -> "Ca phe moi da ve.🔥 Giam 10% den Chu nhat.";
+            default -> "Old opening\n\nBody 😀 unchanged.";
+        };
         app.container().database.editor().saveVersion(new ContentVersion(v1, brief, channel, null,
-                mode == 5 ? "New coffee is here. save 10% until Sunday." : mode == 4 ? "New coffee is here. Save 10% until Sunday." : "Old opening\n\nBody 😀 unchanged.", null, now), null, now);
+                originalText, null, now), null, now);
         app.container().database.editor().approve(brief, channel, v1, now);
         Field gatewayField = app.container().getClass().getField("ai");
         gatewayField.setAccessible(true);
@@ -86,7 +94,7 @@ public final class AiTextEditDeviceTest {
             public void cancel() { }
             public void run() {
                 assertTrue(listener.mayDispatch()); dispatches.incrementAndGet();
-                listener.onEvent(AiEvent.text(request, 1, "[\"Hook A\",\"Hook B\",\"Hook C\"]"));
+                listener.onEvent(AiEvent.text(request, 1, mode == 6 ? "Copy" : "[\"Hook A\",\"Hook B\",\"Hook C\"]"));
                 listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.COMPLETED, null,
                         new AiUsage(5L, 5L, 10L, 0L, null), false, true));
             }
@@ -131,8 +139,17 @@ public final class AiTextEditDeviceTest {
                 AiTextEditActivity.class).putExtra(EditorPreviewActivity.BRIEF_ID, brief)
                 .putExtra(EditorPreviewActivity.CHANNEL_ID, channel))) {
             await(activity, "aiEditHooks", true);
-            activity.onActivity(screen -> screen.getWindow().getDecorView()
-                    .findViewWithTag(imageMode ? "aiEditImage" : "aiEditHooks").performClick());
+            activity.onActivity(screen -> {
+                View root = screen.getWindow().getDecorView();
+                if (mode == 6) {
+                    android.widget.EditText input = root.findViewWithTag("aiEditText");
+                    int start = originalText.indexOf("Body");
+                    input.setSelection(start, start + "Body".length());
+                    root.findViewWithTag("aiEditRewrite").performClick();
+                } else {
+                    root.findViewWithTag(imageMode ? "aiEditImage" : "aiEditHooks").performClick();
+                }
+            });
             if (mode == 1 || mode == 2) {
                 assertTrue(firstPreparing.await(5, TimeUnit.SECONDS));
                 activity.onActivity(screen -> screen.getWindow().getDecorView().findViewWithTag("aiEditCancel").performClick());
@@ -195,16 +212,19 @@ public final class AiTextEditDeviceTest {
                 assertEquals(1, app.container().database.editor().history(brief, channel).size());
                 return;
             }
-            boolean[] ready = {false};
-            for (int i = 0; i < 200 && !ready[0]; i++) {
-                activity.onActivity(screen -> ready[0] = ((LinearLayout) screen.getWindow().getDecorView()
-                        .findViewWithTag("aiEditChoices")).getChildCount() == 3);
-                if (!ready[0]) Thread.sleep(25);
+            if (mode == 6) await(activity, "aiEditApply", true);
+            else {
+                boolean[] ready = {false};
+                for (int i = 0; i < 200 && !ready[0]; i++) {
+                    activity.onActivity(screen -> ready[0] = ((LinearLayout) screen.getWindow().getDecorView()
+                            .findViewWithTag("aiEditChoices")).getChildCount() == 3);
+                    if (!ready[0]) Thread.sleep(25);
+                }
+                assertTrue("Three hooks must appear", ready[0]);
+                capture(activity, context, "sp039-hooks-fixture.png");
+                activity.onActivity(screen -> ((LinearLayout) screen.getWindow().getDecorView()
+                        .findViewWithTag("aiEditChoices")).getChildAt(1).performClick());
             }
-            assertTrue("Three hooks must appear", ready[0]);
-            capture(activity, context, "sp039-hooks-fixture.png");
-            activity.onActivity(screen -> ((LinearLayout) screen.getWindow().getDecorView()
-                    .findViewWithTag("aiEditChoices")).getChildAt(1).performClick());
             String v2 = UUID.randomUUID().toString();
             if (stale) {
                 app.container().database.editor().saveVersion(new ContentVersion(v2, brief, channel, v1,
@@ -226,7 +246,14 @@ public final class AiTextEditDeviceTest {
             assertEquals(2, app.container().database.editor().history(brief, channel).size());
             if (stale) { assertEquals(v2, target.currentVersionId); assertEquals(v2, target.approvedVersionId); }
             else {
-                assertEquals(mode == 5 ? "Hook B save 10% until Sunday." : mode == 4 ? "Hook B Save 10% until Sunday." : "Hook B\n\nBody 😀 unchanged.", app.container().database.editor().version(target.currentVersionId).text);
+                String expected = switch (mode) {
+                    case 4 -> "Hook B Save 10% until Sunday.";
+                    case 5 -> "Hook B save 10% until Sunday.";
+                    case 6 -> "Old opening\n\nCopy 😀 unchanged.";
+                    case 7 -> "Hook B🔥 Giam 10% den Chu nhat.";
+                    default -> "Hook B\n\nBody 😀 unchanged.";
+                };
+                assertEquals(expected, app.container().database.editor().version(target.currentVersionId).text);
                 assertNull(target.approvedVersionId);
                 assertEquals(siblingVersion, app.container().database.editor().link(brief, sibling).currentVersionId);
                 assertEquals(siblingVersion, app.container().database.editor().link(brief, sibling).approvedVersionId);
