@@ -14,7 +14,14 @@
     "package": "com.socialpilot.app.sp047qa",
     "build": "913 JVM, lint, app and test APK",
     "sha256": "bf534beb57a8983eea73708b15db5466a825ed423621398d3b0b2b0bb369f8fd",
-    "bytes": 12106294
+    "bytes": 12106294,
+    "api23": {
+      "versionCode": 1,
+      "smokeTests": 11,
+      "scope": "Same package and versionCode, existing QA data. No clean install or production migration inferred.",
+      "update": "adb install -r, QA app file marker retained, MainActivity launch OK",
+      "previousApkSha256": "51c0e706bb594ae76fb9220a843ee62d8dc078d15d6c1fb547bfc7a94bce37a4"
+    }
   },
   "kind": "QA evidence",
   "release": {
