@@ -1,0 +1,25 @@
+{
+  "commitments": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "statuses": {
+    "ĐẠT": 0,
+    "MỘT_PHẦN": 19,
+    "CHƯA_ĐẠT": 0,
+    "BỊ_CHẶN": 5,
+    "CHƯA_KẾT_LUẬN": 20
+  },
+  "total": 44,
+  "locked": false,
+  "validation": "PASS",
+  "at": "2026-12-15T12:24:31.614Z",
+  "sourceKind": "Working tree docs; publication head in external execution receipt",
+  "qaEvidence": "E042",
+  "documentaryEvidence": [
+    "E043",
+    "E044",
+    "E045",
+    "E046"
+  ]
+}

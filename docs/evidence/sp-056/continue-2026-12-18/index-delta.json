@@ -1,0 +1,339 @@
+{
+  "schema": "sp056-continue-runtime-delta/1",
+  "at": "2026-12-18T06:04:38.564Z",
+  "historicalBase": "5079704aa891bc518d28024b99091e7efb7d07b5",
+  "historicalEvidence": 65,
+  "preservedOwnerQaDelta": [
+    "E066",
+    "E067"
+  ],
+  "newEvidence": 5,
+  "evidence": [
+    {
+      "id": "E068",
+      "kind": "EXECUTED_CANDIDATE_SQLITE_ACTIVITY_NOT_RC",
+      "sourcePr": 149,
+      "sourceSha": "4f999a8bb4a446f7a0eca1654f69cdfa62576b97",
+      "file": "docs/evidence/sp-043/continue-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/4f999a8bb4a446f7a0eca1654f69cdfa62576b97/docs/evidence/sp-043/continue-2026-12-18/execution.json",
+      "contentSha256": "38b0b00d4c2f803d97c7fa7396e50e9a7d0c6116e0fd9479dafc4c24a6de6691",
+      "gitBlob": "0f1d844390b9dc9b2f776c471dc97b218ff12b39",
+      "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp043-execution.json",
+      "devices": [
+        {
+          "api": 36,
+          "serial": "emulator-5580",
+          "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp043.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 6,
+          "skipped": 0,
+          "result": "OK (6 tests)",
+          "file": "docs/evidence/sp-043/continue-2026-12-18/api36.txt",
+          "sha256Utf8Lf": "f96aa95e63cca2d0358341ef3651db39341b8484584bbf69c804fc29450a3f37",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp043-api36.txt"
+        },
+        {
+          "api": 23,
+          "serial": "emulator-5582",
+          "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp043.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 6,
+          "skipped": 0,
+          "result": "OK (6 tests)",
+          "file": "docs/evidence/sp-043/continue-2026-12-18/api23.txt",
+          "sha256Utf8Lf": "c32ac65212135770d9be2377d3e0d9976574245e43b3a3bd3f1865d76bcdf10f",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp043-api23.txt"
+        }
+      ],
+      "sourceManifestSha256": "81bc2ef72e1d4b3d33a6b43cf24f3566855f8d1085d0bf404422f8520bcb8d6f",
+      "remoteBytesVerified": true,
+      "jvm": {
+        "tests": 869,
+        "suites": 70,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 73
+      },
+      "apk": {
+        "applicationId": "com.socialpilot.app.qa.sp043",
+        "sha256": "27c98e2a47fae954755285995483710e40296436000d5761de75ff67d5e6f6b2",
+        "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+      },
+      "acceptance": false,
+      "productionSchemaRegistered": false,
+      "processDeathTested": false,
+      "sumAcrossBranches": false
+    },
+    {
+      "id": "E069",
+      "kind": "EXECUTED_CANDIDATE_SQLITE_ACTIVITY_NOT_RC",
+      "sourcePr": 150,
+      "sourceSha": "45b09963f895e03c363ec6eed95cacecbdd26728",
+      "file": "docs/evidence/sp-048/continue-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/45b09963f895e03c363ec6eed95cacecbdd26728/docs/evidence/sp-048/continue-2026-12-18/execution.json",
+      "contentSha256": "f7135d9d42ed91f835a100c6dd15ed78de0ea311e5ad4f57c9558995cc2eb947",
+      "gitBlob": "d5a2e6b5746a6875197c01f370562fb009661a8e",
+      "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp048-execution.json",
+      "devices": [
+        {
+          "api": 36,
+          "serial": "emulator-5580",
+          "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp048.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 6,
+          "skipped": 0,
+          "result": "OK (6 tests)",
+          "file": "docs/evidence/sp-048/continue-2026-12-18/api36.txt",
+          "sha256Utf8Lf": "f80f0b31766441b1bbe2bc90869e24c4f1b4cc184da6d5a2e5764f3a05816c01",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp048-api36.txt"
+        },
+        {
+          "api": 23,
+          "serial": "emulator-5582",
+          "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp048.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 6,
+          "skipped": 0,
+          "result": "OK (6 tests)",
+          "file": "docs/evidence/sp-048/continue-2026-12-18/api23.txt",
+          "sha256Utf8Lf": "ed51c5362e4175a890410777c64a84fd1dc145bf8e33dd8e143225999aa42064",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp048-api23.txt"
+        }
+      ],
+      "sourceManifestSha256": "56b4bfe2fa5502ed057f3ea1e877d25c8ba2987ac725ef92d9ced56e39536b57",
+      "remoteBytesVerified": true,
+      "jvm": {
+        "tests": 868,
+        "suites": 66,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 72
+      },
+      "apk": {
+        "applicationId": "com.socialpilot.app.qa.sp048",
+        "sha256": "b1fd5d79f3b5191b59f18946d39c457233f35f90d0b283f465428dc61add441d",
+        "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+      },
+      "acceptance": false,
+      "productionSchemaRegistered": false,
+      "processDeathTested": false,
+      "sumAcrossBranches": false
+    },
+    {
+      "id": "E070",
+      "kind": "EXECUTED_CANDIDATE_SQLITE_ACTIVITY_NOT_RC",
+      "sourcePr": 127,
+      "sourceSha": "14982b2c2555d38e338a0ef363866a7d1dac23c7",
+      "file": "docs/evidence/sp-046/continue-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/14982b2c2555d38e338a0ef363866a7d1dac23c7/docs/evidence/sp-046/continue-2026-12-18/execution.json",
+      "contentSha256": "87e485744bb548f03de399802f1f209ebdee9a74e724211839fe844f59100dcf",
+      "gitBlob": "4ec6f37ec5b9967b88f3f1fa4bf41b702abd6bdc",
+      "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp046-execution.json",
+      "devices": [
+        {
+          "api": 36,
+          "serial": "emulator-5580",
+          "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp046.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 7,
+          "skipped": 0,
+          "result": "OK (7 tests)",
+          "file": "docs/evidence/sp-046/continue-2026-12-18/api36.txt",
+          "sha256Utf8Lf": "ac6ddf21d504e509a914fd656d2e525ae591c6222cdd9ba73e779e7226f1caf4",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp046-api36.txt"
+        },
+        {
+          "api": 23,
+          "serial": "emulator-5582",
+          "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp046.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 7,
+          "skipped": 0,
+          "result": "OK (7 tests)",
+          "file": "docs/evidence/sp-046/continue-2026-12-18/api23.txt",
+          "sha256Utf8Lf": "df6c959372128ba5fe559299b574ca8792abed643cfa3fa7f3ee0ee7e5213519",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp046-api23.txt"
+        }
+      ],
+      "sourceManifestSha256": "376218f2a0465e8dee7065feea0caa82749c05ab907ac62dbbebde6b7ab7cfa8",
+      "remoteBytesVerified": true,
+      "jvm": {
+        "tests": 911,
+        "suites": 75,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 72
+      },
+      "apk": {
+        "applicationId": "com.socialpilot.app.qa.sp046",
+        "sha256": "7305a6093c59d0c55782754266bf58fee5c6774f8e7f3059b804e808ffdc211b",
+        "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+      },
+      "acceptance": false,
+      "productionSchemaRegistered": false,
+      "processDeathTested": false,
+      "sumAcrossBranches": false
+    },
+    {
+      "id": "E071",
+      "kind": "EXECUTED_CANDIDATE_SQLITE_ACTIVITY_NOT_RC",
+      "sourcePr": 151,
+      "sourceSha": "8b2782c10036f54dc610b41f988ed298540d37d8",
+      "file": "docs/evidence/sp-044/continue-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/8b2782c10036f54dc610b41f988ed298540d37d8/docs/evidence/sp-044/continue-2026-12-18/execution.json",
+      "contentSha256": "514d2b7fa9fe5096b20a8cb5590d6db086fab42ae7fd7540803247281f6afa57",
+      "gitBlob": "1ba4dd7c8d7239f5cb1d3875f22ef3e82ef0fc10",
+      "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp044-execution.json",
+      "devices": [
+        {
+          "api": 36,
+          "serial": "emulator-5580",
+          "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 9,
+          "skipped": 0,
+          "result": "OK (9 tests)",
+          "file": "docs/evidence/sp-044/continue-2026-12-18/api36.txt",
+          "sha256Utf8Lf": "a6362323a410df9035f084e03f1d0bdcc5feb5a291d5053ca87222ffc096c5a0",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp044-api36.txt"
+        },
+        {
+          "api": 23,
+          "serial": "emulator-5582",
+          "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 9,
+          "skipped": 0,
+          "result": "OK (9 tests)",
+          "file": "docs/evidence/sp-044/continue-2026-12-18/api23.txt",
+          "sha256Utf8Lf": "432eb0a99cf5c580c7b844abde1c5ff38a1b0ba74dfe0d135948fb1c923bf678",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp044-api23.txt"
+        }
+      ],
+      "sourceManifestSha256": "7fe1ab1d8f880ce2e686ad25edfa26a95e75d2a7b8a295688ba77a87fe8a6b72",
+      "remoteBytesVerified": true,
+      "jvm": {
+        "tests": 846,
+        "suites": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 72
+      },
+      "apk": {
+        "applicationId": "com.socialpilot.app.qa.sp044",
+        "sha256": "8c6d767f10c69ed3988d2cfd1ce7842745d64f2e01db3f8c5895551f44f5c0f5",
+        "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+      },
+      "acceptance": false,
+      "productionSchemaRegistered": false,
+      "processDeathTested": false,
+      "sumAcrossBranches": false
+    },
+    {
+      "id": "E072",
+      "kind": "EXECUTED_CANDIDATE_SQLITE_ACTIVITY_NOT_RC",
+      "sourcePr": 152,
+      "sourceSha": "35108b3dacca000e19c925f89463ca535adea2af",
+      "file": "docs/evidence/sp-050/continue-2026-12-18/execution.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/35108b3dacca000e19c925f89463ca535adea2af/docs/evidence/sp-050/continue-2026-12-18/execution.json",
+      "contentSha256": "1384cc7b08e601d795bec7d6cc124cdd0f8a2f0791bf617557eea4d73032b93c",
+      "gitBlob": "2c9b79d71389babf19fc5e2e645574dd67be0f25",
+      "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp050-execution.json",
+      "devices": [
+        {
+          "api": 36,
+          "serial": "emulator-5580",
+          "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 6,
+          "skipped": 0,
+          "result": "OK (6 tests)",
+          "file": "docs/evidence/sp-050/continue-2026-12-18/api36.txt",
+          "sha256Utf8Lf": "89cfc2c672bc5e348cebfa79c226524cb09aa8d89ffb586677f683bb421ab536",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp050-api36.txt"
+        },
+        {
+          "api": 23,
+          "serial": "emulator-5582",
+          "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner",
+          "tests": 6,
+          "skipped": 0,
+          "result": "OK (6 tests)",
+          "file": "docs/evidence/sp-050/continue-2026-12-18/api23.txt",
+          "sha256Utf8Lf": "a00240f0f3b1b42ab0398478ba5b65e7eb147bf54ca8383d1a2c6b7de7d3b935",
+          "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+          "processDeath": false,
+          "hashNormalization": "UTF8-LF_STORED_ARTIFACT",
+          "capturedFile": "docs/evidence/sp-056/continue-2026-12-18/sp050-api23.txt"
+        }
+      ],
+      "sourceManifestSha256": "cc39a410c6855cc5d2137b3f93ff8bce03e7872119f3aef1d5261caf7ba28ea6",
+      "remoteBytesVerified": true,
+      "jvm": {
+        "tests": 869,
+        "suites": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "lint": {
+        "errors": 0,
+        "warnings": 75
+      },
+      "apk": {
+        "applicationId": "com.socialpilot.app.qa.sp050",
+        "sha256": "d07bc0caf63ab7acfa4b016abcd77ba577ceac48e2bcb35adde1f293cdba1df6",
+        "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+      },
+      "acceptance": false,
+      "productionSchemaRegistered": false,
+      "processDeathTested": false,
+      "sumAcrossBranches": false
+    }
+  ],
+  "matrixRows": 46,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "notes": [
+    "Source base + workingTreeManifest is the tested source; sourceSha pins the commit containing those bytes and receipt.",
+    "Close/reopen of candidate DB and Activity recreation are not force-stop/process-death proof.",
+    "Do not sum branch/APIs because shared suites overlap.",
+    "Owner QA18/12 remains separate E066/E067; no new live/provider request."
+  ]
+}

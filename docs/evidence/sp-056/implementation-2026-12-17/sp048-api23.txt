@@ -1,0 +1,141 @@
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp048\android\app\build\outputs\apk\debug\app-debug.apk: 1 file pushed, 0 skipped. 227.4 MB/s (10628006 bytes in 0.045s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+
+Success
+
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp048\android\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk: 1 file pushed, 0 skipped. 283.0 MB/s (1482837 bytes in 0.005s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+
+Success
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.feature.GoalStoreDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=casRollbackRestartAndRawProtection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=casRollbackRestartAndRawProtection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=lostAuthorityWritesNothingAndHidesCurrentGoal
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=lostAuthorityWritesNothingAndHidesCurrentGoal
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=referenceFailureAndCacheOrdinalFailureRollbackEverything
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=referenceFailureAndCacheOrdinalFailureRollbackEverything
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.109
+
+
+
+OK (4 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

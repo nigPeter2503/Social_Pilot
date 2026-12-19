@@ -1,0 +1,59 @@
+{
+  "schema": "sp056-owner-input-receipt/1",
+  "at": "2026-12-18T12:03:49.755Z",
+  "kind": "OWNER_CONTENT_DECISION_NOT_RUNTIME_ACCEPTANCE",
+  "inputId": "R044-FAQ",
+  "state": "RECEIVED_CONTENT_APPROVAL_ONLY",
+  "sourcePr": 151,
+  "sourceSha": "2e54e6c5ebb5a60f787c0c443331156452a9f48b",
+  "sourceFile": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+  "sourceUrl": "https://github.com/nigPeter2503/Social_Pilot/blob/2e54e6c5ebb5a60f787c0c443331156452a9f48b/docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+  "sourceSha256Utf8Lf": "c93cb5e8b80ec25dab8c26d235490709148818c87318dc2afdf1ad881906021b",
+  "capturedFile": "docs/handoffs/sp056-owner-inputs-2026-12-18/faq-owner-approval.json",
+  "faqVersion": "socialpilot-demo-owner-approved-v1",
+  "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+  "owner": "bob35306",
+  "scope": {
+    "platforms": [
+      "FACEBOOK",
+      "INSTAGRAM"
+    ],
+    "targetIdentityReferences": [
+      {
+        "platform": "FACEBOOK",
+        "displayName": "Demo Page MD 24-31",
+        "accountId": "1427548503779474",
+        "historicalRevision": 1,
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      },
+      {
+        "platform": "INSTAGRAM",
+        "displayName": null,
+        "accountId": "17841459976957663",
+        "historicalRevision": 2,
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      }
+    ],
+    "topic": "DEMO_SOCIALPILOT_ONLY",
+    "appliesTo": "Existing Facebook Page and Instagram account referenced by the reviewed candidate; only demo SocialPilot content",
+    "effectiveFrom": "OWNER_APPROVAL_IN_CURRENT_CHAT",
+    "validUntil": null,
+    "expiresWhen": "OWNER_EDITS_OR_REVOKES",
+    "currentRuntimeAuthorityVerified": false
+  },
+  "unlocks": [
+    "FAQ content/version/hash available for reviewed evaluation and future exact-text binding",
+    "Do not ask owner to approve the same six answers again"
+  ],
+  "stillWaiting": [
+    "Model/gold/evaluation/calibration/price/budget/AI rights as applicable",
+    "Current installation/channel/revision/parent/continuity/IGauthority and key/clock/marker binding",
+    "Candidate release/slot and commonRC/backend/HTTPS/callback/install-upgrade/signoff/video"
+  ],
+  "canonical": 65,
+  "rows": 46,
+  "accepted": 0,
+  "rc": null,
+  "locked": false,
+  "liveCalls": 0
+}

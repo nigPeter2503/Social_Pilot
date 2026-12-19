@@ -1,0 +1,102 @@
+{
+  "schema": "sp056-main-sync/1",
+  "at": "2026-12-18T09:58:44.593Z",
+  "baseEvidenceSha": "6f68ac933b5eff2c0d327d7661285652acd935d5",
+  "historicalFiles": [
+    {
+      "file": "docs/evidence/sp-056/evidence-index.json",
+      "sha256": "ce9fdf4d4eccdd98a1a90ad2380150f1a31bbc028f65c23261c380863d519d4c"
+    },
+    {
+      "file": "docs/evidence/sp-056/matrix.json",
+      "sha256": "1dfdb6eb5275047b3f98d607d341866409c361b6167ef90797e46f53432db51f"
+    },
+    {
+      "file": "docs/evidence/sp-056/process-death-2026-12-18/index-delta.json",
+      "sha256": "323e2026c7719647a4062b1f1d1c71c99b85496c59542b42300403858db6436a"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E079",
+      "sourcePr": 152,
+      "sourceSha": "30eb6ab01849b60d8d9764ac7760e009ab2d4354",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/30eb6ab01849b60d8d9764ac7760e009ab2d4354/docs/evidence/sp-050/main-sync-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/main-sync-2026-12-18/sp050-execution.json",
+      "contentSha256": "69b2c5e8b5abee878f9c4bd15049dde3abf7a0b0091fe45ae2f0a49356b46efa",
+      "logs": [
+        {
+          "api": 36,
+          "kind": "processLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp050-api36-processLog.txt",
+          "sha256": "af7b04d1c46b9e2f1a2ad50e4eae8b47299ce1d5e4ee4304bfe482d782adf25a"
+        },
+        {
+          "api": 36,
+          "kind": "featureLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp050-api36-featureLog.txt",
+          "sha256": "8958bb79a1f4b2a403fea3106bc2151709d684ae6f444882a535aad477cc58db"
+        },
+        {
+          "api": 23,
+          "kind": "processLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp050-api23-processLog.txt",
+          "sha256": "3c6e7b6e308f76b101d6d2d93210f2d1b45d68332b8273f710aba91cf16c59e2"
+        },
+        {
+          "api": 23,
+          "kind": "featureLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp050-api23-featureLog.txt",
+          "sha256": "d9642cda4fe64ed40199d8712280417b0f0ec8260f193952b7ef2fa72b7d69df"
+        }
+      ],
+      "acceptance": false,
+      "remoteBytesVerified": true
+    },
+    {
+      "id": "E080",
+      "sourcePr": 127,
+      "sourceSha": "21d8e445604890d804859b523cb3838a7990fb54",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/21d8e445604890d804859b523cb3838a7990fb54/docs/evidence/sp-046/main-sync-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/main-sync-2026-12-18/sp046-execution.json",
+      "contentSha256": "5c217fa3587b63dbd20a30e23a4a100b40b5b7b556d364b10b41efb753ffaf5b",
+      "logs": [
+        {
+          "api": 36,
+          "kind": "processLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp046-api36-processLog.txt",
+          "sha256": "23a150741bf067aa3c9b4b786b43cb97b31fb525d46b3c6b1430ed4b23c3804e"
+        },
+        {
+          "api": 36,
+          "kind": "featureLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp046-api36-featureLog.txt",
+          "sha256": "f1389491d4a4483939f0bcbcc8494519590cea9e8c8e5ba6cd7428a16e5e21de"
+        },
+        {
+          "api": 23,
+          "kind": "processLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp046-api23-processLog.txt",
+          "sha256": "780a30827af552bcc062676be942bcf7013e5e046eaa15225cbd40c6946d26c6"
+        },
+        {
+          "api": 23,
+          "kind": "featureLog",
+          "capturedLog": "docs/evidence/sp-056/main-sync-2026-12-18/sp046-api23-featureLog.txt",
+          "sha256": "c69b7bd24937883d3b19870ee0442178462e3d1ea7389a8962ae0e4350e7045b"
+        }
+      ],
+      "acceptance": false,
+      "remoteBytesVerified": true
+    }
+  ],
+  "mainSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+  "mainVersion": 8,
+  "mainExport": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+  "canonicalEvidence": 65,
+  "matrixRows": 46,
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "video": "NOT_RECORDED"
+}

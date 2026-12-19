@@ -1,0 +1,88 @@
+{
+  "schema": "tv4-coordination-handoff/1",
+  "capturedAt": "2026-12-18T05:06:28.653Z",
+  "timezone": "Asia/Saigon",
+  "metaCalls": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "productionRegistration": false,
+  "plan": {
+    "pr": 160,
+    "sourceSha": "194ac19c82aa558d854c04ec4fdf948c9b21527f",
+    "scope": "Nghi owns composer/report source/repositories; Thien owns analytics dashboard/form/wording",
+    "order": [
+      "127→147→115 for analytics consumer/picker",
+      "projection7→8 before queue8→9",
+      "goal/report/reply/auto candidate schema release only after owner-pinned export/base",
+      "SP052 sameRC before SP056 lock/SP058 video/package"
+    ],
+    "review": "Nghi approved docs at194ac19c with two nonblocking wording followups",
+    "workload": [
+      {
+        "work": "source/scope authority binding",
+        "owner": "Nghi + Minh",
+        "status": "WAIT specific producer authority inputs",
+        "estimate": "not re-estimated; historical brief38h is planning, not actual hours"
+      },
+      {
+        "work": "release schema/migrations",
+        "owner": "Dat + module owners",
+        "status": "WAIT main release/export/slot"
+      },
+      {
+        "work": "sameRC+backend+HTTPS+video",
+        "owner": "Minh/Thien + each owner",
+        "status": "WAIT final artifacts"
+      }
+    ]
+  },
+  "operatingRecords": {
+    "scopeSearched": "Tracked docs filenames for meeting/minute/duty/rotation/lich-truc/bien-ban/demo/SP054/SP055; TaskBrief and plan read separately",
+    "actualW4DutyRoster": null,
+    "meetingMinutes": null,
+    "actualDemoReport": null,
+    "status": "NOT_FOUND_IN_INSPECTED_TRACKED_DOCS; not assertion that events did not occur",
+    "plannedDates": [
+      "24/11",
+      "27/11",
+      "30/11",
+      "02/12",
+      "demo28/11",
+      "demo03/12"
+    ],
+    "answerOwner": "Nghi provides real links if held; Minh coordinates records",
+    "rule": "Do not fabricate times/attendance/minutes or use schedule as evidence"
+  },
+  "sp066": {
+    "issue": 91,
+    "pr": 95,
+    "merged": true,
+    "mergeSha": "eda55acd8fb95a0dba9853a35e16fe8754245600",
+    "mergedAt": "2026-11-23T11:53:12Z",
+    "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/eda55acd8fb95a0dba9853a35e16fe8754245600/docs/api-verification/instagram/verification-manifest.md",
+    "scope": "API survey/prototype/sanitized response fixtures; app/Room/history/production integration remains separate",
+    "observations": [
+      {
+        "metric": "followers",
+        "T1": "2026-11-21T16:50:00+07:00",
+        "T2": "2026-11-21T17:02:00+07:00",
+        "value": 1
+      },
+      {
+        "metric": "reach lifetime",
+        "T1": "2026-11-21T16:52:00+07:00",
+        "T2": "2026-11-21T17:03:00+07:00",
+        "value": 0
+      }
+    ],
+    "provenance": "T1/T2 times owner-confirmed in merged manifest, not inferred from media timestamp/screenshots",
+    "remainingHours": "not claimed/estimated; survey packet already merged; next steps are integration tickets",
+    "checklist": [
+      "Minh receives account/operation/grant limitations and sanitized samples",
+      "Thien receives prototype/0-vs-missing and lifetime reach limits, not week/rate acceptance",
+      "Dat receives source fixtures/provenance and parser boundaries; production persistence separate",
+      "Issue91 closure remains owner/review decision; no new API or PR95 reopening"
+    ]
+  }
+}

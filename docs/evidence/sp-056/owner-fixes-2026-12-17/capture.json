@@ -1,0 +1,167 @@
+{
+  "schema": "sp056-owner-fix-capture/1",
+  "at": "2026-12-17T15:21:37.962Z",
+  "base": "b7fb84ddef24d5b1c4c61c0eb5398845e054efa5",
+  "priorRowsHash": "f2d271fcbd537840f53552aeca6001c21762062e38d1fa10dfba3907239688e4",
+  "priorEvidenceHash": "3a33b811662456ff008bc6d7b34f36954396526f5be72864ed26118a7af773de",
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "sumAcrossRuns": false,
+  "artifacts": [
+    {
+      "id": "E056",
+      "sp": "sp048",
+      "sourcePr": 150,
+      "sourceSha": "afd105dab63e67f1b63ce07d8460350c1347d1ee",
+      "file": "docs/evidence/sp-048/owner-fix-2026-12-17/execution.json",
+      "gitBlob": "ac5602672c8ed1b5e8e3c534b8c03590a385d0e3",
+      "contentSha256": "655e8de17d0f2d2ccbfe64e1e210949c0e290934e31580574080ef176765ee7e",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/afd105dab63e67f1b63ce07d8460350c1347d1ee/docs/evidence/sp-048/owner-fix-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E056.json",
+      "remoteBytesVerified": true,
+      "executionSourceBase": "be07c145857755b8ca5fd412e46705350e563728",
+      "executionManifest": "3e44e100793bb58b3323ed0369cffa9962371784eccadf5b6f7ffea119171587",
+      "jvm": {
+        "tests": 868,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 66
+      },
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "requirements": [
+        "F7.N3"
+      ],
+      "acceptance": false,
+      "rc": null,
+      "device": "NOT_RUN",
+      "room": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E057",
+      "sp": "sp050",
+      "sourcePr": 152,
+      "sourceSha": "2785ce5399f8c798c0b55291da5ee83051e436d8",
+      "file": "docs/evidence/sp-050/owner-fix-2026-12-17/execution.json",
+      "gitBlob": "a3ceb48b945cb195fe3def51a339ff4b53c8d6b0",
+      "contentSha256": "da9e1a433c8d5642ec031391e763f264a1a6282b2d336ca11548dd5ae852d754",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2785ce5399f8c798c0b55291da5ee83051e436d8/docs/evidence/sp-050/owner-fix-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E057.json",
+      "remoteBytesVerified": true,
+      "executionSourceBase": "40698d654ec491053ddc0c07577daf41c5363e2e",
+      "executionManifest": "f3968114a83100af3ada82a80bd8ce9b906b3476210bb28dfd04df23e23c035e",
+      "jvm": {
+        "tests": 862,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 66
+      },
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "requirements": [
+        "F7.N2"
+      ],
+      "acceptance": false,
+      "rc": null,
+      "device": "NOT_RUN",
+      "room": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E058",
+      "sp": "sp043",
+      "sourcePr": 149,
+      "sourceSha": "90ca6ac527b5c98e06351e74ad4d9af239bedf87",
+      "file": "docs/evidence/sp-043/owner-fix-2026-12-17/execution.json",
+      "gitBlob": "cde49be992a93bb31a9bcbda20280cf73bdc6383",
+      "contentSha256": "bb66b34033e120347501c3113a6ec603dca60967da9d2353192cfdab3a96028d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/90ca6ac527b5c98e06351e74ad4d9af239bedf87/docs/evidence/sp-043/owner-fix-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E058.json",
+      "remoteBytesVerified": true,
+      "executionSourceBase": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+      "executionManifest": "d7c487461ddf3185870ce47d9a1404038aa4e83a503ffb89d63ef82a2b082414",
+      "jvm": {
+        "tests": 857,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 67
+      },
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "requirements": [
+        "F6.B3",
+        "F6.B4"
+      ],
+      "acceptance": false,
+      "rc": null,
+      "device": "NOT_RUN",
+      "room": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E059",
+      "sp": "sp044",
+      "sourcePr": 151,
+      "sourceSha": "07b67ce811a14a8564335b6e5854a3bd33b0a904",
+      "file": "docs/evidence/sp-044/owner-fix-2026-12-17/execution.json",
+      "gitBlob": "8247f5f7ea0aa77c41ebd6a9c5222af1363afe16",
+      "contentSha256": "565368017b53f6cdc1c17695efcaf5fee2d6766c346793ca08d1d0b78855efd0",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/07b67ce811a14a8564335b6e5854a3bd33b0a904/docs/evidence/sp-044/owner-fix-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E059.json",
+      "remoteBytesVerified": true,
+      "executionSourceBase": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+      "executionManifest": "1a6a32888731a0c46995ae238dff9864e5c2eb1ecb690d274263cbbdbc952bce",
+      "jvm": {
+        "tests": 846,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 64
+      },
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "requirements": [
+        "F6.B5"
+      ],
+      "acceptance": false,
+      "rc": null,
+      "device": "NOT_RUN",
+      "room": "NOT_RUN",
+      "sumWithOtherRuns": false
+    },
+    {
+      "id": "E060",
+      "sp": "sp046",
+      "sourcePr": 127,
+      "sourceSha": "2e63d5b0d55525532eac5f72fc2a3f0e9186c18f",
+      "file": "docs/evidence/sp-046/owner-fix-2026-12-17/execution.json",
+      "gitBlob": "36ca94d4b1c2fca6def3b3afb92de987b155589e",
+      "contentSha256": "a27c2149567b401e040d7cc31b0ede9566fd419f53af0a3d98675597fd492fd8",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2e63d5b0d55525532eac5f72fc2a3f0e9186c18f/docs/evidence/sp-046/owner-fix-2026-12-17/execution.json",
+      "capturedFile": "docs/evidence/sp-056/owner-fixes-2026-12-17/sources/E060.json",
+      "remoteBytesVerified": true,
+      "executionSourceBase": "4e0b8d013dba422e1f69e23167541afd828925ff",
+      "executionManifest": "7d17a127b283233f9e33c64d8b835ec5b87c407d438f14997ce7c1f12f781d70",
+      "jvm": {
+        "tests": 911,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": 75
+      },
+      "kind": "LOCAL_OWNER_FIX_OR_PROTOCOL_NOT_RUNTIME",
+      "requirements": [
+        "F7.B1",
+        "F7.B2",
+        "F7.B3",
+        "F7.N1"
+      ],
+      "acceptance": false,
+      "rc": null,
+      "device": "NOT_RUN",
+      "room": "NOT_RUN",
+      "sumWithOtherRuns": false
+    }
+  ]
+}
