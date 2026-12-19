@@ -237,6 +237,9 @@
           <com.google.android.material.button.MaterialButton android:id="@+id/inspectSourceButton"
               style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
               android:layout_height="wrap_content" android:text="@string/source_inspect" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/openSuggestionsButton"
+              style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:text="@string/suggestions_open" />
           <TextView android:id="@+id/sourceImportStatus" android:layout_width="match_parent"
               android:layout_height="wrap_content" />
         </LinearLayout>

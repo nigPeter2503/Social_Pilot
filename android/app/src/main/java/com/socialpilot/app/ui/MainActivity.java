@@ -1,6 +1,8 @@
 package com.socialpilot.app.ui;
 
 import android.content.Context;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import com.socialpilot.app.domain.editor.SharedUrlParser;
 import com.socialpilot.app.data.repository.PublicArticleRepository;
@@ -148,6 +150,15 @@ public final class MainActivity extends AppCompatActivity {
                 .putExtra(OPEN_CONNECTION_PLATFORM, platform.name());
         context.startActivity(intent);
     }
+
+    private final ActivityResultLauncher<Intent> suggestions = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent data = result.getData();
+                if (result.getResultCode() == RESULT_OK && data != null && !savingBrief) {
+                    applySuggestion(data.getStringExtra(TopicSuggestionsActivity.TOPIC),
+                            data.getStringExtra(TopicSuggestionsActivity.SOURCE_URL));
+                }
+            });
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -370,6 +381,7 @@ public final class MainActivity extends AppCompatActivity {
         });
         binding.saveButton.setOnClickListener(view -> saveBrief(false));
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
+        binding.openSuggestionsButton.setOnClickListener(view -> suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
         binding.openDashboardButton.setOnClickListener(view ->
                 startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
         binding.openPrototype.setOnClickListener(view ->
@@ -871,6 +883,7 @@ public final class MainActivity extends AppCompatActivity {
         binding.audienceInput.setEnabled(editable);
         binding.toneInput.setEnabled(editable);
         binding.sourceInput.setEnabled(editable);
+        binding.openSuggestionsButton.setEnabled(editable);
         binding.sourceUrlSwitch.setEnabled(editable);
         binding.contentLanguageVi.setEnabled(editable);
         binding.contentLanguageEn.setEnabled(editable);
@@ -924,7 +937,7 @@ public final class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void applySharedUrl(String url) {
+    private void suspendAssignmentForIncomingBrief() {
         if (choosingBriefId != null) {
             suspendedChoosingBriefId = choosingBriefId;
             suspendedChoosingBriefRevision = choosingBriefRevision;
@@ -939,6 +952,10 @@ public final class MainActivity extends AppCompatActivity {
             clearBriefInputs();
             setBriefInputsEnabled(true);
         }
+    }
+
+    private void applySharedUrl(String url) {
+        suspendAssignmentForIncomingBrief();
         showPanel(Panel.BRIEF, true);
         setBriefLanguageExpanded(true);
         model.clearImportState();
@@ -947,6 +964,28 @@ public final class MainActivity extends AppCompatActivity {
         binding.sourceLayout.setError(null);
         reveal(binding.sourceInput);
         Toast.makeText(this, R.string.share_ready, Toast.LENGTH_SHORT).show();
+    }
+
+    private void applySuggestion(String topic, String url) {
+        if (topic == null || topic.trim().isEmpty() || !validHttpUrl(url)) return;
+        Runnable apply = () -> {
+            suspendAssignmentForIncomingBrief();
+            showPanel(Panel.BRIEF, true);
+            setBriefLanguageExpanded(true);
+            binding.topicInput.setText(topic);
+            binding.sourceUrlSwitch.setChecked(true);
+            binding.sourceInput.setText(url);
+            binding.topicLayout.setError(null);
+            binding.sourceLayout.setError(null);
+            reveal(binding.sourceInput);
+        };
+        if (binding.topicInput.length() > 0 || binding.sourceInput.length() > 0) {
+            new AlertDialog.Builder(this).setMessage(R.string.suggestions_replace)
+                    .setPositiveButton(R.string.suggestions_replace_yes, (dialog, which) -> apply.run())
+                    .setNegativeButton(android.R.string.cancel, null).show();
+        } else {
+            apply.run();
+        }
     }
 
     private void restoreSuspendedAssignment() {
