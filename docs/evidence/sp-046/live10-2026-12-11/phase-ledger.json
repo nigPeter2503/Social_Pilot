@@ -1,0 +1,102 @@
+[
+  {
+    "phase": "O1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "VR",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "VC",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "VS",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "T1R",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "T1C",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "T1S",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "T2R",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "T2C",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  },
+  {
+    "phase": "T2S",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+    "approvedMaxGet": 1,
+    "admitted": 0,
+    "network": 0,
+    "sent": 0,
+    "used": 0,
+    "status": "NOT_RUN_PREFLIGHT_TARGET_MISSING"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+  "prePublicationHead": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "pr": 127,
+  "headLookup": "GET /repos/nigPeter2503/Social_Pilot/pulls/127 -> head.sha",
+  "ci": "Read per actual publication head; ee716c1 CI is historical",
+  "humanReviewNewCode": "NOT_REQUESTED_OR_ASSUMED_APPROVED"
+}

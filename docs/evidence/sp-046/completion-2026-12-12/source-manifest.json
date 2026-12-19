@@ -1,0 +1,40 @@
+{
+  "ticket": "SP-046",
+  "parentHead": "cd1382bd63683cb37aa9a546df988d869dfc754c",
+  "sourceIdentification": "PARENT_PLUS_LF_NORMALIZED_SHA256_TEST_OVERLAY",
+  "productionMainSourceUnchanged": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "lastLiveHarness": "76b6ce796949ed0997071eb476a7f533afd55d27",
+  "newMetaGet": 0,
+  "files": [
+    {
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/repository/analytics/PublicShareProductionReplayDeviceTest.java",
+      "sha256Lf": "1d2b78839c09fb4bb96da6fa55550457e71c3eb59e0ef98ccf95b842331dd2ed"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sp046-real-evidence/public-share-t1t2.json",
+      "sha256Lf": "7a91cc94fa89d9ce441766bc562e97c09d95cd11cdb1af1bbdb05a1c9be4081e"
+    }
+  ],
+  "qaPackage": "com.socialpilot.app.sp046v8qa",
+  "qaDatabase": "sp046-public-share-production-replay.db",
+  "qaAppApkSha256": "8aa39f717fe35cb9ce1fbae6fcd809e65b2e6e023e7a00cc6d42396173594b74",
+  "qaTestApkSha256": "2cf3a423232aaa6a74b6a64c3663d4919feacdc62fdbcdb92848032396010b95",
+  "liveCloneAndOriginalMetadataUnchanged": true,
+  "fullImageHashClaim": false,
+  "assetOnlySelectedPostMetadataAndRealMetricRowsNotRawDb": true,
+  "runtimeHelpers": [
+    {
+      "path": "docs/evidence/sp-046/completion-2026-12-12/qa-deny.cjs",
+      "sha256Lf": "084485309d2ea141202f0c7990ce804a5baf8d2eb4763697829ec938f4de626f"
+    },
+    {
+      "path": "docs/evidence/sp-046/completion-2026-12-12/boot-qa.ps1",
+      "sha256Lf": "9ea3352820e81c8845abdee12ef31304140e08056095f3cd87b70fa123e2b3bb"
+    },
+    {
+      "path": "docs/evidence/sp-046/completion-2026-12-12/run-qa.ps1",
+      "sha256Lf": "a7e6a98a71356213e2e9016193fbb2fd76a5dd84ccfbd398ea89bfd6fa49a825"
+    }
+  ],
+  "mainSourceUnchangedValidatedBy": "git diff cd1382b -- android/app/src/main backend android/app/schemas"
+}

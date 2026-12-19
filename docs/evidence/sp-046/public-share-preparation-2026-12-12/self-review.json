@@ -1,0 +1,23 @@
+{
+  "ticket": "SP-046",
+  "review": "AUTHOR_SELF_REVIEW_NOT_HUMAN_APPROVAL",
+  "checks": {
+    "oneAdditionalGetNotNineNew": "PASS_CEILING23_ONLY_AFTER_APPROVAL",
+    "oldEightUntouchedSamePhasesAndUrls": "PASS_CONDITIONAL_RELEASE_NOT_RESET",
+    "oldDifferentTargetSix": "REMAIN_FROZEN",
+    "failedNewVsAndD1": "IMMUTABLE_USED_FAILED",
+    "uiEvidence": "FRESH_USER_ORIGINAL_FEED_POSITIVE_COUNT_NOT_API_SAMPLE",
+    "zeroMissingErrorBeforeJournal": "GATE_THROWS_BEFORE_VERIFIER_CAN_COMMIT_AVAILABLE",
+    "verificationNotT1": "EXISTING_ROOM_HISTORY_ASSERT_NO_SNAPSHOT_OR_ATTEMPT_ON_VERIFY",
+    "realT2Delay": "EACH_MATCHING_T1_AT_LEAST60S",
+    "scopeMediaAlignment": "NO_AUTO_PROMOTION_OR_FAKE_CLOCK",
+    "tests": "840JVM_818V7_39NODE_LINT0ERROR",
+    "live": "NOT_RUN_NOT_INSTALLED_NOT_APPROVED"
+  },
+  "remaining": [
+    "Actual UI positive feed counter and separate approval/release decision",
+    "Runtime source/APK/signature/grant/root/Room preflight and proxy/probes after approval",
+    "Actual provider result; stop on missing/null/mismatch/error, no retry",
+    "Independent alignment, supported denominator, consumer ACK and human review remain"
+  ]
+}
