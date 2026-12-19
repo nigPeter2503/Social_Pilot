@@ -1,0 +1,10 @@
+[
+  {
+    "Hash": "7C13DCFF69A1FB5B7395FD14678B92250C83CF4E5F085D4F233959F74F2C0BC0",
+    "Path": "D:\\CNTT\\mobile\\tmp\\sp045-postmerge-qa-20261211\\source\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk"
+  },
+  {
+    "Hash": "F8F47C2C22B07B0F8A23B24297F082686B699951C012567643DE4B9143EA91DE",
+    "Path": "D:\\CNTT\\mobile\\tmp\\sp045-postmerge-qa-20261211\\source\\android\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk"
+  }
+]

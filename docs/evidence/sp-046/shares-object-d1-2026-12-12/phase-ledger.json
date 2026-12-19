@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "SHARES_OBJECT_D1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cfrom%7Bid%7D%2Cparent_id%2Cattachments.limit(1)%7Btype%2Ctarget%7Bid%7D%7D%2Cshares",
+    "approvedGet": 1,
+    "usedGet": 1,
+    "admitted": 1,
+    "network": 1,
+    "sent": 1,
+    "nonce": "294112f95bb740c2832dc80b77af0220",
+    "receivedAt": 1797060381836,
+    "receivedAtUtc": "2026-12-12T07:26:21.836Z",
+    "passed": false,
+    "reason": "PROVIDER_OMITTED",
+    "collectionId": null,
+    "snapshotIds": [],
+    "attemptIds": [],
+    "automaticResume": false
+  }
+]

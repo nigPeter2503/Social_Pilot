@@ -1,0 +1,46 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-11",
+  "sourceCommit": "731c9a1756733b0419fc88085a531f4a47716b3f",
+  "mainV7": "6939a62afb22adf01c04f87620819b6afd7c9537",
+  "sp045Merge": "4d195c07922073ea55d4f6d080983389716765e3",
+  "productionDatabaseVersion": 8,
+  "production8Registered": true,
+  "status": "PASS_PRODUCTION_SCHEMA_FACTORY_DTO_REPLAY_SCOPED_QA",
+  "newMetaRequests": 0,
+  "package": "com.socialpilot.app.sp046v8qa",
+  "jvm": {
+    "tests": 785,
+    "suites": 55,
+    "failures": 0,
+    "errors": 0,
+    "provenance": "Executed on v8 inputs during build-final; final build-device uses cached JVM for unchanged input"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 74
+  },
+  "devices": {
+    "api23": {
+      "suite": 75,
+      "restartPhases": 6,
+      "status": "PASS"
+    },
+    "api36": {
+      "suite": 75,
+      "restartPhases": 6,
+      "status": "PASS"
+    }
+  },
+  "provider": "MO_PHONG and filtered API_THAT evidence offline replay; no real provider operation",
+  "migrations": "Fresh8 and each1–7→8 through production builder; v7 snapshot/attempt IDs preserved; injected7→8 DDL failure rolls back to7 and recovers",
+  "composition": "Shared AppDatabase/Snapshot store/planner guarded by identity and API_THAT namespace; durable mapper bound to collector planner",
+  "hooks": "Worker after-collection, post-metadata invalidation for configured source, and atomic projection/plan/Snapshot retirement",
+  "realEvidence": "FB andIG filtered four snapshots/attempts seeded into private schema7 QA DB, migrated8, production factory READY/cache/repository/typed DTO then reopen same projectionUUID; no collect/provider permitted",
+  "consumerLimit": "Provider must supply reviewed registry/alignment and dependencies. Default AppContainer without Provider deliberately remains DEPENDENCIES_UNAVAILABLE; no automatic dashboard binding/READY claim",
+  "fullUi": "Scoped Channel/locale/navigation tests PASS; SP047 dashboard not implemented or claimed",
+  "humanConsumerAck": "PENDING_NEW_SOURCE_AND_BINDING",
+  "ticketComplete": false,
+  "externalCommentsSent": 0,
+  "originalAppOrLiveCloneUsed": false
+}

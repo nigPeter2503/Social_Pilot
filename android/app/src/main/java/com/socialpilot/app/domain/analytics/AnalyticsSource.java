@@ -73,6 +73,13 @@ public interface AnalyticsSource {
     }
 
     /**
+     * IO-only query registration before an offline read. A durable source may materialize its
+     * first frozen query commit from existing local history here, without collecting. Repeated
+     * registration must preserve an existing commit and its errors. readCached never allocates IDs.
+     */
+    default void prepareCached(DashboardQuery query) throws SourceFailure {}
+
+    /**
      * One consistent, durable projection for the exact query. Include every retained good
      * sample, even when the latest refresh failed for another operation or entity, plus
      * the latest attempt/errors and its stored attemptId. Reading/rehydrating must not

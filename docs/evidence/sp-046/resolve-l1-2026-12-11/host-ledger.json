@@ -1,0 +1,8 @@
+[
+  {
+    "phase": "RESOLVE_L1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1",
+    "nonce": "f9819cc033f4432c95f1fef079c9e0dc",
+    "at": "2026-12-11T16:21:38.170Z"
+  }
+]

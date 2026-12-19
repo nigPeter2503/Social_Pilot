@@ -1,0 +1,12 @@
+{
+  "T1": "NOT_RUN",
+  "T2": "NOT_RUN",
+  "ownerRootImported": true,
+  "usedMetaGet": 4,
+  "retryAllowed": false,
+  "gateClosed": true,
+  "rootLocalId": "60566544-6472-4283-a303-1b5b13f885fa",
+  "status": "STOPPED_VERIFY_SHARE_PROVIDER_OMITTED",
+  "unusedCeiling": 6,
+  "providerPermissionDeniedObserved": false
+}

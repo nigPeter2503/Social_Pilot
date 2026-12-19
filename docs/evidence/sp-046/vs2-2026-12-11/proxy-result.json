@@ -1,0 +1,33 @@
+{
+  "closed": {
+    "pid": 4871,
+    "at": 1797003873028,
+    "appDatabaseVersion": 7,
+    "packageName": "com.socialpilot.app.manualqa",
+    "phase": "proxyProbe",
+    "status": "PROXY_PROBE_REJECTED",
+    "failureType": "ConnectException",
+    "proxy": "10.0.2.2:18888",
+    "probeHost": "sp045-probe.invalid",
+    "admittedOperations": 1,
+    "networkAttempts": 0,
+    "sentRequests": 0
+  },
+  "status": "PASS_CLOSED_FAIL_CLOSED_OPEN_CONNECT_403",
+  "wholeAppZeroIoClaim": false,
+  "open": {
+    "pid": 4986,
+    "at": 1797003880009,
+    "appDatabaseVersion": 7,
+    "packageName": "com.socialpilot.app.manualqa",
+    "phase": "proxyProbe",
+    "status": "PROXY_PROBE_REJECTED",
+    "failureType": "IOException",
+    "proxy": "10.0.2.2:18888",
+    "probeHost": "sp045-probe.invalid",
+    "admittedOperations": 1,
+    "networkAttempts": 0,
+    "sentRequests": 0
+  },
+  "usedMetaGet": 0
+}
