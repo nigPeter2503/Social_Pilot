@@ -1,0 +1,120 @@
+{
+  "schema": "tv4-unblock-inputs/1",
+  "kind": "INPUT_REQUEST_NOT_EXECUTION_EVIDENCE",
+  "sp": "sp048",
+  "pr": 150,
+  "sourceBaseSha": "29735d7961d08185a495308933fc8158a08e76f6",
+  "createdAt": "2026-12-18T11:42:42.154Z",
+  "description": "Chọn metric có bằng chứng đủ cho goal trước; không dùng cumulative/observed total như DELTA tuần.",
+  "knownReady": [
+    {
+      "file": "docs/handoffs/sp048-recipient-handoff-2026-12-18.json",
+      "sourceSha": "29735d7961d08185a495308933fc8158a08e76f6",
+      "sha256Utf8Lf": "4120d769f7d919399a80bb5206d522a2c413cab026ad3bfb5c0b7ab592fa9db7",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/29735d7961d08185a495308933fc8158a08e76f6/docs/handoffs/sp048-recipient-handoff-2026-12-18.json"
+    },
+    {
+      "file": "docs/evidence/sp-048/lifecycle-2026-12-18/execution.json",
+      "sourceSha": "29735d7961d08185a495308933fc8158a08e76f6",
+      "sha256Utf8Lf": "715c7f115301d18110c43a39861292265f4446ff15c2f9f56f733362e8f42b05",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/29735d7961d08185a495308933fc8158a08e76f6/docs/evidence/sp-048/lifecycle-2026-12-18/execution.json"
+    }
+  ],
+  "knownMainV8": {
+    "main": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "file": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+    "gitBlob": "151fcc12a2e40618ad5caf681a22358ddd8571f9",
+    "sha256": "f043a3e62fd5cc4e1a8b53baef777c03e0b5bf0d438288e4ec53e801ddbf9eed",
+    "version": 8,
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json"
+  },
+  "completedByNghi": [
+    "Goal persistence/calculator/oracle và open-transaction SIGKILL API23/36 đã có.",
+    "Chốt fail-closed khi thiếu interval/cohort; không thêm phép suy DELTA mới."
+  ],
+  "preparedDetails": {
+    "producer": [
+      {
+        "owner": "Nghi/SP046 + Minh",
+        "field": "PersistedGoalReader.Producer.read metadata/provenance/current typed scope",
+        "reason": "production authority must be real; UI must not infer scopeKey/account/version"
+      },
+      {
+        "owner": "Nghi/SP046",
+        "field": "DELTA interval/cohort evidence",
+        "reason": "cumulative point difference cannot stand in for weekly actual contribution"
+      },
+      {
+        "owner": "Dat",
+        "field": "SCHEMA-RELEASE candidate allocation/order; mainv8/export already ready",
+        "reason": "candidate only"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": "R048-METRIC",
+      "owner": "nigPeter2503",
+      "known": null,
+      "requestedFields": [
+        "Trong nguồn owner cho phép, chỉ ra metric/scope/revision dùng trước cùng snapshot/leaf/attempt/version/unit/quality/provenance",
+        "Nếu dùng DELTA: actual interval/cohort và reset/freshness proof; thiếu thì ghi unavailable, không buộc cung cấp DELTA để dùng metric khác"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị nối Sp046GoalSourceMapper/PersistedGoalReader.Producer.read từ attested source; source chưa đủ remains unavailable"
+      ]
+    },
+    {
+      "id": "R048-UI",
+      "owner": "PhuocThien06",
+      "known": {
+        "samples": "30cases and exact envelope already supplied; no precision/M2 re-ACK",
+        "owner": "Thiện owns form, Nghị owns source/mapper"
+      },
+      "requestedFields": [
+        "Chọn consumer/symbol trên SP049 và source head để nối saveRevision/prepare/calculate/deliver hiện có sau release",
+        "Trả kết quả/blocked reason theo ca: tạo→mở lại, sửa→revision mới, CAS conflict, stale scope, A/B/r+1,0/null/>100%; dùng exact envelope/sample đã giao"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị phối hợp nối producer; Thiện nối form/consumer và chạy ca đủ đầu vào"
+      ]
+    }
+  ],
+  "sharedInputIds": [
+    "SOURCE-OBSERVED@127",
+    "SCHEMA-RELEASE@127"
+  ],
+  "replyWhere": "https://github.com/nigPeter2503/Social_Pilot/pull/150",
+  "noRepeatRequests": [
+    "M2 PK/FK/CAS/ordinal/order/precision already settled",
+    "mainv8/export already available",
+    "READ/REPLY manualqa18/12 acknowledged; no authorization extended to another package",
+    "max markerTTL30days already settled",
+    "samples/oracles/datasets labeled synthetic are not requested again"
+  ],
+  "state": "FORMS_READY_SOURCE_INPUTS_PENDING",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "liveCalls": 0
+}
