@@ -37,7 +37,7 @@ public final class TextRevision {
             int boundary = i + 1;
             while (boundary < limit && "\"'’”)]".indexOf(text.charAt(boundary)) >= 0) boundary++;
             if (boundary == limit || Character.isWhitespace(text.charAt(boundary))
-                    || (punctuation != '.' && Character.getType(text.codePointAt(boundary)) == Character.OTHER_SYMBOL)) {
+                    || Character.getType(text.codePointAt(boundary)) == Character.OTHER_SYMBOL) {
                 end = boundary; break;
             }
         }

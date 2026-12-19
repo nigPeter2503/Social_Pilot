@@ -46,4 +46,11 @@ public final class TextRevisionTest {
                     TextRevision.replace(caption, 0, TextRevision.openingEnd(caption), "Hook B"));
         }
     }
+
+    @Test public void hookPreservesEmojiAfterPeriodAndKeepsDecimalInOpening() {
+        String caption = "Ca phe moi da ve.🔥 Giam 10% den Chu nhat.";
+        assertEquals("Hook B🔥 Giam 10% den Chu nhat.",
+                TextRevision.replace(caption, 0, TextRevision.openingEnd(caption), "Hook B"));
+        assertEquals("Giá 3.5 đô.".length(), TextRevision.openingEnd("Giá 3.5 đô. Giảm hôm nay."));
+    }
 }
