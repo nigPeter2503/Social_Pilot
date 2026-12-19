@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-19",
+  "zone": "Asia/Ho_Chi_Minh",
+  "baseHead": "43d3db0b830e638768c4800cce14ed93d77cda42",
+  "handoffUrl": "https://github.com/nigPeter2503/Social_Pilot/pull/153#issuecomment-7863265042",
+  "rc": null,
+  "locked": false,
+  "videoRecorded": false,
+  "acceptance": false,
+  "artifacts": {
+    "README.md": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/README.md",
+      "sourceSha": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "blobSha": "c6738c82d7f948c0fe09d1df6250d392ba72a3f6",
+      "contentSha256": "c34031dc1e7fb9fe188a6ffafa2574840d0ec651f87251896d223fc75a80f329",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1d51a72851b9e9bc6520c58495f1b0219fcadba5/docs/evidence/sp-037/public-url-2026-12-19/README.md"
+    },
+    "Android-API36.txt": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/Android-API36.txt",
+      "sourceSha": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "blobSha": "11c236ef2c4787ec38c7ff8f53d8e0dc1758cb76",
+      "contentSha256": "9d945659f06e870e2ec664df0cdb1733eaf6a1a154f7d115ea5a44442166752f",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1d51a72851b9e9bc6520c58495f1b0219fcadba5/docs/evidence/sp-037/public-url-2026-12-19/Android-API36.txt"
+    },
+    "SP037-public-source.png": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/SP037-public-source.png",
+      "sourceSha": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "blobSha": "a282e0a2cfe47351025f759c061d58e3023aeab9",
+      "contentSha256": "52b95b987c19fce9688aab230690af25b28416d18783f1c4934ee236fd083edd",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1d51a72851b9e9bc6520c58495f1b0219fcadba5/docs/evidence/sp-037/public-url-2026-12-19/SP037-public-source.png"
+    },
+    "SP037-saved-editor-draft.png": {
+      "file": "docs/evidence/sp-037/public-url-2026-12-19/SP037-saved-editor-draft.png",
+      "sourceSha": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "blobSha": "05a023cd21a0180f4de5c76079f0a6e89709ae5a",
+      "contentSha256": "9e62b1f27dc83fbf1b76f5621cc8d96766b748fa1ae8e3981b80e44205c6bf75",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1d51a72851b9e9bc6520c58495f1b0219fcadba5/docs/evidence/sp-037/public-url-2026-12-19/SP037-saved-editor-draft.png"
+    }
+  },
+  "evidence": [
+    {
+      "executor": "PhuocThien06",
+      "executionSourceSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "acceptance": false,
+      "id": "E091",
+      "requirements": [
+        "F3.N1"
+      ],
+      "kind": "REAL_PUBLIC_SOURCE_QA",
+      "environment": "Android API36 emulator, QA channel, public IANA URL, handwritten caption",
+      "sourceSha": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "artifactIds": [
+        "README.md",
+        "Android-API36.txt",
+        "SP037-public-source.png",
+        "SP037-saved-editor-draft.png"
+      ],
+      "checked": [
+        "ACTION_SEND via Sharesheet and real metadata title",
+        "Room preserves the URL fragment",
+        "Saved and reopened v1 with its original source and handwritten caption",
+        "Needs approval"
+      ],
+      "pending": [
+        "Invalid or blocked URL",
+        "Manual fallback",
+        "Same cases on common RC"
+      ]
+    },
+    {
+      "executor": "PhuocThien06",
+      "executionSourceSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "acceptance": false,
+      "id": "E092",
+      "requirements": [
+        "F1.B1"
+      ],
+      "kind": "SIMULATED_OAUTH_HTTPS_QA",
+      "environment": "Android API36 emulator, adb reverse, HTTPS loopback, test TLS and simulated OAuth configuration",
+      "sourceSha": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "artifactIds": [
+        "README.md",
+        "Android-API36.txt"
+      ],
+      "reportUrl": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7862091506",
+      "checked": [
+        "GET /api/health 200 and expected service",
+        "Retrofit OAuthApi Facebook start response parsed and session, expiry and URL validated"
+      ],
+      "pending": [
+        "Common RC HTTPS endpoint",
+        "OAuth consent and callback",
+        "Real token exchange",
+        "Correct linked FB Page and IG Professional accounts on RC"
+      ]
+    },
+    {
+      "executor": "PhuocThien06",
+      "executionSourceSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "acceptance": false,
+      "id": "E093",
+      "workItems": [
+        "SP-052",
+        "SP-058"
+      ],
+      "kind": "OWNER_REPORT_ONLY",
+      "environment": "Android JVM/API36 and backend at reported main revision",
+      "reportUrl": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7861939261",
+      "artifactIds": [],
+      "reported": {
+        "jvm": 913,
+        "api36": 25,
+        "lint": "PASS",
+        "testApk": "PASS",
+        "backendTests": "PASS",
+        "bootJar": "PASS"
+      },
+      "checked": [
+        "Reported rehearsal baseline"
+      ],
+      "pending": [
+        "Independent build logs and APK/hash/signer",
+        "Common RC Android/backend SHAs",
+        "Install, upgrade, second device, owner signoff and video"
+      ]
+    }
+  ]
+}

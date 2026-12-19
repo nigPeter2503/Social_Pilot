@@ -1,0 +1,62 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { execFileSync } = require('node:child_process');
+
+const packet = require('./supplement.json');
+const evidenceRoot = path.resolve(__dirname, '..');
+const matrix = require('../matrix.json');
+const rows = matrix.rows.filter(row => !row.optional);
+assert.equal(rows.length, 44);
+assert.equal(matrix.rows.length - rows.length, 2);
+assert.equal(rows.filter(row => row.status === 'ĐẠT').length, 0);
+for (const doc of [matrix, packet]) {
+  assert.equal(doc.rc, null);
+  assert.equal(doc.locked, false);
+}
+assert.equal(packet.videoRecorded, false);
+assert.equal(packet.acceptance, false);
+
+const priorIds = new Set();
+for (const file of fs.readdirSync(evidenceRoot, { recursive: true })) {
+  const filename = path.join(evidenceRoot, file);
+  if (filename.startsWith(__dirname + path.sep) || !fs.statSync(filename).isFile()) continue;
+  if (/\.(json|md|cjs)$/.test(file)) {
+    for (const id of fs.readFileSync(filename, 'utf8').match(/\bE\d{3}\b/g) ?? []) priorIds.add(id);
+  }
+}
+const verifiedBytes = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
+for (const [name, artifact] of Object.entries(packet.artifacts)) {
+  assert.match(artifact.sourceSha, /^[a-f0-9]{40}$/);
+  assert.match(artifact.contentSha256, /^[a-f0-9]{64}$/);
+  assert.ok(artifact.url.endsWith('/blob/' + artifact.sourceSha + '/' + artifact.file));
+  if (verifiedBytes) {
+    assert.equal(typeof verifiedBytes[name], 'string');
+    const bytes = Buffer.from(verifiedBytes[name], 'base64');
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), artifact.contentSha256);
+    assert.equal(execFileSync('git', ['hash-object', '--stdin'], { input: bytes }).toString().trim(), artifact.blobSha);
+  }
+}
+
+const entries = new Map();
+for (const entry of packet.evidence) {
+  assert.match(entry.id, /^E\d{3}$/);
+  assert.ok(!priorIds.has(entry.id) && !entries.has(entry.id), 'duplicate evidence ID ' + entry.id);
+  entries.set(entry.id, entry);
+  assert.equal(entry.acceptance, false);
+  assert.match(entry.executionSourceSha, /^[a-f0-9]{40}$/);
+  assert.ok(entry.checked.length && entry.pending.length);
+  for (const id of entry.requirements ?? []) assert.ok(rows.some(row => row.id === id), id);
+  for (const id of entry.artifactIds) assert.equal(packet.artifacts[id].sourceSha, entry.sourceSha);
+}
+assert.deepEqual(entries.get('E091').requirements, ['F3.N1']);
+assert.deepEqual(entries.get('E092').requirements, ['F1.B1']);
+const smoke = entries.get('E093');
+assert.deepEqual(smoke.workItems, ['SP-052', 'SP-058']);
+assert.equal(smoke.kind, 'OWNER_REPORT_ONLY');
+assert.deepEqual(smoke.artifactIds, []);
+assert.match(smoke.reportUrl, /#issuecomment-\d+$/);
+assert.deepEqual([smoke.reported.jvm, smoke.reported.api36], [913, 25]);
+console.log(JSON.stringify({ evidence: entries.size, required: rows.length, optional: 2, accepted: 0,
+  artifactBytesVerified: verifiedBytes ? Object.keys(packet.artifacts).length : 0, rc: null, locked: false, videoRecorded: false }));
