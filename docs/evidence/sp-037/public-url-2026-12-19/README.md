@@ -17,3 +17,9 @@ Spring Boot chạy trên HTTPS loopback với cấu hình OAuth giả lập. And
 Lần khởi động bằng cấu hình mặc định báo thiếu app ID, secret, callback HTTPS và Page ID. Endpoint HTTPS dùng chung và OAuth with Meta thực tế vẫn cần cấu hình triển khai của nhóm.
 
 [Log Android API 36](Android-API36.txt)
+
+## Dựng lại ca QA
+
+Dùng checkout nguồn 1ee8e2c. [Biên nhận QA](SP058-QA-receipt.json) ghim SHA nguồn, hash APK/JAR và signer debug. [Harness](Sp037PublicBackendEvidenceTest.java.txt) là mã của hai ca đã chạy. Chép harness vào androidTest cùng package và cấp chứng chỉ công khai local có SAN IP 127.0.0.1 ở assets/sp037-backend-qa.pem. Dùng khóa riêng do máy thử tự tạo để chạy Spring Boot ở HTTPS 127.0.0.1:18765. Khóa riêng và thông tin OAuth thật nằm ngoài repo.
+
+Dùng package QA com.socialpilot.app.sp047qa và runner AndroidJUnitRunner. Build assembleDebug và assembleDebugAndroidTest, cài hai APK vào emulator, thiết lập adb reverse tcp:18765 tcp:18765 rồi chạy lớp com.socialpilot.app.ui.Sp037PublicBackendEvidenceTest. Ca OAuth chỉ gọi health và start với cấu hình thử. Ca URL gọi IANA công khai. Harness tin đúng chứng chỉ được đưa vào assets. Ảnh ở external files của package QA.
