@@ -1,0 +1,42 @@
+{
+  "schema": "sp043-owner-tone-policy/1",
+  "version": "socialpilot-demo-reply-tone-v1",
+  "ownerApprovalId": "OWNER-DEMO-REPLY-TONE-20261218-01",
+  "scope": {
+    "platforms": [
+      "FACEBOOK",
+      "INSTAGRAM"
+    ],
+    "topic": "DEMO_SOCIALPILOT",
+    "currentConnectionOrGrantAttested": false
+  },
+  "style": {
+    "polite": true,
+    "concise": true,
+    "confirmedContextOnly": true,
+    "humanHandoffWhenMissing": true
+  },
+  "language": {
+    "allowed": [
+      "vi",
+      "en"
+    ],
+    "selectFrom": "CURRENT_VERIFIED_COMMENT_LANGUAGE",
+    "unknownOrAmbiguous": "HUMAN_REVIEW_NO_GUESSED_LANGUAGE"
+  },
+  "toneByLanguage": {
+    "vi": "Lịch sự, ngắn gọn. Trả lời bằng tiếng Việt. Chỉ dùng thông tin đã xác nhận trong ngữ cảnh; thiếu thông tin hoặc cần xác minh riêng thì chuyển người quản lý.",
+    "en": "Be polite and concise. Reply in English. Use only confirmed information in the context; refer missing information or requests needing individual verification to the channel manager."
+  },
+  "runtime": {
+    "registered": false,
+    "sourceVersionAvailable": false,
+    "contentVersionAvailable": false,
+    "currentAuthorityBound": false,
+    "modelSelected": false,
+    "budgetApproved": false,
+    "evaluationReviewed": false
+  },
+  "liveCalls": 0,
+  "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+}

@@ -1,0 +1,48 @@
+AVD=Tv4QA36 serial=emulator-5584 API=36 checkout=sp043 HEAD=e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079 package=com.socialpilot.app.qa.tv4sp043
+airplaneMode=1; wifi=0; version=0.1.0/1
+app-debug.apk SHA256=b72b2dd859c572ba0d1d5f61abfa36961d224cebfe915b8f250386616134ea52
+Performing Streamed Install
+Success
+app-debug-androidTest.apk SHA256=39bcc546638b7bba321825a50eabbc36d29a640cb4836643559177859756c48f
+Performing Streamed Install
+Success
+Success
+FB to IG r2 with retired IG r1 present
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest:
+INSTRUMENTATION_STATUS: test=launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ComposerUiDeviceTest:
+INSTRUMENTATION_STATUS: test=dialogEditsWithoutAuthorityAndRetainsDraftOnDismiss
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=dialogEditsWithoutAuthorityAndRetainsDraftOnDismiss
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 4.305
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1

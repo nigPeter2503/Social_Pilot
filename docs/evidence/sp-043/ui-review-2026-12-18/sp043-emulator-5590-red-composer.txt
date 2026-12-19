@@ -1,0 +1,112 @@
+
+$ adb emu avd name
+BobReview36
+OK
+
+$ adb shell svc wifi disable
+
+$ adb shell svc data disable
+
+$ adb emu gsm data unregistered
+OK
+
+$ adb install -r -t D:\CNTT\mobile\tmp\ui-corpus-review-20261218/source/sp043/android/app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
+
+$ adb install -r -t D:\CNTT\mobile\tmp\ui-corpus-review-20261218/source/sp043/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+Performing Streamed Install
+Success
+
+INSTALLED_BYTES [{"package":"com.socialpilot.app.qa.sp043","apkPath":"/data/app/~~O0i1IWmRym-Dofz3Zu4r_Q==/com.socialpilot.app.qa.sp043-r5TqDu2mRpyZE9A7R9MaGQ==/base.apk","sha256":"b51aaf66038c21158d5a7eda05506aaa6e31d928c9cb98c15119032f04fc830c","bytes":10650935,"verified":true},{"package":"com.socialpilot.app.qa.sp043.test","apkPath":"/data/app/~~yNzGIwX95qVKChzkSrnNmw==/com.socialpilot.app.qa.sp043.test-oaXX3_coZ5OAoyvoz_ReNw==/base.apk","sha256":"6ceba7c335b0b08d44eadfddf4a6b4b657cbdba4bee798098eda6e858592ba1a","bytes":1492437,"verified":true}]
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.DurableComposerDeviceTest#verifiedEditableDraftDoesNotDisplayUnavailableWarning com.socialpilot.app.qa.sp043.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.DurableComposerDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.DurableComposerDeviceTest:
+INSTRUMENTATION_STATUS: test=verifiedEditableDraftDoesNotDisplayUnavailableWarning
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.DurableComposerDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Enabled composer controls contradict unavailable status
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest.lambda$verifiedEditableDraftDoesNotDisplayUnavailableWarning$10(DurableComposerDeviceTest.java:35)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest.$r8$lambda$dz4HVZSyH-1oPx81pJAGsTjO3Bk(Unknown Source:0)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest$$ExternalSyntheticLambda1.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2616)
+	at android.os.Handler.handleCallback(Handler.java:995)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loopOnce(Looper.java:248)
+	at android.os.Looper.loop(Looper.java:338)
+	at android.app.ActivityThread.main(ActivityThread.java:9067)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+INSTRUMENTATION_STATUS: stream=
+Error in verifiedEditableDraftDoesNotDisplayUnavailableWarning(com.socialpilot.app.feature.DurableComposerDeviceTest):
+java.lang.AssertionError: Enabled composer controls contradict unavailable status
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest.lambda$verifiedEditableDraftDoesNotDisplayUnavailableWarning$10(DurableComposerDeviceTest.java:35)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest.$r8$lambda$dz4HVZSyH-1oPx81pJAGsTjO3Bk(Unknown Source:0)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest$$ExternalSyntheticLambda1.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2616)
+	at android.os.Handler.handleCallback(Handler.java:995)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loopOnce(Looper.java:248)
+	at android.os.Looper.loop(Looper.java:338)
+	at android.app.ActivityThread.main(ActivityThread.java:9067)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+INSTRUMENTATION_STATUS: test=verifiedEditableDraftDoesNotDisplayUnavailableWarning
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.302
+There was 1 failure:
+1) verifiedEditableDraftDoesNotDisplayUnavailableWarning(com.socialpilot.app.feature.DurableComposerDeviceTest)
+java.lang.AssertionError: Enabled composer controls contradict unavailable status
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest.lambda$verifiedEditableDraftDoesNotDisplayUnavailableWarning$10(DurableComposerDeviceTest.java:35)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest.$r8$lambda$dz4HVZSyH-1oPx81pJAGsTjO3Bk(Unknown Source:0)
+	at com.socialpilot.app.feature.DurableComposerDeviceTest$$ExternalSyntheticLambda1.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:524)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2616)
+	at android.os.Handler.handleCallback(Handler.java:995)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loopOnce(Looper.java:248)
+	at android.os.Looper.loop(Looper.java:338)
+	at android.app.ActivityThread.main(ActivityThread.java:9067)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

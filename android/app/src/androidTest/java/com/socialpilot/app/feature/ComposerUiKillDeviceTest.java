@@ -1,0 +1,19 @@
+package com.socialpilot.app.feature;
+import android.content.Context;import androidx.lifecycle.ViewModelProvider;import androidx.test.core.app.ActivityScenario;import androidx.test.platform.app.InstrumentationRegistry;import com.socialpilot.app.SocialPilotApplication;import com.socialpilot.app.ui.inbox.*;import com.socialpilot.app.data.local.reply.SqlReplyStore;import com.socialpilot.app.data.repository.commentai.*;import com.socialpilot.app.domain.commentai.*;import androidx.sqlite.db.SupportSQLiteDatabase;import java.util.concurrent.atomic.AtomicBoolean;import org.junit.Test;import static org.junit.Assert.*;import static com.socialpilot.app.data.local.feature.FeatureSql.*;
+/** Candidate DB and synthetic authority only. No production schema or network operations. */
+public class ComposerUiKillDeviceTest extends ProcessDeathDatabaseTest {
+ protected void featureSchema(SupportSQLiteDatabase db){SqlReplyStore.createCandidateSchema(db);}
+ private final AtomicBoolean allowed=new AtomicBoolean(true);
+ private CommentContext context(String channel,long rev){return new CommentContext("FACEBOOK","PAGE","qa-owner-"+channel,channel,rev,"qa-local","qa-post","qa-comment","qa-query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","test-source","test-content","test-tone","qa-post","qa-comment","friendly","en");}
+ private SqlReplyStore store(){return new SqlReplyStore(db,c->allowed.get(),id->new SqlReplyStore.ProtectedIdentity("qa-key-"+id.canonicalAccountId(),"qa-target-"+id.canonicalAccountId()));}
+ private InboxViewModel model(InboxActivity a){return new ViewModelProvider(a).get(InboxViewModel.class);}
+ private void await(ActivityScenario<InboxActivity> s,String text)throws Exception{for(int i=0;i<200;i++){boolean[] ready={false};s.onActivity(a->ready[0]=text.equals(model(a).composer.state().text()));if(ready[0])return;Thread.sleep(20);}fail("Durable draft not delivered");}
+
+ private String run(){return InstrumentationRegistry.getArguments().getString("runId");}
+ private String readFile(String name)throws Exception{var ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();try(var in=ctx.openFileInput(name);var out=new java.io.ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return new String(out.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);}}
+ @Test public void committedDraftAndApprovalRecoverInActualDialogAfterSigkill()throws Exception{
+  var ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();String exact=" exact 😀 after OS kill ";
+  if(seed()){receipt();var cfg=new com.google.gson.JsonObject();cfg.addProperty("runId",run());cfg.addProperty("database","process-death-"+run()+".db");cfg.addProperty("seedUi",true);cfg.addProperty("deny",false);cfg.addProperty("text",exact);cfg.add("context",new com.google.gson.Gson().toJsonTree(context("a",1)));cfg.add("other",new com.google.gson.Gson().toJsonTree(context("b",1)));try(var out=ctx.openFileOutput("lifecycle-qa.json",0)){out.write(cfg.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));out.getFD().sync();}}
+  else{var r=com.google.gson.JsonParser.parseString(readFile("qa-ui-"+run())).getAsJsonObject();assertTrue(r.get("frameworkSavedState").getAsBoolean());assertTrue(r.get("ready").getAsBoolean());boolean denied="true".equals(InstrumentationRegistry.getArguments().getString("deny"));assertEquals(denied?"":exact,r.get("text").getAsString());if(denied){assertFalse(r.get("canSuggest").getAsBoolean());assertFalse(r.get("canApprove").getAsBoolean());}else assertTrue(r.get("otherSelectionEmpty").getAsBoolean());assertEquals(exact,text(db,"SELECT exactText FROM reply_approvals"));assertEquals(2,number(db,"SELECT approvedVersion FROM reply_approvals"));assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_attempts"));receipt();}
+ }
+}

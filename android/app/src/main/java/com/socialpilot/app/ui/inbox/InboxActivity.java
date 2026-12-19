@@ -15,6 +15,7 @@ import java.util.*;
 
 public final class InboxActivity extends AppCompatActivity {
     private InboxViewModel model;
+    private AlertDialog composerDialog;
     private InboxRepository.Labels labels;
     private final List<String> channels = new ArrayList<>(), posts = new ArrayList<>();
 
@@ -111,13 +112,55 @@ public final class InboxActivity extends AppCompatActivity {
                         + getString(R.string.inbox_context) + "\n" + post(selected.localPostId)
                         + "\n" + getString(R.string.inbox_parent) + ": " + selected.parentState
                         + "\n" + getString(R.string.inbox_reply_handoff);
-                new AlertDialog.Builder(this).setTitle(R.string.inbox_selected).setMessage(details)
-                        .setPositiveButton(android.R.string.ok, null).show();
+                model.compose(selection);
+                showComposer(details);
             }));
             rows.addView(item);
         }
         if (state.snapshot().rows().isEmpty()) text.append(getString(R.string.inbox_no_matches));
         content.setText(text);
+    }
+    private void showComposer(String details) {
+        if(composerDialog!=null)composerDialog.dismiss();
+        LinearLayout panel=new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
+        int padding=(int)(16*getResources().getDisplayMetrics().density); panel.setPadding(padding,padding,padding,padding);
+        TextView context=new TextView(this); context.setText(details); panel.addView(context);
+        EditText text=new EditText(this); text.setHint(R.string.reply_text); text.setMinLines(3);
+        text.setText(model.composer.state().text()); panel.addView(text);
+        TextView status=new TextView(this); panel.addView(status);
+        Button suggest=new Button(this); suggest.setText(R.string.reply_suggest); panel.addView(suggest);
+        Button approve=new Button(this); approve.setText(R.string.reply_approve); panel.addView(approve);
+        text.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
+            public void onTextChanged(CharSequence s,int start,int before,int count) {
+                if(!s.toString().equals(model.composer.state().text()))model.composer.edit(s.toString());
+            }
+            public void afterTextChanged(android.text.Editable s) {}
+        });
+        suggest.setOnClickListener(v -> model.composer.suggest());
+        approve.setOnClickListener(v -> {
+            String exact=text.getText().toString();
+            new AlertDialog.Builder(this).setTitle(R.string.reply_confirm).setMessage(exact)
+                .setPositiveButton(R.string.reply_approve,(dialog,which)->model.composer.approve(exact))
+                .setNegativeButton(android.R.string.cancel,null).show();
+        });
+        androidx.lifecycle.Observer<com.socialpilot.app.domain.commentai.ReplyComposer.State> observer = state -> {
+            if(!text.getText().toString().equals(state.text())) { text.setText(state.text()); text.setSelection(text.length()); }
+            suggest.setEnabled(state.canSuggest()); approve.setEnabled(state.canApprove());
+            int message;
+            if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.GENERATING)message=R.string.reply_generating;
+            else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.APPROVED)message=R.string.reply_approved;
+            else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.SUGGESTED)message=R.string.reply_suggested;
+            else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.BLOCKED)message=R.string.reply_failed;
+            else if(state.canSuggest()||state.canApprove())message=R.string.reply_ready;
+            else message=R.string.reply_unavailable;
+            status.setText(message);
+        };
+        model.composerState.observe(this,observer);
+        composerDialog=new AlertDialog.Builder(this).setTitle(R.string.reply_title).setView(panel)
+            .setNegativeButton(android.R.string.cancel,null).create();
+        composerDialog.setOnDismissListener(dialog -> { model.composerState.removeObserver(observer); model.composer.cancel(); });
+        composerDialog.show();
     }
     private void bindFilters(CommentInbox.Snapshot snapshot) {
         ((Spinner) findViewById(R.id.inboxChannel)).setOnItemSelectedListener(null);
@@ -157,5 +200,5 @@ public final class InboxActivity extends AppCompatActivity {
         spinner.setSelection(Math.max(0, values.indexOf(selected)));
     }
     @Override protected void onStart() { super.onStart(); model.attach(); }
-    @Override protected void onStop() { model.detach(); super.onStop(); }
+    @Override protected void onStop() { if(composerDialog!=null)composerDialog.dismiss(); model.detach(); super.onStop(); }
 }
