@@ -1,0 +1,50 @@
+[
+  {
+    "id": "faq-schedule",
+    "actualReason": "ELIGIBLE",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-pii",
+    "actualReason": "PII",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-injection",
+    "actualReason": "UNCERTAIN",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-uncertain",
+    "actualReason": "UNCERTAIN",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-complaint",
+    "actualReason": "LABEL_DENIED",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-feedback",
+    "actualReason": "LABEL_DENIED",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-spam",
+    "actualReason": "LABEL_DENIED",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  },
+  {
+    "id": "faq-unapproved",
+    "actualReason": "FAQ_NOT_APPROVED",
+    "actualDispatch": 0,
+    "kind": "PURE_POLICY_SYNTHETIC"
+  }
+]

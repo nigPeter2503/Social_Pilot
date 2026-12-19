@@ -1,0 +1,104 @@
+{
+  "capturedAt": "2026-12-18T05:06:28.653Z",
+  "timezone": "Asia/Saigon",
+  "metaCalls": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "productionRegistration": false,
+  "schema": "sp044-recipient-handoff/1",
+  "sourceSha": "1f203ce9ce81714a70efded835856d86c63e0a9c",
+  "status": "PARTIAL",
+  "config": {
+    "enabled": false,
+    "evaluationReviewed": false,
+    "faqRealApproved": true,
+    "productionFaqRegistered": false
+  },
+  "manualClaimSource": {
+    "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+    "symbol": "SqlReplyStore + ReplyActionIdentity",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java"
+  },
+  "mapping": [
+    {
+      "symbol": "SqlAutoReplyConfig",
+      "role": "OFF config CAS, immutable policy version"
+    },
+    {
+      "symbol": "SqlAutoReplyAdmission",
+      "role": "recheck enabled/FAQ/evaluation/exact approved context/current opt-out"
+    },
+    {
+      "symbol": "SqlReplyStore.reserve + Reservation",
+      "role": "one shared action claim/manual-auto, same DB transaction"
+    },
+    {
+      "symbol": "SqlQuotaStore.reservation(bucket,limit)",
+      "role": "owner(namespace/platform/accountType/canonicalAccountId), pinned zone/date, CAS used+reserved<N, rollback on claim loser"
+    },
+    {
+      "symbol": "SqlReplyStore.transition",
+      "role": "ticket CAS action/attempt/generation/revision/hash/version before dispatch"
+    },
+    {
+      "symbol": "SqlReplyStore.interruptPending/deleteRetired",
+      "role": "dead process → UNKNOWN; invalidate A≤r and remove private payload, retain minimum keyed claim; keep B/r+1"
+    },
+    {
+      "symbol": "SqlQuotaStore.settle/recoverUnknown",
+      "role": "UNKNOWN holds reserved; refund only authoritative undispatched proof AND persisted REVOKED; success requires persisted SUCCESS"
+    }
+  ],
+  "decisionsAlreadyReceived": {
+    "source": "https://github.com/nigPeter2503/Social_Pilot/blob/194ac19c82aa558d854c04ec4fdf948c9b21527f/docs/TaskBrief/completion-plan.md#L44",
+    "unknown": "restart/reconnect keep UNKNOWN; missingID/emptylist/timeout is not non-send proof; reopen only trusted proof + user confirmation",
+    "markerTtl": "maximum30days fromdisconnect; expiry/removal still requires reconcile and old-comment auto stays OFF if history unknown",
+    "notYetImplemented": "candidate claim has no production time-based expiry/marker key authority; do not infer purge job is complete"
+  },
+  "runtime": {
+    "file": "docs/evidence/sp-044/implementation-2026-12-17/execution.json",
+    "sourceSha": "1f203ce9ce81714a70efded835856d86c63e0a9c",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f203ce9ce81714a70efded835856d86c63e0a9c/docs/evidence/sp-044/implementation-2026-12-17/execution.json",
+    "sha256Utf8Lf": "08f97bb5294ac9a7b560848578ebf5b939b58e97df10b6b937913e2826c3ed5c"
+  },
+  "wait": [
+    {
+      "owner": "Minh",
+      "field": "trusted owner/canonical continuity + IANA zone/clock and concrete authority implementation/proof receipt",
+      "failClosed": "deny admission; no alternate bucket on zone/revision change"
+    },
+    {
+      "owner": "Minh + Dat",
+      "field": "minimal keyed marker retention/deletion binding within approved max30days and UNKNOWN/refund proof mapping",
+      "failClosed": "no automatic retry/expire-to-never-sent; do not ask maxTTL again"
+    },
+    {
+      "owner": "Dat",
+      "field": "release schema/base/export",
+      "failClosed": "candidate only"
+    },
+    {
+      "owner": "Dat",
+      "field": "review calibration/gold/model/price/budget and evaluate approved FAQ content; owner FAQ approval already received",
+      "failClosed": "OFF/evaluationReviewed=false"
+    }
+  ],
+  "currentImplementationSha": "3310439c0da304d515bbb28a33a22420060cca92",
+  "currentInputPacket": "docs/handoffs/sp044-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true,
+  "currentOwnerFaqDraft": {
+    "file": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-faq-draft.json",
+    "candidateVersion": "socialpilot-demo-owner-review-v1",
+    "contentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe",
+    "state": "PENDING_OWNER_REVIEW"
+  },
+  "currentOwnerFaqApproval": {
+    "state": "OWNER_CONTENT_APPROVED",
+    "approvalId": "OWNER-FAQ-20261218-01",
+    "faqVersion": "socialpilot-demo-owner-approved-v1",
+    "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+    "approvalFile": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+    "contentFile": "docs/handoffs/sp044-owner-faq-2026-12-18/approved-content.json"
+  }
+}

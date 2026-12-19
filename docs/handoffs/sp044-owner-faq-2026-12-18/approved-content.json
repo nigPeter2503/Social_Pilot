@@ -1,0 +1,211 @@
+{
+  "schema": "sp044-approved-faq-content/1",
+  "kind": "OWNER_APPROVED_CONTENT_NOT_RUNTIME_REGISTRATION",
+  "faqVersion": "socialpilot-demo-owner-approved-v1",
+  "items": [
+    {
+      "id": "SP-DEMO-01",
+      "topic": "Giới thiệu SocialPilot",
+      "questions": {
+        "vi": [
+          "SocialPilot là gì?",
+          "Ứng dụng này dùng làm gì?",
+          "Giới thiệu SocialPilot giúp mình."
+        ],
+        "en": [
+          "What is SocialPilot?",
+          "What is this app for?",
+          "Can you introduce SocialPilot?"
+        ]
+      },
+      "answer": {
+        "vi": "SocialPilot là đồ án ứng dụng Android hỗ trợ xây dựng nội dung và quản lý kênh mạng xã hội.",
+        "en": "SocialPilot is an Android app project that supports content creation and social channel management."
+      },
+      "answerSha256": {
+        "vi": "9fab4e04e9fe98b90400091384540e5c8d203b7472c4b423fc9f545448d39cc7",
+        "en": "e5b9f991f79750ea3598d6b18ae7b6002de6ff11ec4c689e474ab09a06fefed9"
+      },
+      "basis": "PROJECT_SCOPE_FROM_README"
+    },
+    {
+      "id": "SP-DEMO-02",
+      "topic": "Hai nền tảng trong phạm vi đồ án",
+      "questions": {
+        "vi": [
+          "SocialPilot hỗ trợ kênh nào?",
+          "Có hỗ trợ Facebook và Instagram không?",
+          "Đồ án này tập trung nền tảng nào?"
+        ],
+        "en": [
+          "Which platforms does SocialPilot focus on?",
+          "Does the project include Facebook and Instagram?",
+          "Which social channels are in scope?"
+        ]
+      },
+      "answer": {
+        "vi": "Phạm vi đồ án SocialPilot tập trung vào Facebook Page và Instagram Professional.",
+        "en": "The SocialPilot project focuses on Facebook Pages and Instagram Professional accounts."
+      },
+      "answerSha256": {
+        "vi": "a17f2019cf3dd338abff48459678893cf6c401ee3fafc1debd3f9df510e17d3c",
+        "en": "719de2ad5de1c312e3eea03ff8c7a55307019434754f5fac7e7ee01b34544c7f"
+      },
+      "basis": "PROJECT_SCOPE_FROM_README"
+    },
+    {
+      "id": "SP-DEMO-03",
+      "topic": "Quy trình duyệt nội dung",
+      "questions": {
+        "vi": [
+          "Bài viết có được duyệt trước khi đăng không?",
+          "Có bước xem lại nội dung không?",
+          "Quy trình duyệt bài thế nào?"
+        ],
+        "en": [
+          "Is content approved before publishing?",
+          "Is there a review step?",
+          "What is the content approval workflow?"
+        ]
+      },
+      "answer": {
+        "vi": "Theo quy trình của đồ án, nội dung được xem lại, chỉnh sửa và duyệt trước khi đưa vào hàng đợi đăng.",
+        "en": "In the project workflow, content is reviewed, edited and approved before it enters the publishing queue."
+      },
+      "answerSha256": {
+        "vi": "6adbfd06d72a9d25f3ae5a5e759ff50ee57795793b50ee8337c7ca210bf95b17",
+        "en": "83cb40895754b764ceca391e1958a4214b9cd0c434f6504ce72df019d5d87f1c"
+      },
+      "basis": "INTENDED_WORKFLOW_NOT_RELEASE_CLAIM"
+    },
+    {
+      "id": "SP-DEMO-04",
+      "topic": "Mục đích kênh hiện có",
+      "questions": {
+        "vi": [
+          "Đây có phải kênh demo SocialPilot không?",
+          "Sao có bài ghi kiểm thử?",
+          "Các bài demo dùng để làm gì?"
+        ],
+        "en": [
+          "Is this a SocialPilot demo channel?",
+          "Why are some posts marked as tests?",
+          "What are the demo posts for?"
+        ]
+      },
+      "answer": {
+        "vi": "Kênh này được dùng để giới thiệu và kiểm thử đồ án SocialPilot. Nội dung có nhãn demo hoặc kiểm thử phục vụ việc trình diễn tính năng.",
+        "en": "This channel is used to introduce and test the SocialPilot project. Content marked as a demo or test is used to demonstrate features."
+      },
+      "answerSha256": {
+        "vi": "570e045f00a2eab70c5780c4595628a035747627dd66d0a5ee331ac9aedea6b4",
+        "en": "fda1f87f54a79dcaeb60966997fdba0a54ebf66e3113cd99e9cb436e50ebb8c8"
+      },
+      "basis": "OWNER_PROPOSED_CHANNEL_STATEMENT"
+    },
+    {
+      "id": "SP-DEMO-05",
+      "topic": "Xem nội dung mẫu",
+      "questions": {
+        "vi": [
+          "Xem bài mẫu ở đâu?",
+          "Có nội dung mẫu để tham khảo không?",
+          "Mình muốn xem ví dụ bài đăng."
+        ],
+        "en": [
+          "Where can I see sample posts?",
+          "Are there content examples?",
+          "I would like to see example posts."
+        ]
+      },
+      "answer": {
+        "vi": "Bạn có thể xem các bài đã công khai trên chính kênh này để tham khảo nội dung mẫu.",
+        "en": "You can view the public posts on this channel for content examples."
+      },
+      "answerSha256": {
+        "vi": "542b7c13f6c4023d3dcf824d97a46825f874a63d168fcb1c05d1f95c25f6f672",
+        "en": "dd90f8187d0dadc333e8adead33d623a11117d6ed602db56184458251dfc0c5f"
+      },
+      "basis": "OWNER_PROPOSED_CHANNEL_POLICY"
+    },
+    {
+      "id": "SP-DEMO-06",
+      "topic": "Chuyển người quản lý",
+      "questions": {
+        "vi": [
+          "Ai xử lý những yêu cầu cần kiểm tra riêng?",
+          "Có người quản lý xem xét yêu cầu không?",
+          "Câu hỏi cần xác minh thì ai xử lý?"
+        ],
+        "en": [
+          "Who handles requests that need individual verification?",
+          "Can a channel manager review requests?",
+          "Who handles questions that need checking?"
+        ]
+      },
+      "answer": {
+        "vi": "Những yêu cầu cần xác minh riêng sẽ được chuyển cho người quản lý kênh xem xét.",
+        "en": "Requests that need individual verification will be referred to the channel manager for review."
+      },
+      "answerSha256": {
+        "vi": "fcc4bbb08795c516ca94f32da7a94df3fb25a0c686fe6ba016afe1c1d800cca2",
+        "en": "8a1a93acc16eadd9e6acc0eb18b2db59e0c0584175f1fdc8f2ed19e2d2ebaafb"
+      },
+      "basis": "OWNER_PROPOSED_HANDOFF_POLICY_NO_SLA"
+    }
+  ],
+  "scope": {
+    "platforms": [
+      "FACEBOOK",
+      "INSTAGRAM"
+    ],
+    "targetIdentityReferences": [
+      {
+        "platform": "FACEBOOK",
+        "displayName": "Demo Page MD 24-31",
+        "accountId": "1427548503779474",
+        "historicalRevision": 1,
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      },
+      {
+        "platform": "INSTAGRAM",
+        "displayName": null,
+        "accountId": "17841459976957663",
+        "historicalRevision": 2,
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      }
+    ],
+    "topic": "DEMO_SOCIALPILOT_ONLY",
+    "appliesTo": "Existing Facebook Page and Instagram account referenced by the reviewed candidate; only demo SocialPilot content",
+    "effectiveFrom": "OWNER_APPROVAL_IN_CURRENT_CHAT",
+    "validUntil": null,
+    "expiresWhen": "OWNER_EDITS_OR_REVOKES",
+    "currentRuntimeAuthorityVerified": false
+  },
+  "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+  "approvalRef": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json",
+  "sourceCandidateContentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe",
+  "exactAnswers": {
+    "SP-DEMO-01.vi": "SocialPilot là đồ án ứng dụng Android hỗ trợ xây dựng nội dung và quản lý kênh mạng xã hội.",
+    "SP-DEMO-01.en": "SocialPilot is an Android app project that supports content creation and social channel management.",
+    "SP-DEMO-02.vi": "Phạm vi đồ án SocialPilot tập trung vào Facebook Page và Instagram Professional.",
+    "SP-DEMO-02.en": "The SocialPilot project focuses on Facebook Pages and Instagram Professional accounts.",
+    "SP-DEMO-03.vi": "Theo quy trình của đồ án, nội dung được xem lại, chỉnh sửa và duyệt trước khi đưa vào hàng đợi đăng.",
+    "SP-DEMO-03.en": "In the project workflow, content is reviewed, edited and approved before it enters the publishing queue.",
+    "SP-DEMO-04.vi": "Kênh này được dùng để giới thiệu và kiểm thử đồ án SocialPilot. Nội dung có nhãn demo hoặc kiểm thử phục vụ việc trình diễn tính năng.",
+    "SP-DEMO-04.en": "This channel is used to introduce and test the SocialPilot project. Content marked as a demo or test is used to demonstrate features.",
+    "SP-DEMO-05.vi": "Bạn có thể xem các bài đã công khai trên chính kênh này để tham khảo nội dung mẫu.",
+    "SP-DEMO-05.en": "You can view the public posts on this channel for content examples.",
+    "SP-DEMO-06.vi": "Những yêu cầu cần xác minh riêng sẽ được chuyển cho người quản lý kênh xem xét.",
+    "SP-DEMO-06.en": "Requests that need individual verification will be referred to the channel manager for review."
+  },
+  "runtime": {
+    "registered": false,
+    "enabled": false,
+    "evaluationReviewed": false,
+    "currentAuthorityBound": false,
+    "modelCalls": 0,
+    "dispatches": 0
+  },
+  "evaluationDenyCasesAreNotOwnerAdjudicated": true
+}

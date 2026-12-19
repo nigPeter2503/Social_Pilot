@@ -1,0 +1,63 @@
+{
+  "status": "OWNER_APPROVED_WAIT_DAT_INPUTS",
+  "approved": true,
+  "approvalDate": "2026-12-19",
+  "approvedBy": "bob35306",
+  "runAuthorized": false,
+  "actualSpendUsd": 0,
+  "modelCalls": 0,
+  "currency": "USD",
+  "ownerFields": {
+    "perRequestCap": 0.01,
+    "perRunCap": 0.3,
+    "dailyCap": 0.5,
+    "totalCap": 0.75,
+    "maxAttempts": 100
+  },
+  "referenceModel": {
+    "provider": "Gemini",
+    "modelId": "gemini-3.5-flash-lite",
+    "selectionStatus": "PROPOSED_WAIT_DAT_VERIFICATION",
+    "pricingCheckedOn": "2026-12-19",
+    "tier": "Standard paid",
+    "pricingSourceUrl": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+    "inputPerMillion": 0.3,
+    "outputPerMillion": 2.5,
+    "outputIncludesThinking": true
+  },
+  "rows": [
+    {
+      "pr": 151,
+      "task": "Phân loại và đánh giá corpus (40 calibration, 20 holdout)",
+      "attempts": 60,
+      "input": 2000,
+      "output": 256,
+      "estimateUsd": 0.0744
+    },
+    {
+      "pr": 149,
+      "task": "Gợi ý reply VI/EN, dùng bản nháp",
+      "attempts": 24,
+      "input": 4000,
+      "output": 512,
+      "estimateUsd": 0.05952
+    },
+    {
+      "pr": 152,
+      "task": "Báo cáo tuần đủ/thưa dữ liệu",
+      "attempts": 10,
+      "input": 8000,
+      "output": 2048,
+      "estimateUsd": 0.0752
+    },
+    {
+      "pr": null,
+      "task": "Dự phòng có xác nhận, tính theo ca báo cáo",
+      "attempts": 6,
+      "input": 8000,
+      "output": 2048,
+      "estimateUsd": 0.04512
+    }
+  ],
+  "estimatedWorstCaseAtProposedTokenLimitsUsd": 0.25424
+}
