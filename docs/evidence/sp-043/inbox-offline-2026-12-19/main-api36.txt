@@ -1,0 +1,210 @@
+AVD=Tv4QA36 serial=emulator-5584 API=36 checkout=main HEAD=1ee8e2c1069f48751aed99be3ca8c063121c17c9 package=com.socialpilot.app
+airplaneMode=1; wifi=0; version=0.1.0/1
+app-debug.apk SHA256=9cdedb57ba89fd2afc363dbe730200d3c1105a05d35b10c7e9097f48c5d9d87b
+Performing Streamed Install
+Success
+app-debug-androidTest.apk SHA256=7eb7d6af7767b2e60f1d09ffd967bd70f4f12d76ad4362e94c0d27f2d5357d5b
+Performing Streamed Install
+Success
+Main navigation, scoped UI, Room and discovery
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.inbox.InboxUiDeviceTest:
+INSTRUMENTATION_STATUS: test=englishStateMatrixAndScopedRows
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=englishStateMatrixAndScopedRows
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=vietnameseStateMatrixAndScopedRows
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=vietnameseStateMatrixAndScopedRows
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=channelInvalidationClearsRenderedOldScopeBeforeReload
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=channelInvalidationClearsRenderedOldScopeBeforeReload
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mainNavigationOpensInbox
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mainNavigationOpensInbox
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxCacheDeviceTest:
+INSTRUMENTATION_STATUS: test=threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxDiscoveryDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxDiscoveryDeviceTest:
+INSTRUMENTATION_STATUS: test=onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxDiscoveryDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 10.578
+
+OK (8 tests)
+
+
+INSTRUMENTATION_CODE: -1
+Seed filters and Room cache
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.inbox.InboxUiDeviceTest:
+INSTRUMENTATION_STATUS: test=processRestartRetainsFiltersWithNewPid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=processRestartRetainsFiltersWithNewPid
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxCacheDeviceTest:
+INSTRUMENTATION_STATUS: test=cacheAndTimestampsSurviveNewProcessOffline
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cacheAndTimestampsSurviveNewProcessOffline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.262
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+After force-stop, verify changed PIDs and cached state
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.inbox.InboxUiDeviceTest:
+INSTRUMENTATION_STATUS: test=processRestartRetainsFiltersWithNewPid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=processRestartRetainsFiltersWithNewPid
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxCacheDeviceTest:
+INSTRUMENTATION_STATUS: test=cacheAndTimestampsSurviveNewProcessOffline
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cacheAndTimestampsSurviveNewProcessOffline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.319
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
