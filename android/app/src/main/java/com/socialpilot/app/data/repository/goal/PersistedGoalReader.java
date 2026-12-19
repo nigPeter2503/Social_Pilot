@@ -11,6 +11,18 @@ public final class PersistedGoalReader {
     }
     public interface Producer { Sources read(GoalDefinition goal); }
     public record Request(long generation,GoalDefinition goal,Sources sources) {}
+    /** A result paired with the exact request used to calculate it, including unavailable results. */
+    public static final class Calculation {
+        private final Request request;
+        private final GoalReadEnvelope.Result result;
+
+        private Calculation(Request request,GoalReadEnvelope.Result result) {
+            this.request=request;
+            this.result=result;
+        }
+
+        public GoalReadEnvelope.Result result(){return result;}
+    }
     private final SqlGoalStore store;private final Producer producer;
     private long generation;private String selected;
     private GoalReadEnvelope.Result value=new GoalReadEnvelope.Result(null,GoalReadEnvelope.Unavailable.NO_PROGRESS);
@@ -22,14 +34,16 @@ public final class PersistedGoalReader {
         if(goalId==null)return null;GoalDefinition goal=store.current(goalId);if(goal==null)return null;
         Sources sources=producer.read(goal);return sources==null?null:new Request(operation,goal,sources);
     }
-    public GoalReadEnvelope.Result calculate(Request request,String currentScope,long currentRevision,long now){
-        if(request==null)return new GoalReadEnvelope.Result(null,GoalReadEnvelope.Unavailable.MISSING_METADATA);
+    public Calculation calculate(Request request,String currentScope,long currentRevision,long now){
+        if(request==null)return new Calculation(null,new GoalReadEnvelope.Result(null,GoalReadEnvelope.Unavailable.MISSING_METADATA));
         var sources=request.sources();var progress=GoalCalculator.calculate(request.goal(),currentScope,currentRevision,sources.baselines(),sources.observations(),now);
-        return GoalReadEnvelope.map(progress,sources.metadata(),sources.provenance());
+        return new Calculation(request,GoalReadEnvelope.map(progress,sources.metadata(),sources.provenance()));
     }
     /** Recheck persisted goal and scope authority before accepting a sync result. */
-    public synchronized boolean deliver(Request request,GoalReadEnvelope.Result result){
-        if(request==null||result==null||request.generation()!=generation||!Objects.equals(selected,request.goal().goalId))return false;
+    public synchronized boolean deliver(Request request,Calculation calculation){
+        if(request==null||calculation==null||calculation.request!=request
+                ||request.generation()!=generation||!Objects.equals(selected,request.goal().goalId))return false;
+        var result=calculation.result();
         GoalDefinition current=store.current(selected);if(current==null||!current.sameRevision(request.goal()))return false;
         if(result.value()!=null&&(!Objects.equals(result.value().metadata.goalId(),current.goalId)||result.value().metadata.revision()!=current.revision))return false;
         if(result.value()!=null){
