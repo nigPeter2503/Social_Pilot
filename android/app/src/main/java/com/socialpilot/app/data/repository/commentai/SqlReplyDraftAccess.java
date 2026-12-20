@@ -13,16 +13,19 @@ public final class SqlReplyDraftAccess implements ReplyDraftAccess {
  public boolean approve(String key,CommentContext context,long revision,long generation,String text){String id=opened.get(context);return id!=null&&store.approve(id,revision,generation,text);}
  public ReplySendAccess sender(CandidateReplyDispatcher dispatcher, String namespace, SqlReplyStore.Reservation reservation) {
   Objects.requireNonNull(dispatcher);Objects.requireNonNull(namespace);Objects.requireNonNull(reservation);
-  return (context,revision,generation,exact)->{
-   String id=opened.get(context);if(id==null)return CandidateReplyDispatcher.Outcome.BLOCKED;
+  return new ReplySendAccess() {
+  public CandidateReplyDispatcher.Outcome send(CommentContext context,long revision,long generation,String exact) { return sendResult(context,revision,generation,exact).outcome(); }
+  public ReplySendResult restored(CommentContext context) { return store.receipt(context); }
+  public ReplySendResult sendResult(CommentContext context,long revision,long generation,String exact) {
+   String id=opened.get(context);if(id==null)return ReplySendResult.of(CandidateReplyDispatcher.Outcome.BLOCKED);
    Draft current=store.loadDraft(id,context);
    if(current==null||current.revision()!=revision||current.generation()!=generation||!current.text().equals(exact))
-    return CandidateReplyDispatcher.Outcome.BLOCKED;
+    return ReplySendResult.of(CandidateReplyDispatcher.Outcome.BLOCKED);
    var identity=new com.socialpilot.app.domain.commentai.ReplyActionIdentity(namespace,
     com.socialpilot.app.domain.contract.social.Platform.valueOf(context.platform),
     com.socialpilot.app.domain.contract.social.AccountType.valueOf(context.accountType),
     context.accountId,context.nativePostId,context.thread,context.parent,context.parentId,context.nativeCommentId);
-   return dispatcher.send(id,revision,java.util.UUID.randomUUID().toString(),identity,reservation);
-  };
+   return dispatcher.sendResult(id,revision,java.util.UUID.randomUUID().toString(),identity,reservation);
+  }};
  }
 }

@@ -171,7 +171,10 @@ public final class InboxActivity extends AppCompatActivity {
         androidx.lifecycle.Observer<String> sendObserver=outcome->{
             int label=switch(outcome){case "SENDING"->R.string.reply_sending;case "SUCCESS"->R.string.reply_sent;
                 case "UNKNOWN"->R.string.reply_send_unknown;case "BLOCKED"->R.string.reply_send_blocked;default->0;};
-            sendState.setText(label==0?"":getString(label));updateSend.run();
+            String message=label==0?"":getString(label);
+            var result=model.sendResult.getValue();
+            if(result!=null&&result.replyId()!=null)message += "\n"+getString(R.string.reply_receipt,result.replyId())+"\n"+getString(switch(result.verification()){case VERIFIED->R.string.reply_readback_verified;case MISMATCH->R.string.reply_readback_mismatch;default->R.string.reply_readback_pending;});
+            sendState.setText(message);updateSend.run();
         };
         model.composerState.observe(this,observer);
         model.sendStatus.observe(this,sendObserver);

@@ -31,24 +31,31 @@ public final class InboxViewModel extends AndroidViewModel {
     private final Object composerAiLock = new Object();
     private long composerAiGeneration;
     public final MutableLiveData<String> sendStatus = new MutableLiveData<>("IDLE");
+    public final MutableLiveData<com.socialpilot.app.data.repository.commentai.ReplySendResult> sendResult = new MutableLiveData<>();
     public boolean sendAvailable(){return container.replySender.available();}
     public void sendApproved(){
         if("SENDING".equals(sendStatus.getValue())||"SUCCESS".equals(sendStatus.getValue())||"UNKNOWN".equals(sendStatus.getValue()))return;
         long selected=contextGeneration;
         sendStatus.setValue("SENDING");
-        composer.send(container.replySender,outcome->{
-            if(active&&selected==contextGeneration)sendStatus.setValue(outcome.name());
+        composer.sendResult(container.replySender,result->{
+            if(active&&selected==contextGeneration){sendResult.setValue(result);sendStatus.setValue(result.outcome().name());}
         });
     }
     public void compose(InboxRepository.SelectedComment selected) {
-        sendStatus.setValue("IDLE");
+        sendStatus.setValue("IDLE");sendResult.setValue(null);
         var q = selected.selection().query(); var c = selected.selection().comment();
         String key = new com.google.gson.Gson().toJson(java.util.Arrays.asList(q.queryFingerprint,c.observation.commentId,q.connectionRevision));
         long operation=++contextGeneration;
         composer.select(key,null);
         container.io.execute(()->{
             var result=com.socialpilot.app.data.repository.commentai.SelectedCommentContext.resolve(selected,container.replyContextAuthority);
-            main.post(()->{if(operation!=contextGeneration||!active)return;verifiedComposerContext=result.context();composerContext.setValue(result);composer.select(key,result.context());});
+            main.post(()->{if(operation!=contextGeneration||!active)return;verifiedComposerContext=result.context();composerContext.setValue(result);composer.select(key,result.context());
+                container.io.execute(()->{
+                    com.socialpilot.app.data.repository.commentai.ReplySendResult restored;
+                    try{restored=container.replySender.restored(result.context());}catch(RuntimeException unavailable){return;}
+                    var receipt=restored;
+                    main.post(()->{if(active&&operation==contextGeneration&&receipt!=null&&!"SENDING".equals(sendStatus.getValue())){sendResult.setValue(receipt);sendStatus.setValue(receipt.outcome().name());}});
+                });});
         });
     }
     private Cancelable refresh, observer;

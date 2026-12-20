@@ -16,4 +16,8 @@
     <string name="reply_sent">Submission confirmed. Check the reply on the platform.</string>
     <string name="reply_send_unknown">Send outcome is uncertain. Pause retries for reconciliation.</string>
     <string name="reply_send_blocked">Sending is unavailable. Check the current connection and permissions.</string>
+    <string name="reply_receipt">Reply ID: %1$s</string>
+    <string name="reply_readback_verified">Parent and exact text verified.</string>
+    <string name="reply_readback_mismatch">Readback mismatch. Check the reply; do not resend.</string>
+    <string name="reply_readback_pending">Readback not verified. Do not resend the reply.</string>
 </resources>

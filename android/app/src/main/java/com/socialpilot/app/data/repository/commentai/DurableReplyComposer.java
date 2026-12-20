@@ -32,18 +32,21 @@ public final class DurableReplyComposer implements AutoCloseable {
  public void approve(String exact){long a=++aiOperation;command(()->{if(!closed&&a==aiOperation)composer.approve(exact);});}
  public boolean sending(){return sending;}
  public synchronized void send(ReplySendAccess sender,java.util.function.Consumer<CandidateReplyDispatcher.Outcome> callback){
+  sendResult(sender,r->callback.accept(r.outcome()));
+ }
+ public synchronized void sendResult(ReplySendAccess sender,java.util.function.Consumer<ReplySendResult> callback){
   Objects.requireNonNull(sender);Objects.requireNonNull(callback);
   if(closed||sending||!sender.available()||visible.status()!=ReplyComposer.Status.APPROVED){
-   ui.execute(()->callback.accept(CandidateReplyDispatcher.Outcome.BLOCKED));return;
+   ui.execute(()->callback.accept(ReplySendResult.of(CandidateReplyDispatcher.Outcome.BLOCKED)));return;
   }
   sending=true;long e=epoch,op=displayOperation;
   enqueue(()->{
-   CandidateReplyDispatcher.Outcome outcome=CandidateReplyDispatcher.Outcome.BLOCKED;
+   ReplySendResult outcome=ReplySendResult.of(CandidateReplyDispatcher.Outcome.BLOCKED);
    try{
     if(!closed&&e==epoch&&op==displayOperation&&context!=null&&drafts.current(context)
        &&composer.state().status()==ReplyComposer.Status.APPROVED)
-     outcome=Objects.requireNonNull(sender.send(context,revision,generation,composer.state().text()));
-   }catch(RuntimeException uncertain){outcome=CandidateReplyDispatcher.Outcome.UNKNOWN;}
+     outcome=Objects.requireNonNull(sender.sendResult(context,revision,generation,composer.state().text()));
+   }catch(RuntimeException uncertain){outcome=ReplySendResult.of(CandidateReplyDispatcher.Outcome.UNKNOWN);}
    var result=outcome;
    ui.execute(()->{sending=false;if(!closed&&e==epoch&&op==displayOperation)callback.accept(result);});
   });
