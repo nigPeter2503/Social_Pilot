@@ -1,3 +1,5 @@
+E103 bổ sung [Reader/touch/process/review #162](evidence/sp-056/reader-touch-2026-12-20/README.md), nguồn b09e8621: 967 JVM + 16 device PASS, backend review 54 PASS; production binding/live còn chờ.
+
 E102 bổ sung [Reply ID/readback/UI candidate](evidence/sp-056/reply-receipt-2026-12-20/README.md), nguồn 35918e3d: 959 JVM + 13 device PASS; production Reader/binding và live còn chờ.
 
 E101 bổ sung [Inbox send candidate](evidence/sp-056/inbox-send-2026-12-20/README.md), nguồn e15b4258: 956 JVM + 7 device PASS; 0 reply/AI thật, RC và nghiệm thu giữ nguyên.
