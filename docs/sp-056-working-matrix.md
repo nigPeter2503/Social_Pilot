@@ -1,3 +1,5 @@
+E102 bổ sung [Reply ID/readback/UI candidate](evidence/sp-056/reply-receipt-2026-12-20/README.md), nguồn 35918e3d: 959 JVM + 13 device PASS; production Reader/binding và live còn chờ.
+
 E101 bổ sung [Inbox send candidate](evidence/sp-056/inbox-send-2026-12-20/README.md), nguồn e15b4258: 956 JVM + 7 device PASS; 0 reply/AI thật, RC và nghiệm thu giữ nguyên.
 
 > [QA TV4 đối chiếu 20/12 · E095–E097](evidence/sp-056/tv4-qa-2026-12-20/README.md) ghi phạm vi Inbox/Composer offline, hồi quy cache Goal và diễn tập AI qua ledger cho SP-057/058.
