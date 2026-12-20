@@ -3,7 +3,6 @@ package com.socialpilot.app.ui.inbox;
 import android.widget.LinearLayout;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.test.core.app.ActivityScenario;
-import androidx.test.espresso.Espresso;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -27,9 +26,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
 import javax.crypto.spec.SecretKeySpec;
 import org.junit.Test;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.junit.Assert.*;
 import static org.junit.Assume.assumeTrue;
 
@@ -63,7 +59,11 @@ public final class InboxScopeComposerFixtureTest {
 
         repositoryField.set(app.container(), fixtureRepository);
         try (var launcher = ActivityScenario.launch(com.socialpilot.app.ui.MainActivity.class)) {
-            Espresso.onView(withId(R.id.openInbox)).perform(scrollTo(), click());
+            launcher.onActivity(activity -> assertTrue(activity.findViewById(R.id.openInbox).performClick()));
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            await(() -> androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
+                    .getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED)
+                    .stream().anyMatch(InboxActivity.class::isInstance));
             var model = new AtomicReference<InboxViewModel>();
             var screen = new AtomicReference<InboxActivity>();
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {

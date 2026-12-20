@@ -38,4 +38,35 @@ public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
         assertTrue(store.saveDraft("draft",c,1,2,"edited"));assertNull(store.reserve("draft",1,"old-attempt",id,(database,attempt)->true));
         assertFalse(store.approve("draft",2,2,"first"));
     }
+
+    @Test public void candidateDispatchUsesApprovedBytesAndBlocksDoubleClick() {
+        var store=store();var c=context("a",1);
+        assertTrue(store.saveDraft("send",c,0,10,"Edited exact bytes"));
+        assertTrue(store.approve("send",1,10,"Edited exact bytes"));
+        var id=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,c.accountId,"native",null,CommentContext.Parent.ROOT,null,"comment");
+        var calls=new java.util.concurrent.atomic.AtomicInteger();
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(),payload->{
+            calls.incrementAndGet();assertEquals("Edited exact bytes",payload.exactText());
+            assertEquals("comment",payload.context().nativeCommentId);return "fake-reply";
+        });
+        var expected=com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS;
+        assertEquals(expected,dispatcher.send("send",1,"send-1",id,(database,attempt)->true));
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.BLOCKED,
+                dispatcher.send("send",1,"send-2",id,(database,attempt)->true));
+        assertEquals(1,calls.get());
+        assertEquals("SUCCESS",text(db,"SELECT state FROM reply_claims WHERE currentAttemptId='send-1'"));
+    }
+
+    @Test public void missingReplyIdHoldsUnknownAcrossReopenAndBlocksRetry() {
+        var store=store();var c=context("a",1);
+        assertTrue(store.saveDraft("lost",c,0,10,"Approved"));
+        assertTrue(store.approve("lost",1,10,"Approved"));
+        var id=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,c.accountId,"native",null,CommentContext.Parent.ROOT,null,"comment");
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(),payload->null);
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN,
+                dispatcher.send("lost",1,"lost-1",id,(database,attempt)->true));
+        reopen();
+        assertEquals("UNKNOWN",text(db,"SELECT state FROM reply_claims WHERE currentAttemptId='lost-1'"));
+        assertNull(store().reserve("lost",1,"lost-2",id,(database,attempt)->true));
+    }
 }
