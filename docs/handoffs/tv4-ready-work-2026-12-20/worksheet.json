@@ -79,6 +79,22 @@
       "evidenceHead": "8197c55f4e6d1980d24130d0d96e73f1d9010db2",
       "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/tv4-qa-2026-12-20/supplement.json",
       "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E098",
+      "kind": "OWNER_REPORTED_DEVICE_QA",
+      "topics": ["SP-052/E01", "F1.B1"],
+      "evidenceHead": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+      "supplement": "../../evidence/sp-056/tv4-qa-2026-12-20/samsung.json",
+      "scope": "OAUTH_CALLBACK_ONLY"
+    },
+    {
+      "id": "E099",
+      "kind": "OWNER_REPORTED_DEVICE_QA",
+      "topics": ["F6.B1", "F9.B2"],
+      "evidenceHead": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+      "supplement": "../../evidence/sp-056/tv4-qa-2026-12-20/samsung.json",
+      "scope": "INBOX_PREFLIGHT_ONLY"
     }
   ],
   "contribution": {
