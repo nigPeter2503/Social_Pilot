@@ -1,0 +1,16 @@
+{
+  "passed": 23,
+  "newPassed": 7,
+  "expectedInterruptedSeeds": 1,
+  "seedPid": 7199,
+  "livePidAtKill": "7199",
+  "restorePid": 7297,
+  "forceStoppedAlive": true,
+  "acceptedId": "789",
+  "receiptBeforeKill": 0,
+  "recoveredState": "UNKNOWN",
+  "resends": 0,
+  "package": "com.socialpilot.app.qa.tv4sp043",
+  "api": 37,
+  "realMetaCalls": 0
+}

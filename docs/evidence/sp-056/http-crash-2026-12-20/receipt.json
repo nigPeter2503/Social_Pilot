@@ -1,0 +1,69 @@
+{
+  "id": "E104",
+  "sourceHead": "7beeb6def15b13d070898d3ade01d67e59d3a4a9",
+  "productionSourceChanged": false,
+  "jvmBaseline": {
+    "tests": 967,
+    "executedThisTurn": false,
+    "sourceHead": "b09e8621e8d20580cabaeee6f78d858d568d3094"
+  },
+  "instrumentation": {
+    "passed": 23,
+    "fixture": true,
+    "api": 37,
+    "expectedInterruptedSeeds": 1,
+    "newPassed": 7
+  },
+  "lint": {
+    "warnings": 114,
+    "errors": 0
+  },
+  "apkSha256": "1f4b6abf5762c8a943ce7a88ba6ac2c41ae74cc8c0902c511a96051f4f7b9303",
+  "testApkSha256": "5a32c4dca428afd3757207db9d4e13c21ad2cc8718662143195a401dd3a6823a",
+  "liveReplies": 0,
+  "liveReadbacks": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "artifacts": [
+    {
+      "sha256": "cc8d4fc396b0c8817c9914847bb84d6ad5e79754b6b538be5759115cefc651f1",
+      "path": "build.txt"
+    },
+    {
+      "sha256": "cca60d87b1c90127d218bcf2fdb6966e89c0e1a93bc7045ea181635d0d04f265",
+      "path": "crash-accepted.json"
+    },
+    {
+      "sha256": "caff7c6339155395e4177fa1169335c3d7727e20ca68fa12663fd6eb6db87bea",
+      "path": "crash-recovery.json"
+    },
+    {
+      "sha256": "16f5dd1ca8263dd6d818582d9c677c9f21849995419822480ea2a8596332a5a1",
+      "path": "crash-restore.txt"
+    },
+    {
+      "sha256": "cd0f1c5c25e0122b7944c74733fb61a080be132f1acc9c1b4ab0d45f3bbd3446",
+      "path": "crash-seed.txt"
+    },
+    {
+      "sha256": "8a4b9f1f70d4dc8a76da82f386fe21bb737d4e784053f3586e21d25cde306a63",
+      "path": "device.txt"
+    },
+    {
+      "sha256": "15b8b5ca7d2b2af9260378815bf32a0f94425b6fd36f5982263f75925bf9f221",
+      "path": "process-restore.txt"
+    },
+    {
+      "sha256": "5c94c00776d827c3d298d786c7e7565341ce2e35ffa1a7da349ba0498e5bb7c1",
+      "path": "process-seed.txt"
+    },
+    {
+      "sha256": "7bcf5b220d2683c7aff8d50dd62bb7b45992bed4d8fa4dc46d37d9d5c4f312cd",
+      "path": "run.ps1"
+    },
+    {
+      "sha256": "223dd44d1c7e810233d96322a9feb2f639f3faaf185a64cf7162b583eb8fcfac",
+      "path": "summary.json"
+    }
+  ]
+}
