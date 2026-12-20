@@ -1,4 +1,6 @@
-> [QA 19/12 · E091–E093](evidence/sp-056/owner-qa-2026-12-19/README.md) ghi tiến độ F3.N1, F1.B1 và mốc diễn tập SP-052/SP-058. Common RC, signoff và video còn chờ.
+> [QA TV4 đối chiếu 20/12 · E095–E097](evidence/sp-056/tv4-qa-2026-12-20/README.md) ghi phạm vi Inbox/Composer offline, hồi quy cache Goal và diễn tập AI qua ledger cho SP-057/058.
+
+> [QA 19/12 · E091–E094](evidence/sp-056/owner-qa-2026-12-19/README.md) ghi tiến độ F3.N1, F1.B1 và mốc diễn tập SP-052/SP-058. Common RC, signoff và video còn chờ.
 
 > Owner fixes17/12: [E056–E060 và storyboard supplement](evidence/sp-056/owner-fixes-2026-12-17/README.md); không đổi nghiệm thu/RC/video.
 
