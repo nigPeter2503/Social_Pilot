@@ -29,4 +29,34 @@ public class QuotaStoreDeviceTest extends CandidateDatabaseTest {
         var ticket=reserve("refund",1);assertNotNull(ticket);assertNotNull(replies().transition(ticket,ReplyDispatchFence.Event.REVOKE));
         var quota=new SqlQuotaStore(db,b->true);assertTrue(quota.settle(ticket.attemptId(),QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED,true));assertEquals(0,quota.held(bucket()));
     }
+
+    @Test public void disconnectRemovesContentButUnknownBlocksReconnectAcrossDayAndThirtyDayBoundary() {
+        var ticket=reserve("same-comment",1);
+        assertNotNull(ticket);
+        assertNotNull(replies().transition(ticket,ReplyDispatchFence.Event.DISPATCH));
+        reopen();
+        replies().interruptPending(10);
+        var quota=new SqlQuotaStore(db,b->true);
+        quota.recoverUnknown();
+        replies().deleteRetired("a",1);
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_attempt_payload"));
+        assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_claims"));
+        assertEquals(1,quota.held(bucket()));
+        var disconnected=java.time.Instant.parse("2026-12-17T17:00:00Z");
+        for(long seconds:new long[]{0,29*86400L,30*86400L,31*86400L}) {
+            var now=disconnected.plusSeconds(seconds);
+            var day=QuotaProtocol.resolve(bucket().owner(),bucket().owner(),now,true).bucket();
+            assertNotNull(day);
+            var c=new CommentContext("FACEBOOK","PAGE","owner","a",2,"local","native","same-comment","query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");
+            String draft="reconnected-"+seconds;
+            assertTrue(replies().saveDraft(draft,c,0,11,"new approved text"));
+            assertTrue(replies().approve(draft,1,11,"new approved text"));
+            var identity=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,"owner","native",null,CommentContext.Parent.ROOT,null,"same-comment");
+            assertNull(replies().reserve(draft,1,"retry-"+seconds,identity,quota.reservation(day,1)));
+            assertEquals(1,number(db,"SELECT COUNT(*) FROM quota_reservations"));
+        }
+        // No expiry implementation is asserted here. Release needs owner-approved pruning and reconciliation.
+        assertFalse(quota.settle(ticket.attemptId(),QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED,true));
+    }
 }
