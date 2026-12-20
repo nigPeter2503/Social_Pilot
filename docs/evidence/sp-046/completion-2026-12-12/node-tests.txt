@@ -1,0 +1,47 @@
+✔ new authority is nine exact phases for one confirmed existing root, old six requests retained (7.4749ms)
+✔ owner, target, grant, URL expansion and out of order verify are rejected (4.0974ms)
+✔ failed share never unlocks another URL and cannot be retried (0.2733ms)
+✔ one reservation per phase, exact nonce window and no follower or tenth request (9.1561ms)
+✔ historical real follower reconciliation is distinct from new GET authority (16.1371ms)
+✔ four exact URLs have a bounded ten-phase budget; self approval is rejected (1.2059ms)
+✔ URL expansion, filter change, follower and retry are rejected (3.0479ms)
+✔ verify never becomes a measurement and cannot be reordered (0.7156ms)
+✔ permission refusal or omitted verify terminates the run, without promoting AVAILABLE (2.2107ms)
+✔ a full raw ledger still proves neither alignment nor numeric E/ER (0.6493ms)
+✔ replay, duplicate wire calls, early T2 and secret-bearing ledger fields fail closed (5.543ms)
+✔ one new GET only; eight same IDs/URLs reference old approval and six other slots stay frozen (4.9715ms)
+✔ Messenger/photo/absent/zero/stale/future UI counter and reused approval cannot authorize PUBLIC_VS (1.8032ms)
+✔ explicit resume permission and successful fresh verify required; no replay or target/grant expansion (1.3431ms)
+✔ T2 waits for each real T1 receipt; only the nine ordered phases can run (0.9695ms)
+✔ L1 receipt permits exactly one new URL without resetting five previous calls (2.7516ms)
+✔ alternate target or expanded URL/phase is rejected (2.0693ms)
+✔ host ledger cannot repeat L1 or arm any verify/collection after resolution (0.2351ms)
+✔ stale arm and malformed/duplicate/prior phase ledger fail closed (3.8005ms)
+✔ Messenger send without an observed counter supplies no positive or zero provider value (0.7869ms)
+✔ a feed reshare action alone is not an observed numeric counter either (0.1234ms)
+✔ a user-observed positive feed counter stays user evidence, never a provider sample (0.097ms)
+✔ photo UI or explicit UI zero do not establish positive feed shares (0.0992ms)
+✔ checking UI and seeing no counter is distinct from never checking; neither is numeric zero (0.8031ms)
+✔ unseen numeric guesses, vague strings, negatives, fractions and another target are rejected (5.3868ms)
+✔ proposal and historical authorization cannot arm a new phase (1.399ms)
+✔ exact independently approved request only, consumption is terminal (0.6956ms)
+✔ no target, grant, budget, phase or query expansion (1.8553ms)
+✔ user link and positive UI observation are inputs, never provider proof or approval (0.638ms)
+✔ one exact published_posts URL, no new post URL guessed and no old slots transferred (0.1125ms)
+✔ pfbid mapping needs provider permalink plus exact owner, not numeric string arithmetic (5.8327ms)
+✔ missing/null shares or provider errors stop rather than assign zero or retry (0.5266ms)
+✔ no fallback for empty, multiple or wrong post/alias; cursors and counts are not exported (0.3155ms)
+✔ future nine GETs have three URLs only after numeric target is resolved, no old VS3 (0.8861ms)
+✔ new receipt keeps four prior calls immutable and permits only the seven exact phases (2.303ms)
+✔ new approval cannot reset or enlarge old/new budgets or target (1.2133ms)
+✔ URL changes, parameter expansion and reordering are rejected (0.4815ms)
+✔ host cannot arm a collection after failed or missing VS2 result (0.3055ms)
+✔ stale nonce window, excess budget, duplicate and out-of-order phases fail closed (0.2887ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.8416

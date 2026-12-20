@@ -1,0 +1,46 @@
+{
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "rootCounts": {
+    "drafts": 0,
+    "channels": 2,
+    "channel_secret_cleanup": 0,
+    "briefs": 1,
+    "brief_sources": 0,
+    "brief_targets": 2,
+    "content_versions": 4,
+    "version_approvals": 2,
+    "published_posts": 2,
+    "comments": 0,
+    "comment_queries": 0,
+    "comment_membership": 0,
+    "publish_jobs": 1,
+    "publish_request_keys": 1
+  },
+  "sniHelperSha256": "c2a80d5d781df0538c1cffa314ceb21bdecd507803cbd8bdaac04204e97ed6ae",
+  "approvedMaxGet": 10,
+  "baselineTestApkSha256": "eb56d50ef671e13a80120416b24d4928b497ce617940f7ced1bb8cac9a65149f",
+  "pendingPublishJobs": 0,
+  "databaseVersion": 7,
+  "targetOwnership": "AWAIT_TEST_ONLY_LOCAL_READBACK",
+  "currentGrants": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "providerAccountId": "1427548503779474",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+    },
+    {
+      "channelId": "38f06776-583a-44d1-8c70-1ef90b264a90",
+      "providerAccountId": "17841459976957663",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "currentGrantSha256": "210863fc6c222fbb02ba3046550eb29590a991386aa090233bfba77b3d31082e"
+    }
+  ],
+  "rootTables": 14,
+  "usedGet": 0,
+  "status": "LOCAL_BASELINE_MATCH",
+  "originalAppApkSha256": "ae89aad6a47471f9246a35e12cd249575aec54fdaa7ff2763490021ea26d5ed7",
+  "proxyProbe": "NOT_RUN_YET"
+}

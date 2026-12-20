@@ -1,0 +1,92 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "candidateSource": "71845d6981fa81daf0ef58b606de9ff2718c2267",
+  "baselinePublicationHead": "b0687517d7558ce90c63bac705d47b48d2df4c15",
+  "androidSourceUnchanged": true,
+  "main": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "mainDatabaseVersion": 6,
+  "candidateDatabaseVersion": 5,
+  "production": "NOT_RUN_WAIT_MAIN_V7_SHA",
+  "newMetaRequests": 0,
+  "environment": {
+    "jdk": "Eclipse Adoptium21.0.13+9",
+    "gradle": "8.13",
+    "mode": "OFFLINE",
+    "sdk": "existing pr70-tools/sdk",
+    "provider": "FAKE/MO_PHONG for JVM; filtered API_THAT evidence for calculator replay"
+  },
+  "checks": {
+    "gradle": "BUILD_SUCCESSFUL_2m46s",
+    "tasks": {
+      "executed": 25,
+      "upToDate": 29
+    },
+    "assemble": "PASS_EXECUTED",
+    "jvm": {
+      "tests": 735,
+      "suites": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "execution": "NEW_RUN"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 8,
+      "execution": "NEW_RUN"
+    },
+    "analytics": "75/75 NEW_RUN MO_PHONG",
+    "calculator": "2 accounts delta/growth/provenance/week PASS NEW_RUN OFFLINE_REAL_EVIDENCE",
+    "device": "NOT_RERUN; historical API23/36 each37+6 on71845d6",
+    "ui": "NOT_RUN; no dashboard production UI in checkout"
+  },
+  "humanApprovals": 0,
+  "humanConsumerAck": "PENDING_CURRENT_SOURCE_BINDING",
+  "historicalSourceBlobs": "6/6 MATCH_LF_GIT_BLOBS",
+  "files": [
+    {
+      "path": "docs/verify-sp046-real-evidence.cjs",
+      "sha256": "8e06e6f4a3e2e904e4584ab55e8b30bc5ac21ee1513206d59ddbd6b9b411ee49"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/analytics/AnalyticsCalculator.java",
+      "sha256": "1bbf19daad50acebfcfb5748889fd04837ea0b8df235c38fd984cab601fe9f34"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/analytics/AnalyticsSource.java",
+      "sha256": "1ba90674c55fac2207dae6fc26823faa7dfad69ae18b65420512e6e017681cb3"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/contract/analytics/AnalyticsTypes.java",
+      "sha256": "52681c71c86c85aadec0ab35a16bfe8a781a5c8b255d2da639f52cc8f9153c56"
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "d8b93984c32fcba32d54efd88d5aab970babdfb49947404a7347d1bf1c1602f9"
+    },
+    {
+      "path": "docs/evidence/sp-046/review-2026-12-11/real-input-mapping.json",
+      "sha256": "46b93afdaf322fdf7e48556199ac4d545d18dde17b1e9d8885d0d5271eb954eb"
+    },
+    {
+      "path": "docs/evidence/sp-046/review-2026-12-11/build.txt",
+      "sha256": "1e28086bf0db07aece1aeea3473069a0190fda21116b54f7234da3db410d9560"
+    },
+    {
+      "path": "docs/evidence/sp-046/review-2026-12-11/calculator.txt",
+      "sha256": "7f0f0e66faf3179792abb16a6c4bda4b4cdf3eb4d437d0918d066307d972096d"
+    },
+    {
+      "path": "docs/evidence/sp-046/review-2026-12-11/analytics.txt",
+      "sha256": "2e4011ef36711891d256219d2497df8db0592e8810539974c39060eac2402ade"
+    }
+  ],
+  "limits": [
+    "No new Android production code/schema/contract changes",
+    "No Room mapper/repository/production v8 execution with real evidence",
+    "Fresh and1–7→8, shared wiring, integrated consumer/UI/offline/restart/reconciliation NOT_RUN"
+  ],
+  "logNormalization": "New text logs normalized LF/trailing whitespace only; historical source evidence untouched"
+}

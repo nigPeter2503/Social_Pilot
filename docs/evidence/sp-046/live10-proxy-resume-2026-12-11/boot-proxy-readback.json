@@ -1,0 +1,18 @@
+{
+  "listenerVerifiedBeforeBoot": true,
+  "proxyIgnoredWarning": false,
+  "savedOfflineStateInitially": {
+    "airplaneMode": 1,
+    "wifi": "DISABLED",
+    "activeDefaultNetwork": "none"
+  },
+  "corrected": {
+    "airplaneMode": 0,
+    "wifi": "ENABLED_CONNECTED",
+    "activeDefaultNetwork": "100",
+    "policyRoute": "default via 10.0.2.2 wlan0"
+  },
+  "initialProbeFailure": "NO_ROUTE_BECAUSE_SAVED_OFFLINE_STATE",
+  "routeReadinessGuardCorrection": "READ_ANDROID_POLICY_TABLES_NOT_ONLY_MAIN",
+  "metaUsedBeforeProbePass": 0
+}

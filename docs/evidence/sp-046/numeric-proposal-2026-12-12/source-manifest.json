@@ -1,0 +1,33 @@
+{
+  "ticket": "SP-046",
+  "parentHead": "7decccbbae84c39d6b5c4a9b6b20dd59cf9d000d",
+  "sourceIdentification": "PARENT_PLUS_LF_NORMALIZED_TEST_ONLY_OVERLAY",
+  "productionSourceUnchanged": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "lastActualMetaHarness": "76b6ce796949ed0997071eb476a7f533afd55d27",
+  "newMetaGet": 0,
+  "files": [
+    {
+      "path": "android/app/src/metricTest/java/com/socialpilot/app/core/Sp046ObservedPolicyProposal.java",
+      "sha256Lf": "a5dd409db60b83a3bd44e4fa2b5902a68e121b9042e7227f056ac70f14b3e77e"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/core/Sp046ObservedPolicyProposalTest.java",
+      "sha256Lf": "ccdc0d34cba27364f5cf1320acde8284b2365768a09caccf6bf0c322c205b6f9"
+    },
+    {
+      "path": "scripts/sp046-observed-follower-protocol.cjs",
+      "sha256Lf": "eac54d51af3613ab34d237837035800f56ece0f301f63559e00bca56f432149a"
+    },
+    {
+      "path": "scripts/sp046-observed-follower-protocol.test.cjs",
+      "sha256Lf": "a5777f0bc34b2fe62f0f452a2fe54fadc2b54815eb135ef2294c50b956199ed6"
+    },
+    {
+      "path": "docs/contracts/sp046-observed-follower-six-get-proposal.json",
+      "sha256Lf": "e23291b1112013474ab38358f645eadbcfc22f8bfdced0f31de4b97ebf7872a2"
+    }
+  ],
+  "prototypeRuntimeState": "JVM_ONLY_COMPILED_ANDROID_TEST_NOT_INSTALLED_NOT_LIVE",
+  "defaultProductionRegistryDtoSchemaChanged": false,
+  "actualSourceOfReplay": "docs/evidence/sp-046/public-share-live-2026-12-12/collection-readback.json"
+}
