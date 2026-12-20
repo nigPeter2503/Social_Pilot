@@ -4,6 +4,21 @@ import com.google.gson.Gson;
 import java.util.*;import java.util.concurrent.Executor;
 import org.junit.Test;import static org.junit.Assert.*;
 public class DurableReplyComposerTest {
+ @Test public void manualSendPinsApprovalAndQueuedSelectionOrEditCancelsIt(){
+  Queue io=new Queue(),ui=new Queue();Drafts d=new Drafts();int[] sends={0};
+  var suggestions=new ReplyComposer.Suggestions(){public void start(CommentContext x,ReplyComposer.Callback cb){}public void cancel(){}};
+  var composer=new DurableReplyComposer(d,suggestions,x->{},io,ui);
+  composer.select("a",context());io.drain();ui.drain();composer.edit("exact");io.drain();ui.drain();
+  composer.approve("exact");io.drain();ui.drain();
+  ReplySendAccess sender=(ctx,r,g,text)->{sends[0]++;assertEquals("exact",text);assertEquals(d.row.revision(),r);return CandidateReplyDispatcher.Outcome.SUCCESS;};
+  var outcomes=new ArrayList<CandidateReplyDispatcher.Outcome>();
+  composer.send(sender,outcomes::add);composer.send(sender,outcomes::add);io.drain();ui.drain();
+  assertEquals(1,sends[0]);assertTrue(outcomes.contains(CandidateReplyDispatcher.Outcome.SUCCESS));
+  composer.send(sender,outcomes::add);composer.edit("changed");io.drain();ui.drain();assertEquals(1,sends[0]);
+  composer.edit("exact");io.drain();ui.drain();composer.approve("exact");io.drain();ui.drain();
+  composer.send(sender,outcomes::add);composer.select("b",null);io.drain();ui.drain();assertEquals(1,sends[0]);
+  assertEquals("b",composer.state().selectionKey());
+ }
  @Test public void lostAuthorityBeforeQueuedSuggestionDoesNotCallAi(){
   Queue io=new Queue(),ui=new Queue();Drafts d=new Drafts();int[] calls={0};var s=new ReplyComposer.Suggestions(){public void start(CommentContext c,ReplyComposer.Callback callback){calls[0]++;}public void cancel(){}};
   var c=new DurableReplyComposer(d,s,x->{},io,ui);c.select("a",context());io.drain();ui.drain();d.allowed=false;c.suggest();io.drain();ui.drain();assertEquals(0,calls[0]);assertFalse(c.state().canSuggest());

@@ -62,6 +62,7 @@ import java.util.concurrent.Executors;
 
 public final class AppContainer {
     public com.socialpilot.app.data.repository.commentai.ReplyDraftAccess replyDrafts = com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.unavailable();
+    public com.socialpilot.app.data.repository.commentai.ReplySendAccess replySender = com.socialpilot.app.data.repository.commentai.ReplySendAccess.unavailable();
     public com.socialpilot.app.data.repository.commentai.SelectedCommentContext.Authority replyContextAuthority = facts -> null;
 
     public final ExecutorService io = Executors.newFixedThreadPool(4);

@@ -1,11 +1,12 @@
 package com.socialpilot.app.data.repository.commentai;
 import com.socialpilot.app.domain.commentai.*;
 import java.util.*;import java.util.concurrent.Executor;
-/** Serial IO controller; the UI never opens SQLite. No dispatch operation is exposed. */
+/** Serial IO controller; the UI never opens SQLite. Sending requires a separately bound IO port. */
 public final class DurableReplyComposer implements AutoCloseable {
  private final ReplyDraftAccess drafts;private final Executor io,ui;private final ReplyComposer.Observer observer;
  private final ArrayDeque<Runnable> commands=new ArrayDeque<>();private boolean draining;
  private final ReplyComposer composer;private volatile long epoch,displayOperation,aiOperation;private volatile boolean closed;
+ private volatile boolean sending;
  private volatile ReplyComposer.State visible=new ReplyComposer.State(null,"",ReplyComposer.Status.EDITING,null,false,false);
  private String key,lastSaved;private CommentContext context;private long revision,generation,workerEpoch,workerOperation;private boolean restoring,unboundEdits;
  public DurableReplyComposer(ReplyDraftAccess drafts,ReplyComposer.Suggestions suggestions,ReplyComposer.Observer observer,Executor io,Executor ui){
@@ -29,6 +30,24 @@ public final class DurableReplyComposer implements AutoCloseable {
  public void edit(String text){++aiOperation;command(()->{if(context==null)unboundEdits=true;composer.edit(text);});}
  public void suggest(){long a=++aiOperation;command(()->{if(!closed&&a==aiOperation){if(context!=null&&!drafts.current(context)){context=null;composer.invalidate();}else composer.suggest();}});}
  public void approve(String exact){long a=++aiOperation;command(()->{if(!closed&&a==aiOperation)composer.approve(exact);});}
+ public boolean sending(){return sending;}
+ public synchronized void send(ReplySendAccess sender,java.util.function.Consumer<CandidateReplyDispatcher.Outcome> callback){
+  Objects.requireNonNull(sender);Objects.requireNonNull(callback);
+  if(closed||sending||!sender.available()||visible.status()!=ReplyComposer.Status.APPROVED){
+   ui.execute(()->callback.accept(CandidateReplyDispatcher.Outcome.BLOCKED));return;
+  }
+  sending=true;long e=epoch,op=displayOperation;
+  enqueue(()->{
+   CandidateReplyDispatcher.Outcome outcome=CandidateReplyDispatcher.Outcome.BLOCKED;
+   try{
+    if(!closed&&e==epoch&&op==displayOperation&&context!=null&&drafts.current(context)
+       &&composer.state().status()==ReplyComposer.Status.APPROVED)
+     outcome=Objects.requireNonNull(sender.send(context,revision,generation,composer.state().text()));
+   }catch(RuntimeException uncertain){outcome=CandidateReplyDispatcher.Outcome.UNKNOWN;}
+   var result=outcome;
+   ui.execute(()->{sending=false;if(!closed&&e==epoch&&op==displayOperation)callback.accept(result);});
+  });
+ }
  public void cancel(){++aiOperation;command(composer::cancel);}
  public void invalidate(){++aiOperation;command(()->{context=null;composer.invalidate();});}
  private void command(Runnable task){if(closed)return;long e=epoch,op=++displayOperation;enqueue(()->{if(workerEpoch!=e)return;workerOperation=op;try{task.run();}catch(RuntimeException unavailable){context=null;composer.invalidate();}publish(composer.state(),e,op);});}

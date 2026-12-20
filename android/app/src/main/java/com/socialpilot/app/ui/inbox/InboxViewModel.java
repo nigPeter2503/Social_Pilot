@@ -30,7 +30,18 @@ public final class InboxViewModel extends AndroidViewModel {
     private volatile com.socialpilot.app.domain.commentai.CommentContext verifiedComposerContext;
     private final Object composerAiLock = new Object();
     private long composerAiGeneration;
+    public final MutableLiveData<String> sendStatus = new MutableLiveData<>("IDLE");
+    public boolean sendAvailable(){return container.replySender.available();}
+    public void sendApproved(){
+        if("SENDING".equals(sendStatus.getValue())||"SUCCESS".equals(sendStatus.getValue())||"UNKNOWN".equals(sendStatus.getValue()))return;
+        long selected=contextGeneration;
+        sendStatus.setValue("SENDING");
+        composer.send(container.replySender,outcome->{
+            if(active&&selected==contextGeneration)sendStatus.setValue(outcome.name());
+        });
+    }
     public void compose(InboxRepository.SelectedComment selected) {
+        sendStatus.setValue("IDLE");
         var q = selected.selection().query(); var c = selected.selection().comment();
         String key = new com.google.gson.Gson().toJson(java.util.Arrays.asList(q.queryFingerprint,c.observation.commentId,q.connectionRevision));
         long operation=++contextGeneration;

@@ -130,6 +130,13 @@ public final class InboxActivity extends AppCompatActivity {
         TextView status=new TextView(this); panel.addView(status);
         Button suggest=new Button(this); suggest.setText(R.string.reply_suggest); panel.addView(suggest);
         Button approve=new Button(this); approve.setText(R.string.reply_approve); panel.addView(approve);
+        Button send=new Button(this);send.setText(R.string.reply_send);panel.addView(send);
+        TextView sendState=new TextView(this);panel.addView(sendState);
+        Runnable updateSend=()->{
+            String outcome=model.sendStatus.getValue();
+            send.setEnabled(model.sendAvailable()&&model.composer.state().status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.APPROVED
+                    &&!("SENDING".equals(outcome)||"SUCCESS".equals(outcome)||"UNKNOWN".equals(outcome)));
+        };
         text.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
             public void onTextChanged(CharSequence s,int start,int before,int count) {
@@ -138,6 +145,10 @@ public final class InboxActivity extends AppCompatActivity {
             public void afterTextChanged(android.text.Editable s) {}
         });
         suggest.setOnClickListener(v -> model.composer.suggest());
+        send.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(R.string.reply_send_confirm)
+                .setMessage(model.composer.state().text())
+                .setPositiveButton(R.string.reply_send,(dialog,which)->model.sendApproved())
+                .setNegativeButton(android.R.string.cancel,null).show());
         approve.setOnClickListener(v -> {
             String exact=text.getText().toString();
             new AlertDialog.Builder(this).setTitle(R.string.reply_confirm).setMessage(exact)
@@ -155,11 +166,18 @@ public final class InboxActivity extends AppCompatActivity {
             else if(state.canSuggest()||state.canApprove())message=R.string.reply_ready;
             else message=R.string.reply_unavailable;
             status.setText(message);
+            updateSend.run();
+        };
+        androidx.lifecycle.Observer<String> sendObserver=outcome->{
+            int label=switch(outcome){case "SENDING"->R.string.reply_sending;case "SUCCESS"->R.string.reply_sent;
+                case "UNKNOWN"->R.string.reply_send_unknown;case "BLOCKED"->R.string.reply_send_blocked;default->0;};
+            sendState.setText(label==0?"":getString(label));updateSend.run();
         };
         model.composerState.observe(this,observer);
+        model.sendStatus.observe(this,sendObserver);
         composerDialog=new AlertDialog.Builder(this).setTitle(R.string.reply_title).setView(panel)
             .setNegativeButton(android.R.string.cancel,null).create();
-        composerDialog.setOnDismissListener(dialog -> { model.composerState.removeObserver(observer); model.composer.cancel(); });
+        composerDialog.setOnDismissListener(dialog -> { model.composerState.removeObserver(observer);model.sendStatus.removeObserver(sendObserver); model.composer.cancel(); });
         composerDialog.show();
     }
     private void bindFilters(CommentInbox.Snapshot snapshot) {

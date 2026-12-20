@@ -9,6 +9,25 @@ import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 import static org.junit.Assert.*;
 @RunWith(AndroidJUnit4.class)
 public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
+    @Test public void composerApprovalCanSendThroughSqlAccessAndCandidateDispatcher() {
+        var store=store();var c=context("a",1);
+        var access=new com.socialpilot.app.data.repository.commentai.SqlReplyDraftAccess(store);
+        var calls=new java.util.concurrent.atomic.AtomicInteger();
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(),payload->{
+            assertEquals("exact manual text",payload.exactText());calls.incrementAndGet();return "123";
+        });
+        var suggestions=new ReplyComposer.Suggestions(){public void start(CommentContext x,ReplyComposer.Callback cb){}public void cancel(){}};
+        var composer=new com.socialpilot.app.data.repository.commentai.DurableReplyComposer(access,suggestions,s->{},Runnable::run,Runnable::run);
+        composer.select("selected",c);composer.edit("exact manual text");composer.approve("exact manual text");
+        assertEquals(ReplyComposer.Status.APPROVED,composer.state().status());
+        var sender=access.sender(dispatcher,"qa",(database,attempt)->true);
+        var result=new java.util.concurrent.atomic.AtomicReference<com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome>();
+        composer.send(sender,result::set);
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS,result.get());
+        composer.send(sender,result::set);
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.BLOCKED,result.get());
+        assertEquals(1,calls.get());composer.close();
+    }
     protected void featureSchema(SupportSQLiteDatabase db){SqlReplyStore.createCandidateSchema(db);}
     private CommentContext context(String channel,long revision){return new CommentContext("FACEBOOK","PAGE","account-"+channel,channel,revision,"local","native","comment","query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");}
     private SqlReplyStore store(){return new SqlReplyStore(db,c->true,id->new SqlReplyStore.ProtectedIdentity("synthetic-key-"+id.canonicalAccountId(),"synthetic-target-"+id.canonicalAccountId()));}
