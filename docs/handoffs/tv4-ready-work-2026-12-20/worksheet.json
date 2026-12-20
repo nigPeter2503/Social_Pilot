@@ -95,6 +95,14 @@
       "evidenceHead": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
       "supplement": "../../evidence/sp-056/tv4-qa-2026-12-20/samsung.json",
       "scope": "INBOX_PREFLIGHT_ONLY"
+    },
+    {
+      "id": "E100",
+      "kind": "REAL_PROVIDER_READ_AND_OFFLINE_READBACK_QA",
+      "topics": ["F6.B1", "F9.B2"],
+      "evidenceHead": "f987d1313a29648c2634e04f152c7db0c8320d0d",
+      "supplement": "../../evidence/sp-056/tv4-qa-2026-12-20/emulator.json",
+      "scope": "EMULATOR_LIVE_READ_AND_OFFLINE_CACHE"
     }
   ],
   "contribution": {

@@ -12,6 +12,8 @@ SP-057 và SP-058 có thể tra [supplement.json](supplement.json) để lấy �
 
 E095 đối chiếu hai nhóm fixture với các bộ đếm riêng. Ca Inbox main không có bộ đếm provider toàn app. E096 dùng SHA của bản có mã hồi quy để truy log. Log đỏ ghim bản trước sửa, log xanh mang SHA checkout gốc từ runner. E097 dùng 4 ca calibration bằng output mô phỏng. Kết quả này kiểm đường chấm và ledger, còn đánh giá chất lượng model chờ chạy thật theo protocol đã duyệt.
 
-[Biên nhận Samsung](samsung.json) tách kết quả callback khỏi bước kiểm đầu vào Inbox. Cả hai đều được dẫn trong worksheet SP-057/058.
+[Biên nhận Samsung](samsung.json) tách kết quả callback khỏi bước kiểm đầu vào Inbox.
+
+**E100** ghi lượt đọc thật sau khi cấp lại OAuth trên máy ảo API 37. Một bài Facebook và một bài Instagram đều đồng bộ đủ 4 bình luận, checkpoint `COMPLETE`, quyền `READ_COMMENTS=AVAILABLE`. Sau khi mở lại tiến trình khi ngắt mạng, cả hai vẫn đọc được đúng 4 bình luận đã lưu với 0 GET. Lượt đầu đã xác minh quyền và lưu bài, nhưng đồng bộ dừng do kích thước trang vượt giới hạn. Lượt chạy lại dùng giới hạn sẵn có của app và giữ đúng hai bài đã xác minh. Kết quả dùng cho F6.B1 và F9.B2 ở mức QA trên máy ảo. [Biên nhận E100](emulator.json)
 
 Chạy `node docs/verify-sp-056.cjs` và `node docs/evidence/sp-056/tv4-qa-2026-12-20/verify.cjs` từ checkout #153. Có thể truyền ba đường dẫn checkout theo thứ tự #149, #150, #151 để so byte của các hiện vật lịch sử với commit công bố. Ma trận có 44 mục bắt buộc, 2 optional, 0 đạt chính thức. RC chưa khóa và video chưa quay.

@@ -5,6 +5,7 @@ const matrix = require('../matrix.json');
 const previous = require('../owner-qa-2026-12-19/supplement.json');
 const packet = require('./supplement.json');
 const samsung = require('./samsung.json');
+const emulator = require('./emulator.json');
 const worksheet = require('../../../handoffs/tv4-ready-work-2026-12-20/worksheet.json');
 
 const rows = matrix.rows.filter(row => !row.optional);
@@ -73,6 +74,28 @@ for (const entry of samsung.evidence) {
 assert.deepEqual([worksheet.officiallyAccepted, worksheet.rc, worksheet.locked, worksheet.video],
   [0, null, false, 'NOT_RECORDED']);
 
+assert.equal(emulator.id, 'E100');
+assert.ok(!evidenceIds.has(emulator.id));
+assert.ok(!samsung.evidence.some(entry => entry.id === emulator.id));
+assert.equal(emulator.acceptance, false);
+assert.match(emulator.appSourceCommit, /^[a-f0-9]{40}$/);
+assert.match(emulator.appApkSha256, /^[a-f0-9]{64}$/);
+assert.equal(emulator.cacheVerifiedAfterProcessRestart, true);
+assert.equal(emulator.offlineCommentIdsMatched, true);
+assert.equal(emulator.replySends, 0);
+assert.deepEqual(emulator.channels.map(channel => channel.platform), ['FACEBOOK', 'INSTAGRAM']);
+for (const channel of emulator.channels) {
+  assert.deepEqual([channel.readComments, channel.cacheState, channel.onlineCount, channel.offlineCount, channel.offlineGetCount],
+    ['AVAILABLE', 'COMPLETE', 4, 4, 0]);
+  assert.ok(channel.successfulSyncHttpStatuses.length > 0);
+  assert.ok(channel.successfulSyncHttpStatuses.every(status => status === 200));
+}
+for (const requirement of emulator.requirements) assert.ok(rows.some(row => row.id === requirement), requirement);
+const emulatorHandoff = worksheet.qaEvidence.find(item => item.id === emulator.id);
+assert.equal(emulatorHandoff?.evidenceHead, emulator.appSourceCommit);
+assert.equal(emulatorHandoff?.scope, emulator.scope);
+assert.equal(emulatorHandoff?.supplement, '../../evidence/sp-056/tv4-qa-2026-12-20/emulator.json');
+
 if (paths.length > 0) {
   const inbox = JSON.parse(bytesByName.get('inbox-receipt.json'));
   assert.equal(inbox.data, 'SYNTHETIC');
@@ -91,6 +114,6 @@ if (paths.length > 0) {
   assert.equal(ai.autoReplyEnabled, false);
 }
 console.log(JSON.stringify({
-  evidence: packet.evidence.length + samsung.evidence.length, artifactBytesVerified: bytesByName.size,
+  evidence: packet.evidence.length + samsung.evidence.length + 1, artifactBytesVerified: bytesByName.size,
   required: rows.length, optional: 2, accepted: 0, rc: null, locked: false, videoRecorded: false
 }));

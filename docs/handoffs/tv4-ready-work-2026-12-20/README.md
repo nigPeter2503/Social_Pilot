@@ -9,3 +9,5 @@
 | Thiện | Giao bộ SP-058 đúng RC gồm APK/link/hash/signer/version, log cài mới/nâng cấp trên máy đích và máy thứ hai, signoff cùng link video đã mở thử. |
 
 QA có thể dùng cho báo cáo diễn tập ngay. Các trường phát hành/thiết bị/ký/video trong worksheet để trống cho đến khi có biên nhận.
+
+[E100](../../evidence/sp-056/tv4-qa-2026-12-20/emulator.json) bổ sung kết quả đọc thật và đọc lại cache offline cho Facebook và Instagram sau khi cấp lại OAuth. Dùng kết quả này cho phần kiểm thử Inbox trên máy ảo.
