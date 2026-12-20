@@ -1,0 +1,53 @@
+{
+  "pr": 152,
+  "head": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+  "status": "CANDIDATE_KEEP",
+  "renderedSamples": [
+    {
+      "code": "OBSERVATION",
+      "resource": "report_observation",
+      "decision": "KEEP",
+      "values": "Observation — fixture-row",
+      "values-en": "Observation — fixture-row",
+      "values-vi": "Quan sát — fixture-row"
+    },
+    {
+      "code": "INSUFFICIENT_DATA",
+      "resource": "report_insufficient",
+      "decision": "KEEP",
+      "values": "Insufficient data — fixture-row",
+      "values-en": "Insufficient data — fixture-row",
+      "values-vi": "Chưa đủ dữ liệu — fixture-row"
+    },
+    {
+      "code": "CONTENT_MAY_CONTRIBUTE",
+      "resource": "report_hypothesis",
+      "decision": "KEEP",
+      "values": "Unverified hypothesis: content may contribute — fixture-row",
+      "values-en": "Unverified hypothesis: content may contribute — fixture-row",
+      "values-vi": "Giả thuyết chưa kiểm chứng: nội dung có thể góp phần — fixture-row"
+    },
+    {
+      "code": "COLLECT_MORE",
+      "resource": "report_collect",
+      "decision": "KEEP",
+      "values": "Next week: collect more data — fixture-row",
+      "values-en": "Next week: collect more data — fixture-row",
+      "values-vi": "Tuần tới: thu thập thêm dữ liệu — fixture-row"
+    },
+    {
+      "code": "REVIEW_CONTENT",
+      "resource": "report_review",
+      "decision": "KEEP",
+      "values": "Next week: review content — fixture-row",
+      "values-en": "Next week: review content — fixture-row",
+      "values-vi": "Tuần tới: xem lại nội dung — fixture-row"
+    }
+  ],
+  "checks": [
+    "default EN matches explicit EN",
+    "VI and EN match handoff",
+    "one rowId placeholder each",
+    "activity references all five resources and formats with report locale"
+  ]
+}
