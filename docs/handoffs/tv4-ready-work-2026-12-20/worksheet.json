@@ -1,0 +1,158 @@
+{
+  "status": "READY_FOR_QA_HANDOFF_RELEASE_FIELDS_PENDING",
+  "workingPr": 153,
+  "workingHead": "e7205b859d70566ce6ab1a9fb44e23f5ea903466",
+  "qaEvidence": [
+    {
+      "id": "E091",
+      "kind": "REAL_PUBLIC_SOURCE_QA",
+      "topics": [
+        "F3.N1"
+      ],
+      "evidenceHead": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json",
+      "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E092",
+      "kind": "SIMULATED_OAUTH_HTTPS_QA",
+      "topics": [
+        "F1.B1"
+      ],
+      "evidenceHead": "1d51a72851b9e9bc6520c58495f1b0219fcadba5",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json",
+      "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E093",
+      "kind": "OWNER_REPORT_ONLY",
+      "topics": [
+        "SP-052",
+        "SP-058"
+      ],
+      "evidenceHead": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json",
+      "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E094",
+      "kind": "OWNER_QA_RECEIPT_AND_DEVICE_LOGS",
+      "topics": [
+        "SP-052",
+        "SP-058"
+      ],
+      "evidenceHead": "18e8f91f9a5bd0f62aa4fcdb1069d795b33f9821",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json",
+      "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E095",
+      "kind": "ANDROID_API36_OFFLINE_FIXTURE",
+      "topics": [
+        "F6.B1",
+        "F6.B4",
+        "F9.B2"
+      ],
+      "evidenceHead": "2c5fc052e6999f4203e96c1a00eb554379ad4339",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/tv4-qa-2026-12-20/supplement.json",
+      "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E096",
+      "kind": "ANDROID_API36_CANDIDATE_REGRESSION",
+      "topics": [
+        "F7.N3"
+      ],
+      "evidenceHead": "9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/tv4-qa-2026-12-20/supplement.json",
+      "scope": "REHEARSAL_QA"
+    },
+    {
+      "id": "E097",
+      "kind": "JVM_FAKE_PROVIDER_WITH_LEDGER",
+      "topics": [
+        "F6.B3",
+        "F6.B4",
+        "F6.B5",
+        "F7.N2"
+      ],
+      "evidenceHead": "8197c55f4e6d1980d24130d0d96e73f1d9010db2",
+      "supplement": "https://github.com/nigPeter2503/Social_Pilot/blob/e7205b859d70566ce6ab1a9fb44e23f5ea903466/docs/evidence/sp-056/tv4-qa-2026-12-20/supplement.json",
+      "scope": "REHEARSAL_QA"
+    }
+  ],
+  "contribution": {
+    "owner": "bob35306",
+    "acceptance": false,
+    "prSources": {
+      "inboxReadback": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7864102982",
+      "analytics": "https://github.com/nigPeter2503/Social_Pilot/pull/127",
+      "composer": "https://github.com/nigPeter2503/Social_Pilot/pull/149",
+      "goal": "https://github.com/nigPeter2503/Social_Pilot/pull/150",
+      "rulesAndDryRun": "https://github.com/nigPeter2503/Social_Pilot/pull/151",
+      "weeklyReport": "https://github.com/nigPeter2503/Social_Pilot/pull/152",
+      "matrix": "https://github.com/nigPeter2503/Social_Pilot/pull/153"
+    }
+  },
+  "counts": {
+    "required": 44,
+    "optional": 2
+  },
+  "officiallyAccepted": 0,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "waiting": [
+    {
+      "owner": "Minh",
+      "fields": [
+        "androidReleaseSha",
+        "backendReleaseSha",
+        "httpsHostname",
+        "oauthCallback",
+        "sp052CaseResults"
+      ]
+    },
+    {
+      "owner": "Đạt",
+      "fields": [
+        "sp057ReportUrl",
+        "sp057ReleaseMatch"
+      ]
+    },
+    {
+      "owner": "Thiện",
+      "fields": [
+        "apkUrl",
+        "apkSha256",
+        "apkSignerSha256",
+        "buildVersion",
+        "cleanInstallReceipt",
+        "versionUpgradeReceipt",
+        "secondDeviceReceipt",
+        "ownerSignoff",
+        "videoUrl",
+        "videoReadback"
+      ]
+    }
+  ],
+  "release": {
+    "androidReleaseSha": null,
+    "backendReleaseSha": null,
+    "httpsHostname": null,
+    "oauthCallback": null,
+    "sp052CaseResults": null,
+    "sp057ReportUrl": null,
+    "sp057ReleaseMatch": null,
+    "apkUrl": null,
+    "apkSha256": null,
+    "apkSignerSha256": null,
+    "buildVersion": null,
+    "cleanInstallReceipt": null,
+    "versionUpgradeReceipt": null,
+    "secondDeviceReceipt": null,
+    "ownerSignoff": null,
+    "videoUrl": null,
+    "videoReadback": null
+  }
+}
