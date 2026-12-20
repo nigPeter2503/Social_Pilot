@@ -1,0 +1,9 @@
+{
+  "events": 172,
+  "graphTlsReservations": 4,
+  "upstreamConnected": 4,
+  "otherRejectedConnects": 45,
+  "probe403Events": 1,
+  "wholeAppZeroIoClaim": false,
+  "filteredAuthorities": true
+}

@@ -1,0 +1,11 @@
+android/app/build/outputs/apk/debug/app-debug.apk: 1 file pushed, 0 skipped. 50.9 MB/s (8414039 bytes in 0.158s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+
+Success
+
+android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk: 1 file pushed, 0 skipped. 37.6 MB/s (1261723 bytes in 0.032s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+
+Success

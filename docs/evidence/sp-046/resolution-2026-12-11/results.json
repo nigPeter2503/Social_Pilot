@@ -1,0 +1,91 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "c4c2ff01ba0491e998abfbaa5d9fbc3b4d771190",
+  "status": "PASS_OFFLINE_HANDOFF_AND_TARGET_RESOLUTION_READINESS_WAITING_ONE_GET_APPROVAL",
+  "newMetaGet": 0,
+  "cumulativeUsedGet": 5,
+  "cumulativeApprovedCeiling": 11,
+  "oldCollectionSlotsFrozen": 6,
+  "oldLiveStatus": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED",
+  "productionSource": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "runtimeHarnessSource": "b0ed3a7ae21d2c25797747fa4f998cda7f06a604",
+  "productionOrSchemaChanged": false,
+  "cloneBooted": false,
+  "apkInstalled": false,
+  "originalDataTouched": false,
+  "tests": {
+    "jvm": {
+      "lintErrors": 0,
+      "errors": 0,
+      "tests": 817,
+      "suites": 59,
+      "lintWarnings": 74,
+      "failures": 0
+    },
+    "node": "18/18_PASS",
+    "addedJvmCases": 2,
+    "newDeviceRuns": 0,
+    "priorScopedApi23And36": "88+6/API_SOURCE_458AC44_NOT_RERUN"
+  },
+  "findings": {
+    "verifiedQueryIsNotMeasurement": "RAW_ABSENT_NOT_SYNCED_NO_SYNTHETIC_IDS_OR_COUNTS",
+    "sequentialEndpointAlignment": "INCOMPATIBLE_PERIOD_EVEN_SAME_COLLECTION_AND_ALIGNMENT_TAG_WHEN_OBSERVED_AT_DIFFERS",
+    "handoffStaleMainV7Gate": "FIXED_CURRENT_PREFIX_PRESERVE_HISTORY",
+    "replacementInput": "USER_PFBID_AND_POSITIVE_UI_SHARE_RECORDED_NO_GUESSED_NUMERIC_ID"
+  },
+  "proposal": "docs/contracts/sp046-replacement-target-proposal.json",
+  "requestedNow": {
+    "phase": "RESOLVE_L1",
+    "url": "https://graph.facebook.com/v27.0/1427548503779474/published_posts?fields=id%2Cfrom%7Bid%7D%2Cpermalink_url%2Ccreated_time%2Cshares&limit=1",
+    "maxGet": 1,
+    "approved": 0,
+    "used": 0
+  },
+  "futureNumericTarget": null,
+  "futureNineGetBudget": "FORECAST_ONLY_NOT_AUTHORIZED_NO_EXACT_URLS_UNTIL_NUMERIC_ID_RESOLVED",
+  "nextMaxActualUsedIfApproved": 6,
+  "completionGuaranteedByDiscoveryOrRawGets": false,
+  "remainingInputs": [
+    {
+      "owner": "User",
+      "part": "Approve one exact RESOLVE_L1 GET; confirm returned numeric identity if permalink lacks pfbid"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045",
+        "SP-046"
+      ],
+      "part": "Provider share/owner proof then separately scoped raw T1/T2 and readback"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "part": "Independent compatible observedAt/basis/bounds alignment source; no timestamp rewriting"
+    },
+    {
+      "owner": "Nghị; Minh if OAuth/Insights needed",
+      "tasks": [
+        "SP-018",
+        "SP-066",
+        "SP-020"
+      ],
+      "part": "Supported equivalent impression or explicitly scoped alternative formula; correct permissions/tasks if Insights chosen"
+    },
+    {
+      "owner": "Thiện",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "part": "Consumer ACK on production458ac44 binding and DTO0.1.0 lifecycle/null policy"
+    }
+  ],
+  "ticketComplete": false
+}

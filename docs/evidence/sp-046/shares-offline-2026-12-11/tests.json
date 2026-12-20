@@ -1,0 +1,20 @@
+[
+  {
+    "tests": 811,
+    "suites": 58,
+    "lintWarnings": 74,
+    "failures": 0,
+    "context": "D:/CNTT/mobile/Social_Pilot-SP046-production/android/app",
+    "errors": 0,
+    "lintErrors": 0
+  },
+  {
+    "tests": 791,
+    "suites": 56,
+    "lintWarnings": 74,
+    "failures": 0,
+    "context": "D:/CNTT/mobile/tmp/sp046-live10-20261211/source-v7/android/app",
+    "errors": 0,
+    "lintErrors": 0
+  }
+]

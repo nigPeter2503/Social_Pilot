@@ -1,0 +1,76 @@
+{
+  "databaseVersion": 7,
+  "rootTables": 14,
+  "rootCountsUnchanged": true,
+  "currentGrantDigestsUnchanged": true,
+  "snapshots": 6,
+  "attempts": 6,
+  "exact": [
+    {
+      "input": "F2",
+      "snapshotId": "b91d4155-88db-4db0-a145-9cbd1d5530c9",
+      "collectionId": "d855ff07-9891-4a1c-bf0e-b5e61a096722",
+      "attemptIds": [
+        "3fabfe2f-5fae-4f19-920d-d7b238e3ad66"
+      ],
+      "exactSamplesAndAttempts": true
+    },
+    {
+      "input": "F3",
+      "snapshotId": "83534a4c-d849-40a3-9bb8-2e1fe0d24316",
+      "collectionId": "d97deb19-aa49-4bd9-b223-f3b0d0fc531f",
+      "attemptIds": [
+        "0e878739-32b4-4498-b4fd-eb3f7c6f4d70"
+      ],
+      "exactSamplesAndAttempts": true
+    },
+    {
+      "input": "I2",
+      "snapshotId": "2bd526a1-65d6-44d7-bbff-b59d8ed1f7a8",
+      "collectionId": "9d937820-7a27-4378-bb3f-4bd8a9baeeeb",
+      "attemptIds": [
+        "73ebaf96-d28a-44e2-b1ff-8a1e8a572ff8"
+      ],
+      "exactSamplesAndAttempts": true
+    },
+    {
+      "input": "I3",
+      "snapshotId": "4c8dcd9e-c47d-4c87-8c93-afa3df5c2ae5",
+      "collectionId": "be4f3d75-b188-4fd0-a126-10ccec7226c8",
+      "attemptIds": [
+        "acdb05b8-ab43-436f-bf1d-7dc1014efe36"
+      ],
+      "exactSamplesAndAttempts": true
+    },
+    {
+      "input": "preflight-reach-T1",
+      "snapshotId": "5ce8aeb2-ac07-4475-b425-f559c6f05b37",
+      "collectionId": "b2a21213-d1a1-4a81-9383-5ca089d7c65a",
+      "attemptIds": [
+        "35c6738f-ba6d-4c29-8ccb-c676bd766a82"
+      ],
+      "exactSamplesAndAttempts": true
+    },
+    {
+      "input": "preflight-reach-T2",
+      "snapshotId": "b3e5aa30-0bb9-483a-8c5d-f5f67037691d",
+      "collectionId": "e64bdef6-ff0f-4592-952f-4294d8fcad19",
+      "attemptIds": [
+        "43466e99-dc8c-4ef0-b34e-90d06b1985d9"
+      ],
+      "exactSamplesAndAttempts": true
+    }
+  ],
+  "cleanup": {
+    "productionAppUnchanged": true,
+    "baselineTestRestored": true,
+    "originalFileLength": 9702211584,
+    "gateArmed": false,
+    "metaGet": 0,
+    "originalHashRecomputed": false,
+    "gateListener": false,
+    "cloneStopped": true,
+    "originalLastWriteUtc": "2026-12-09T10:44:22.9214360Z",
+    "originalLengthAndMtimeUnchanged": true
+  }
+}

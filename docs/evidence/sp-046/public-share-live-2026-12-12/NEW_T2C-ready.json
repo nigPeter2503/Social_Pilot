@@ -1,0 +1,82 @@
+{
+  "phase": "NEW_T2C",
+  "pid": 7671,
+  "at": 1797065332186,
+  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+  "providerAccountId": "1427548503779474",
+  "postId": "1427548503779474_122117042619532657",
+  "revision": 1,
+  "publicShareApproval": "SP046_PUBLIC_SHARE_RESUME_20261212_ONE_PLUS8",
+  "userConfirmedTarget": true,
+  "providerPfbidMappingVerified": false,
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER",
+  "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+  "ownedTargetStatus": "FOUND",
+  "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+  "ownershipEvidenceRef": "fb-post-from",
+  "historicalPhaseReceipts": {
+    "used": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": true,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": true,
+      "RESOLVE_L1": true
+    },
+    "passed": {
+      "O1": true,
+      "VR": true,
+      "VC": true,
+      "VS": false,
+      "T1R": false,
+      "T1C": false,
+      "T1S": false,
+      "T2R": false,
+      "T2C": false,
+      "T2S": false,
+      "VS2": false,
+      "RESOLVE_L1": false
+    }
+  },
+  "phaseReceipts": {
+    "used": {
+      "PUBLIC_VS": true,
+      "NEW_VR": true,
+      "NEW_VC": true,
+      "NEW_T1R": true,
+      "NEW_T1C": true,
+      "NEW_T1S": true,
+      "NEW_T2R": true,
+      "NEW_T2C": false,
+      "NEW_T2S": false
+    },
+    "passed": {
+      "PUBLIC_VS": true,
+      "NEW_VR": true,
+      "NEW_VC": true,
+      "NEW_T1R": true,
+      "NEW_T1C": true,
+      "NEW_T1S": true,
+      "NEW_T2R": true,
+      "NEW_T2C": false,
+      "NEW_T2S": false
+    }
+  },
+  "failedPrerequisites": {
+    "d1Passed": false,
+    "newVsUsed": true,
+    "d1ReceivedAt": 1797060381836,
+    "newVsPassed": false,
+    "d1Used": true
+  },
+  "releaseExistingApproved": true,
+  "approvedUrl": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+  "nonce": "f177d96f2df843eb9b06f6625fff59ef",
+  "limit": 1
+}

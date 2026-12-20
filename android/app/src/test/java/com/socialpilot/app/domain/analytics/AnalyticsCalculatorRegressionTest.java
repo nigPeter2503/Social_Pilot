@@ -56,6 +56,22 @@ public final class AnalyticsCalculatorRegressionTest {
         Sample b = sample(COMMENT, "p", END, 1L, SCOPE, EvidenceSource.MO_PHONG, "w", START, END - 1, ObservedAtBasis.PROVIDER);
         assertEquals(CalculationReason.INCOMPATIBLE_PERIOD, AnalyticsCalculator.componentCompatibility(a, b));
     }
+    @Test public void sequentialEndpointClocksCannotBeAlignedByCollectionNameOrApprovalAlone() {
+        java.util.function.Function<Sample, Sample> sameCollection = value -> {
+            MetricSource p = value.provenance();
+            return new Sample(value.definition(), value.subject(), value.value(), value.missingReason(),
+                    new MetricSource(p.snapshotId(), "MO_PHONG-same-T2", p.scope(), p.entityId(), p.definitionId(),
+                            p.source(), p.sourceRef(), p.observedAt(), p.observedAtBasis(), p.collectedAt(),
+                            p.providerPeriodStart(), p.providerPeriodEnd(), p.providerApiVersion()), "MO_PHONG-reviewed-window");
+        };
+        Sample reaction = sameCollection.apply(sample(REACTION, "p", END, 12L));
+        Sample comment = sameCollection.apply(sample(COMMENT, "p", END + 1, 3L));
+        Sample share = sameCollection.apply(sample(SHARE, "p", END + 2, 5L));
+        var result = AnalyticsCalculator.engagement(reaction, comment, share);
+        assertNull(result.value());
+        assertEquals(CalculationReason.INCOMPATIBLE_PERIOD, result.reason());
+        assertEquals(List.of(END, END + 1, END + 2), result.provenance().stream().map(MetricSource::observedAt).toList());
+    }
     @Test public void exactEngagementCountAboveDoubleIntegerRange() {
         var e = AnalyticsCalculator.engagement(sample(REACTION, "p", END, 9007199254740993L),
                 sample(COMMENT, "p", END, 1L), sample(SHARE, "p", END, 1L));
