@@ -1,0 +1,14 @@
+{
+  "priorUsedGet": 4,
+  "approvedCumulativeCeiling": 11,
+  "cumulativeUsedGet": 5,
+  "status": "STOPPED_VS2_SHARES_ABSENT_PROVIDER_OMITTED",
+  "T2": "NOT_RUN",
+  "retryAllowed": false,
+  "VS": "FAILED_UNCHANGED",
+  "T1": "NOT_RUN",
+  "gateClosed": true,
+  "newUsedGet": 1,
+  "unusedOldCollectionSlots": 6,
+  "VS2": "FAILED_HTTP200_ID_MATCH_NO_ERROR_SHARES_ABSENT"
+}

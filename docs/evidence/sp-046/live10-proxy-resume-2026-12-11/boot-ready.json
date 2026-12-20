@@ -1,0 +1,7 @@
+{
+  "graphArm": "{}",
+  "boot": "READY",
+  "avd": "SP045_Live",
+  "bootProxyIgnored": false,
+  "proxy": "10.0.2.2:18888"
+}

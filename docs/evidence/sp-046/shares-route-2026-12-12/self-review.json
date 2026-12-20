@@ -1,0 +1,23 @@
+{
+  "ticket": "SP-046",
+  "kind": "AUTHOR_SELF_REVIEW_NOT_HUMAN_APPROVAL",
+  "checks": {
+    "evidenceBeforeFix": "NO_PROVIDER_ROOT_CAUSE_CLAIM_OR_PRODUCTION_PATCH",
+    "rawProviderOmissionNotFilledWithZero": "PASS",
+    "rootAndGrantAndHistoricalReceiptsBound": "PASS",
+    "separateApprovalAndOneUseBudget": "PASS",
+    "nestedPermissionErrorsStop": "PASS",
+    "noTargetFollowOrPagingOrAutoResume": "PASS",
+    "tokenRemainsOnCloneNoAppSecret": "PASS",
+    "v7OverlayCompileAndUnit": "PASS",
+    "sourceAndArtifactPin": "PASS",
+    "defaultExecution": "SKIP_UNLESS_SEPARATE_OPT_IN_ARGS_AND_HOST_ARM",
+    "sourceProvenance": "NO_NEW_LIVE_OR_DEVICE_RUN_CLAIM"
+  },
+  "remaining": [
+    "New exact D1 approval and runtime preflight/proxy/probes/gate binding",
+    "Actual provider response; no guarantee this diagnostic yields shares",
+    "RawT1T2/independent alignment/denominator and consumer ACK",
+    "Two human approvals/exact publication-head CI before normal merge"
+  ]
+}

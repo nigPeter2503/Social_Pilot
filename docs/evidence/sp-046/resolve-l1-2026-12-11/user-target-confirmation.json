@@ -1,0 +1,14 @@
+{
+  "source": "USER_CHAT",
+  "date": "2026-12-11",
+  "question": "Provider numeric canonical post is the same post as the supplied pfbid link?",
+  "answer": "Đúng bài tôi đã gửi",
+  "confirmedPostId": "1427548503779474_122117042619532657",
+  "canonicalLink": "https://www.facebook.com/1427548503779474/posts/122117042619532657",
+  "userPfbid": "pfbid0ksiaWjsF5JFcbeiAxb6pdgEbtvdBfcAAyLoCVM9ACWH8smqMJU5CTAx9oFqu13cql",
+  "providerOwnerId": "1427548503779474",
+  "providerPfbidMappingVerified": false,
+  "shareCountVerified": false,
+  "additionalGetApproved": 0,
+  "doesNotRetroactivelyPassL1": true
+}

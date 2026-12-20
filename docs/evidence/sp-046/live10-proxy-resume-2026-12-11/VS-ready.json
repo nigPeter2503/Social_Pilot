@@ -1,0 +1,18 @@
+{
+  "phase": "VS",
+  "pid": 8669,
+  "at": 1796998153811,
+  "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+  "providerAccountId": "1427548503779474",
+  "postId": "1427548503779474_122109617565532657",
+  "revision": 1,
+  "ownerImportAuthorized": true,
+  "startup": "ISOLATED_APPLICATION_IN_MEMORY_WORKMANAGER",
+  "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+  "ownedTargetStatus": "FOUND",
+  "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+  "ownershipEvidenceRef": "sp046-fb-owner-readback-O1",
+  "approvedUrl": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+  "nonce": "908798a13438491189f6f96745d71910",
+  "limit": 1
+}

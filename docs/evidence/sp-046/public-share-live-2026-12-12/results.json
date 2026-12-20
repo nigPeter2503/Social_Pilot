@@ -1,0 +1,151 @@
+{
+  "ticket": "SP-046",
+  "date": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "status": "PASS_RAW_REACTIONS_COMMENTS_SHARES_T1_T2_RESTART_NUMERIC_E_ER_STILL_BLOCKED",
+  "executionHarnessSource": "76b6ce796949ed0997071eb476a7f533afd55d27",
+  "productionProjectionSource": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "newGetUsed": 9,
+  "additionalGetApproved": 1,
+  "oldSlotsUsed": 8,
+  "cumulativeApproved": 23,
+  "cumulativeUsed": 17,
+  "remainingFrozen": 6,
+  "rawT1T2Complete": true,
+  "publicVs": {
+    "verified": true,
+    "exactPost": true,
+    "providerCount": 1,
+    "createsSampleAttemptOrT1": false
+  },
+  "allNinePassed": true,
+  "exactUrls": 3,
+  "perPhaseCounters": "1/1/1",
+  "hostAudit": {
+    "tlsReservations": 9,
+    "upstreamConnections": 9,
+    "errors": 0,
+    "hostSeesTlsPath": false,
+    "wholeAppZeroIoClaim": false
+  },
+  "preflight": "PASS_SAVED_BASELINE_MATCH_ALL14_ROOT_COLUMNS_BEFORE_LIVE",
+  "proxy": "PASS_CLOSED_FAIL_CLOSED_OPEN_CONNECT403_REPEATED_IMMEDIATELY_BEFORE_PUBLIC_VS",
+  "newCollections": 2,
+  "newSnapshots": 2,
+  "newMetricSamples": 6,
+  "newAttempts": 6,
+  "currentRootJournalAdditions": 3,
+  "oldSnapshotsPreserved": 6,
+  "oldAttemptsPreserved": 6,
+  "oldJournalsPreserved": 2,
+  "actualSamples": [
+    {
+      "collectionId": "9c0844a6-5ac9-43d9-89ba-8857de25c378",
+      "snapshotId": "20224e48-f3c1-4f15-ac1b-8d4e95ac43dc",
+      "collectionStartedAt": 1797065236931,
+      "samples": [
+        {
+          "metric": "COMMENT_COUNT",
+          "value": 0,
+          "observedAt": 1797065246315,
+          "observedAtBasis": "COLLECTION",
+          "collectedAt": 1797065246315,
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "source": "API_THAT"
+        },
+        {
+          "metric": "REACTION_COUNT",
+          "value": 0,
+          "observedAt": 1797065237682,
+          "observedAtBasis": "COLLECTION",
+          "collectedAt": 1797065237682,
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "source": "API_THAT"
+        },
+        {
+          "metric": "SHARE_COUNT",
+          "value": 1,
+          "observedAt": 1797065255492,
+          "observedAtBasis": "COLLECTION",
+          "collectedAt": 1797065255492,
+          "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "source": "API_THAT"
+        }
+      ]
+    },
+    {
+      "collectionId": "d4343305-77be-4bd4-8875-3d56a6d67d25",
+      "snapshotId": "1474c42c-0022-46ae-81a6-ef25ea2917b8",
+      "collectionStartedAt": 1797065324019,
+      "samples": [
+        {
+          "metric": "COMMENT_COUNT",
+          "value": 0,
+          "observedAt": 1797065333453,
+          "observedAtBasis": "COLLECTION",
+          "collectedAt": 1797065333453,
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "source": "API_THAT"
+        },
+        {
+          "metric": "REACTION_COUNT",
+          "value": 0,
+          "observedAt": 1797065324732,
+          "observedAtBasis": "COLLECTION",
+          "collectedAt": 1797065324732,
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "source": "API_THAT"
+        },
+        {
+          "metric": "SHARE_COUNT",
+          "value": 1,
+          "observedAt": 1797065342709,
+          "observedAtBasis": "COLLECTION",
+          "collectedAt": 1797065342709,
+          "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "source": "API_THAT"
+        }
+      ]
+    }
+  ],
+  "offlineDistinctProcessReadback": "PASS_EXACT_IDS_TIMESTAMPS_SOURCE_DEFINITION_STATUS",
+  "preservationValidator": "INITIAL_ENUM_LABEL_ERROR_CORRECTED_OFFLINE_RECHECK_PASS_NO_NEW_IO",
+  "baselineTestRestored": true,
+  "cloneOfflineAndStopped": true,
+  "originalAvdBooted": false,
+  "originalImageMetadataUnchanged": true,
+  "projectionReplay": {
+    "status": "PASS",
+    "kind": "PRODUCTION_JAVA_PROJECTOR_OFFLINE_PORT_REPLAY_FROM_REDACTED_ROOM_CAPTURE",
+    "rawShareDelta": 0,
+    "numericEngagement": null,
+    "engagementReason": "INCOMPATIBLE_PERIOD",
+    "numericRate": null,
+    "rateReason": "INCOMPATIBLE_DEFINITION",
+    "alignment": "INDEPENDENT_EVIDENCE_MISSING_NULL_RETAINED",
+    "room8InstallMigrationOrDurableProjectionCommit": false,
+    "repeatReplayExact": true,
+    "cohortNamespaceGuards": true
+  },
+  "sourceTests": {
+    "jvm840": "PREPARATION_PASS_SAME_SOURCE76_NOT_RERUN_DOCUMENTATION_ONLY",
+    "v7Jvm818": "PREPARATION_PASS_SAME_SOURCE76",
+    "lint": "PREPARATION_0ERROR_74WARNINGS",
+    "node39": "RERUN_PASS",
+    "hostProxy6": "RERUN_PASS"
+  },
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT_NOT_PROMOTED",
+  "appModeCurrent": "NOT_CAPTURED",
+  "publicReachabilityOutsideAppRoles": "NOT_PROVEN",
+  "earlierOmissionMechanism": "NOT_PROVEN_NOW_COUNT1_DOES_NOT_RETROACTIVELY_CONVERT_ABSENT_TO_ZERO",
+  "newFollowerOrInsightsOrDebugTokenGet": 0,
+  "remaining": [
+    "Independent compatible observedAt/basis/bounds for numeric engagement",
+    "Supported verified denominator and definition/alignment for numeric rate",
+    "Consumer ACK from Thien/SP020-SP046",
+    "Human re-review of two prior P2 fixes and two approvals on publication head"
+  ],
+  "ticketComplete": false,
+  "prDraft": true,
+  "commentReviewRequestMergeIssueClose": false
+}
