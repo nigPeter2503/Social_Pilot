@@ -4,6 +4,8 @@ import androidx.annotation.NonNull;
 import androidx.room.Dao;
 import androidx.room.Entity;
 import androidx.room.Index;
+import androidx.room.ForeignKey;
+import androidx.room.Ignore;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.PrimaryKey;
@@ -50,6 +52,23 @@ public interface AgentDao {
         public String reason;
         public long startedAt;
         public long finishedAt;
+        @Ignore public Content content;
+    }
+
+    /** Private, bounded display data. Removed automatically with the owning attempt. */
+    @Entity(tableName = "agent_step_content",
+            primaryKeys = {"sessionId", "channelId", "stepId", "attempt"},
+            foreignKeys = @ForeignKey(entity = Step.class,
+                    parentColumns = {"sessionId", "channelId", "stepId", "attempt"},
+                    childColumns = {"sessionId", "channelId", "stepId", "attempt"},
+                    onDelete = ForeignKey.CASCADE))
+    final class Content {
+        @NonNull public String sessionId = "";
+        @NonNull public String channelId = "";
+        @NonNull public String stepId = "";
+        public int attempt;
+        public String input;
+        public String output;
     }
 
     @Query("SELECT * FROM agent_sessions WHERE sessionId=:id") Session session(String id);
@@ -61,6 +80,10 @@ public interface AgentDao {
     @Query("SELECT throughRevision FROM agent_retired WHERE channelId=:channel") Long through(String channel);
     @Query("SELECT * FROM agent_steps WHERE sessionId=:id ORDER BY startedAt, channelId, attempt")
     List<Step> steps(String id);
+    @Insert(onConflict = OnConflictStrategy.REPLACE) void putContent(Content row);
+    @Query("SELECT * FROM agent_step_content WHERE sessionId=:id AND channelId=:channel "
+            + "AND stepId=:step AND attempt=:attempt")
+    Content content(String id, String channel, String step, int attempt);
     @Query("DELETE FROM agent_steps WHERE sessionId=:id") void clear(String id);
     @Query("DELETE FROM agent_steps WHERE channelId=:channel AND connectionRevision<=:revision")
     void clearThrough(String channel, long revision);
@@ -70,6 +93,6 @@ public interface AgentDao {
     @Query("UPDATE agent_steps SET requestId=COALESCE(requestId,:request),status=:status,reason=:reason,"
             + "finishedAt=:finished WHERE sessionId=:session AND channelId=:channel AND stepId=:step "
             + "AND attempt=:attempt AND status='RUNNING' AND (requestId IS NULL OR requestId=:request)")
-    void advance(String session, String channel, String step, int attempt, String request,
+    int advance(String session, String channel, String step, int attempt, String request,
                  String status, String reason, long finished);
 }

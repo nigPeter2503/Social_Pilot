@@ -6,6 +6,7 @@ import com.socialpilot.app.domain.agent.ChannelBranch;
 import com.socialpilot.app.domain.agent.CheckpointPolicy;
 import com.socialpilot.app.domain.agent.PipelineInput;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
+import com.socialpilot.app.domain.agent.PipelineStage;
 import com.socialpilot.app.domain.agent.StageResult;
 import com.socialpilot.app.domain.contract.ai.UsageRecord;
 import java.nio.charset.StandardCharsets;
@@ -38,14 +39,16 @@ public final class RoomAgentStore implements CheckpointStore {
     private final long briefRevision;
     private final Map<String, String> parents;
     private final String topic;
+    private final PipelineInput input;
 
     public static RoomAgentStore bind(RoomDatabase db, BudgetLedger ledger) {
         if (!(db instanceof AgentDao.Schema)) return null;
-        return new RoomAgentStore(db, ledger, UUID.randomUUID().toString(), 0, Collections.emptyMap(), null);
+        return new RoomAgentStore(db, ledger, UUID.randomUUID().toString(), 0, Collections.emptyMap(), null, null);
     }
 
     private RoomAgentStore(RoomDatabase db, BudgetLedger ledger, String owner, long briefRevision,
-                           Map<String, String> parents, String topic) {
+                           Map<String, String> parents, String topic, PipelineInput input) {
+        this.input = input;
         this.db = db;
         this.dao = ((AgentDao.Schema) db).agentDao();
         this.writer = db.getTransactionExecutor();
@@ -58,7 +61,11 @@ public final class RoomAgentStore implements CheckpointStore {
 
     /** Freeze the editor parents when the user starts the session, never on a late callback. */
     public RoomAgentStore forBrief(long revision, Map<String, String> parents, String topic) {
-        return new RoomAgentStore(db, ledger, owner, revision, parents, topic);
+        return new RoomAgentStore(db, ledger, owner, revision, parents, topic, null);
+    }
+
+    public RoomAgentStore forInput(long revision, Map<String, String> parents, PipelineInput input) {
+        return new RoomAgentStore(db, ledger, owner, revision, parents, input.topic, input);
     }
 
     @Override public CheckpointPolicy.Write save(PipelineSnapshot snapshot) {
@@ -133,12 +140,46 @@ public final class RoomAgentStore implements CheckpointStore {
                 step.reason = result.error == null ? result.rejection : result.error.code.name();
                 step.startedAt = result.startedAtMillis;
                 step.finishedAt = result.finishedAtMillis;
-                if (dao.record(step) == -1) {
-                    dao.advance(step.sessionId, step.channelId, step.stepId, step.attempt,
-                            step.requestId, step.status, step.reason, step.finishedAt);
+                boolean changed = dao.record(step) != -1 || dao.advance(step.sessionId, step.channelId,
+                        step.stepId, step.attempt, step.requestId, step.status, step.reason, step.finishedAt) == 1;
+                if (changed && result.status != StageResult.Status.RUNNING) {
+                    AgentDao.Content content = new AgentDao.Content();
+                    content.sessionId = step.sessionId;
+                    content.channelId = step.channelId;
+                    content.stepId = step.stepId;
+                    content.attempt = step.attempt;
+                    content.input = displayInput(snapshot, branch, result.stage);
+                    content.output = bounded(result.text);
+                    dao.putContent(content);
                 }
             }
         }
+    }
+
+    private static String bounded(String text) {
+        return text == null || text.length() > 8192 ? null : AgentText.display(text);
+    }
+
+    // Project only user data and the stage dependency. Never persist system instructions.
+    private String displayInput(PipelineSnapshot snapshot, ChannelBranch branch, PipelineStage stage) {
+        if (input == null || !input.briefId.equals(snapshot.briefId)
+                || !input.briefFingerprint.equals(snapshot.briefFingerprint)) return null;
+        boolean matched = false;
+        for (var target : input.targets) {
+            if (target.channelId.equals(branch.target.channelId)
+                    && target.connectionRevision == branch.target.connectionRevision
+                    && target.platform == branch.target.platform) matched = true;
+        }
+        if (!matched || stage == PipelineStage.PACKAGE) return null;
+        if (stage == PipelineStage.IMAGE) return bounded(branch.stage(PipelineStage.IMAGE_PROMPT).text);
+        StringBuilder user = new StringBuilder(input.topic).append("\n").append(input.goal)
+                .append("\n").append(input.audience).append("\n").append(input.tone)
+                .append("\n").append(input.language);
+        for (var source : input.sources) user.append("\n").append(source.value);
+        if (stage == PipelineStage.DRAFT) user.append("\n").append(branch.stage(PipelineStage.OUTLINE).text);
+        if (stage == PipelineStage.RULE_CHECK || stage == PipelineStage.IMAGE_PROMPT)
+            user.append("\n").append(branch.stage(PipelineStage.DRAFT).text);
+        return bounded(user.toString());
     }
 
     public static String versionId(String sessionId, String channelId) {
@@ -229,7 +270,12 @@ public final class RoomAgentStore implements CheckpointStore {
     public History history(String id) {
         History history = db.runInTransaction(() -> {
             AgentDao.Session row = dao.session(id);
-            return row == null || row.payload == null ? null : new History(row, dao.steps(id));
+            if (row == null || row.payload == null) return null;
+            List<AgentDao.Step> steps = dao.steps(id);
+            for (AgentDao.Step step : steps) {
+                step.content = dao.content(id, step.channelId, step.stepId, step.attempt);
+            }
+            return new History(row, steps);
         });
         if (history != null && ledger != null) {
             for (AgentDao.Step step : history.steps) {

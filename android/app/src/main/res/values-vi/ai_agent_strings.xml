@@ -14,4 +14,5 @@
     <string name="agent_log_topic">Yêu cầu · %1$s</string>
     <string name="agent_log_tokens">Token vào %1$s · ra %2$s · tổng %3$s</string>
     <string name="agent_log_attempt">%1$s · lượt %2$d · %3$s</string>
+    <string name="agent_log_input">Đầu vào của người dùng · %1$s</string>
 </resources>

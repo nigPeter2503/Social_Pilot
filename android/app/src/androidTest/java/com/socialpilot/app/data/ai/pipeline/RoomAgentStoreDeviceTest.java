@@ -71,7 +71,7 @@ public final class RoomAgentStoreDeviceTest {
         ledgerDb = LedgerDatabase.open(context, file + "-ledger.db");
         ledger = new BudgetLedger(ledgerDb.store(), () -> 50);
         ledger.setLimits(new AttemptLedger.Limits("USD", 100, 1000, "UTC"));
-        store = RoomAgentStore.bind(db, ledger).forBrief(42, parents, input.topic);
+        store = RoomAgentStore.bind(db, ledger).forInput(42, parents, input);
     }
 
     private void flush() throws Exception {
@@ -147,6 +147,48 @@ public final class RoomAgentStoreDeviceTest {
         assertEquals("ig", store.history("one").steps.get(0).channelId);
         assertEquals(1, store.history("one").steps.size());
         assertNotNull(store.load("reconnected").branch("fb"));
+    }
+
+    @Test public void retryKeepsSeparatePrivateResultsUntilScopedDeletion() throws Exception {
+        PipelineSnapshot first = snapshot("retry", 1, "partial", FB);
+        ChannelBranch fb = first.branch("fb");
+        StageResult interrupted = fb.stage(PipelineStage.OUTLINE)
+                .finished(StageResult.Status.CANCELLED, "retry-a", "partial", null, null, false, 3);
+        store.save(new PipelineSnapshot("retry", input.briefId, input.briefFingerprint, 2,
+                Arrays.asList(fb.withStage(interrupted), first.branch("ig"))));
+        StageResult complete = interrupted.running(2, 4)
+                .finished(StageResult.Status.COMPLETED, "retry-c", "final", null, null, false, 6);
+        store.save(new PipelineSnapshot("retry", input.briefId, input.briefFingerprint, 3,
+                Arrays.asList(fb.withStage(complete), first.branch("ig"))));
+        restart();
+        assertEquals(3, store.history("retry").steps.size());
+        AgentDao dao = db.agentDao();
+        AgentDao.Content previous = dao.content("retry", "fb", "outline", 1);
+        assertEquals("partial", previous.output);
+        assertTrue(previous.input.contains("Book swap"));
+        assertFalse(previous.input.contains("You are writing"));
+        assertEquals("final", dao.content("retry", "fb", "outline", 2).output);
+        store.forgetChannel("fb", 3);
+        restart();
+        assertNull(db.agentDao().content("retry", "fb", "outline", 1));
+        assertNull(db.agentDao().content("retry", "fb", "outline", 2));
+        assertEquals("outline", db.agentDao().content("retry", "ig", "outline", 1).output);
+        store.delete("retry");
+        restart();
+        assertNull(db.agentDao().content("retry", "ig", "outline", 1));
+    }
+
+    @Test public void sensitiveSourceIsNeverCopiedToAttemptContent() throws Exception {
+        PipelineInput unsafe = new PipelineInput(input.briefId, input.topic, input.goal, input.audience,
+                input.tone, input.language, Collections.singletonList(
+                new PipelineInput.Source(true, "https://example.invalid/?sig=test")), input.targets);
+        store.forInput(42, parents, unsafe).save(new PipelineSnapshot("redacted", input.briefId,
+                unsafe.briefFingerprint, 1, snapshot("redacted", 1, "partial", FB).branches));
+        restart();
+        AgentDao.Content row = db.agentDao().content("redacted", "ig", "outline", 1);
+        assertNotNull(row);
+        assertNull(row.input);
+        assertEquals("outline", row.output);
     }
 
     @Test public void deletionDoesNotReleaseMoneyOrRecreateHistory() throws Exception {

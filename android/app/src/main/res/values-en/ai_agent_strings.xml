@@ -14,4 +14,5 @@
     <string name="agent_log_topic">Prompt · %1$s</string>
     <string name="agent_log_tokens">Input tokens %1$s · output %2$s · total %3$s</string>
     <string name="agent_log_attempt">%1$s · attempt %2$d · %3$s</string>
+    <string name="agent_log_input">User input · %1$s</string>
 </resources>

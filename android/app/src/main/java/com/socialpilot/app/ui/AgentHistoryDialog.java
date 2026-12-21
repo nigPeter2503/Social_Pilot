@@ -116,17 +116,22 @@ final class AgentHistoryDialog {
                     text.append("\n\n").append(screen.getString(R.string.agent_log_attempt,
                             step.stepId, step.attempt, step.status));
                     if (step.reason != null) text.append(" · ").append(step.reason);
-                    if (step.attempt == result.attempt) {
-                        String visible = AgentText.display(result.text);
+                    if (step.content != null && !"package".equals(step.stepId)) {
+                        String input = AgentText.display(step.content.input);
+                        text.append("\n").append(screen.getString(R.string.agent_log_input,
+                                input == null ? screen.getString(R.string.agent_log_hidden) : input));
+                    }
+                    if (step.attempt == result.attempt || step.content != null) {
+                        String visible = AgentText.display(step.content == null ? result.text : step.content.output);
                         if (visible == null) text.append("\n").append(screen.getString(R.string.agent_log_hidden));
                         else if (!visible.isEmpty()) text.append("\n").append(visible);
-                        if (result.image != null) text.append("\n").append(result.image.kind)
+                        if (step.attempt == result.attempt && result.image != null) text.append("\n").append(result.image.kind)
                                 .append(" · ").append(result.image.widthPx).append(" × ").append(result.image.heightPx);
                     }
                     UsageRecord charge = history.charges.get(step.requestId);
                     if (charge == null) {
                         boolean local = "package".equals(step.stepId)
-                                || ("image".equals(step.stepId) && step.requestId == null && result.image != null);
+                                || ("image".equals(step.stepId) && step.requestId == null && step.attempt == result.attempt && result.image != null);
                         text.append("\n").append(screen.getString(local
                                 ? R.string.agent_log_local : R.string.agent_log_missing));
                     } else {

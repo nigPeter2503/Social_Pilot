@@ -109,8 +109,8 @@ public final class AgentRunViewModel extends ViewModel {
                 try {
                     RunInput prepared = load.get();
                     if (prepared == null || prepared.input == null) throw new IllegalArgumentException();
-                    RoomAgentStore scoped = history.forBrief(prepared.briefRevision,
-                            prepared.baseVersions, prepared.input.topic);
+                    RoomAgentStore scoped = history.forInput(prepared.briefRevision,
+                            prepared.baseVersions, prepared.input);
                     ChannelPipeline bound = pipeline.forCheckpoints(scoped);
                     PipelineSnapshot stored = scoped.interrupted(prepared.input, expectedId);
                     if (stored == null) {
