@@ -36,7 +36,9 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
     private final Map<DashboardQuery, Batch> goodBatches = new HashMap<>();
     private final List<Subscription> observers = new ArrayList<>();
     private final List<Ticket> tickets = new ArrayList<>();
-    private final Cancelable watch;
+    private Cancelable watch = () -> {};
+    private final Object watchLock = new Object();
+    private boolean watching;
     private volatile boolean closed;
 
     public DefaultAnalyticsRepository(AnalyticsSource source, EvidenceSource namespace, long staleAfterMillis,
@@ -47,7 +49,17 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
         this.io = Objects.requireNonNull(io);
         this.delivery = new SerialExecutor(Objects.requireNonNull(callbackWorker));
         this.clock = Objects.requireNonNull(clock);
-        watch = source.watch(this::reloadObserved);
+        // Room may open its connection when an invalidation observer is registered.
+        // Production construction runs on main; registration belongs on the supplied IO executor.
+        io.execute(this::ensureWatching);
+    }
+
+    private void ensureWatching() {
+        synchronized (watchLock) {
+            if (closed || watching) return;
+            watch = source.watch(this::reloadObserved);
+            watching = true;
+        }
     }
 
     /** Production construction enforces the API_THAT namespace; no fixture source is installed here. */
@@ -87,6 +99,7 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
         FutureTask<Void> work = new FutureTask<>(() -> {
             if (ticket.canceled()) return null;
             try {
+                ensureWatching();
                 Batch attempt = source.refreshProjection(query);
                 if (!attempt.available() || attempt.source() != namespace) throw localFailure();
                 // The committed cache read contains successful history across all operations.
@@ -155,6 +168,9 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
         io.execute(() -> {
             if (ticket.canceled()) return;
             try {
+                // The supplied pool may start this task before constructor registration.
+                ensureWatching();
+                source.prepareCached(q);
                 Batch batch = source.readCached(q);
                 DashboardData result = projector.project(q, batch, namespace, clock.nowMillis());
                 delivery.execute(() -> ticket.deliver(() -> guarded(q, () -> {
@@ -290,7 +306,7 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
     @Override public void close() {
         List<Ticket> copy;
         synchronized (this) {
-            if (closed) return;
+            if (closed) { return; }
             closed = true;
             copy = new ArrayList<>(tickets);
             observers.clear();
@@ -299,7 +315,7 @@ public final class DefaultAnalyticsRepository implements AnalyticsRepository, Au
             goodBatches.clear();
         }
         for (Ticket ticket : copy) ticket.cancel();
-        watch.cancel();
+        synchronized (watchLock) { watch.cancel(); }
     }
     private record Subscription(DashboardQuery query, DashboardObserver observer, Ticket ticket) {}
     private static final class Ticket implements Cancelable {

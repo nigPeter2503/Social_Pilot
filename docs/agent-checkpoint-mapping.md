@@ -46,7 +46,7 @@ Một lượt có phí luôn được nhận diện bằng `requestId`. Checkpoi
 3. `Session.retry(channelId)` là hành động của người dùng: chạy lại từ `resumeStage()`, `attempt + 1`, `requestId` mới, reserve mới qua gateway. Các bước đã `COMPLETED` (ví dụ outline) không gửi lại; prompt draft dùng outline trong checkpoint.
 4. `cancelBranch` trên branch `INTERRUPTED` trả `false` (không có gì đang chạy).
 
-Text partial chỉ là phần đã có ở lần checkpoint cấu trúc gần nhất: delta stream không được ghi từng cái, nên phần stream sau đó mất khi process chết. Text partial không bao giờ được coi là output hoàn tất.
+Khi đang stream, pipeline gửi checkpoint ở đoạn đầu và mỗi khi nội dung của bước dài thêm ít nhất 512 đơn vị UTF-16 kể từ lần checkpoint stream đã được store chấp nhận. Snapshot cấu trúc, gồm terminal, vẫn được lưu. Checkpoint giữ `requestId` kể cả khi delta đến trước lúc gateway trả handle hủy. Khi process chết, chỉ phần đã được lưu thành công có thể phục hồi. Phần text đang viết vẫn mang trạng thái gián đoạn.
 
 ## 4. Chi phí của lượt bị gián đoạn
 
@@ -92,7 +92,8 @@ Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log 
 | Ngắt kênh dọn branch, giữ nhánh còn lại và kết nối mới | PASS (unit) | `ChannelPipelineTest.cancellationCallbackCannotRestoreADisconnectedCheckpoint`, `ChannelPipelineTest.disconnectKeepsTheOtherBranchNextRevisionAndAllowsReconnect` |
 | Từ chối checkpoint cũ và chỉ nhận một lượt restore đồng thời từ cùng revision | PASS (unit) | `ChannelPipelineTest.staleCheckpointCannotRestoreCompletedStagesForRetry`, `ChannelPipelineTest.concurrentRecoveryClaimsFromTheSameRevisionHaveOneWinner` |
 | Writer từ chối ghi, pipeline vẫn hoàn tất và observer vẫn nhận trạng thái | PASS (unit) | `ChannelPipelineTest.checkpointWriterFailureDoesNotLeaveAnAsyncStageRunning` |
-| Checkpoint ở thay đổi cấu trúc, không ở delta; revision tăng dần | PASS (unit) | `ChannelPipelineTest.structuralChangesAreCheckpointedButStreamedDeltasAreNot` |
+| Checkpoint ở thay đổi cấu trúc, đoạn đầu và sau ngưỡng tích lũy | PASS (unit) | `ChannelPipelineTest.checkpointsFirstPartialAndBatchesLaterChunksWithoutSkippingUiUpdates` |
+| Nhận đoạn từ gateway, mở lại DB trước terminal và phục hồi đúng requestId | PASS (emulator, fixture) | `RoomCheckpointDeviceTest.pipelineStreamPersistsPartialBeforeTerminalAndRestoresWithoutAnotherCall` |
 | Restore không gửi, không reserve; retry dùng requestId mới, giữ outline | PASS (unit, fake provider qua gateway thật) | `ChannelPipelineTest.restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest` |
 | Store Room thử: ghi/đọc/guard và rollback trong transaction | PASS (emulator) | `RoomCheckpointDeviceTest`, DB file riêng thuộc APK test |
 | Đọc lại DB thử và gói sáu bước sau khi dừng tiến trình | PASS (emulator, fixture) | `restorePackageAndUncertainAttemptAcrossProcesses` có lượt seed, `am force-stop` và lượt recover với PID khác. |
@@ -154,3 +155,9 @@ adb -s emulator-5564 shell am instrument -w -e class $case -e sp033Phase recover
 ```
 
 Ca trên tạo snapshot thử với Facebook còn `RUNNING` và Instagram đã hoàn tất trước khi tiến trình dừng. Chạy restore trực tiếp qua service và adapter thử. Các mục `NOT_RUN` ở production gồm migration, load/claim khi khởi động UI, kill giữa stream thật và retry hai kênh qua UI sau restore. Các mục này cần nối store production, giữ lượt schema analytics đã giao và kiểm lại trên revision tích hợp.
+
+## 14. Lưu đoạn văn bản đang stream
+
+Ngày 11/12/2026, trên nhánh phát triển từ `6939a62a`, unit test nhận đủ bốn cập nhật đúng thứ tự, hai checkpoint khi đang stream và toàn bộ văn bản ở terminal. Trên emulator API 37 x86_64, ca mới gửi hai delta từ provider fixture qua gateway thật. UI snapshot có cả hai đoạn. Room thử đọc lại đoạn đầu cùng `requestId` sau khi đóng và mở file trước terminal. Restore trả `INTERRUPTED`, giữ khoản `UNCERTAIN` và không chọn hoặc gọi provider mới. Ca seed/force-stop/recover ở mục 13 cũng chạy lại đạt ở hai PID.
+
+Lượt này dùng Windows build 26300, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và SDK 36. Bốn tác vụ ở mục 11 đạt, gồm 782 unit test và lint 0 lỗi, 73 cảnh báo. Build production hiện dùng Room v7 sau #119. Lượt Room 7 → 8 còn ở #127 của Nghị. Writer production, slot migration checkpoint và khôi phục qua UI vẫn chờ tích hợp.

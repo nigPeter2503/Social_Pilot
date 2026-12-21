@@ -1,0 +1,20 @@
+✔ historical real follower reconciliation is distinct from new GET authority (6.2237ms)
+✔ four exact URLs have a bounded ten-phase budget; self approval is rejected (3.3864ms)
+✔ URL expansion, filter change, follower and retry are rejected (5.7831ms)
+✔ verify never becomes a measurement and cannot be reordered (1.1296ms)
+✔ permission refusal or omitted verify terminates the run, without promoting AVAILABLE (2.0067ms)
+✔ a full raw ledger still proves neither alignment nor numeric E/ER (0.8081ms)
+✔ replay, duplicate wire calls, early T2 and secret-bearing ledger fields fail closed (14.3887ms)
+✔ new receipt keeps four prior calls immutable and permits only the seven exact phases (5.0068ms)
+✔ new approval cannot reset or enlarge old/new budgets or target (3.5295ms)
+✔ URL changes, parameter expansion and reordering are rejected (1.1665ms)
+✔ host cannot arm a collection after failed or missing VS2 result (0.5768ms)
+✔ stale nonce window, excess budget, duplicate and out-of-order phases fail closed (0.5378ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.4281
