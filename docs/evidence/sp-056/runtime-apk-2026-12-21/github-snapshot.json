@@ -1,0 +1,1260 @@
+{
+  "checkedAt": "2026-12-21T12:05:39.7250288+07:00",
+  "comparedWith": "tv4-recheck-20261221-1155.json",
+  "newCommentsReviewsInline": 0,
+  "prs": [
+    {
+      "number": 153,
+      "head": "dc383e68b544b6b04f1e2c74899a508256e6df26",
+      "requested": [
+        "nigPeter2503"
+      ],
+      "reviews": [
+        {
+          "id": 6346812576,
+          "node_id": "PRR_kwDOVe8iEM8AAAABekysoA",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve hồ sơ working evidence/validator tại b0bf21f8. Tự chạy node docs/verify-sp-056.cjs PASS trên bản tích hợp giữ nguyên docs này; đối chiếu đủ44 mã(33B/11N)+2 Optional, 37 evidence entries, 19 MỘT_PHẦN/5 BỊ_CHẶN/20 CHƯA_KẾT_LUẬN, 0 ĐẠT, locked=false/rc=null. Nguồn/code SHA và lượt M2 combined chưa publish được phân biệt đúng; không cộng fixture/canned prediction thành chất lượng model hoặc lượt live. Đối chiếu SP058: preflight hiện có chỉ là bước dựng gói, không dùng APK QA của các PR mở để khóa RC. Còn cần Minh chốt Android/backend RC + APK/hash/signer + SP052, owners xác nhận cùng RC, SP057 đồng bộ, video ghi/chạy lại/mở thử và manifest8 nhóm sản phẩm trước bàn giao. CI merge còn chờ locale#154; approval hồ sơ không nâng acceptance, không xác nhận video đã quay hoặc đóng SP056/SP058.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6346812576",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/153",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6346812576"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/153"
+            }
+          },
+          "submitted_at": "2026-12-15T08:06:34Z",
+          "commit_id": "1affb512cb68ed397339b34a363864ea9a268170"
+        },
+        {
+          "id": 6393594783,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfRaDnw",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "@bob35306 Mình approve ma trận làm việc. Đã chạy verify-sp-056.cjs trên 9498a74, đối chiếu 33 B + 11 N và 2 optional. SP-057 giữ nguyên 0 ĐẠT, 19 một phần, 20 chưa kết luận, 5 bị chặn, rc=null. E030–032 và E047–049 giữ nguồn riêng. Chỉ khóa sau khi có RC, hash, endpoint, signoff và video. Đây là review bổ sung của Đạt cho SP-057, cặp reviewer của SP-056 vẫn là Minh và Thiện.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6393594783",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/153",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6393594783"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/153"
+            }
+          },
+          "submitted_at": "2026-12-17T14:47:46Z",
+          "commit_id": "9498a743eddab47927d748049a60f4e47da8f279"
+        },
+        {
+          "id": 6421899231,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfsZn3w",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve hồ sơ chuẩn bị SP056. Tôi chạy lại validator đúng 43d3db0, PASS: 44 bắt buộc, 2 optional, 65 evidence, 8 nhóm sản phẩm. Ma trận đang mở, 0 đạt nghiệm thu chính thức, RC còn trống và video chưa quay. Tôi đang build/smoke Android main để có bằng chứng diễn tập SP052. Chờ backend/endpoint và SHA chung, sau đó mới chốt gói SP058 và video.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6421899231",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/153",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6421899231"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/153"
+            }
+          },
+          "submitted_at": "2026-12-19T05:52:51Z",
+          "commit_id": "43d3db0b830e638768c4800cce14ed93d77cda42"
+        }
+      ],
+      "ci": [
+        {
+          "id": 50652265186,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50652265186"
+        },
+        {
+          "id": 50652259715,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50652259715"
+        }
+      ],
+      "inputs": []
+    },
+    {
+      "number": 152,
+      "head": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+      "requested": [
+        "dat532006"
+      ],
+      "reviews": [
+        {
+          "id": 6337156093,
+          "node_id": "PRR_kwDOVe8iEM8AAAABeblT_Q",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6337156093",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6337156093"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152"
+            }
+          },
+          "submitted_at": "2026-12-14T18:34:48Z",
+          "commit_id": "dd1022cde63c956b4d305817743ea361bed382e3"
+        },
+        {
+          "id": 6346812258,
+          "node_id": "PRR_kwDOVe8iEM8AAAABekyrYg",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi frozen source/validator/request trace tại 1f19ee68. Đã kiểm duplicate Sample.id loại toàn bộ collision, RATE phụ thuộc CONFLICT trước MISSING, freeze/key/citation ổn định khi đảo input, tuần địa phương/DST và AttemptTrace giữ gateway ID null khi chưa có. WeeklyReportTest11 + WeeklyReportServiceTest10 đạt trong integration fb44f3e giữ nguyên blob core/service; build/lint/977 JVM đạt. Tôi đã chốt mapping composite leaf identity, envelope, renderer VI–EN/query lifecycle riêng ở issuecomment-7727855595. Producer/Room/history/nguồn thật đủ tuần/model/budget chưa được nhận hoàn tất; cần #154 và CI composition xanh trước merge. Không cấp request thật từ review.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6346812258",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6346812258"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152"
+            }
+          },
+          "submitted_at": "2026-12-15T08:06:33Z",
+          "commit_id": "414b3dfa1b4e3f68d34bc0639bfb3477ddfdcc99"
+        },
+        {
+          "id": 6393611879,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfRbGZw",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "@bob35306 **[Medium] Validator chấp nhận hai giá trị mâu thuẫn cho cùng trường** tại `WeeklyReportValidator.java:11–13,41`. Đã chạy probe dùng fixture(\"vi\",false) trong WeeklyReportTest, thêm `\"language\":\"en\",` ngay sau dấu mở object trước output hợp lệ chứa language=vi. validate vẫn qua vì JsonParser gộp key trước khi shape kiểm. WeeklyReportService trả lại chính JSON gốc nên renderer và trace có thể đọc khác nhau. Nhờ kiểm field trùng trước khi tạo tree ở mọi cấp như CommentResponse, từ chối cả language lặp và value/sourceIds lặp trong claim, test cả hai thứ tự và yêu cầu INVALID_REPORT. Nhờ tag lại Đạt sau sửa.\n\n**Chốt M2**. ReportRevision PK(reportId,revision), UNIQUE(scopeKey,logicalRequestId), lưu sourceSetHash của typed manifest đã sắp thứ tự, tuần/zone/language và generation. SourceRef và Claim FK đủ cặp, PK thêm ordinal, ClaimSource nối đủ report/revision và hai ordinal. Trace lưu logicalRequestId và gatewayRequestId riêng, không bịa gateway ID khi admission fail. Completion chỉ publish khi CAS generation + current A/r + hash khớp, chèn claim/refs/trace nguyên tử. Chặn prune raw được tham chiếu. Khi phải xóa, invalidate rồi xóa output/refs trước raw theo A≤r, giữ B/r+1 và ledger đã gỡ định danh. Cần Minh chốt reuse/xóa và hai kỳ, Thiện xác nhận template. Chưa cấp version schema.",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6393611879",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6393611879"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152"
+            }
+          },
+          "submitted_at": "2026-12-17T14:48:39Z",
+          "commit_id": "40698d654ec491053ddc0c07577daf41c5363e2e"
+        },
+        {
+          "id": 6421897846,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfsZidg",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi report ứng viên. Đã đối chiếu luồng resume tải lại theo authority hiện tại, mặc định thứ Hai của tuần đã hoàn tất, guard selection khởi tạo và validator từ chối field trùng. Hồ sơ tác giả ghi 8 ca/API23 và API36, CI 4/4. Giữ chờ authority/source, deletion marker và candidate release trước tích hợp thật.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6421897846",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6421897846"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/152"
+            }
+          },
+          "submitted_at": "2026-12-19T05:52:28Z",
+          "commit_id": "494460eb9c24880dafd2e599276bac5e9a4ce9fa"
+        }
+      ],
+      "ci": [
+        {
+          "id": 50584498079,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50584498079"
+        },
+        {
+          "id": 50584490710,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50584490710"
+        }
+      ],
+      "inputs": [
+        {
+          "id": 7900185273,
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7900185273",
+          "body": "## R050-P1/P2 · SP-050\n\n| Kỳ (`Asia/Ho_Chi_Minh`) | Dữ liệu đã rà | Trạng thái báo cáo |\n|---|---|---|\n| **P1** · `[30/11/2026, 07/12/2026)` | **Dataset thật `MISSING`.** Hồ sơ ngày 01/12 trong manifest dùng dữ liệu mô phỏng và ghi nhận 0 lượt gọi Meta. | **`BLOCKED`** |\n| **P2** · `[07/12/2026, 14/12/2026)` | Có điểm đo thật: follower `1 → 1` trên từng kênh, IG reach lifetime `0 → 0` và bộ đếm tích lũy của bài Facebook. Các điểm đo chỉ bao phủ những khoảng ngắn; replay dùng lại nguồn cũ. **Độ phủ tuần `MISSING`.** | **`BLOCKED`** |\n\n[Manifest hai kỳ, artifact và checksum](https://github.com/nigPeter2503/Social_Pilot/blob/0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5/docs/evidence/sp-050/handoff-2026-12-17/period-source-manifest.json)\n\n[Biên nhận SOURCE-OBSERVED #127](https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7900083858) xác nhận ownership và quyền đọc hiện hành trên hai đích demo qua 6 lượt GET ngày **21/12/2026**, ngoài cả P1 và P2. Hai `channelId` trên Samsung khác scope clone của nguồn lịch sử.\n\nChủ kênh đã đồng ý dùng dữ liệu demo cho báo cáo/AI và xóa khi ngắt kênh. Để đưa hai kỳ vào báo cáo thật, còn cần dataset đủ kỳ, căn cứ tái sử dụng phía Meta, liên kết nguồn vào đúng scope và biên nhận nối lifecycle xóa.",
+          "created_at": "2026-12-21T03:03:40Z",
+          "updated_at": "2026-12-21T03:03:40Z"
+        }
+      ]
+    },
+    {
+      "number": 151,
+      "head": "a75db5f2bce25cf5343d7d69518bc99cef0564a7",
+      "requested": [
+        "dat532006"
+      ],
+      "reviews": [
+        {
+          "id": 6346811888,
+          "node_id": "PRR_kwDOVe8iEM8AAAABekyp8A",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve core policy mặc định OFF tại 4d085dd1. Đã trace deny PII/uncertain/nhãn cấm/quyền/parent/evaluation/FAQ version/prior outcome/quota và stillEligible ràng buộc context+config+revision+exact content. AutoReplyPolicyTest6 đạt trong bản tích hợp fb44f3e, cùng 977 JVM/build/lint đạt; không nhận fake quota/dispatch là durable claim. Consumer opt-out/callback/final gate đã chốt ở issuecomment-7727855276. ELIGIBLE không cấp quyền gửi; worker/Room/calibration/FAQ thật/send/UNKNOWN-retention vẫn chờ owners. Approval cho core, không bật auto-reply, không mở live/schema/ngân sách và chưa đóng SP044.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6346811888",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/151",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6346811888"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/151"
+            }
+          },
+          "submitted_at": "2026-12-15T08:06:31Z",
+          "commit_id": "3fb9111917c9dc0209b4783c1cb5e91df28ed100"
+        },
+        {
+          "id": 6393610441,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfRbAyQ",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "@bob35306 @nigPeter2503 M2 approve phần policy offline, transition và FAQ candidate. Đã kiểm lại quota, prior, đổi config giữa proposal và final gate qua AutoReplyPolicyTest và PolicyTransitionHandoffTest. Giữ OFF và evaluationReviewed=false. Đồng ý tách calibration/holdout theo nhóm ý định trước khi chạy, giữ invalid/missing trong mẫu số, chưa có ngưỡng production từ 60 synthetic.\n\n**Chốt M2**. Dùng chung action claim với #149. QuotaBucket PK(namespace,platform,accountType,canonicalAccountId,localDate,zoneId), không dùng channelId tạm, configVersion hoặc revision làm owner. Pin IANA zone đã xác nhận của owner, ngày theo clock tin cậy. Không cho đổi zone để mở bucket khác trong ngày, thiếu zone/continuity thì deny. Reservation PK attemptId FK bucket đủ tuple. Trong cùng Room transaction kiểm lại enabled, FAQ/evaluation, context, rights, prior và CAS used+reserved < N, insert claim + attempt + reservation. Thua unique hoặc CAS thì rollback cả quota. Commit trước dispatch. Chỉ trả suất nếu chứng minh chưa dispatch, success chuyển reserved sang used một lần, UNKNOWN giữ hold qua restart. A≤r xóa payload theo scope, không xóa hold để reconnect vượt hạn mức. Quyền giữ marker và đối soát chờ Minh, FAQ thật chờ chủ kênh. Chưa mở migration hoặc gửi thật.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6393610441",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/151",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6393610441"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/151"
+            }
+          },
+          "submitted_at": "2026-12-17T14:48:35Z",
+          "commit_id": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd"
+        },
+        {
+          "id": 6430421760,
+          "node_id": "PRR_kwDOVe8iEM8AAAABf0hzAA",
+          "user": {
+            "login": "nigPeter2503",
+            "id": 188990733,
+            "node_id": "U_kgDOC0PFDQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/188990733?u=7af1bf62f98ae3f8e0517a207e3f19ee7abd14c1&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/nigPeter2503",
+            "html_url": "https://github.com/nigPeter2503",
+            "followers_url": "https://api.github.com/users/nigPeter2503/followers",
+            "following_url": "https://api.github.com/users/nigPeter2503/following{/other_user}",
+            "gists_url": "https://api.github.com/users/nigPeter2503/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/nigPeter2503/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/nigPeter2503/subscriptions",
+            "organizations_url": "https://api.github.com/users/nigPeter2503/orgs",
+            "repos_url": "https://api.github.com/users/nigPeter2503/repos",
+            "events_url": "https://api.github.com/users/nigPeter2503/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/nigPeter2503/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Bàn giao MARKER-BINDING cho khóa gửi chung và quota\n\n@dat532006 @bob35306 Mình xác nhận các quyết định đã chốt. Gửi tay và tự động dùng chung dấu chống gửi trùng, kể cả khi kết nối lại cùng tài khoản. Khi ngắt kênh, xóa nội dung thuộc phạm vi đã duyệt. Dấu chống trùng tối thiểu được giữ tối đa 30 ngày kể từ lúc ngắt. UNKNOWN tiếp tục giữ quota và chặn gửi lại qua restart/reconnect. Hết hạn hoặc xóa dấu vẫn cần đối soát trước lần gửi tiếp. Sáu FAQ và giọng trả lời VI/EN đã có phê duyệt của chủ kênh. Quyết định TV1 · Phê duyệt nội dung và đầu vào #151\n\nĐiền sau khi kiểm Samsung\n- Biên nhận hiện hành từ #149 bản cài / tài khoản FB và IG / revision trước–sau reconnect / bằng chứng cùng tài khoản / quyền REPLY_COMMENT / đích và comment cha · [điền link biên nhận và kết quả từng kênh]\nCòn chờ Minh và Đạt chốt\n- Định danh tài khoản ổn định dùng cho khóa chung / cách đối chiếu sau reconnect · [điền]\n- Múi giờ IANA tính quota / nguồn đồng hồ / cách xác định ngày khi thiết bị đổi múi giờ · [điền]\n- Nơi lưu và trường tối thiểu của dấu / dữ liệu xóa ngay khi ngắt / mốc hết hạn / cách kiểm sau khi dấu bị xóa hoặc hết hạn · [điền]\n- Bằng chứng đủ để xác nhận chưa gửi / khi nào thu hồi lượt hoặc hoàn quota / bước xác nhận của người dùng trước khi gửi lại · [điền]. Timeout, danh sách reply rỗng hoặc thiếu replyId vẫn giữ UNKNOWN.\nNhờ Đạt xác nhận phần lưu dấu, khóa dùng chung và quota có thể chạy cùng nhau trên bản tích hợp. Giữ auto-reply OFF trong lúc chờ quyền hiện hành, kiểm chứng các ca chặn gửi và kết quả đánh giá model. Bàn giao SP-044",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6430421760",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/151",
+          "author_association": "OWNER",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/151#pullrequestreview-6430421760"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/151"
+            }
+          },
+          "submitted_at": "2026-12-20T13:29:38Z",
+          "commit_id": "050f9bc9ea3757008731061c0ff08857f3e16591"
+        }
+      ],
+      "ci": [
+        {
+          "id": 50636197624,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50636197624"
+        },
+        {
+          "id": 50636192024,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50636192024"
+        }
+      ],
+      "inputs": []
+    },
+    {
+      "number": 150,
+      "head": "f9b605223de6b973e4efe3443698cd591a5fa051",
+      "requested": [
+        "dat532006"
+      ],
+      "reviews": [
+        {
+          "id": 6337102560,
+          "node_id": "PRR_kwDOVe8iEM8AAAABebiC4A",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6337102560",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6337102560"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150"
+            }
+          },
+          "submitted_at": "2026-12-14T18:31:25Z",
+          "commit_id": "4f5d93196350a33690e9b46f59a0cc7e1779e51c"
+        },
+        {
+          "id": 6346811518,
+          "node_id": "PRR_kwDOVe8iEM8AAAABekyofg",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi calculator/count-input tại c40b22e8. Đã kiểm LEVEL [start,end), DELTA theo actual contribution interval, observation đến muộn tại/sau end nhưng actualEnd<=at<=now, sắp interval độc lập arrival, không overlap/gap và UNKNOWN khi thiếu/stale/partial/reset. GoalCalculatorTest13 + GoalRevisionEditorTest13 đạt trên bản tích hợp fb44f3e giữ nguyên blob domain của head; build/lint/977 JVM đạt. Envelope/typed scope/precision/provenance consumer đã chốt tại issuecomment-7727854428. Room/write/observe/restart/schema slot vẫn chưa nhận là xong; cần #154 và CI đúng composition trước merge. Không đổi mặc định DTO0.1.0, không cấp live budget.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6346811518",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6346811518"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150"
+            }
+          },
+          "submitted_at": "2026-12-15T08:06:29Z",
+          "commit_id": "1084e87eb67d88f7d2673708d8d68f28c6266b25"
+        },
+        {
+          "id": 6393608810,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfRa6ag",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "@bob35306 **[Medium] Mất provenance của actual khi baseline cũng là mẫu đầu kỳ** ở `GoalReadEnvelope.java:54–65`. Mình đã chạy probe trên mapper hiện tại. FOLLOWER_LEVEL start=1000, baseline id=base, at=1000, value=100, target=120, dùng đúng mẫu này làm observation duy nhất lúc now=1600. Calculator nhận mẫu ở biên start. Envelope trả actualDecimal=100 nhưng actualSources rỗng vì Set gộp ID và toán tử ba ngôi chỉ đẩy vào baselines. Nhờ tách vai trò, dùng danh sách actual IDs từ calculator (sourceIds đang có prefix baseline), cho phép cùng một nguồn mang hai vai trò. Thêm test bắt buộc cả hai danh sách có đúng ref, đồng thời giữ UNKNOWN không bịa ref. Nhờ tag lại Đạt khi có bản sửa.\n\n**Chốt M2**. GoalRevision PK(goalId,revision), scope/definitionVersion/unit/cohort/timezone bất biến. GoalHead CAS theo expectedRevision và current A/r. Chèn revision + baseline refs (FK đủ cặp, PK thêm ordinal, unique theo nguồn trong vai trò) cùng transaction, CAS 0 dòng phải rollback. Dùng FK sample đầy đủ khi có raw. Cache tách (goalId,revision,queryKey,sourceSetHash), gồm scope, quality và provenance, không đổi nguồn cũ khi refresh. Chặn prune raw đang dùng, khi bắt buộc xóa thì invalidate rồi xóa cache/refs trước raw A≤r, giữ B/r+1. Chấp nhận mapper chưa bind, giữ DELTA_EVIDENCE_REQUIRED. Chưa cấp số migration.",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6393608810",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6393608810"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150"
+            }
+          },
+          "submitted_at": "2026-12-17T14:48:30Z",
+          "commit_id": "350db99e2f53de095e195f741c070a25540310e9"
+        },
+        {
+          "id": 6421897705,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfsZh6Q",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve calculator/persistence và read envelope trong phạm vi ứng viên. Đã kiểm mapper giữ exact decimal, kiểm scope/version và ghi cùng một leaf vào cả baselineSources và actualSources khi nó có cả hai vai trò. CI 4/4. R048-UI: consumer là AnalyticsDashboardActivity/AnalyticsDashboardViewModel ở SP049, head nguồn 2248163. Nối saveRevision và read/observe qua binding hiện hành sau khi release. Tạo/mở lại, sửa revision, CAS, stale scope, A/B/r+1 và 0/null/>100% chờ binding và metric attested. Kết quả SIGKILL của candidate giữ theo receipt tác giả.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6421897705",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6421897705"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150"
+            }
+          },
+          "submitted_at": "2026-12-19T05:52:26Z",
+          "commit_id": "17f7a9c0ef4257d6c31001f18acc518571617d27"
+        },
+        {
+          "id": 6424194910,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfulvXg",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve bản sửa tương quan request ở 9fdf4b50. Tôi đối chiếu Calculation giữ đúng instance Request, deliver từ chối S1 gắn vào S2 trước khi ghi cache và vẫn kiểm generation, goal revision. Hồi quy của tác giả kiểm 50% và 125%, cache và provenance. Khi nối SP049, tôi sẽ chuyển nguyên cặp request/calculation trong callback, chỉ render khi deliver trả true và cancel khi đổi scope hoặc rời màn. Binding production còn chờ metric attested và release slot. CI 4/4.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6424194910",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6424194910"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/150"
+            }
+          },
+          "submitted_at": "2026-12-19T14:29:43Z",
+          "commit_id": "9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a"
+        }
+      ],
+      "ci": [
+        {
+          "id": 50623985333,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50623985333"
+        },
+        {
+          "id": 50623980156,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50623980156"
+        }
+      ],
+      "inputs": [
+        {
+          "id": 7900126903,
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7900126903",
+          "body": "## R048-METRIC · SP-048\n\n**Follower `PROVIDED` · Baseline `MISSING` · Current cho Goal `BLOCKED`.**\n\nĐề xuất `FOLLOWER_LEVEL` cho Goal đầu tiên, dùng metric nguồn `FOLLOWER_COUNT` (`GAUGE/LATEST`, đơn vị `COUNT`). [Biên nhận SOURCE-OBSERVED trên #127](https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7900083858) đã xác minh trực tiếp trên Meta Graph `v27.0` rằng Facebook r2 và Instagram r1 đều có **1 follower**. Cả hai lượt đọc trả HTTP 200, khớp account và giữ nguyên grant trước/sau.\n\n| Scope Samsung | `channelId` | Definition ID ứng viên | Điểm đọc thật, giờ bắt đầu request UTC |\n|---|---|---|---|\n| Facebook Page `1427548503779474` r2 | `fadff296-a0d7-456c-b67f-4e37fa6347c1` | `follower-FACEBOOK_PAGE-v27.0-v1` | `1` · `2026-12-21T02:54:37.030806Z` |\n| Instagram `17841459976957663` r1 | `998a2ea0-b264-42af-a59d-bbaabcf077c6` | `follower-INSTAGRAM_PROFESSIONAL-v27.0-v1` | `1` · `2026-12-21T02:54:39.134713Z` |\n\n- **Baseline `MISSING`** cho cả hai scope. Cần chốt kênh, kỳ Goal và mẫu cùng scope/definition ở hoặc trước mốc bắt đầu, kèm xác nhận quyền dùng mẫu cho Goal. Các mẫu lịch sử SP-045 có `channelId` khác.\n- **Current cho Goal `BLOCKED`** ở cả hai scope. Điểm GET đã có. Producer còn cần sample hợp lệ trong kỳ Goal với `observedAt`, `leafId`, `snapshotId`, `collectionId`, `attemptId` và quality/freshness/provenance đã xác minh. Dùng chung biên nhận quyền ở #127, nơi `Authority.current` vẫn `BLOCKED`.\n\nDELTA theo kỳ vẫn `MISSING`.",
+          "created_at": "2026-12-21T03:00:02Z",
+          "updated_at": "2026-12-21T03:00:02Z"
+        }
+      ]
+    },
+    {
+      "number": 149,
+      "head": "7beeb6def15b13d070898d3ade01d67e59d3a4a9",
+      "requested": [
+        "dat532006"
+      ],
+      "reviews": [
+        {
+          "id": 6337154935,
+          "node_id": "PRR_kwDOVe8iEM8AAAABeblPdw",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6337154935",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6337154935"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149"
+            }
+          },
+          "submitted_at": "2026-12-14T18:34:43Z",
+          "commit_id": "b97979ce1b63285fb18d66af071cc5cfd8f10144"
+        },
+        {
+          "id": 6346811164,
+          "node_id": "PRR_kwDOVe8iEM8AAAABekynHA",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi core/parser/session tại bdabb086. Đã kiểm parse strict duplicate/escape/type/context/mode/END_DOCUMENT, session UUID và callback generation/current scope. Trong bản tích hợp fb44f3e, các blob core/service giữ nguyên head này; CommentCoreTest10 + CommentAiServiceTest8 + DatasetEvaluatorTest1 đều đạt, cùng build/lint/977 JVM0fail-error-skip. Context/composer/final dispatch gate đã chốt riêng tại issuecomment-7727854870. Đây chưa phải approve runtime send/Room/model evaluation hoặc đóng SP043. Merge CI còn phụ thuộc locale#154 và hai reviewer; không cấp Meta/AI/ngân sách.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6346811164",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6346811164"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149"
+            }
+          },
+          "submitted_at": "2026-12-15T08:06:27Z",
+          "commit_id": "f054f34e3c900512cc2253fb2c944bbec1d8fa4a"
+        },
+        {
+          "id": 6393607407,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfRa07w",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "@bob35306 @nigPeter2503 M2 approve core offline, parser từ chối field trùng và gói synthetic. Đã chạy lại nhóm CommentCore, CommentAiService, evaluator, context và import trong bản thử JVM. Không coi prediction canned là đánh giá model thật.\n\n**Chốt storage phía M2 cho SP-043/044.** Dùng đúng tuple reply-action/0.1 của packet 15/12 cho manual và auto. ReplyDraft PK draftId, scope bất biến, contentRevision tăng, generation và state. ReplyApproval PK(draftId,approvedVersion) tham chiếu draft, ghim revision, exact bytes/hash và toàn bộ context stamps. FK attempt→approval dùng đủ cặp, UNIQUE(draftId,approvedVersion), attemptId PK. Claim PK stableActionKey, CAS version, một currentAttemptId. Tách phần nội dung có thể xóa khỏi marker chống trùng, marker không CASCADE theo channel. Dùng FK composite (stableActionKey,currentAttemptId) tới khóa unique tương ứng của metadata attempt. Không gắn marker bắt buộc vào draft chứa PII.\n\nTrong transaction recheck scope/grant/parent/stamps/approval rồi tạo attempt + claim + quota. Ticket một lần ghim generation/revision/hash, revoke và chuyển RESERVED→DISPATCHING phải dùng cùng khóa theo scope. Nếu revoke thắng, không gửi. Sau DISPATCHING mà mất kết quả thì UNKNOWN, khóa gửi lại cả sau restart. Xóa nội dung A≤r khi disconnect, giữ B/r+1. Marker tối thiểu đề xuất chỉ gồm digest có khóa, ID attempt opaque, trạng thái, version và mã đối soát. Minh cần chốt quyền giữ, TTL, continuity, proof parent và UNKNOWN. Nếu không được giữ hoặc không xác minh được lịch sử, chặn gửi đến khi đối soát. Chưa mở migration hay quyền gửi.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6393607407",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6393607407"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149"
+            }
+          },
+          "submitted_at": "2026-12-17T14:48:26Z",
+          "commit_id": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09"
+        },
+        {
+          "id": 6421897583,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfsZhbw",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi composer ứng viên. Đã đối chiếu source observer và chuỗi VI/EN cho ready, suggested, blocked và approved. Duyệt là duyệt bản nháp. Hồ sơ tác giả ghi 17 ca/API23 và API36, 0 reply attempts, CI 4/4. Chờ current authority, parent/source binding và release để nghiệm thu gửi thật.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6421897583",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6421897583"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/149"
+            }
+          },
+          "submitted_at": "2026-12-19T05:52:23Z",
+          "commit_id": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079"
+        }
+      ],
+      "ci": [
+        {
+          "id": 50652257803,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50652257803"
+        },
+        {
+          "id": 50652251596,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50652251596"
+        }
+      ],
+      "inputs": [
+        {
+          "id": 7900578437,
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900578437",
+          "body": "## R043-B0 · Preflight reply trên Samsung · 21/12/2026\n\n**Đã xác minh comment gốc thuộc đúng bài trên cả Facebook và Instagram. `REPLY_COMMENT` vẫn `UNVERIFIED / NOT_CHECKED` trên bản cài đã kiểm. Preflight reply tích hợp vẫn `BLOCKED` vì chưa có đúng APK tích hợp trên Samsung.**\n\nMáy `SM-G990E`, package `com.socialpilot.app` debug `0.1.0` build `1`, source `72c31abe`. APK SHA-256 `cd30c88a890d45a8f0ed28cf42036216c2b3d569915ca350fa33d0f37a2cc21d`, signer SHA-256 `8b7c167fd4bc1dc8e62402f86dad03e0308d6c8840a5dda681d9ac6c4b1a17cc`. Đây là APK OAuth QA trong [biên nhận #44](https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7882498977).\n\n### Biên nhận 2 GET · Graph v27.0\n\n| Scope | Giờ bắt đầu UTC và endpoint | Kết quả đọc | Trạng thái gửi trong app |\n|---|---|---|---|\n| Facebook r2 · `fadff296-a0d7-456c-b67f-4e37fa6347c1` | `03:24:15.312712` · [GET comment gốc](https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?fields=id%2Cparent&filter=toplevel&limit=25) | `200` · `122109617565532657_1022627767524864` xuất hiện trong danh sách comment cấp gốc của đúng bài (4 dòng, không có trang tiếp) | `UNVERIFIED / NOT_CHECKED` |\n| Instagram r1 · `998a2ea0-b264-42af-a59d-bbaabcf077c6` | `03:24:16.815151` · [GET comment gốc](https://graph.facebook.com/v27.0/18111630677338097/comments?fields=id&limit=25) | `200` · `18105580130575258` xuất hiện trong danh sách comment cấp gốc của đúng bài (4 dòng, không có trang tiếp) | `UNVERIFIED / NOT_CHECKED` |\n\nScope, revision và grant khớp trước/sau cả hai GET. [Ownership bài/media theo cùng scope và grant](https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7900083858).\n\n- Facebook r2 đã lưu `pages_manage_engagement` và nhóm quyền đọc, gồm `pages_read_user_content`. Instagram r1 đã lưu `instagram_manage_comments` và nhóm quyền đọc, gồm `instagram_basic`. Hai grant đều thực hiện GET thành công trên bản OAuth QA. [Biên nhận gửi và đọc lại trên manualqa ngày 18/12](https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448) thuộc lượt kiểm trước trên Facebook r1 và Instagram r2.\n- #149 theo dõi luồng soạn, duyệt, gửi và đối soát reply **trong Inbox của ứng dụng**. Bước còn thiếu là bàn giao APK với luồng Inbox–dispatcher–transport đã nối, rồi xác minh `REPLY_COMMENT=AVAILABLE` và comment gốc dành riêng cho lượt QA trên chính APK đó. Hai ID trên là comment demo của lượt cũ. [Handoff APK và binding #149](https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7890565236)\n\n**0 POST, 0 reply gửi lên Meta.**",
+          "created_at": "2026-12-21T03:27:15Z",
+          "updated_at": "2026-12-21T03:27:15Z"
+        },
+        {
+          "id": 7900681255,
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900681255",
+          "body": "@bob35306 Nghị ơi, khi đã nối luồng reply trong Inbox (soạn, duyệt, gửi qua dispatcher/transport và đọc lại kết quả), nhờ bạn bàn giao **APK tích hợp** để mình kiểm lại trên Samsung.\n\nNhờ gửi cùng APK:\n\n- Link tải hoặc artifact của APK.\n- Source SHA đầy đủ của Android.\n- Package/application ID, versionName, versionCode và build variant.\n- SHA-256 của tệp APK.\n- SHA-256 của chứng chỉ ký APK (signer).\n\n[Preflight trên APK QA hiện tại](https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900578437) đã xác minh comment gốc thuộc đúng bài trên cả hai kênh. Khi có APK tích hợp, mình sẽ đối chiếu bản cài, account/channel/revision, `REPLY_COMMENT` và comment gốc trên Samsung. **Lượt này chỉ bàn giao APK và kiểm preflight. Chưa gửi reply lên Meta.**",
+          "created_at": "2026-12-21T03:33:40Z",
+          "updated_at": "2026-12-21T03:33:40Z"
+        }
+      ]
+    },
+    {
+      "number": 127,
+      "head": "f111db1976b065d3925b6b21adff0b860de8fe7d",
+      "requested": [
+        "dat532006"
+      ],
+      "reviews": [
+        {
+          "id": 6237096602,
+          "node_id": "PRR_kwDOVe8iEM8AAAABc8KKmg",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Review SP-046 tại `ee716c1` · **Cần sửa 2 finding P2**\n\n@bob35306 mình đã kiểm phần durable planner, materialize, exact references, replay và dọn phạm vi. **27/27 ca Room candidate đạt** trên API 37 x86_64. Hai pha lưu plan trước execution rồi force-stop/khôi phục cũng đạt ở hai tiến trình khác nhau, mạng tắt. Hai probe bổ sung tái hiện các finding trong comment inline. Build, unit test, lint và APK test đạt. Tất cả provider dùng fixture.\n\n1. **Resume UUID thiếu frozen plan vẫn tạo projection mới.** Tạo projection hợp lệ, sau đó resume một UUID chưa có plan. UUID đó vẫn được insert và trở thành bản cache mới nhất dù không có đầu vào đã đóng băng. Cần giữ nguyên projection trước đó và trả lỗi cho UUID thiếu plan. Replay bản đã commit và lỗi provider của một plan hợp lệ vẫn phải đi đúng luồng hiện có.\n2. **Một job chứa bài ngoài cohort chặn cập nhật follower hợp lệ của query cùng kênh.** Fixture dùng PublishedPost sở hữu đúng kênh/revision nhưng nằm ngoài cohort rỗng của query. Hook thêm cả job follower + bài đó vào frozen plan rồi ném `Frozen plan post ownership mismatch`. Cần chiếu job lên từng query, giữ identity của các mục tiêu liên quan và bỏ qua query không có mục tiêu phù hợp. Giữ guard ownership ở lúc đăng ký plan và materialize.\n\n**Tích hợp** Như PR ghi, 7→8 chờ pin SHA `main` đã có production v7 từ #119. Ghép thử hai head hiện tại báo conflict ở `AppContainer.java` và `docs/handoffs/sp-045-analytics-input.md`. Khi đồng bộ, nhờ chạy lại nâng cấp 1–7→8 trên builder thật, hook sau commit và cả hai ca trên. T1/T2 thật vẫn `NOT_RUN`. Nhờ cập nhật body dẫn đúng source `37055c1` và head hiện hành.",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6237096602",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6237096602"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+            }
+          },
+          "submitted_at": "2026-12-08T08:55:38Z",
+          "commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4"
+        },
+        {
+          "id": 6320942246,
+          "node_id": "PRR_kwDOVe8iEM8AAAABeMHspg",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi production/DTO 0.1.0 hiện có tại 1bf441e9f86ea993cb1ec18eba6a3989d4563596.\n\nĐã kiểm binding đúng shared DB/namespace, read-cache không tự collect, cancellation/generation, durable UUID/replay, guard plan thiếu/hỏng/xóa, lọc job theo scope/cohort/definition và migration 7→8. Delta production so với 4ba39fe chủ yếu là dashboard mẫu đã vào main; consumer production riêng ở #147 đang được tôi sửa finding nhãn Page.\n\nTôi chạy lại bốn tác vụ assembleDebug/testDebugUnitTest/lintDebug/assembleDebugAndroidTest offline: PASS, 856 JVM tests. API36 trên QA riêng com.socialpilot.app.sp047qa: DefaultAnalyticsBindingDeviceTest (13), ProjectionPreparationDeviceTest (21), ProjectionProductionDeviceTest (2) báo OK(36). Trong 36 báo cáo, ca realEvidenceSurvives7To8ThenProductionFactoryAndDtoReplayWithoutHttp có guard yêu cầu sp046v8qa nên bị bỏ qua; 35 ca còn lại thực thi, gồm rollback migration và durable-plan/cohort regressions. Không dùng số này làm bằng chứng replay thật hoặc lượt HTTP mới. CI head hiện tại 4/4 success.\n\nQuyết định consumer opt-in 0.2.0 đã ghi riêng tại issuecomment-7675912267; đây chưa phải approve runtime/collector/schema 0.2.0. Numeric/live acceptance, storage decision của Đạt và dữ liệu thật vẫn còn mở. Không cấp GET, không mở sáu slot cũ, không đánh SP046 Done và không merge từ review này.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6320942246",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6320942246"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+            }
+          },
+          "submitted_at": "2026-12-13T16:38:25Z",
+          "commit_id": "c935b84e2ffcd65c2f45df53af28779eda1ffeca"
+        },
+        {
+          "id": 6392402848,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfQRToA",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve production analytics 0.1 và migration 7→8 trên 00ac446. Tôi đã đối chiếu diff từ c935b84. Code/schema analytics giữ nguyên qua lần ghép main, CI Android/backend đạt 4/4 và packet tác giả ghi 906 JVM đạt. Kết quả tự chạy binding/Room trước đó vẫn gắn source cũ. Tôi đã xác nhận riêng thiết kế readback 0.2 trong comment 7807791889. Phần collector/Room 0.2 còn chờ schema/lifecycle và quyền nguồn.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6392402848",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6392402848"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+            }
+          },
+          "submitted_at": "2026-12-17T13:40:24Z",
+          "commit_id": "00ac446b07c47f0d39376b646c0610600a8c3a2e"
+        },
+        {
+          "id": 6393615184,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfRbTUA",
+          "user": {
+            "login": "dat532006",
+            "id": 241463751,
+            "node_id": "U_kgDODmRxxw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/241463751?u=3c7fb3330416e2828d7191f341c2977ef14e6488&v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/dat532006",
+            "html_url": "https://github.com/dat532006",
+            "followers_url": "https://api.github.com/users/dat532006/followers",
+            "following_url": "https://api.github.com/users/dat532006/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dat532006/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dat532006/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dat532006/subscriptions",
+            "organizations_url": "https://api.github.com/users/dat532006/orgs",
+            "repos_url": "https://api.github.com/users/dat532006/repos",
+            "events_url": "https://api.github.com/users/dat532006/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dat532006/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "@bob35306 @nigPeter2503 M2 approve phần projection 0.1 và oracle của head này. Đã kiểm lại validate plan khi commit, lọc cohort và chạy ConsumerQuerySamplesTest, ObservedStorageOracleFixtureTest trong bộ JVM ghép. Xác nhận lượt Room 7→8 của #127 chỉ cho analytics_projection_commits/executions. Giữ 8→9 cho IG #28. Observed 0.2 chưa được bật.\n\n**Chốt phần lưu trữ M2 cho O01–O09**. Nghị có thể viết adapter theo ba bảng và index trong packet 15/12. Giữ PK metrics (attemptId, definitionId, definitionVersion), input thêm ordinal, unit bất biến theo definition/version. Thêm rawChannelId vào input, đối chiếu với scope của attempt. FK tới metric_collection_attempts dùng đủ (source, rawChannelId, subjectType, subjectId, collectionId, sourceAttemptId), index cùng thứ tự. Có raw attempt thì bắt buộc đủ tuple, thiếu chứng cứ chỉ lưu lỗi cấp attempt. FK sample giữ đủ ba cột. Chặn prune khi còn tham chiếu.\n\nCấp order tăng trên scopeKey đầy đủ trong transaction admission, UUID replay không cấp lại. Completion CAS PENDING + generation + newest order + current grant/owner/revision. Ghi metrics và inputs cùng transaction, lỗi ordinal 2 rollback toàn bộ. Callback cũ không promote. Sau restart đánh dấu PENDING của process cũ INTERRUPTED, không tự collect. Derive latest theo order, last-good riêng từng definition/version/unit từ AVAILABLE đủ refs. O05 giữ E=10 của u2, rate u2 null ZERO_DENOMINATOR và rate cache 150% của u1 kèm stale/time. Không copy sang u2.\n\nGiữ refs latest và good khi có quyền. Khi phải xóa, invalidation trước, xóa projection/refs rồi raw theo A≤r trong transaction, giữ B và A/r+1. Minh cần chốt producer grantDigest, ownership và quyền giữ nguồn. Chưa cấp version 0.2, chưa xác nhận Room/restart từ preview.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6393615184",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6393615184"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+            }
+          },
+          "submitted_at": "2026-12-17T14:48:49Z",
+          "commit_id": "4e0b8d013dba422e1f69e23167541afd828925ff"
+        },
+        {
+          "id": 6421897438,
+          "node_id": "PRR_kwDOVe8iEM8AAAABfsZg3g",
+          "user": {
+            "login": "PhuocThien06",
+            "id": 203953737,
+            "node_id": "U_kgDODCgWSQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/203953737?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/PhuocThien06",
+            "html_url": "https://github.com/PhuocThien06",
+            "followers_url": "https://api.github.com/users/PhuocThien06/followers",
+            "following_url": "https://api.github.com/users/PhuocThien06/following{/other_user}",
+            "gists_url": "https://api.github.com/users/PhuocThien06/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/PhuocThien06/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/PhuocThien06/subscriptions",
+            "organizations_url": "https://api.github.com/users/PhuocThien06/orgs",
+            "repos_url": "https://api.github.com/users/PhuocThien06/repos",
+            "events_url": "https://api.github.com/users/PhuocThien06/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/PhuocThien06/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Tôi approve phạm vi ứng viên analytics/readback. Đã kiểm Published readback opt-in, latest và last-good riêng từng metric, provenance, scope/authority và bộ kiểm rollback/recovery theo hồ sơ tác giả. CI 4/4. Collector thật và release schema vẫn chờ đầu vào đã nêu trong handoff.",
+          "state": "DISMISSED",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6421897438",
+          "pull_request_url": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127",
+          "author_association": "COLLABORATOR",
+          "is_copilot_code_review": false,
+          "copilot_code_review_effort": null,
+          "_links": {
+            "html": {
+              "href": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6421897438"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/nigPeter2503/Social_Pilot/pulls/127"
+            }
+          },
+          "submitted_at": "2026-12-19T05:52:21Z",
+          "commit_id": "23d79cad32db7377a69cefac8a6aa9a3daf84335"
+        }
+      ],
+      "ci": [
+        {
+          "id": 50584481564,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50584481564"
+        },
+        {
+          "id": 50584473568,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50584473568"
+        }
+      ],
+      "inputs": [
+        {
+          "id": 7900083858,
+          "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7900083858",
+          "body": "## SOURCE-OBSERVED · SP-046 · Samsung · 21/12/2026\n\n**Ownership và quyền đọc đã xác minh** trên Meta Graph `v27.0` cho đúng hai đích demo bên dưới. **`Authority.current` vẫn `BLOCKED`**. **Độ phủ tuần `MISSING`**.\n\nThiết bị Samsung `SM-G990E`, package `com.socialpilot.app` debug `0.1.0 (1)`, source `72c31abe`. SHA-256 APK `cd30c88a890d45a8f0ed28cf42036216c2b3d569915ca350fa33d0f37a2cc21d`.\n\n| Kênh | Provider account ID | `channelId` | Revision | `grantDigest` |\n|---|---|---|---|---|\n| Facebook | `1427548503779474` | `fadff296-a0d7-456c-b67f-4e37fa6347c1` | 2 | `9cbcc7438554b048de9e720863c728bc5602ebe96dcb63a2e17015c5664d6fa5` |\n| Instagram | `17841459976957663` | `998a2ea0-b264-42af-a59d-bbaabcf077c6` | 1 | `1309f134c34b9822a32ff257bfb117adec921eea5300805addd91edc2a426221` |\n\n### Biên nhận 6 lượt GET\n\nThời điểm bắt đầu request theo UTC ngày 21/12/2026. Cả sáu lượt đều `PASS`. Scope, revision và `grantDigest` khớp trước và sau mỗi lượt.\n\n| Giờ UTC | Kênh và endpoint GET | HTTP | Kết quả Meta |\n|---|---|---|---|\n| `02:54:35.871606` | Facebook · [Ownership](https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D) | `200` | Owner `1427548503779474` khớp |\n| `02:54:37.030806` | Facebook · [Follower](https://graph.facebook.com/v27.0/1427548503779474?fields=id%2Cfollowers_count) | `200` | `followers_count=1` · account ID khớp |\n| `02:54:37.358199` | Facebook · [Số liệu bài](https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/insights?metric=post_media_view&period=lifetime) | `200` | `post_media_view=30` · `lifetime` |\n| `02:54:38.174263` | Instagram · [Ownership](https://graph.facebook.com/v27.0/18111630677338097?fields=id%2Cowner%7Bid%7D%2Cmedia_type%2Cmedia_product_type) | `200` | Owner `17841459976957663` khớp · `IMAGE/FEED` |\n| `02:54:39.134713` | Instagram · [Follower](https://graph.facebook.com/v27.0/17841459976957663?fields=id%2Cfollowers_count) | `200` | `followers_count=1` · account ID khớp |\n| `02:54:39.736060` | Instagram · [Số liệu bài](https://graph.facebook.com/v27.0/18111630677338097/insights?metric=reach) | `200` | `reach=0` · `lifetime` |\n\n`Authority.current` còn thiếu xác nhận phạm vi tái sử dụng dữ liệu phía Meta, liên kết snapshot vào đúng scope hiện hành và biên nhận nối lifecycle xóa khi disconnect. Hai `channelId` trên Samsung khác scope của capture SP-045. Mỗi metric trong biên nhận mới có một điểm đo. Lượt kiểm chỉ đọc trực tiếp và lưu bằng chứng, nên capability trong Room vẫn giữ trạng thái trước lượt kiểm.",
+          "created_at": "2026-12-21T02:57:17Z",
+          "updated_at": "2026-12-21T02:57:17Z"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "number": 44,
+      "comments": []
+    },
+    {
+      "number": 45,
+      "comments": []
+    },
+    {
+      "number": 46,
+      "comments": []
+    },
+    {
+      "number": 48,
+      "comments": []
+    },
+    {
+      "number": 50,
+      "comments": []
+    },
+    {
+      "number": 51,
+      "comments": []
+    },
+    {
+      "number": 52,
+      "comments": []
+    },
+    {
+      "number": 54,
+      "comments": []
+    },
+    {
+      "number": 55,
+      "comments": []
+    },
+    {
+      "number": 58,
+      "comments": []
+    },
+    {
+      "number": 59,
+      "comments": []
+    },
+    {
+      "number": 60,
+      "comments": []
+    }
+  ]
+}
