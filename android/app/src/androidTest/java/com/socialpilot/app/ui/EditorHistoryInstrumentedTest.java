@@ -81,15 +81,15 @@ public final class EditorHistoryInstrumentedTest {
                         if (corruption == 2) output.write(new byte[] { (byte) 137, 80, 78, 71, 13, 10, 26, 10, 1, 2 });
                     }
                     onView(withText(R.string.history_restore)).inRoot(isDialog()).perform(click());
-                    java.lang.reflect.Field saving = EditorHistoryActivity.class.getDeclaredField("restoring");
-                    saving.setAccessible(true);
                     boolean[] blocked = {false};
                     for (int i = 0; i < 200 && !blocked[0]; i++) {
                         activity.onActivity(screen -> {
+                            var model = new androidx.lifecycle.ViewModelProvider(screen)
+                                    .get(EditorHistoryViewModel.class);
+                            var state = model.state().getValue();
                             Button restore = findRestore(screen, first);
-                            try { blocked[0] = !saving.getBoolean(screen) && restore != null && (corruption == 0 ? !restore.isEnabled()
-                                    : screen.findViewById(R.id.historyEntries).isEnabled()); }
-                            catch (IllegalAccessException error) { throw new AssertionError(error); }
+                            blocked[0] = state != null && !state.loading() && !state.restoring()
+                                    && restore != null && restore.isEnabled() == (corruption != 0);
                         });
                         if (!blocked[0]) Thread.sleep(20);
                     }
