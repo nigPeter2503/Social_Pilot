@@ -1,0 +1,92 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-11",
+  "timezone": "Asia/Saigon",
+  "sourceCommit": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "sourceMeaning": "UNCHANGED_ANDROID_SOURCE_LAST_TESTED_458AC44",
+  "publicationParent": "a167f7ae1c385d06a753d30efd2278636bb2f9c2",
+  "changes": "OFFLINE_AUDIT_TOOL_TESTS_PROVIDER_LIMITS_AND_GET_PROPOSAL",
+  "metaGet": 0,
+  "avdBooted": false,
+  "grantMutation": false,
+  "offlineChecks": {
+    "nodeTests": 7,
+    "failures": 0,
+    "historicalFollower": "FB_AND_IG_1_TO_1_DELTA0_GROWTH0",
+    "historicalLocalPostId": "DIFFERENT_CHANNEL_NEVER_REUSE",
+    "historicalExplorer": "MISSING_RECEIVE_CLOCKS_SHARE_OMITTED_NOT_NUMERIC_ENGAGEMENT_EVIDENCE"
+  },
+  "tests": {
+    "jvm": {
+      "tests": 798,
+      "suites": 56,
+      "failures": 0,
+      "errors": 0,
+      "provenance": "EXECUTED_IN_FINAL_VERIFIED_BUILD"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 74
+    },
+    "api23": {
+      "suite": 88,
+      "restartPhases": 6,
+      "status": "PASS"
+    },
+    "api36": {
+      "suite": 88,
+      "restartPhases": 6,
+      "status": "PASS"
+    },
+    "provenance": "ANDROID_RESULTS_INHERITED_UNCHANGED_SOURCE_NOT_RERUN_THIS_SESSION"
+  },
+  "newBudget": {
+    "status": "PROPOSED_NOT_AUTHORIZED",
+    "approved": 0,
+    "used": 0,
+    "requested": 10,
+    "urls": 4,
+    "phases": "OWNER1_VERIFY3_T1_3_T2_3"
+  },
+  "providerDocs": {
+    "accessedDate": "2026-12-11",
+    "source": "PUBLIC_DOCUMENTATION_NOT_TARGET_GRANT",
+    "impression": "POST_IMPRESSIONS_DEPRECATED_NO_EQUIVALENT_VIEWS_ALIAS",
+    "capabilityMutation": false,
+    "links": [
+      "https://developers.facebook.com/documentation/pages-api/platforminsights/page/deprecated-metrics",
+      "https://developers.facebook.com/docs/graph-api/reference/insights/",
+      "https://developers.facebook.com/docs/graph-api/reference/object/comments/"
+    ]
+  },
+  "numericRealEngagement": "NOT_RUN_NEEDS_COMPATIBLE_COMPONENTS_AND_INDEPENDENT_ALIGNMENT",
+  "numericRealRate": "NOT_RUN_UNVERIFIED_DENOMINATOR_DOCUMENTED_DEPRECATION",
+  "remainingTechnical": [
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-045"
+      ],
+      "input": "CURRENT_OWNED_TARGET_METRIC_VERIFICATION_AND_RAW_T1_T2_REQUIRES_NEW_APPROVAL_IF_GET_NEEDED"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-020",
+        "SP-046"
+      ],
+      "input": "INDEPENDENT_MEASUREMENT_WINDOW_PROOF_NOT_DERIVED_FROM_THE_TEN_GET_BUDGET"
+    },
+    {
+      "owner": "Nghị",
+      "tasks": [
+        "SP-018",
+        "SP-066",
+        "SP-020"
+      ],
+      "input": "SUPPORTED_EQUIVALENT_IMPRESSION_DEFINITION_OR_RECORD_UNSUPPORTED_LIMIT_NO_AUTOMATIC_FORMULA_CHANGE"
+    }
+  ],
+  "ticketComplete": false
+}

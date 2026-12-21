@@ -1,0 +1,62 @@
+{
+  "source": "47750f5c4b716cf859123b55620b19ee26a94b59",
+  "pr143": "82934207dd73d491c01755fbb14ad16e3dfd4755",
+  "viCount": 42,
+  "enCount": 42,
+  "missingVI": [
+    "inbox_title",
+    "inbox_channel",
+    "inbox_post",
+    "inbox_handled",
+    "inbox_all",
+    "inbox_done",
+    "inbox_pending",
+    "inbox_reload",
+    "inbox_loading",
+    "inbox_error",
+    "inbox_permission_error",
+    "inbox_offline",
+    "inbox_sync",
+    "inbox_never",
+    "inbox_content_missing",
+    "inbox_no_matches",
+    "inbox_fresh",
+    "inbox_stale",
+    "inbox_cache_notice",
+    "inbox_refresh",
+    "inbox_cancel",
+    "inbox_unknown_channel",
+    "inbox_unknown_post",
+    "inbox_reauth",
+    "inbox_disconnected",
+    "inbox_sync_error",
+    "inbox_refreshing",
+    "inbox_offline_empty",
+    "inbox_no_cache",
+    "inbox_partial",
+    "inbox_empty",
+    "inbox_cached",
+    "inbox_attempt",
+    "inbox_top_level",
+    "inbox_replies_scope",
+    "inbox_source_live",
+    "inbox_select",
+    "inbox_selection_expired",
+    "inbox_selected",
+    "inbox_context",
+    "inbox_parent",
+    "inbox_reply_handoff"
+  ],
+  "baseline": [
+    {
+      "file": "android/app/src/main/res/values-vi/prototype_strings.xml",
+      "sha256": "350bff92ab93eca280e337a512026fc9719e8fa4ca886354bc9dcc6b487c4ea6"
+    },
+    {
+      "file": "android/app/src/main/res/values-vi/strings.xml",
+      "sha256": "f3f595071175444a19dedb4eebc83c9263a23679f2da9b53655299d00a47e4cb"
+    }
+  ],
+  "pluralOrArray": false,
+  "placeholderParity": true
+}

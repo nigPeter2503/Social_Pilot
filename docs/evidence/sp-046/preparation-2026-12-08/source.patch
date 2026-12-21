@@ -1,0 +1,2727 @@
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionQueries.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionQueries.java
+index eaa2c19..f73bf1a 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionQueries.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionQueries.java
+@@ -11,4 +11,8 @@ public interface ProjectionQueries {
+     @Query("SELECT * FROM analytics_projection_commits WHERE commitId = :id")
+     ProjectionCommit byId(String id);
+     @Insert long insert(ProjectionCommit row);
++    @Query("SELECT * FROM analytics_projection_commits ORDER BY sequence")
++    java.util.List<ProjectionCommit> all();
++    @Query("DELETE FROM analytics_projection_commits WHERE commitId = :id")
++    void delete(String id);
+ }
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java
+index 33e07eb..4435133 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/RoomAnalyticsSource.java
+@@ -9,6 +9,7 @@ import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
+ import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
+ import com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope;
+ import com.socialpilot.app.domain.contract.social.SocialError;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
+ import java.util.*;
+ 
+ /** Uses the caller's shared Room database; never opens a file or installs a schema. IO only. */
+@@ -19,9 +20,20 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+         boolean run(List<ChannelScope> scopes, Runnable action);
+     }
+     /** Executes inside the encompassing Room transaction, including all scopes and local posts. */
+-    public interface Inputs { Captured read(DashboardQuery query); }
++    public interface Inputs {
++        Captured read(DashboardQuery query);
++        default Captured read(DashboardQuery query, String executionId) { return read(query); }
++    }
+     /** SP-045 owns all network, collection identities and retry policy; no provider code here. */
+     public interface Collector { Refresh collect(DashboardQuery query) throws SourceFailure; }
++    public interface DurableCollector extends Collector {
++        String prepare(DashboardQuery query);
++        String prepareMaterialization(DashboardQuery query, String previousId, MetricJob committed);
++        Refresh collect(DashboardQuery query, String executionId) throws SourceFailure;
++        @Override default Refresh collect(DashboardQuery query) throws SourceFailure {
++            return collect(query, prepare(query));
++        }
++    }
+     public record Refresh(Long attemptedAt, boolean offline, List<DashboardError> errors) {
+         public Refresh { errors = List.copyOf(errors); }
+     }
+@@ -84,6 +96,10 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+     }
+ 
+     @Override public Batch refreshProjection(DashboardQuery query) throws SourceFailure {
++        if (collector instanceof DurableCollector durable) {
++            try { return resumeProjection(query, durable.prepare(query)); }
++            catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }
++        }
+         // Query execution ID is independent of every collection/subject execution ID.
+         String commitId = UUID.randomUUID().toString();
+         long attemptedAt = System.currentTimeMillis();
+@@ -93,6 +109,20 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+         return commit(query, commitId, refresh);
+     }
+ 
++    /** Redelivery uses the UUID and immutable request persisted before any provider IO. */
++    public Batch resumeProjection(DashboardQuery query, String executionId) throws SourceFailure {
++        if (!(collector instanceof DurableCollector durable)) throw failure(LocalFailure.CACHE_WRITE_FAILED);
++        try {
++            // Completed replay performs no collection and never inserts a newer sequence.
++            if (db.runInTransaction(() -> queries.byId(executionId)) != null)
++                return commit(query, executionId, new Refresh(null, false, List.of()));
++            Refresh refresh;
++            try { refresh = durable.collect(query, executionId); }
++            catch (SourceFailure failure) { refresh = new Refresh(System.currentTimeMillis(), failure.offline, failure.errors); }
++            return commit(query, executionId, refresh);
++        } catch (RuntimeException failure) { throw failure(LocalFailure.CACHE_WRITE_FAILED); }
++    }
++
+     /** SP-045 delivery/recovery entry point. Persist the UUID in its durable request before delivery.
+      * Replaying an older commit returns that commit and never promotes it over a newer commit. */
+     public Batch commit(DashboardQuery query, String commitId, Refresh refresh) throws SourceFailure {
+@@ -102,7 +132,7 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+             boolean current = publication.run(query.scopes(), () -> result[0] = db.runInTransaction(() -> {
+                 ProjectionCommit replay = queries.byId(commitId);
+                 if (replay != null) return decode(replay, query).batch();
+-                Captured captured = inputs.read(query);
++                Captured captured = inputs.read(query, commitId);
+                 List<DashboardError> errors = mergeErrors(captured.errors(), refresh.errors());
+                 Batch batch = new Batch(true, namespace, captured.definitions(), captured.channels(),
+                         captured.posts(), captured.samples(), new Attempt(commitId, captured.lastSuccessAt(),
+@@ -173,6 +203,64 @@ public final class RoomAnalyticsSource implements AnalyticsSource {
+         return Math.max(a, b);
+     }
+ 
++    /** Collection/metadata adapters invoke this after their source transaction has committed. */
++    public void materializeAffected(ChannelScope scope) throws SourceFailure {
++        materializeAffected(scope, null);
++    }
++
++    public void materializeAffected(ChannelScope scope, MetricJob committed) throws SourceFailure {
++        if (db.inTransaction()) throw new IllegalStateException("After-commit hook required");
++        if (committed != null && (!scope.channelId().equals(committed.scope().channelId())
++                || scope.platform() != committed.scope().platform()
++                || scope.connectionRevision() != committed.scope().connectionRevision()))
++            throw new IllegalArgumentException("Committed job scope mismatch");
++        Map<String, ProjectionCommit> registered = db.runInTransaction(() -> {
++            Map<String, ProjectionCommit> result = new LinkedHashMap<>();
++            for (ProjectionCommit row : queries.all()) {
++                Stored stored = json.fromJson(row.payload, Stored.class);
++                if (stored.batch().source() == namespace && stored.query().scopes().contains(scope))
++                    result.put(row.queryKey, row);
++            }
++            return result;
++        });
++        for (ProjectionCommit previous : registered.values()) {
++            DashboardQuery query = json.fromJson(previous.payload, Stored.class).query();
++            String id = collector instanceof DurableCollector durable
++                    ? durable.prepareMaterialization(query, previous.commitId, committed) : UUID.randomUUID().toString();
++            commit(query, id, new Refresh(null, false, List.of()));
++        }
++    }
++
++    /** Call inside the SAME transaction as Snapshot cleanup. Every namespace and multi-channel
++     * projection referencing the retired query scope is removed; Room notifies after commit. */
++    public void retireInputs(ChannelScope scope, Runnable cleanup) {
++        db.runInTransaction(() -> {
++            for (ProjectionCommit row : queries.all()) {
++                Stored stored = json.fromJson(row.payload, Stored.class);
++                if (stored.query().scopes().contains(scope)) queries.delete(row.commitId);
++            }
++            if (db instanceof DurableProjectionPlanner.Schema schema) {
++                ProjectionExecutionQueries executions = schema.analyticsExecutions();
++                for (ProjectionExecution row : executions.all()) {
++                    DurableProjectionPlanner.Plan plan = json.fromJson(row.payload, DurableProjectionPlanner.Plan.class);
++                    if (plan.request().query().scopes().contains(scope)) executions.delete(row.commitId);
++                }
++            }
++            cleanup.run();
++        });
++    }
++
++    /** Periodic retention is conservative: skip deletion while any immutable payload uses this
++     * exact reference. Caller checks and deletes under the same encompassing Room transaction. */
++    public boolean retainsInput(String reference) {
++        if (!db.inTransaction()) throw new IllegalStateException("Shared retention transaction required");
++        for (ProjectionCommit row : queries.all()) {
++            Stored stored = json.fromJson(row.payload, Stored.class);
++            if (stored.inputReferences().contains(reference)) return true;
++        }
++        return false;
++    }
++
+     @Override public Cancelable watch(Runnable invalidated) {
+         // Room's invalidation tracker dispatches only after transaction completion, including Channel writes.
+         InvalidationTracker.Observer observer = new InvalidationTracker.Observer("analytics_projection_commits", "channels") {
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java
+index 150d304..6a5443d 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java
+@@ -8,6 +8,8 @@ import com.socialpilot.app.data.local.snapshot.*;
+ import com.socialpilot.app.data.remote.social.FollowerRequest;
+ import com.socialpilot.app.data.remote.social.PostRequest;
+ import com.socialpilot.app.data.remote.social.FollowerResult.Source;
++import com.socialpilot.app.data.repository.metrics.FrozenMetricCollection;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
+ import com.socialpilot.app.domain.analytics.AnalyticsSource.*;
+ import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
+ import com.socialpilot.app.domain.contract.analytics.DashboardData.PostMetadata;
+@@ -28,12 +30,20 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
+     private final Map<String, Definition> definitions = new LinkedHashMap<>();
+     private final Map<ChannelScope, String> followerDefinitions;
+     private final Alignment alignment;
++    private final DurableProjectionPlanner planner;
+     private final Gson json = new Gson();
+ 
+     public SnapshotProjectionInputs(AppDatabase db, SnapshotDao snapshots, PublishedPostRepository posts,
+             Source source, List<MetricDefinition> registry, List<Definition> derived,
+             Map<ChannelScope, String> followerDefinitions, Alignment alignment) {
++        this(db, snapshots, posts, source, registry, derived, followerDefinitions, alignment, null);
++    }
++
++    public SnapshotProjectionInputs(AppDatabase db, SnapshotDao snapshots, PublishedPostRepository posts,
++            Source source, List<MetricDefinition> registry, List<Definition> derived,
++            Map<ChannelScope, String> followerDefinitions, Alignment alignment, DurableProjectionPlanner planner) {
+         this.db = db; this.snapshots = snapshots; this.posts = posts; this.source = source;
++        this.planner = planner;
+         if (source != Source.API_THAT && source != Source.MO_PHONG) throw new IllegalArgumentException("namespace");
+         for (MetricDefinition entry : registry) {
+             if (this.registry.put(entry.definitionId(), entry) != null) throw new IllegalArgumentException("duplicate definition");
+@@ -69,7 +79,22 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
+     }
+ 
+     @Override public RoomAnalyticsSource.Captured read(DashboardQuery query) {
++        return readFrozen(query, null);
++    }
++
++    @Override public RoomAnalyticsSource.Captured read(DashboardQuery query, String executionId) {
++        if (!db.inTransaction()) throw new IllegalStateException("Shared transaction required");
++        DurableProjectionPlanner.Plan plan = planner == null ? null : planner.find(query, executionId);
++        return readFrozen(query, plan == null ? null : plan.request());
++    }
++
++    private RoomAnalyticsSource.Captured readFrozen(DashboardQuery query, FrozenMetricCollection.Request frozen) {
+         if (!db.inTransaction()) throw new IllegalStateException("Shared transaction required");
++        if (frozen != null) {
++            if (!frozen.query().equals(query) || frozen.source() != source) throw new IllegalStateException("Frozen query mismatch");
++            for (MetricDefinition definition : frozen.definitions())
++                if (!definition.equals(registry.get(definition.definitionId()))) throw new IllegalStateException("Frozen registry changed");
++        }
+         Set<String> selected = new LinkedHashSet<>();
+         include(query.metricDefinitionId(), selected);
+         for (ChannelScope scope : query.scopes()) {
+@@ -124,6 +149,20 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
+             }
+             List<CollectionAttempt> attempts = new ArrayList<>(history.attempts());
+             if (history.lastAttempt() != null) attempts.add(history.lastAttempt());
++            if (frozen != null) {
++                // Exact subject/collection lookups run in this materialization transaction, including
++                // attempts after requestedEnd. Historical sample reads retain their original bounds.
++                for (MetricJob job : frozen.jobs()) if (job.scope().equals(scope)) {
++                    if (job.follower()) attempts.addAll(exactAttempts(scope,
++                            new Snapshot.Key(scope.channelId(), Snapshot.Subject.CHANNEL, scope.channelId(), job.collectionId())));
++                    for (MetricJob.PostTarget post : job.posts()) {
++                        String local = snapshots.transaction(tx -> tx.localPostId(scope, post.postId()));
++                        if (local == null || !owned.contains(local)) throw new IllegalStateException("Frozen post ownership changed");
++                        attempts.addAll(exactAttempts(scope,
++                                new Snapshot.Key(scope.channelId(), Snapshot.Subject.POST, local, job.collectionId())));
++                    }
++                }
++            }
+             Map<String, CollectionAttempt> latest = new LinkedHashMap<>();
+             for (CollectionAttempt attempt : attempts) {
+                 if (attempt.scope().equals(scope) && attempt.source() == source
+@@ -169,8 +208,7 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
+             throw new IllegalStateException("Damaged registry or namespace");
+         if (sample.observedAt() > query.requestedEnd()
+                 || key.subjectType() == Snapshot.Subject.POST && sample.observedAt() < query.requestedStart()) return false;
+-        if (sample.requestedPeriodStart() != null && (!Objects.equals(sample.requestedPeriodStart(), query.requestedStart())
+-                || !Objects.equals(sample.requestedPeriodEnd(), query.requestedEnd()))) return false;
++        // A provider's business period is independent of the historical observation window.
+         Definition definition = definitions.get(sample.definition().definitionId());
+         if (!definition.subject().name().equals(key.subjectType().name())) throw new IllegalStateException("Subject mismatch");
+         String ref = json.toJson(Arrays.asList("sample", snapshotId, key, sample.definition().definitionId(),
+@@ -191,6 +229,15 @@ public final class SnapshotProjectionInputs implements RoomAnalyticsSource.Input
+         return key.channelId().equals(scope.channelId()) && (key.subjectType() == Snapshot.Subject.CHANNEL
+                 ? key.subjectId().equals(scope.channelId()) : owned.contains(key.subjectId()));
+     }
++    private List<CollectionAttempt> exactAttempts(Snapshot.Scope scope, Snapshot.Key key) {
++        return snapshots.transaction(tx -> {
++            List<CollectionAttempt> attempts = tx.attemptsForCollection(key);
++            for (CollectionAttempt attempt : attempts)
++                if (!attempt.scope().equals(scope) || attempt.source() != source || !attempt.key().equals(key))
++                    throw new IllegalStateException("Exact attempt reference mismatch");
++            return attempts;
++        });
++    }
+     private void include(String id, Set<String> selected) {
+         Definition definition = definitions.get(id);
+         if (definition == null) throw new IllegalStateException("Unknown definition");
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/remote/social/SnapshotReading.java b/android/app/src/main/java/com/socialpilot/app/data/remote/social/SnapshotReading.java
+index 7021b39..3e4aab0 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/remote/social/SnapshotReading.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/remote/social/SnapshotReading.java
+@@ -13,6 +13,17 @@ import java.util.Objects;
+ 
+ /** Pair each callback with its originating request before passing a complete subject batch to storage. */
+ public final class SnapshotReading {
++    /** Canonical semantics for a frozen collection; no credential access or provider request. */
++    public static java.util.List<MetricDefinition> expectedDefinitions(FollowerRequest request) {
++        return java.util.Collections.singletonList(MetricDefinition.from(new FollowerResult.MetricDefinition(request)));
++    }
++
++    public static java.util.List<MetricDefinition> expectedDefinitions(PostRequest request) {
++        java.util.List<MetricDefinition> definitions = new java.util.ArrayList<>();
++        for (PostResult.MetricDefinition definition : PostMetricMapping.definitions(request))
++            definitions.add(MetricDefinition.from(definition));
++        return java.util.Collections.unmodifiableList(definitions);
++    }
+     public final Snapshot.Scope scope;
+     public final Snapshot.Subject type;
+     public final String nativeSubjectId;
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/MetricCollectionCoordinator.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/MetricCollectionCoordinator.java
+index 4f07fdc..7f4eccc 100644
+--- a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/MetricCollectionCoordinator.java
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/MetricCollectionCoordinator.java
+@@ -19,6 +19,7 @@ import java.util.concurrent.TimeUnit;
+ public final class MetricCollectionCoordinator {
+     public interface Clock { long now(); }
+     public interface Network { boolean connected(); }
++    public interface CommitListener { void committed(Snapshot.Scope scope, List<Outcome> outcomes); }
+     public enum State { COMPLETE, PARTIAL, FAILED, WAIT, EXHAUSTED, CANCELLED, BUSY }
+     public record Result(State state, boolean gap, Long retryAt, List<SocialError> errors) {
+         public Result { errors = Collections.unmodifiableList(new ArrayList<>(errors)); }
+@@ -66,10 +67,16 @@ public final class MetricCollectionCoordinator {
+     private final MetricProvider provider;
+     private final Clock clock;
+     private final Network network;
++    private final CommitListener committed;
+     private final Map<Snapshot.Scope, Control> active = new HashMap<>();
+ 
+     public MetricCollectionCoordinator(SnapshotDao dao, FollowerResult.Source source, MetricProvider provider,
+             Clock clock, Network network) {
++        this(dao, source, provider, clock, network, (scope, outcomes) -> {});
++    }
++
++    public MetricCollectionCoordinator(SnapshotDao dao, FollowerResult.Source source, MetricProvider provider,
++            Clock clock, Network network, CommitListener committed) {
+         this.dao = Objects.requireNonNull(dao);
+         if (source != FollowerResult.Source.MO_PHONG && source != FollowerResult.Source.API_THAT) {
+             throw new IllegalArgumentException("snapshot namespace");
+@@ -79,6 +86,7 @@ public final class MetricCollectionCoordinator {
+         this.provider = Objects.requireNonNull(provider);
+         this.clock = Objects.requireNonNull(clock);
+         this.network = Objects.requireNonNull(network);
++        this.committed = Objects.requireNonNull(committed);
+     }
+ 
+     public synchronized void cancel(String channelId, long revision) {
+@@ -89,6 +97,9 @@ public final class MetricCollectionCoordinator {
+         }
+     }
+ 
++    public FollowerResult.Source source() { return source; }
++    SnapshotDao snapshotStore() { return dao; }
++
+     public Result run(MetricJob job, int workStart, Control control) {
+         synchronized (this) {
+             if (active.containsKey(job.scope())) return simple(State.BUSY);
+@@ -231,6 +242,9 @@ public final class MetricCollectionCoordinator {
+             if (!readings.isEmpty()) {
+                 long completed = clock.now();
+                 control.deliver(writer, new Batch(attemptId, job.collectionStartedAt(), completed, readings));
++                List<Outcome> savedOutcomes = new ArrayList<>();
++                for (SnapshotReading reading : readings) savedOutcomes.add(reading.outcome);
++                committed.committed(job.scope(), Collections.unmodifiableList(savedOutcomes));
+                 for (int i = 0; i < readings.size(); i++) dispatched.get(i).record(readings.get(i).outcome, completed);
+             }
+             if (pause) break;
+diff --git a/android/app/schemas/com.socialpilot.app.data.local.analytics.ProjectionPreparationDatabase/1.json b/android/app/schemas/com.socialpilot.app.data.local.analytics.ProjectionPreparationDatabase/1.json
+new file mode 100644
+index 0000000..a275a3e
+--- /dev/null
++++ b/android/app/schemas/com.socialpilot.app.data.local.analytics.ProjectionPreparationDatabase/1.json
+@@ -0,0 +1,1236 @@
++{
++  "formatVersion": 1,
++  "database": {
++    "version": 1,
++    "identityHash": "43fc4ba25676be4635acec9d6c5682a6",
++    "entities": [
++      {
++        "tableName": "drafts",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `topic` TEXT, `createdAt` INTEGER NOT NULL)",
++        "fields": [
++          {
++            "fieldPath": "id",
++            "columnName": "id",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "topic",
++            "columnName": "topic",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "createdAt",
++            "columnName": "createdAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": true,
++          "columnNames": [
++            "id"
++          ]
++        }
++      },
++      {
++        "tableName": "channels",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`channelId` TEXT NOT NULL, `platform` TEXT NOT NULL, `accountType` TEXT NOT NULL, `externalAccountId` TEXT NOT NULL, `displayName` TEXT NOT NULL, `status` TEXT NOT NULL, `sessionId` TEXT NOT NULL, `tokenType` TEXT NOT NULL, `scopesJson` TEXT NOT NULL, `capabilitiesJson` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `selected` INTEGER NOT NULL, `credentialRef` TEXT, `credentialRevision` TEXT, `linkedPageId` TEXT, `graphApiVersion` TEXT, `tokenExpiresAtMillis` INTEGER, `dataAccessExpiresAtMillis` INTEGER, `effectiveExpiresAtMillis` INTEGER, PRIMARY KEY(`channelId`))",
++        "fields": [
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "platform",
++            "columnName": "platform",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "accountType",
++            "columnName": "accountType",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "externalAccountId",
++            "columnName": "externalAccountId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "displayName",
++            "columnName": "displayName",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "status",
++            "columnName": "status",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "sessionId",
++            "columnName": "sessionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "tokenType",
++            "columnName": "tokenType",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "scopesJson",
++            "columnName": "scopesJson",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "capabilitiesJson",
++            "columnName": "capabilitiesJson",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "connectionRevision",
++            "columnName": "connectionRevision",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "selected",
++            "columnName": "selected",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "credentialRef",
++            "columnName": "credentialRef",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "credentialRevision",
++            "columnName": "credentialRevision",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "linkedPageId",
++            "columnName": "linkedPageId",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "graphApiVersion",
++            "columnName": "graphApiVersion",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "tokenExpiresAtMillis",
++            "columnName": "tokenExpiresAtMillis",
++            "affinity": "INTEGER"
++          },
++          {
++            "fieldPath": "dataAccessExpiresAtMillis",
++            "columnName": "dataAccessExpiresAtMillis",
++            "affinity": "INTEGER"
++          },
++          {
++            "fieldPath": "effectiveExpiresAtMillis",
++            "columnName": "effectiveExpiresAtMillis",
++            "affinity": "INTEGER"
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "channelId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_channels_platform_accountType_externalAccountId",
++            "unique": true,
++            "columnNames": [
++              "platform",
++              "accountType",
++              "externalAccountId"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_channels_platform_accountType_externalAccountId` ON `${TABLE_NAME}` (`platform`, `accountType`, `externalAccountId`)"
++          }
++        ]
++      },
++      {
++        "tableName": "channel_secret_cleanup",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`credentialRef` TEXT NOT NULL, PRIMARY KEY(`credentialRef`))",
++        "fields": [
++          {
++            "fieldPath": "credentialRef",
++            "columnName": "credentialRef",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "credentialRef"
++          ]
++        }
++      },
++      {
++        "tableName": "briefs",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`briefId` TEXT NOT NULL, `legacyDraftId` INTEGER, `topic` TEXT NOT NULL, `goal` TEXT NOT NULL, `audience` TEXT NOT NULL, `tone` TEXT NOT NULL, `contentLanguage` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`briefId`))",
++        "fields": [
++          {
++            "fieldPath": "briefId",
++            "columnName": "briefId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "legacyDraftId",
++            "columnName": "legacyDraftId",
++            "affinity": "INTEGER"
++          },
++          {
++            "fieldPath": "topic",
++            "columnName": "topic",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "goal",
++            "columnName": "goal",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "audience",
++            "columnName": "audience",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "tone",
++            "columnName": "tone",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "contentLanguage",
++            "columnName": "contentLanguage",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "createdAt",
++            "columnName": "createdAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "updatedAt",
++            "columnName": "updatedAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "briefId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_briefs_legacyDraftId",
++            "unique": true,
++            "columnNames": [
++              "legacyDraftId"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_briefs_legacyDraftId` ON `${TABLE_NAME}` (`legacyDraftId`)"
++          }
++        ]
++      },
++      {
++        "tableName": "brief_sources",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sourceId` TEXT NOT NULL, `briefId` TEXT NOT NULL, `kind` TEXT NOT NULL, `value` TEXT NOT NULL, `position` INTEGER NOT NULL, PRIMARY KEY(`sourceId`), FOREIGN KEY(`briefId`) REFERENCES `briefs`(`briefId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "sourceId",
++            "columnName": "sourceId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "briefId",
++            "columnName": "briefId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "kind",
++            "columnName": "kind",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "value",
++            "columnName": "value",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "position",
++            "columnName": "position",
++            "affinity": "INTEGER",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "sourceId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_brief_sources_briefId",
++            "unique": false,
++            "columnNames": [
++              "briefId"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_brief_sources_briefId` ON `${TABLE_NAME}` (`briefId`)"
++          },
++          {
++            "name": "index_brief_sources_briefId_position",
++            "unique": true,
++            "columnNames": [
++              "briefId",
++              "position"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_brief_sources_briefId_position` ON `${TABLE_NAME}` (`briefId`, `position`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "briefs",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "briefId"
++            ],
++            "referencedColumns": [
++              "briefId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "brief_targets",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`briefId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `platform` TEXT NOT NULL, `currentVersionId` TEXT, `approvedVersionId` TEXT, PRIMARY KEY(`briefId`, `channelId`), FOREIGN KEY(`briefId`) REFERENCES `briefs`(`briefId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "briefId",
++            "columnName": "briefId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "platform",
++            "columnName": "platform",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "currentVersionId",
++            "columnName": "currentVersionId",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "approvedVersionId",
++            "columnName": "approvedVersionId",
++            "affinity": "TEXT"
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "briefId",
++            "channelId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_brief_targets_briefId_platform",
++            "unique": true,
++            "columnNames": [
++              "briefId",
++              "platform"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_brief_targets_briefId_platform` ON `${TABLE_NAME}` (`briefId`, `platform`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "briefs",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "briefId"
++            ],
++            "referencedColumns": [
++              "briefId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "content_versions",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`versionId` TEXT NOT NULL, `briefId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `parentVersionId` TEXT, `text` TEXT NOT NULL, `imageReference` TEXT, `briefUpdatedAt` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`versionId`), FOREIGN KEY(`briefId`, `channelId`) REFERENCES `brief_targets`(`briefId`, `channelId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "versionId",
++            "columnName": "versionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "briefId",
++            "columnName": "briefId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "parentVersionId",
++            "columnName": "parentVersionId",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "text",
++            "columnName": "text",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "imageReference",
++            "columnName": "imageReference",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "briefUpdatedAt",
++            "columnName": "briefUpdatedAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "createdAt",
++            "columnName": "createdAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "versionId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_content_versions_briefId_channelId",
++            "unique": false,
++            "columnNames": [
++              "briefId",
++              "channelId"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_content_versions_briefId_channelId` ON `${TABLE_NAME}` (`briefId`, `channelId`)"
++          },
++          {
++            "name": "index_content_versions_briefId_channelId_createdAt",
++            "unique": false,
++            "columnNames": [
++              "briefId",
++              "channelId",
++              "createdAt"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_content_versions_briefId_channelId_createdAt` ON `${TABLE_NAME}` (`briefId`, `channelId`, `createdAt`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "brief_targets",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "briefId",
++              "channelId"
++            ],
++            "referencedColumns": [
++              "briefId",
++              "channelId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "version_approvals",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`versionId` TEXT NOT NULL, `approvedAt` INTEGER NOT NULL, PRIMARY KEY(`versionId`), FOREIGN KEY(`versionId`) REFERENCES `content_versions`(`versionId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "versionId",
++            "columnName": "versionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "approvedAt",
++            "columnName": "approvedAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "versionId"
++          ]
++        },
++        "foreignKeys": [
++          {
++            "table": "content_versions",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "versionId"
++            ],
++            "referencedColumns": [
++              "versionId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "published_posts",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `channelId` TEXT NOT NULL, `externalPostId` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`channelId`) REFERENCES `channels`(`channelId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
++        "fields": [
++          {
++            "fieldPath": "id",
++            "columnName": "id",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "externalPostId",
++            "columnName": "externalPostId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "id"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_published_posts_channelId_externalPostId",
++            "unique": true,
++            "columnNames": [
++              "channelId",
++              "externalPostId"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_published_posts_channelId_externalPostId` ON `${TABLE_NAME}` (`channelId`, `externalPostId`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "channels",
++            "onDelete": "NO ACTION",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "channelId"
++            ],
++            "referencedColumns": [
++              "channelId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "comments",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`platform` TEXT NOT NULL, `channelId` TEXT NOT NULL, `commentId` TEXT NOT NULL, `localPostId` TEXT NOT NULL, `revision` INTEGER NOT NULL, `handled` INTEGER NOT NULL, `createdAt` INTEGER, `payload` TEXT NOT NULL, PRIMARY KEY(`platform`, `channelId`, `commentId`), FOREIGN KEY(`localPostId`) REFERENCES `published_posts`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
++        "fields": [
++          {
++            "fieldPath": "platform",
++            "columnName": "platform",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "commentId",
++            "columnName": "commentId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "localPostId",
++            "columnName": "localPostId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "revision",
++            "columnName": "revision",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "handled",
++            "columnName": "handled",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "createdAt",
++            "columnName": "createdAt",
++            "affinity": "INTEGER"
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "platform",
++            "channelId",
++            "commentId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_comments_localPostId",
++            "unique": false,
++            "columnNames": [
++              "localPostId"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_comments_localPostId` ON `${TABLE_NAME}` (`localPostId`)"
++          },
++          {
++            "name": "index_comments_channelId_revision",
++            "unique": false,
++            "columnNames": [
++              "channelId",
++              "revision"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_comments_channelId_revision` ON `${TABLE_NAME}` (`channelId`, `revision`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "published_posts",
++            "onDelete": "NO ACTION",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "localPostId"
++            ],
++            "referencedColumns": [
++              "id"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "comment_queries",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fingerprint` TEXT NOT NULL, `localPostId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `revision` INTEGER NOT NULL, `definition` TEXT NOT NULL, `checkpoint` TEXT, `attempt` TEXT, `rateLimitedUntil` INTEGER, PRIMARY KEY(`fingerprint`), FOREIGN KEY(`localPostId`) REFERENCES `published_posts`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
++        "fields": [
++          {
++            "fieldPath": "fingerprint",
++            "columnName": "fingerprint",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "localPostId",
++            "columnName": "localPostId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "revision",
++            "columnName": "revision",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "definition",
++            "columnName": "definition",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "checkpoint",
++            "columnName": "checkpoint",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "attempt",
++            "columnName": "attempt",
++            "affinity": "TEXT"
++          },
++          {
++            "fieldPath": "rateLimitedUntil",
++            "columnName": "rateLimitedUntil",
++            "affinity": "INTEGER"
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "fingerprint"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_comment_queries_localPostId",
++            "unique": false,
++            "columnNames": [
++              "localPostId"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_comment_queries_localPostId` ON `${TABLE_NAME}` (`localPostId`)"
++          },
++          {
++            "name": "index_comment_queries_channelId_revision",
++            "unique": false,
++            "columnNames": [
++              "channelId",
++              "revision"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_comment_queries_channelId_revision` ON `${TABLE_NAME}` (`channelId`, `revision`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "published_posts",
++            "onDelete": "NO ACTION",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "localPostId"
++            ],
++            "referencedColumns": [
++              "id"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "comment_membership",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fingerprint` TEXT NOT NULL, `commentId` TEXT NOT NULL, PRIMARY KEY(`fingerprint`, `commentId`), FOREIGN KEY(`fingerprint`) REFERENCES `comment_queries`(`fingerprint`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "fingerprint",
++            "columnName": "fingerprint",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "commentId",
++            "columnName": "commentId",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "fingerprint",
++            "commentId"
++          ]
++        },
++        "foreignKeys": [
++          {
++            "table": "comment_queries",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "fingerprint"
++            ],
++            "referencedColumns": [
++              "fingerprint"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "metric_definitions",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`definitionId` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`definitionId`))",
++        "fields": [
++          {
++            "fieldPath": "definitionId",
++            "columnName": "definitionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "definitionId"
++          ]
++        }
++      },
++      {
++        "tableName": "snapshots",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`snapshotId` TEXT NOT NULL, `channelId` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `source` TEXT NOT NULL, `subjectType` TEXT NOT NULL, `subjectId` TEXT NOT NULL, `collectionId` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`snapshotId`), FOREIGN KEY(`channelId`) REFERENCES `channels`(`channelId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "snapshotId",
++            "columnName": "snapshotId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "connectionRevision",
++            "columnName": "connectionRevision",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "source",
++            "columnName": "source",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "subjectType",
++            "columnName": "subjectType",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "subjectId",
++            "columnName": "subjectId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "collectionId",
++            "columnName": "collectionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "snapshotId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_snapshots_source_channelId_subjectType_subjectId_collectionId",
++            "unique": true,
++            "columnNames": [
++              "source",
++              "channelId",
++              "subjectType",
++              "subjectId",
++              "collectionId"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_snapshots_source_channelId_subjectType_subjectId_collectionId` ON `${TABLE_NAME}` (`source`, `channelId`, `subjectType`, `subjectId`, `collectionId`)"
++          },
++          {
++            "name": "index_snapshots_channelId_connectionRevision_source",
++            "unique": false,
++            "columnNames": [
++              "channelId",
++              "connectionRevision",
++              "source"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_snapshots_channelId_connectionRevision_source` ON `${TABLE_NAME}` (`channelId`, `connectionRevision`, `source`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "channels",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "channelId"
++            ],
++            "referencedColumns": [
++              "channelId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "metric_samples",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`snapshotId` TEXT NOT NULL, `definitionId` TEXT NOT NULL, `periodKey` TEXT NOT NULL, `observedAt` INTEGER NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`snapshotId`, `definitionId`, `periodKey`), FOREIGN KEY(`snapshotId`) REFERENCES `snapshots`(`snapshotId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`definitionId`) REFERENCES `metric_definitions`(`definitionId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
++        "fields": [
++          {
++            "fieldPath": "snapshotId",
++            "columnName": "snapshotId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "definitionId",
++            "columnName": "definitionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "periodKey",
++            "columnName": "periodKey",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "observedAt",
++            "columnName": "observedAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "snapshotId",
++            "definitionId",
++            "periodKey"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_metric_samples_definitionId",
++            "unique": false,
++            "columnNames": [
++              "definitionId"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_metric_samples_definitionId` ON `${TABLE_NAME}` (`definitionId`)"
++          },
++          {
++            "name": "index_metric_samples_snapshotId_observedAt",
++            "unique": false,
++            "columnNames": [
++              "snapshotId",
++              "observedAt"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_metric_samples_snapshotId_observedAt` ON `${TABLE_NAME}` (`snapshotId`, `observedAt`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "snapshots",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "snapshotId"
++            ],
++            "referencedColumns": [
++              "snapshotId"
++            ]
++          },
++          {
++            "table": "metric_definitions",
++            "onDelete": "NO ACTION",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "definitionId"
++            ],
++            "referencedColumns": [
++              "definitionId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "metric_collection_attempts",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`source` TEXT NOT NULL, `channelId` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `subjectType` TEXT NOT NULL, `subjectId` TEXT NOT NULL, `collectionId` TEXT NOT NULL, `attemptId` TEXT NOT NULL, `completedAt` INTEGER NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`source`, `channelId`, `subjectType`, `subjectId`, `collectionId`, `attemptId`), FOREIGN KEY(`channelId`) REFERENCES `channels`(`channelId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
++        "fields": [
++          {
++            "fieldPath": "source",
++            "columnName": "source",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "channelId",
++            "columnName": "channelId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "connectionRevision",
++            "columnName": "connectionRevision",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "subjectType",
++            "columnName": "subjectType",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "subjectId",
++            "columnName": "subjectId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "collectionId",
++            "columnName": "collectionId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "attemptId",
++            "columnName": "attemptId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "completedAt",
++            "columnName": "completedAt",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "source",
++            "channelId",
++            "subjectType",
++            "subjectId",
++            "collectionId",
++            "attemptId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_metric_collection_attempts_channelId_connectionRevision_source_completedAt",
++            "unique": false,
++            "columnNames": [
++              "channelId",
++              "connectionRevision",
++              "source",
++              "completedAt"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_metric_collection_attempts_channelId_connectionRevision_source_completedAt` ON `${TABLE_NAME}` (`channelId`, `connectionRevision`, `source`, `completedAt`)"
++          }
++        ],
++        "foreignKeys": [
++          {
++            "table": "channels",
++            "onDelete": "CASCADE",
++            "onUpdate": "NO ACTION",
++            "columns": [
++              "channelId"
++            ],
++            "referencedColumns": [
++              "channelId"
++            ]
++          }
++        ]
++      },
++      {
++        "tableName": "analytics_projection_commits",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sequence` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `commitId` TEXT NOT NULL, `queryKey` TEXT NOT NULL, `payload` TEXT NOT NULL)",
++        "fields": [
++          {
++            "fieldPath": "sequence",
++            "columnName": "sequence",
++            "affinity": "INTEGER",
++            "notNull": true
++          },
++          {
++            "fieldPath": "commitId",
++            "columnName": "commitId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "queryKey",
++            "columnName": "queryKey",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": true,
++          "columnNames": [
++            "sequence"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_analytics_projection_commits_commitId",
++            "unique": true,
++            "columnNames": [
++              "commitId"
++            ],
++            "orders": [],
++            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_analytics_projection_commits_commitId` ON `${TABLE_NAME}` (`commitId`)"
++          },
++          {
++            "name": "index_analytics_projection_commits_queryKey_sequence",
++            "unique": false,
++            "columnNames": [
++              "queryKey",
++              "sequence"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_analytics_projection_commits_queryKey_sequence` ON `${TABLE_NAME}` (`queryKey`, `sequence`)"
++          }
++        ]
++      },
++      {
++        "tableName": "analytics_projection_executions",
++        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`commitId` TEXT NOT NULL, `queryKey` TEXT NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`commitId`))",
++        "fields": [
++          {
++            "fieldPath": "commitId",
++            "columnName": "commitId",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "queryKey",
++            "columnName": "queryKey",
++            "affinity": "TEXT",
++            "notNull": true
++          },
++          {
++            "fieldPath": "payload",
++            "columnName": "payload",
++            "affinity": "TEXT",
++            "notNull": true
++          }
++        ],
++        "primaryKey": {
++          "autoGenerate": false,
++          "columnNames": [
++            "commitId"
++          ]
++        },
++        "indices": [
++          {
++            "name": "index_analytics_projection_executions_queryKey",
++            "unique": false,
++            "columnNames": [
++              "queryKey"
++            ],
++            "orders": [],
++            "createSql": "CREATE INDEX IF NOT EXISTS `index_analytics_projection_executions_queryKey` ON `${TABLE_NAME}` (`queryKey`)"
++          }
++        ]
++      }
++    ],
++    "setupQueries": [
++      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
++      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '43fc4ba25676be4635acec9d6c5682a6')"
++    ]
++  }
++}
+\ No newline at end of file
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDatabase.java b/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDatabase.java
+new file mode 100644
+index 0000000..3846578
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDatabase.java
+@@ -0,0 +1,23 @@
++package com.socialpilot.app.data.local.analytics;
++
++import androidx.room.Database;
++import com.socialpilot.app.data.local.*;
++import com.socialpilot.app.data.local.commentsync.CommentTables;
++import com.socialpilot.app.data.local.snapshot.*;
++
++/** Private fresh-only candidate v1: existing #127 v5 roots plus shared Snapshot/plan/projection.
++ * This is never an AppDatabase/8 export or a runtime file. Main-v7 integration remains gated. */
++@Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
++        BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
++        ContentVersionEntity.class, VersionApprovalEntity.class,
++        CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
++        CommentTables.Membership.class, SnapshotRows.Definition.class, SnapshotRows.Header.class,
++        SnapshotRows.Sample.class, SnapshotRows.Attempt.class, ProjectionCommit.class,
++        ProjectionExecution.class}, version = 1, exportSchema = true)
++public abstract class ProjectionPreparationDatabase extends AppDatabase implements
++        RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema, RoomSnapshotDao.Schema {
++    @Override public ChannelDao snapshotChannels() { return channels(); }
++    @Override public abstract SnapshotRoomQueries snapshotQueries();
++    @Override public abstract ProjectionQueries analyticsProjections();
++    @Override public abstract ProjectionExecutionQueries analyticsExecutions();
++}
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java b/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java
+new file mode 100644
+index 0000000..147e290
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/local/analytics/ProjectionPreparationDeviceTest.java
+@@ -0,0 +1,262 @@
++package com.socialpilot.app.data.local.analytics;
++
++import android.content.Context;
++import androidx.room.Room;
++import androidx.test.platform.app.InstrumentationRegistry;
++import com.socialpilot.app.data.local.ChannelEntity;
++import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
++import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
++import com.socialpilot.app.data.local.snapshot.*;
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.data.repository.ChannelRepository;
++import com.socialpilot.app.data.repository.metrics.*;
++import com.socialpilot.app.domain.analytics.AnalyticsSource.*;
++import com.socialpilot.app.domain.contract.Cancelable;
++import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
++import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
++import com.socialpilot.app.domain.contract.social.Platform;
++import java.util.*;
++import org.junit.*;
++import static org.junit.Assert.*;
++
++/** Shared real Room candidate; provider is FAKE, no credentials/Meta requests. */
++public class ProjectionPreparationDeviceTest {
++    private static final String FILE = "sp046-preparation-only.db";
++    private static final Snapshot.Scope SCOPE = new Snapshot.Scope(Platform.FACEBOOK,
++            FollowerRequest.Account.FACEBOOK_PAGE, "A", "external-A", 7);
++    private static final DashboardQuery.ChannelScope A = new DashboardQuery.ChannelScope(Platform.FACEBOOK, "A", 7);
++    private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
++    private ProjectionPreparationDatabase db;
++    private RoomSnapshotDao snapshots;
++    private DurableProjectionPlanner planner;
++    private RoomAnalyticsSource source;
++    private MetricDefinition follower;
++    private int calls, freezes;
++    private long now = 200, value = 0;
++
++    private String phase() { return InstrumentationRegistry.getArguments().getString("planPhase"); }
++    @Before public void setup() {
++        if (!"resume".equals(phase())) context.deleteDatabase(FILE);
++        open();
++        if (!"resume".equals(phase())) bind(SCOPE);
++    }
++    @After public void close() {
++        if (db != null) db.close();
++        if (!"queue".equals(phase())) context.deleteDatabase(FILE);
++    }
++    private void bind(Snapshot.Scope scope) {
++        ChannelEntity row = new ChannelEntity(); row.channelId = scope.channelId(); row.platform = "FACEBOOK";
++        row.accountType = "PAGE"; row.externalAccountId = scope.externalAccountId(); row.displayName = "FAKE";
++        row.status = "CONNECTED"; row.connectionRevision = scope.connectionRevision();
++        row.credentialRef = "fake-ref"; row.credentialRevision = "fake-revision"; db.channels().save(row);
++    }
++    private void open() {
++        db = Room.databaseBuilder(context, ProjectionPreparationDatabase.class, FILE).build();
++        snapshots = new RoomSnapshotDao(db, FollowerResult.Source.MO_PHONG, RoomSnapshotDao.PostOwnership.UNAVAILABLE);
++        FollowerRequest canonical = new FollowerRequest(SCOPE.account(), "A", 7, "external-A", "v27.0", "canonical");
++        follower = SnapshotReading.expectedDefinitions(canonical).get(0);
++        planner = new DurableProjectionPlanner(db, FollowerResult.Source.MO_PHONG, q -> {
++            freezes++;
++            return new FrozenMetricCollection.Request(q, FollowerResult.Source.MO_PHONG,
++                    List.of(MetricJob.fresh(now, SCOPE, "v27.0", true, List.of())), List.of(follower));
++        });
++        MetricProvider provider = new MetricProvider() {
++            @Override public Cancelable read(FollowerRequest request, FollowerMetricAdapter.ResultCallback callback) {
++                assertFalse(db.inTransaction()); assertFalse(db.analyticsExecutions().all().isEmpty());
++                calls++; callback.complete(result(request, value, now)); return () -> {};
++            }
++            @Override public Cancelable read(PostRequest request, PostMetricAdapter.ResultCallback callback) {
++                throw new AssertionError("No POST permission/binding in follower fixture");
++            }
++        };
++        MetricCollectionCoordinator coordinator = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.MO_PHONG,
++                provider, () -> now, () -> true);
++        SnapshotProjectionInputs inputs = new SnapshotProjectionInputs(db, snapshots,
++                PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts), FollowerResult.Source.MO_PHONG,
++                List.of(follower), List.of(), Map.of(A, follower.definitionId()), (s, m) -> null, planner);
++        source = new RoomAnalyticsSource(db, EvidenceSource.MO_PHONG, inputs,
++                new Sp045ProjectionCollector(new FrozenMetricCollection(coordinator), planner),
++                new ChannelAnalyticsPublication(db, new ChannelRepository(db, null)));
++    }
++    private static FollowerResult result(FollowerRequest r, long value, long at) {
++        return ProjectionFollowerFixture.result(r, value, at);
++    }
++    private DashboardQuery query() {
++        return new DashboardQuery(List.of(A), follower.definitionId(), 100, 300, "UTC",
++                new DashboardQuery.Cohort(List.of()), DashboardQuery.Grouping.TOPIC, 10);
++    }
++    private void seed(String collection, long at, long number) {
++        FollowerRequest request = new FollowerRequest(SCOPE.account(), "A", 7, "external-A", "v27.0", collection);
++        SnapshotWriter.simulation(snapshots).write("attempt-" + collection, at, at,
++                List.of(SnapshotReading.from(request, result(request, number, at))));
++    }
++
++    @Test public void requestIsDurableBeforeExecutionAndRecoveryNeverFreezesAgain() throws Exception {
++        DurableProjectionPlanner.Plan plan = planner.prepare(query());
++        String payload = db.analyticsExecutions().byId(plan.commitId()).payload;
++        assertEquals(0, calls); db.close(); open();
++        DurableProjectionPlanner.Plan restored = planner.restore(query(), plan.commitId());
++        assertEquals(plan.request().jobs(), restored.request().jobs());
++        assertEquals(payload, db.analyticsExecutions().byId(plan.commitId()).payload);
++        Batch committed = source.resumeProjection(query(), plan.commitId());
++        assertEquals(plan.commitId(), committed.attempt().attemptId()); assertEquals(1, calls);
++        assertEquals(1, freezes); assertEquals(Long.valueOf(0), source.readCached(query()).samples().get(0).value());
++    }
++
++    @Test public void freshExactAttemptAfterHistoricalEndDoesNotExpandSampleWindow() throws Exception {
++        seed("last-good", 150, 10); now = 500; value = 99;
++        Batch committed = source.refreshProjection(query());
++        assertEquals(1, committed.samples().size()); assertEquals(Long.valueOf(10), committed.samples().get(0).value());
++        assertTrue(committed.attempt().lastAttemptAt() >= 500);
++        String payload = db.analyticsProjections().byId(committed.attempt().attemptId()).payload;
++        DurableProjectionPlanner.Plan plan = planner.restore(query(), committed.attempt().attemptId());
++        Snapshot.Key key = new Snapshot.Key("A", Snapshot.Subject.CHANNEL, "A", plan.request().jobs().get(0).collectionId());
++        String attempt = snapshots.transaction(tx -> tx.attemptsForCollection(key).get(0).attemptId());
++        assertTrue(payload.contains(attempt)); assertTrue(payload.contains("subject-attempt"));
++        assertNotEquals(committed.attempt().attemptId(), attempt);
++        source.materializeAffected(A);
++        String metadataId = source.readCached(query()).attempt().attemptId();
++        assertNotEquals(committed.attempt().attemptId(), metadataId);
++        assertTrue(db.analyticsProjections().byId(metadataId).payload.contains(attempt));
++        seed("background-after-end", 550, 12);
++        source.materializeAffected(A, new MetricJob("background-after-end", 550, SCOPE, "v27.0", true, List.of()));
++        Batch background = source.readCached(query());
++        assertEquals(1, background.samples().size()); assertEquals(Long.valueOf(10), background.samples().get(0).value());
++        assertTrue(db.analyticsProjections().byId(background.attempt().attemptId()).payload.contains("attempt-background-after-end"));
++        assertEquals(1, calls);
++    }
++
++    @Test public void rollbackMaterializationThenRedeliveryUsesSamePlanAndNoExtraHttp() throws Exception {
++        String id = planner.prepare(query()).commitId();
++        db.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER fail_projection BEFORE INSERT ON analytics_projection_commits BEGIN SELECT RAISE(ABORT,'FAKE'); END");
++        try { source.resumeProjection(query(), id); fail(); } catch (SourceFailure expected) {}
++        assertEquals(1, calls); assertNull(db.analyticsProjections().byId(id));
++        db.close(); open();
++        db.getOpenHelper().getWritableDatabase().execSQL("DROP TRIGGER fail_projection");
++        assertEquals(id, source.resumeProjection(query(), id).attempt().attemptId()); assertEquals(1, calls);
++    }
++
++    @Test public void planStorageFailurePreventsCollectionAndCorruptPlanFailsClosed() throws Exception {
++        db.getOpenHelper().getWritableDatabase().execSQL("CREATE TRIGGER fail_plan BEFORE INSERT ON analytics_projection_executions BEGIN SELECT RAISE(ABORT,'FAKE'); END");
++        try { source.refreshProjection(query()); fail(); } catch (SourceFailure expected) {}
++        assertEquals(0, calls); assertTrue(db.analyticsExecutions().all().isEmpty());
++        db.getOpenHelper().getWritableDatabase().execSQL("DROP TRIGGER fail_plan");
++        String id = planner.prepare(query()).commitId();
++        db.getOpenHelper().getWritableDatabase().execSQL("UPDATE analytics_projection_executions SET payload='{}'");
++        try { source.resumeProjection(query(), id); fail(); } catch (SourceFailure expected) {}
++        assertEquals(0, calls); assertNull(db.analyticsProjections().byId(id));
++        bind(new Snapshot.Scope(Platform.FACEBOOK, SCOPE.account(), "A", "external-A", 8));
++        assertThrows(IllegalStateException.class, () -> planner.prepare(query()));
++        assertEquals(0, calls);
++    }
++
++    @Test public void newExecutionsAreDistinctAndOldReplayCannotPromoteLatest() throws Exception {
++        Batch first = source.refreshProjection(query()), second = source.refreshProjection(query());
++        assertNotEquals(first.attempt().attemptId(), second.attempt().attemptId()); assertEquals(2, calls);
++        assertEquals(first.attempt().attemptId(), source.resumeProjection(query(), first.attempt().attemptId()).attempt().attemptId());
++        assertEquals(second.attempt().attemptId(), source.readCached(query()).attempt().attemptId()); assertEquals(2, calls);
++    }
++
++    @Test public void collectionAndMetadataHooksMaterializeOnlyAfterCommitWithoutCollecting() throws Exception {
++        source.refreshProjection(query()); int before = calls; seed("background", 250, 12);
++        source.materializeAffected(A, new MetricJob("background", 250, SCOPE, "v27.0", true, List.of()));
++        boolean found = false;
++        for (Sample sample : source.readCached(query()).samples()) if (Long.valueOf(12).equals(sample.value())) found = true;
++        assertTrue(found); assertEquals(before, calls);
++        assertThrows(IllegalStateException.class, () -> db.runInTransaction(() -> {
++            try { source.materializeAffected(A); } catch (SourceFailure failure) { throw new AssertionError(failure); }
++        }));
++    }
++
++    @Test public void cleanupAndProjectionRemovalRollBackTogetherThenRetryAfterReopen() throws Exception {
++        String id = source.refreshProjection(query()).attempt().attemptId();
++        assertThrows(IllegalStateException.class, () -> source.retireInputs(A, () -> {
++            db.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM snapshots");
++            throw new IllegalStateException("FAKE-cleanup-failure");
++        }));
++        assertNotNull(db.analyticsProjections().byId(id)); assertNotNull(db.analyticsExecutions().byId(id));
++        assertEquals(1, snapshots.read(SCOPE, FollowerResult.Source.MO_PHONG, 0, 300).snapshots().size());
++        db.close(); open();
++        source.retireInputs(A, () -> db.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM snapshots WHERE channelId='A' AND connectionRevision=7"));
++        source.retireInputs(A, () -> {});
++        assertNull(db.analyticsProjections().byId(id)); assertNull(db.analyticsExecutions().byId(id));
++        assertNotNull(db.snapshotQueries().definition(follower.definitionId()));
++    }
++
++    @Test public void offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds() throws Exception {
++        var proof = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
++        if (!"resume".equals(phase())) {
++            String id = planner.prepare(query()).commitId();
++            Batch committed = source.resumeProjection(query(), id);
++            assertTrue(proof.edit().putString("id", id).putString("input", committed.samples().get(0).provenance().snapshotId())
++                    .putInt("pid", android.os.Process.myPid()).commit());
++            if ("queue".equals(phase())) return;
++            db.close(); open();
++        } else assertNotEquals(proof.getInt("pid", -1), android.os.Process.myPid());
++        String id = proof.getString("id", null);
++        Batch cached = source.readCached(query());
++        assertEquals(id, cached.attempt().attemptId()); assertEquals(proof.getString("input", null), cached.samples().get(0).provenance().snapshotId());
++        assertEquals(id, source.resumeProjection(query(), id).attempt().attemptId());
++        assertEquals(1, planner.restore(query(), id).request().jobs().size());
++    }
++
++    @Test public void pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution() throws Exception {
++        var proof = context.getSharedPreferences(FILE + "-pending", Context.MODE_PRIVATE);
++        if (!"resume".equals(phase())) {
++            DurableProjectionPlanner.Plan plan = planner.prepare(query());
++            assertTrue(proof.edit().putString("id", plan.commitId())
++                    .putString("collection", plan.request().jobs().get(0).collectionId())
++                    .putInt("pid", android.os.Process.myPid()).commit());
++            assertEquals(0, calls);
++            if ("queue".equals(phase())) return;
++            db.close(); open();
++        } else assertNotEquals(proof.getInt("pid", -1), android.os.Process.myPid());
++        String id = proof.getString("id", null);
++        assertEquals(proof.getString("collection", null), planner.restore(query(), id).request().jobs().get(0).collectionId());
++        assertEquals(id, source.resumeProjection(query(), id).attempt().attemptId()); assertEquals(1, calls);
++    }
++
++    @Test public void retentionChecksExactReferencesInSameTransaction() throws Exception {
++        String id = source.refreshProjection(query()).attempt().attemptId();
++        String payload = db.analyticsProjections().byId(id).payload;
++        String reference = com.google.gson.JsonParser.parseString(payload).getAsJsonObject()
++                .getAsJsonArray("inputReferences").get(0).getAsString();
++        assertThrows(IllegalStateException.class, () -> source.retainsInput(reference));
++        assertTrue(db.runInTransaction(() -> source.retainsInput(reference)));
++        source.retireInputs(A, () -> {});
++        assertFalse(db.runInTransaction(() -> source.retainsInput(reference)));
++    }
++
++    @Test public void retiredScopeRemovesMultiChannelAndAllNamespacesButKeepsBAndNextRevision() throws Exception {
++        Snapshot.Scope b = new Snapshot.Scope(Platform.FACEBOOK, SCOPE.account(), "B", "external-B", 7);
++        bind(b);
++        DashboardQuery.ChannelScope bs = new DashboardQuery.ChannelScope(Platform.FACEBOOK, "B", 7);
++        RoomAnalyticsSource.Inputs inputs = q -> {
++            List<Channel> channels = new ArrayList<>();
++            for (DashboardQuery.ChannelScope scope : q.scopes()) channels.add(new Channel(scope, "FAKE", follower.definitionId()));
++            return new RoomAnalyticsSource.Captured(List.of(new Definition(follower.definitionId(), Key.FOLLOWER,
++                    Kind.GAUGE, Subject.CHANNEL, "COUNT", List.of())), channels, List.of(), List.of(), null,
++                    List.of(), null, false, List.of());
++        };
++        RoomAnalyticsSource isolated = new RoomAnalyticsSource(db, EvidenceSource.MO_PHONG, inputs,
++                q -> new RoomAnalyticsSource.Refresh(null, false, List.of()),
++                new ChannelAnalyticsPublication(db, new ChannelRepository(db, null)));
++        DashboardQuery both = new DashboardQuery(List.of(A, bs), follower.definitionId(), 100, 300, "UTC",
++                query().cohort(), query().grouping(), 10);
++        DashboardQuery onlyB = new DashboardQuery(List.of(bs), follower.definitionId(), 100, 300, "UTC",
++                query().cohort(), query().grouping(), 10);
++        String multi = isolated.refreshProjection(both).attempt().attemptId();
++        String keepB = isolated.refreshProjection(onlyB).attempt().attemptId();
++        RoomAnalyticsSource realNamespaceFixture = new RoomAnalyticsSource(db, EvidenceSource.API_THAT, inputs,
++                q -> new RoomAnalyticsSource.Refresh(null, false, List.of()),
++                new ChannelAnalyticsPublication(db, new ChannelRepository(db, null)));
++        String real = realNamespaceFixture.refreshProjection(both).attempt().attemptId();
++        Snapshot.Scope fresh = new Snapshot.Scope(Platform.FACEBOOK, SCOPE.account(), "A", "external-A", 8); bind(fresh);
++        DashboardQuery next = new DashboardQuery(List.of(new DashboardQuery.ChannelScope(Platform.FACEBOOK, "A", 8)),
++                follower.definitionId(), 100, 300, "UTC", query().cohort(), query().grouping(), 10);
++        String keepNext = isolated.refreshProjection(next).attempt().attemptId();
++        isolated.retireInputs(A, () -> {});
++        assertNull(db.analyticsProjections().byId(multi)); assertNull(db.analyticsProjections().byId(real));
++        assertNotNull(db.analyticsProjections().byId(keepB)); assertNotNull(db.analyticsProjections().byId(keepNext));
++    }
++}
+diff --git a/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java b/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java
+new file mode 100644
+index 0000000..8858df6
+--- /dev/null
++++ b/android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ProjectionFollowerFixture.java
+@@ -0,0 +1,12 @@
++package com.socialpilot.app.data.remote.social;
++
++/** Test-only result factory beside the trusted provider adapter's package-private constructors. */
++public final class ProjectionFollowerFixture {
++    private ProjectionFollowerFixture() {}
++    public static FollowerResult result(FollowerRequest request, long value, long at) {
++        FollowerResult.MetricDefinition definition = new FollowerResult.MetricDefinition(request);
++        return new FollowerResult(FollowerResult.Status.SUCCESS, definition,
++                new FollowerResult.MetricSample(request, definition, value, null, at,
++                        FollowerResult.Source.MO_PHONG, "FAKE"), null, null, null);
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java
+new file mode 100644
+index 0000000..b0b4e58
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/DurableProjectionPlanner.java
+@@ -0,0 +1,135 @@
++package com.socialpilot.app.data.local.analytics;
++
++import androidx.room.RoomDatabase;
++import com.google.gson.Gson;
++import com.socialpilot.app.data.remote.social.FollowerResult.Source;
++import com.socialpilot.app.data.remote.social.FollowerRequest;
++import com.socialpilot.app.data.remote.social.SnapshotReading;
++import com.socialpilot.app.data.remote.social.PostRequest;
++import com.socialpilot.app.data.local.snapshot.MetricDefinition;
++import com.socialpilot.app.data.local.AppDatabase;
++import com.socialpilot.app.data.local.ChannelEntity;
++import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
++import com.socialpilot.app.data.repository.metrics.FrozenMetricCollection;
++import com.socialpilot.app.data.repository.metrics.MetricJob;
++import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
++import java.util.*;
++
++/** Persists the immutable request and whole-query UUID before the first collection execution.
++ * Candidate seam: never opens a database or activates a production collector. */
++public final class DurableProjectionPlanner {
++    public interface Schema { ProjectionExecutionQueries analyticsExecutions(); }
++    public interface Freeze { FrozenMetricCollection.Request create(DashboardQuery query); }
++    public record Plan(String commitId, FrozenMetricCollection.Request request) {}
++    private final RoomDatabase db;
++    private final ProjectionExecutionQueries rows;
++    private final Source source;
++    private final Freeze freeze;
++    private final Gson json = new Gson();
++
++    public DurableProjectionPlanner(RoomDatabase db, Source source, Freeze freeze) {
++        if (!(db instanceof Schema) || !(db instanceof AppDatabase)) throw new IllegalArgumentException("Shared execution schema unavailable");
++        if (source != Source.API_THAT && source != Source.MO_PHONG) throw new IllegalArgumentException("namespace");
++        this.db = db; this.rows = ((Schema) db).analyticsExecutions();
++        this.source = source; this.freeze = Objects.requireNonNull(freeze);
++    }
++
++    private String key(DashboardQuery query) { return json.toJson(List.of(source, query)); }
++
++    public Plan prepare(DashboardQuery query) {
++        return db.runInTransaction(() -> {
++            FrozenMetricCollection.Request request = freeze.create(query);
++            if (!query.equals(request.query()) || request.source() != source)
++                throw new IllegalStateException("Changed frozen request");
++            return persist(request);
++        });
++    }
++
++    private Plan persist(FrozenMetricCollection.Request request) {
++        AppDatabase shared = (AppDatabase) db;
++        RoomPostOwnership posts = new RoomPostOwnership(shared, source);
++        for (MetricJob job : request.jobs()) {
++            var scope = job.scope();
++            ChannelEntity row = shared.channels().find(scope.channelId());
++            if (row == null || !row.platform.equals(scope.platform().name())
++                    || !row.accountType.equals(scope.account().type.name())
++                    || !row.externalAccountId.equals(scope.externalAccountId())
++                    || row.connectionRevision != scope.connectionRevision() || !"CONNECTED".equals(row.status))
++                throw new IllegalStateException("Retired frozen plan scope");
++            for (MetricJob.PostTarget target : job.posts()) {
++                String local = posts.resolve(scope, target.postId());
++                if (local == null || !request.query().cohort().cohortPostIds().contains(local))
++                    throw new IllegalStateException("Frozen plan post ownership mismatch");
++            }
++        }
++        Plan plan = new Plan(UUID.randomUUID().toString(), request);
++        ProjectionExecution row = new ProjectionExecution();
++        row.commitId = plan.commitId(); row.queryKey = key(request.query()); row.payload = json.toJson(plan);
++        rows.insert(row);
++        return plan;
++    }
++
++    /** After-commit hooks freeze the exact collection that already ran. Metadata-only events
++     * inherit prior collection identities, so post-window errors/references remain available. */
++    public String prepareMaterialization(DashboardQuery query, String previousId, MetricJob committed) {
++        return db.runInTransaction(() -> {
++            Plan previous = find(query, previousId);
++            FrozenMetricCollection.Request base = previous == null ? freeze.create(query) : previous.request();
++            if (!base.query().equals(query) || base.source() != source) throw new IllegalStateException("Changed hook query");
++            List<MetricJob> jobs = new ArrayList<>();
++            Map<String, MetricDefinition> definitions = new LinkedHashMap<>();
++            for (MetricDefinition definition : base.definitions()) definitions.put(definition.definitionId(), definition);
++            for (MetricJob old : base.jobs()) {
++                if (committed == null || !old.scope().equals(committed.scope())) { jobs.add(old); continue; }
++                List<MetricJob.PostTarget> posts = new ArrayList<>();
++                for (MetricJob.PostTarget post : old.posts()) {
++                    boolean replaced = false;
++                    for (MetricJob.PostTarget fresh : committed.posts()) if (json.toJson(post).equals(json.toJson(fresh))) replaced = true;
++                    if (!replaced) posts.add(post);
++                }
++                boolean follower = old.follower() && !committed.follower();
++                if (follower || !posts.isEmpty()) jobs.add(new MetricJob(old.collectionId(), old.collectionStartedAt(),
++                        old.scope(), old.apiVersion(), follower, posts));
++            }
++            if (committed != null) {
++                jobs.add(committed);
++                var scope = committed.scope();
++                FollowerRequest follower = new FollowerRequest(scope.account(), scope.channelId(), scope.connectionRevision(),
++                        scope.externalAccountId(), committed.apiVersion(), committed.collectionId());
++                if (committed.follower()) for (MetricDefinition definition : SnapshotReading.expectedDefinitions(follower))
++                    pin(definitions, definition);
++                for (MetricJob.PostTarget post : committed.posts()) {
++                    PostRequest request = new PostRequest(scope.account(), scope.channelId(), scope.connectionRevision(),
++                            scope.externalAccountId(), post.postId(), committed.apiVersion(), committed.collectionId(), post.query(), post.period());
++                    for (MetricDefinition definition : SnapshotReading.expectedDefinitions(request)) pin(definitions, definition);
++                }
++            }
++            return persist(new FrozenMetricCollection.Request(query, source, jobs, new ArrayList<>(definitions.values()))).commitId();
++        });
++    }
++
++    private static void pin(Map<String, MetricDefinition> definitions, MetricDefinition definition) {
++        MetricDefinition old = definitions.put(definition.definitionId(), definition);
++        if (old != null && !old.equals(definition)) throw new IllegalStateException("Changed hook definition");
++    }
++
++    public Plan restore(DashboardQuery query, String id) {
++        return db.runInTransaction(() -> {
++            UUID.fromString(id);
++            ProjectionExecution row = rows.byId(id);
++            if (row == null || !row.queryKey.equals(key(query))) throw new IllegalStateException("Missing frozen request");
++            Plan plan = json.fromJson(row.payload, Plan.class);
++            if (!id.equals(plan.commitId()) || !query.equals(plan.request().query()) || plan.request().source() != source)
++                throw new IllegalStateException("Frozen request identity mismatch");
++            // Re-run canonical validation rather than trusting deserialized registry/jobs.
++            FrozenMetricCollection.Request checked = new FrozenMetricCollection.Request(plan.request().query(),
++                    plan.request().source(), plan.request().jobs(), plan.request().definitions());
++            return new Plan(id, checked);
++        });
++    }
++
++    public Plan find(DashboardQuery query, String id) {
++        if (!db.inTransaction()) throw new IllegalStateException("Shared transaction required");
++        return rows.byId(id) == null ? null : restore(query, id);
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionExecution.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionExecution.java
+new file mode 100644
+index 0000000..c61b3c6
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionExecution.java
+@@ -0,0 +1,14 @@
++package com.socialpilot.app.data.local.analytics;
++
++import androidx.annotation.NonNull;
++import androidx.room.Entity;
++import androidx.room.Index;
++import androidx.room.PrimaryKey;
++
++/** Candidate schema only, pending the main-v7 gate and SP-046's 7->8 registration. */
++@Entity(tableName = "analytics_projection_executions", indices = @Index("queryKey"))
++public class ProjectionExecution {
++    @PrimaryKey @NonNull public String commitId = "";
++    @NonNull public String queryKey = "";
++    @NonNull public String payload = "";
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionExecutionQueries.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionExecutionQueries.java
+new file mode 100644
+index 0000000..21e62a4
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/ProjectionExecutionQueries.java
+@@ -0,0 +1,16 @@
++package com.socialpilot.app.data.local.analytics;
++
++import androidx.room.Dao;
++import androidx.room.Insert;
++import androidx.room.Query;
++
++@Dao
++public interface ProjectionExecutionQueries {
++    @Query("SELECT * FROM analytics_projection_executions WHERE commitId = :id")
++    ProjectionExecution byId(String id);
++    @Insert void insert(ProjectionExecution row);
++    @Query("DELETE FROM analytics_projection_executions WHERE commitId = :id")
++    void delete(String id);
++    @Query("SELECT * FROM analytics_projection_executions")
++    java.util.List<ProjectionExecution> all();
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java
+new file mode 100644
+index 0000000..f1f8897
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/analytics/Sp045ProjectionCollector.java
+@@ -0,0 +1,74 @@
++package com.socialpilot.app.data.local.analytics;
++
++import com.socialpilot.app.data.local.snapshot.CollectionAttempt;
++import com.socialpilot.app.data.repository.metrics.FrozenMetricCollection;
++import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
++import com.socialpilot.app.domain.analytics.AnalyticsSource;
++import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
++import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
++import com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope;
++import com.socialpilot.app.domain.contract.social.*;
++import java.util.*;
++
++/** Integration candidate only. Planner must persist frozen jobs before returning them.
++ * Requires #127 and SP-045 together; does not install schema or open a database. */
++public final class Sp045ProjectionCollector implements RoomAnalyticsSource.DurableCollector {
++    private final FrozenMetricCollection bridge;
++    private final DurableProjectionPlanner planner;
++    public Sp045ProjectionCollector(FrozenMetricCollection bridge,
++            DurableProjectionPlanner planner) {
++        this.bridge = Objects.requireNonNull(bridge);
++        this.planner = Objects.requireNonNull(planner);
++    }
++    @Override public String prepare(DashboardQuery query) { return planner.prepare(query).commitId(); }
++
++    @Override public String prepareMaterialization(DashboardQuery query, String previousId,
++            com.socialpilot.app.data.repository.metrics.MetricJob committed) {
++        return planner.prepareMaterialization(query, previousId, committed);
++    }
++
++    @Override public RoomAnalyticsSource.Refresh collect(DashboardQuery query, String executionId) throws AnalyticsSource.SourceFailure {
++        long attempted = System.currentTimeMillis();
++        FrozenMetricCollection.Collected collected;
++        try {
++            FrozenMetricCollection.Request request = planner.restore(query, executionId).request();
++            if (!query.equals(request.query())) throw new IllegalArgumentException("changed frozen query");
++            collected = bridge.collect(request, new MetricCollectionCoordinator.Control());
++        } catch (RuntimeException failure) {
++            List<DashboardError> errors = new ArrayList<>();
++            for (ChannelScope scope : query.scopes())
++                errors.add(new DashboardError(scope, null, null, LocalFailure.CACHE_READ_FAILED, null));
++            if (errors.isEmpty()) throw failure;
++            throw new AnalyticsSource.SourceFailure(errors, false);
++        }
++        List<DashboardError> errors = new ArrayList<>();
++        boolean offline = false;
++        for (FrozenMetricCollection.SubjectAttempts subject : collected.subjects()) {
++            ChannelScope scope = new ChannelScope(subject.scope().platform(), subject.scope().channelId(), subject.scope().connectionRevision());
++            Map<String, CollectionAttempt.Outcome> latest = new LinkedHashMap<>();
++            for (CollectionAttempt attempt : subject.attempts()) {
++                attempted = Math.max(attempted, attempt.completedAt());
++                for (CollectionAttempt.Outcome outcome : attempt.outcomes()) latest.put(outcome.operation(), outcome);
++            }
++            for (CollectionAttempt.Outcome outcome : latest.values()) {
++                SocialError error = outcome.error();
++                if (error == null && "SUCCESS".equals(outcome.adapterStatus())) continue;
++                SocialOperation operation = "FOLLOWER_COUNT".equals(outcome.operation())
++                        ? SocialOperation.READ_FOLLOWER_COUNT : SocialOperation.READ_POST_METRICS;
++                errors.add(new DashboardError(scope, operation, error,
++                        error == null ? LocalFailure.CACHE_READ_FAILED : null, outcome.retryAfterAt()));
++                offline |= error != null && error.code == SocialError.Code.NETWORK_ERROR;
++            }
++        }
++        // Admission/cancel/busy can fail without any new persisted subject outcome.
++        for (FrozenMetricCollection.JobResult job : collected.results()) {
++            if (job.result().state() == MetricCollectionCoordinator.State.COMPLETE) continue;
++            ChannelScope scope = new ChannelScope(job.job().scope().platform(), job.job().scope().channelId(), job.job().scope().connectionRevision());
++            boolean represented = false;
++            for (DashboardError error : errors) if (scope.equals(error.scope())) represented = true;
++            if (!represented) errors.add(new DashboardError(scope, job.job().follower() ? SocialOperation.READ_FOLLOWER_COUNT
++                    : SocialOperation.READ_POST_METRICS, null, LocalFailure.CACHE_READ_FAILED, job.result().retryAt()));
++        }
++        return new RoomAnalyticsSource.Refresh(attempted, offline, errors);
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomPostOwnership.java b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomPostOwnership.java
+new file mode 100644
+index 0000000..7632fb9
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomPostOwnership.java
+@@ -0,0 +1,37 @@
++package com.socialpilot.app.data.local.snapshot;
++
++import com.socialpilot.app.data.local.AppDatabase;
++import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
++import com.socialpilot.app.data.local.publishedpost.PublishedPostRepository;
++import com.socialpilot.app.data.local.publishedpost.PublishedPostScope;
++import com.socialpilot.app.data.remote.social.FollowerResult.Source;
++
++/** Scoped SP-041 lookups on the very database executing the Snapshot transaction.
++ * Ownership GET/import/revalidation remains the caller's responsibility before collection. */
++public final class RoomPostOwnership implements RoomSnapshotDao.PostOwnership {
++    private final AppDatabase database;
++    private final PublishedPostRepository posts;
++
++    public RoomPostOwnership(AppDatabase database, Source namespace) {
++        this.database = database;
++        CommentRoomStore store = new CommentRoomStore(database);
++        if (namespace == Source.API_THAT) posts = PublishedPostRepository.forProduction(store.posts);
++        else if (namespace == Source.MO_PHONG) posts = PublishedPostRepository.forSimulation(store.posts);
++        else throw new IllegalArgumentException("namespace");
++    }
++
++    private PublishedPostScope scope(Snapshot.Scope scope) {
++        if (!database.inTransaction()) throw new IllegalStateException("ownership requires Snapshot transaction");
++        return new PublishedPostScope(scope.platform(), scope.account().type, scope.channelId(),
++                scope.connectionRevision(), scope.externalAccountId());
++    }
++
++    @Override public String resolve(Snapshot.Scope scope, String externalId) {
++        PublishedPostRepository.LookupResult result = posts.lookupByExternalId(scope(scope), externalId);
++        return result.status == PublishedPostRepository.Status.FOUND ? result.post.id : null;
++    }
++
++    @Override public boolean owns(Snapshot.Scope scope, String localId) {
++        return posts.lookupByLocalId(scope(scope), localId).status == PublishedPostRepository.Status.FOUND;
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomSnapshotDao.java b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomSnapshotDao.java
+new file mode 100644
+index 0000000..dad3e03
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/RoomSnapshotDao.java
+@@ -0,0 +1,261 @@
++package com.socialpilot.app.data.local.snapshot;
++
++import androidx.room.RoomDatabase;
++import com.google.gson.*;
++import com.socialpilot.app.data.local.ChannelDao;
++import com.socialpilot.app.data.local.ChannelEntity;
++import com.socialpilot.app.data.remote.social.FollowerResult.Source;
++import com.socialpilot.app.domain.contract.social.*;
++import java.util.*;
++
++/** Durable adapter. The supplied Room database MUST also own Channel and PublishedPost.
++ * No database/file is created here. AppDatabase v7 implements Schema in production. */
++public final class RoomSnapshotDao implements SnapshotDao {
++    public interface Schema {
++        ChannelDao snapshotChannels();
++        SnapshotRoomQueries snapshotQueries();
++    }
++
++    /** Invoked inside the same Room transaction; never use a network or a second database here. */
++    public interface PostOwnership {
++        String resolve(Snapshot.Scope scope, String externalId);
++        boolean owns(Snapshot.Scope scope, String localId);
++        PostOwnership UNAVAILABLE = new PostOwnership() {
++            @Override public String resolve(Snapshot.Scope scope, String externalId) { return null; }
++            @Override public boolean owns(Snapshot.Scope scope, String localId) { return false; }
++        };
++    }
++
++    private final RoomDatabase database;
++    private final Schema schema;
++    private final Source namespace;
++    private final PostOwnership posts;
++    private final Gson gson = new GsonBuilder().registerTypeAdapter(SocialError.class,
++            (JsonDeserializer<SocialError>) (json, type, context) -> {
++                JsonObject value = json.getAsJsonObject();
++                return new SocialError(SocialError.Code.valueOf(value.get("code").getAsString()),
++                        SocialError.NextAction.valueOf(value.get("nextAction").getAsString()));
++            }).create();
++
++    public RoomSnapshotDao(RoomDatabase database, Source namespace, PostOwnership posts) {
++        if (!(database instanceof Schema)) throw new IllegalArgumentException("Snapshot schema not registered");
++        if (namespace != Source.API_THAT && namespace != Source.MO_PHONG) throw new IllegalArgumentException("namespace");
++        this.database = database;
++        this.schema = (Schema) database;
++        this.namespace = namespace;
++        this.posts = Objects.requireNonNull(posts);
++    }
++
++    @Override public <T> T transaction(Work<T> work) {
++        return database.runInTransaction(() -> work.run(new Tx()));
++    }
++
++    private SnapshotRoomQueries queries() { return schema.snapshotQueries(); }
++    private <T> T decode(String json, Class<T> type) {
++        return Objects.requireNonNull(gson.fromJson(json, type), "damaged snapshot storage");
++    }
++
++    private ChannelInfo info(String id) {
++        ChannelEntity row = schema.snapshotChannels().find(id);
++        if (row == null) return null;
++        return new ChannelInfo(row.channelId, Platform.valueOf(row.platform), row.externalAccountId,
++                AccountType.valueOf(row.accountType), row.displayName, ConnectionStatus.valueOf(row.status),
++                row.connectionRevision, row.credentialRef);
++    }
++
++    private void requireScope(Snapshot.Scope scope, boolean writing) {
++        ChannelInfo channel = info(scope.channelId());
++        if (!scope.matches(channel) || channel.connectionStatus == ConnectionStatus.DISCONNECTED
++                || writing && (channel.connectionStatus != ConnectionStatus.CONNECTED
++                || !schema.snapshotChannels().isConnectedRevision(scope.channelId(), scope.connectionRevision(), System.currentTimeMillis()))) {
++            throw new IllegalStateException("inactive snapshot scope");
++        }
++    }
++
++    private void requireSubject(Snapshot.Scope scope, Snapshot.Key key, Source source) {
++        requireScope(scope, true);
++        if (source != namespace || !scope.channelId().equals(key.channelId())
++                || key.subjectType() == Snapshot.Subject.CHANNEL && !key.subjectId().equals(scope.channelId())
++                || key.subjectType() == Snapshot.Subject.POST && !posts.owns(scope, key.subjectId())) {
++            throw new IllegalStateException("snapshot ownership or namespace");
++        }
++    }
++
++    private Snapshot hydrate(SnapshotRows.Header row) {
++        if (row == null) return null;
++        Snapshot metadata = decode(row.payload, Snapshot.class);
++        List<MetricSample> samples = new ArrayList<>();
++        for (SnapshotRows.Sample sample : queries().samples(row.snapshotId)) {
++            MetricSample value = decode(sample.payload, MetricSample.class);
++            SnapshotRows.Definition registry = queries().definition(sample.definitionId);
++            if (registry == null || !value.definition().equals(decode(registry.payload, MetricDefinition.class))) {
++                throw new IllegalStateException("damaged definition registry");
++            }
++            samples.add(value);
++        }
++        return new Snapshot(metadata.snapshotId(), metadata.key(), metadata.scope(), metadata.source(),
++                metadata.collectionStartedAt(), metadata.collectedAt(), samples);
++    }
++
++    private final class Tx implements Transaction {
++        @Override public ChannelInfo channel(String id) { return info(id); }
++        @Override public String localPostId(Snapshot.Scope scope, String externalId) {
++            requireScope(scope, true);
++            return posts.resolve(scope, externalId);
++        }
++        @Override public Snapshot snapshot(Snapshot.Key key) {
++            return hydrate(queries().header(namespace.name(), key.channelId(), key.subjectType().name(), key.subjectId(), key.collectionId()));
++        }
++        @Override public CollectionAttempt attempt(Snapshot.Key key, String id) {
++            for (CollectionAttempt row : attemptsForCollection(key)) if (row.attemptId().equals(id)) return row;
++            return null;
++        }
++        @Override public CollectionAttempt firstAttempt(Snapshot.Key key) {
++            List<CollectionAttempt> rows = attemptsForCollection(key);
++            return rows.isEmpty() ? null : rows.get(0);
++        }
++        @Override public List<CollectionAttempt> attemptsForCollection(Snapshot.Key key) {
++            List<CollectionAttempt> result = new ArrayList<>();
++            for (SnapshotRows.Attempt row : queries().collectionAttempts(namespace.name(), key.channelId(),
++                    key.subjectType().name(), key.subjectId(), key.collectionId())) result.add(decode(row.payload, CollectionAttempt.class));
++            return result;
++        }
++        @Override public Long rateLimitedUntil(Snapshot.Scope scope, Source source, long now) {
++            if (source != namespace) throw new IllegalArgumentException("namespace");
++            requireScope(scope, true);
++            Long until = null;
++            for (SnapshotRows.Attempt row : queries().attempts(source.name(), scope.channelId(), scope.connectionRevision(), Long.MAX_VALUE)) {
++                CollectionAttempt attempt = decode(row.payload, CollectionAttempt.class);
++                if (!scope.equals(attempt.scope())) continue;
++                for (CollectionAttempt.Outcome outcome : attempt.outcomes()) {
++                    Long deadline = outcome.retryAfterAt();
++                    if (deadline != null && deadline > now && (until == null || deadline > until)) until = deadline;
++                }
++            }
++            return until;
++        }
++        @Override public void register(MetricDefinition definition) {
++            SnapshotRows.Definition previous = queries().definition(definition.definitionId());
++            if (previous != null) {
++                if (!definition.equals(decode(previous.payload, MetricDefinition.class))) throw new IllegalArgumentException("changed definition");
++                return;
++            }
++            SnapshotRows.Definition row = new SnapshotRows.Definition();
++            row.definitionId = definition.definitionId();
++            row.payload = gson.toJson(definition);
++            queries().insertDefinition(row);
++        }
++        @Override public void saveSnapshot(Snapshot snapshot) {
++            requireSubject(snapshot.scope(), snapshot.key(), snapshot.source());
++            Snapshot previous = snapshot(snapshot.key());
++            if (previous != null && (!previous.snapshotId().equals(snapshot.snapshotId())
++                    || !previous.scope().equals(snapshot.scope()) || previous.collectionStartedAt() != snapshot.collectionStartedAt())) {
++                throw new IllegalArgumentException("snapshot identity changed");
++            }
++            SnapshotRows.Header row = new SnapshotRows.Header();
++            row.snapshotId = snapshot.snapshotId(); row.channelId = snapshot.key().channelId();
++            row.subjectType = snapshot.key().subjectType().name(); row.subjectId = snapshot.key().subjectId();
++            row.collectionId = snapshot.key().collectionId(); row.connectionRevision = snapshot.scope().connectionRevision();
++            row.source = namespace.name();
++            row.payload = gson.toJson(new Snapshot(snapshot.snapshotId(), snapshot.key(), snapshot.scope(), snapshot.source(),
++                    snapshot.collectionStartedAt(), snapshot.collectedAt(), Collections.emptyList()));
++            if (previous == null) queries().insertHeader(row); else queries().updateHeader(row);
++            Map<String, SnapshotRows.Sample> existing = new HashMap<>();
++            for (SnapshotRows.Sample old : queries().samples(row.snapshotId)) existing.put(sampleKey(old), old);
++            Set<String> seen = new HashSet<>();
++            for (MetricSample value : snapshot.samples()) {
++                if (value.source() != namespace) throw new IllegalArgumentException("sample namespace");
++                SnapshotRows.Sample sample = new SnapshotRows.Sample();
++                sample.snapshotId = row.snapshotId; sample.definitionId = value.definition().definitionId();
++                sample.periodKey = periodKey(value); sample.observedAt = value.observedAt(); sample.payload = gson.toJson(value);
++                String key = sampleKey(sample);
++                if (!seen.add(key)) throw new IllegalArgumentException("duplicate sample");
++                SnapshotRows.Sample old = existing.get(key);
++                if (old == null) queries().insertSample(sample);
++                else {
++                    MetricSample measured = decode(old.payload, MetricSample.class);
++                    if (measured.value() != null && !measured.equals(value)) throw new IllegalArgumentException("good sample changed");
++                    queries().updateSample(sample);
++                }
++            }
++            if (!seen.containsAll(existing.keySet())) throw new IllegalArgumentException("sample removed");
++        }
++        @Override public void insertAttempt(CollectionAttempt attempt) {
++            requireSubject(attempt.scope(), attempt.key(), attempt.source());
++            SnapshotRows.Attempt row = new SnapshotRows.Attempt();
++            row.source = namespace.name(); row.channelId = attempt.key().channelId();
++            row.connectionRevision = attempt.scope().connectionRevision(); row.subjectType = attempt.key().subjectType().name();
++            row.subjectId = attempt.key().subjectId(); row.collectionId = attempt.key().collectionId();
++            row.attemptId = attempt.attemptId(); row.completedAt = attempt.completedAt(); row.payload = gson.toJson(attempt);
++            queries().insertAttempt(row);
++        }
++    }
++
++    private String sampleKey(SnapshotRows.Sample row) { return gson.toJson(Arrays.asList(row.definitionId, row.periodKey)); }
++    private String periodKey(MetricSample sample) {
++        Long start = sample.requestedPeriodStart(), end = sample.requestedPeriodEnd();
++        if ((start == null) != (end == null) || start != null && start >= end) throw new IllegalArgumentException("requested period bounds");
++        return start == null ? "NONE" : gson.toJson(Arrays.asList(start, end));
++    }
++
++    private record Series(Snapshot.Subject type, String id, String definition, Long start, Long end) {}
++    private static final Comparator<SavedSample> BY_OBSERVATION = (left, right) -> {
++        int order = Long.compare(left.sample().observedAt(), right.sample().observedAt());
++        if (order == 0) order = Long.compare(left.sample().collectedAt(), right.sample().collectedAt());
++        return order == 0 ? left.snapshotId().compareTo(right.snapshotId()) : order;
++    };
++
++    @Override public History read(Snapshot.Scope scope, Source source, long from, long through) {
++        if (source != namespace || from > through) throw new IllegalArgumentException("namespace or time range");
++        return database.runInTransaction(() -> {
++            requireScope(scope, false);
++            List<Snapshot> snapshots = new ArrayList<>();
++            Map<Series, SavedSample> good = new LinkedHashMap<>();
++            for (SnapshotRows.Header row : queries().headers(source.name(), scope.channelId(), scope.connectionRevision())) {
++                Snapshot snapshot = hydrate(row);
++                if (!scope.equals(snapshot.scope())) throw new IllegalStateException("snapshot scope mismatch");
++                boolean inWindow = false;
++                for (MetricSample sample : snapshot.samples()) {
++                    if (sample.observedAt() > through) continue;
++                    inWindow |= sample.observedAt() >= from;
++                    if (sample.value() == null) continue;
++                    Series series = new Series(snapshot.key().subjectType(), snapshot.key().subjectId(), sample.definition().definitionId(),
++                            sample.requestedPeriodStart(), sample.requestedPeriodEnd());
++                    SavedSample candidate = new SavedSample(snapshot.snapshotId(), snapshot.key(), sample);
++                    SavedSample previous = good.get(series);
++                    if (previous == null || BY_OBSERVATION.compare(candidate, previous) > 0) good.put(series, candidate);
++                }
++                if (inWindow) snapshots.add(snapshot);
++            }
++            Collections.sort(snapshots, (left, right) -> {
++                int order = Long.compare(left.collectedAt(), right.collectedAt());
++                return order == 0 ? left.snapshotId().compareTo(right.snapshotId()) : order;
++            });
++            List<CollectionAttempt> attempts = new ArrayList<>();
++            CollectionAttempt last = null;
++            for (SnapshotRows.Attempt row : queries().attempts(source.name(), scope.channelId(), scope.connectionRevision(), through)) {
++                CollectionAttempt attempt = decode(row.payload, CollectionAttempt.class);
++                if (!scope.equals(attempt.scope())) throw new IllegalStateException("attempt scope mismatch");
++                last = attempt;
++                if (attempt.completedAt() >= from) attempts.add(attempt);
++            }
++            return new History(snapshots, attempts, new ArrayList<>(good.values()), last);
++        });
++    }
++
++    /** SP-024 commits DISCONNECTED at r before cleanup; reconnect may already be at r+1 on recovery. */
++    public void deleteRetired(String platform, String channelId, long revision) {
++        database.runInTransaction(() -> {
++            ChannelEntity current = schema.snapshotChannels().find(channelId);
++            if (revision <= 0 || current == null || !platform.equals(current.platform)
++                    || current.connectionRevision < revision || current.connectionRevision == revision
++                    && !ConnectionStatus.DISCONNECTED.name().equals(current.status)) {
++                throw new IllegalStateException("revision not retired");
++            }
++            queries().deleteSnapshots(channelId, revision);
++            queries().deleteAttempts(channelId, revision);
++            // Definitions are immutable public semantics, shared across revisions/namespaces.
++            // Retain registry entries; no private channel metadata lives there.
++        });
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRoomQueries.java b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRoomQueries.java
+new file mode 100644
+index 0000000..515ae91
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRoomQueries.java
+@@ -0,0 +1,37 @@
++package com.socialpilot.app.data.local.snapshot;
++
++import androidx.room.Dao;
++import androidx.room.Insert;
++import androidx.room.Query;
++import androidx.room.Update;
++import java.util.List;
++
++/** Room SQL adapter, distinct from the SnapshotDao storage port. All inserts abort on conflict. */
++@Dao
++public interface SnapshotRoomQueries {
++    @Query("SELECT * FROM metric_definitions WHERE definitionId = :id")
++    SnapshotRows.Definition definition(String id);
++    @Insert void insertDefinition(SnapshotRows.Definition row);
++
++    @Query("SELECT * FROM snapshots WHERE source = :source AND channelId = :channel AND subjectType = :type AND subjectId = :subject AND collectionId = :collection")
++    SnapshotRows.Header header(String source, String channel, String type, String subject, String collection);
++    @Query("SELECT * FROM snapshots WHERE source = :source AND channelId = :channel AND connectionRevision = :revision ORDER BY snapshotId")
++    List<SnapshotRows.Header> headers(String source, String channel, long revision);
++    @Insert void insertHeader(SnapshotRows.Header row);
++    @Update void updateHeader(SnapshotRows.Header row);
++    @Query("SELECT * FROM metric_samples WHERE snapshotId = :id ORDER BY definitionId, periodKey")
++    List<SnapshotRows.Sample> samples(String id);
++    @Insert void insertSample(SnapshotRows.Sample row);
++    @Update void updateSample(SnapshotRows.Sample row);
++
++    @Query("SELECT * FROM metric_collection_attempts WHERE source = :source AND channelId = :channel AND subjectType = :type AND subjectId = :subject AND collectionId = :collection ORDER BY completedAt, attemptId")
++    List<SnapshotRows.Attempt> collectionAttempts(String source, String channel, String type, String subject, String collection);
++    @Query("SELECT * FROM metric_collection_attempts WHERE source = :source AND channelId = :channel AND connectionRevision = :revision AND completedAt <= :through ORDER BY completedAt, attemptId, subjectType, subjectId, collectionId")
++    List<SnapshotRows.Attempt> attempts(String source, String channel, long revision, long through);
++    @Insert void insertAttempt(SnapshotRows.Attempt row);
++
++    @Query("DELETE FROM snapshots WHERE channelId = :channel AND connectionRevision = :revision")
++    void deleteSnapshots(String channel, long revision);
++    @Query("DELETE FROM metric_collection_attempts WHERE channelId = :channel AND connectionRevision = :revision")
++    void deleteAttempts(String channel, long revision);
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRows.java b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRows.java
+new file mode 100644
+index 0000000..f1ab131
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/local/snapshot/SnapshotRows.java
+@@ -0,0 +1,65 @@
++package com.socialpilot.app.data.local.snapshot;
++
++import androidx.annotation.NonNull;
++import androidx.room.Entity;
++import androidx.room.ForeignKey;
++import androidx.room.Index;
++import androidx.room.PrimaryKey;
++import com.socialpilot.app.data.local.ChannelEntity;
++
++/** Production Snapshot tables on the shared AppDatabase, registered in version 7. */
++public final class SnapshotRows {
++    private SnapshotRows() {}
++
++    @Entity(tableName = "metric_definitions")
++    public static class Definition {
++        @PrimaryKey @NonNull public String definitionId = "";
++        @NonNull public String payload = "";
++    }
++
++    @Entity(tableName = "snapshots", foreignKeys = @ForeignKey(entity = ChannelEntity.class,
++            parentColumns = "channelId", childColumns = "channelId", onDelete = ForeignKey.CASCADE),
++            indices = {@Index(value = {"source", "channelId", "subjectType", "subjectId", "collectionId"}, unique = true),
++                    @Index(value = {"channelId", "connectionRevision", "source"})})
++    public static class Header {
++        @PrimaryKey @NonNull public String snapshotId = "";
++        @NonNull public String channelId = "";
++        public long connectionRevision;
++        @NonNull public String source = "";
++        @NonNull public String subjectType = "";
++        @NonNull public String subjectId = "";
++        @NonNull public String collectionId = "";
++        @NonNull public String payload = "";
++    }
++
++    @Entity(tableName = "metric_samples", primaryKeys = {"snapshotId", "definitionId", "periodKey"},
++            foreignKeys = {@ForeignKey(entity = Header.class, parentColumns = "snapshotId",
++                    childColumns = "snapshotId", onDelete = ForeignKey.CASCADE),
++                    @ForeignKey(entity = Definition.class, parentColumns = "definitionId", childColumns = "definitionId")},
++            indices = {@Index("definitionId"), @Index(value = {"snapshotId", "observedAt"})})
++    public static class Sample {
++        @NonNull public String snapshotId = "";
++        @NonNull public String definitionId = "";
++        // "NONE" or a JSON tuple of two non-null bounds: SQLite NULL cannot bypass uniqueness.
++        @NonNull public String periodKey = "";
++        public long observedAt;
++        @NonNull public String payload = "";
++    }
++
++    @Entity(tableName = "metric_collection_attempts",
++            primaryKeys = {"source", "channelId", "subjectType", "subjectId", "collectionId", "attemptId"},
++            foreignKeys = @ForeignKey(entity = ChannelEntity.class, parentColumns = "channelId",
++                    childColumns = "channelId", onDelete = ForeignKey.CASCADE),
++            indices = @Index(value = {"channelId", "connectionRevision", "source", "completedAt"}))
++    public static class Attempt {
++        @NonNull public String source = "";
++        @NonNull public String channelId = "";
++        public long connectionRevision;
++        @NonNull public String subjectType = "";
++        @NonNull public String subjectId = "";
++        @NonNull public String collectionId = "";
++        @NonNull public String attemptId = "";
++        public long completedAt;
++        @NonNull public String payload = "";
++    }
++}
+diff --git a/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/FrozenMetricCollection.java b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/FrozenMetricCollection.java
+new file mode 100644
+index 0000000..672a0db
+--- /dev/null
++++ b/android/app/src/main/java/com/socialpilot/app/data/repository/metrics/FrozenMetricCollection.java
+@@ -0,0 +1,140 @@
++package com.socialpilot.app.data.repository.metrics;
++
++import com.socialpilot.app.data.local.snapshot.*;
++import com.socialpilot.app.data.remote.social.*;
++import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
++import com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope;
++import com.socialpilot.app.domain.contract.social.ConnectionStatus;
++import java.util.*;
++
++/** IO-only SP-045 seam. The caller freezes and persists jobs before retrying this request.
++ * This collects subjects, then captures retained inputs. It does not commit a projection.
++ * SP-046 must re-read these inputs inside its shared Room materialization transaction. */
++public final class FrozenMetricCollection {
++    public record Request(DashboardQuery query, FollowerResult.Source source,
++            List<MetricJob> jobs, List<MetricDefinition> definitions) {
++        public Request {
++            Objects.requireNonNull(query);
++            if (source != FollowerResult.Source.API_THAT && source != FollowerResult.Source.MO_PHONG)
++                throw new IllegalArgumentException("namespace");
++            jobs = Collections.unmodifiableList(new ArrayList<>(jobs));
++            definitions = Collections.unmodifiableList(new ArrayList<>(definitions));
++            Map<String, MetricDefinition> registry = new HashMap<>();
++            for (MetricDefinition definition : definitions)
++                if (registry.put(definition.definitionId(), definition) != null)
++                    throw new IllegalArgumentException("duplicate definition");
++            if (!registry.containsKey(query.metricDefinitionId())) throw new IllegalArgumentException("query definition");
++            Set<ChannelScope> scopes = new HashSet<>();
++            Set<List<Object>> targets = new HashSet<>();
++            for (MetricJob job : jobs) {
++                ChannelScope scope = scope(job);
++                if (!query.scopes().contains(scope)) throw new IllegalArgumentException("unrequested scope");
++                scopes.add(scope);
++                if (job.follower()) {
++                    for (MetricDefinition definition : SnapshotReading.expectedDefinitions(job.followerRequest()))
++                        pin(registry, definition);
++                    if (!targets.add(Arrays.asList(scope, "FOLLOWER_COUNT"))) throw new IllegalArgumentException("duplicate target");
++                }
++                for (MetricJob.PostTarget post : job.posts()) {
++                    // Business periods remain explicit frozen inputs, independent of history bounds.
++                    PostRequest.Period period = post.period();
++                    if (!targets.add(Arrays.asList(scope, post.postId(), post.query(),
++                            period == null ? null : period.start, period == null ? null : period.end)))
++                        throw new IllegalArgumentException("duplicate target period");
++                    for (MetricDefinition definition : SnapshotReading.expectedDefinitions(job.postRequest(post)))
++                        pin(registry, definition);
++                }
++            }
++            if (!scopes.equals(new HashSet<>(query.scopes()))) throw new IllegalArgumentException("missing scope jobs");
++        }
++        private static void pin(Map<String, MetricDefinition> registry, MetricDefinition expected) {
++            if (!expected.equals(registry.get(expected.definitionId()))) throw new IllegalArgumentException("unpinned metric semantics");
++        }
++    }
++
++    public record JobResult(MetricJob job, MetricCollectionCoordinator.Result result) {}
++    public record ScopedInputs(Snapshot.Scope scope, SnapshotDao.History history) {}
++    public record SubjectAttempts(Snapshot.Scope scope, Snapshot.Key key, List<CollectionAttempt> attempts) {
++        public SubjectAttempts { attempts = Collections.unmodifiableList(new ArrayList<>(attempts)); }
++    }
++    /** History retains sample timestamps/provenance and subject attempt IDs, including last-good.
++     * Job results describe admission/retry/cancel failures even when no subject attempt was written. */
++    public record Collected(Request request, List<JobResult> results, List<ScopedInputs> inputs,
++            List<SubjectAttempts> subjects) {
++        public Collected {
++            results = Collections.unmodifiableList(new ArrayList<>(results));
++            inputs = Collections.unmodifiableList(new ArrayList<>(inputs));
++            subjects = Collections.unmodifiableList(new ArrayList<>(subjects));
++        }
++    }
++
++    private final MetricCollectionCoordinator coordinator;
++    private final SnapshotDao snapshots;
++    public FrozenMetricCollection(MetricCollectionCoordinator coordinator) {
++        this.coordinator = Objects.requireNonNull(coordinator);
++        this.snapshots = coordinator.snapshotStore();
++    }
++
++    public Collected collect(Request request, MetricCollectionCoordinator.Control control) {
++        if (request.source() != coordinator.source()) throw new IllegalArgumentException("coordinator namespace");
++        // Validate the entire frozen batch before the first provider request. The writer repeats
++        // current scope/ownership checks within every sample+attempt transaction.
++        snapshots.transaction(tx -> {
++            for (MetricJob job : request.jobs()) {
++                if (!job.scope().matches(tx.channel(job.scope().channelId()))
++                        || tx.channel(job.scope().channelId()).connectionStatus != ConnectionStatus.CONNECTED)
++                    throw new IllegalStateException("retired query scope");
++                for (MetricJob.PostTarget post : job.posts()) {
++                    String local = tx.localPostId(job.scope(), post.postId());
++                    if (local == null || !request.query().cohort().cohortPostIds().contains(local))
++                        throw new IllegalStateException("post outside frozen local cohort");
++                }
++            }
++            return null;
++        });
++        List<JobResult> results = new ArrayList<>();
++        for (MetricJob job : request.jobs()) {
++            results.add(new JobResult(job, coordinator.run(job, 0, control)));
++            if (Thread.currentThread().isInterrupted()) break;
++        }
++        return snapshots.transaction(tx -> new Collected(request, results, capture(request), subjects(request, tx)));
++    }
++
++    // Refresh attempts may complete after requestedEnd. Preserve their exact identities separately
++    // without widening the historical sample window or substituting an attempt for a query commit.
++    private List<SubjectAttempts> subjects(Request request, SnapshotDao.Transaction tx) {
++        List<SubjectAttempts> subjects = new ArrayList<>();
++        Set<Snapshot.Key> seen = new HashSet<>();
++        for (MetricJob job : request.jobs()) {
++            if (job.follower()) addSubject(subjects, seen, tx, job, Snapshot.Subject.CHANNEL, job.scope().channelId());
++            for (MetricJob.PostTarget post : job.posts()) {
++                String local = tx.localPostId(job.scope(), post.postId());
++                if (local != null) addSubject(subjects, seen, tx, job, Snapshot.Subject.POST, local);
++            }
++        }
++        return subjects;
++    }
++
++    private void addSubject(List<SubjectAttempts> subjects, Set<Snapshot.Key> seen, SnapshotDao.Transaction tx,
++            MetricJob job, Snapshot.Subject type, String local) {
++        Snapshot.Key key = new Snapshot.Key(job.scope().channelId(), type, local, job.collectionId());
++        if (seen.add(key)) subjects.add(new SubjectAttempts(job.scope(), key, tx.attemptsForCollection(key)));
++    }
++
++    /** Use this inside SP-046's shared transaction at commit; never freeze stale pre-commit refs. */
++    public List<ScopedInputs> capture(Request request) {
++        if (request.source() != coordinator.source()) throw new IllegalArgumentException("coordinator namespace");
++        return snapshots.transaction(tx -> {
++            Map<ChannelScope, Snapshot.Scope> scopes = new LinkedHashMap<>();
++            for (MetricJob job : request.jobs()) scopes.put(scope(job), job.scope());
++            List<ScopedInputs> inputs = new ArrayList<>();
++            for (Snapshot.Scope scope : scopes.values()) inputs.add(new ScopedInputs(scope,
++                    snapshots.read(scope, request.source(), request.query().requestedStart(), request.query().requestedEnd())));
++            return Collections.unmodifiableList(inputs);
++        });
++    }
++
++    private static ChannelScope scope(MetricJob job) {
++        return new ChannelScope(job.scope().platform(), job.scope().channelId(), job.scope().connectionRevision());
++    }
++}

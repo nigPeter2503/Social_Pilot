@@ -1,0 +1,17 @@
+{
+  "postId": "1427548503779474_122117042619532657",
+  "confirmedAction": "MESSENGER_SEND",
+  "counterObservation": "CHECKED_NO_VISIBLE_COUNTER",
+  "observedUiCount": null,
+  "observedUiContext": "NOT_OBSERVED",
+  "positiveUiCounterEstablished": false,
+  "positivePostFeedCounterEstablished": false,
+  "messengerSendEstablishesPositivePostShares": false,
+  "priorPositiveCounterPremiseSupported": false,
+  "providerCount": null,
+  "providerOmissionCauseProven": false,
+  "available": false,
+  "createsMeasurement": false,
+  "newMetaGet": 0,
+  "reason": "UI_CHECKED_NO_VISIBLE_COUNTER_ACTION_IS_NOT_POSITIVE_SHARE_EVIDENCE"
+}

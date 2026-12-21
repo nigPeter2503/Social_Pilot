@@ -1,0 +1,136 @@
+{
+  "pinnedGrant": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "connectionRevision": 1,
+    "apiVersion": "v27.0",
+    "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "approval": "USER_CHAT_ALL_CURRENT_PROPOSED_BUDGETS",
+  "priorUsedGet": 6,
+  "quote": "duyệt tất cả ngân sách trong khung chat này",
+  "ownerReceipt": "docs/evidence/sp-046/resolve-l1-2026-12-11/RESOLVE_L1.json",
+  "cumulativeCeiling": 21,
+  "target": {
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "postId": "1427548503779474_122117042619532657"
+  },
+  "scope": "CURRENT_UNCONSUMED_NINE_GET_PROPOSAL_ONLY_NO_RETRY_OR_RESET_OF_HISTORY",
+  "phases": [
+    {
+      "id": "NEW_VS",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "EXPLICIT_NEW_APPROVAL",
+        "CURRENT_GRANT_OWNER_RECEIPT",
+        "USER_CONFIRMED_TARGET",
+        "EXACT_EXISTING_ROOT"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_VR",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "NEW_VS"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_VC",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "requires": [
+        "NEW_VR"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_T1R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_VS",
+        "NEW_VR",
+        "NEW_VC"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_T1C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1R"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_T1S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1C"
+      ],
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_T2R",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/reactions?summary=true&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T1S"
+      ],
+      "baseline": "NEW_T1R",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_T2C",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657/comments?summary=true&filter=toplevel&limit=1",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T2R"
+      ],
+      "baseline": "NEW_T1C",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true
+    },
+    {
+      "id": "NEW_T2S",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": true,
+      "requires": [
+        "NEW_T2C"
+      ],
+      "baseline": "NEW_T1S",
+      "minElapsedMillis": 60000,
+      "noRetry": true,
+      "noRedirect": true
+    }
+  ],
+  "approvalId": "SP046_CONFIRMED9_20261211",
+  "targetConfirmation": "docs/evidence/sp-046/resolve-l1-2026-12-11/user-target-confirmation.json",
+  "budgetReset": false,
+  "oldSlotsFrozen": 6,
+  "approvedNewGet": 9
+}

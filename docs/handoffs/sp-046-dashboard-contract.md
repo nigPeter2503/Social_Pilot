@@ -1,4 +1,63 @@
+> Phương án numeric đã chuẩn bị: [observed engagement/window30s và rate theo currentPagefollowers](../sp-046-numeric-options-2026-12-12.md), definition riêng/chưaaccept/defaultoff; prototype850JVM/44Node PASS, realproposalE1→1 nhưng realrate chưa có follower cùngwindow. Đề xuất6GET mới/2URL, approved0/used0; vẫn17/23,6slots target khác khóa. Cần policy/DTOdecision và liveharness triểnkhai-review trước arm.
+
+> Hiện hành12/12: đã hoàn tất [QA dữ liệu thật → Roomv8/default binding/repository/DTO và consumer boundary](../sp-046-completion-2026-12-12.md) trênAPI23/36:6phase replay +30regression PASS, JVM840/lint0error71warning,0GET mới. UUID/query/input refs bền sau restart; shares1→1, E/ER giữnull đúngguard. Minh không còn là đầu vào bắt buộc cho raw/RoomQA; actualSP047 screen/personalACK và human approvals chưa có. Các capture/trạng thái bên dưới giữ lịch sử.
+
+> Hiện hành12/12 sau PUBLIC_VS: **9/9phase PASS, tổng17/23GET,6slots khác target khóa**; real rawT1/T2 reactions0/comments0/shares1, offline restart exact và production JVM replay PASS. NumericE/rate vẫn null vì alignment/definition-denominator chưa đủ. [Kết quả,3tiêu chí Issue48 và đầu vào còn thiếu](../sp-046-public-share-live-2026-12-12.md). Các trạng thái “chưa có approval/chưa GET/shares missing” phía dưới là lịch sử, không phải kết quả hiện tại.
+
+> Đề xuất mới12/12: [PUBLIC_VS và8slots cũ có điều kiện](../sp-046-public-share-control-2026-12-12.md). Cần UI counter dương thật và duyệt thêm1GET; tối đa9request sắp tới, chưa mở phase/chưa boot hoặc GET. Budget thực tế vẫn8/22,14slots khóa; source mới chỉ offline build/test. Các mốc bên dưới là lịch sử.
+
+> Đính chính đầu vào sau D1: user xác nhận chỉ gửi Messenger, chưa từng nhìn thấy số share; khi kiểm canonical post link thì “không thấy hiện”. **Không có UI count dương đã quan sát để kết luận API mất dữ liệu.** [Điều tra và giới hạn kết luận](../sp-046-shares-input-investigation-2026-12-12.md). API count vẫn UNKNOWN;8/22GET,14slots khóa, không GET mới.
+
+> Hiện hành sau D1 ngày12/12: **đã dùng1/1GET, tổng8/22;14slots vẫn khóa**. HTTP200 exact post/owner, attachment photo122117042601532657, shares ABSENT→PROVIDER_OMITTED; đã dừng, offline/restart bảo toàn và restore/tắt clone. [Report/budget/readback hiện hành](../sp-046-shares-object-d1-2026-12-12.md). Các đề xuất/trạng thái phía dưới là capture trước D1, không phải quyền retry hoặc mở phase sau.
+
+> Hiện hành: đã chuẩn bị [SHARES_OBJECT_D1 trực tiếp trên clone](../sp-046-shares-route-2026-12-12.md), không cần app secret/backend hoặc chờ Minh cho bước này. Một URL mới, tối đa1GET **chưa duyệt/chưa dùng**;7/21 và14slots khóa giữ nguyên. Harness mới chỉ build/unit, chưa cài/chạy live; metadata OAuth vẫn là proposal riêng tùy chọn.
+
+> Cập nhật 12/12/2026: đã nhận [đối chiếu của Minh](https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161). Cùng grant revision1 khớp từ SP045/NEW_VS; metadata tháng 11 chưa nối được với credential hiện hành. [Báo cáo và đề xuất riêng1GET debug_token](../sp-046-oauth-follow-up-2026-12-12.md): approved0/used0, runtime bảo mật/binding chưa sẵn sàng. Không Graph GET mới;7/21 và14slots khóa giữ nguyên.
+
+> Hiện hành 11/12/2026 sau NEW_VS: main `6939a62` đã có schema v7; SP-046 production schema v8/migration7→8, default Provider/registry/shared store/planner và formula binding đã implement/QA. Production source `458ac44`; DTO/query **0.1.0** giữ nguyên. [Trạng thái và đầu vào hiện hành](../sp-046-completion-inputs-2026-12-11.md) · [manifest](../sp-046-current-verification.json).
+>
+> Live clonev7 đã dùng7/21GET: budget9GET mới đã duyệt, NEW_VS dùng1GET HTTP200 exact ID/shares ABSENT→PARTIAL/PROVIDER_OMITTED, dừng. Target1427548503779474_122117042619532657 user đã xác nhận, rootabbd6400 giữ nguyên. Chưa provider pfbid proof/count, không import/grant/sample/attempt/T1 mới;8phase mới và6slots cũ frozen. Consumer không lấy journal/verify làm measurement; missing raw vẫn NOT_SYNCED, receipt verify giữ PROVIDER_OMITTED riêng. Numeric E/ER chưa đạt: cần raw inputs, independent alignment có observedAt/bounds tương thích và supported denominator. Thiện cần ACK binding production458ac44, không tự tính lại trong UI. Lượt mới source33beea6: JVM828/61, harnessv7 806/59, Node26/26, lint0/74, fixture75 và follower replay2account PASS; source mới thực chạy preflight/probes/NEW_VS/offline readback, baseline test restore và clone/gate tắt. API23/36 88+6/API giữ lịch sử production458ac44. [Kết quả và đầu vào hiện hành](../sp-046-confirmed-target-2026-12-11.md).
+>
+> **Toàn bộ các mốc “hiện hành” theo ngày/SHA cũ bên dưới là lịch sử, không phải blocker main-v7 hiện tại.** Bản này chưa được gửi thành comment/request review.
+
+**Publication update:** source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e** now pins the tested Android tree. User authorized push and short review comments; CI for the new PR head must be read separately. Capture-time manifests/results remain historical evidence.
+
+## Hiện hành · 08/12/2026 · candidate trước gate main v7
+
+SP-046/#127 nhận7→8 sau main có production v7 của#119; ACK đã có, không xin lại slot. Main remoteb5dc95fee71c52e07222c64a8a8c05cc401e19b1
+vẫnv6; checkout#127 giữ production v5/exports, chưa8.json, factory DEPENDENCIES_UNAVAILABLE.
+Source commit **37055c1b5929a308a26fbd235b471f2a0b4f138e**, capture-time overlay **943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e**.
+[Evidence mới](../sp-046-preparation-2026-12-08.md), [manifest](../sp-046-current-verification.json).
+
+Candidate đã có durable frozen request/UUID, bridge coordinator/store chung, exact refs đọc trong transaction,
+fresh subject attempts sau requestedEnd, callable hooks collection/metadata và atomic cleanup/retention;
+API23/API36 mỗi API27+6 PASS FAKE. Production adapters/builder7→8 và mọi 1–7→8 **NOT_RUN_GATE_CLOSED**.
+DTO/query 0.1.0 và fix repository/identity#89 giữ nguyên; không thêm SP-048 goal-write, SP-047 UI hoặc báo cáo AI.
+Thiện cần ACK source/binding production mới sau v8 và đối soát T1/T2 thật; ACK cũ không thay nghiệm thu mới.
+Các mục dưới đây là lịch sử theo ngày/SHA.
+
+---
+
 # SP-046 · Query và DTO dashboard cho Thiện/SP-047
+
+## Hiện hành · 01/12/2026
+
+Main **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, production **v5**; #89 đã merge
+`8ca0a07`, #87 đã merge `8af857a`. Channel/PublishedPost production được dùng trực tiếp,
+không giữ blocker chờ SP-041. Continuation thêm Room projection commit/mapper và
+`AppContainer.analytics` có gate; trên main hiện tại status vẫn **DEPENDENCIES_UNAVAILABLE**
+vì Snapshot/projection chưa đăng ký và SP-045 bridge chưa bàn giao. Không giao repository RAM
+cho consumer production. [Evidence và các gate hiện hành](../sp-046-production-integration-2026-12-01.md)
+· [Manifest live NOT_RUN](../sp-046-reconciliation-manifest.json).
+
+DTO/query **0.1.0** giữ nguyên. `prepareCached` là source IO registration, không
+đổi API consumer hoặc gọi collector khi observe. UUID thuộc toàn frozen query, không là
+ID execution subject. Test projection trên Room candidate và mapper SnapshotDao mô phỏng
+không phải nghiệm thu snapshot production/T1/T2. Thiện/SP-047 nhận binding READY sau slot,
+DAO/collector/lifecycle thật và kiểm chứng chung; không suy ACK cũ thành ACK bản mới.
+Các trạng thái PR/test/version bên dưới là **lịch sử theo ngày/SHA**, không trạng thái hiện tại.
+
+## Lịch sử handoff · 30/11/2026 và trước đó
 
 **Cập nhật source 30/11/2026:** repository xác nhận readback bằng `attemptId` của commit
 source cùng metadata và multiset lỗi chuẩn hóa. Hai attempt trùng clock/state/errors

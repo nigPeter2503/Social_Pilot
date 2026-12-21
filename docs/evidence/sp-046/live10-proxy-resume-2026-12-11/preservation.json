@@ -1,0 +1,150 @@
+{
+  "status": "PASS_WITH_AUTHORIZED_OWNER_AND_QUERY_JOURNAL_DELTAS",
+  "rootTables": 14,
+  "roots": [
+    {
+      "table": "drafts",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterNormalizedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "channels",
+      "beforeRows": 2,
+      "afterRows": 2,
+      "baselineSha256": "0a7f7cc688905b41f0f2f6a9bbfe5867c84e50288811cb607bbd5ea1280c914a",
+      "afterNormalizedSha256": "0a7f7cc688905b41f0f2f6a9bbfe5867c84e50288811cb607bbd5ea1280c914a",
+      "existingDataExact": true,
+      "allowedDelta": "FACEBOOK_CAPABILITIES_JSON_TWO_TARGET_SPECIFIC_VERIFY_RECORDS"
+    },
+    {
+      "table": "channel_secret_cleanup",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterNormalizedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "briefs",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "baselineSha256": "4ff525a932f9d5e9b3ec5c1e181878ada04ea36086e5ab5d25e98c7c101c06c5",
+      "afterNormalizedSha256": "4ff525a932f9d5e9b3ec5c1e181878ada04ea36086e5ab5d25e98c7c101c06c5",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "brief_sources",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterNormalizedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "brief_targets",
+      "beforeRows": 2,
+      "afterRows": 2,
+      "baselineSha256": "12c909bb4f40e2cdc64558a1b094bf5ff33ed77e61d07950b5c4991b4fa34385",
+      "afterNormalizedSha256": "12c909bb4f40e2cdc64558a1b094bf5ff33ed77e61d07950b5c4991b4fa34385",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "content_versions",
+      "beforeRows": 4,
+      "afterRows": 4,
+      "baselineSha256": "1a444f9d1c0ac079ae46715187f79cbcaf120ddab526c1d6a785819ca0b56726",
+      "afterNormalizedSha256": "1a444f9d1c0ac079ae46715187f79cbcaf120ddab526c1d6a785819ca0b56726",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "version_approvals",
+      "beforeRows": 2,
+      "afterRows": 2,
+      "baselineSha256": "fb88aef4716c8fe6945571538461fb4d6497e40d8b9b1516fad70d435bcba884",
+      "afterNormalizedSha256": "fb88aef4716c8fe6945571538461fb4d6497e40d8b9b1516fad70d435bcba884",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "published_posts",
+      "beforeRows": 2,
+      "afterRows": 3,
+      "baselineSha256": "0e0c8015c1f1b3547a62795493a9af316bf7ef6d4519b027bdaba88068bb3465",
+      "afterNormalizedSha256": "0e0c8015c1f1b3547a62795493a9af316bf7ef6d4519b027bdaba88068bb3465",
+      "existingDataExact": true,
+      "allowedDelta": "ONE_AUTHORIZED_OWNER_ROOT"
+    },
+    {
+      "table": "comments",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterNormalizedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "comment_queries",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterNormalizedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "comment_membership",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "baselineSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "afterNormalizedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "publish_jobs",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "baselineSha256": "0c94ab72634998c4363c5b1db4ed18e9eabba162ea2ad640b7848893c2859928",
+      "afterNormalizedSha256": "0c94ab72634998c4363c5b1db4ed18e9eabba162ea2ad640b7848893c2859928",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    },
+    {
+      "table": "publish_request_keys",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "baselineSha256": "301d03e8bf68154aaba37ae83a29f959a8ed03e2bc0d04e7bd6635e3e8ce7ba4",
+      "afterNormalizedSha256": "301d03e8bf68154aaba37ae83a29f959a8ed03e2bc0d04e7bd6635e3e8ce7ba4",
+      "existingDataExact": true,
+      "allowedDelta": "NONE"
+    }
+  ],
+  "oldSnapshots": 6,
+  "oldAttempts": 6,
+  "existingMetricHistorySha256": "748d9257a7bdefd31263c1f182e008780bd54559c42e5f07af379c3ee843a556",
+  "existingMetricHistoryExact": true,
+  "newSnapshots": 0,
+  "newAttempts": 0,
+  "currentGrantsExact": true,
+  "restart": {
+    "offline": true,
+    "scope": "APP_FORCE_STOP_AND_NEW_INSTRUMENTATION_PROCESS_NOT_EMULATOR_REBOOT",
+    "firstPid": 9176,
+    "secondPid": 9265,
+    "rootLocalId": "60566544-6472-4283-a303-1b5b13f885fa",
+    "rootFound": true,
+    "roomHistoryExact": true,
+    "zeroWire": true
+  },
+  "rawDatabaseCommitted": false
+}
