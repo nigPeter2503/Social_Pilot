@@ -1,0 +1,8 @@
+allprojects {
+    plugins.withId('com.android.application') {
+        androidComponents.finalizeDsl { dsl ->
+            dsl.defaultConfig.applicationId = 'com.socialpilot.app.sp046qa'
+            dsl.defaultConfig.testApplicationId = 'com.socialpilot.app.sp046qa.test'
+        }
+    }
+}

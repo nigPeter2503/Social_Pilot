@@ -1,0 +1,49 @@
+{
+  "source": "current-main",
+  "artifacts": [
+    {
+      "file": "app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "6aedcfcfb54c0f3553661fc97602c6462f35af1959fd5bf3bd293d51a6874ac7"
+    },
+    {
+      "file": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "61bdc5cd41aae2f6403518b97f94906c310a3456c477f05b56dcd78040af432c"
+    }
+  ],
+  "devices": [
+    {
+      "api": 23,
+      "avd": "SPReadiness23",
+      "noRoutes": true,
+      "installed": [
+        {
+          "package": "com.socialpilot.app.sp042qa",
+          "sha256": "6aedcfcfb54c0f3553661fc97602c6462f35af1959fd5bf3bd293d51a6874ac7",
+          "match": true
+        },
+        {
+          "package": "com.socialpilot.app.sp042qa.test",
+          "sha256": "61bdc5cd41aae2f6403518b97f94906c310a3456c477f05b56dcd78040af432c",
+          "match": true
+        }
+      ]
+    },
+    {
+      "api": 36,
+      "avd": "SPReadiness36",
+      "noRoutes": true,
+      "installed": [
+        {
+          "package": "com.socialpilot.app.sp042qa",
+          "sha256": "6aedcfcfb54c0f3553661fc97602c6462f35af1959fd5bf3bd293d51a6874ac7",
+          "match": true
+        },
+        {
+          "package": "com.socialpilot.app.sp042qa.test",
+          "sha256": "61bdc5cd41aae2f6403518b97f94906c310a3456c477f05b56dcd78040af432c",
+          "match": true
+        }
+      ]
+    }
+  ]
+}

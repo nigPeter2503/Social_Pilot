@@ -1,0 +1,8 @@
+
+com.socialpilot.app.ui.AnalyticsDashboardDeviceTest:.
+
+Time: 2.655
+
+OK (1 test)
+
+

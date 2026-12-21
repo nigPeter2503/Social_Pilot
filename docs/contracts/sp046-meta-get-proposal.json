@@ -1,0 +1,75 @@
+{
+  "ticket": "SP-046",
+  "revision": "facebook-components-v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "approvedMaxGet": 0,
+  "requestedMaxGet": 10,
+  "usedGet": 0,
+  "scope": "FACEBOOK_RAW_COMPONENT_VERIFICATION_AND_TWO_OBSERVATIONS_ONLY",
+  "target": {
+    "platform": "FACEBOOK",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "postId": "1427548503779474_122109617565532657",
+    "connectionRevision": 1,
+    "apiVersion": "v27.0",
+    "postProvenance": "docs/handoffs/sp-041-production-posts-2026-12-01.json",
+    "historicalLocalIdMustNotBeReusedAcrossChannels": true,
+    "currentCloneLocalPostId": null,
+    "currentCloneInventory": "NOT_RUN_THIS_SESSION"
+  },
+  "urls": {
+    "owner": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cfrom%7Bid%7D",
+    "reaction": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1",
+    "comment": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1",
+    "share": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares"
+  },
+  "phases": [
+    {"id":"O1","kind":"OWNER","urlKey":"owner","maxGet":1,"requires":[],"createsMeasurement":false},
+    {"id":"VR","kind":"VERIFY","urlKey":"reaction","maxGet":1,"requires":["O1"],"createsMeasurement":false},
+    {"id":"VC","kind":"VERIFY","urlKey":"comment","maxGet":1,"requires":["O1","VR"],"createsMeasurement":false},
+    {"id":"VS","kind":"VERIFY","urlKey":"share","maxGet":1,"requires":["O1","VR","VC"],"createsMeasurement":false},
+    {"id":"T1R","kind":"COLLECT_T1","urlKey":"reaction","maxGet":1,"requires":["O1","VR","VC","VS"],"createsMeasurement":true},
+    {"id":"T1C","kind":"COLLECT_T1","urlKey":"comment","maxGet":1,"requires":["T1R"],"createsMeasurement":true},
+    {"id":"T1S","kind":"COLLECT_T1","urlKey":"share","maxGet":1,"requires":["T1C"],"createsMeasurement":true},
+    {"id":"T2R","kind":"COLLECT_T2","urlKey":"reaction","maxGet":1,"requires":["T1S"],"baselinePhase":"T1R","minElapsedMillis":60000,"createsMeasurement":true},
+    {"id":"T2C","kind":"COLLECT_T2","urlKey":"comment","maxGet":1,"requires":["T2R"],"baselinePhase":"T1C","minElapsedMillis":60000,"createsMeasurement":true},
+    {"id":"T2S","kind":"COLLECT_T2","urlKey":"share","maxGet":1,"requires":["T2C"],"baselinePhase":"T1S","minElapsedMillis":60000,"createsMeasurement":true}
+  ],
+  "wirePolicy": {
+    "method": "GET",
+    "redirects": 0,
+    "retries": 0,
+    "pagination": 0,
+    "automaticFollowerGet": 0,
+    "automaticDashboardRefresh": false,
+    "onePhaseOneExactUrl": true,
+    "armOnlyAfterUserApprovalAndMatchingPreflight": true,
+    "proxy": "10.0.2.2:18888",
+    "probe": "https://sp045-probe.invalid/",
+    "package": "com.socialpilot.app.manualqa",
+    "avd": "SP045_Live",
+    "preserveData": true
+  },
+  "preflight": {
+    "required": ["source_commit_and_app_test_apk_sha256_and_signer", "same_continuous_clone_on_D", "database_version_and_all_14_root_counts", "channel_account_revision_api_version", "credential_effective_expiry_and_scopes", "current_grant_digest", "exact_current_owned_local_post_id", "pending_publish_jobs_zero", "Room_exact_readback", "closed_probe_fails_closed", "open_probe_host_CONNECT_and_403_then_closed", "exact_url_gate_and_admitted_network_sent_counters"],
+    "historicalBaselineOnly": "docs/evidence/sp-045/seven-get-resume-2026-12-11/preflight-grants.json",
+    "historicalDatabaseVersion": 7,
+    "projectionVersion": 8,
+    "projectionUpgrade": "SEPARATE_SOURCE_APK_AND_BACKUP_RECEIPT_REQUIRED_BEFORE_RUN_DO_NOT_SILENTLY_UPGRADE_OR_REPLACE",
+    "mismatchAction": "STOP_BEFORE_ANY_GET"
+  },
+  "stopOn": ["owner_mismatch", "scope_account_revision_version_source_url_mismatch", "credential_or_grant_mismatch", "provider_permission_or_auth_denial", "rate_limit_or_transport_failure", "missing_or_invalid_verify_metric_no_AVAILABLE", "proxy_gate_or_counter_anomaly"],
+  "acceptance": {
+    "owner": "EXACT_POST_ID_AND_FROM_ID_MATCH_CURRENT_ACCOUNT_NO_METRIC_GRANT",
+    "verify": "CURRENT_TARGET_JOURNAL_ONLY_NO_SAMPLE_ATTEMPT_OR_T1",
+    "collection": "EXACT_IDS_REAL_RECEIVE_TIMESTAMPS_SOURCE_DEFINITION_STATUS_NULL_REASON",
+    "restart": "OFFLINE_FORCE_STOP_REOPEN_ROOM_READBACK_THEN_PROJECTION_REPLAY_ON_PINNED_V8_SOURCE",
+    "alignment": "NOT_PROVEN_BY_THIS_SEPARATE_ENDPOINT_BUDGET_KEEP_NULL",
+    "rate": "NOT_UNLOCKED_NO_VERIFIED_IMPRESSION_DENOMINATOR",
+    "sharesOmitted": "NULL_PROVIDER_OMITTED_NEVER_ZERO_OR_AVAILABLE_VERIFY_STOPS_REMAINING_PHASES",
+    "rawPersonalData": "FILTER_IN_MEMORY_DO_NOT_PERSIST_COMMENT_OR_REACTION_ROWS_CURSORS_OR_HEADERS"
+  },
+  "excluded": ["follower", "stream_comments", "likes", "reach", "views", "impressions", "Instagram", "LinkedIn", "discovery_list_endpoints", "debug_token", "write_operations"],
+  "note": "A request for approval only. No prior seven-GET authorization carries over. Even ten successful GETs do not establish numeric real engagement/rate acceptance."
+}
