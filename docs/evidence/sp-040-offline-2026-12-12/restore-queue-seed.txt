@@ -4,5 +4,3 @@ com.socialpilot.app.ui.RestoreQueueRestartDeviceTest:.
 Time: 5.691
 
 OK (1 test)
-
-

@@ -61,7 +61,23 @@ public final class RestoreQueueRestartDeviceTest {
                 });
                 if (restore[0] == null) Thread.sleep(20);
             }
-            assertNotNull(restore[0]); screen.onActivity(activity -> restore[0].performClick());
+            assertNotNull(restore[0]);
+            onView(androidx.test.espresso.matcher.ViewMatchers.withContentDescription(
+                    context.getString(R.string.history_view_image) + " " + first)).perform(click());
+            onView(withText(android.R.string.ok)).inRoot(isDialog()).perform(click());
+            screen.onActivity(activity -> restore[0].performClick());
+            if ("true".equals(InstrumentationRegistry.getArguments().getString("sp040Capture"))) {
+                var instrumentation = InstrumentationRegistry.getInstrumentation();
+                instrumentation.waitForIdleSync();
+                var screenshot = instrumentation.getUiAutomation().takeScreenshot();
+                assertNotNull(screenshot);
+                try (var output = new java.io.FileOutputStream(
+                        new java.io.File(context.getExternalFilesDir(null), "sp040-restore.png"))) {
+                    assertTrue(screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, output));
+                } finally {
+                    screenshot.recycle();
+                }
+            }
             onView(withText(R.string.history_restore)).inRoot(isDialog()).perform(click());
             for (int i = 0; i < 200 && app.database.editor().history(brief, channel.info.channelId).size() != 3; i++) Thread.sleep(20);
         }
