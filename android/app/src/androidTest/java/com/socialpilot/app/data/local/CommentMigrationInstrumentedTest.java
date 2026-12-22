@@ -78,12 +78,12 @@ public final class CommentMigrationInstrumentedTest {
         }
     }
 
-    @Test public void fresh7EnforcesForeignKeysUniqueIndexesAndMembershipCascade() {
+    @Test public void freshProductionEnforcesForeignKeysUniqueIndexesAndMembershipCascade() {
         String name = "sp041-fresh-" + UUID.randomUUID() + ".db";
         AppDatabase db = AppDatabase.open(context, name);
         try {
             SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
-            assertEquals(7, sql.getVersion());
+            assertEquals(9, sql.getVersion());
             seed(sql, 4);
             integrity(sql);
             assertThrows(SQLiteConstraintException.class, () -> sql.execSQL(
