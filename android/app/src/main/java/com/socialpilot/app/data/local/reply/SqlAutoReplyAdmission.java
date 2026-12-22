@@ -14,7 +14,7 @@ public final class SqlAutoReplyAdmission {
     private final SupportSQLiteDatabase db;private final SqlAutoReplyConfig configs;private final SqlQuotaStore quota;
     private final Context contexts;private final SqlReplyStore replies;private final AutoReplyPolicy policy=new AutoReplyPolicy();private final Gson gson=new Gson();
     private final Object scopeLock;
-    public SqlAutoReplyAdmission(SupportSQLiteDatabase db,SqlAutoReplyConfig configs,SqlQuotaStore quota,Context contexts,SqlReplyStore replies,Object scopeLock){this.db=Objects.requireNonNull(db);this.configs=Objects.requireNonNull(configs);this.quota=Objects.requireNonNull(quota);this.contexts=Objects.requireNonNull(contexts);this.replies=Objects.requireNonNull(replies);this.scopeLock=Objects.requireNonNull(scopeLock);if(!replies.usesDatabase(db)||!quota.usesDatabase(db))throw new IllegalArgumentException("One shared SQLite connection required");}
+    public SqlAutoReplyAdmission(SupportSQLiteDatabase db,SqlAutoReplyConfig configs,SqlQuotaStore quota,Context contexts,SqlReplyStore replies,Object scopeLock){this.db=Objects.requireNonNull(db);this.configs=Objects.requireNonNull(configs);this.quota=Objects.requireNonNull(quota);this.contexts=Objects.requireNonNull(contexts);this.replies=Objects.requireNonNull(replies);this.scopeLock=Objects.requireNonNull(scopeLock);if(!configs.usesDatabase(db)||!replies.usesDatabase(db)||!quota.usesDatabase(db))throw new IllegalArgumentException("One shared SQLite connection required");}
     public Object scopeLock(){return scopeLock;}
     public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     public static void createCandidateSchema(SupportSQLiteDatabase db){db.execSQL(SCHEMA);}

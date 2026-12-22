@@ -218,6 +218,22 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations"));
     }
 
+    @Test public void missingKeyDoesNotCreateReplacementIdentity() {
+        var f = new Fixture("key");
+        assertThrows(NullPointerException.class,() -> new ReplyStores(db,null,c -> true,b -> true));
+        assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_claims"));
+        assertEquals(f.ticket.actionKey(),text(db,"SELECT actionKey FROM reply_claims"));
+    }
+
+    @Test public void configurationCannotEscapeTheSharedConnectionTransaction() {
+        var f = new Fixture("connection");
+        var configElsewhere = new SqlAutoReplyConfig(additionalConnection(),new SqlAutoReplyConfig.Authority() {
+            public boolean current(AutoReplyPolicy.Config c) { return true; }
+            public boolean reviewed(AutoReplyPolicy.Config c) { return true; }
+        });
+        assertThrows(IllegalArgumentException.class,() -> f.stores.autoGate(configElsewhere,c -> null));
+    }
+
     @Test public void duplicateCallbackFromAnotherThreadDoesNotSettleTwice() throws Exception {
         var f = new Fixture("duplicate");
         var callbacks = new ArrayList<SqlAutoReplyExecutor.Completion>();

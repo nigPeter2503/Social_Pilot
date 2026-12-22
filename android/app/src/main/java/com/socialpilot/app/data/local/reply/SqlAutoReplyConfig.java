@@ -11,6 +11,7 @@ public final class SqlAutoReplyConfig {
     public static final String SCHEMA="CREATE TABLE auto_reply_configs(channelId TEXT NOT NULL,connectionRevision INTEGER NOT NULL,scope TEXT NOT NULL,version INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(channelId,connectionRevision))";
     private final SupportSQLiteDatabase db;private final Authority authority;private final Gson gson=new Gson();
     public SqlAutoReplyConfig(SupportSQLiteDatabase db,Authority authority){this.db=Objects.requireNonNull(db);this.authority=Objects.requireNonNull(authority);}
+    public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     public static void createCandidateSchema(SupportSQLiteDatabase db){db.execSQL(SCHEMA);}
     public AutoReplyPolicy.Config ensureDisabled(String channel,String scope,long revision){return transaction(db,()-> {
         var current=read(channel,revision);if(current!=null){if(!current.scope.equals(scope))throw new Conflict();return current;}
