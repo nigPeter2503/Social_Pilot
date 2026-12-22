@@ -53,8 +53,8 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         final SqlReplyStore.Ticket ticket;
         Fixture(String id) {
             context = context(id, 1);
-            configs = new SqlAutoReplyConfig(db, new SqlAutoReplyConfig.Authority() {
-                public boolean current(AutoReplyPolicy.Config c) { return true; }
+            configs = stores.autoConfigs(new SqlAutoReplyConfig.Authority() {
+                public boolean current(AutoReplyPolicy.Config c) { assertTrue(Thread.holdsLock(stores.binding.scopeLock)); return true; }
                 public boolean reviewed(AutoReplyPolicy.Config c) { return true; }
             });
             configs.ensureDisabled("a","scope",1);

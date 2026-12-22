@@ -25,6 +25,10 @@ public final class ReplyStores {
         quota = new SqlQuotaStore(db, quotas);
     }
 
+    public SqlAutoReplyConfig autoConfigs(SqlAutoReplyConfig.Authority authority) {
+        return new SqlAutoReplyConfig(db,authority,binding.scopeLock);
+    }
+
     public SqlAutoReplyAdmission autoGate(SqlAutoReplyConfig configs, SqlAutoReplyAdmission.Context context) {
         return new SqlAutoReplyAdmission(db, configs, quota, context, replies, binding.scopeLock);
     }
