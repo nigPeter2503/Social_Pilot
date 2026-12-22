@@ -768,7 +768,9 @@
   },
   "lint": {
     "errors": 0,
-    "warnings": 114
+    "warnings": 114,
+    "rawFile": "lint-results-debug.xml",
+    "sha256": "2ea992d1410a1ddc50b4b427128739e57049d0b880f0aa444b674754d632a937"
   },
   "build": "PASS",
   "testApkBuild": "PASS",

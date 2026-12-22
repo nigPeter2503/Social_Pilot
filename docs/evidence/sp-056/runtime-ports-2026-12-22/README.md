@@ -81,5 +81,8 @@ không dùng CI baseline thay headf8ccd529. Request reviewer đang có không g�
 Runtime/project/tier/quota/task permit/priceRevision/usage vẫn UNVERIFIED. Tài liệu công khai và budget
 SP013 không cấp quyền chạy SP044/050. Các quyết định đã nhận và SP045 Done không quay lại backlog.
 
-Capture tại các file ở thư mục gốc của supplement giữ nguyên lượt19942265 (999JVM); kết quả cuối ở
-`final-f8ccd529/` thuộc f8ccd529. Không cộng hai lượt cùng suite. APK199 và APKf8 có hash riêng.
+Raw JUnit và lint chỉ lưu một bộ trong `final-f8ccd529/`: 92 XML JUnit và 1 XML lint.
+[Receipt199](execution.json) tham chiếu cùng bytes với [receiptf8](final-f8ccd529/execution.json),
+nhưng giữ nguyên source và kết quả của từng lượt; không cộng các suite chồng lấp. Đã xóa đúng
+93 bản trùng ở thư mục gốc sau đối chiếu SHA256. APK199 và APKf8 vẫn có hash/receipt riêng.
+Các thư mục evidence lịch sử khác không thay đổi.
