@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-22",
+  "lastApiObservation": "2026-12-21T12:05:39.7250288+07:00",
+  "evidenceClass": "owner-reported Graph observations, read from GitHub; no new provider calls",
+  "runtimeAuthority": "BLOCKED",
+  "scopePolicy": "Do not join historical samples to these channels without an explicit scope linkage receipt.",
+  "channels": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "fadff296-a0d7-456c-b67f-4e37fa6347c1",
+      "accountId": "1427548503779474",
+      "revision": 2,
+      "ownership": "PROVIDED",
+      "readEvidence": "PROVIDED",
+      "followerCount": 1,
+      "followerObservedOn": "2026-12-21",
+      "replyCapabilityInApp": "UNVERIFIED",
+      "qaRootOnIntegratedApk": "NOT_CHECKED"
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "998a2ea0-b264-42af-a59d-bbaabcf077c6",
+      "accountId": "17841459976957663",
+      "revision": 1,
+      "ownership": "PROVIDED",
+      "readEvidence": "PROVIDED",
+      "followerCount": 1,
+      "followerObservedOn": "2026-12-21",
+      "replyCapabilityInApp": "UNVERIFIED",
+      "qaRootOnIntegratedApk": "NOT_CHECKED"
+    }
+  ],
+  "collector": {
+    "pr": 127,
+    "sourceReceipt": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7900083858",
+    "providerApi": "Graph v27",
+    "successfulGetsReported": 6,
+    "observations": [
+      {"platform": "FACEBOOK", "metric": "post_media_view", "value": 30, "window": "LIFETIME"},
+      {"platform": "INSTAGRAM", "metric": "reach", "value": 0, "window": "LIFETIME"}
+    ],
+    "runtimeReady": false,
+    "missing": ["Meta reuse basis", "current scope linkage", "lifecycle deletion receipt", "release storage and producer contracts"]
+  },
+  "goal": {
+    "pr": 150,
+    "sourceReceipt": "https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7900126903",
+    "proposalStatus": "PROPOSED_BY_MINH",
+    "definition": "FOLLOWER_LEVEL",
+    "sourceMetric": "FOLLOWER_COUNT",
+    "measure": "GAUGE",
+    "aggregation": "LATEST",
+    "unit": "COUNT",
+    "selectedChannelId": null,
+    "period": null,
+    "followerEvidence": "PROVIDED",
+    "baseline": "MISSING",
+    "current": "BLOCKED",
+    "delta": "MISSING",
+    "producerFieldsRequired": ["observedAt", "leafId", "snapshotId", "collectionId", "attemptId", "quality", "freshness", "provenance"],
+    "runtimeReady": false
+  },
+  "reports": {
+    "pr": 152,
+    "sourceReceipt": "https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7900185273",
+    "zoneId": "Asia/Ho_Chi_Minh",
+    "bounds": "START_INCLUSIVE_END_EXCLUSIVE",
+    "periods": [
+      {"id": "P1", "start": "2026-11-30T00:00:00+07:00", "end": "2026-12-07T00:00:00+07:00", "dataset": "MISSING", "status": "BLOCKED"},
+      {"id": "P2", "start": "2026-12-07T00:00:00+07:00", "end": "2026-12-14T00:00:00+07:00", "weeklyCoverage": "MISSING", "status": "BLOCKED"}
+    ],
+    "observationsOn20261221WithinPeriods": false,
+    "ownerConsent": "PROVIDED_FOR_DEMO_REPORT_AI_AND_DELETE_ON_DISCONNECT",
+    "runtimeReady": false
+  },
+  "reply": {
+    "pr": 149,
+    "sourceReceipts": [
+      "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900578437",
+      "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900681255"
+    ],
+    "integratedApk": "MISSING",
+    "nextSamsungStep": "PREFLIGHT_ONLY",
+    "metaSendReady": false,
+    "artifactFieldsRequired": ["artifactUrl", "androidSourceSha", "applicationId", "versionName", "versionCode", "buildVariant", "apkSha256", "signerSha256", "sourceBuildReceipt"],
+    "productionBindings": "BLOCKED_PENDING_RELEASE_CONTRACTS"
+  },
+  "oauthApkReference": {
+    "artifactKind": "oauth-qa",
+    "sourceRevisionReported": "72c31abe",
+    "applicationId": "com.socialpilot.app",
+    "versionName": "0.1.0",
+    "versionCode": 1,
+    "buildVariant": "debug",
+    "apkSha256": "cd30c88a890d45a8f0ed28cf42036216c2b3d569915ca350fa33d0f37a2cc21d",
+    "signerSha256": "8b7c167fd4bc1dc8e62402f86dad03e0308d6c8840a5dda681d9ac6c4b1a17cc",
+    "replyIntegratedReady": false
+  }
+}
