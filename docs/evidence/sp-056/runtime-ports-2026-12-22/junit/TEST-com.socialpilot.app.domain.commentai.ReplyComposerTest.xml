@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.commentai.ReplyComposerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:38.027Z" hostname="BOB35306" time="0.005">
+  <properties/>
+  <testcase name="editAndCancelSuppressOldSuggestionAndPreserveText" classname="com.socialpilot.app.domain.commentai.ReplyComposerTest" time="0.002"/>
+  <testcase name="missingAuthorityStillAllowsEditingButNeverApproval" classname="com.socialpilot.app.domain.commentai.ReplyComposerTest" time="0.001"/>
+  <testcase name="approvalPinsExactTextAndInvalidationBlocksIt" classname="com.socialpilot.app.domain.commentai.ReplyComposerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

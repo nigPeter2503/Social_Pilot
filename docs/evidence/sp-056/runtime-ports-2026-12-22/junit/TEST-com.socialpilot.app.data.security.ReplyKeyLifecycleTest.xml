@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:37.592Z" hostname="BOB35306" time="0.014">
+  <properties/>
+  <testcase name="interruptedProvisionBeforeCreationDoesNotRetryGeneration" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.013"/>
+  <testcase name="unjournaledExistingAliasIsNotAdopted" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.0"/>
+  <testcase name="explicitProvisionSurvivesRestartWithoutRotation" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.0"/>
+  <testcase name="deletedKeyIsContinuityLostAndNeverRecreated" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.001"/>
+  <testcase name="unavailableKeyDoesNotCreateOrExposeKey" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.0"/>
+  <testcase name="restoredDatabaseWithNoJournalStillRequiresContinuity" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.0"/>
+  <testcase name="lookupOnFirstInstallNeverCreates" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.0"/>
+  <testcase name="interruptedJournalAfterCreationCanExplicitlyFinishSameKey" classname="com.socialpilot.app.data.security.ReplyKeyLifecycleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

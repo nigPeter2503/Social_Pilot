@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.CommentPageWriterTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:25.114Z" hostname="BOB35306" time="0.192">
+  <properties/>
+  <testcase name="facebookFixtureRestartsDedupsAndCompletes" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.048"/>
+  <testcase name="conflictingUndatedViewsCannotUseReceiptOrderAcrossQueries" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.001"/>
+  <testcase name="crossChannelKeysAndQueriesAreIndependent" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.002"/>
+  <testcase name="providerOrderThenReceiptOrderKeepsSelectedTimestamp" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.001"/>
+  <testcase name="finalGuardRollsBackEvenAfterCheckpointWrite" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.004"/>
+  <testcase name="invalidationBeforeCommitAndReconnectRejectOldCallback" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.004"/>
+  <testcase name="replayAndConcurrentSiblingCannotRewindCheckpoint" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.008"/>
+  <testcase name="observedHistoryBoundsSurviveUnknownPageAndAreScopedByHistoryPolicy" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.002"/>
+  <testcase name="linkedInOrgFixtureRestartsDedupsAndCompletes" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.04"/>
+  <testcase name="receiptMustBelongToThisExactAttemptEvenForSameQuery" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.002"/>
+  <testcase name="checkpointAndCommitFaultRestoreRowsCursorRangeAndCompletion" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.002"/>
+  <testcase name="olderResponseCanFillMissingMetadataWithoutRetimestampingContent" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.001"/>
+  <testcase name="equalTimestampConflictSurvivesReplayAndSignalsRefresh" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.001"/>
+  <testcase name="cursorBoundaryRejectsRawForeignAndTamperedEnvelopes" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.003"/>
+  <testcase name="unknownPageDoesNotCompleteOrErasePreviousCompletion" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.002"/>
+  <testcase name="linkedInMemberFixtureRestartsDedupsAndCompletes" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.038"/>
+  <testcase name="guardedLookupChecksIdentityConnectionRevisionPostAndSource" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.008"/>
+  <testcase name="commitBeforeInvalidationRemovesOnlyAffectedScope" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.01"/>
+  <testcase name="missingTimeEmptyOmissionDeletionAndUnresolvedParent" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.008"/>
+  <testcase name="sameKeyDifferentPostRollsBackWholePage" classname="com.socialpilot.app.data.remote.social.CommentPageWriterTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,3 +1,7 @@
+## Bổ sung hiện hành 22/12/2026
+
+Đã đọc live GitHub và bổ sung mapping producer/consumer, Goal proposal target10/kênh/kỳ/zone và missing P1/P2 vào [manifest đang dùng](tv4-source-inputs-2026-12-22.json). [Inventory/receipt/owner table](../evidence/sp-056/runtime-ports-2026-12-22/README.md). Current authority/baseline/dataset vẫn thiếu; owner consent/read/follower đã nhận, không yêu cầu lại. Phần dưới giữ lịch sử lần chuẩn hóa trước; không dùng snapshot cũ làm nguồn trạng thái hiện hành.
+
 # W4–5: chuẩn hóa đầu vào và việc tiếp của Nghị · 22/12/2026
 
 Đã chuẩn hóa các biên nhận Minh giao vào [gói JSON](tv4-source-inputs-2026-12-22.json) để collector, Goal, report và reply dùng cùng phạm vi. Nguồn nội dung là lần đọc API ngày 21/12 lúc 12:05 GMT+7; đây không phải lần kiểm API mới ngày 22/12. Git transport ngày 22/12 đọc được #149 `890f8cc9` và #153 `17a349ea`. Chưa xác minh review/comment/CI mới vì credential API không khả dụng khi đăng nhập không tương tác.

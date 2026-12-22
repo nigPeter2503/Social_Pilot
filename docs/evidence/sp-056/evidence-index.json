@@ -1253,6 +1253,13 @@
       "readme": "docs/evidence/sp-056/qa-reconciliation-2026-12-22/README.md",
       "acceptance": false,
       "rc": null
+    },
+    "runtimePorts20261222": {
+      "file": "docs/evidence/sp-056/runtime-ports-2026-12-22/final-f8ccd529/execution.json",
+      "sha256": "985dd04c2d95e1ebe3871345652ca07e88d7dca125f4bef53b40bb54b477eeaf",
+      "readme": "docs/evidence/sp-056/runtime-ports-2026-12-22/README.md",
+      "acceptance": false,
+      "rc": null
     }
   }
 }

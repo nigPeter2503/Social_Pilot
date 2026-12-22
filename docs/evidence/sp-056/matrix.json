@@ -1454,6 +1454,17 @@
       "associationOnly": true,
       "acceptance": false,
       "statusPromotion": false
+    },
+    "runtimePorts20261222": {
+      "file": "docs/evidence/sp-056/runtime-ports-2026-12-22/final-f8ccd529/execution.json",
+      "requirements": [
+        "F6.B3",
+        "F6.B4",
+        "F6.B5"
+      ],
+      "associationOnly": true,
+      "acceptance": false,
+      "statusPromotion": false
     }
   }
 }
