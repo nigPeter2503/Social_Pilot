@@ -1,0 +1,7 @@
+### Công bố M2 / review / delta ·22/12/2026 ·phiên sau16:45
+
+Đã mở [M2 #167 Ready](https://github.com/nigPeter2503/Social_Pilot/pull/167) tại cbf4ae503632e537eed3db5efd5bfc575bff2d5a, stacked #149890f8cc9 (5commit delta;không kéo35commit từmain). Đã cập nhật6body127/149/150/151/152/153, đọc lại; chỉ thêmreviewer thiếu theo plan. Đã gửi/readback4review đúnghead:163COMMENT,164APPROVEoffline,165APPROVEoffline,158COMMENT/giữproductionhold. Đã bàn giao delta tại45/46/59/156/60;TV4cũ vàQA lượt1đãnhận,khôngxinlại. [Receipt tổng hợp](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810).
+
+Tái sử dụng985JVM/90suite/0fail-error-skip,lint0/114,39API37 thuộcM2cbf4ae50;không gáncho149/151.199hashentries khớp;validator evidence/corpusPASS. PushCI50999514876(M2) và50999541650(evidence5d831c66)SUCCESS;commit tài liệu tiếp theo kiểmCIriêng. Raw evidence không đổi. Source/config không đổi nên không rerunfulltest;0Meta/AI/spend mới. Seed hoàn tất không chứng minhkillgiữaHTTP.
+
+Còn chờĐạt/Minhrelease-runtime/key/UTC/authority/grants/lifecycle/fullTTLpurge-reconcile;Goalbaseline/current/P1dataset/P2coverage;verifiedAIruntime;commonRC/SP052/APK/signer/máythứhai/signoff/video.Đãnhờreleaseownerxácnhậnqueuev9→Agent→alttext→reply→Goal→Weekly,chưachiếmslot.AutoOFF;44required(33B+11N)+2optionalriêng,accepted0,RCchưakhóa.SP045Done;SP042chỉcòncaappđích. [Bảng đầu vào/URL/SHA/test đầy đủ](REPORT.md). Các snapshot dưới giữ làm lịch sử.
