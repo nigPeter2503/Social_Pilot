@@ -1245,5 +1245,14 @@
       "E065"
     ],
     "acceptance": false
+  },
+  "supplementaryCaptures": {
+    "qaReconciliation20261222": {
+      "file": "docs/evidence/sp-056/qa-reconciliation-2026-12-22/capture.json",
+      "sha256": "d00fe66397f93803fe7eed269c112c3e32f3ee2e23a0cfa938f2e6086983f2e9",
+      "readme": "docs/evidence/sp-056/qa-reconciliation-2026-12-22/README.md",
+      "acceptance": false,
+      "rc": null
+    }
   }
 }

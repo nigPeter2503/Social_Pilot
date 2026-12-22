@@ -1,3 +1,5 @@
+> [Đối soát QA72c31abe / review / UI 22-12](evidence/sp-056/qa-reconciliation-2026-12-22/README.md): APK/hash/signer đã kiểm độc lập; cài/nâng cấp API23 vẫn là kết quả owner. Không đổi acceptance/RC.
+
 E104 bổ sung [HTTPS integration/crash UNKNOWN QA](evidence/sp-056/http-crash-2026-12-20/README.md), nguồn 7beeb6de: 23 instrumentation PASS + 1 seed bị dừng có chủ đích; production unchanged, live còn chờ.
 
 E103 bổ sung [Reader/touch/process/review #162](evidence/sp-056/reader-touch-2026-12-20/README.md), nguồn b09e8621: 967 JVM + 16 device PASS, backend review 54 PASS; production binding/live còn chờ.

@@ -1443,5 +1443,17 @@
       "associationOnly": true,
       "acceptance": false
     }
-  ]
+  ],
+  "supplementaryMappings": {
+    "qaReconciliation20261222": {
+      "file": "docs/evidence/sp-056/qa-reconciliation-2026-12-22/capture.json",
+      "requirements": [
+        "F1.B1",
+        "F1.B3"
+      ],
+      "associationOnly": true,
+      "acceptance": false,
+      "statusPromotion": false
+    }
+  }
 }
