@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.commentai.ContextTraceFixtureTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:23.445Z" hostname="BOB35306" time="0.008">
+  <properties/>
+  <testcase name="sparseAndRetainedSourcesNeedStampsAndUnknownParentCannotSend" classname="com.socialpilot.app.domain.commentai.ContextTraceFixtureTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

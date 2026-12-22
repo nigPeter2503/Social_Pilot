@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.image.ImageTokenUsageTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:00:13.964Z" hostname="BOB35306" time="0.025">
+  <properties/>
+  <testcase name="rejectAmbiguousUsageWithoutLosingImage" classname="com.socialpilot.app.data.ai.image.ImageTokenUsageTest" time="0.016"/>
+  <testcase name="imageOnlyAndExplicitOutputReconcile" classname="com.socialpilot.app.data.ai.image.ImageTokenUsageTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

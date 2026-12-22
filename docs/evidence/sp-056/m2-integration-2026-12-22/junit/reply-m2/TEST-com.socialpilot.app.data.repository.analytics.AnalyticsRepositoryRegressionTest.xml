@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:21.571Z" hostname="BOB35306" time="0.101">
+  <properties/>
+  <testcase name="readRegistersObserverEvenWhenPoolStartsItBeforeConstructorTask" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="cancelDuringIoSuppressesUncooperativeCompletion" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="deserializedCommittedAttemptPublishesFullPartialProjectionBeforeCallback" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="unavailableRefreshIsFailureAndKeepsLastGoodContent" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.008"/>
+  <testcase name="reentrantCloseSuppressesRemainingObserversAndTerminalAndRemovesWatch" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="successfulPostReadRetainsBaselineWhenFollowerReadFails" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="identicalMetadataWithCurrentReadbackPublishesNewFollowerBeforeSuccess" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="completionQueuedThenCloseCannotEmitOrReRegisterWatch" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.002"/>
+  <testcase name="cancelBeforeIoNeverCallsSourceOrTerminal" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.001"/>
+  <testcase name="storageRefreshFailurePreservesValueTimestampsAndProvenance" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="reentrantNewAttemptSuppressesOldDataForRemainingObservers" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="sourceCommitIdsSurviveReadsAndAreFreshAcrossExecutionsAndSourceRecreation" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.001"/>
+  <testcase name="unavailableReadbackKeepsGoodProjectionAndFailsRefresh" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.012"/>
+  <testcase name="revisionChangedByLoadingObserverPreventsQueuedCompletion" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="supersededTerminalAttemptsReleaseTheirHandles" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="throwingTerminalConsumerStillReleasesHandleAndAllowsNextAttempt" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="subsequentSuccessfulRefreshUpdatesMetricAndRevisionChangeDiscardsOld" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.006"/>
+  <testcase name="reattachCacheAndSubsequentFailedRefreshPreservesGoodMetrics" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.004"/>
+  <testcase name="closeReleasesObserverRegisteredOnIo" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.001"/>
+  <testcase name="oldIoCompletionCannotReplaceNewAttemptEvenIfRunLast" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.002"/>
+  <testcase name="rejectedRevisionTerminalAttemptsReleaseTheirHandles" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.001"/>
+  <testcase name="changedReadbackErrorCodeCannotPublishAttempt" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="cancelOneObserverPreservesOtherAndReattachDoesNotRefresh" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="failedPostDoesNotDiscardAnotherPostsSuccessfulSamples" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="partialRefreshPreservesPriorGoodPostMetricsValueTimestampAndProvenance" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="staleReadbackCannotPublishAnAttemptBatchAsComplete" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="identicalMetadataFromDifferentAttemptCannotConfirmStaleReadback" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.003"/>
+  <testcase name="observerRegistrationUsesIoAndCloseBeforeRegistrationDoesNotLeak" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.0"/>
+  <testcase name="firstRefreshAfterRepositoryCreationReadsPersistedGoodHistory" classname="com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

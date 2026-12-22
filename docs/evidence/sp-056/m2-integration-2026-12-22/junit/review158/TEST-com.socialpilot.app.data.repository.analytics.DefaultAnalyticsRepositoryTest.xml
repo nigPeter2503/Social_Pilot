@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:42.111Z" hostname="BOB35306" time="0.125">
+  <properties/>
+  <testcase name="revisionChangeDropsQueuedCacheAndRefreshCallbacks" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.011"/>
+  <testcase name="reattachDoesNotEraseNewerRefreshFailureState" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.009"/>
+  <testcase name="productionNamespaceRejectsSimulatedHistory" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.015"/>
+  <testcase name="observerFailureCannotBlockOthersOrTerminalRefresh" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.009"/>
+  <testcase name="newestAttemptWinsEvenWhenOlderCompletionIsAlreadyQueued" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.007"/>
+  <testcase name="callbacksAndIoActuallyRunOffCallerThread" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.005"/>
+  <testcase name="closeCancelsWatchAndAllPendingCallbacks" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.003"/>
+  <testcase name="canceledRefreshSuppressesAlreadyQueuedResult" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.003"/>
+  <testcase name="canceledObserveSuppressesQueuedCallbacksAndUnregistersIdempotently" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.002"/>
+  <testcase name="invalidationReloadsAndReattachmentNeverRefreshes" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.006"/>
+  <testcase name="revisionInvalidatedDuringCachePublicationSuppressesTerminalAndOtherObservers" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.009"/>
+  <testcase name="storageExceptionIsSanitizedAndNotAnEmptySuccess" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.002"/>
+  <testcase name="queryChangeWithCanceledOldHandlesDropsOldResults" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.009"/>
+  <testcase name="refreshPublishesLoadingAndDataBeforeSingleTerminalCallback" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.007"/>
+  <testcase name="partialRefreshPreservesDataAndNormalizedErrors" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.005"/>
+  <testcase name="errorWithoutHistoryIsUnavailableRatherThanEmptySuccess" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.003"/>
+  <testcase name="observeReturnsImmediatelyUnavailableThenEmptyWithoutRefresh" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.002"/>
+  <testcase name="cancelAfterLoadingRestoresReadableCacheWithoutTerminalCallback" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.006"/>
+  <testcase name="offlineRefreshPreservesLastGoodDataTimeAndProvenanceAndUpdatesFreshness" classname="com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

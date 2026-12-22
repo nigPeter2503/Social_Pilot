@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.agent.TextStagesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:23.296Z" hostname="BOB35306" time="0.005">
+  <properties/>
+  <testcase name="briefMappingNeedsSupportedPlatformsAndRevisions" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.001"/>
+  <testcase name="promptsFenceUserDataAndCarryNoPublishAuthority" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.001"/>
+  <testcase name="targetRulesMatchTheBriefContract" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.001"/>
+  <testcase name="ruleCheckParsesVerdictAndFindsLinksNotInSources" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.001"/>
+  <testcase name="ruleCheckRecognizesSentencePunctuationAndPreservesExactSourceUrls" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.0"/>
+  <testcase name="passWithParsedIssuesIsNotClean" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.001"/>
+  <testcase name="weekFourStagesStartAsNotImplemented" classname="com.socialpilot.app.domain.agent.TextStagesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

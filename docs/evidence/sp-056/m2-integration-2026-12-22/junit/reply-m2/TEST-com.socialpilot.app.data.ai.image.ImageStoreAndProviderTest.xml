@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:10.123Z" hostname="BOB35306" time="0.159">
+  <properties/>
+  <testcase name="storeCommitsAtomicallyAndCleanupKeepsReferencedImages" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.016"/>
+  <testcase name="templateWrapAndEllipsisKeepWholeSurrogatePairs" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.009"/>
+  <testcase name="openAiImageSendsOneSizedRequestAndDecodesBase64" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.018"/>
+  <testcase name="malformedOptionalUsageDoesNotDiscardACompletedImage" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.004"/>
+  <testcase name="cleanupWithStaleReferencesKeepsAConcurrentSaveInHandoff" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.021"/>
+  <testcase name="pngHeaderIsRequired" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.004"/>
+  <testcase name="missingOrInvalidKeyNeverSendsAndCancelStopsTheCall" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.019"/>
+  <testcase name="httpErrorsMapToContractCodes" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.032"/>
+  <testcase name="urlOnlyOrMalformedResponsesAreProtocolErrors" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.026"/>
+  <testcase name="templateLayoutShrinksWrapsAndTruncatesWithoutLosingWords" classname="com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 1:04:10 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[53036] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

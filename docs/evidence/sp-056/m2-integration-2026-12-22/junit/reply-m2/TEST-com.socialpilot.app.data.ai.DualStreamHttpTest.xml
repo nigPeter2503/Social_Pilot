@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.DualStreamHttpTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:03:59.651Z" hostname="BOB35306" time="10.167">
+  <properties/>
+  <testcase name="retryAfterHttpFailureOnlyAddsOneRequestForA" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="0.041"/>
+  <testcase name="timeoutIsNotCancellationAndDoesNotFailB" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="2.015"/>
+  <testcase name="cancelAClosesBlockedHttpWhileBCompletesAndOnlyARetries" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="4.018"/>
+  <testcase name="bothHttpRequestsOverlapAndFragmentedTextRetainsOrder" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="0.02"/>
+  <testcase name="cancelSessionStopsBothActiveHttpStreams" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="4.015"/>
+  <testcase name="disconnectKeepsPartialAAndDoesNotFailB" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="0.01"/>
+  <testcase name="cancelAfterWorkerEntryBeforeCallAttachDoesNotSendA" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="0.025"/>
+  <testcase name="sessionCancelRevokesDispatchOfBWhileCancelOfAIsStillRunning" classname="com.socialpilot.app.data.ai.DualStreamHttpTest" time="0.023"/>
+  <system-out><![CDATA[Mock HTTP overlap microseconds since test start: A=[13170,16139] B=[13169,15708]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

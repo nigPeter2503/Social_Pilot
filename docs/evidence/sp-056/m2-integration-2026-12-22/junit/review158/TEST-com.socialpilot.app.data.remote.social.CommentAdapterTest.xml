@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.CommentAdapterTest" tests="82" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:25.407Z" hostname="BOB35306" time="3.816">
+  <properties/>
+  <testcase name="permissionCodeWithoutScopedEvidenceRemainsUnclassified" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.049"/>
+  <testcase name="factsCannotOverrideContradictoryResponse" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.029"/>
+  <testcase name="errorInsideHttp200IsFailure" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.043"/>
+  <testcase name="emptySuccessDoesNotRequireAnItem" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.03"/>
+  <testcase name="conflictingDeletionEvidenceFailsWholePage" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.015"/>
+  <testcase name="publishCapabilityCannotAdmitRead" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.013"/>
+  <testcase name="invalidFacebookTimestampFailsWholePage" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.032"/>
+  <testcase name="pageLimitComesFromScopedBinding" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.01"/>
+  <testcase name="expiredCursorWithoutProviderEvidenceIsGenericFailure" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.037"/>
+  <testcase name="missingMessageDoesNotBecomeDeletion" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.028"/>
+  <testcase name="linkedinProviderErrorInside200CannotBecomeEmptySuccess" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.023"/>
+  <testcase name="networkDisconnectIsFailureWithoutAutomaticRetry" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.021"/>
+  <testcase name="malformedJsonInvalidItemAndWrongTypesNeverBecomeEmptySuccess" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.105"/>
+  <testcase name="malformedAndTamperedCursorDoNotUseCredential" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.013"/>
+  <testcase name="nestedLinkedInParentAndUrnEncoding" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.032"/>
+  <testcase name="wrongAccountSubjectIsBlocked" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.012"/>
+  <testcase name="unverifiedAdmissionDoesNotReadCredentialOrSend" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.024"/>
+  <testcase name="rateLimitedWithoutRetryAfterIsNotEmpty" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.031"/>
+  <testcase name="credentialBearingCursorIsRejected" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.048"/>
+  <testcase name="linkedinMemberTwoPages" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.041"/>
+  <testcase name="facebookPermissionErrorUsesResolvePermission" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.024"/>
+  <testcase name="disconnectedAdmissionHasReconnectError" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.006"/>
+  <testcase name="authErrorsUseReconnect" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.029"/>
+  <testcase name="wrongQueryIsBlocked" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.009"/>
+  <testcase name="bindingChangeDuringHttpRejectsResponse" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.191"/>
+  <testcase name="wrongLinkedInThreadCompositeAndParentAreRejected" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.052"/>
+  <testcase name="badPostOrScopeInAnyItemFailsWholePage" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.226"/>
+  <testcase name="wrongAccountTypeIsBlocked" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.032"/>
+  <testcase name="instagramRequiresMappingAndClassifiesGraphFailures" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.054"/>
+  <testcase name="timeoutIsNetworkFailure" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.141"/>
+  <testcase name="replyCapabilityChangeDuringHttpRejectsStaleRecord" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.184"/>
+  <testcase name="facebookNextWithoutCursorIsFailureNotComplete" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.028"/>
+  <testcase name="sp066InsightPermissionEvidenceDoesNotGrantCommentPermission" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.039"/>
+  <testcase name="providerCreationAndUpdateTimesAreNotReceiptTime" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.032"/>
+  <testcase name="permissionAdmissionDoesNotReadCredentialOrSend" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.012"/>
+  <testcase name="cancelBeforeSendIsIdempotentAndSuppressesCallback" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.009"/>
+  <testcase name="facebookBodyAuthAndRateErrorsAreMappedOnHttp200" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.041"/>
+  <testcase name="guardRunsAfterReceiptClockAndBeforeCallback" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.022"/>
+  <testcase name="replyCapabilityIndependentOfRead" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.026"/>
+  <testcase name="rateLimitRetryAfterSecondsAndDateAreNormalized" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.076"/>
+  <testcase name="localLookupExceptionIsSanitizedFailure" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.021"/>
+  <testcase name="facebookTwoPagesResumeOverlapAndSafeContinuation" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.029"/>
+  <testcase name="wrongRevisionIsBlocked" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.014"/>
+  <testcase name="cursorCannotResumeAnotherQueryScopeOrVersion" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.101"/>
+  <testcase name="terminalCallbackOnceEvenWhenConsumerThrowsAndCancelFollows" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.024"/>
+  <testcase name="linkedinCursorOffsetsMustBeBoundedIntegers" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.021"/>
+  <testcase name="linkedInPagingConflictRemainsUnknown" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.031"/>
+  <testcase name="emptyPageWithContinuationIsNotCompletion" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.03"/>
+  <testcase name="rootAndDeletedRequireIndependentScopedEvidence" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.024"/>
+  <testcase name="outputsNeverContainCredentialProviderErrorTextOrPagingUrl" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.078"/>
+  <testcase name="accountChangeDuringHttpRejectsResponse" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.178"/>
+  <testcase name="malformedPagingFailsInsteadOfClaimingComplete" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.047"/>
+  <testcase name="pageAndRecordInvariantsRejectContradictoryShapes" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.008"/>
+  <testcase name="noCredentialsInEvidenceLabels" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.007"/>
+  <testcase name="cancelDuringCredentialLoadPreventsHttp" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.016"/>
+  <testcase name="revisionChangeWhileCredentialLoadsPreventsSend" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.013"/>
+  <testcase name="permissionEvidenceForAnotherQueryCannotClassify403" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.019"/>
+  <testcase name="linkedinOrganizationTwoPages" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.025"/>
+  <testcase name="cancelDuringHttpCancelsCallAndDropsLateCallback" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.325"/>
+  <testcase name="sp066ReplyReadbackUsesBoundParentAndNeverPosts" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.051"/>
+  <testcase name="disconnectDuringHttpRejectsResponse" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.185"/>
+  <testcase name="nestedFacebookParentAndMissingParentRemainDistinct" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.025"/>
+  <testcase name="retryAfterSecondsDateInvalidAndOverflow" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.035"/>
+  <testcase name="missingPostThreadMappingBlocksLinkedIn" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.011"/>
+  <testcase name="wrongCredentialSubjectNeverRequested" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.018"/>
+  <testcase name="tokenReferenceChangeBeforeSendIsBlocked" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.008"/>
+  <testcase name="unknown403NeverBecomesUnsupportedOrPermission" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.03"/>
+  <testcase name="linkedinExplicitRootDeletionEvidenceIsSeparateFromOmission" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.018"/>
+  <testcase name="wrongPostIsBlocked" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.009"/>
+  <testcase name="missingCredentialRequestsReconnect" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.012"/>
+  <testcase name="unsupportedAdmissionDoesNotReadCredentialOrSend" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.015"/>
+  <testcase name="reauthAdmissionDoesNotUseOldCredential" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.007"/>
+  <testcase name="sp066PagesRollbackResumeAndRefreshKeepOpaqueIds" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.126"/>
+  <testcase name="cursorWrongKeyCannotResume" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.011"/>
+  <testcase name="revisionChangeDuringHttpRejectsResponse" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.174"/>
+  <testcase name="opaqueIdsEmptyMessageAndMissingTimeArePreserved" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.019"/>
+  <testcase name="redirectNeverForwardsCredential" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.018"/>
+  <testcase name="cursorCannotCrossProviderAccountTypeOrThreadMapping" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.014"/>
+  <testcase name="knownParentCanBeAbsentFromPage" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.028"/>
+  <testcase name="invalidLinkedInTimestampFailsWholePage" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.027"/>
+  <testcase name="instagramPagingReplyAndScope" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.035"/>
+  <testcase name="linkedInMissingPagingDoesNotProveCompletion" classname="com.socialpilot.app.data.remote.social.CommentAdapterTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 12:57:26 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[54677] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

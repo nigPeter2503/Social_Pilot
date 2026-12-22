@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.CommentSyncTest" tests="31" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:13.880Z" hostname="BOB35306" time="2.692">
+  <properties/>
+  <testcase name="instagramPageTwoNetworkLossKeepsFirstPageThroughWorkerRetry" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.043"/>
+  <testcase name="invalidationWithRunningHttpAndQueuedPullSeparatesAllCallers" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.018"/>
+  <testcase name="instagramOfflineAndRetiredWorkPreserveFacebookCache" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.017"/>
+  <testcase name="checkpointWriteFailureRollsBackMembershipAndPublishesError" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.015"/>
+  <testcase name="nextPage429WithSlowBodyPreservesRetryAfterAndResumesSameCursor" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.764"/>
+  <testcase name="instagramWorkerResumesEachQueryAndDeduplicatesOverlappingPages" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.034"/>
+  <testcase name="nextPage429PreservesCacheAndHonorsDeadlineAcrossRestart" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.02"/>
+  <testcase name="nextPage503WithRetryAfterPreservesCursorAndHonorsDeadlineAcrossRetry" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.017"/>
+  <testcase name="permissionReconnectAndGeneric403StopWithLastGoodData" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.019"/>
+  <testcase name="nextPage503WithRetryAfterZeroDoesNotAutoRetryAndHonorsCoordinatorBackoff" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.016"/>
+  <testcase name="invalidStoredPositionRestartsWithinBudgetWithoutCallingProviderWithIt" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.014"/>
+  <testcase name="rotationCanRebindToRetainedPullWithNoWorker" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.011"/>
+  <testcase name="invalidationBeforeHttpAfterBindingRejectsAdmittedWorker" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.017"/>
+  <testcase name="supersededRereadsWinningCheckpointAndDoesNotRefetchTerminalPage" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.01"/>
+  <testcase name="workerBudgetCountsFailedFetchesAndManualRefreshCanRecover" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.026"/>
+  <testcase name="invalidationBeforeDeliveredHttpRejectsLatePageAndAttemptUpdate" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.012"/>
+  <testcase name="workerPullAndRotationShareHttpAndLateWorkerSeesCommittedChain" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.014"/>
+  <testcase name="unknownHasMoreCannotComplete" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.012"/>
+  <testcase name="invalidatedRevisionCannotReadOrJoinFreshRevision" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.024"/>
+  <testcase name="cleanupInterruptedThenRetriedAfterReconnectPreservesNewAndOtherOwners" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.032"/>
+  <testcase name="differentFiltersAndTargetsQueueAndRetainOverlappingMembership" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.217"/>
+  <testcase name="budgetAndHistoryResumeAcrossCoordinatorReconstruction" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.012"/>
+  <testcase name="cancellationFailureKeepsTombstoneDataForRetry" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.012"/>
+  <testcase name="cancelledHttpAndLateResponseCannotCommitOrNotify" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.013"/>
+  <testcase name="supersededMoreResumesWinnersPositionInsideBudget" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.013"/>
+  <testcase name="lateInstagramPageCannotAdvanceCheckpointAndFacebookJobSurvivesCleanup" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.022"/>
+  <testcase name="offlineWithAndWithoutCacheAndConfirmedEmpty" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.01"/>
+  <testcase name="timeoutUsesIncreasingBackoffAndNeverRestartsCursor" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.471"/>
+  <testcase name="sameRevisionTombstoneCancelsAndCleansIdempotently" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.011"/>
+  <testcase name="nextPage503WithSlowBodyPreservesRetryAfterAndResumesAfterDeadline" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.761"/>
+  <testcase name="cleanupRejectsUnprovenRetirement" classname="com.socialpilot.app.data.remote.social.CommentSyncTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 1:04:15 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[53277] connection from /127.0.0.1 didn't make a request
+Dec 22, 2026 1:04:15 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[53277] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

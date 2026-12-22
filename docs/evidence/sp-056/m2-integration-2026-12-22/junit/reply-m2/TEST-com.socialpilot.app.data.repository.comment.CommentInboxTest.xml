@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.comment.CommentInboxTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:21.828Z" hostname="BOB35306" time="0.033">
+  <properties/>
+  <testcase name="duplicateKeyWithDifferentParentFailsClosed" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.008"/>
+  <testcase name="emptyFilteredRowsKeepStreamFreshnessAndStatus" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.001"/>
+  <testcase name="identicalNativeIdsAcrossChannelsStaySeparateAndOverlapDeduplicates" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.003"/>
+  <testcase name="crossScopeRowsFailClosed" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.003"/>
+  <testcase name="newestCreationFirstMissingDatesLastAndOutputImmutable" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.002"/>
+  <testcase name="platformAndRevisionArePartOfIdentity" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.008"/>
+  <testcase name="conflictingKnownParentsCannotBeDeduplicated" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.003"/>
+  <testcase name="channelAndLocalPostFilterReturnExactSet" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.002"/>
+  <testcase name="selectionCarriesScopeQueryStatusAndRejectsOldRows" classname="com.socialpilot.app.data.repository.comment.CommentInboxTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

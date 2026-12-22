@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:40.605Z" hostname="BOB35306" time="0.714">
+  <properties/>
+  <testcase name="atomResolvesRelativeLinkAndRejectsDoctype" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.158"/>
+  <testcase name="atomTitleUsesItsDeclaredTextConstruct" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.347"/>
+  <testcase name="atomPrefixAlternateXmlBaseAndOffsetArePreserved" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.017"/>
+  <testcase name="rssKeepsSourceAndDeduplicatesRepeatedLink" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.009"/>
+  <testcase name="badMimeAndEmptyFeedHaveDistinctResults" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.07"/>
+  <testcase name="truncatedXmlIsNotAnEmptyValidFeed" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.022"/>
+  <testcase name="fetchRedirectsAndRejectsPrivateRedirect" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.023"/>
+  <testcase name="atomDoesNotUseSelfWhenItPrecedesOrFollowsAlternate" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.005"/>
+  <testcase name="fetchHonorsXmlDeclarationBomAndExplicitHttpCharset" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.05"/>
+  <testcase name="entriesWithoutArticleUrlNeverResolveToFeedUrl" classname="com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
