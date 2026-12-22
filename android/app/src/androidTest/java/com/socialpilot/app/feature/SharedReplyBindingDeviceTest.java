@@ -182,6 +182,7 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
     @Test public void missingClockInvalidatesNowAndLeavesCleanupPending() {
         var f = new Fixture("clock");
         assertFalse(f.stores.retire("a",1,null,f.gate));
+        assertFalse(f.stores.retire("a",1,Instant.ofEpochMilli(-1),f.gate));
         assertEquals("REVOKED",text(db,"SELECT state FROM reply_claims"));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_drafts"));
         assertTrue(f.stores.retire("a",1,DISCONNECT,f.gate));

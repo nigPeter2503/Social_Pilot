@@ -43,9 +43,8 @@ public final class ReplyStores {
         binding.atomic(() -> {
             replies.invalidateRetired(channel, throughRevision);
             quota.recoverUnknown();
-            if (originalDisconnect == null) return;
+            if (originalDisconnect == null || originalDisconnect.toEpochMilli() < 0) return;
             long disconnectedAt = originalDisconnect.toEpochMilli();
-            if (disconnectedAt < 0) throw new IllegalArgumentException("Invalid disconnect time");
             var actions = new ArrayList<String>();
             try (var rows = db.query("SELECT DISTINCT a.actionKey FROM reply_attempts a "
                     + "JOIN reply_drafts d ON d.draftId=a.draftId "
