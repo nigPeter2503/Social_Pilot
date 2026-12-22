@@ -167,9 +167,13 @@ public final class SqlReplyStore {
         return update(db,"UPDATE reply_claims SET state='UNKNOWN',casVersion=CASE WHEN casVersion<9223372036854775807 THEN casVersion+1 ELSE casVersion END WHERE state IN ('RESERVED','DISPATCHING') AND currentAttemptId IN (SELECT attemptId FROM reply_attempts WHERE generation=?)",deadGeneration);
     });}
     /** Scope invalidation and payload deletion share one transaction; retained keyed claims never cascade. */
-    public void deleteRetired(String channel,long throughRevision){transaction(db,()-> {
+    public void invalidateRetired(String channel,long throughRevision){transaction(db,()-> {
         update(db,"UPDATE reply_claims SET state=CASE WHEN state='RESERVED' THEN 'REVOKED' ELSE 'UNKNOWN' END,casVersion=CASE WHEN casVersion<9223372036854775807 THEN casVersion+1 ELSE casVersion END WHERE state IN ('RESERVED','DISPATCHING') AND currentAttemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON d.draftId=p.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
         update(db,"UPDATE reply_attempts SET state=(SELECT c.state FROM reply_claims c WHERE c.currentAttemptId=reply_attempts.attemptId) WHERE attemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON p.draftId=d.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
+        return null;
+    });}
+    public void deleteRetired(String channel,long throughRevision){transaction(db,()-> {
+        invalidateRetired(channel,throughRevision);
         update(db,"UPDATE reply_attempts SET approvedHash=NULL WHERE attemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON p.draftId=d.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
         db.execSQL("DELETE FROM reply_drafts WHERE channelId=? AND connectionRevision<=?",new Object[]{channel,throughRevision});return null;
     });}
