@@ -4,6 +4,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.socialpilot.app.data.local.feature.FeatureSql;
 import com.socialpilot.app.domain.autoreply.QuotaProtocol;
 import com.socialpilot.app.domain.commentai.ReplyDispatchFence;
+import com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher;
+import com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier;
 import java.time.Instant;
 import java.util.ArrayList;
 import javax.crypto.SecretKey;
@@ -25,6 +27,19 @@ public final class ReplyStores {
 
     public SqlAutoReplyAdmission autoGate(SqlAutoReplyConfig configs, SqlAutoReplyAdmission.Context context) {
         return new SqlAutoReplyAdmission(db, configs, quota, context, replies, binding.scopeLock);
+    }
+
+    public CandidateReplyDispatcher manualDispatcher(CandidateReplyDispatcher.Transport transport,
+                                                     ReplyReadbackVerifier readback) {
+        return new CandidateReplyDispatcher(replies,binding.scopeLock,transport,readback,
+                new CandidateReplyDispatcher.Settlement() {
+                    public SqlReplyStore.Ticket finish(SqlReplyStore.Ticket ticket,String replyId) {
+                        return settleDispatched(ticket,replyId);
+                    }
+                    public void cancelReserved(SqlReplyStore.Ticket ticket) {
+                        cancelBeforeDispatch(ticket);
+                    }
+                });
     }
 
     /** Runtime supplies both verified UTC readings from its durable clock authority. */
@@ -84,6 +99,11 @@ public final class ReplyStores {
 
     /** Caller verifies the exact provider reply before passing a confirmed ID. */
     public void settleAuto(SqlReplyStore.Ticket dispatched, String confirmedReplyId) {
+        settleDispatched(dispatched,confirmedReplyId);
+    }
+
+    public SqlReplyStore.Ticket settleDispatched(SqlReplyStore.Ticket dispatched, String confirmedReplyId) {
+        SqlReplyStore.Ticket[] result = {null};
         binding.atomic(() -> {
             boolean success = confirmedReplyId != null && !confirmedReplyId.trim().isEmpty();
             var terminal = success ? replies.confirm(dispatched, confirmedReplyId)
@@ -91,7 +111,9 @@ public final class ReplyStores {
             var outcome = success ? QuotaProtocol.Outcome.SUCCESS : QuotaProtocol.Outcome.UNCERTAIN;
             if (terminal == null || !quota.settle(dispatched.attemptId(), outcome, false))
                 throw new FeatureSql.Conflict();
+            result[0] = terminal;
         });
+        return result[0];
     }
 
     /** REVOKE requires the original RESERVED state and CAS before handoff. */

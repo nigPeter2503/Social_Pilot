@@ -235,6 +235,50 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         assertThrows(IllegalArgumentException.class,() -> f.stores.autoGate(configElsewhere,c -> null));
     }
 
+    private void manualDraft(ReplyStores stores,String id) {
+        assertTrue(stores.replies.saveDraft(id,context(id,1),0,10,"exact"));
+        assertTrue(stores.replies.approve(id,1,10,"exact"));
+    }
+
+    @Test public void manualAndAutoShareQuotaAndAtomicallyPersistBothReceipts() {
+        var f = new Fixture("auto-with-manual");
+        manualDraft(f.stores,"manual");
+        var manual = f.stores.manualDispatcher(payload -> {
+            assertTrue(Thread.holdsLock(f.stores.binding.scopeLock));
+            assertFalse(db.inTransaction());
+            return "manual-id";
+        },null);
+        var result = manual.sendResult("manual",1,"manual-attempt",identity("manual"),
+                f.stores.quota.reservation(bucket(),10));
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS,result.outcome());
+        assertEquals(1,number(db,"SELECT used FROM quota_buckets"));
+        assertEquals(1,f.stores.quota.held(bucket()));
+        assertTrue(f.executor((p,c) -> c.complete("auto-id")).execute(f.ticket,r ->
+                assertEquals(SqlAutoReplyExecutor.Result.SUCCESS,r)));
+        assertEquals(2,number(db,"SELECT used FROM quota_buckets"));
+        assertEquals(0,f.stores.quota.held(bucket()));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_receipts"));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM quota_reservations WHERE state='USED'"));
+    }
+
+    @Test public void manualReceiptFailureDoesNotSpendQuotaOrAuthorizeAnotherSend() {
+        var f = new Fixture("pending-auto");
+        manualDraft(f.stores,"manual-rollback");
+        db.execSQL("CREATE TRIGGER fail_manual_receipt BEFORE INSERT ON reply_receipts BEGIN SELECT RAISE(ABORT,'fixture'); END");
+        var sends = new AtomicInteger();
+        var manual = f.stores.manualDispatcher(payload -> { sends.incrementAndGet(); return "accepted-id"; },null);
+        var result = manual.sendResult("manual-rollback",1,"manual-failed",identity("manual-rollback"),
+                f.stores.quota.reservation(bucket(),10));
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN,result.outcome());
+        assertEquals(0,number(db,"SELECT used FROM quota_buckets"));
+        assertEquals(2,f.stores.quota.held(bucket()));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_receipts"));
+        assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.BLOCKED,
+                manual.sendResult("manual-rollback",1,"manual-retry",identity("manual-rollback"),
+                        f.stores.quota.reservation(bucket(),10)).outcome());
+        assertEquals(1,sends.get());
+    }
+
     @Test public void duplicateCallbackFromAnotherThreadDoesNotSettleTwice() throws Exception {
         var f = new Fixture("duplicate");
         var callbacks = new ArrayList<SqlAutoReplyExecutor.Completion>();
