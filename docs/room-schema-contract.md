@@ -194,7 +194,7 @@ editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #
 
 ### SP-033 và SP-034 · Lượt 9→10 cho phiên agent
 
-Đạt giữ lượt 9→10 trong [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158). Base là v9 của SP-026 ở [#166](https://github.com/nigPeter2503/Social_Pilot/pull/166). #158 chỉ merge sau #166. Nếu `9.json` trên `main` khác bản đã ghép, phải ghép và chạy lại nâng cấp trước khi merge.
+Đạt giữ lượt 9→10 trong [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158). Base là v9 của SP-026, đã vào `main` tại [`90e6a57b`](https://github.com/nigPeter2503/Social_Pilot/commit/90e6a57b) qua [#166](https://github.com/nigPeter2503/Social_Pilot/pull/166). `9.json` của nhánh trùng với bản trên `main`.
 
 | Bảng | Vai trò | Khi ngắt kênh A tại revision r |
 |---|---|---|
