@@ -1,3 +1,5 @@
+> **Follow-up12/12:** Thiện ACKed [consumer semantics](https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650007611) and [0.1.0 read/cache binding](https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650609739). Nghị prepared [0.2.0 test-only DTO draft](handoffs/sp-046-observed-consumer-0.2.0-draft.md); Dat/final versioned decision still pending, default0.1.0 unchanged. New tests856JVM/45NodePASS; no new device or GET. [Report](sp-046-thien-followup-2026-12-12.md). Historical text below does not negate these ACKs.
+
 # SP-046: phương án numeric engagement và rate theo follower
 
 **Khuyến nghị để nhóm xem xét:** giữ legacy aligned engagement/impression-rate như hiện tại; thêm hai definition riêng cho **tổng tương tác quan sát** và **tương tác quan sát trên follower Page hiện tại**. Đây là proposal, chưa phải quyết định thay hợp đồng hoặc production metric. Lượt này0GraphGET, budget thực tế17/23,6slots target khác vẫn khóa.

@@ -1,3 +1,5 @@
+> Readiness 12/12/2026: [packet mới](docs/sp-046-review-readiness-2026-12-12.md). Production/DTO 0.1.0 đủ để review code sau tích hợp main45cb2f9; DTO/runtime 0.2.0 và nghiệm thu numeric thật còn chặn. 856 JVM, 45 Node, API23/36 mỗi37+3 đạt; không Meta GET mới.
+
 ## Phương án numeric E/rate, chuẩn bị offline · 12/12/2026
 
 - [x] Đọc source/contracts/remote và tài liệu Meta, so sánh giữstrict-impression với proposed observed/follower rate; khôngGraphGET.
