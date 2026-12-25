@@ -310,6 +310,20 @@ public final class AiGatewayTest {
         assertEquals(UsageRecord.Settlement.UNCERTAIN, usage.records.get(partial.requestId).settlement);
     }
 
+    @Test public void contradictoryFinalUsageKeepsTheReservationUncertain() {
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        Scripted provider = new Scripted();
+        provider.usage = new AiUsage(10L, 5L, 16L, 0L, null);
+        provider.script = Arrays.asList("answer");
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        AiGateway.Submission submission = gateway(budget, manual).submit(call("a"), new Collector());
+        queued.get(0).run();
+        UsageRecord row = usage.records.get(submission.requestId);
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, row.settlement);
+        assertNull(row.estimateMicros);
+        assertEquals(Long.valueOf(16), row.usage.totalTokens);
+    }
+
     @Test public void replayedDeltaDoesNotDuplicateStreamOrFinalText() {
         selections.select(AiTaskType.CONTENT_TEXT, openAi);
         providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
