@@ -1,17 +1,26 @@
 package com.socialpilot.app.data.local;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 
+import static org.junit.Assert.assertTrue;
+
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import androidx.room.Room;
 import androidx.room.testing.MigrationTestHelper;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.data.ai.image.ImageStore;
+import com.socialpilot.app.data.repository.EditorHistoryRepository;
 import com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope;
 import com.socialpilot.app.domain.editor.ContentVersion;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.util.Arrays;
 import java.util.Collections;
 import org.junit.Rule;
@@ -221,6 +230,60 @@ public final class EditorPersistenceInstrumentedTest {
             assertEquals(1, database.editor().approvalCount("fb-v1"));
         } finally {
             database.close();
+            context.deleteDatabase(name);
+        }
+    }
+
+    @Test public void migrationFromV4KeepsPngHistoryRestorable() throws Exception {
+        var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String name = "sp040-v4-image.db";
+        context.deleteDatabase(name);
+        var imageRoot = new File(context.getCacheDir(), "sp040-migration-images");
+        var images = new ImageStore(imageRoot);
+        var png = new ByteArrayOutputStream();
+        var bitmap = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888);
+        try {
+            bitmap.eraseColor(Color.BLUE);
+            assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, png));
+        } finally {
+            bitmap.recycle();
+        }
+        String ref = images.save(png.toByteArray()).ref;
+        try {
+            try (SupportSQLiteDatabase old = helper.createDatabase(name, 4)) {
+                old.execSQL("INSERT INTO briefs VALUES ('brief-1', NULL, 'Topic', 'Goal', "
+                        + "'Audience', 'Tone', 'vi', 100, 100)");
+                old.execSQL("INSERT INTO brief_targets VALUES ('brief-1', 'fb', 'FACEBOOK', 'v2', 'v2')");
+                old.execSQL("INSERT INTO content_versions VALUES "
+                        + "('v1','brief-1','fb',NULL,'Original',?,100,200),"
+                        + "('v2','brief-1','fb','v1','Edited',?,100,201)", new Object[]{ref, ref});
+                old.execSQL("INSERT INTO version_approvals VALUES ('v2',202)");
+            }
+            AppDatabase migrated = AppDatabase.open(context, name);
+            try {
+                var history = new EditorHistoryRepository(migrated, images);
+                var before = history.load("brief-1", "fb");
+                assertEquals(2, before.entries().size());
+                assertEquals("v2", before.approvedVersionId());
+                var preview = history.loadImage(before.entries().get(0).version().imageReference);
+                assertNotNull(preview);
+                try {
+                    assertEquals(Color.BLUE, preview.getPixel(0, 0));
+                } finally {
+                    preview.recycle();
+                }
+                assertEquals(EditorHistoryRepository.RestoreResult.RESTORED,
+                        history.restore("brief-1", "fb", "v1", before.currentVersionId(), before.briefUpdatedAt()));
+                var after = history.load("brief-1", "fb");
+                assertEquals(3, after.entries().size());
+                assertNull(after.approvedVersionId());
+                assertEquals("Original", migrated.editor().version(after.currentVersionId()).text);
+                assertEquals(ref, migrated.editor().version(after.currentVersionId()).imageReference);
+            } finally {
+                migrated.close();
+            }
+        } finally {
+            images.delete(ref);
             context.deleteDatabase(name);
         }
     }
