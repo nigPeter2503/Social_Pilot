@@ -36,14 +36,18 @@ public final class TextRevision {
             if (punctuation != '.' && punctuation != '!' && punctuation != '?' && punctuation != '…') continue;
             int boundary = i + 1;
             while (boundary < limit && "\"'’”)]".indexOf(text.charAt(boundary)) >= 0) boundary++;
-            if (boundary == limit || Character.isWhitespace(text.charAt(boundary))
+            if (boundary == limit || isSpace(text.charAt(boundary))
                     || Character.getType(text.codePointAt(boundary)) == Character.OTHER_SYMBOL) {
                 end = boundary; break;
             }
         }
         // Preserve the separator along with the untouched body.
-        while (end > 0 && Character.isWhitespace(text.charAt(end - 1))) end--;
+        while (end > 0 && isSpace(text.charAt(end - 1))) end--;
         return end;
+    }
+
+    private static boolean isSpace(char character) {
+        return Character.isWhitespace(character) || Character.isSpaceChar(character);
     }
 
     /** A malformed response is never silently converted into fewer or extra choices. */

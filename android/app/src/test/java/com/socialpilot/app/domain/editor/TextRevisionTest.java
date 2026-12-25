@@ -4,6 +4,24 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 public final class TextRevisionTest {
+    @Test public void hookKeepsNonBreakingUnicodeSeparatorsAndBody() {
+        for (String separator : new String[]{"\u00a0", "\u202f", "\u2007"}) {
+            String caption = "New coffee." + separator + "Save 10% until Sunday.";
+            assertEquals("New coffee.".length(), TextRevision.openingEnd(caption));
+            assertEquals("Hook B" + separator + "Save 10% until Sunday.",
+                    TextRevision.replace(caption, 0, TextRevision.openingEnd(caption), "Hook B"));
+        }
+    }
+
+    @Test public void hookKeepsTrailingUnicodeSpacesAndTheFollowingLine() {
+        for (String separator : new String[]{"\u00a0", "\u202f", "\u2007"}) {
+            String caption = "Old opening" + separator + "\nBody unchanged";
+            assertEquals("Old opening".length(), TextRevision.openingEnd(caption));
+            assertEquals("Hook B" + separator + "\nBody unchanged",
+                    TextRevision.replace(caption, 0, TextRevision.openingEnd(caption), "Hook B"));
+        }
+    }
+
     @Test public void rewritePreservesEveryCharacterOutsideSelection() {
         String before = "Mở đầu 😀\nĐoạn cần sửa\n\nThân bài  giữ nguyên. ";
         int start = before.indexOf("Đoạn");

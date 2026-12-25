@@ -43,6 +43,9 @@ public final class AiTextEditDeviceTest {
     @Test public void lowerCaseSecondSentenceSurvivesHookWithOtherChannelUnchanged() throws Exception { exercise(false, false, false, 5); }
     @Test public void selectedRewriteKeepsSurroundingTextAfterReload() throws Exception { exercise(false, false, false, 6); }
     @Test public void periodBeforeEmojiKeepsOfferAfterApply() throws Exception { exercise(false, false, false, 7); }
+    @Test public void nonBreakingSpaceKeepsOfferAfterApplyAndReload() throws Exception { exercise(false, false, false, 8); }
+    @Test public void narrowNonBreakingSpaceKeepsOfferAfterApplyAndReload() throws Exception { exercise(false, false, false, 9); }
+    @Test public void figureSpaceKeepsOfferAfterApplyAndReload() throws Exception { exercise(false, false, false, 10); }
 
     private void exercise(boolean stale, boolean budgetBlocked, boolean imageMode) throws Exception {
         exercise(stale, budgetBlocked, imageMode, 0);
@@ -70,6 +73,9 @@ public final class AiTextEditDeviceTest {
             case 4 -> "New coffee is here. Save 10% until Sunday.";
             case 5 -> "New coffee is here. save 10% until Sunday.";
             case 7 -> "Ca phe moi da ve.🔥 Giam 10% den Chu nhat.";
+            case 8 -> "New coffee.\u00a0Save 10% until Sunday.";
+            case 9 -> "New coffee.\u202fSave 10% until Sunday.";
+            case 10 -> "New coffee.\u2007Save 10% until Sunday.";
             default -> "Old opening\n\nBody 😀 unchanged.";
         };
         app.container().database.editor().saveVersion(new ContentVersion(v1, brief, channel, null,
@@ -251,6 +257,9 @@ public final class AiTextEditDeviceTest {
                     case 5 -> "Hook B save 10% until Sunday.";
                     case 6 -> "Old opening\n\nCopy 😀 unchanged.";
                     case 7 -> "Hook B🔥 Giam 10% den Chu nhat.";
+                    case 8 -> "Hook B\u00a0Save 10% until Sunday.";
+                    case 9 -> "Hook B\u202fSave 10% until Sunday.";
+                    case 10 -> "Hook B\u2007Save 10% until Sunday.";
                     default -> "Hook B\n\nBody 😀 unchanged.";
                 };
                 assertEquals(expected, app.container().database.editor().version(target.currentVersionId).text);
