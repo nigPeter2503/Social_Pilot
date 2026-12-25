@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -73,6 +74,11 @@ public final class AgentRunActivity extends AppCompatActivity {
         });
         binding.agentStart.setOnClickListener(view -> model.startForBrief(app, briefId, app.pipeline));
         model.state().observe(this, this::renderState);
+        model.offline().observe(this, offline -> {
+            if (!Boolean.TRUE.equals(offline)) return;
+            model.acknowledgeOffline();
+            Toast.makeText(this, R.string.agent_offline, Toast.LENGTH_LONG).show();
+        });
         model.snapshots().observe(this, this::render);
         model.packageChanges().observe(this, changes -> {
             PipelineSnapshot snapshot = model.snapshots().getValue();
@@ -254,7 +260,7 @@ public final class AgentRunActivity extends AppCompatActivity {
             retry.setText(getString(R.string.agent_retry_named, name));
             retry.setOnClickListener(view -> {
                 retry.setEnabled(false);
-                model.retryBranch(channelId);
+                if (!model.retryBranch(channelId)) retry.setEnabled(true);
             });
             android.util.TypedValue ripple = new android.util.TypedValue();
             getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true);
