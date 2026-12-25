@@ -115,6 +115,20 @@ abstract class HttpTextProvider implements AiProvider {
             return true;
         }
 
+        /**
+         * DNS, TCP and TLS can take seconds after {@link #attach}. The connection is open here but no
+         * request byte has been written, so a revoked dispatch still ends CANCELLED and not dispatched.
+         */
+        private synchronized boolean claimExchange() {
+            if (cancelled || !listener.mayDispatch()) {
+                cancelled = true;
+                dispatched = false;
+                return false;
+            }
+            reachedExchange = true;
+            return true;
+        }
+
         @Override
         public void run() {
             synchronized (this) {
@@ -172,7 +186,7 @@ abstract class HttpTextProvider implements AiProvider {
                 if (character <= ' ' || character > '~') throw failure(Code.INVALID_CREDENTIAL);
             }
             Call candidate = client.newBuilder().addNetworkInterceptor(chain -> {
-                reachedExchange = true;
+                if (!claimExchange()) throw new IOException("Dispatch revoked before the request was sent");
                 return chain.proceed(chain.request());
             }).build().newCall(request(request, key));
             if (!attach(candidate)) {

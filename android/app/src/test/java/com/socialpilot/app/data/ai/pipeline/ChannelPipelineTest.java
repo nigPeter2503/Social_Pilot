@@ -101,6 +101,8 @@ public final class ChannelPipelineTest {
 
     private final Scripted secondary = new Scripted();
     private ModelEntry alternate;
+    /** Replaces the scripted backup when a test needs the real HTTP adapter. */
+    private AiProvider backupAdapter;
 
     private ChannelPipeline withBackup(Executor worker, AiGateway.KeyGate keys) {
         ModelEntry primary = selections.selected(AiTaskType.CONTENT_TEXT);
@@ -115,7 +117,7 @@ public final class ChannelPipelineTest {
         assertTrue(selections.selectFallback(primary, alternate));
         Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
         providers.put(primary.provider(), provider);
-        providers.put(alternate.provider(), secondary);
+        providers.put(alternate.provider(), backupAdapter == null ? secondary : backupAdapter);
         return new ChannelPipeline(new AiGateway(selections, providers, keys, budget, worker, clock::get),
                 worker, clock::incrementAndGet);
     }
@@ -208,6 +210,73 @@ public final class ChannelPipelineTest {
         assertEquals(2, budget.count("reserve:"));
         assertEquals(2, budget.count("release:"));
         assertEquals(0, budget.count("settle:"));
+    }
+
+    /** Holds the real HTTP adapter inside connection setup, after its call has been attached. */
+    private void whileBackupConnects(java.util.function.Consumer<ChannelPipeline.Session> change,
+                                     int expectedRequests) throws Exception {
+        provider.unsentStep = "*/outline";
+        CountDownLatch connecting = new CountDownLatch(1);
+        CountDownLatch proceed = new CountDownLatch(1);
+        java.net.ProxySelector original = java.net.ProxySelector.getDefault();
+        okhttp3.mockwebserver.MockWebServer server = new okhttp3.mockwebserver.MockWebServer();
+        server.start();
+        // A request that does leave gets a 500, so the branch ends in every case.
+        server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(500));
+        java.net.ProxySelector.setDefault(new java.net.ProxySelector() {
+            @Override public List<java.net.Proxy> select(java.net.URI uri) {
+                connecting.countDown();
+                try {
+                    proceed.await(10, TimeUnit.SECONDS);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                }
+                return Collections.singletonList(java.net.Proxy.NO_PROXY);
+            }
+
+            @Override public void connectFailed(java.net.URI uri, java.net.SocketAddress address,
+                                                java.io.IOException failure) { }
+        });
+        try {
+            backupAdapter = com.socialpilot.app.data.ai.HttpFixtures.gemini(
+                    server.url("/v1beta/models/"), "fixture-backup");
+            ChannelPipeline.Session session = withBackup(pool(), p -> true)
+                    .start(input(FACEBOOK), new Recorder());
+            assertTrue(connecting.await(10, TimeUnit.SECONDS));
+            change.accept(session);
+            proceed.countDown();
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+            while (session.snapshot().branch("page-1").status == ChannelBranch.Status.RUNNING
+                    && System.nanoTime() < deadline) Thread.sleep(5);
+            assertEquals(expectedRequests, server.getRequestCount());
+            assertEquals(2, budget.count("reserve:"));
+            // The primary is always released. The backup is released only when nothing was sent.
+            assertEquals(2 - expectedRequests, budget.count("release:"));
+            assertEquals(expectedRequests, budget.count("uncertain:"));
+            assertEquals(expectedRequests == 0 ? StageResult.Status.CANCELLED : StageResult.Status.FAILED,
+                    session.snapshot().branch("page-1").stage(PipelineStage.OUTLINE).status);
+        } finally {
+            proceed.countDown();
+            java.net.ProxySelector.setDefault(original);
+            server.shutdown();
+        }
+    }
+
+    @Test public void consentWithdrawnWhileTheBackupConnectsSendsNothingAndReleases() throws Exception {
+        whileBackupConnects(session -> assertTrue(selections.selectFallback(
+                selections.selected(AiTaskType.CONTENT_TEXT), null)), 0);
+    }
+
+    @Test public void consentRestoredWhileTheBackupConnectsStillSendsNothing() throws Exception {
+        whileBackupConnects(session -> {
+            ModelEntry primary = selections.selected(AiTaskType.CONTENT_TEXT);
+            assertTrue(selections.selectFallback(primary, null));
+            assertTrue(selections.selectFallback(primary, alternate));
+        }, 0);
+    }
+
+    @Test public void unchangedConsentLetsTheConnectedBackupSendOnce() throws Exception {
+        whileBackupConnects(session -> { }, 1);
     }
 
     @Test public void budgetCapStopsTheReplacementBeforeItIsPrepared() {
