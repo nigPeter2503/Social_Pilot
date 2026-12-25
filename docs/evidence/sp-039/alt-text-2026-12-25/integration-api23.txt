@@ -1,0 +1,15 @@
+com.socialpilot.app.ui.AltTextDeviceTest:.......
+
+com.socialpilot.app.ui.AiTextEditDeviceTest:..............
+
+com.socialpilot.app.ui.EditorHistoryInstrumentedTest:......
+
+com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest:........
+
+
+
+Time: 24.356
+
+
+
+OK (35 tests)

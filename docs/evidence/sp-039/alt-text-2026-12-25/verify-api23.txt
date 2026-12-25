@@ -1,0 +1,9 @@
+com.socialpilot.app.ui.AltTextDeviceTest:.
+
+
+
+Time: 0.907
+
+
+
+OK (1 test)
