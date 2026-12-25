@@ -1,7 +1,9 @@
 package com.socialpilot.app.data.local;
 
 import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 import com.socialpilot.app.domain.contract.social.SocialError;
@@ -24,6 +26,9 @@ public final class PublishJobEntity {
     public final String errorCode;
     public final String nextAction;
     public final String localPostId;
+    public final String preparedInstagramContainerId;
+    @ColumnInfo(defaultValue = "0") public final int instagramStepAttempts;
+    @ColumnInfo(defaultValue = "0") public final long instagramRetryAtMillis;
 
     public boolean wasRejectedBeforeDispatch() {
         return "REJECTED".equals(state) && dispatchId == null && containerId == null
@@ -36,10 +41,20 @@ public final class PublishJobEntity {
                 || SocialError.Code.PERMISSION_REQUIRED.name().equals(errorCode));
     }
 
+    @Ignore
     public PublishJobEntity(@NonNull String jobId, @NonNull String channelId, @NonNull String briefId,
             @NonNull String approvedVersionId, long connectionRevision, long createdAt,
             @NonNull String state, String dispatchId, String containerId, String postId,
             String permalink, String errorCode, String nextAction, String localPostId) {
+        this(jobId, channelId, briefId, approvedVersionId, connectionRevision, createdAt, state,
+                dispatchId, containerId, postId, permalink, errorCode, nextAction, localPostId, null, 0, 0);
+    }
+
+    public PublishJobEntity(@NonNull String jobId, @NonNull String channelId, @NonNull String briefId,
+            @NonNull String approvedVersionId, long connectionRevision, long createdAt,
+            @NonNull String state, String dispatchId, String containerId, String postId,
+            String permalink, String errorCode, String nextAction, String localPostId,
+            String preparedInstagramContainerId, int instagramStepAttempts, long instagramRetryAtMillis) {
         this.jobId = jobId;
         this.channelId = channelId;
         this.briefId = briefId;
@@ -54,5 +69,8 @@ public final class PublishJobEntity {
         this.errorCode = errorCode;
         this.nextAction = nextAction;
         this.localPostId = localPostId;
+        this.preparedInstagramContainerId = preparedInstagramContainerId;
+        this.instagramStepAttempts = instagramStepAttempts;
+        this.instagramRetryAtMillis = instagramRetryAtMillis;
     }
 }

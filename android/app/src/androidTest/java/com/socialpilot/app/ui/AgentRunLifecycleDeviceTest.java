@@ -58,6 +58,119 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class AgentRunLifecycleDeviceTest {
+    @Test public void actualOfflineStartKeepsRunReady() {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        org.junit.Assume.assumeTrue("Explicit offline device phase required",
+                "true".equals(InstrumentationRegistry.getArguments().getString("sp051Offline")));
+        assertFalse(com.socialpilot.app.core.NetworkStatus.of(
+                instrumentation.getTargetContext()).isOnline());
+        var intent = new Intent(instrumentation.getTargetContext(), AgentRunActivity.class)
+                .putExtra(AgentRunActivity.BRIEF_ID, "brief-offline-fixture")
+                .putExtra(AgentRunActivity.START_NOW, true);
+        try (ActivityScenario<AgentRunActivity> screen = ActivityScenario.launch(intent)) {
+            screen.onActivity(activity -> {
+                var model = new ViewModelProvider(activity).get(AgentRunViewModel.class);
+                assertEquals(AgentRunViewModel.State.READY, model.state().getValue());
+                org.junit.Assert.assertNull(model.snapshots().getValue());
+                assertTrue(activity.findViewById(R.id.agentStart).isEnabled());
+                activity.findViewById(R.id.agentStart).performClick();
+                assertEquals(AgentRunViewModel.State.READY, model.state().getValue());
+                org.junit.Assert.assertNull(model.snapshots().getValue());
+                assertTrue(activity.findViewById(R.id.agentStart).isEnabled());
+            });
+        }
+    }
+
+    @Test public void offlineStartDoesNotReadInputOrScheduleAi() {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        AtomicInteger reads = new AtomicInteger();
+        ArrayDeque<Runnable> work = new ArrayDeque<>();
+        ChannelPipeline pipeline = offlineProbePipeline(work);
+        instrumentation.runOnMainSync(() -> {
+            var model = new AgentRunViewModel(
+                    (android.app.Application) instrumentation.getTargetContext().getApplicationContext(),
+                    () -> false);
+            model.start(Runnable::run, () -> {
+                reads.incrementAndGet();
+                return offlineProbeInput();
+            }, pipeline);
+            assertEquals(AgentRunViewModel.State.READY, model.state().getValue());
+            assertTrue(model.offline().getValue());
+            assertTrue(work.isEmpty());
+            assertEquals(0, reads.get());
+            model.stop();
+        });
+    }
+
+    @Test public void networkLostWhileReadingInputPreventsDispatch() {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        var online = new java.util.concurrent.atomic.AtomicBoolean(true);
+        ArrayDeque<Runnable> readers = new ArrayDeque<>();
+        ArrayDeque<Runnable> work = new ArrayDeque<>();
+        AgentRunViewModel[] model = new AgentRunViewModel[1];
+        instrumentation.runOnMainSync(() -> {
+            model[0] = new AgentRunViewModel(
+                    (android.app.Application) instrumentation.getTargetContext().getApplicationContext(),
+                    online::get);
+            model[0].start(readers::addLast, AgentRunLifecycleDeviceTest::offlineProbeInput,
+                    offlineProbePipeline(work));
+            assertEquals(AgentRunViewModel.State.LOADING, model[0].state().getValue());
+        });
+        online.set(false);
+        readers.removeFirst().run();
+        instrumentation.waitForIdleSync();
+        instrumentation.runOnMainSync(() -> {
+            assertEquals(AgentRunViewModel.State.READY, model[0].state().getValue());
+            assertTrue(model[0].offline().getValue());
+            assertTrue(work.isEmpty());
+            model[0].stop();
+        });
+    }
+
+    @Test public void offlineRetryKeepsFailedBranchUntilExplicitOnlineRetry() {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        var online = new java.util.concurrent.atomic.AtomicBoolean(true);
+        ArrayDeque<Runnable> work = new ArrayDeque<>();
+        AgentRunViewModel[] model = new AgentRunViewModel[1];
+        instrumentation.runOnMainSync(() -> {
+            model[0] = new AgentRunViewModel(
+                    (android.app.Application) instrumentation.getTargetContext().getApplicationContext(),
+                    online::get);
+            model[0].start(Runnable::run, AgentRunLifecycleDeviceTest::offlineProbeInput,
+                    offlineProbePipeline(work));
+        });
+        instrumentation.waitForIdleSync();
+        drain(work);
+        instrumentation.waitForIdleSync();
+        instrumentation.runOnMainSync(() -> {
+            PipelineSnapshot before = model[0].snapshots().getValue();
+            assertEquals(ChannelBranch.Status.FAILED, before.branch("fb").status);
+            online.set(false);
+            assertFalse(model[0].retryBranch("fb"));
+            assertTrue(work.isEmpty());
+            assertSame(before, model[0].snapshots().getValue());
+            assertTrue(model[0].offline().getValue());
+            model[0].acknowledgeOffline();
+            assertFalse(model[0].offline().getValue());
+            online.set(true);
+            assertTrue(model[0].retryBranch("fb"));
+            assertFalse(work.isEmpty());
+            model[0].stop();
+        });
+    }
+
+    private static ChannelPipeline offlineProbePipeline(Queue<Runnable> work) {
+        AiGateway gateway = new AiGateway(task -> null, new EnumMap<>(AiRequest.Provider.class),
+                provider -> false, null, work::add, System::currentTimeMillis);
+        return new ChannelPipeline(gateway, work::add, System::currentTimeMillis);
+    }
+
+    private static PipelineInput offlineProbeInput() {
+        return new PipelineInput("brief-offline", "Topic", "Goal", "Audience", "Tone", "vi",
+                Collections.emptyList(), Collections.singletonList(
+                        new ChannelTarget("fb", ChannelPlatform.FACEBOOK, 1)));
+    }
+
     @Test public void recreationKeepsPendingRunAndRetryOnlyChangesSelectedBranch() {
         var instrumentation = InstrumentationRegistry.getInstrumentation();
         Intent intent = new Intent(instrumentation.getTargetContext(), AgentRunActivity.class)

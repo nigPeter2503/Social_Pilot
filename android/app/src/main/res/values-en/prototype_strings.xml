@@ -1,4 +1,5 @@
 <resources>
+    <string name="agent_offline">You are offline. Connect to start or retry.</string>
   <string name="sp_back">Back</string>
   <string name="sp_intro_title">Write for two\nchannels from\none brief.</string>
   <string name="sp_intro_subtitle">AI drafts for Facebook and Instagram. Preview, edit and approve each post.</string>

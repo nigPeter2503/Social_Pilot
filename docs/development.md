@@ -96,6 +96,14 @@ Backend đọc cấu hình từ biến môi trường; không đưa App Secret h
   `me/accounts` trả Page. Backend sẽ yêu cầu quyền này cho cả Facebook Page
   và Instagram Professional liên kết. Tài khoản đăng nhập vẫn cần quyền trên
   đúng Page.
+- `FACEBOOK_COMMENT_READ_ENABLED` — mặc định `false`. Khi bật, OAuth xin
+  `pages_read_user_content` cho Facebook Page hoặc `instagram_manage_comments`
+  cho Instagram Professional qua Facebook Login.
+- `FACEBOOK_COMMENT_REPLY_ENABLED` — mặc định `false`. Khi bật, OAuth của
+  Facebook Page xin `pages_manage_engagement` cùng `pages_read_user_content`.
+  Sau khi deploy, cấp lại quyền cho Page cần thử. Kiểm tra quyền thực cấp và
+  comment cha trên đúng kết nối QA trước khi gửi thủ công. Cờ này không đổi
+  scope Instagram.
 
 Đặt đủ các biến trên trong môi trường tiến trình backend, rồi khởi chạy backend tại cổng 8080 và tạo Cloudflare Quick Tunnel tới `http://localhost:8080`. Mỗi lần hostname Quick Tunnel đổi, cập nhật `FACEBOOK_REDIRECT_URI` và Valid OAuth Redirect URI của Meta cùng lúc rồi khởi động lại backend. Tunnel phải còn chạy trong toàn bộ lượt đăng nhập. Dòng log khởi động cho biết app ID, redirect URI, Graph version, độ dài secret, cờ secret từng có khoảng trắng đầu/cuối và tên property source; secret, authorization code, token và URL request không được ghi log. Lỗi Graph tại `code_exchange` chỉ ghi các trường lỗi đã lọc và dấu vân tay SHA-256 8 ký tự của code.
 
