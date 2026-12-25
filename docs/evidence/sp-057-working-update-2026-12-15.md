@@ -1,6 +1,6 @@
 # SP-057 · Working update for the W4–W5 handoff
 
-Prepared by Nguyễn Đức Đạt (M2) on 2026-12-15. This supplement updates the [project report](../sp-057-project-report.md) at [main 1580f453](https://github.com/nigPeter2503/Social_Pilot/tree/1580f453a9325badc02ae75aa078822ec8e38eba). The earlier [report PR #139](https://github.com/nigPeter2503/Social_Pilot/pull/139) targets the December 11 baseline. This update does not replace the release manifest.
+Prepared by Nguyễn Đức Đạt (M2) on 2026-12-15. This supplement updates the [project report](../sp-057-project-report.md) at [main 1580f453](https://github.com/nigPeter2503/Social_Pilot/tree/1580f453a9325badc02ae75aa078822ec8e38eba). The earlier [report PR #139](https://github.com/nigPeter2503/Social_Pilot/pull/139) targets the December 11 baseline. This update does not replace the release manifest. The PR states below are as of December 15. The matrix counts use the December 22 snapshot. Later merges are listed in the project report.
 
 ## What changed after 6939a62a
 
@@ -15,14 +15,14 @@ Actual hours are unavailable for each of the four members. Planned hours and com
 
 ## Reconciliation with SP-056
 
-The [source matrix](https://github.com/nigPeter2503/Social_Pilot/blob/d6273a8b0b656620b0171c63044a059cd663515c/docs/evidence/sp-056/matrix.json) from [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153) is version `working-2026-12-13-v2`, with `locked=false` and `rc=null`. Counting the distinct IDs after excluding optional F3.N2 and F6.N1 gives 44 required rows, including 33 B and 11 N.
+Snapshot: [matrix `working-2026-12-17-v9` at `9e5a6d37`](https://github.com/nigPeter2503/Social_Pilot/blob/9e5a6d37917a3c10f986711af4a782bf4050f6d5/docs/evidence/sp-056/matrix.json) from [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153), with `locked=false` and `rc=null`. The denominator is the **44 required rows** (33 B and 11 N). The two optional rows, F3.N2 and F6.N1, are counted separately. The project report uses the same snapshot and denominator.
 
-| Matrix status | Count | Examples or full list of blockers |
-|---|---:|---|
-| Accepted | 0 | No accepted entries in the working matrix |
-| Partial | 19 | F2.B1, F2.B2, F8.B2, F8.B4 and F8.N1 include earlier evidence |
-| Blocked | 5 | F6.B3, F6.B4, F6.B5, F7.N2, F7.N3 |
-| Undetermined | 20 | Includes F2.B3–B6, F8.B1, F8.B3 and F8.N2 |
+| Matrix status | Required, of 44 | Optional, of 2 | Examples or full list of blockers |
+|---|---:|---:|---|
+| Accepted | 0 | 0 | No accepted entries in the working matrix |
+| Partial | 19 | 0 | F2.B1, F2.B2, F8.B2, F8.B4 and F8.N1 include earlier evidence |
+| Blocked | 5 | 0 | F6.B3, F6.B4, F6.B5, F7.N2, F7.N3 |
+| Undetermined | 20 | 2 | Includes F2.B3–B6, F8.B1, F8.B3 and F8.N2 |
 
 No status has been promoted using a local test. For release, reconcile the locked [SP-056 matrix](https://github.com/nigPeter2503/Social_Pilot/issues/58) with the [SP-052 run](https://github.com/nigPeter2503/Social_Pilot/issues/54) on the same SHA. Record the tester, time, device, actual result and artifact for every change. Recheck video and download access with the recipient before [SP-058 packaging](https://github.com/nigPeter2503/Social_Pilot/issues/60).
 
