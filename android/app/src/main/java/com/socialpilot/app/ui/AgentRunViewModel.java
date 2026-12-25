@@ -1,12 +1,14 @@
 package com.socialpilot.app.ui;
 
+import android.app.Application;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.MainThread;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.AndroidViewModel;
 import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.core.NetworkStatus;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.data.local.BriefDao.BriefSnapshot;
@@ -31,7 +33,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
 /** Owns one explicit run for the lifetime of the preview screen's ViewModel. */
-public final class AgentRunViewModel extends ViewModel {
+public final class AgentRunViewModel extends AndroidViewModel {
     enum State { READY, LOADING, RUNNING, INVALID_INPUT }
     static final class RunInput {
         final PipelineInput input;
@@ -53,6 +55,8 @@ public final class AgentRunViewModel extends ViewModel {
     private final MutableLiveData<State> state = new MutableLiveData<>(State.READY);
     private final MutableLiveData<PipelineSnapshot> snapshots = new MutableLiveData<>();
     private final MutableLiveData<String> handoff = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> offline = new MutableLiveData<>(false);
+    private final NetworkStatus network;
     private ChannelPipeline.Session session;
     private RunInput runInput;
     enum PackageState { SAVING, SAVED, FAILED }
@@ -62,13 +66,30 @@ public final class AgentRunViewModel extends ViewModel {
     private boolean stopped;
     private boolean cleared;
 
+    public AgentRunViewModel(Application application) {
+        this(application, NetworkStatus.of(application));
+    }
+
+    AgentRunViewModel(Application application, NetworkStatus network) {
+        super(application);
+        this.network = network;
+    }
+
     LiveData<State> state() { return state; }
     LiveData<PipelineSnapshot> snapshots() { return snapshots; }
     LiveData<String> handoff() { return handoff; }
+    LiveData<Boolean> offline() { return offline; }
     LiveData<Integer> packageChanges() { return packageChanges; }
     PackageState packageState(String channelId) { return packageStates.get(channelId); }
 
     void acknowledgeHandoff() { handoff.setValue(null); }
+    void acknowledgeOffline() { offline.setValue(false); }
+
+    private boolean requireNetwork() {
+        if (network.isOnline()) return true;
+        offline.setValue(true);
+        return false;
+    }
 
     String account(String channelId) {
         return runInput == null ? null : runInput.accounts.get(channelId);
@@ -148,6 +169,7 @@ public final class AgentRunViewModel extends ViewModel {
 
     private void startPrepared(Executor reader, Callable<RunInput> load, ChannelPipeline pipeline) {
         if (cleared || stopped || session != null || state.getValue() == State.LOADING) return;
+        if (!requireNetwork()) return;
         state.setValue(State.LOADING);
         try {
             reader.execute(() -> {
@@ -188,6 +210,10 @@ public final class AgentRunViewModel extends ViewModel {
         if (cleared || stopped) return;
         if (prepared == null || prepared.input == null) {
             state.setValue(State.INVALID_INPUT);
+            return;
+        }
+        if (!requireNetwork()) {
+            state.setValue(State.READY);
             return;
         }
         runInput = prepared;
@@ -302,10 +328,13 @@ public final class AgentRunViewModel extends ViewModel {
     }
 
     @MainThread
-    void retryBranch(String channelId) {
+    boolean retryBranch(String channelId) {
         if (session != null && session.snapshot().branch(channelId) != null) {
+            if (!requireNetwork()) return false;
             session.retry(channelId);
+            return true;
         }
+        return false;
     }
 
     @MainThread
