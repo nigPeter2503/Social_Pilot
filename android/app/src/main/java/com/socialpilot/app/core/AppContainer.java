@@ -95,7 +95,7 @@ public final class AppContainer {
     public final AiGateway ai;
     /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
-    /** Available only after the AI tables have been registered in the shared Room schema. */
+    /** Durable agent checkpoints and history in the shared Room database (SP-033/034). */
     public final RoomAgentStore agentHistory;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
@@ -168,6 +168,7 @@ public final class AppContainer {
             ai.cancelChannel(scope.channelId, scope.connectionRevision);
             images.cancelChannel(scope.channelId, scope.connectionRevision);
             budgetLedger.forgetChannel(scope.channelId, scope.connectionRevision);
+            // No trusted UTC source yet: retiredAt is device time, so the marker stays pending.
             if (agentHistory != null) agentHistory.forgetChannel(scope.channelId, scope.connectionRevision);
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);

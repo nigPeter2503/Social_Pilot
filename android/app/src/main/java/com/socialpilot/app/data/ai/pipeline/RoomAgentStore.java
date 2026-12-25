@@ -10,6 +10,7 @@ import com.socialpilot.app.domain.agent.PipelineStage;
 import com.socialpilot.app.domain.agent.StageResult;
 import com.socialpilot.app.domain.contract.ai.UsageRecord;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -30,6 +31,7 @@ import org.json.JSONObject;
 public final class RoomAgentStore implements CheckpointStore {
     // Leave headroom for the other columns and the platform cursor window. Never truncate a retry input.
     private static final int MAX_PAYLOAD_BYTES = 512 * 1024;
+    private static final long RETIRED_MARKER_MILLIS = 30L * 86_400_000;
     private static final Logger LOG = Logger.getLogger(RoomAgentStore.class.getName());
     private final RoomDatabase db;
     private final AgentDao dao;
@@ -88,7 +90,7 @@ public final class RoomAgentStore implements CheckpointStore {
         PipelineSnapshot kept = snapshot;
         for (ChannelBranch branch : snapshot.branches) {
             Long through = dao.through(branch.target.channelId);
-            if (through != null && branch.target.connectionRevision <= through) {
+            if ((through != null && branch.target.connectionRevision <= through) || !owned(branch)) {
                 kept = CheckpointPolicy.withoutChannel(kept, branch.target.channelId);
                 if (kept == null) return;
             }
@@ -113,6 +115,11 @@ public final class RoomAgentStore implements CheckpointStore {
             }
         }
         store(row, kept);
+    }
+
+    /** Runs in the write transaction, so a disconnect cannot commit between this check and the write. */
+    private boolean owned(ChannelBranch branch) {
+        return ((AgentDao.Schema) db).ownsAgentRevision(branch.target.channelId, branch.target.connectionRevision);
     }
 
     private void store(AgentDao.Session row, PipelineSnapshot snapshot) {
@@ -194,6 +201,9 @@ public final class RoomAgentStore implements CheckpointStore {
             if (stored == null || stored.revision != expected.revision || owner.equals(row.owner)
                     || row.briefRevision != briefRevision || !parentsMatch(row, stored)) {
                 throw new IllegalArgumentException("Missing, active or stale session");
+            }
+            for (ChannelBranch branch : stored.branches) {
+                if (!owned(branch)) throw new IllegalArgumentException("Channel connection has changed");
             }
             PipelineSnapshot recovered = CheckpointPolicy.recoverFor(input, stored, now);
             row.owner = owner;
@@ -289,15 +299,26 @@ public final class RoomAgentStore implements CheckpointStore {
     }
 
     @Override public void forgetChannel(String channelId, long through) {
+        forgetChannel(channelId, through, null);
+    }
+
+    /**
+     * The first disconnect fixes the retention period; reconnecting never extends it. Without a
+     * trusted UTC reading pass null: the revision is still retired at once and the marker stays.
+     */
+    public void forgetChannel(String channelId, long through, Instant trustedDisconnect) {
         if (channelId == null || channelId.trim().isEmpty() || through <= 0) {
             throw new IllegalArgumentException("Invalid retirement scope");
         }
         db.runInTransaction(() -> {
-            Long previous = dao.through(channelId);
-            if (previous != null && previous >= through) return;
+            AgentDao.Retirement previous = dao.retired(channelId);
+            if (previous != null && previous.throughRevision >= through) return;
             AgentDao.Retirement marker = new AgentDao.Retirement();
             marker.channelId = channelId;
             marker.throughRevision = through;
+            // A later reading cannot reconstruct an unknown first disconnect time.
+            marker.firstDisconnectUtcMs = previous != null ? previous.firstDisconnectUtcMs
+                    : trustedDisconnect == null ? null : Long.valueOf(trustedDisconnect.toEpochMilli());
             dao.retire(marker);
             dao.clearThrough(channelId, through);
             for (AgentDao.Session row : dao.active()) {
@@ -319,6 +340,12 @@ public final class RoomAgentStore implements CheckpointStore {
                 }
             }
         });
+    }
+
+    /** Removes markers 30 days after the first disconnect. Needs trusted UTC, never the device clock. */
+    public int pruneRetired(Instant trustedNow) {
+        long cutoff = Objects.requireNonNull(trustedNow).toEpochMilli() - RETIRED_MARKER_MILLIS;
+        return db.runInTransaction(() -> dao.pruneRetired(cutoff));
     }
 
     private void erase(String sessionId) {

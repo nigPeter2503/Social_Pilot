@@ -12,11 +12,14 @@ import androidx.room.PrimaryKey;
 import androidx.room.Query;
 import java.util.List;
 
-/** AI-owned candidate tables. Only databases that explicitly opt into Schema can supply them. */
+/** AI-owned tables, registered in AppDatabase from version 10. */
 @Dao
 public interface AgentDao {
     interface Schema {
         AgentDao agentDao();
+
+        /** Read inside the checkpoint transaction. Still rejects old callbacks after a marker expires. */
+        boolean ownsAgentRevision(String channelId, long revision);
     }
 
     @Entity(tableName = "agent_sessions", indices = @Index({"briefId", "updatedAt"}))
@@ -36,6 +39,8 @@ public interface AgentDao {
     final class Retirement {
         @PrimaryKey @NonNull public String channelId = "";
         public long throughRevision;
+        /** First disconnect in trusted UTC. Null keeps the marker pending: it is never aged out by guess. */
+        public Long firstDisconnectUtcMs;
     }
 
     /** Metadata only. Displayable text lives in the private checkpoint. Usage lives in the ledger. */
@@ -78,6 +83,9 @@ public interface AgentDao {
             + "ORDER BY updatedAt DESC, rowid DESC")
     List<String> ids(String brief);
     @Query("SELECT throughRevision FROM agent_retired WHERE channelId=:channel") Long through(String channel);
+    @Query("SELECT * FROM agent_retired WHERE channelId=:channel") Retirement retired(String channel);
+    @Query("DELETE FROM agent_retired WHERE firstDisconnectUtcMs IS NOT NULL AND firstDisconnectUtcMs<=:cutoff")
+    int pruneRetired(long cutoff);
     @Query("SELECT * FROM agent_steps WHERE sessionId=:id ORDER BY startedAt, channelId, attempt")
     List<Step> steps(String id);
     @Insert(onConflict = OnConflictStrategy.REPLACE) void putContent(Content row);
