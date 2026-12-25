@@ -110,7 +110,9 @@ public final class EditorHistoryActivity extends AppCompatActivity {
             String image = version.imageReference == null ? "" : "\n"
                     + getString(entry.imageAvailable()
                     ? R.string.history_image_available : R.string.history_image_missing);
-            detail.setText(label + " · " + version.versionId + "\n" + version.text + image);
+            String description = entry.description() == null ? "" : "\n"
+                    + getString(R.string.alt_title) + "\n" + entry.description();
+            detail.setText(label + " · " + version.versionId + "\n" + version.text + image + description);
             detail.setTextSize(16);
             detail.setPadding(0, 16, 0, 8);
             entries.addView(detail);

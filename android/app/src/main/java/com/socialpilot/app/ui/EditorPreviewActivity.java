@@ -146,6 +146,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
             if (binding.aiEditVersion.isEnabled()) aiEditor.launch(new Intent(this, AiTextEditActivity.class)
                     .putExtra(BRIEF_ID, briefId).putExtra(CHANNEL_ID, channelId));
         });
+        binding.editAltText.setOnClickListener(view -> {
+            if (binding.editAltText.isEnabled()) aiEditor.launch(new Intent(this, AltTextActivity.class)
+                    .putExtra(BRIEF_ID, briefId).putExtra(CHANNEL_ID, channelId));
+        });
         binding.openPublishedPost.setOnClickListener(view -> openPublishedPost(publishHistory.isEmpty() ? null : publishHistory.get(0)));
         renderMode();
         observePublishJobs();
@@ -327,6 +331,8 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
         binding.aiEditVersion.setEnabled(loaded && !busy && !enqueueing && current != null
                 && !changed && !draftConflict && !imageMissing && errorStatus == 0);
+        binding.editAltText.setVisibility(current != null && current.imageReference != null ? View.VISIBLE : View.GONE);
+        binding.editAltText.setEnabled(binding.aiEditVersion.isEnabled() && currentImage != null);
         boolean approved = current != null && target != null && current.versionId.equals(target.approvedVersionId);
         boolean problem = changed || draftConflict || errorStatus != 0 || saveFailed || !captionAllowed || !imageAllowed;
         int statusColor = problem ? R.color.sp_warning : approved ? R.color.sp_success : R.color.sp_muted;
@@ -762,9 +768,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         renderPreview();
         container.io.execute(() -> {
             try {
-                container.database.editor().saveVersion(new ContentVersion(UUID.randomUUID().toString(),
+                new com.socialpilot.app.data.repository.VersionMediaStore(container.database)
+                        .saveVersion(new ContentVersion(UUID.randomUUID().toString(),
                         briefId, channelId, expectedId, text, image, System.currentTimeMillis()),
-                        expectedId, briefRevision);
+                        null, expectedId, briefRevision);
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     if (leaveAfterSave) finish();

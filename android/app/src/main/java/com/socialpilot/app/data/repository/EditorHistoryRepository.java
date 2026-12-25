@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.UUID;
 
 public final class EditorHistoryRepository {
-    public record Entry(ContentVersionEntity version, boolean imageAvailable) {}
+    public record Entry(ContentVersionEntity version, boolean imageAvailable, String description) {}
     public record History(long briefUpdatedAt, String currentVersionId,
             String approvedVersionId, List<Entry> entries) {}
     public enum RestoreResult { RESTORED, STALE, IMAGE_UNREADABLE, ERROR }
@@ -31,7 +31,9 @@ public final class EditorHistoryRepository {
             if (brief == null || link == null) return null;
             List<Entry> entries = new ArrayList<>();
             for (var version : database.editor().history(briefId, channelId)) {
-                entries.add(new Entry(version, images.file(version.imageReference) != null));
+                var media = database.versionMedia().find(version.versionId);
+                entries.add(new Entry(version, images.file(version.imageReference) != null,
+                        media == null ? null : media.altText));
             }
             return new History(brief.updatedAt, link.currentVersionId, link.approvedVersionId, entries);
         });
@@ -44,11 +46,20 @@ public final class EditorHistoryRepository {
             if (source == null) return RestoreResult.STALE;
             // The file can disappear or become unreadable while confirmation is open.
             if (source.imageReference != null) {
-                Bitmap verified = decode(source.imageReference, 512);
-                if (verified == null) return RestoreResult.IMAGE_UNREADABLE;
-                verified.recycle();
+                var media = database.versionMedia().find(sourceVersionId);
+                if (media == null) {
+                    Bitmap verified = decode(source.imageReference, 512);
+                    if (verified == null) return RestoreResult.IMAGE_UNREADABLE;
+                    verified.recycle();
+                } else {
+                    var verified = PreviewImageInspector.inspect(images.file(source.imageReference));
+                    if (verified == null) return RestoreResult.IMAGE_UNREADABLE;
+                    verified.bitmap.recycle();
+                    if (!media.imageReference.equals(source.imageReference)
+                            || !media.sha256.equals(verified.sha256)) return RestoreResult.IMAGE_UNREADABLE;
+                }
             }
-            database.editor().restoreVersion(briefId, channelId, sourceVersionId,
+            new VersionMediaStore(database).restoreVersion(briefId, channelId, sourceVersionId,
                     UUID.randomUUID().toString(), expectedCurrentVersionId,
                     expectedBriefUpdatedAt, System.currentTimeMillis());
             return RestoreResult.RESTORED;
