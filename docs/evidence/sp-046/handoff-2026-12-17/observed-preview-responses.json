@@ -1,0 +1,1980 @@
+{
+  "O04": {
+    "u1": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "AVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 1,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 2000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-REACTION",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-SHARE",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": 50.0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 3000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-REACTION",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-SHARE",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 3000,
+            "collectedAt": 3000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-FOLLOWER",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    },
+    "u2": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "AVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 10,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 4000,
+          "end": 6000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 4000,
+            "collectedAt": 4000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-REACTION",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 5000,
+            "collectedAt": 5000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 6000,
+            "collectedAt": 6000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-SHARE",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": 50.0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 4000,
+          "end": 7000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 4000,
+            "collectedAt": 4000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-REACTION",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 5000,
+            "collectedAt": 5000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 6000,
+            "collectedAt": 6000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-SHARE",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 20,
+            "missingReason": null,
+            "observedAt": 7000,
+            "collectedAt": 7000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-FOLLOWER",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    }
+  },
+  "O05": {
+    "u1": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "AVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 3,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 2000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-REACTION",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-SHARE",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": 150.0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 3000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-REACTION",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 1,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-SHARE",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 3000,
+            "collectedAt": 3000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u1-FOLLOWER",
+            "collectionId": "synthetic-collection-u1",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    },
+    "u2": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "PARTIAL",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 10,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 4000,
+          "end": 6000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 4000,
+            "collectedAt": 4000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-REACTION",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 5000,
+            "collectedAt": 5000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 6000,
+            "collectedAt": 6000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-SHARE",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": null,
+        "nullReason": "ZERO_DENOMINATOR",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 4000,
+          "end": 7000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 4000,
+            "collectedAt": 4000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-REACTION",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 5000,
+            "collectedAt": 5000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 6000,
+            "collectedAt": 6000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-SHARE",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 7000,
+            "collectedAt": 7000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-u2-FOLLOWER",
+            "collectionId": "synthetic-collection-u2",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    }
+  },
+  "O06": {
+    "boundary": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "AVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 10,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 30000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-REACTION",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 10000,
+            "collectedAt": 10000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 30000,
+            "collectedAt": 30000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-SHARE",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": 50.0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 30000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-REACTION",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 10000,
+            "collectedAt": 10000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 30000,
+            "collectedAt": 30000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-SHARE",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 20,
+            "missingReason": null,
+            "observedAt": 30000,
+            "collectedAt": 30000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-boundary-FOLLOWER",
+            "collectionId": "synthetic-collection-boundary",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    },
+    "counters-too-wide": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "UNAVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": null,
+        "nullReason": "OBSERVATION_WINDOW_EXCEEDED",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 30001
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-REACTION",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 10000,
+            "collectedAt": 10000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 30001,
+            "collectedAt": 30001,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-SHARE",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": null,
+        "nullReason": "OBSERVATION_WINDOW_EXCEEDED",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 30001
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-REACTION",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 10000,
+            "collectedAt": 10000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 30001,
+            "collectedAt": 30001,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-SHARE",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 20,
+            "missingReason": null,
+            "observedAt": 30001,
+            "collectedAt": 30001,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-counters-too-wide-FOLLOWER",
+            "collectionId": "synthetic-collection-counters-too-wide",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    },
+    "follower-too-late": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "PARTIAL",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 10,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 20000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-REACTION",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 10000,
+            "collectedAt": 10000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 20000,
+            "collectedAt": 20000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-SHARE",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": null,
+        "nullReason": "OBSERVATION_WINDOW_EXCEEDED",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 30001
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-REACTION",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 3,
+            "missingReason": null,
+            "observedAt": 10000,
+            "collectedAt": 10000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 5,
+            "missingReason": null,
+            "observedAt": 20000,
+            "collectedAt": 20000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-SHARE",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 20,
+            "missingReason": null,
+            "observedAt": 30001,
+            "collectedAt": 30001,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-follower-too-late-FOLLOWER",
+            "collectionId": "synthetic-collection-follower-too-late",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    }
+  },
+  "O07": {
+    "zero": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "AVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 2000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-REACTION",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-SHARE",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": 0.0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 3000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-REACTION",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-SHARE",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 3000,
+            "collectedAt": 3000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-zero-FOLLOWER",
+            "collectionId": "synthetic-collection-zero",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    },
+    "missing-follower": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "PARTIAL",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": 0,
+        "nullReason": null,
+        "status": "AVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 2000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-REACTION",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-SHARE",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": null,
+        "nullReason": "MISSING_COMPONENT",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 3000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-REACTION",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-SHARE",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": null,
+            "missingReason": "PROVIDER_OMITTED",
+            "observedAt": 3000,
+            "collectedAt": 3000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-follower-FOLLOWER",
+            "collectionId": "synthetic-collection-missing-follower",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    },
+    "missing-share": {
+      "contractVersion": "0.2.0",
+      "context": {
+        "scope": {
+          "channelId": "synthetic-channel",
+          "accountId": "synthetic-account",
+          "revision": 7,
+          "apiVersion": "v27.0",
+          "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "localPostId": "synthetic-local",
+        "externalPostId": "synthetic-native"
+      },
+      "status": "UNAVAILABLE",
+      "engagement": {
+        "definitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "COUNT",
+        "labelVi": "Tổng tương tác quan sát",
+        "labelEn": "Observed engagement total",
+        "value": null,
+        "nullReason": "MISSING_COMPONENT",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 2000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-REACTION",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": null,
+            "missingReason": "PROVIDER_OMITTED",
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-SHARE",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "rate": {
+        "definitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+        "definitionVersion": 1,
+        "unit": "PERCENT",
+        "labelVi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+        "labelEn": "Observed engagement / current Page followers",
+        "value": null,
+        "nullReason": "MISSING_COMPONENT",
+        "status": "UNAVAILABLE",
+        "observationWindow": {
+          "start": 0,
+          "end": 3000
+        },
+        "provenance": [
+          {
+            "kind": "REACTION",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 0,
+            "collectedAt": 0,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-REACTION",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "COMMENT_TOPLEVEL",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+            "value": 0,
+            "missingReason": null,
+            "observedAt": 1000,
+            "collectedAt": 1000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-COMMENT_TOPLEVEL",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "SHARE",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-local",
+            "definitionId": "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+            "value": null,
+            "missingReason": "PROVIDER_OMITTED",
+            "observedAt": 2000,
+            "collectedAt": 2000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-SHARE",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          },
+          {
+            "kind": "FOLLOWER",
+            "scope": {
+              "channelId": "synthetic-channel",
+              "accountId": "synthetic-account",
+              "revision": 7,
+              "apiVersion": "v27.0",
+              "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "entityId": "synthetic-channel",
+            "definitionId": "follower-FACEBOOK_PAGE-v27.0-v1",
+            "value": 2,
+            "missingReason": null,
+            "observedAt": 3000,
+            "collectedAt": 3000,
+            "observedAtBasis": "COLLECTION",
+            "source": "MO_PHONG",
+            "snapshotId": "synthetic-snapshot-missing-share-FOLLOWER",
+            "collectionId": "synthetic-collection-missing-share",
+            "sourceRef": "synthetic/source"
+          }
+        ]
+      },
+      "providerAtomicSnapshot": false,
+      "observedAtBasis": "COLLECTION",
+      "contractDecision": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+const verifyInstalled=require('./installed.cjs').verify;const digestInstalled=f=>require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex');
+const fs=require('fs'),path=require('path'),cp=require('child_process');const sp=process.argv[2],serial=process.argv[3],classes=process.argv[4];
+const adb='C:/Users/ASUS/AppData/Local/Android/Sdk/platform-tools/adb.exe',root=path.join(__dirname,'source',sp,'android/app/build/outputs/apk'),file=path.join(__dirname,sp+'-'+serial+'-device.txt');let log='';
+function run(args){try{const s=cp.execFileSync(adb,['-s',serial,...args],{encoding:'utf8',maxBuffer:8e6});log+=s;if(args[0]==='install'&&(!/Success/.test(s)||/Failure/.test(s)))throw Error('Install rejected '+s);return s;}catch(e){log+=(e.stdout||'')+'\n'+(e.stderr||'');throw e;}finally{fs.writeFileSync(file,log);}}
+try{const id=JSON.parse(fs.readFileSync(path.join(root,'debug/output-metadata.json'))).applicationId;if(!id.includes('.qa.'))throw Error('Not QA package');
+run(['install','-r','-t',path.join(root,'debug/app-debug.apk')]);run(['install','-r','-t',path.join(root,'androidTest/debug/app-debug-androidTest.apk')]);
+const installed=[verifyInstalled(serial,id,digestInstalled(root+'/debug/app-debug.apk')),verifyInstalled(serial,id+'.test',digestInstalled(root+'/androidTest/debug/app-debug-androidTest.apk'))];log+='\nINSTALLED_BYTES '+JSON.stringify(installed)+'\n';
+run(['shell','svc','data','enable']);run(['emu','gsm','data','home']);run(['shell','svc','wifi','enable']);
+const result=run(['shell','am','instrument','-w','-r','-e',classes?'class':'package',classes||'com.socialpilot.app.feature',id+'.test/'+(['sp050','sp043'].includes(sp)?'com.socialpilot.app.feature.LifecycleProbeRunner':'androidx.test.runner.AndroidJUnitRunner')]);
+if(!/OK \(\d+ tests?\)/.test(result)||/FAILURES!!!|shortMsg=|Process crashed/.test(result))throw Error('Device suite failed; inspect '+file);
+const receipt={sp,serial,package:id,actual:'PASS',installed,result:result.match(/OK \(\d+ tests?\)/)[0],passed:(result.match(/INSTRUMENTATION_STATUS_CODE: 0\b/g)||[]).length,skipped:(result.match(/INSTRUMENTATION_STATUS_CODE: -[34]\b/g)||[]).length,log:require('path').basename(file),logSha256:digestInstalled(file),at:new Date().toISOString()};fs.writeFileSync(file.replace('.txt','.json'),JSON.stringify(receipt,null,2));console.log(receipt);
+}catch(e){console.error(e.message);console.log(log.slice(-4000));process.exitCode=1;}
