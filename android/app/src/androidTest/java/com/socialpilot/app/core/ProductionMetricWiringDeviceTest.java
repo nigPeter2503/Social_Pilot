@@ -17,7 +17,7 @@ public class ProductionMetricWiringDeviceTest {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         AppContainer container = app.container();
-        assertEquals(9, container.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(10, container.database.getOpenHelper().getWritableDatabase().getVersion());
         assertEquals("socialpilot.db", new java.io.File(container.database.getOpenHelper().getDatabaseName()).getName());
         assertNotNull(container.publishedPosts);
         assertNotNull(container.comments());

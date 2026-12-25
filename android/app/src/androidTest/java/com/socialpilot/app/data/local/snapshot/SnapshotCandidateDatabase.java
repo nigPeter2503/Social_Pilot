@@ -28,4 +28,6 @@ public abstract class SnapshotCandidateDatabase extends AppDatabase implements R
     @Override public final com.socialpilot.app.data.local.analytics.ProjectionQueries analyticsProjections() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
 
     @Override public final com.socialpilot.app.data.local.analytics.ProjectionExecutionQueries analyticsExecutions() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
+
+    @Override public final com.socialpilot.app.data.ai.pipeline.AgentDao agentDao() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
 }

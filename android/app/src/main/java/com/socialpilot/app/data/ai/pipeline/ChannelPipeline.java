@@ -97,6 +97,11 @@ public final class ChannelPipeline {
         this.images = images;
     }
 
+    /** Bind one brief's immutable editor parents without sharing them with other sessions. */
+    public ChannelPipeline forCheckpoints(RoomAgentStore store) {
+        return new ChannelPipeline(gateway, workers, clock, store, images, wasRetired);
+    }
+
     /** Starts one branch per target of a validated input. Safe to call from the main thread. */
     public Session start(PipelineInput input, Observer observer) {
         List<ChannelBranch> branches = new ArrayList<>();
