@@ -192,6 +192,24 @@ ID, mọi lượt thử tiếp theo chỉ đọc và xác minh permalink. Instag
 editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #125 là
 đầu vào của đường gửi trong bản tích hợp.
 
+### SP-033 và SP-034 · Lượt 9→10 cho phiên agent
+
+Đạt giữ lượt 9→10 trong [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158). Base là v9 của SP-026 ở [#166](https://github.com/nigPeter2503/Social_Pilot/pull/166). #158 chỉ merge sau #166. Nếu `9.json` trên `main` khác bản đã ghép, phải ghép và chạy lại nâng cấp trước khi merge.
+
+| Bảng | Vai trò | Khi ngắt kênh A tại revision r |
+|---|---|---|
+| `agent_sessions` | Snapshot của phiên theo brief, kèm revision của brief và version cha. Phiên đã xóa chỉ còn dấu không có nội dung | Bỏ nhánh A có revision từ r trở xuống, giữ nhánh B |
+| `agent_steps` | Metadata của từng attempt, ghép ledger qua `requestId` | Xóa dòng của A có revision từ r trở xuống |
+| `agent_step_content` | Đầu vào của người dùng và kết quả đã lọc cho từng attempt, không có chỉ dẫn hệ thống | Xóa cùng bước tương ứng |
+| `agent_retired` | Dấu kênh đã ngắt, không chứa nội dung | Giữ mốc revision lớn nhất và thời điểm ngắt đầu tiên |
+
+- Trong transaction ghi, store kiểm nhánh còn thuộc revision đang có trong `channels`. Callback của revision cũ bị từ chối cả khi dấu ngắt đã được dọn. `REAUTH_REQUIRED` vẫn giữ phiên đã lưu, `DISCONNECTED` thì không.
+- `firstDisconnectUtcMs` chỉ nhận giờ UTC đáng tin và không đổi khi ngắt hoặc kết nối lại. App chưa có nguồn giờ này nên giá trị là null. Dữ liệu vẫn được xóa ngay, dấu ngắt ở trạng thái chờ và không bị dọn theo giờ máy.
+- `pruneRetired` dọn dấu đủ 30 ngày từ lần ngắt đầu. Chưa có nơi gọi trong production vì còn chờ nguồn UTC backend của Minh.
+- Xóa phiên hoặc ngắt kênh không giải phóng khoản đang giữ trong ledger.
+
+**Thứ tự các lượt sau.** Đạt xác nhận agent 9→10, alt text của SP-039 10→11, reply dùng chung của SP-043/SP-044 11→12, mục tiêu của SP-048 12→13, báo cáo tuần của SP-050 13→14. Mỗi số chỉ có hiệu lực khi lượt liền trước đã vào `main`. Owner lấy SHA và export của lượt đó làm base.
+
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|
 | Minh | Mapping danh tính external, publish tuple và revision guard. [SP-024](https://github.com/nigPeter2503/Social_Pilot/issues/26) áp dụng N1 giữ dấu vết tối đa 30 ngày. Bàn giao quy tắc đối soát cho queue production |

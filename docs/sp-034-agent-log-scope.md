@@ -24,4 +24,4 @@ Metadata dùng danh sách trường cho phép. Không chuyển object request/re
 
 `AgentLogScopeFixtureTest` kiểm ba ca offline trong bộ nhớ. Hai kênh có kết quả thành công và lỗi/hủy, phân biệt số 0, usage thiếu và phí ước tính. Không sao chép prompt hay delta giả chứa chuỗi nhạy cảm. Terminal lặp, số liệu từ attempt khác, xóa phiên, xóa theo revision và callback đến muộn đều có assertion. Có thể chạy `gradlew.bat --offline :app:testDebugUnitTest --tests '*AgentLogScopeFixtureTest'` trong `android/`.
 
-Đọc lại khi offline sau restart, transaction Room, UI/export và bỏ sót dòng sau xóa thật còn `NOT_RUN`. Thiện và Nghị có thể đối chiếu fixture trước. Minh nhận quy tắc hook theo revision để nối cùng SP-024 khi storage/version được chốt.
+Từ v10, `AppDatabase` giữ nhật ký theo phiên. Đọc lại sau restart, transaction Room và chặn ghi sau khi xóa đã kiểm trên AVD API 37, xem [hồ sơ ngày 25/12/2026](evidence/sp-033-034-room-v10-2026-12-25.md). Export nhật ký còn `NOT_RUN`.
