@@ -22,7 +22,7 @@ import com.socialpilot.app.data.local.analytics.*;
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
         CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
         SnapshotRows.Definition.class, SnapshotRows.Header.class, SnapshotRows.Sample.class,
-        SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class}, version = 8, exportSchema = true)
+        SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class}, version = 9, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
         RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema {
     public static final String FILE_NAME = "socialpilot.db";
@@ -37,7 +37,7 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
     public static RoomDatabase.Builder<AppDatabase> builder(Context context, String name) {
         return Room.databaseBuilder(context, AppDatabase.class, name)
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
-                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8);
+                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9);
     }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -162,6 +162,14 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
             db.execSQL("CREATE INDEX index_analytics_projection_executions_queryKey ON analytics_projection_executions(queryKey)");
         }
     };
+    public static final Migration MIGRATION_8_9 = new Migration(8, 9) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE publish_jobs ADD COLUMN preparedInstagramContainerId TEXT");
+            db.execSQL("ALTER TABLE publish_jobs ADD COLUMN instagramStepAttempts INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE publish_jobs ADD COLUMN instagramRetryAtMillis INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
     @Override public abstract ProjectionQueries analyticsProjections();
     @Override public abstract ProjectionExecutionQueries analyticsExecutions();
     @Override public abstract CommentSyncDao commentSync();
