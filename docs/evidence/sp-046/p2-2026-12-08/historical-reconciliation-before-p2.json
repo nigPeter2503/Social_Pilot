@@ -1,0 +1,53 @@
+{
+  "assessmentDate": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "verifiedRemoteMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "live": "NOT_RUN",
+  "metaRequests": 0,
+  "externalWrites": 0,
+  "ticket": "SP-046",
+  "status": "NOT_RUN",
+  "codeRevision": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
+  "codeState": "SOURCE_COMMITTED",
+  "sourceOverlaySha256": "943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e",
+  "consumerContractRevision": "0.1.0",
+  "appDatabaseVersion": 5,
+  "productionGate": "WAIT_MAIN_V7_SHA_THEN_7_TO_8",
+  "T1": null,
+  "T2": null,
+  "snapshotIds": [],
+  "collectionIds": [],
+  "expected": null,
+  "actual": null,
+  "coverage": null,
+  "excludedSamples": [],
+  "reason": "No real app T1/T2. Local SP-045 production v7 has FAKE persistence proof; main remains v6. Candidate Snapshot/plan/projection evidence is separate from production v8/live.",
+  "blockers": [
+    {
+      "owner": "Normal #119 review/merge owners",
+      "required": "Publish/review v7 under separate authorization; exact main v7 SHA after merge; agent did not push/merge"
+    },
+    {
+      "owner": "Nghị",
+      "required": "Rebase #127 onto that v7 SHA, register 7->8, integrate production callback hooks and cleanup, run fresh/all 1–7 upgrades and production consumer tests"
+    },
+    {
+      "owner": "Minh + live test owner",
+      "required": "Current per-operation/metric/query/media/version grants plus explicit live scope/request budget"
+    },
+    {
+      "owner": "Thiện",
+      "required": "ACK new source/binding revision after production integration; old ACK is historical"
+    }
+  ],
+  "candidateVerification": "sp-046-current-verification.json",
+  "historicalManifest": "docs/evidence/sp-046/preparation-2026-12-08/historical-2026-12-01-reconciliation.json",
+  "consumerAck": {
+    "status": "HISTORICAL_NOT_PRODUCTION_ACCEPTANCE",
+    "newRevisionAck": "PENDING"
+  },
+  "captureParentHead": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
+  "sourceCommit": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
+  "sourceState": "SOURCE_COMMITTED",
+  "sourcePublication": "docs/evidence/sp-046/preparation-2026-12-08/publication.json"
+}

@@ -1,0 +1,92 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "kind": "OFFLINE_SHARES_DIAGNOSTIC_PREPARATION_NOT_LIVE",
+  "captureParentHead": "754f9695441e66622d056ace13578d8ce92ad45f",
+  "newMetaGet": 0,
+  "emulatorBooted": false,
+  "apkInstalled": false,
+  "credentialsOrKeystoreRead": false,
+  "rawDatabaseReadOrExported": false,
+  "productionCodeChanged": false,
+  "roomWrites": 0,
+  "configurationAudit": {
+    "scope": "KNOWN_DOTENV_PATHS_IN_21_WORKSPACE_CHECKOUTS_AND_CURRENT_CHILD_PROCESS_ENV_ONLY",
+    "knownFilesChecked": 21,
+    "appConfigValuesFound": 0,
+    "processAppConfigPresent": false,
+    "generatedBuildConfigs": [
+      {
+        "variant": "androidTest\\debug\\com\\socialpilot\\app\\test\\BuildConfig.java",
+        "values": {
+          "SOCIALPILOT_OAUTH_API_BASE_URL": {
+            "protocol": "https:",
+            "host": "127.0.0.1",
+            "port": "",
+            "credentialsInUrl": false
+          }
+        }
+      },
+      {
+        "variant": "debug\\com\\socialpilot\\app\\BuildConfig.java",
+        "values": {
+          "SOCIALPILOT_OAUTH_API_BASE_URL": {
+            "protocol": "https:",
+            "host": "127.0.0.1",
+            "port": "",
+            "credentialsInUrl": false
+          }
+        }
+      }
+    ],
+    "notRemoteDeploymentOrGrantIssuanceProof": true
+  },
+  "newTests": {
+    "production": {
+      "tests": 834,
+      "suites": 62,
+      "failures": 0,
+      "errors": 0
+    },
+    "v7": {
+      "tests": 812,
+      "suites": 60,
+      "failures": 0,
+      "errors": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 74
+    }
+  },
+  "nodeTests": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "newProtocolCases": 3
+  },
+  "newJvmDecoderCases": 6,
+  "v7OverlayMatches": true,
+  "sourceManifest": "docs/evidence/sp-046/shares-route-2026-12-12/source-manifest.json",
+  "report": "docs/sp-046-shares-route-2026-12-12.md",
+  "proposal": "docs/contracts/sp046-shares-object-proposal.json",
+  "preferredNextPhase": "SHARES_OBJECT_D1",
+  "newProposedGet": 1,
+  "newApprovedGet": 0,
+  "newUsedGet": 0,
+  "needsAppSecretOrBackendForD1": false,
+  "runtimeProbeAndPreflight": "NOT_RUN_IN_THIS_OFFLINE_SESSION_REQUIRED_AFTER_APPROVAL",
+  "sharesRootCause": "UNRESOLVED_NO_NEW_PROVIDER_OBSERVATION",
+  "mediaInputStill": "UNVERIFIED_CALLER_INPUT",
+  "sharesAvailable": false,
+  "existingBudget": {
+    "approved": 21,
+    "used": 7,
+    "frozen": 14
+  },
+  "automaticResume": false,
+  "ticketComplete": false,
+  "providerEscalationSent": false,
+  "commentOrReviewRequestSent": false
+}

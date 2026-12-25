@@ -1,0 +1,109 @@
+{
+  "ticket": "SP-046",
+  "executionHarnessSource": "76b6ce796949ed0997071eb476a7f533afd55d27",
+  "productionProjectionSourceUnchanged": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "cloneAppSourceUnchanged": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+  "cloneSchema": 7,
+  "productionSourceSchema": 8,
+  "mainSourceSchema": 7,
+  "productionV8NotInstalled": true,
+  "compiledTestApk": {
+    "testApkSha256": "7aaa3eb11c918191ce5a95d5ab03dca3cee10f945aeeadb594032aaca6caac0a",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "installed": false
+  },
+  "runtimeInstalledTestApkSha256": "7aaa3eb11c918191ce5a95d5ab03dca3cee10f945aeeadb594032aaca6caac0a",
+  "preparedSourceManifest": "docs/evidence/sp-046/public-share-preparation-2026-12-12/source-manifest.json",
+  "runtimeHelperFiles": [
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/PublicShareReplay.java",
+      "sha256": "26e7fe8417151e56459fb73c7c431e789287296f2b92965443b84014f5b63eef",
+      "sha256Lf": "ab5b0e588e4212df1ebe4d9b9a8f451a2d7ff446478e7ace22612f841377897a",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/gate.cjs",
+      "sha256": "50d5ae9a2174ade01b136961c9119cf0999b9deee6855cef5e5b2282b6a8fba0",
+      "sha256Lf": "50d5ae9a2174ade01b136961c9119cf0999b9deee6855cef5e5b2282b6a8fba0",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/run-phase.ps1",
+      "sha256": "436a02f9ac015d57a1961e6463a3380fe163cae0a8773343dc851761eb7e4f3b",
+      "sha256Lf": "436a02f9ac015d57a1961e6463a3380fe163cae0a8773343dc851761eb7e4f3b",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/local046.ps1",
+      "sha256": "76f6821f2243dfdf6e48d9a4cd4184a67f85da4cc54239b8e3f8e5a914c5038a",
+      "sha256Lf": "76f6821f2243dfdf6e48d9a4cd4184a67f85da4cc54239b8e3f8e5a914c5038a",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/start.ps1",
+      "sha256": "2c3fef9c6b028410cde91be6b52d29c5d52b596cef241526a70d9c8eb234dc05",
+      "sha256Lf": "2c3fef9c6b028410cde91be6b52d29c5d52b596cef241526a70d9c8eb234dc05",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/preflight.ps1",
+      "sha256": "57b323fee3ba971160bf7775205bc377bd667e28c43989e6ac3fa79a07eb12e9",
+      "sha256Lf": "57b323fee3ba971160bf7775205bc377bd667e28c43989e6ac3fa79a07eb12e9",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/probes.ps1",
+      "sha256": "dc22cc49ddb594d748772452ccbc6bc4c5af33cd11a888c14e234604a72000cf",
+      "sha256Lf": "dc22cc49ddb594d748772452ccbc6bc4c5af33cd11a888c14e234604a72000cf",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/preserve.cjs",
+      "sha256": "d7146f687ac3a8793fa5e033c03770104323c036301de77dce724e1cd62be9bc",
+      "sha256Lf": "34838b5b613a977ddc147374cd6ed837e3af4e18e47dbb14509d142d461623ef",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/preserve-first-failed.cjs",
+      "sha256": "3de920b0d427e3dcf934742bb76b50a6065f10e24fcd5de7473df322bd038bae",
+      "sha256Lf": "9495bfa5aaabe2fdfcf33cdd033f0236dd55ca34bc30ac80efc8b5c2ade659cb",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/read-db.cjs",
+      "sha256": "95fe66dc79502c9e4c3e5232993866258b8e9f4d5131d7893bd9222766f9530c",
+      "sha256Lf": "95fe66dc79502c9e4c3e5232993866258b8e9f4d5131d7893bd9222766f9530c",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    },
+    {
+      "path": "docs/evidence/sp-046/public-share-live-2026-12-12/cleanup.ps1",
+      "sha256": "e85f8323905d4cd83acbb7a7e06d1376b10dda34f6b1f185c1f1ebe817aed060",
+      "sha256Lf": "e85f8323905d4cd83acbb7a7e06d1376b10dda34f6b1f185c1f1ebe817aed060",
+      "sha256Meaning": "EXECUTED_CAPTURE_RAW_BYTES_BEFORE_GIT_LINE_ENDING_NORMALIZATION"
+    }
+  ],
+  "productionReplayFiles": [
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/AnalyticsProjector.java",
+      "sha256Lf": "c2554fd82b10ef3ff166155c0fbfc4fe8e1db293356fa8b8fcb0410c7c0172d2"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/analytics/AnalyticsCalculator.java",
+      "sha256Lf": "a241b2922fa2784862dc738c44d18d5cbe2e921df8b9238dae976fda093d9f20"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/EngagementDefinitions.java",
+      "sha256Lf": "700bf4151ccb8fcb76b62d2ce1622749bbc8a3b7c0df0559d0d4304f4d49aac7"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/SnapshotProjectionInputs.java",
+      "sha256Lf": "12f3d536ae5a86586e214e8a6c860488260afd0c855d87bc295ffe1a7e2612e4"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/DefaultAnalyticsProvider.java",
+      "sha256Lf": "f92cdbbc34aed021b0f137e1c45965002c5604d82e3fb9f71a97a77043778253"
+    }
+  ],
+  "noAndroidBackendOrSchemaCodeChangedThisRun": true,
+  "rawUserDatabaseTokenAuthorizationKeystoreCursorCommitted": false
+}

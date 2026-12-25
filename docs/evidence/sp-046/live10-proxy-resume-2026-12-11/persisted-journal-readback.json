@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "externalAccountId": "1427548503779474",
+      "connectionRevision": 1,
+      "apiVersion": "v27.0",
+      "postId": "1427548503779474_122109617565532657",
+      "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+      "query": "FB_REACTIONS",
+      "ownershipEvidenceRef": "sp046-fb-owner-readback-O1",
+      "decisionRef": "4b42a2aa-26f4-4816-bf1e-2b79af09fe09",
+      "grantIdentity": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+      "mediaType": "IMAGE",
+      "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+      "definitions": [
+        {
+          "aggregation": "TOTAL",
+          "componentDefinitionIds": [],
+          "definitionId": "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "entityType": "POST",
+          "measurementKind": "CUMULATIVE",
+          "measurementWindow": "CUMULATIVE_COUNTER",
+          "metricKey": "REACTION_COUNT",
+          "permitsNegative": false,
+          "providerFilter": "all",
+          "providerMetricName": "reactions.summary.total_count",
+          "unit": "COUNT"
+        }
+      ],
+      "metrics": {
+        "REACTION_COUNT": {
+          "availability": "AVAILABLE",
+          "operation": "READ_POST_METRICS",
+          "reasonCode": "SP045_POST_PROBE",
+          "verifiedAt": "2026-12-11T14:08:44Z"
+        }
+      },
+      "operation": {
+        "availability": "AVAILABLE",
+        "operation": "READ_POST_METRICS",
+        "reasonCode": "SP045_POST_PROBE",
+        "verifiedAt": "2026-12-11T14:08:44Z"
+      }
+    },
+    {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "externalAccountId": "1427548503779474",
+      "connectionRevision": 1,
+      "apiVersion": "v27.0",
+      "postId": "1427548503779474_122109617565532657",
+      "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+      "query": "FB_COMMENTS_TOPLEVEL",
+      "ownershipEvidenceRef": "sp046-fb-owner-readback-O1",
+      "decisionRef": "81268629-0c52-493e-82a9-446ec2f1159b",
+      "grantIdentity": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+      "mediaType": "IMAGE",
+      "mediaVerification": "UNVERIFIED_CALLER_INPUT",
+      "definitions": [
+        {
+          "aggregation": "TOTAL",
+          "componentDefinitionIds": [],
+          "definitionId": "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "entityType": "POST",
+          "measurementKind": "CUMULATIVE",
+          "measurementWindow": "CUMULATIVE_COUNTER",
+          "metricKey": "COMMENT_COUNT",
+          "permitsNegative": false,
+          "providerFilter": "filter=toplevel",
+          "providerMetricName": "comments.summary.total_count",
+          "unit": "COUNT"
+        }
+      ],
+      "metrics": {
+        "COMMENT_COUNT": {
+          "availability": "AVAILABLE",
+          "operation": "READ_POST_METRICS",
+          "reasonCode": "SP045_POST_PROBE",
+          "verifiedAt": "2026-12-11T14:09:00Z"
+        }
+      },
+      "operation": {
+        "availability": "AVAILABLE",
+        "operation": "READ_POST_METRICS",
+        "reasonCode": "SP045_POST_PROBE",
+        "verifiedAt": "2026-12-11T14:09:00Z"
+      }
+    }
+  ],
+  "share": {
+    "query": "FB_SHARES",
+    "journalEntryPresent": false,
+    "available": false,
+    "verifyDecision": "NOT_VERIFIED_PARTIAL_PROVIDER_OMITTED"
+  },
+  "genericCapabilitiesUnchanged": true
+}

@@ -1,0 +1,13 @@
+{
+  "boot": "READY",
+  "policyRoute": "default via 10.0.2.2 wlan0",
+  "bootProxyIgnored": false,
+  "activeNetwork": "Active default network: 100",
+  "graphArm": "{}",
+  "avd": "SP045_Live",
+  "airplane": 0,
+  "priorUsedGet": 4,
+  "newUsedGet": 0,
+  "proxy": "10.0.2.2:18888",
+  "wifi": "ENABLED"
+}

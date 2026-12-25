@@ -1,0 +1,223 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "kind": "OFFLINE_FOLLOW_UP_EXISTING_EVIDENCE_ONLY",
+  "captureParentHead": "fac8d5c89e8bb89d1a6e2acd82127914add81b42",
+  "productionSource": "458ac4477fe74f64993f90589f0427e6452bbc71",
+  "lastTestHarnessSource": "33beea61d74c4eb4b88d95c994da302466ae671c",
+  "newMetaGet": 0,
+  "emulatorBooted": false,
+  "credentialsOrKeystoreRead": false,
+  "rawDatabaseExported": false,
+  "codeChanged": false,
+  "grantChanged": false,
+  "roomWrites": 0,
+  "commentsReceived": [
+    {
+      "id": 7638957161,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161",
+      "author": "nigPeter2503",
+      "createdAt": "2026-12-11T23:39:45Z",
+      "updatedAt": "2026-12-11T23:39:45Z",
+      "bodySha256": "9a060d8eeac948fc1cf0ef5cc3d941a1d433a58d5411576dffe954c35da3cb05"
+    },
+    {
+      "id": 7638804641,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638804641",
+      "author": "nigPeter2503",
+      "createdAt": "2026-12-11T23:33:17Z",
+      "updatedAt": "2026-12-11T23:33:17Z",
+      "bodySha256": "4ca671010d6138c246dca511ba9e5c95b36cacce33b7777eebe93f790537572b"
+    }
+  ],
+  "historicalGrantComparison": {
+    "status": "MATCH",
+    "sources": [
+      "docs/evidence/sp-045/seven-get-resume-2026-12-11/preflight-grants.json",
+      "docs/evidence/sp-046/confirmed-target-2026-12-11/final-grants.json"
+    ],
+    "observedAt": [
+      "2026-12-10T19:28:36.464Z",
+      "2026-12-11T16:40:18.677Z"
+    ],
+    "grant": {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "providerAccountId": "1427548503779474",
+      "revision": 1,
+      "apiVersion": "v27.0",
+      "currentGrantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+    },
+    "matchingChannelFields": [
+      "platform",
+      "revision",
+      "connectionStatus",
+      "apiVersion",
+      "expiresAtMillis",
+      "grantedScopes",
+      "credentialStatus"
+    ],
+    "notFreshProviderValidation": true,
+    "notOAuthIssueTime": true
+  },
+  "localMetadata": {
+    "capture": {
+      "lastGrantInventoryAt": 1797007218677,
+      "lastGrantInventoryAtUtc": "2026-12-11T16:40:18.677Z",
+      "liveProductionAppSource": "0e672b9952cf0c173d0cb944611202c1e3d1fa9d",
+      "notFreshProviderTokenValidation": true
+    },
+    "object": {
+      "postId": "1427548503779474_122117042619532657",
+      "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "source": "API_THAT",
+      "ownershipEvidenceRef": "fb-post-from",
+      "sourceRef": "fb-post-from",
+      "permalinkSourceRef": "fb-post-from",
+      "storedPermalink": "https://www.facebook.com/122109132717532657/posts/122117042619532657",
+      "receivedAt": 1796224266705,
+      "receivedAtUtc": "2026-12-02T15:11:06.705Z",
+      "payloadKeys": [
+        "externalPostId",
+        "id",
+        "ownershipEvidenceRef",
+        "permalink",
+        "permalinkSourceRef",
+        "receivedAt",
+        "scope",
+        "source",
+        "sourceRef"
+      ],
+      "providerMediaMetadataStored": false,
+      "missingMetadata": [
+        "status_type",
+        "parent_id",
+        "attachments",
+        "media_type",
+        "photo_object_id"
+      ],
+      "publishJob": {
+        "jobId": "f2482746-aac6-43d6-869e-e25217dda6dd",
+        "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+        "connectionRevision": 1,
+        "createdAt": 1796224259663,
+        "state": "SUCCESS",
+        "postId": "1427548503779474_122117042619532657",
+        "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+        "approvedVersionId": "3ee3db5e-c138-4565-87a8-a392159fb101"
+      },
+      "publishVersion": {
+        "versionId": "3ee3db5e-c138-4565-87a8-a392159fb101",
+        "imageReferencePresent": true,
+        "imageReferenceValueExported": false
+      },
+      "localClassification": "FACEBOOK_PAGE_PHOTO_PUBLISH_LINEAGE",
+      "classificationBasis": "MATCHED_SUCCESS_JOB_AND_IMAGE_VERSION_PLUS_PINNED_APP_SOURCE_USES_PHOTOS_POST_AND_SAVES_POST_ID",
+      "independentProviderMediaClassification": "NOT_CAPTURED_KEEP_UNVERIFIED_CALLER_INPUT",
+      "publicIdAliases": "STORED_PERMALINK_PREFIX_DIFFERS_FROM_GRAPH_PAGE_ID;NOT_AN_ACCOUNT_MISMATCH_PROOF;OWNER_READ_L1_MATCHED_GRAPH_PAGE"
+    },
+    "channel": {
+      "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+      "platform": "FACEBOOK",
+      "accountType": "PAGE",
+      "externalAccountId": "1427548503779474",
+      "status": "CONNECTED",
+      "tokenType": "bearer",
+      "connectionRevision": 1,
+      "linkedPageId": null,
+      "graphApiVersion": "v27.0",
+      "tokenExpiresAtMillis": null,
+      "dataAccessExpiresAtMillis": 1804000072000,
+      "effectiveExpiresAtMillis": 1804000072000,
+      "grantedScopes": [
+        "pages_show_list",
+        "business_management",
+        "instagram_basic",
+        "instagram_manage_comments",
+        "instagram_manage_insights",
+        "instagram_content_publish",
+        "pages_read_engagement",
+        "pages_read_user_content",
+        "pages_manage_posts",
+        "pages_manage_engagement",
+        "public_profile"
+      ],
+      "tokenExpiresAtMillisUtc": null,
+      "dataAccessExpiresAtMillisUtc": "2027-03-02T15:07:52.000Z",
+      "effectiveExpiresAtMillisUtc": "2027-03-02T15:07:52.000Z"
+    },
+    "grant": {
+      "digest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b",
+      "digestSource": "FILTERED_CURRENT_GRANT_REPORT_CAPTURE",
+      "localCredentialReadStatus": "SUCCESS_AT_CAPTURE_NOT_SERVER_IS_VALID",
+      "adapterRequiredFacebookScopesPresent": true,
+      "readInsightsPresent": false,
+      "providerPrincipalTypeStored": false,
+      "providerDebugAppIdStored": false,
+      "providerDebugValidityStored": false,
+      "granularScopesStored": false,
+      "pageTasksStored": false,
+      "appModeOrAccessLevelStored": false
+    },
+    "oauthSource": {
+      "pageTokenSource": "ME_ACCOUNTS_SELECTED_PAGE_ACCESS_TOKEN",
+      "pageIdentityVerifiedBeforeExchange": true,
+      "pageContentTaskCheckedBeforeExchange": true,
+      "debugChecks": [
+        "is_valid",
+        "app_id_matches_configured_app"
+      ],
+      "debugFieldsNotAssertedExplicitly": [
+        "type",
+        "profile_id",
+        "granular_scopes.target_ids"
+      ],
+      "persistedOutputs": [
+        "Page identity",
+        "bearer token scheme",
+        "flat scopes",
+        "graph version",
+        "token expiry",
+        "data-access expiry"
+      ],
+      "runtimeCaptureLinkedToCurrentGrant": "NOT_AVAILABLE_IN_REVIEWED_METADATA",
+      "doesNotEstablishOAuthFault": true
+    },
+    "findings": {
+      "parserOmission": "PROVIDER_RESPONSE_ABSENT_OBSERVED;NO_MAPPING_DEFECT_ESTABLISHED",
+      "wrongVideoOrPhotoId": "LOCAL_EVIDENCE_SUPPORTS_PAGE_POST_ID_FROM_PHOTO_UPLOAD;NO_VIDEO_NODE_ERROR_OBSERVED",
+      "tokenExpiry": "NO_LOCAL_EFFECTIVE_EXPIRY_BLOCK_AT_CAPTURE;TOKEN_EXPIRY_NULL_IS_NOT_PROOF_OF_PERMANENCE",
+      "remainingCause": "PROVIDER_FIELD_AVAILABILITY_OR_RUNTIME_ENTITLEMENT_UNRESOLVED"
+    },
+    "privateCopyReadOnlyHashUnchanged": "bb253762279a80bd9e68a33cfdb390f90db2d8de2c8fe4dbd99395829f01e5da"
+  },
+  "minhInputStatus": "RESPONSE_RECEIVED_CURRENT_PROVIDER_METADATA_NOT_CAPTURED",
+  "historicalNovemberCaptureApplicableToCurrentGrant": false,
+  "shareCountVerified": false,
+  "rootCause": "UNRESOLVED_PROVIDER_FIELD_AVAILABILITY_OR_RUNTIME_ENTITLEMENT",
+  "newProposal": {
+    "phase": "OAUTH_METADATA_READONLY",
+    "maximumGet": 1,
+    "approved": 0,
+    "used": 0,
+    "runtimeBinding": "NOT_READY",
+    "contract": "docs/contracts/sp046-oauth-metadata-proposal.json"
+  },
+  "existingBudget": {
+    "approved": 21,
+    "used": 7,
+    "oldFrozen": 6,
+    "newFrozen": 8,
+    "automaticResume": false
+  },
+  "ticketComplete": false,
+  "report": "docs/sp-046-oauth-follow-up-2026-12-12.md",
+  "verification": {
+    "current": "JSON_LINK_SECRET_DIFF_AND_HISTORICAL_CAPTURE_COMPARISON_ONLY",
+    "androidTestsRerun": false,
+    "oldEvidenceNotRelabeled": true
+  },
+  "outboundCommentOrReviewRequested": false,
+  "providerEscalationSent": false
+}

@@ -1,3 +1,31 @@
+> Production integration authorized after main6939a62/v7; schema8 work below is in progress. Historical gates/source captures remain dated.
+
+<!-- recheck-2026-12-08 -->
+## Hiện hành: hai P2 candidate
+
+Source 71845d6981fa81daf0ef58b606de9ff2718c2267; [evidence](../sp-046-p2-continuation-2026-12-08.md).37+6/API23/36 PASS FAKE, missing-plan và cohort guards đã sửa; production8 NOT_RUN_WAIT_MAIN_V7. Real follower input SP-045 source076a16f706350ea03e9b0a220d0380f521fe172c có cặp thật trong authorized clone, originalv6 giữ nguyên; không tự coi calculator replay là shared projection consumer acceptance. Các mốc dưới giữ lịch sử.
+
+# SP-045 — Đầu vào analytics cho SP-046 và SP-047
+
+## Đối chiếu tích hợp SP-046 · 01/12/2026
+
+Main fetch **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, production **v5**;
+Channel/SP-041 PublishedPost/comment production đã merge. SP-045 candidate sạch
+`bfa61be799ef96a1c4543c50c407d470c8405c94` tại `Social_Pilot-SP045-production`
+có RoomSnapshotDao/Rows/Queries/Schema/RoomPostOwnership và conditional binding, chưa
+đăng ký Snapshot trên production và chưa vào main. Không tự lấy candidate đó làm dependency
+đã bàn giao. [So sánh, source mapper và slot kết hợp còn thiếu](../sp-046-production-integration-2026-12-01.md).
+
+SP-046 map SnapshotDao/history đã có trên main, pin follower theo exact ChannelScope,
+giữ local PublishedPost ID và revision; dùng commit UUID riêng + full projection/input refs
+trong transaction, không dùng subject execution/collection ID thay dashboard commit.
+Nghị/SP-045 cần bàn giao bridge exact-query qua coordinator cùng hook background/metadata
+invalidation và cleanup. Đạt/Thiện cấp slot Snapshot + projection chung trước bật factory.
+Minh xác minh grant metric độc lập READ_COMMENTS. **T1/T2 NOT_RUN**; các đoạn thiếu Channel,
+PublishedPost hoặc v1/v4 bên dưới chỉ là lịch sử tại SHA/ngày tương ứng.
+
+## Lịch sử bàn giao · 23/11/2026 và trước đó
+
 <!-- post-binding-2026-12-09 -->
 ## POST binding hiện hành · 09/12/2026
 

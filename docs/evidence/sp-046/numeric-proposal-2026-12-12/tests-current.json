@@ -1,0 +1,18 @@
+{
+  "production": {
+    "tests": 850,
+    "suites": 64,
+    "failures": 0,
+    "errors": 0
+  },
+  "v7": {
+    "tests": 818,
+    "suites": 61,
+    "failures": 0,
+    "errors": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 71
+  }
+}
