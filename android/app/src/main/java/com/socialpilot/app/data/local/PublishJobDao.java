@@ -82,9 +82,28 @@ public abstract class PublishJobDao {
     @Insert protected abstract void insertJob(PublishJobEntity job);
     @Insert protected abstract void insertRequestKey(PublishRequestKeyEntity key);
 
-    @Query("UPDATE publish_jobs SET state = 'DISPATCHING', dispatchId = :dispatchId, containerId = :containerId "
+    @Query("UPDATE publish_jobs SET state = 'DISPATCHING', dispatchId = :dispatchId, containerId = :containerId, "
+            + "preparedInstagramContainerId = NULL, instagramStepAttempts = 0, instagramRetryAtMillis = 0 "
             + "WHERE jobId = :jobId AND state = 'QUEUED'")
     protected abstract int markDispatching(String jobId, String dispatchId, String containerId);
+
+    @Query("UPDATE publish_jobs SET preparedInstagramContainerId = :containerId, "
+            + "instagramStepAttempts = 0, instagramRetryAtMillis = 0 "
+            + "WHERE jobId = :jobId AND state = 'QUEUED' AND preparedInstagramContainerId IS NULL")
+    protected abstract int savePreparedInstagramContainer(String jobId, String containerId);
+
+    /** Records a container before publish. A prepared container alone is never a dispatch claim. */
+    @Transaction
+    public boolean prepareInstagramDispatch(String jobId, String containerId, long now) {
+        if (containerId == null || !containerId.matches("[0-9]{5,30}")) return false;
+        PublishJobEntity job = job(jobId);
+        if (job == null || !"QUEUED".equals(job.state)
+                || !job.briefId.equals(approvedBrief(job.channelId, job.approvedVersionId))
+                || !currentConnection(job.channelId, job.connectionRevision, now)
+                || !"INSTAGRAM".equals(activeRevisionPlatform(job.channelId, job.connectionRevision))) return false;
+        return containerId.equals(job.preparedInstagramContainerId)
+                || savePreparedInstagramContainer(jobId, containerId) == 1;
+    }
 
     @Query("SELECT platform FROM channels WHERE channelId = :channelId AND connectionRevision = :revision "
             + "AND status != 'DISCONNECTED'")
@@ -108,7 +127,7 @@ public abstract class PublishJobDao {
                 || !currentConnection(job.channelId, job.connectionRevision, now)) return null;
         String platform = activeRevisionPlatform(job.channelId, job.connectionRevision);
         if ("INSTAGRAM".equals(platform)) {
-            if (containerId == null || !containerId.matches("[0-9]{5,30}")) return null;
+            if (containerId == null || !containerId.equals(job.preparedInstagramContainerId)) return null;
         } else if (!"FACEBOOK".equals(platform) || containerId != null) {
             return null;
         }
