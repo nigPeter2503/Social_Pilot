@@ -15,9 +15,11 @@ public final class FacebookOAuthUrlBuilder {
         String scopes = instagram
                 ? "public_profile,pages_show_list,pages_read_engagement,instagram_basic,instagram_content_publish"
                 : "public_profile,pages_show_list,pages_read_engagement,pages_manage_posts";
-        if (properties.isCommentReadEnabled()) {
+        boolean facebookReplyEnabled = !instagram && properties.isCommentReplyEnabled();
+        if (properties.isCommentReadEnabled() || facebookReplyEnabled) {
             scopes += instagram ? ",instagram_manage_comments" : ",pages_read_user_content";
         }
+        if (facebookReplyEnabled) scopes += ",pages_manage_engagement";
         if (properties.isBusinessManagedPage()) scopes += ",business_management";
         return UriComponentsBuilder.fromUriString("https://www.facebook.com")
                 .pathSegment(properties.getGraphApiVersion(), "dialog", "oauth")
