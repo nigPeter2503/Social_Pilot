@@ -77,7 +77,12 @@ with tempfile.TemporaryDirectory() as tmp:
     q('pragma foreign_keys=on')
     assert q('select replyId from reply_receipts').fetchone() == ('reply',)
     with db:
-        q('insert into retired_reply_markers select actionKey,state,100 from reply_claims')
+        # Same statement as ReplyBinding.remember. A reconnect and second disconnect 20 days later
+        # must keep the first disconnect time, so retention never exceeds 30 days (issue #26).
+        for disconnected in (100, 100 + 20 * 86400000):
+            q("insert or ignore into retired_reply_markers select actionKey,state,? from reply_claims "
+              "where actionKey='key' and state in ('REVOKED','UNKNOWN','SUCCESS')", (disconnected,))
+        assert q('select disconnectedAtMs from retired_reply_markers').fetchall() == [(100,)]
         q("delete from reply_drafts where draftId='d'")
         for table in ['reply_receipts', 'reply_attempt_payload', 'reply_approvals']:
             assert not q('select * from ' + table).fetchall()
@@ -89,4 +94,4 @@ with tempfile.TemporaryDirectory() as tmp:
             assert q('delete from retired_reply_markers where disconnectedAtMs<=?', (now - 2592000000,)).rowcount == count
     assert not q('pragma foreign_key_check').fetchall()
     db.close()
-    print('PASS rollback, duplicate, stale CAS, receipt, settlement, restart, cleanup, TTL')
+    print('PASS rollback, duplicate, stale CAS, receipt, settlement, restart, cleanup, first-disconnect TTL')
