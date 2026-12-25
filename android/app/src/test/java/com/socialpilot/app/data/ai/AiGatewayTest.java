@@ -826,6 +826,22 @@ public final class AiGatewayTest {
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
     }
 
+    /** The replacement has another price, so an old choice must never move to it on its own. */
+    @Test public void retiredGeminiSelectionReadsAsNoneAndSendsNothing() throws Exception {
+        ModelRegistry asset = ModelRegistryParser.parse(new String(java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8));
+        assertNull(asset.find(AiRequest.Provider.GEMINI, "gemini-2.5-flash"));
+        ModelEntry replacement = asset.find(AiRequest.Provider.GEMINI, "gemini-3.5-flash-lite");
+        assertNotNull(replacement);
+        MemoryPreferences saved = new MemoryPreferences();
+        assertTrue(saved.edit().putString("task.CONTENT_TEXT", "GEMINI|gemini-2.5-flash").commit());
+        ModelSelectionStore store = new ModelSelectionStore(saved, asset);
+        assertNull(store.selected(AiTaskType.CONTENT_TEXT));
+        assertTrue(store.select(AiTaskType.CONTENT_TEXT, replacement));
+        assertSame(replacement, store.selected(AiTaskType.CONTENT_TEXT));
+        assertNotEquals(ModelEntry.Block.NONE, replacement.blockFor(AiTaskType.CONTENT_TEXT, 1));
+    }
+
     /** Fake provider emitting a scripted stream on run(). */
     private static final class Scripted implements AiProvider {
         final List<AiRequest> prepared = new ArrayList<>();

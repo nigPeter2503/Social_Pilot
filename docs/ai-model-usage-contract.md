@@ -44,7 +44,8 @@ Sau khi được nhận, lỗi provider đi theo `AiError.Code` của SP-013 tro
 
 - Một model chỉ dispatch được khi: tác vụ được phép, capability cần thiết là `SUPPORTED`, `verification = VERIFIED`, output yêu cầu ≤ cap, và có `price` với `priceRevision`, `source`, `capturedAt`.
 - Ảnh (`AiTaskType.IMAGE`) dùng capability `image` riêng, không suy ra từ text. Cấu hình ảnh/template thuộc SP-032.
-- **Registry hiện tại:** hai dòng ứng viên `gpt-4.1-mini` (OpenAI) và `gemini-2.5-flash` (Gemini) để chuẩn bị phép thử live. Capability đều `UNKNOWN`, `UNVERIFIED`, `price = null`. Tên model là đề xuất cần xác minh theo `source`, không phải thông tin đã chốt; không có giá nào được điền theo trí nhớ. Test `registryAssetParsesAndEveryCandidateIsBlocked` khóa điều kiện này.
+- **Registry hiện tại:** hai dòng ứng viên `gpt-4.1-mini` (OpenAI) và `gemini-3.5-flash-lite` (Gemini) để chuẩn bị phép thử live. Capability đều `UNKNOWN`, `UNVERIFIED`, `price = null`. Tên model là đề xuất cần xác minh theo `source`, không phải thông tin đã chốt; không có giá nào được điền theo trí nhớ. Test `registryAssetParsesAndEveryCandidateIsBlocked` khóa điều kiện này.
+- **Đổi model Gemini ngày 26/12/2026.** `gemini-3.5-flash-lite` thay `gemini-2.5-flash` theo [quyết định của Minh ở #15](https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7932630805). Người đã chọn model cũ sẽ thấy "chưa chọn" và phải chọn lại. App không tự chuyển vì giá của hai model khác nhau. [Giá Standard](https://ai.google.dev/gemini-api/docs/pricing) xem ngày 26/12/2026 là 0,30 USD input, 0,03 USD input cache và 2,50 USD output gồm thinking, tính trên mỗi triệu token. Giá này chưa nằm trong registry vì chưa đối chiếu với tier của project QA.
 - Khi có quyền thử: owner xác minh model với nguồn chính thức, ghi bảng giá (link, thời điểm lấy, currency), chạy tối đa số lượt được cấp, rồi mới đổi dòng sang `VERIFIED`/`SUPPORTED` kèm `price` trong PR riêng có evidence.
 
 ### Ước tính chi phí (`PriceSheet`)
