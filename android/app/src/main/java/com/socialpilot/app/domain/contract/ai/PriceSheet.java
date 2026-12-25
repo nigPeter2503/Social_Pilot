@@ -16,6 +16,8 @@ public final class PriceSheet {
     public final BigDecimal outputPerMillion;
     /** Currency units per generated image; null when the model has no sourced image price. */
     public final BigDecimal perImage;
+    /** Set instead of perImage when generated images are billed by token. */
+    public final ImageTokenPrice imageTokens;
     public final String priceRevision;
     public final String source;
     public final String capturedAt;
@@ -29,11 +31,21 @@ public final class PriceSheet {
     public PriceSheet(Currency currency, BigDecimal uncachedInputPerMillion, BigDecimal cachedInputPerMillion,
                       BigDecimal outputPerMillion, BigDecimal perImage, String priceRevision, String source,
                       String capturedAt) {
+        this(currency, uncachedInputPerMillion, cachedInputPerMillion, outputPerMillion, perImage, null,
+                priceRevision, source, capturedAt);
+    }
+
+    /** At most one image price: perImage or imageTokens, never both. */
+    public PriceSheet(Currency currency, BigDecimal uncachedInputPerMillion, BigDecimal cachedInputPerMillion,
+                      BigDecimal outputPerMillion, BigDecimal perImage, ImageTokenPrice imageTokens,
+                      String priceRevision, String source, String capturedAt) {
+        if (perImage != null && imageTokens != null) throw new IllegalArgumentException("Ambiguous image price");
         this.currency = Objects.requireNonNull(currency);
         this.uncachedInputPerMillion = nonNegative(uncachedInputPerMillion);
         this.cachedInputPerMillion = nonNegative(cachedInputPerMillion);
         this.outputPerMillion = nonNegative(outputPerMillion);
         this.perImage = perImage == null ? null : nonNegative(perImage);
+        this.imageTokens = imageTokens;
         this.priceRevision = required(priceRevision);
         this.source = required(source);
         this.capturedAt = required(capturedAt);
@@ -83,6 +95,25 @@ public final class PriceSheet {
     /** Estimate for {@code images} generated images, or null without a sourced per-image price. */
     public AiCostEstimate imageCost(int images) {
         return perImage == null ? null : AiCostEstimate.image(images, perImage, currency, priceRevision);
+    }
+
+    /** Reservation for one image from a text prompt, or null when this size has no sourced cost bound. */
+    public AiCostEstimate imageUpperBound(AiRequest request, String size) {
+        if (imageTokens == null) return imageCost(1);
+        Integer cap = imageTokens.maxOutputTokens(size);
+        if (cap == null) return null;
+        return imageTokenCost(request.prompt.getBytes(StandardCharsets.UTF_8).length, 0, cap);
+    }
+
+    /** Cost of the reported, non-overlapping image request tokens. Null must never be treated as free. */
+    public AiCostEstimate imageTokenCost(long textInput, long imageInput, long output) {
+        if (imageTokens == null) return null;
+        try {
+            return AiCostEstimate.text(textInput, imageInput, output, uncachedInputPerMillion,
+                    imageTokens.imageInputPerMillion, outputPerMillion, currency, priceRevision);
+        } catch (ArithmeticException unpriceable) {
+            return null;
+        }
     }
 
     private static BigDecimal nonNegative(BigDecimal value) {

@@ -57,19 +57,26 @@ public final class OpenAiImageProvider implements ImageProvider {
 
     @Override
     public Attempt prepare(AiRequest request, String size) {
+        return prepare(request, size, null);
+    }
+
+    @Override
+    public Attempt prepare(AiRequest request, String size, String quality) {
         if (request.task != AiRequest.Task.IMAGE) throw new IllegalArgumentException("Not an image request");
-        return new HttpAttempt(request, Objects.requireNonNull(size));
+        return new HttpAttempt(request, Objects.requireNonNull(size), quality);
     }
 
     private final class HttpAttempt implements Attempt {
         private final AiRequest request;
         private final String size;
+        private final String quality;
         private volatile boolean cancelled;
         private volatile Call call;
 
-        HttpAttempt(AiRequest request, String size) {
+        HttpAttempt(AiRequest request, String size, String quality) {
             this.request = request;
             this.size = size;
+            this.quality = quality;
         }
 
         @Override
@@ -95,6 +102,7 @@ public final class OpenAiImageProvider implements ImageProvider {
             body.addProperty("model", request.model);
             body.addProperty("prompt", request.prompt);
             body.addProperty("size", size);
+            if (quality != null) body.addProperty("quality", quality);
             body.addProperty("n", 1);
             Request http = new Request.Builder().url(endpoint)
                     .header("Authorization", "Bearer " + key)
