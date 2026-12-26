@@ -1,0 +1,34 @@
+{
+  "backend": {
+    "name": "socialpilot-backend-0.1.0.jar",
+    "integration": "HTTPS local QA health and OAuth start",
+    "bytes": 21149903,
+    "sha256": "94ac767afa067666a6fdb7acba2939e01fc253b068180cd5c9c8f66c4c4dc65d",
+    "build": "test, bootJar"
+  },
+  "source": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+  "android": {
+    "device": "API36 runner OK (25), including one no-op without phase argument",
+    "signerSha256": "98534b04852399eca599b142305591b5c15e831196896e77fb7f5db45e11e5e7",
+    "name": "SocialPilot-main-1ee8e2c-QA.apk",
+    "package": "com.socialpilot.app.sp047qa",
+    "build": "913 JVM, lint, app and test APK",
+    "sha256": "bf534beb57a8983eea73708b15db5466a825ed423621398d3b0b2b0bb369f8fd",
+    "bytes": 12106294,
+    "api23": {
+      "versionCode": 1,
+      "smokeTests": 11,
+      "scope": "Same package and versionCode, existing QA data. No clean install or production migration inferred.",
+      "update": "adb install -r, QA app file marker retained, MainActivity launch OK",
+      "previousApkSha256": "51c0e706bb594ae76fb9220a843ee62d8dc078d15d6c1fb547bfc7a94bce37a4"
+    }
+  },
+  "kind": "QA evidence",
+  "release": {
+    "signoff": null,
+    "endpoint": null,
+    "commonRc": null,
+    "deviceAcceptance": null,
+    "video": null
+  }
+}

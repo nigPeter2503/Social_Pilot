@@ -1,0 +1,113 @@
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp046\android\app\build\outputs\apk\debug\app-debug.apk: 1 file pushed, 0 skipped. 170.5 MB/s (10657414 bytes in 0.060s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+
+Success
+
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp046\android\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk: 1 file pushed, 0 skipped. 369.9 MB/s (1671927 bytes in 0.004s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+
+Success
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.feature.ObservedStoreDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=newerAdmissionBlocksOldAndOrdinalTwoFailureRollsBack
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ObservedStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=newerAdmissionBlocksOldAndOrdinalTwoFailureRollsBack
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ObservedStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=lostAuthorityRejectsAdmissionCompletionAndRead
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ObservedStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=lostAuthorityRejectsAdmissionCompletionAndRead
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ObservedStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=latestAndLastGoodAreIndependentAndRestartDoesNotCollect
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ObservedStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=latestAndLastGoodAreIndependentAndRestartDoesNotCollect
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ObservedStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.096
+
+
+
+OK (3 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

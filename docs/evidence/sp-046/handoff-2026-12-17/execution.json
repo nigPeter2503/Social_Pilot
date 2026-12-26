@@ -1,0 +1,676 @@
+{
+  "schema": "tv4-ready-input-execution/1",
+  "sp": "sp046",
+  "pr": 127,
+  "sourceBaseSha": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+  "sourceAttribution": "BASE_SHA_PLUS_WORKING_TREE_MANIFEST; final documentary commit is pinned by publication receipt and SP056",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/test/java/com/socialpilot/app/core/ObservedStorageOracleFixtureTest.java",
+      "sha256": "2feaecd1110047708abdd4356d2ce4692a72b99b2085982360db549acccf0510"
+    },
+    {
+      "file": "android/app/src/test/java/com/socialpilot/app/data/repository/analytics/ConsumerQuerySamplesTest.java",
+      "sha256": "6ce2b3e822f617c1d0b2b98ec5a782d5310b3a59a98d7311840ac0e052935c44"
+    },
+    {
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/observed-preview-responses.json",
+      "sha256": "4668dcb93ae156ee9e5b4fc4b6a63a9df7402243d3773598dd916f0b887b997d"
+    },
+    {
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/observed-storage-oracle.json",
+      "sha256": "4d59f198ecff22a391211fbc39ab2145139ad34e39088520a7d8d4efc6afe931"
+    },
+    {
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/permitted-replay-manifest.json",
+      "sha256": "b9d4956fa1abefcd88d26e60828162b5373e337b3d61651730c29eeca6c1e7bb"
+    },
+    {
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/query-inputs-oracle.json",
+      "sha256": "123cf533a0f5fea8396d62f5d1883b041a1db90bd643dcec0122b3bc0d40a146"
+    },
+    {
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/query-responses.json",
+      "sha256": "2bc4d128aadced72b7ac4aadc86a0e78e43cdc6c97e5652f2511dbc5158a7987"
+    },
+    {
+      "file": "docs/handoffs/sp046-consumer-oracles-2026-12-17.md",
+      "sha256": "b3da042e43c7147ee234cb6fc5f8a6769f03636b020453956be06a1be8111511"
+    }
+  ],
+  "workingTreeManifestSha256": "06e19140c614feefabd497efef071d26cd4d2a6b6de44de6622f1259c9aff8c8",
+  "executedAt": "2026-12-17T14:43:31.792Z",
+  "environment": {
+    "jdk": "21.0.13+9",
+    "jdkPath": "D:/CNTT/mobile/.reviews/pr70-tools/jdk-21.0.13+9",
+    "sdk": "C:/Users/ASUS/AppData/Local/Android/Sdk",
+    "offline": true
+  },
+  "command": "gradlew.bat --offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "expected": "Build/APK/unit/lint pass; hand oracle and committed serializer outputs match real module",
+  "actual": "PASS",
+  "jvm": {
+    "tests": 908,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 74,
+    "details": [
+      {
+        "name": "com.socialpilot.app.core.MetricMediaMetadataTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:16.905Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.MetricWireBudgetTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.081Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.ObservedStorageOracleFixtureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.137Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046ConfirmedPlanTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.213Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046FacebookPlanTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.229Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046ObservedConsumerDraftTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.233Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046ObservedPolicyProposalTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.238Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046PublicSharePlanTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.250Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046ResolvePlanTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.260Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046ShareFollowupPlanTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.273Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046ShareResponseShapeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.279Z"
+      },
+      {
+        "name": "com.socialpilot.app.core.Sp046SharesObjectPlanTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.283Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.AgentLogScopeFixtureTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.288Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.AiGatewayTest",
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.307Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.AiKeyRepositoryTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:17.421Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.AiProvidersTest",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:18.775Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.ByokKeyVerifierTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:24.884Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.ChannelPipelineHttpTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:26.395Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.DualStreamHttpTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:26.414Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.image.ImageServiceTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.515Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.655Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.ledger.BudgetLedgerTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.722Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest",
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.746Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.local.publishedpost.PublishedPostRepositoryTest",
+        "tests": 63,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.942Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.instagram.CommentOwnershipTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.974Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:36.995Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.CommentAdapterTest",
+        "tests": 82,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:37.020Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.CommentPageWriterTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:38.708Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.CommentSyncTest",
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:38.756Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest",
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:41.170Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.MetricCollectionTest",
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:42.802Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.PostMetricAdapterTest",
+        "tests": 62,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:43.037Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.remote.social.SnapshotStorageTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.699Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.AnalyticsDashboardConsumerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.786Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.820Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.826Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.837Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.ConsumerQuerySamplesTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.868Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.926Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.EngagementDefinitionsTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.945Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.analytics.SnapshotProjectionRegistryTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.967Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.ChannelCapabilityStateTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.707Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.ChannelDirectoryTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.712Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.comment.CommentInboxTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.971Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.comment.InboxRefreshConcurrencyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.991Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.comment.InboxRefreshTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.998Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:45.001Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.repository.PublicArticleRepositoryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:44.713Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.security.BackupExclusionTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:45.019Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.security.EncryptedOAuthStoreTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:45.070Z"
+      },
+      {
+        "name": "com.socialpilot.app.data.security.EncryptedSecretStoreTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:45.094Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.agent.CheckpointPolicyTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.113Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.agent.TextStagesTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.115Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.ai.BudgetInputTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.118Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.ai.DualStreamCoordinatorTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.121Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.ai.DualStreamReviewRegressionTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.160Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.ai.UsageSummaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.324Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.327Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.329Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.ai.BudgetContractTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.332Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.ai.ModelPricingTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.335Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.359Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.oauth.OAuthContractTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.364Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.social.ChannelCapabilityTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.377Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.social.ConnectionLifecycleTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.380Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.contract.social.PublishContractTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.387Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.DraftValidatorTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.110Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.editor.BriefFormValidatorTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.390Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.editor.BriefTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.391Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.editor.SharedUrlParserTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.392Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.editor.VersionApprovalStateTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.393Z"
+      },
+      {
+        "name": "com.socialpilot.app.domain.social.InstagramQueuePolicyTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.398Z"
+      },
+      {
+        "name": "com.socialpilot.app.prototype.DemoStreamCoordinatorTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.404Z"
+      },
+      {
+        "name": "com.socialpilot.app.qa.inbox.InboxRequestGateTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": "2026-12-17T14:40:46.408Z"
+      }
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 74
+  },
+  "device": "NOT_RUN_TESTS_FIXTURES_ONLY",
+  "realAi": "NOT_RUN",
+  "metaReads": 0,
+  "metaWrites": 0,
+  "productionPersistence": "NOT_RUN",
+  "ci": {
+    "status": "NOT_YET_PUBLISHED",
+    "head": null
+  },
+  "sumWithOtherRuns": false,
+  "iterations": [
+    "sp046-export.log: hand oracle incorrectly used post ZERO_DENOMINATOR at group level. Read actual aggregate contract: group excludes invalid post, MISSING_COMPONENT with excluded ZERO_DENOMINATOR. Split oracle to assert both scopes. No production/assertion removal. Export retry and final four tasks PASS."
+  ],
+  "limits": [
+    "0.1 query/projector fixtures executed",
+    "0.2 preview contract arithmetic executed",
+    "collector/Room0.2 rollback/order/last-good/restart/prune NOT_RUN"
+  ],
+  "runner": null
+}
