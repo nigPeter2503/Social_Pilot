@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.commentai.CommentCoreTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:23.428Z" hostname="BOB35306" time="0.016">
+  <properties/>
+  <testcase name="malformedTypesUnknownFieldsTargetAndLanguageAreRejected" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.002"/>
+  <testcase name="praiseThenNegativeIsAmbiguous" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.001"/>
+  <testcase name="identityIncludesScopeRevisionAndParent" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.0"/>
+  <testcase name="decodedNamesMustBeUniqueAndValuesMustBeStrings" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.001"/>
+  <testcase name="oneCompleteObjectInEitherOrderAndMode" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.003"/>
+  <testcase name="evaluatorCountsErrorsAndOffDiagonalWithoutDroppingRows" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.001"/>
+  <testcase name="reversedSuggestionsEditCancelAndCloseNeverRestoreOldText" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.003"/>
+  <testcase name="concurrentDoubleTapClaimsOnlyOnce" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.002"/>
+  <testcase name="permissionLossUnknownParentAndTimeoutKeepTextAndBlockRetry" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.002"/>
+  <testcase name="negativeThenPraiseIsAmbiguous" classname="com.socialpilot.app.domain.commentai.CommentCoreTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

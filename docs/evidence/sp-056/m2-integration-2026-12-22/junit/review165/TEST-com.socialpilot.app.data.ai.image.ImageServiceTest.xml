@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.image.ImageServiceTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:00:09.981Z" hostname="BOB35306" time="2.986">
+  <properties/>
+  <testcase name="budgetStopBetweenReserveAndDispatchSendsNothingAndReleasesOnce" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.706"/>
+  <testcase name="providerExceptionsKeepAccountingConservative" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.136"/>
+  <testcase name="revisionLookupFailureBeforeSavingFinishesAndKeepsSettlement" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.068"/>
+  <testcase name="disconnectBeforeDeliveryDiscardsPreReserveFallback" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.078"/>
+  <testcase name="staleRevisionNeverAddsAnImage" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.012"/>
+  <testcase name="failureBeforeDispatchReleasesTheReservationAndStoresTheTemplate" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.017"/>
+  <testcase name="disconnectBeforeDeliveryDiscardsExplicitTemplate" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.029"/>
+  <testcase name="providerFailureAfterDispatchIsHeldUncertainAndDoesNotFallBackOnItsOwn" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.015"/>
+  <testcase name="budgetLimitOrMissingSizeFallsBackToTheTemplate" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.034"/>
+  <testcase name="invalidTemplateOutputIsReportedNotStored" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.014"/>
+  <testcase name="eachChannelGetsItsOwnTemplateSizeAndSpec" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.029"/>
+  <testcase name="unknownImageCapabilityOrMissingImagePriceIsNeverTreatedAsSupported" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.016"/>
+  <testcase name="generationReservesThePerImagePriceSettlesOnceAndStoresOnlyAReference" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.017"/>
+  <testcase name="credentialLostAfterPreflightFallsBackWithoutSendingHttp" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="1.313"/>
+  <testcase name="revisionLookupFailureDuringDeliveryDeletesFileAndKeepsSettlement" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.011"/>
+  <testcase name="revisionLookupFailureBeforeDispatchFinishesWithoutReserving" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.007"/>
+  <testcase name="usageUsesThePeriodTheLedgerPinnedAcrossMidnight" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.022"/>
+  <testcase name="cancelMidGenerationKeepsTheChargeButNoFile" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.018"/>
+  <testcase name="ledgerWriteFailureIsReportedAndNeverShownAsSettled" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.021"/>
+  <testcase name="callbackRunsOutsideTheJobMonitor" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.032"/>
+  <testcase name="cancellationDuringCommitDiscardsTheFileButKeepsSettlement" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.043"/>
+  <testcase name="budgetExhaustionStopsARunningGeneration" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.034"/>
+  <testcase name="revokedReservationNeverReachesProviderWithoutLocalListener" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.068"/>
+  <testcase name="disconnectBeforeDeliveryDiscardsGeneratedImageButKeepsCharge" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.067"/>
+  <testcase name="withoutAUsableModelTheTemplateIsUsedWithoutAnyReservation" classname="com.socialpilot.app.data.ai.image.ImageServiceTest" time="0.044"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

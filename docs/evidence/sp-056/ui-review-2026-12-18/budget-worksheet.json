@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT_WAIT_OWNER_AND_DAT",
+  "approved": false,
+  "modelCalls": 0,
+  "actualSpend": 0,
+  "currency": null,
+  "ownerFields": {
+    "perRunCap": null,
+    "dailyCap": null,
+    "totalCap": null,
+    "maxAttempts": null
+  },
+  "datFields": {
+    "provider": null,
+    "modelId": null,
+    "modelVersion": null,
+    "pricingSourceUrl": null,
+    "pricingCheckedAt": null,
+    "inputPerMillion": null,
+    "outputPerMillion": null,
+    "reasoningBilling": null,
+    "maxInputTokens": null,
+    "maxOutputTokens": null,
+    "retryPolicy": null
+  },
+  "proposedEvaluation": {
+    "corpusRows": 60,
+    "positiveRows": 36,
+    "calibration": 40,
+    "holdout": 20,
+    "runAuthorized": false,
+    "note": "Counts describe the reviewed corpus, not approved API calls. Gold and protocol require Dat adjudication."
+  },
+  "formula": "estimated cost = sum(inputTokens * inputRate + billedOutputTokens * outputRate) / 1000000; add provider-specific reasoning/cache charges only after verified pricing",
+  "stopConditions": [
+    "No call before owner caps, verified prices, model binding and evaluation protocol are approved",
+    "Reserve worst-case request plus retry cost before each call; stop before exceeding any cap",
+    "Missing usage/pricing or UNKNOWN outcome: stop and reconcile; no automatic retry"
+  ],
+  "existingMaxOutputTokens": 256,
+  "existingMaxOutputIsBudgetApproval": false
+}

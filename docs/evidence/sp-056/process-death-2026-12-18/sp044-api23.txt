@@ -1,0 +1,209 @@
+
+$ adb install -r -t D:\CNTT\mobile\tmp\continue-ready-20261218\source\sp044\android\app\build\outputs\apk/debug/app-debug.apk
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+Success
+
+$ adb install -r -t D:\CNTT\mobile\tmp\continue-ready-20261218\source\sp044\android\app\build\outputs\apk/androidTest/debug/app-debug-androidTest.apk
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+Success
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.AutoReplyGateProcessDeathTest -e phase recover -e runId sp044-1797586847431-unseeded com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.AutoReplyGateProcessDeathTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in seedAndRecoverInNewProcess(com.socialpilot.app.feature.AutoReplyGateProcessDeathTest):
+java.lang.AssertionError: Recover needs persisted seed DB
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ProcessDeathDatabaseTest.open(ProcessDeathDatabaseTest.java:24)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Recover needs persisted seed DB
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ProcessDeathDatabaseTest.open(ProcessDeathDatabaseTest.java:24)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.006
+There was 1 failure:
+1) seedAndRecoverInNewProcess(com.socialpilot.app.feature.AutoReplyGateProcessDeathTest)
+java.lang.AssertionError: Recover needs persisted seed DB
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ProcessDeathDatabaseTest.open(ProcessDeathDatabaseTest.java:24)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.AutoReplyGateProcessDeathTest -e phase seed -e runId sp044-1797586847431 com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.AutoReplyGateProcessDeathTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaSeedPid=3355
+INSTRUMENTATION_STATUS: qaPhase=seed
+INSTRUMENTATION_STATUS: qaPid=3355
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.095
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am force-stop com.socialpilot.app.qa.sp044
+
+$ adb shell ps
+USER      PID   PPID  VSIZE  RSS   WCHAN              PC  NAME
+root      1     0     4528   1212     ep_poll 00004d558a S /init
+root      2     0     0      0       kthreadd 0000000000 S kthreadd
+root      3     2     0      0     smpboot_th 0000000000 S ksoftirqd/0
+root      4     2     0      0     worker_thr 0000000000 S kworker/0:0
+root      5     2     0      0     worker_thr 0000000000 S kworker/0:0H
+root      6     2     0      0     worker_thr 0000000000 S kworker/u4:0
+root      7     2     0      0     smpboot_th 0000000000 S migration/0
+root      8     2     0      0     rcu_gp_kth 0000000000 S rcu_preempt
+root      9     2     0      0     rcu_gp_kth 0000000000 S rcu_bh
+root      10    2     0      0     rcu_gp_kth 0000000000 S rcu_sched
+root      11    2     0      0     smpboot_th 0000000000 S migration/1
+root      12    2     0      0     smpboot_th 0000000000 S ksoftirqd/1
+root      13    2     0      0     worker_thr 0000000000 S kworker/1:0
+root      14    2     0      0     worker_thr 0000000000 S kworker/1:0H
+root      15    2     0      0     rescuer_th 0000000000 S khelper
+root      16    2     0      0     worker_thr 0000000000 S kworker/u4:1
+root      317   2     0      0     rescuer_th 0000000000 S writeback
+root      319   2     0      0     rescuer_th 0000000000 S bioset
+root      321   2     0      0     rescuer_th 0000000000 S kblockd
+root      415   2     0      0     rescuer_th 0000000000 S ata_sff
+root      426   2     0      0     hub_thread 0000000000 S khubd
+root      435   2     0      0     rescuer_th 0000000000 S md
+root      444   2     0      0     worker_thr 0000000000 S kworker/0:1
+root      445   2     0      0     rescuer_th 0000000000 S cfg80211
+root      554   2     0      0         kswapd 0000000000 S kswapd0
+root      617   2     0      0     fsnotify_m 0000000000 S fsnotify_mark
+root      637   2     0      0     rescuer_th 0000000000 S crypto
+root      657   2     0      0     worker_thr 0000000000 S kworker/1:1
+root      668   2     0      0     worker_thr 0000000000 S kworker/u4:2
+root      758   2     0      0     rescuer_th 0000000000 S iscsi_eh
+root      772   2     0      0     scsi_error 0000000000 S scsi_eh_0
+root      775   2     0      0     scsi_error 0000000000 S scsi_eh_1
+root      778   2     0      0     worker_thr 0000000000 S kworker/u4:3
+root      810   2     0      0     rescuer_th 0000000000 S uether
+root      831   2     0      0     rescuer_th 0000000000 S dm_bufio_cache
+root      864   2     0      0     rescuer_th 0000000000 S binder
+root      867   2     0      0     rescuer_th 0000000000 S hd-audio0
+root      889   2     0      0     rescuer_th 0000000000 S deferwq
+root      895   1     4268   748   poll_sched 00004bf3fa S /sbin/ueventd
+root      1199  2     0      0     worker_thr 0000000000 S kworker/0:1H
+root      1200  2     0      0     kjournald2 0000000000 S jbd2/vda-8
+root      1201  2     0      0     rescuer_th 0000000000 S ext4-dio-unwrit
+root      1202  2     0      0     kjournald2 0000000000 S jbd2/vdb-8
+root      1203  2     0      0     rescuer_th 0000000000 S ext4-dio-unwrit
+root      1207  2     0      0     kjournald2 0000000000 S jbd2/vdc-8
+root      1208  2     0      0     rescuer_th 0000000000 S ext4-dio-unwrit
+logd      1209  1     15736  3316  sigsuspend 7f20fb071bc7 S /system/bin/logd
+root      1210  1     14164  3016  hrtimer_na 7f8f4e244727 S /system/bin/vold
+root      1212  2     0      0     worker_thr 0000000000 S kworker/1:1H
+root      1217  2     0      0     kauditd_th 0000000000 S kauditd
+root      1223  1     4360   536      ep_poll 000044dfda S /sbin/healthd
+root      1224  1     5968   1388     ep_poll 7f8b782e3aea S /system/bin/lmkd
+system    1225  1     5916   1528  binder_thr 7f5ffe6ac9e7 S /system/bin/servicemanager
+system    1226  1     56036  5020     ep_poll 7fc7a1e76aea S /system/bin/surfaceflinger
+shell     1229  1     6104   1608  n_tty_read 7f35248fe787 S /system/bin/sh
+root      1230  1     17868  2296  hrtimer_na 7f0263d7e727 S /system/bin/netd
+root      1231  1     4168   1140  __skb_recv 00f7540d33 S /system/bin/debuggerd
+root      1232  1     6060   1348  __skb_recv 7fcd28a8884a S /system/bin/debuggerd64
+radio     1233  1     11208  1940  hrtimer_na 7f981427c727 S /system/bin/rild
+drm       1234  1     16484  3976  binder_thr 00f7421ff6 S /system/bin/drmserver
+media     1235  1     136408 10144 binder_thr 00f6f77ff6 S /system/bin/mediaserver
+root      1236  1     6016   1836  unix_strea 7ff8111e5787 S /system/bin/installd
+keystore  1237  1     9820   2656  binder_thr 7ff123a1a9e7 S /system/bin/keystore
+root      1238  1     1264948 63656 poll_sched 7f2feb24674a S zygote64
+root      1239  1     1252996 53080 poll_sched 00f73b0420 S zygote
+system    1240  1     9236   2352  binder_thr 7fa23dde19e7 S /system/bin/gatekeeperd
+root      1241  1     5776   1352  hrtimer_na 7f5d0aa3f727 S /system/xbin/perfprofd
+system    1242  1     10244  2544  binder_thr 7f3b1e0889e7 S /system/bin/fingerprintd
+root      1243  1     10576  792   poll_sched 0000445eaa S /sbin/adbd
+logd      1244  1     5704   1500  __skb_recv 7fdbdb55804a S /system/bin/logcat
+system    1565  1238  1414864 95924    ep_poll 7f2feb246aea S system_server
+media_rw  1646  1210  9432   2192  inotify_re 7f150dcc4787 S /system/bin/sdcard
+u0_a14    1679  1238  1323680 67860    ep_poll 7f2feb246aea S com.android.systemui
+u0_a6     1716  1238  1277156 39468    ep_poll 7f2feb246aea S android.process.media
+u0_a33    1881  1238  1286176 42708    ep_poll 7f2feb246aea S com.android.inputmethod.latin
+radio     1903  1238  1298168 50644    ep_poll 7f2feb246aea S com.android.phone
+u0_a8     1917  1238  1318252 68624    ep_poll 7f2feb246aea S com.android.launcher3
+u0_a41    1938  1238  1273828 30864    ep_poll 7f2feb246aea S com.android.printspooler
+u0_a2     1959  1238  1280476 42060    ep_poll 7f2feb246aea S android.process.acore
+u0_a24    2033  1238  1277276 35624    ep_poll 7f2feb246aea S com.android.deskclock
+u0_a43    2081  1238  1272568 30680    ep_poll 7f2feb246aea S com.android.quicksearchbox
+system    2099  1238  1284844 31128    ep_poll 7f2feb246aea S com.android.settings
+u0_a20    2128  1238  1281808 34188    ep_poll 7f2feb246aea S com.android.calendar
+u0_a1     2157  1238  1273748 35236    ep_poll 7f2feb246aea S com.android.providers.calendar
+system    2194  1238  1271808 32288    ep_poll 7f2feb246aea S com.android.keychain
+u0_a5     2212  1238  1278212 31848    ep_poll 7f2feb246aea S com.android.dialer
+u0_a9     2229  1238  1272296 29808    ep_poll 7f2feb246aea S com.android.managedprovisioning
+u0_a28    2255  1238  1292200 39284    ep_poll 7f2feb246aea S com.android.email
+u0_a30    2270  1238  1279568 32236    ep_poll 7f2feb246aea S com.android.exchange
+u0_a46    2291  1238  1287464 46668    ep_poll 7f2feb246aea S com.android.messaging
+u0_a4     2341  1238  1272272 31280    ep_poll 7f2feb246aea S com.android.defcontainer
+u0_a40    2362  1238  1270192 28640    ep_poll 7f2feb246aea S com.svox.pico
+root      3395  1243  5776   1304           0 7f185f66b787 R ps
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.AutoReplyGateProcessDeathTest -e phase recover -e runId sp044-1797586847431 com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.AutoReplyGateProcessDeathTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaSeedPid=3355
+INSTRUMENTATION_STATUS: qaPhase=recover
+INSTRUMENTATION_STATUS: qaPid=3406
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.03
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

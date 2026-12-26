@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-20",
+  "kind": "OWNER_REPORTED_DEVICE_QA",
+  "sourceCommit": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+  "device": "Samsung SM-G990E",
+  "android": 16,
+  "package": "com.socialpilot.app",
+  "apkSha256": "cd30c88a890d45a8f0ed28cf42036216c2b3d569915ca350fa33d0f37a2cc21d",
+  "acceptance": false,
+  "evidence": [
+    {
+      "id": "E098",
+      "case": "SP-052/E01",
+      "requirements": ["F1.B1"],
+      "scope": "OAUTH_CALLBACK_ONLY",
+      "reportedBy": "nigPeter2503",
+      "callback": "https://social-pilot-cdyk.onrender.com/api/oauth/facebook/callback",
+      "results": {"FACEBOOK": "PASSED", "INSTAGRAM": "PASSED"},
+      "sources": [
+        "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7882378406",
+        "https://github.com/nigPeter2503/Social_Pilot/issues/55#issuecomment-7882349938"
+      ]
+    },
+    {
+      "id": "E099",
+      "requirements": ["F6.B1", "F9.B2"],
+      "scope": "INBOX_PREFLIGHT_ONLY",
+      "reportedBy": "nigPeter2503",
+      "status": "BLOCKED",
+      "channels": [
+        {"platform": "FACEBOOK", "revision": 1, "readComments": "UNVERIFIED", "queries": 0, "cachedComments": 0},
+        {"platform": "INSTAGRAM", "revision": 1, "readComments": "UNVERIFIED", "queries": 0, "cachedComments": 0}
+      ],
+      "providerReadsExecuted": false,
+      "replyExecuted": false,
+      "sources": [
+        "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7882498977",
+        "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7882501674"
+      ]
+    }
+  ]
+}

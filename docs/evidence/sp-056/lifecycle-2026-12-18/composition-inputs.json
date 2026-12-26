@@ -1,0 +1,233 @@
+{
+  "priorRecipe": {
+    "baseRecipe": "composition-inputs.json",
+    "addedMainSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "updatedFiles": [
+      "android/app/src/androidTest/assets/sp036/approved.jpg",
+      "android/app/src/androidTest/assets/sp036/approved.png",
+      "android/app/src/androidTest/assets/sp036/instagram-draft.png",
+      "android/app/src/androidTest/java/com/socialpilot/app/data/repository/FeedRuntimeDeviceTest.java",
+      "android/app/src/androidTest/java/com/socialpilot/app/data/repository/FeedSuggestionDeviceTest.java",
+      "android/app/src/androidTest/java/com/socialpilot/app/ui/AnalyticsDashboardDeviceTest.java",
+      "android/app/src/androidTest/java/com/socialpilot/app/ui/AnalyticsScopeRetirementDeviceTest.java",
+      "android/app/src/androidTest/java/com/socialpilot/app/ui/EditorPublicationProfileDeviceTest.java",
+      "android/app/src/androidTest/java/com/socialpilot/app/ui/EffectiveTopicPickerDeviceTest.java",
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+      "android/app/src/main/java/com/socialpilot/app/data/repository/FeedSuggestionCache.java",
+      "android/app/src/main/java/com/socialpilot/app/data/repository/FeedSuggestionRepository.java",
+      "android/app/src/main/java/com/socialpilot/app/data/repository/PreviewImageInspector.java",
+      "android/app/src/main/java/com/socialpilot/app/data/repository/PublicArticleRepository.java",
+      "android/app/src/main/java/com/socialpilot/app/domain/editor/ContentVersion.java",
+      "android/app/src/main/java/com/socialpilot/app/domain/editor/PublicationProfile.java",
+      "android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardActivity.java",
+      "android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardViewModel.java",
+      "android/app/src/main/java/com/socialpilot/app/ui/AnalyticsGrowthView.java",
+      "android/app/src/main/java/com/socialpilot/app/ui/EditorPreviewActivity.java",
+      "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java",
+      "android/app/src/main/java/com/socialpilot/app/ui/TopicSuggestionsActivity.java",
+      "android/app/src/main/res/layout/activity_analytics_dashboard.xml",
+      "android/app/src/main/res/layout/activity_editor_preview.xml",
+      "android/app/src/main/res/layout/activity_main.xml",
+      "android/app/src/main/res/layout/activity_topic_suggestions.xml",
+      "android/app/src/main/res/values-en/strings.xml",
+      "android/app/src/main/res/values-vi/strings.xml",
+      "android/app/src/main/res/values/strings.xml",
+      "android/app/src/test/java/com/socialpilot/app/data/repository/FeedSuggestionRepositoryTest.java",
+      "android/app/src/test/java/com/socialpilot/app/domain/editor/PublicationProfileTest.java",
+      "docs/evidence/sp-036/2026-12-12/README.md",
+      "docs/evidence/sp-036/2026-12-12/api36-en.txt",
+      "docs/evidence/sp-036/2026-12-12/api36-vi.txt",
+      "docs/evidence/sp-036/2026-12-12/preview-jpeg-en.png",
+      "docs/evidence/sp-036/2026-12-12/preview-jpeg-vi.png",
+      "docs/evidence/sp-036/2026-12-12/preview-png-en.png",
+      "docs/evidence/sp-036/2026-12-12/preview-png-vi.png",
+      "docs/evidence/sp-038-effective-2026-12-12/README.md",
+      "docs/evidence/sp-038-effective-2026-12-12/canonical-post-picker.txt",
+      "docs/evidence/sp-038-effective-2026-12-12/combined-ui.txt",
+      "docs/evidence/sp-047-production/2026-12-12/README.md",
+      "docs/evidence/sp-047-production/2026-12-12/api36.txt",
+      "docs/evidence/sp-047-production/2026-12-12/cached-zero.png",
+      "docs/evidence/sp-047-production/2026-12-12/locale-api23.txt",
+      "docs/evidence/sp-047-production/2026-12-12/locale-api36.txt",
+      "docs/evidence/sp-047-production/2026-12-12/offline-process-restart.txt",
+      "docs/evidence/sp-047-production/2026-12-12/offline-seed.txt"
+    ],
+    "publishedHeads": [
+      {
+        "pr": 152,
+        "head": "30eb6ab01849b60d8d9764ac7760e009ab2d4354"
+      },
+      {
+        "pr": 149,
+        "head": "e20ebc516c51e4fd3cbbfab0ea82fffa8988a717"
+      },
+      {
+        "pr": 150,
+        "head": "76ba43f8506ed48a33e9e7e6ecb56ca238bde9a7"
+      },
+      {
+        "pr": 127,
+        "head": "21d8e445604890d804859b523cb3838a7990fb54"
+      },
+      {
+        "pr": 151,
+        "head": "1c935083d36ca1bdaee096a70b503241aafe9f40"
+      }
+    ],
+    "goalWhitespaceMatchesPublished": true,
+    "mainActivityMatches152": true,
+    "defaultPortsUnavailable": true
+  },
+  "sourceBases": [
+    {
+      "sp": "sp050",
+      "root": "C:/Users/ASUS/.codex/worktrees/sp050/Social_Pilot",
+      "head": "30eb6ab01849b60d8d9764ac7760e009ab2d4354",
+      "branch": "feat/sp-050-report-source-validator"
+    },
+    {
+      "sp": "sp043",
+      "root": "C:/Users/ASUS/.codex/worktrees/sp043/Social_Pilot",
+      "head": "e20ebc516c51e4fd3cbbfab0ea82fffa8988a717",
+      "branch": "feat/sp-043-comment-core"
+    },
+    {
+      "sp": "sp044",
+      "root": "C:/Users/ASUS/.codex/worktrees/sp044/Social_Pilot",
+      "head": "1c935083d36ca1bdaee096a70b503241aafe9f40",
+      "branch": "feat/sp-044-auto-reply-policy"
+    },
+    {
+      "sp": "sp048",
+      "root": "C:/Users/ASUS/.codex/worktrees/sp048/Social_Pilot",
+      "head": "76ba43f8506ed48a33e9e7e6ecb56ca238bde9a7",
+      "branch": "feat/sp-048-goal-domain"
+    },
+    {
+      "sp": "sp046",
+      "root": "D:/CNTT/mobile/Social_Pilot-SP046-production",
+      "head": "21d8e445604890d804859b523cb3838a7990fb54",
+      "branch": "feat/sp-046-production-projection"
+    }
+  ],
+  "delta": [
+    {
+      "sp": "sp050",
+      "file": "android/app/build.gradle",
+      "sha256Utf8Lf": "565366e9dab4ee61b5709ff5918a931233983df158c87f81d60eb9a66f763f4c"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/LifecycleProbeRunner.java",
+      "sha256Utf8Lf": "1f012e451dd05507d808a251d4edcafeab82f4d51ad6a2e2d649e6254cccd105"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportOrdinaryBuildGateDeviceTest.java",
+      "sha256Utf8Lf": "5966bb9009eeefc0212141e9e2581a9f272dc52c27784f21f7d32c18dd9fb3e6"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportUiKillDeviceTest.java",
+      "sha256Utf8Lf": "de1a0c89bd95504b0bf1f88b1c11197b6484a2eba36ad00369ad0a0845483680"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/lifecycleQa/java/com/socialpilot/app/qa/ReportLifecycleQaApplication.java",
+      "sha256Utf8Lf": "b7ea152e06b0dcf1800dc21994866e5dd8355103b21282b5a9cb4bcec362d79c"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/lifecycleQa/java/com/socialpilot/app/qa/ReportLifecycleQaLauncherActivity.java",
+      "sha256Utf8Lf": "3e67eff382b5e0a824373bb154e3658ea0c8b569da5e46bb11a6eef83c6d2ebe"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/lifecycleQa/report-AndroidManifest.xml",
+      "sha256Utf8Lf": "066fab161b6c11b4a1984d313d684b1fd04ba543b1473d974382190f2787a9df"
+    },
+    {
+      "sp": "sp050",
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/report/WeeklyReportActivity.java",
+      "sha256Utf8Lf": "d65ec54f07205401438fa0143288ae51e0ab0df2385af247580954ad1e36234a"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/build.gradle",
+      "sha256Utf8Lf": "565366e9dab4ee61b5709ff5918a931233983df158c87f81d60eb9a66f763f4c"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ComposerOrdinaryBuildGateDeviceTest.java",
+      "sha256Utf8Lf": "5fc4739abb243d6e5efba3a3785dade83ead285774c7778237ed5e7682d8baa1"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ComposerUiKillDeviceTest.java",
+      "sha256Utf8Lf": "6677858e69558bddd673c81dcab5d029148bce68ccb9e484470f359a68ca85a8"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/LifecycleProbeRunner.java",
+      "sha256Utf8Lf": "1f012e451dd05507d808a251d4edcafeab82f4d51ad6a2e2d649e6254cccd105"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/src/lifecycleQa/composer-AndroidManifest.xml",
+      "sha256Utf8Lf": "2c397b04f2b800849f070b7fe67ec70fa4e090d5eb376995a10718761a7e1b04"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/src/lifecycleQa/java/com/socialpilot/app/qa/ComposerLifecycleQaApplication.java",
+      "sha256Utf8Lf": "26324d91da4babab12e3483fa73131439431501a2f82cea76875c387475ae821"
+    },
+    {
+      "sp": "sp043",
+      "file": "android/app/src/lifecycleQa/java/com/socialpilot/app/qa/ComposerLifecycleQaLauncherActivity.java",
+      "sha256Utf8Lf": "c29059f2a7ccb70b05e4ccefc9ba9370623cb947b77aa02496e1dae05be68855"
+    },
+    {
+      "sp": "sp048",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/GoalTransactionKillDeviceTest.java",
+      "sha256Utf8Lf": "e5d8a10c36a79615ca01748099619b9b93ec3b6c773f015fe58331950174173b"
+    },
+    {
+      "sp": "sp046",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ObservedTransactionKillDeviceTest.java",
+      "sha256Utf8Lf": "22824164ca37066ce6ebbec2e207ee93e4d49acbe82e43b446d21a0b31379561"
+    },
+    {
+      "sp": "sp044",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/AutoTransactionKillDeviceTest.java",
+      "sha256Utf8Lf": "e6feb3fc728c416e9cc6d6249b28a9e62dfc150e717e0c7234433aab2d5d6366"
+    },
+    {
+      "sp": "sp044",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ManualAutoClaimRaceDeviceTest.java",
+      "sha256Utf8Lf": "1117e95763381820d5c8b3d4a9863ed86491c7d6655369a9f6fe9a4346228fa1"
+    }
+  ],
+  "publishedHeads": [
+    {
+      "pr": 152,
+      "head": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5"
+    },
+    {
+      "pr": 149,
+      "head": "a8763ff314a41e43d6de469af912c24e991e5273"
+    },
+    {
+      "pr": 150,
+      "head": "29735d7961d08185a495308933fc8158a08e76f6"
+    },
+    {
+      "pr": 127,
+      "head": "1865e71913220e36aa01d2e35b732a37a2f09404"
+    },
+    {
+      "pr": 151,
+      "head": "3310439c0da304d515bbb28a33a22420060cca92"
+    }
+  ]
+}

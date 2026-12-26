@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:20.977Z" hostname="BOB35306" time="0.032">
+  <properties/>
+  <testcase name="invalidCapabilityIsRejected" classname="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" time="0.004"/>
+  <testcase name="legacyEmptyPreservesAbsentAfterRoundtrip" classname="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" time="0.004"/>
+  <testcase name="unrelatedDecisionKeepsIndependentJournal" classname="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" time="0.001"/>
+  <testcase name="explicitUnverifiedIsNotAbsent" classname="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" time="0.001"/>
+  <testcase name="unknownFormatFailsClosed" classname="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" time="0.001"/>
+  <testcase name="missingJournalDoesNotBecomeEmpty" classname="com.socialpilot.app.data.repository.ChannelCapabilityStateTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

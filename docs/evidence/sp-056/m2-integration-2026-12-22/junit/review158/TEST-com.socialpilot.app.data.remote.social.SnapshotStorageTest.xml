@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.SnapshotStorageTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:40.475Z" hostname="BOB35306" time="0.072">
+  <properties/>
+  <testcase name="concurrentReplayCommitsOneAttemptAndOneSnapshot" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.006"/>
+  <testcase name="rejectedAdapterResultCreatesNoHistory" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.001"/>
+  <testcase name="disconnectedChannelAndReplacedIdentityCannotCommit" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.004"/>
+  <testcase name="replayAndRetryKeepSnapshotIdAndOriginalGoodSampleAfterWriterRestart" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.001"/>
+  <testcase name="sameNativePostAndCollectionInTwoChannelsResolveIndependentLocalRoots" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.006"/>
+  <testcase name="retiredInstagramCallbackCannotOverwriteNewRevisionOrFacebook" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.005"/>
+  <testcase name="productionNamespaceRejectsFixtureAndInvalidBatchRollsBack" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.007"/>
+  <testcase name="failedRefreshStoresReasonAndActionWithoutAdvancingLastGood" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.004"/>
+  <testcase name="separatePeriodKeysAndMissingSampleCanBeFilledWithoutInventingBounds" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.005"/>
+  <testcase name="staleCallbackAndReplayAfterRevisionChangeAreRejectedInsideWrite" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.01"/>
+  <testcase name="rollbackAfterWritingRegistryAndSnapshotThenRetry" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.005"/>
+  <testcase name="disconnectOrdersWritesAndPreservesOtherChannelAcrossReconnect" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.006"/>
+  <testcase name="existingOrganizationFixturePassesThroughActualPostParserAndStorage" classname="com.socialpilot.app.data.remote.social.SnapshotStorageTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

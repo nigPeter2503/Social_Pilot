@@ -1,0 +1,44 @@
+{
+  "id": "E100",
+  "requirements": ["F6.B1", "F9.B2"],
+  "scope": "EMULATOR_LIVE_READ_AND_OFFLINE_CACHE",
+  "acceptance": false,
+  "device": "TV4_Inbox_QA",
+  "androidApi": 37,
+  "package": "com.socialpilot.app.qa.oauthread",
+  "appSourceCommit": "f987d1313a29648c2634e04f152c7db0c8320d0d",
+  "appApkSha256": "961393e68d0c8125749bba64f4a42391ef113905b0551c6b5329c62372841df1",
+  "instrumentation": "Local QA build with one allowlisted demo post per platform",
+  "sourceDeploy": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7887363790",
+  "cacheVerifiedAfterProcessRestart": true,
+  "offlineCommentIdsMatched": true,
+  "replySends": 0,
+  "channels": [
+    {
+      "platform": "FACEBOOK",
+      "revision": 1,
+      "postId": "1427548503779474_122109617565532657",
+      "readComments": "AVAILABLE",
+      "preflightGetCount": 3,
+      "successfulSyncHttpStatuses": [200, 200],
+      "cacheState": "COMPLETE",
+      "onlineCount": 4,
+      "offlineCount": 4,
+      "offlineGetCount": 0,
+      "lastCompleteSyncAt": 1797774341998
+    },
+    {
+      "platform": "INSTAGRAM",
+      "revision": 1,
+      "postId": "18111630677338097",
+      "readComments": "AVAILABLE",
+      "preflightGetCount": 3,
+      "successfulSyncHttpStatuses": [200, 200, 200, 200],
+      "cacheState": "COMPLETE",
+      "onlineCount": 4,
+      "offlineCount": 4,
+      "offlineGetCount": 0,
+      "lastCompleteSyncAt": 1797774346970
+    }
+  ]
+}

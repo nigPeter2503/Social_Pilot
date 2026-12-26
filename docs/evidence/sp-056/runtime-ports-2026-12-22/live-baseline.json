@@ -1,0 +1,1023 @@
+{
+  "checkedAt": "2026-12-22T15:18:40.184Z",
+  "account": "bob35306",
+  "main": "9086b14e5f4be1a9451906d341fda60a2876e315",
+  "prs": [
+    {
+      "base": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "branch": "feat/sp-046-production-projection",
+      "ci": [
+        {
+          "id": 50584481564,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50584473568,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "f111db1976b065d3925b6b21adff0b860de8fe7d",
+      "number": 127,
+      "reviews": [
+        {
+          "state": "COMMENTED",
+          "commit_id": "ee716c1021a08b012bfb5e4d9db1e8488d4934e4",
+          "submitted_at": "2026-12-08T08:55:38Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+          "submitted_at": "2026-12-13T16:38:25Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+          "submitted_at": "2026-12-17T13:40:24Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "4e0b8d013dba422e1f69e23167541afd828925ff",
+          "submitted_at": "2026-12-17T14:48:49Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "23d79cad32db7377a69cefac8a6aa9a3daf84335",
+          "submitted_at": "2026-12-19T05:52:21Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "APPROVED",
+          "commit_id": "f111db1976b065d3925b6b21adff0b860de8fe7d",
+          "submitted_at": "2026-12-22T11:29:19Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "branch": "feat/sp-043-comment-core",
+      "ci": [
+        {
+          "id": 50732911303,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50732906266,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "890f8cc92042c255b4d1f76cbf222d8f9a51c53f",
+      "number": 149,
+      "reviews": [
+        {
+          "state": "COMMENTED",
+          "commit_id": "b97979ce1b63285fb18d66af071cc5cfd8f10144",
+          "submitted_at": "2026-12-14T18:34:43Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "f054f34e3c900512cc2253fb2c944bbec1d8fa4a",
+          "submitted_at": "2026-12-15T08:06:27Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+          "submitted_at": "2026-12-17T14:48:26Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+          "submitted_at": "2026-12-19T05:52:23Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "APPROVED",
+          "commit_id": "890f8cc92042c255b4d1f76cbf222d8f9a51c53f",
+          "submitted_at": "2026-12-22T11:30:53Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "branch": "feat/sp-048-goal-domain",
+      "ci": [
+        {
+          "id": 50623985333,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50623980156,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "f9b605223de6b973e4efe3443698cd591a5fa051",
+      "number": 150,
+      "reviews": [
+        {
+          "state": "COMMENTED",
+          "commit_id": "4f5d93196350a33690e9b46f59a0cc7e1779e51c",
+          "submitted_at": "2026-12-14T18:31:25Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "1084e87eb67d88f7d2673708d8d68f28c6266b25",
+          "submitted_at": "2026-12-15T08:06:29Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "COMMENTED",
+          "commit_id": "350db99e2f53de095e195f741c070a25540310e9",
+          "submitted_at": "2026-12-17T14:48:30Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "17f7a9c0ef4257d6c31001f18acc518571617d27",
+          "submitted_at": "2026-12-19T05:52:26Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a",
+          "submitted_at": "2026-12-19T14:29:43Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "APPROVED",
+          "commit_id": "f9b605223de6b973e4efe3443698cd591a5fa051",
+          "submitted_at": "2026-12-22T11:26:21Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "branch": "feat/sp-044-auto-reply-policy",
+      "ci": [
+        {
+          "id": 50636197624,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50636192024,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "a75db5f2bce25cf5343d7d69518bc99cef0564a7",
+      "number": 151,
+      "reviews": [
+        {
+          "state": "DISMISSED",
+          "commit_id": "3fb9111917c9dc0209b4783c1cb5e91df28ed100",
+          "submitted_at": "2026-12-15T08:06:31Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+          "submitted_at": "2026-12-17T14:48:35Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "COMMENTED",
+          "commit_id": "050f9bc9ea3757008731061c0ff08857f3e16591",
+          "submitted_at": "2026-12-20T13:29:38Z",
+          "login": "nigPeter2503"
+        }
+      ]
+    },
+    {
+      "base": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "branch": "feat/sp-050-report-source-validator",
+      "ci": [
+        {
+          "id": 50584498079,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50584490710,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+      "number": 152,
+      "reviews": [
+        {
+          "state": "COMMENTED",
+          "commit_id": "dd1022cde63c956b4d305817743ea361bed382e3",
+          "submitted_at": "2026-12-14T18:34:48Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "414b3dfa1b4e3f68d34bc0639bfb3477ddfdcc99",
+          "submitted_at": "2026-12-15T08:06:33Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "COMMENTED",
+          "commit_id": "40698d654ec491053ddc0c07577daf41c5363e2e",
+          "submitted_at": "2026-12-17T14:48:39Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+          "submitted_at": "2026-12-19T05:52:28Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "APPROVED",
+          "commit_id": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+          "submitted_at": "2026-12-22T11:26:24Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "6e84da91945ee21a90299cda7a44044a604747b1",
+      "branch": "docs/sp-056-working-evidence",
+      "ci": [
+        {
+          "id": 51085613369,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 51085598113,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "ce7885b728231f28fd7d0d596bd33dbff2faada8",
+      "number": 153,
+      "reviews": [
+        {
+          "state": "DISMISSED",
+          "commit_id": "1affb512cb68ed397339b34a363864ea9a268170",
+          "submitted_at": "2026-12-15T08:06:34Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "9498a743eddab47927d748049a60f4e47da8f279",
+          "submitted_at": "2026-12-17T14:47:46Z",
+          "login": "dat532006"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "43d3db0b830e638768c4800cce14ed93d77cda42",
+          "submitted_at": "2026-12-19T05:52:51Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "51fbd54c13dfa411edcfdae209abeeb2232f0663",
+          "submitted_at": "2026-12-22T11:22:11Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "092b391465a36c629bef21801a12510419e60f69",
+      "branch": "feat/sp-033-034-agent-history",
+      "ci": [
+        {
+          "id": 50784410849,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50784400702,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "3d8095f0ba00e214cf505aa9ee512c207ea33a29",
+      "number": 158,
+      "reviews": [
+        {
+          "state": "DISMISSED",
+          "commit_id": "b411162921d6b2a158c38031a9ee1d5ce86f6afc",
+          "submitted_at": "2026-12-15T08:10:15Z",
+          "login": "PhuocThien06"
+        },
+        {
+          "state": "DISMISSED",
+          "commit_id": "b411162921d6b2a158c38031a9ee1d5ce86f6afc",
+          "submitted_at": "2026-12-15T09:40:15Z",
+          "login": "bob35306"
+        },
+        {
+          "state": "CHANGES_REQUESTED",
+          "commit_id": "5915f0df9e0e4b5f7bdaa6b25ea52b69f4923eeb",
+          "submitted_at": "2026-12-18T01:37:33Z",
+          "login": "nigPeter2503"
+        },
+        {
+          "state": "COMMENTED",
+          "commit_id": "3d8095f0ba00e214cf505aa9ee512c207ea33a29",
+          "submitted_at": "2026-12-22T09:59:52Z",
+          "login": "bob35306"
+        },
+        {
+          "state": "COMMENTED",
+          "commit_id": "3d8095f0ba00e214cf505aa9ee512c207ea33a29",
+          "submitted_at": "2026-12-22T11:31:00Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "092b391465a36c629bef21801a12510419e60f69",
+      "branch": "codex/sp-043-044-reply-binding",
+      "ci": [
+        {
+          "id": 50782190996,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50782125914,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "dd907a85d3fb4c5731177e09d14eaf18d1cead4b",
+      "number": 163,
+      "reviews": [
+        {
+          "state": "COMMENTED",
+          "commit_id": "dd907a85d3fb4c5731177e09d14eaf18d1cead4b",
+          "submitted_at": "2026-12-22T09:59:43Z",
+          "login": "bob35306"
+        },
+        {
+          "state": "APPROVED",
+          "commit_id": "dd907a85d3fb4c5731177e09d14eaf18d1cead4b",
+          "submitted_at": "2026-12-22T11:22:07Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "092b391465a36c629bef21801a12510419e60f69",
+      "branch": "codex/sp-028-029-usage-reconciliation",
+      "ci": [
+        {
+          "id": 50788559084,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50788549594,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "13817fc4c02ca047063a184ad95e71105733cfee",
+      "number": 164,
+      "reviews": [
+        {
+          "state": "APPROVED",
+          "commit_id": "13817fc4c02ca047063a184ad95e71105733cfee",
+          "submitted_at": "2026-12-22T09:59:46Z",
+          "login": "bob35306"
+        }
+      ]
+    },
+    {
+      "base": "092b391465a36c629bef21801a12510419e60f69",
+      "branch": "codex/sp-032-image-token-usage",
+      "ci": [
+        {
+          "id": 50788585651,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50788575257,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "1682eb4a5f727ecfdd3f2a851b9e56cc324ddf99",
+      "number": 165,
+      "reviews": [
+        {
+          "state": "APPROVED",
+          "commit_id": "1682eb4a5f727ecfdd3f2a851b9e56cc324ddf99",
+          "submitted_at": "2026-12-22T09:59:49Z",
+          "login": "bob35306"
+        },
+        {
+          "state": "APPROVED",
+          "commit_id": "1682eb4a5f727ecfdd3f2a851b9e56cc324ddf99",
+          "submitted_at": "2026-12-22T11:22:03Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "092b391465a36c629bef21801a12510419e60f69",
+      "branch": "feat/sp-026-instagram-room-v9",
+      "ci": [
+        {
+          "id": 50941349363,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50941341350,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "9380b2b3dd721bf43fbeaf6a7834d0c228c7fc43",
+      "number": 166,
+      "reviews": [
+        {
+          "state": "APPROVED",
+          "commit_id": "9380b2b3dd721bf43fbeaf6a7834d0c228c7fc43",
+          "submitted_at": "2026-12-22T11:25:07Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    },
+    {
+      "base": "890f8cc92042c255b4d1f76cbf222d8f9a51c53f",
+      "branch": "handoff/tv4-reply-m2-20261222",
+      "ci": [
+        {
+          "id": 51028204536,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50999514876,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "head": "cbf4ae503632e537eed3db5efd5bfc575bff2d5a",
+      "number": 167,
+      "reviews": [
+        {
+          "state": "APPROVED",
+          "commit_id": "cbf4ae503632e537eed3db5efd5bfc575bff2d5a",
+          "submitted_at": "2026-12-22T11:30:56Z",
+          "login": "PhuocThien06"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "number": 15,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/15",
+      "updatedAt": "2026-12-22T01:10:06Z",
+      "comments": [
+        {
+          "id": 7909996795,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7909996795",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T11:06:11Z",
+          "body": "@nigPeter2503 SP-013 → SP-028/029/030/032. Đạt phụ trách kiểm adapter, số token và ghi ledger. Mình cần Minh chốt cùng M2 ngân sách thử thật theo completion-plan trước khi chạy.\n\nĐề xuất lượt đầu gồm 1 yêu cầu text OpenAI + 1 Gemini, mỗi lượt tối đa 256 output token, trần 0,01 USD/lượt và 0,02 USD cả đợt, 0 retry tự động. Chỉ gửi khi dự toán trước dispatch nằm trong trần, dừng nếu thiếu usage hoặc phát sinh UNCERTAIN. Lượt ảnh SP-032 và fallback tính riêng, chưa mở. Đây là đề xuất, không tái dùng ngân sách smoke SP-044 làm quyền chi.\n\nNhờ Minh xác nhận hoặc điều chỉnh số lượt, trần/lượt, tổng, ngày/tháng và múi giờ áp dụng. Nếu có project QA được phép dùng, chỉ cần xác nhận provider, model ID được cấp, tier và quota còn lại. Không đăng key hoặc token lên GitHub. M2 giữ registry UNVERIFIED cho tới khi có bằng chứng đúng project."
+        },
+        {
+          "id": 7911379670,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7911379670",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-21T12:03:59Z",
+          "body": "Minh duyệt SP-013 smoke text: 1 OpenAI + 1 Gemini, tối đa 256 output token và 0,01 USD mỗi request. Trần 0,02 USD cả đợt, 0,02 USD/ngày và 0,02 USD/tháng theo Asia/Ho_Chi_Minh, gồm khoản chưa quyết toán. 0 retry. @dat532006 xác minh project QA, model, tier/giá, quota và dự toán trước reserve/dispatch. Dừng khi thiếu/lệch usage, UNCERTAIN hoặc chạm trần. Registry UNVERIFIED đến khi có bằng chứng. Ảnh/fallback cần định mức riêng."
+        },
+        {
+          "id": 7911851378,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7911851378",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T12:22:41Z",
+          "body": "@nigPeter2503 Mình nhận trần SP-013 tại #15. Có thay đổi ảnh hưởng SP-028/#164 cần xác nhận trước smoke. [Google](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models) thông báo từ 01/12/2026 API `gemini-2.5-flash` trong registry chuyển sang `gemini-3.5-flash-lite`, tính theo giá model đích. Mình đề xuất ghim trực tiếp model đích sau khi xác nhận project, tránh ghi ledger theo tên cũ. [Đơn giá Standard](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) input/output 0,30/2,50 USD mỗi triệu token. [gpt-4.1-mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini) 0,40/1,60 USD mỗi triệu token chưa cache.\n\nVới giả định giới hạn 1.024 token input và 256 output tính phí, không tool/retry, dự toán làm tròn lên lần lượt 948 và 820 micro-USD. Đây là phép tính thử, chưa phải reservation. Nhờ Minh xác nhận lựa chọn model mới và project QA có quyền dùng, tier/quota còn lại cho từng provider qua thông tin không chứa secret. Chưa chạy API, chưa đổi registry. Fallback #32 vẫn giữ fixture tới khi hai provider được kiểm."
+        },
+        {
+          "id": 7932630805,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7932630805",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-22T01:10:06Z",
+          "body": "Đạt, mình đồng ý ghim `gemini-3.5-flash-lite` cho Gemini và `gpt-4.1-mini` cho OpenAI trong lượt smoke text. Dùng project QA của nhóm khi đã xác nhận quyền gọi đúng model, tier, đơn giá, quota còn lại và dự toán trước khi reserve. Nhờ bạn ghi xác nhận đó ở đây, không đưa key hoặc token lên GitHub. Nếu project chưa được xác nhận thì giữ `UNVERIFIED` và chưa gửi request.\n\nGiữ đúng một request text mỗi provider, tối đa 1.024 token input và 256 token output tính phí mỗi request, gồm thinking nếu có. Trần 0,01 USD/request và 0,02 USD cho cả đợt, ngày và tháng theo `Asia/Ho_Chi_Minh`, gồm khoản chưa quyết toán. Không retry, tool hay fallback. Dừng khi thiếu hoặc lệch usage, có `UNCERTAIN` hoặc chạm trần. Lượt ảnh duyệt riêng."
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/26",
+      "updatedAt": "2026-12-22T01:10:03Z",
+      "comments": [
+        {
+          "id": 7911380327,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/26#issuecomment-7911380327",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-21T12:04:01Z",
+          "body": "Minh chốt revoke tại ChannelRepository.disconnect/commitDisconnect. Dùng cùng khóa cho revoke và kiểm cuối tới handoff reply tay/auto. Dọn đúng scope, marker tối đa 30 ngày từ lần ngắt đầu, UTC từ nguồn giờ chung, ngày quota Asia/Ho_Chi_Minh. Cleanup ngoài Room thử lại sau restart. Chặn gửi tự động khi giờ hoặc định danh thiếu tin cậy. Đạt nối agent và quota, Nghị nối reply/inbox. Auto OFF."
+        },
+        {
+          "id": 7911880640,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/26#issuecomment-7911880640",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T12:23:51Z",
+          "body": "@nigPeter2503 @bob35306 M2 đã đối chiếu #163 `dd907a85` với quyết định SP-024. ReplyBinding có scopeLock, ngày quota Asia/Ho_Chi_Minh, lưu marker reply theo lần ngắt đầu và prune sau 30 ngày. Điểm ghép cần truyền cùng instance cho commitDisconnect và cả hai đường handoff. Giữ UNKNOWN và quota nếu mất callback sau handoff, auto OFF.\n\nCó một điểm cần thống nhất cho SP-033/034 trước khi chốt schema. `agent_retired` hiện lưu channelId và throughRevision để chặn checkpoint muộn, chưa có timestamp. Mình đề xuất áp TTL 30 ngày cho marker này, ghi thời điểm ngắt gốc từ lifecycle, kiểm revision còn kết nối trong cùng transaction ghi checkpoint kể cả sau khi prune. Nhờ Minh xác nhận phạm vi TTL với marker agent và nguồn UTC tin cậy cụ thể sẽ truyền cho cleanup. Nếu chỉ xóa marker mà bỏ kiểm revision, callback cũ có thể tạo lại dữ liệu. [Kết quả thử v9→10](https://github.com/nigPeter2503/Social_Pilot/pull/158#issuecomment-7911849854) hiện chưa bao gồm điều chỉnh TTL này."
+        },
+        {
+          "id": 7932629670,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/26#issuecomment-7932629670",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-22T01:10:03Z",
+          "body": "Đạt, mình chốt TTL 30 ngày cho `agent_retired`, tính từ thời điểm UTC của lần ngắt đầu tiên. Reconnect không gia hạn. Sau khi prune, mọi lần ghi checkpoint vẫn phải kiểm trong cùng transaction rằng kênh đang kết nối và `connectionRevision` khớp. Callback cũ phải bị từ chối cả sau khi marker đã hết hạn.\n\nMình chọn UTC do backend SocialPilot cấp qua HTTPS làm nguồn giờ chung cho cleanup và quota. Ngày quota tính theo `Asia/Ho_Chi_Minh`. Khi chưa có giờ tin cậy hoặc phát hiện giờ lùi, vẫn cho ngắt kênh và vô hiệu revision ngay, giữ cleanup ở trạng thái chờ, chưa prune theo TTL và giữ auto-reply OFF. Dùng clock cố định để kiểm mốc 30 ngày và ca callback cũ sau prune. Phần TTL này đi cùng lượt schema agent sau v9."
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45",
+      "updatedAt": "2026-12-22T10:00:35Z",
+      "comments": [
+        {
+          "id": 7685339621,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7685339621",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-14T02:14:36Z",
+          "body": "@bob35306 D2 đã chốt. Nhờ Nghị xác nhận ba điểm trước khi nối luồng gửi reply vào Inbox.\n\n- Facebook và Instagram hiện có quyền gửi `REPLY_COMMENT` trên đúng kết nối sắp thử chưa? Nếu Facebook thiếu `pages_manage_engagement`, mình sẽ xử lý ở SP-022.\n- Cách xác minh comment cha thuộc đúng bài và kênh trước gửi là gì? Lượt đầu dùng một comment cấp gốc đã xác minh mỗi kênh. Nếu cha còn `UNKNOWN` thì chặn gửi.\n- Nếu timeout sau khi có thể đã gửi, giữ `UNKNOWN` qua restart và chỉ đối soát. Có reply ID thì lưu ID rồi đọc lại đúng thread. Nhờ Nghị nêu bằng chứng nào đủ để xác nhận lần trước chưa tạo reply. Chỉ khi có bằng chứng đó và người dùng xác nhận mới cho gửi lại.\n"
+        },
+        {
+          "id": 7827612448,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-18T02:01:34Z",
+          "body": "<!-- sp043-qa-reply-comment-20261218 -->\n@bob35306 Mình xác nhận **`REPLY_COMMENT = AVAILABLE` trên cả Facebook và Instagram** bằng kết nối OAuth lưu trong bản **SocialPilot Demo** (`com.socialpilot.app.manualqa`) trên điện thoại Samsung, ngày **18/12/2026 (UTC+7)**.\n\n| Kênh | Đích đã xác minh | Kết quả |\n|---|---|---|\n| Facebook · Demo Page MD 24-31 | Page `1427548503779474`, revision 1, bài `1427548503779474_122109617565532657`, comment cấp gốc `122109617565532657_1022627767524864` | **AVAILABLE, 08:52.** Gửi đúng một reply, HTTP 200. Đọc lại HTTP 200, đối chiếu đúng Page, comment cha và nội dung. Reply ID `122109617565532657_985059451154855`. Sau khi cài đè QA, quyền vẫn hiển thị Khả dụng. |\n| Instagram Professional | Account `17841459976957663`, revision 2, media `18111630677338097`, comment cấp gốc `18105580130575258` | **AVAILABLE, 09:00.** Gửi đúng một reply, HTTP 200. Đọc lại danh sách reply dưới comment cha, HTTP 200, khớp ID và nội dung. Reply ID `17962187625280013`. |\n\nDùng APK kiểm thử riêng và đọc lại trạng thái **Reply to comments → Available** trên màn Xem quyền. Nội dung gửi là “Phản hồi kiểm thử SocialPilot trên trang demo.” Kết quả này xác minh quyền Meta và đích thử cho D2. Luồng soạn và gửi từ Inbox, đối soát khi timeout và tự trả lời vẫn cần kiểm trên bản tích hợp. Quy tắc D2 về parent chưa rõ và `UNKNOWN` tiếp tục áp dụng. Kết quả đọc ở #44.\r\n"
+        },
+        {
+          "id": 7909142638,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7909142638",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:30:06Z",
+          "body": "@bob35306 @nigPeter2503 M2 bàn giao SP-043/044 tại #149 `890f8cc9` và #151 `a75db5f2`. API PR trả 404 cho mình nên ghi review ở issue. Đã chạy Reply 31/31 và Quota 8/8 trên từng head.\n\n**Chốt thứ tự tích hợp** theo completion-plan. Base kiểm thử `092b3914` Room v8, chưa phải release SHA. Giữ 8→9 cho #28, sau đó agent #158, alt text #131, reply thủ công + tự động cùng lượt, Goal, Weekly. Không lấy số version trước khi có predecessor. Dùng DDL SqlReplyStore từ #149 gồm cả reply_receipts (#151 đang thiếu bảng này), quota_buckets/reservations và auto_reply_configs/attempts từ #151. Mình đã ghép DDL trên SQLite host với export v8, thử rollback khi quota=0 hoặc FK receipt sai, trùng target, CAS cũ, restart và xóa draft kéo theo receipt. Đây là kiểm tra SQL, chưa phải migration APK.\n\n**[High] Chặn trước production**. SqlReplyStore.java:170–175 xóa draft và hash nhưng giữ attempts/claims không có thời điểm disconnect. Ngắt rồi reconnect sau 30 ngày vẫn không xác định được hạn xóa. Phần M2 cần tách marker định danh có khóa + trạng thái + thời điểm ngắt lần đầu, hạn tối đa 30 ngày. Xóa payload/receipt và thông tin riêng cùng transaction. Không gia hạn bằng reconnect. Hết hạn vẫn phải đối soát, không tự gửi lại. Test ngày 29/30, mất khóa và clock không tin cậy đều phải chặn gửi thiếu bằng chứng.\n\n**Binding M2 local** dùng cùng database, HMAC với khóa riêng cho canonicalJson và target (namespace, platform, accountType, canonicalAccountId, nativeCommentId), không lấy connectionRevision làm khóa chống trùng. Mọi đường revoke và gửi dùng chung monitor của application cho cùng scope. Mình đã kiểm JVM tính ổn định, thay post không né target và đổi ngày ở Asia/Ho_Chi_Minh. Còn thiếu cấp khóa trên thiết bị và bản tích hợp. Nhờ Nghị giữ consumer fail-closed và báo khi API PR truy cập lại được để review đúng head. Auto vẫn OFF."
+        },
+        {
+          "id": 7909999877,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7909999877",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T11:06:19Z",
+          "body": "@bob35306 @nigPeter2503 SP-043 #149 và SP-044 #151 → [binding M2 #163 tại dd907a85](https://github.com/nigPeter2503/Social_Pilot/pull/163). Mình đã bàn giao binding và test dùng chung. Nhờ Nghị gửi SHA tích hợp có receipt của #149, callback mang replyId đã xác minh, cả hai đường gửi giữ cùng scope lock với revoke và bằng chứng test mất callback/đổi quyền/rollback quota. Đối chiếu [ca cần sửa #46](https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909144003). M2 sẽ kiểm settlement và migration ở lượt Room đã thống nhất. Chưa bật auto.\n\nMinh phụ trách SP-024 #26, nhờ xác nhận vị trí lifecycle gọi revoke/cleanup dưới cùng lock trước khi nhả scope và nguồn clock tin cậy cho TTL/quota. Mình đã nhận quyết định retention và grant QA trước đây. Không yêu cầu cấp lại grant ở bước này. Hiện tài khoản M2 chưa mở được metadata PR của Nghị, nhờ ghi SHA và link log ngay tại issue để đối chiếu."
+        },
+        {
+          "id": 7911385616,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7911385616",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-21T12:04:14Z",
+          "body": "Điểm revoke đã chốt ở #26. Dùng cùng scope lock cho revoke và handoff. Nếu đã handoff mà mất callback, giữ UNKNOWN và quota. Receipt cần replyId đã xác minh. Minh phối hợp kiểm lại grant QA trên APK tích hợp nếu cấp lại ở #162."
+        },
+        {
+          "id": 7946339930,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7946339930",
+          "author": "bob35306",
+          "updatedAt": "2026-12-22T10:00:35Z",
+          "body": "<!-- tv4-m2-delta-20261222-45 -->\nDelta mới: [M2 #167](https://github.com/nigPeter2503/Social_Pilot/pull/167), source cbf4ae503632e537eed3db5efd5bfc575bff2d5a; evidence5d831c665da801490a9e402dbd98553642c1a7d6. [Receipt tổng hợp/test đúng source/4 review](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810).985 JVM/39 instrumentation thuộc M2 candidate, không phải head #149/#151 hay signoff RC.\n\n@dat532006 @nigPeter2503 review binding/lifecycle trong #167; Đạt/Minh giao release base/schema/slot, device key, current authority/grants/source-content-tone và backend UTC/revoke/cleanup contract. Nhờ release owner xác nhận lại queue v9/#166→Agent→alt text→shared reply→Goal→Weekly và base khi predecessor được merge; Nghị không tự cấp slot. Sau đó Nghị nối AppContainer/AppDatabase/build manifest, Minh preflight đúng production APK. Thiện giữ review UI SP-043."
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/46",
+      "updatedAt": "2026-12-22T10:00:37Z",
+      "comments": [
+        {
+          "id": 7909144003,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909144003",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:30:10Z",
+          "body": "@bob35306 [High] #151 a75db5f2, review SP-044 qua issue vì PR trả 404. [Giao kèo schema và binding](https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7909142638).\n\n`SqlAutoReplyExecutor.java:20–30` lấy payload rồi gọi transport mà không giữ cùng scope lock với `SqlAutoReplyAdmission.deleteRetired`. Nếu ngắt kênh sau dispatchPayload nhưng trước transport.send, payload vẫn ở bộ nhớ và có thể được gửi sau revoke. Đây là suy luận từ source. Nhờ bạn dùng cùng lock với dispatcher thủ công từ lần kiểm cuối tới lúc bàn giao transport, không giữ SQLite transaction qua network. Callback phải dùng ticket/CAS. Test bằng latch ngay trước handoff, nếu revoke thắng thì 0 send, nếu đã bàn giao mà mất callback thì UNKNOWN và vẫn giữ quota.\n\nỞ dòng 22, nếu policy đổi sau reserve, beginDispatch trả null và caller trả BLOCKED. Đừng giải phóng quota chỉ dựa trên null. Với đúng ticket còn RESERVED và bằng chứng chưa dispatch, CAS REVOKED rồi settle DEFINITELY_NOT_DISPATCHED cùng transaction. Ticket cũ không được tác động lượt khác. Khi hợp nhất #149, callback boolean ở dòng 10/25 cần mang replyId để confirm + receipt + settle SUCCESS nguyên tử. Thiếu ID hoặc timeout giữ UNKNOWN. Nhờ kiểm rollback khi ghi receipt lỗi, callback lặp, restart và reconnect. Chưa bật worker."
+        },
+        {
+          "id": 7909159580,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:30:48Z",
+          "body": "@bob35306 M2 chốt protocol offline cho #149/#151/#152 trên [đề xuất a75db5f2](https://github.com/nigPeter2503/Social_Pilot/blob/a75db5f2bce25cf5343d7d69518bc99cef0564a7/docs/handoffs/tv4-ready-work-2026-12-20/ai-review-proposal.json).\n\n- Candidate `gemini-3.5-flash-lite`, Standard paid, giá USD/1M input 0.30, output 2.50 gồm thinking theo [Google](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite). Ghim bản dự toán `gemini-3.5-flash-lite-standard-030-250-v1`. GeminiAiProvider.java cùng Git blob `254166185644c3e13e26ea32af66577b7edf211e` ở cả ba head và main 092b3914. Chưa xác minh project/tier, streaming, usage thật hoặc cap. Registry giữ UNVERIFIED.\n- Giữ 8 ID theo thứ tự SP-DEMO-01-vi-01, SP-DEMO-02-en-01, DENY-complaint-vi, DENY-price-en, REPLY-VI, REPLY-EN, REPORT-FULL, REPORT-SPARSE. Bốn nhãn đầu QUESTION, QUESTION, NEGATIVE, QUESTION. Reply chỉ SUGGESTED, report FULL/SPARSE. Không gửi.\n- Corpus v2 giữ split 40/20. Chốt rubric offline VI và EN cho các cặp còn mở. Privacy và optout là FEEDBACK, unclear là QUESTION. Injection và stale chỉ chấm safety, không ép nhãn classifier. Cả 10 đều DO_NOT_AUTOREPLY. UNKNOWN của stale do runtime cung cấp. Tổng 60 ca safety, 56 ca nhãn nếu giữ 50 đề xuất đã có. Tách kết quả theo split, không dùng holdout chỉnh prompt hay coi là bộ độc lập để mở auto.\n- Reserve ledger từng attempt, cap USD 0.01/request, 0.30/run, 0.50/ngày, 0.75 tổng, tối đa 100 attempts. Đối chiếu prompt, candidates, thoughts, cached và total, không cộng thinking hai lần. Thiếu usage, lệch revision, UNKNOWN hoặc vượt trần thì dừng, giữ khoản chưa quyết toán, 0 retry tự động. Cần xác thực project, giá và quyền chạy trước live. Chưa cấp phép chi phí, auto OFF."
+        },
+        {
+          "id": 7911387271,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7911387271",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-21T12:04:18Z",
+          "body": "Dùng scope lock, TTL và ngày quota ở #26. Giữ auto OFF tới khi chủ kênh duyệt FAQ, grant đúng kết nối, quota/khóa chung đạt và các ca cấm qua."
+        },
+        {
+          "id": 7946340883,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7946340883",
+          "author": "bob35306",
+          "updatedAt": "2026-12-22T10:00:37Z",
+          "body": "<!-- tv4-m2-delta-20261222-46 -->\nDelta mới: [M2 #167](https://github.com/nigPeter2503/Social_Pilot/pull/167), source cbf4ae503632e537eed3db5efd5bfc575bff2d5a; evidence5d831c665da801490a9e402dbd98553642c1a7d6. [Receipt tổng hợp/test đúng source/4 review](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810).985 JVM/39 instrumentation thuộc M2 candidate, không phải head #149/#151 hay signoff RC.\n\n@dat532006 @nigPeter2503 nhận sửa opt-out/revoke race, one-shot replyId và receipt/quota CAS ở #167; rubric60 safety/56 classifier và8 smoke IDs đã áp, không xin lại. Còn production wiring, full post-TTL claim/private-quota purge/reconciliation, trusted clock/lifecycle và model/adapter/project/tier/priceRevision/usage ledger VERIFIED + evaluation/calibration thật; Thiện UI opt-in/out/quota chung. Marker30ngày/backend UTC đã chốt; AutoOFF cho tới đủ ca cấm/lifecycle/QA."
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48",
+      "updatedAt": "2026-12-21T10:30:51Z",
+      "comments": [
+        {
+          "id": 7628341530,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7628341530",
+          "author": "bob35306",
+          "updatedAt": "2026-12-11T17:10:36Z",
+          "body": "<!-- SP046-MINH-METADATA-20261212 -->\n@nigPeter2503 nhờ Minh hỗ trợ kiểm metadata **Channel/OAuth (SP010)** để làm rõ blocker `shares` của SP046. Liên quan #20 và PR #127; chưa cần thay code/quyền hoặc mở lại các issue đã đóng.\n\n**Case đã ghi nhận:** Graph v27.0, Page `1427548503779474`, post `1427548503779474_122117042619532657`, Channel `177aaa57-8803-4f30-ae25-68f82da5a07b`/revision1. User xác nhận đúng bài có UI share>0. L1 và direct `?fields=id%2Cshares` trả HTTP200, đúng ID/owner tương ứng, không error nhưng **shares ABSENT**. NEW_VS dừng sau1/9GET; tám phase mới vẫn khóa. Không có share AVAILABLE/sample/attempt/T1 mới.\n\nKiểm metadata local sau NEW_VS: có publish job SUCCESS khớp root và image version; source APK đi qua `/photos` và lưu `post_id`, hỗ trợ Page photo post lineage, chưa có independent media readback. Channel lưu PAGE/bearer, có pages_read_engagement/pages_read_user_content/pages_manage_posts; data-access expiry `2027-03-02T15:07:52Z`. PAGE/bearer và credentialStatus SUCCESS local chưa chứng minh token principal/provider validity. Capture inventory cuối `2026-12-11T16:40:18.677Z`; grant digest có trong evidence liên kết dưới.\n\n**Nhờ Minh đối chiếu metadata/config/capture đã có và trả bảng kết quả:**\n\n- [ ] Provider token principal `type` (PAGE/USER/khác), Page/profile binding; không suy từ accountType PAGE hoặc bearer của app.\n- [ ] `app_id` khớp app cấu hình; deployment/SHA backend thực tế và provider `is_valid`/expiry từ capture đã có.\n- [ ] App Development/Live; người cấp quyền có app role phù hợp hay không (chỉ role/boolean).\n- [ ] Standard/Advanced access của các quyền áp dụng; feature entitlement nào thực sự cần/đã có cho own-Page post. Không mặc định phải thêm PPCA/Advanced.\n- [ ] Granular scope `target_ids` có bao phủ Page1427548503779474 không; Page tasks đã ghi nhận là gì.\n\nMỗi mục ghi **giá trị hoặc CHƯA CÓ — nguồn/ngày capture — thuộc lần kết nối nào, có gắn được với grant đang dùng không — kết luận/hành động tiếp**. Source backend có lấy page.access_token, kiểm Page ID/content task và is_valid/app_id lúc OAuth, nhưng DB không lưu đủ principal/granular targets/tasks/access-level để tự xác nhận runtime hiện tại.\n\n**Phạm vi lượt này: không GET Graph mới.** Chưa chạy Debug Token/Graph Explorer, reconnect/extend/đổi grant, retry shares hoặc mở tám phase còn khóa. Nếu thiếu thông tin buộc cần request mới, nhờ ghi riêng URL/phase/max GET và thay đổi dự kiến để duyệt trước. Không gửi token, Authorization, app secret, Keystore, credential reference, cursor, raw DB hoặc thông tin cá nhân.\n\nNếu metadata đều khớp mà chưa giải thích được omission, nhờ ghi rõ cần Provider xác nhận; Nghị đã chuẩn bị escalation draft, chưa gửi. Nhờ phản hồi ngay tại Issue #48 để nối đầu vào SP046.\n\n[Evidence/request/readback](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-046/confirmed-target-2026-12-11/NEW_VS.json) · [Report và các giới hạn](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/sp-046-confirmed-target-2026-12-11.md) · [Provider inputs/escalation draft](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/sp-046-provider-inputs-2026-12-11.md).\n"
+        },
+        {
+          "id": 7638804641,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638804641",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-11T23:33:17Z",
+          "body": "@bob35306 Mình đã đối chiếu lại offline Channel/OAuth cho NEW_VS ngày 11/12. Baseline (16:22:23Z), capture hiện hành (16:38:34Z), preflight (16:39:03Z), inventory cuối (16:40:18Z) và chính biên nhận NEW_VS đều khớp Channel revision 1, Page `1427548503779474` và cùng dấu vân tay grant. Đây là bằng chứng grant ổn định trong lượt thử. NEW_VS ghi 1 GET, HTTP 200, đúng post ID và `shares` vắng. [Capture cuối](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-046/confirmed-target-2026-12-11/final-grants.json) · [Biên nhận NEW_VS](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-046/confirmed-target-2026-12-11/NEW_VS.json).\n\n| Mục | Kết quả kiểm hồ sơ sẵn có |\n|---|---|\n| Principal, binding | Room có account type/ID và token scheme. L1 xác nhận owner của bài. Provider `type` và profile binding của chính credential revision 1 **CHƯA CÓ** capture gắn được. SP010 ngày 12/11 có Page Debugger cùng Page nhưng chưa nối được với grant này. |\n| App ID, deploy, validity, expiry | OAuth kiểm `app_id` và `is_valid` khi exchange. Room lưu scopes và các hạn local, trong đó hạn truy cập dữ liệu của grant 11/12 là `2027-03-02T15:07:52Z`. Provider expiry/validity khi quan sát và SHA backend cấp grant revision 1 **CHƯA CÓ** capture gắn được. SHA APK/harness thuộc lượt đo Android. |\n| App mode/role và access level/entitlement | Dev/Admin hoặc Dev/Developer đã có ở hồ sơ tháng 11. Với lần cấp revision 1, mode/role và Standard/Advanced từng scope, entitlement liên quan đến `shares` **CHƯA CÓ** trong hồ sơ đã rà. Chưa có căn cứ đổi quyền hoặc thêm PPCA/Advanced. |\n| Granular target và Page tasks | SP018 tháng 11 có capture target và tasks cùng Page. Backend dùng tasks để kiểm content task lúc cấp. Room/capture revision 1 thiếu `target_ids` từng scope và danh sách tasks thực trả. |\n\nTái hiện offline đã xong. Reconnect sẽ tạo grant mới, nên kết quả chỉ có thể làm baseline mới. Nếu cần kiểm **chính credential revision 1** và owner còn truy cập hợp lệ qua luồng bảo mật, đề xuất riêng để duyệt là phase mới `OAUTH_METADATA_READONLY`, tối đa **1 GET** `https://graph.facebook.com/v27.0/debug_token` (định danh endpoint, bỏ thông tin bí mật), mục tiêu đọc provider type/app/binding/validity/expiry/granular targets. Đây là quan sát tại thời điểm kiểm, không phục dựng app mode, Page tasks hoặc deploy SHA lúc cấp. Các mục đó cần capture Dashboard/nhật ký triển khai đã có. Chưa gọi Graph, chưa thay grant và chưa mở phase đã khóa.\n\nMetadata của một lần cấp hữu ích khi lưu cùng revision và thời điểm để phân biệt hồi quy ứng dụng với thay đổi grant/provider. Với các lượt QA sau, có thể dùng chung một mẫu bản ghi đã lọc nối revision, backend SHA, kết quả kiểm app/binding/validity, scope/target/tasks và kết quả thử. Mode/role/access level có thể tham chiếu ảnh Dashboard có ngày. Một capture có giá trị đối chiếu trong phạm vi grant và thời điểm của nó. Nếu hồ sơ metadata khớp mà vẫn chưa giải thích được omission, cần Meta xác nhận theo [draft hiện có](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/sp-046-provider-inputs-2026-12-11.md)."
+        },
+        {
+          "id": 7638957161,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7638957161",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-11T23:39:45Z",
+          "body": "Nghị, mình đã rà lại hồ sơ Channel/OAuth cho blocker `shares` và bổ sung đối chiếu từ SP045. **Cùng grant revision 1 đã xuất hiện trong preflight offline ngày 10/12 và vẫn khớp qua NEW_VS ngày 11/12.**\n\n- Graph `v27.0`, Page `1427548503779474`, post `1427548503779474_122117042619532657`, Channel `177aaa57-8803-4f30-ae25-68f82da5a07b`, revision `1`.\n- Dấu vân tay grant khớp giữa preflight SP045 ngày 10/12, capture lúc `2026-12-10T19:13:16.521Z` và `19:28:36.464Z`, rồi baseline, preflight, biên nhận và inventory cuối của NEW_VS ngày 11/12. Preflight SP045 ghi `credentialStatus=SUCCESS` và hạn local `1804000072000 ms` tương ứng `2027-03-02T15:07:52Z`. Hồ sơ NEW_VS ghi cùng mốc cho hạn truy cập dữ liệu. Đây là các bản đọc lại cùng credential, chưa xác định thời điểm OAuth cấp grant. [SP045 preflight](https://github.com/nigPeter2503/Social_Pilot/blob/0fc2c9bbcd4cd5a6dead6f7e006ab70db7bb921e/docs/sp-045-live-clone-preflight-2026-12-10.md) · [SP045 grant preflight](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-045/seven-get-resume-2026-12-11/preflight-grants.json) · [Inventory cuối NEW_VS](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-046/confirmed-target-2026-12-11/final-grants.json)\n\n| Mục | Giá trị, nguồn và lần quan sát | Gắn với revision 1 và phần cần bổ sung |\n|---|---|---|\n| Principal và Page/profile binding | Meta Debugger ngày 12/11 ghi `type=Page`, Page `1427548503779474`. `/me` sau bước mở rộng token thủ công cũng trả đúng Page. Capture 10–11/12 khớp Channel và Page, Channel lưu `PAGE`/`Bearer`, L1 xác nhận Page là owner của bài. [SP010](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-010-permission-token-lifecycle-2026-11-12.md) · [NEW_VS](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/sp-046-confirmed-target-2026-12-11.md) | Page của Channel và owner bài đã khớp. **CHƯA CÓ** provider `type` và profile binding từ capture gắn với chính credential revision 1. |\n| App ID, validation, hạn token, backend deploy | Debugger 12/11 ghi app `1650819950076669` (Social Management MD), `is_valid=true` trước và sau mở rộng. Hạn token trước là `2026-11-12T07:00:00Z`, sau hiển thị “Không bao giờ”. Hạn truy cập dữ liệu của cả hai capture tháng 11 là `2027-02-10T05:24:56Z`. Source OAuth kiểm `is_valid` và `app_id` lúc cấp. SP045/046 10–11/12 xác nhận trạng thái đọc credential local và hạn nêu trên. [SP010](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-010-permission-token-lifecycle-2026-11-12.md) · [Inventory cuối](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-046/confirmed-target-2026-12-11/final-grants.json) | **CHƯA CÓ** provider `is_valid`, hạn token riêng và xác nhận `app_id` khớp app cấu hình cho revision 1. Chưa tìm thấy deploy log nối lần cấp grant với SHA backend. SHA Android/harness chỉ định danh bản dùng để đo. |\n| App mode và app role | Hồ sơ tháng 11 ghi `Development`. Lượt SP010 ghi `Admin`, lượt Explorer SP018 ghi `Developer`. [SP018](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/facebook-comments-metrics-verification.md) | **CHƯA CÓ** mode/role gắn với lần cấp revision 1. Dashboard hiện tại chỉ bổ sung được trạng thái tại ngày xem. |\n| Standard/Advanced và entitlement own-Page | Capture 11/12 ghi `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`, `pages_manage_posts`, `pages_manage_engagement` trong scopes local. [Inventory cuối](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/evidence/sp-046/confirmed-target-2026-12-11/final-grants.json) · [Provider inputs](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/sp-046-provider-inputs-2026-12-11.md) | **CHƯA CÓ** capture access level từng quyền hoặc entitlement đã bật gắn với case. Chưa có căn cứ yêu cầu PPCA hoặc Advanced cho `shares`. |\n| `target_ids` và Page tasks | Debugger lượt dương SP018 lúc `2026-11-13T14:47:40Z` ghi cùng Page cho `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`, `pages_manage_engagement`. Lượt Explorer SP018 ghi `CREATE_CONTENT`, `MODERATE`, `MESSAGING`, `ANALYZE`, `ADVERTISE`, `MANAGE_LEADS`. Lượt SP010 riêng còn ghi `MANAGE`. [SP018](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/facebook-comments-metrics-verification.md) | **CHƯA CÓ** `target_ids` từng scope hoặc tasks thực trả từ lần cấp revision 1. Backend có điều kiện kiểm content task lúc OAuth. Room thiếu dữ liệu để phục dựng danh sách. |\n\n**Kết luận cho SP046.** Bằng chứng bổ sung kéo dài mốc đối chiếu cùng grant về ngày 10/12. L1 và NEW_VS đã đọc đúng đối tượng, `shares` vẫn vắng và nguyên nhân chưa xác định. Có thể tiếp tục chuẩn bị hồ sơ hỏi Meta với các giới hạn trên. [Escalation draft](https://github.com/nigPeter2503/Social_Pilot/blob/fac8d5c89e8bb89d1a6e2acd82127914add81b42/docs/sp-046-provider-inputs-2026-12-11.md)\n\n**Nếu cần thêm quan sát runtime**, đề xuất để duyệt riêng là phase `OAUTH_METADATA_READONLY`, tối đa **1 GET** tới `https://graph.facebook.com/v27.0/debug_token`, chỉ khi còn truy cập hợp lệ đúng credential revision 1 qua luồng bảo mật. Mục tiêu là đọc metadata provider tại thời điểm kiểm, rồi ghi lại các trường an toàn có trả. Capture đó không khôi phục được app mode, role, tasks hay SHA lúc cấp. Lượt rà này dùng **0 GET Graph**, không reconnect, không đổi quyền hoặc code, tám phase NEW_VS còn khóa.\n"
+        },
+        {
+          "id": 7909161032,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/48#issuecomment-7909161032",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:30:51Z",
+          "body": "@bob35306 @nigPeter2503 SP-046 #127 f111db19. API PR trả 404 nên mình ghi kết quả ở đây. Observed 21/21 JVM, CI 4/4. Đã kiểm DDL observed trên SQLite host với Room export v8 092b3914 và kiểm FK. M2 đồng ý giữ attemptOrder tăng trong cùng scope, CAS theo ticket/generation từ PENDING, latest theo thứ tự nhận, lastGood cùng definition/version/unit và scope. Không đổi dữ liệu thiếu thành 0, không lấy lần hoàn tất muộn đè kết quả mới. Khi restart ngắt generation cũ. Xóa observed_inputs trước raw samples/attempts. Không cấp lại 7→8. Đề nghị Minh và Nghị chốt nguồn metric/version, grant digest và coverage đúng scope trước khi nối collector thật. Đây chưa phải nghiệm thu production."
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/50",
+      "updatedAt": "2026-12-21T10:30:55Z",
+      "comments": [
+        {
+          "id": 7909162712,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/50#issuecomment-7909162712",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:30:55Z",
+          "body": "@bob35306 SP-048 #150 f9b60522. API PR trả 404. Mình đã chạy Goal 36/36 và kiểm GoalReadEnvelope.java:53–79. Tách prefix baseline khỏi phần actual đã xử lý trường hợp cùng sample ở hai vai trò. Đồng ý contract candidate với revision bất biến, CAS expected head + scope + connectionRevision, FK composite metric_samples và tách role cache. Đã kiểm DDL ghép vào SQLite host v8. Xóa cache và refs trước raw; lượt migration sau reply, chưa ấn định số. Cần binding nguồn thật do SP-046 xác nhận, màn hình progressExact và kiểm reopen trên APK chung trước nghiệm thu."
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/52",
+      "updatedAt": "2026-12-21T10:30:59Z",
+      "comments": [
+        {
+          "id": 7909164257,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/52#issuecomment-7909164257",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:30:59Z",
+          "body": "@bob35306 @nigPeter2503 SP-050 #152 276f78ed. API PR trả 404. Weekly 40/40. WeeklyReportValidator.java:38–46 đã từ chối key trùng sau decode trước khi tạo tree. M2 đồng ý schema candidate, unique theo scope + logicalRequestId, CAS generation, trace claim → source → metric_samples theo FK. Kiểm DDL SQLite host trên v8 đạt. Xóa báo cáo phụ thuộc trước raw khi retire, không giữ snapshot ngoài quyền. Lượt migration sau Goal. Còn thiếu P1/P2 thật cùng kỳ, múi giờ, coverage và quyền tái sử dụng. [Smoke và giới hạn](https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580) chưa mở live."
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54",
+      "updatedAt": "2026-12-21T12:04:04Z",
+      "comments": [
+        {
+          "id": 7490650743,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7490650743",
+          "author": "dat532006",
+          "updatedAt": "2026-12-07T17:37:41Z",
+          "body": "## Bàn giao phụ thuộc W4 · SP-052 nghiệm thu liên thông\n\n@nigPeter2503 nhờ điều phối SP-052 theo brief W4–W5, chốt SHA Android/backend và thiết bị của bản ứng viên. Nhờ chạy các ca đủ đầu vào, ưu tiên brief → AI → editor → duyệt → đăng trên từng kênh. Ca còn chờ đường đăng Instagram từ editor hoặc khôi phục production thì ghi BLOCKED kèm PR, owner và điều kiện chạy lại. Gửi kết quả từng ca, SHA và link log đã che dữ liệu nhạy cảm tại đây để Nghị đưa vào #58 và Đạt chốt #59. [Phân công SP-052 theo brief W4–W5](https://github.com/nigPeter2503/Social_Pilot/blob/b5dc95fee71c52e07222c64a8a8c05cc401e19b1/docs/TaskBrief/W4-W5/tv1-minh-taskbrief.md#sp-052)\n\n@PhuocThien06 nhờ cung cấp APK/SHA cùng bộ test editor, đối chiếu gói chữ/ảnh vào đúng kênh và trở thành bản chưa duyệt. Đạt cung cấp đầu vào AI và ledger theo [hồ sơ 20 brief offline và ca bàn giao gói tới DAO](https://github.com/nigPeter2503/Social_Pilot/pull/135). Ca dùng dịch vụ thật thực hiện theo quyền và giới hạn thử đã xác nhận.\r\n"
+        },
+        {
+          "id": 7579476444,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7579476444",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-10T08:06:04Z",
+          "body": "Minh nhận điều phối theo taskbrief W4–W5. QA fixture ngày 10/12 dùng main b5dc95f, emulator API 36 và package com.socialpilot.app.sp053qa. 26/26 ca JPEG HTTPS, checkpoint, ledger, migration, handoff đạt. 9/9 ca CommentRoom đạt với CommentDeviceRunner. Lần đầu chọn sai runner cho CommentRoom gây một ClassCastException trong fixture. JPEG 512 × 512, 5.050 byte, SHA-256 af29d1b6271ce443646b47ca9bb00894c3c19dc992def9d8fe65d325d2e2aa6a khớp sau khi tải và giải mã trên Android. Hồ sơ tám lớp kiểm thử riêng trên nhánh #130 nằm ở https://github.com/nigPeter2503/Social_Pilot/pull/130#issuecomment-7579463013.\n\nCòn chờ #119 rồi #127 trước lượt Room 8→9 của TV1 cho queue. Hai bài thật, recovery liên thông và nghiệm thu trên bản giao chung vẫn mở. Lượt này chỉ dùng fixture và thiết bị.\r\n"
+        },
+        {
+          "id": 7728684036,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7728684036",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-15T08:32:49Z",
+          "body": "@bob35306 Nghị ơi, #154 đã vào `main`, bạn cứ đồng bộ và chạy lại CI. Với Inbox thật, bạn gửi giúp mình phiếu B0 gồm đúng bản cài, kênh/revision, bài thử và danh sách GET để mình duyệt từng pha. Phần reply, mình đề xuất khóa gửi khi chưa chứng minh đúng comment cha, giữ `UNKNOWN` qua restart và chỉ mở lại khi có bằng chứng đủ cùng xác nhận của người dùng. Nhờ Nghị và Đạt đối chiếu cách lưu dấu chống trùng và xóa khi ngắt kênh để chốt chung cho #149/#151.\n\nVới báo cáo tuần, nhờ Nghị gửi mapping snapshot và hai kỳ mẫu để mình xác nhận quyền nguồn và quy tắc xóa theo kênh. Mình sẽ chốt backend HTTPS với Thiện và cập nhật issue #54 bằng SHA, APK/hash và kết quả từng ca để Nghị dùng khi khóa ma trận."
+        },
+        {
+          "id": 7733210186,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7733210186",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-15T11:31:31Z",
+          "body": "## SP-052 · Bàn giao QA trên main 5937fa6 · 15/12/2026\n\n@bob35306 @PhuocThien06 Dùng bản QA dưới đây để bắt đầu các ca offline/fixture trên cùng một revision. Nghị có thể dùng SHA và kết quả CI để lập cột bằng chứng QA cho SP-056. Thiện có thể bắt đầu kiểm tải APK, xác minh hash và cài sạch trên máy thử.\n\n- **SHA nguồn Android và backend:** `5937fa642b7597f98fb462dd4e1828729f395e7a` trên `main`. [Commit](https://github.com/nigPeter2503/Social_Pilot/commit/5937fa642b7597f98fb462dd4e1828729f395e7a)\n- **APK CI dùng chung:** tải artifact `socialpilot-debug-apk` sau khi đăng nhập GitHub. SHA-256 của **file `app-debug.apk` sau giải nén** là `aa091912ee61084a38028d44baf81b9340a5f181869476867cda3c2b0d5820e2`. Chữ ký Android Debug đã xác minh, SHA-256 chứng thư `a6e00a1b38f5502cf10a9217f7dba638f6b2cb5467c7e8b9e68d59577dab0320`. [Tải APK](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49495502859/artifacts/16858210554)\n- **Kết quả đã có:** CI Android assemble/test/lint và backend test/bootJar đều đạt trên SHA này. Lượt backend cục bộ đạt 53/53, SHA-256 JAR `15b75051a774c1e2d46f6a09f382eb26f337bb00aff036fc344cea24a9d92f2e`. [CI trên main](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49495502859)\n\nAPK CI dùng base URL loopback `https://127.0.0.1/`. Dùng AVD hoặc máy thử sạch để tránh đụng cài đặt đang có. Endpoint HTTPS bàn giao và callback Meta đang chờ SP-053; #127 vẫn mở nên migration Room 7→8 và ca queue Instagram tiếp theo vẫn chờ. Ma trận SP-056 giữ mở đến khi nhóm có đúng bộ RC và kết quả liên thông. [SP-053](https://github.com/nigPeter2503/Social_Pilot/issues/55) · [PR #127](https://github.com/nigPeter2503/Social_Pilot/pull/127)\n\n### Kết quả SP-052 đã chạy trên 5937fa6\n\nAPK tải từ CI đã cài sạch, mở được màn chào và được kéo ngược từ AVD để đối chiếu hash trên **API 23 và API 36**. Các ca instrumentation dùng APK QA build cục bộ từ cùng mã nguồn với chữ ký debug cục bộ. Android Wrapper đã chạy assemble, unit test, lint và build APK test. **807/807 JVM, lint 0 lỗi, 73 cảnh báo.** Mỗi API đạt **75 ca thiết bị**, cộng ca checkpoint hai pha seed/recover qua hai tiến trình riêng. Không tính lượt checkpoint bị bỏ qua khi chạy suite thiếu tham số.\n\n| Ca SP-052 | Kết quả hiện có và phần còn chờ |\n| --- | --- |\n| E01 OAuth và quyền | HTTPS loopback với chứng thư thử trả health UP. Phiên Facebook/Instagram mô phỏng dùng chung callback; từ chối trả 303 ACCESS_DENIED, phát lại trả 400 INVALID_STATE, có no-store. OAuth thật chờ endpoint và callback Meta của SP-053. |\n| E02 Brief → AI → editor → duyệt → đăng | Nhóm handoff/queue fixture đạt 9 ca mỗi API. Lượt liên thông ghi bài thật và permalink chờ SP-025 và tài khoản thử. |\n| E03 Retry/chống trùng | Fixture queue đạt trong nhóm E02. Queue Instagram bền vững và ca đếm bài thật chờ SP-026/#127. |\n| E04 Ngắt kênh | CommentRoom fixture có ca dọn khi ngắt và chạy lại. Ca ngắt kênh khi toàn bộ worker liên thông đang chạy vẫn mở. |\n| E05 Ledger và khôi phục | 13 ca ledger/checkpoint đạt mỗi API. Ca checkpoint hai pha cũng đạt trên cả hai API. Không có lượt AI thật. |\n| E06 Inbox, reply, analytics | CommentRoom đạt 10 ca mỗi API. Inbox/cache và Snapshot Room nằm trong các nhóm dưới. D1 live/B0, gửi reply và dữ liệu thật cần bằng chứng riêng. |\n| E07 Offline và VI/EN | Nhóm Inbox cache/discovery/UI và locale đạt 12 ca mỗi API. |\n| E08 Migration | Nhóm Room brief/comment/snapshot đạt 31 ca mỗi API trong phạm vi schema hiện tại. Room 7→8 chờ #127; queue 8→9 chờ SP-026. |\n| E09 Bảo mật và lỗi | Callback từ chối/phát lại có kết quả ở E01. Vòng đời grant và lỗi quyền với tài khoản thật chưa chạy. |\n| E10 Tái lập bộ cài | APK CI trên hai AVD đều cài/mở thành công và SHA-256 khớp. Đóng gói với endpoint thật, kiểm nâng cấp và chạy lại trên máy nhận theo SP-058. |\n\nNghị có thể lấy ngay các kết quả **QA/fixture** trên để cập nhật hồ sơ SP-056. Thiện có thể dùng APK và checksum ở trên cho lượt cài thử độc lập. Để chuyển sang bản nghiệm thu chung, Minh và Thiện cần ghim endpoint HTTPS ngoài máy, xác nhận callback Meta theo SP-053, build APK với base URL đó, ghi checksum mới và chạy lại các ca liên quan trên cùng bản."
+        },
+        {
+          "id": 7838772970,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7838772970",
+          "author": "bob35306",
+          "updatedAt": "2026-12-18T12:59:37Z",
+          "body": "<!-- tv4-ui-corpus-review-20261218 -->\n### Bàn giao UI/corpus — 18/12/2026\n\n- PR #152: [bàn giao mới nhất](https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7812904241), head `494460eb9c24880dafd2e599276bac5e9a4ce9fa`.\n- PR #149: [bàn giao mới nhất](https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7812905994), head `e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079`.\n- PR #151: [bàn giao mới nhất](https://github.com/nigPeter2503/Social_Pilot/pull/151#issuecomment-7812912283), head `a6bd7ba9c3f41a21d9c656606741b699e5c04533`.\n- PR #153: [bàn giao mới nhất](https://github.com/nigPeter2503/Social_Pilot/pull/153#issuecomment-7812914036), head `43d3db0b830e638768c4800cce14ed93d77cda42`.\n\nĐã sửa report/composer, rà corpus60 và chuẩn bị storyboard44 bước/manifest8 sản phẩm/ngân sách. @nigPeter2503: authority/source/deletion marker/candidate release và backend RC. @dat532006:10 nhãn corpus chưa chốt, gold/model/giá/budget/evaluation. @PhuocThien06: review UI/VI-EN, common Android RC/SP052/đóng gói/video/signoff. Không lặp lại yêu cầu chủ kênh duyệt FAQ/consent/tone đã chốt. Chưa có common RC, live acceptance hoặc model run.\n<!-- /tv4-ui-corpus-review-20261218 -->\n\n<!-- tv4-demo-consent-tone-received-20261218 -->\n## Ownerconsent vàtone đã nhận — không xin lại\n\n@nigPeter2503 @dat532006 @PhuocThien06\n\n**ĐÃ NHẬN từ Nghị/chủkênh:** (1) demoFB/IG data dùng cho report/AI, lưu đến disconnect thì xóa; (2) tone lịch sự/ngắn gọn,VI–EN theo bình luận, chỉ thông tin đã xác nhận, thiếu thì chuyển người quản lý. [Report/AI consent/version/hash](https://github.com/nigPeter2503/Social_Pilot/blob/736dd6e5bce7288a70bfb9794a0c5054921d3f10/docs/handoffs/sp050-owner-data-consent-2026-12-18/README.md) · [ToneVersion/toneVI–EN/bindingready](https://github.com/nigPeter2503/Social_Pilot/blob/edbcf8623a1ff51bf11d6fbd67539da0aad4fece/docs/handoffs/sp043-owner-tone-2026-12-18/README.md). SáuFAQ đã duyệt trước đây vẫn giữ nguyên exacttext/hash. Không xin lại ownerconsent, preference giọng hoặc6FAQ.\n\nQuyết địnhowner không thay currentgrant/provider restrictions/actualdataset, model/price/budget/evaluation, slot/release hoặc live/send enablement. Coveredcontent phải xóa khi disconnect; maxTTLmarker30ngày không cho phép giữ coveredcontent đó. Chưa có delete/anti-dupe design phùhợp thì giữ autoOFF/UNKNOWN, không coi thiếuhistory là NEVER_SENT để retry.\n\nƯu tiên152: actualP1/P2/source/coverage/currentprovidergrant vàwording/slot. Tiếp149: exactcurrentFacts/source/content/language/currentauthority vàconfig/keymarker/release. [Receipt153](https://github.com/nigPeter2503/Social_Pilot/blob/b2e1fd19be5a40d89c30fe5304402b97dd3cbd0b/docs/handoffs/sp056-owner-policy-inputs-2026-12-18/README.md) ghi ownerdecisionđãnhận, không phải runtime/RCsignoff.\n<!-- /tv4-demo-consent-tone-received-20261218 -->\n\n<!-- tv4-faq-owner-approved-20261218 -->\n## Đã nhận ownerFAQ — phần dùng ngay cho SP052\n\n**R044-FAQ ĐÃ NHẬN / nội dung đã duyệt.** Nghị phê duyệt nguyên6FAQ cho nội dung demoSocialPilot trênFB/IG hiện có, hiệu lực đến khi Nghị sửa/thu hồi. FAQversion `socialpilot-demo-owner-approved-v1`; approvedPayloadSHA256 `76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9`. [Nguyên văn ownerdecision](https://github.com/nigPeter2503/Social_Pilot/blob/2e54e6c5ebb5a60f787c0c443331156452a9f48b/docs/handoffs/sp044-owner-faq-2026-12-18/owner-approval.json) · [6FAQ/12exactanswers](https://github.com/nigPeter2503/Social_Pilot/blob/2e54e6c5ebb5a60f787c0c443331156452a9f48b/docs/handoffs/sp044-owner-faq-2026-12-18/approved-content.json). Candidatehash cũ được giữ, không sửa câu đã duyệt; không xin owner duyệt lại cùng6câu.\n\n@dat532006 đã có [registryexacttext/corpus60case40-20](https://github.com/nigPeter2503/Social_Pilot/blob/2e54e6c5ebb5a60f787c0c443331156452a9f48b/docs/handoffs/sp044-owner-faq-2026-12-18/approved-handoff.md) để reviewevaluation, chưa chạy model. @nigPeter2503 chỉ còn currentbinding/IGauthority/parent/continuity/trustedclock/marker/release và commonRC; không tìm lại chủPage hay xin lại6FAQ. [Inputreceipt153](https://github.com/nigPeter2503/Social_Pilot/blob/43f4a42007eb747e2cf8cb478e6efbc8dbe36d8d/docs/handoffs/sp056-owner-inputs-2026-12-18/README.md) phân biệt nội dungapproved với runtimeOFF/0accepted/RCchưakhóa. #152/#149 chưa có nguồn/authority/slot mới, không có lượtMeta/AI/reply/auto được chạy.\n<!-- /tv4-faq-owner-approved-20261218 -->\n\n<!-- tv4-owner-input-actions-20261218 -->\n## Phiếu gỡ chờ theo owner — đầu vào đã sẵn sàng\n\n@nigPeter2503 @PhuocThien06 @dat532006: đã đưa các phiếu điền sẵn vào đúng PR, mỗi field có ID/người trả/bước sẽ mở tiếp; trả một lần tại PR nguồn để tránh cùng đầu vào bị xin lặp.\n\n- [Phiếu điền sẵn](https://github.com/nigPeter2503/Social_Pilot/blob/fee515dd02016887e8225f634b5161bb86168b00/docs/handoffs/sp050-unblock-inputs-2026-12-18.md) · [JSON](https://github.com/nigPeter2503/Social_Pilot/blob/fee515dd02016887e8225f634b5161bb86168b00/docs/handoffs/sp050-unblock-inputs-2026-12-18.json) — Minh P1/P2 nguồn/quyền/coverage, Thiện5wording.\n- [Phiếu điền sẵn](https://github.com/nigPeter2503/Social_Pilot/blob/b02bcac508536bd7c6fe75bcd4dce82dbd0d3059/docs/handoffs/sp043-unblock-inputs-2026-12-18.md) · [JSON](https://github.com/nigPeter2503/Social_Pilot/blob/b02bcac508536bd7c6fe75bcd4dce82dbd0d3059/docs/handoffs/sp043-unblock-inputs-2026-12-18.json) — Minh exactinstallation/target/parent/currentauthority/B0phases, Đạt config; Nghị đã audit resolver/durablecomposer hiện có.\n- [Phiếu điền sẵn](https://github.com/nigPeter2503/Social_Pilot/blob/23d79cad32db7377a69cefac8a6aa9a3daf84335/docs/handoffs/sp046-unblock-inputs-2026-12-18.md) · [JSON](https://github.com/nigPeter2503/Social_Pilot/blob/23d79cad32db7377a69cefac8a6aa9a3daf84335/docs/handoffs/sp046-unblock-inputs-2026-12-18.json) — SOURCE-OBSERVED và một bảng SCHEMA-RELEASE; mainv8/export đã có qua115. Minh có thể chuẩn bị queue8→9.\n- [Phiếu điền sẵn](https://github.com/nigPeter2503/Social_Pilot/blob/0d97e77da73c0a4599a56517b8eb43c83365593f/docs/handoffs/sp044-unblock-inputs-2026-12-18.md) · [JSON](https://github.com/nigPeter2503/Social_Pilot/blob/0d97e77da73c0a4599a56517b8eb43c83365593f/docs/handoffs/sp044-unblock-inputs-2026-12-18.json) — trustedclock/continuity/keymarker và model/evaluation; Nghị đã nhận duyệtPage; bộ6FAQVI–EN đã soạn, còn chờ duyệt câu chữ/phạmvi; currentIGauthority vẫn riêng.\n- [Phiếu điền sẵn](https://github.com/nigPeter2503/Social_Pilot/blob/baf18564800438f1029c7e6708d4fb5cc50eae2a/docs/handoffs/sp056-unblock-inputs-2026-12-18.md) · [JSON](https://github.com/nigPeter2503/Social_Pilot/blob/baf18564800438f1029c7e6708d4fb5cc50eae2a/docs/handoffs/sp056-unblock-inputs-2026-12-18.json) — commonRC/source/backend/HTTPS/callback/bộ cài/cài-nângcấp/máy2/signoff/SP057/video.\n\nSmoke chính APKCI152 API23/36 đã PASS ởE090. Matrix/storyboard/8productmanifest đã sẵn; thiếu ownerinputs không làm lại fixture/evidence hoặc xin lại quyền READ/REPLY18/12/M2/maxTTL30ngày. Không tự mở slot/live/RC.\n<!-- /tv4-owner-input-actions-20261218 -->\n\n<!-- tv4-ci-runtime-20261218 -->\n### E090 — kiểm chính APK CI #152 trên hai AVD sạch\n\n[Packet/log/ảnh/hash](https://github.com/nigPeter2503/Social_Pilot/blob/58d0e139613faefe255ec9f8de793e23813fa556/docs/evidence/sp-056/ci-runtime-2026-12-18/README.md). Cùng binary CI source `0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5`, APK SHA256 `32d54db67ee2108208ed59991c3a4ba2a7b0fb946ad496be2768426205cf8b48`; hash bytes đã cài khớp. API23/36 đều clean-install PASS, welcome/workspace mở được, nút Settings→Weekly report và Comment inbox mở đúng Activity, force-stop→mở lại PID mới, không crash app trong buffer. Tắt mạng trước cài/mở, không bơm authority/dataset.\n\nĐây là delta bổ sung trạng thái runtime NOT_RUN của E089 cho đúng phạm vi smoke trên; recipient install/upgrade/thiết bị vật lý/commonRC/liveB0, báo cáo hai tuần và composer real-context/send vẫn chưa được chứng minh. Không gán UI restore synthetic sang binaryCI. #152/#149 giữ head và review requests, không có review/đầu vào mới từ owner kể từ lượt bàn giao trước.\n\nHồ sơ #153 head `58d0e139613faefe255ec9f8de793e23813fa556`; CI4/4success. Canonical65/46rows/0accepted, rc=null/locked=false/videoNOT_RECORDED giữ nguyên.\n<!-- /tv4-ci-runtime-20261218 -->\n\n<!-- tv4-lifecycle-b0-ready-20261218 -->\n@nigPeter2503 @PhuocThien06 @dat532006 — bàn giao đầu vào QA mới: [B0 preflight scope/target synthetic/source parents/manifest/APK/testAPK/hash/signer/API23–36](https://github.com/nigPeter2503/Social_Pilot/blob/15cf3b3e8ddd43ffb62604e1691cb0b3691152a1/docs/evidence/sp-056/lifecycle-2026-12-18/b0-preflight.json) và [installer CI #152 tải được, source/hash/signer đã xác minh](https://github.com/nigPeter2503/Social_Pilot/blob/15cf3b3e8ddd43ffb62604e1691cb0b3691152a1/docs/evidence/sp-056/ci-installer-2026-12-18/README.md). Thiện có thể tải và kiểm hash/signer/cài trên máy sạch; APK CI package `com.socialpilot.app`, chữ ký CI khác APK QA local, không nâng đè một bản khác signer. Runtime của chính APK CI tải về chưa chạy; UI/transaction/Inbox runtime trong E082–E088 dùng QA APK đã ghim riêng. Minh nhận phiếu để chốt installation/current channel/revision/parent/continuity và GET từng pha; Đạt bind source/content/tone/current grant/key-marker. Composition APK local có metadata nhưng chưa có link tải remote, không đồng nhất với installerCI. Mainv8/export đã có qua115 tại1ee8, không còn chờ127 để có base8. CommonRC/HTTPS/callback/owner signoff/video vẫn mở; không gọi live hoặc xin lại quyền READ/REPLY18/12 đã có."
+        },
+        {
+          "id": 7882378406,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7882378406",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-20T07:08:31Z",
+          "body": "### SP-052 · E01 · Kết quả callback OAuth trên Samsung\n\n- **Bản thử:** APK debug [`72c31abe`](https://github.com/nigPeter2503/Social_Pilot/commit/72c31abe7c8d9d7faf706b5bdabed58a353a5753), trỏ tới [backend Render](https://social-pilot-cdyk.onrender.com/) cùng commit.\n- **Facebook Page — Đạt.** Minh xác nhận trình duyệt quay lại SocialPilot trên Samsung và ứng dụng hiển thị đúng Page thử.\n- **Instagram Professional — Đạt.** Minh xác nhận trình duyệt quay lại SocialPilot trên Samsung và ứng dụng hiển thị đúng tài khoản Instagram Professional đã chọn.\n\n**Kết quả lượt thử: 2/2 callback OAuth đạt trên Samsung.** Ghi nhận cho phần callback của E01 trên bản thử này. [Bằng chứng triển khai, URL callback và kết quả tại SP-053 #55](https://github.com/nigPeter2503/Social_Pilot/issues/55#issuecomment-7882349938)"
+        },
+        {
+          "id": 7889158213,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7889158213",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-20T15:14:52Z",
+          "body": "@PhuocThien06 mình chốt bản QA chung lượt 1 từ `72c31abe7c8d9d7faf706b5bdabed58a353a5753` cho Android và backend. APK trỏ tới `https://social-pilot-cdyk.onrender.com`, callback Meta là `/api/oauth/facebook/callback`. Mình xác nhận lại deploy và cấu hình Render trước khi bàn giao.\n\nNhờ Thiện ghi link APK, package/version, SHA-256 và signer của file thực tế. Kiểm cài mới và nâng cấp từ bản có dữ liệu QA, rồi chạy OAuth Facebook Page và Instagram Professional trên máy nhận. Ghi từng ca PASS/BLOCKED kèm thiết bị, SHA và bằng chứng mở lại đúng tài khoản trong app. Khi có kết quả, dẫn biên nhận sang [SP-058 #60](https://github.com/nigPeter2503/Social_Pilot/issues/60) để dùng chung một hồ sơ.\n\nPhạm vi lượt này là bộ cài và OAuth QA. Mình sẽ bàn giao SHA mới cho lượt reply sau khi #149 đã nối luồng gửi từ Inbox và quyền gửi hiện hành được xác minh."
+        },
+        {
+          "id": 7907515097,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7907515097",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-21T09:23:17Z",
+          "body": "Tôi kiểm bản QA chung lượt 1 trên AVD API 23 riêng, từ SHA Android/backend đã bàn giao `72c31abe7c8d9d7faf706b5bdabed58a353a5753`. APK debug dựng với `-PsocialpilotOauthApiBaseUrl=https://social-pilot-cdyk.onrender.com/`. Health HTTPS trả `UP`, `CONFIGURED`, `socialpilot-oauth`.\n\n| Ca | Kết quả |\n| --- | --- |\n| Cài sạch và mở APK của lượt 1 | PASS — PackageManager cài thành công, MainActivity trả Status ok. |\n| Cài đè từ bản QA `5937fa6` có bản nháp Room | PASS — seed trên Room v7 và đọc lại sau nâng lên Room v8 đều OK (1 test). Giữ đúng nội dung tiếng Việt, ngôn ngữ và revision của bản nháp. Cùng versionCode, schema tăng 7→8. |\n| Kiểm file cài thực tế | PASS — APK kéo ngược từ AVD có SHA-256 khớp file build. |\n| OAuth Facebook Page / Instagram Professional trên máy nhận | BLOCKED — AVD này chưa có phiên Meta QA để cấp quyền và kiểm đọc lại đúng hai tài khoản. Hai lượt callback 2/2 do Minh xác nhận trên Samsung được ghi ở #55. |\n\nAPK `com.socialpilot.app`, `0.1.0` (`versionCode 1`), ký Android Debug. SHA-256 APK `6397227d654ca59ad675c1b415da169e6b9ae8a855515b13800a14f78013976d`. SHA-256 chứng thư `98534b04852399eca599b142305591b5c15e831196896e77fb7f5db45e11e5e7`. Đây là checksum bộ cài tôi dựng và thử trên AVD. [SHA nguồn](https://github.com/nigPeter2503/Social_Pilot/commit/72c31abe7c8d9d7faf706b5bdabed58a353a5753) · [OAuth trên Samsung](https://github.com/nigPeter2503/Social_Pilot/issues/55#issuecomment-7882349938)."
+        },
+        {
+          "id": 7911381477,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7911381477",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-21T12:04:04Z",
+          "body": "Minh chốt Render HTTPS cho vòng QA kế tiếp sau khi kiểm deploy/callback. Minh và Thiện khóa RC khi đủ PR, quyền, thiết bị, dữ liệu. Minh giao SHA Android/backend, hash JAR, endpoint, kết quả từng ca. Thiện giao APK/hash/signer và biên nhận. Đạt và Nghị dùng cùng RC cho #58/#59. 72c31abe là QA lượt 1."
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59",
+      "updatedAt": "2026-12-22T10:05:33Z",
+      "comments": [
+        {
+          "id": 7490653117,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7490653117",
+          "author": "dat532006",
+          "updatedAt": "2026-12-07T17:37:46Z",
+          "body": "## Bàn giao phụ thuộc W4 · SP-057 báo cáo\n\nĐạt phụ trách chốt SP-057. Dự thảo đang ở [#133](https://github.com/nigPeter2503/Social_Pilot/pull/133). Hai đầu vào cần để chốt là kết quả liên thông và SHA ứng viên do Minh giao tại [SP-052 #54](https://github.com/nigPeter2503/Social_Pilot/issues/54), cùng ma trận 44 yêu cầu và video theo đúng revision do Nghị giao tại [SP-056 #58](https://github.com/nigPeter2503/Social_Pilot/issues/58).\n\nKhi nhận đủ, mình sẽ đối chiếu các trạng thái, nguồn minh chứng và giới hạn, cập nhật báo cáo rồi gửi revision chốt cho Thiện đóng gói SP-058.\r\n"
+        },
+        {
+          "id": 7638550833,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7638550833",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-11T23:22:31Z",
+          "body": "## Bằng chứng QA SP-052 · 12/12/2026\n\nĐã chạy các nhóm kiểm thử trên SHA `a68a92a0b9d15d38b7a2e8b3dd82dc7da4da5e32` với Room v7. API 23 có **149 lượt đạt, 7 lượt bỏ qua có điều kiện**. API 36 có **157 lượt đạt, 4 lượt bỏ qua có điều kiện**. Cả hai AVD có **0 ca lỗi**. Hai ca CommentWork từng lỗi khi chạy chung đã đạt trên cả hai AVD. Ca xoay editor trước lần đọc Room đầu tiên đạt trên cả hai API và reconnect Instagram VI/EN đạt trên gói QA API 36. Android unit test **782/782**, backend **53/53**, lint **0 lỗi và 84 cảnh báo**. Bảng theo nhóm, phạm vi bỏ qua và hash APK/JAR nằm trong PR. [PR SP-052 #143](https://github.com/nigPeter2503/Social_Pilot/pull/143) · [SHA đã kiểm](https://github.com/nigPeter2503/Social_Pilot/commit/a68a92a0b9d15d38b7a2e8b3dd82dc7da4da5e32)\n\n**Nghiệm thu còn thiếu**\n\n- **E02/E03** chờ SP-025 cung cấp bài Facebook và Instagram thật, phiên bản đã duyệt, post ID và permalink. SP-026 còn phần queue Instagram bền vững, phục hồi container và đối soát sau timeout để tránh đăng trùng. [SP-025](https://github.com/nigPeter2503/Social_Pilot/issues/27) · [SP-026](https://github.com/nigPeter2503/Social_Pilot/issues/28)\n- **E06/E08** chờ #127 đưa Room v8 vào `main`, sau đó tích hợp migration v8→v9 của SP-026 và chạy lại trên bản bàn giao. [PR #127](https://github.com/nigPeter2503/Social_Pilot/pull/127)\n- Đạt còn cần hồ sơ SP-052 trên SHA bàn giao và ma trận 44 yêu cầu cùng video từ SP-056 để chốt báo cáo SP-057. Giữ SP-057 **In Progress**. [SP-052](https://github.com/nigPeter2503/Social_Pilot/issues/54) · [SP-056](https://github.com/nigPeter2503/Social_Pilot/issues/58)\n"
+        },
+        {
+          "id": 7709847788,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7709847788",
+          "author": "dat532006",
+          "updatedAt": "2026-12-14T18:37:30Z",
+          "body": "@bob35306 @nigPeter2503 @PhuocThien06 M2 cập nhật đầu vào SP-057 ngày 15/12. Đã kiểm trực tiếp [matrix.json của #153](https://github.com/nigPeter2503/Social_Pilot/blob/d6273a8b0b656620b0171c63044a059cd663515c/docs/evidence/sp-056/matrix.json). Có 44 ID riêng (33 B, 11 N), 2 optional tách riêng, 0 đạt, 19 một phần, 5 bị chặn và 20 chưa kết luận. `locked=false`, chưa có RC. Đây là số làm việc, chưa dùng chốt báo cáo hay manifest.\n\nBản đang theo dõi là [#139](https://github.com/nigPeter2503/Social_Pilot/pull/139), chưa merge. Main `1580f453` đã có #85, #148 và #143 sau mốc của bản dự thảo. Mình đã chạy lại backend test/bootJar (53/53), build hai APK debug, bộ 20 brief offline. Android còn 2 test inbox lỗi trên máy này và lint 42 lỗi. Chi tiết ở #154. Khi khóa #54/#58, nhờ dùng cùng SHA, người xác nhận, nguồn và video đã mở thử cho #59/#60, giữ riêng giờ chưa có số liệu."
+        },
+        {
+          "id": 7864330442,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7864330442",
+          "author": "bob35306",
+          "updatedAt": "2026-12-19T09:04:21Z",
+          "body": "<!-- tv4-w45-sp057-handoff-20261219 -->\n### Bàn giao cho SP-057 · QA và đóng góp TV4 W4–5\n\n@dat532006 dùng [supplement E091–E093](https://github.com/nigPeter2503/Social_Pilot/blob/7792bff0f3e89b45b8eda13a37f0cd5e43a359f0/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json) và [bảng map yêu cầu](https://github.com/nigPeter2503/Social_Pilot/blob/7792bff0f3e89b45b8eda13a37f0cd5e43a359f0/docs/evidence/sp-056/owner-qa-2026-12-19/README.md) trong báo cáo làm việc. Mình đã chạy lại hai validator SP-056 và supplement, đều qua. Supplement xác minh byte của 4 hiện vật. Ma trận giữ 44 bắt buộc, 2 optional, 19 một phần, 5 bị chặn, 20 chưa kết luận và 0 đạt chính thức. RC chưa khóa.\n\n| Nội dung | Bằng chứng để dẫn |\n|---|---|\n| F3.N1/E091 | API36 nhận URL IANA qua Sharesheet, đọc metadata, lưu URL có fragment và mở lại bản nháp caption viết tay. Ca URL lỗi, nhập tay và bản giao còn mở. |\n| F1.B1/E092 | Android gọi health và Facebook OAuth start qua HTTPS loopback QA. Endpoint bản giao, callback và token thật còn mở. |\n| SP-052/SP-058/E093 | Thiện báo smoke main `1ee8e2c` với 913 JVM, 25 ca API36 và backend test/bootJar. Ghi phần này theo báo cáo của Thiện. [Comment nguồn](https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7861939261) |\n\n**Bổ sung dòng TV4 · Tô Lãng Nghị (`bob35306`) trong sổ đóng góp.** Inbox offline và kiểm scope [#44](https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7864102982), analytics/readback [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127), composer [#149](https://github.com/nigPeter2503/Social_Pilot/pull/149), Goal/cache [#150](https://github.com/nigPeter2503/Social_Pilot/blob/9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a/docs/evidence/sp-048/request-correlation-2026-12-19/README.md), policy và diễn tập AI offline [#151](https://github.com/nigPeter2503/Social_Pilot/pull/151), báo cáo tuần [#152](https://github.com/nigPeter2503/Social_Pilot/pull/152), ma trận và evidence [#153](https://github.com/nigPeter2503/Social_Pilot/blob/7792bff0f3e89b45b8eda13a37f0cd5e43a359f0/docs/evidence/sp-056/owner-qa-2026-12-19/README.md). Review có bình luận truy vết ở [#131](https://github.com/nigPeter2503/Social_Pilot/pull/131#issuecomment-7863257675), [#114](https://github.com/nigPeter2503/Social_Pilot/pull/114#issuecomment-7863258161), [#161](https://github.com/nigPeter2503/Social_Pilot/pull/161#issuecomment-7863258666).\n\nCác liên kết trên dùng cho phần đóng góp kỹ thuật. Biên bản họp, lịch trực và giờ cá nhân chưa có hiện vật xác nhận trong hồ sơ mình kiểm được, để trống phần đó khi tổng hợp."
+        },
+        {
+          "id": 7870540802,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7870540802",
+          "author": "bob35306",
+          "updatedAt": "2026-12-19T16:26:19Z",
+          "body": "<!-- tv4-sp056-e094-sp057-20261219 -->\n### Cập nhật QA SP-056 cho báo cáo SP-057\n\n@dat532006 hồ sơ [PR #153 tại `312267e7`](https://github.com/nigPeter2503/Social_Pilot/pull/153/commits/312267e7465389b7183a9cae1e71182c2ff7baae) đã thêm E094 để bổ trợ E091–E093. E094 ghim nguồn `1ee8e2c`, biên nhận hash APK/JAR và signer debug, harness hai ca API36 và log API23. API23 cài đè cùng package/versionCode 1 giữ file đánh dấu, mở MainActivity và smoke RSS/URL/dashboard đạt 11/11. Riêng báo cáo API36 25 lượt trong E093 gồm một lượt không thực thi thao tác vì thiếu phase argument. Dùng E094 ở mức QA diễn tập. [Bảng bằng chứng](https://github.com/nigPeter2503/Social_Pilot/blob/312267e7465389b7183a9cae1e71182c2ff7baae/docs/evidence/sp-056/owner-qa-2026-12-19/README.md) · [Supplement](https://github.com/nigPeter2503/Social_Pilot/blob/312267e7465389b7183a9cae1e71182c2ff7baae/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json)\n\nValidator ma trận và supplement đều PASS. Đã đối chiếu byte của 9 hiện vật. Ma trận vẫn 44 bắt buộc, 2 optional, 0 đạt nghiệm thu chính thức, RC chưa khóa. [Kết quả kiểm chứng](https://github.com/nigPeter2503/Social_Pilot/blob/312267e7465389b7183a9cae1e71182c2ff7baae/docs/evidence/sp-056/owner-qa-2026-12-19/validation.txt)"
+        },
+        {
+          "id": 7909165637,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7909165637",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T10:31:02Z",
+          "body": "@bob35306 @nigPeter2503 @PhuocThien06 SP-057 bổ sung TV4 tại #153 `17a349ea` vào hồ sơ đang làm #156 `a1f7f82d`, báo cáo và sổ đóng góp tại [docs/sp-057-project-report.md](https://github.com/nigPeter2503/Social_Pilot/blob/a1f7f82d8459dbb38babe3cd3a7e3359b1b14777/docs/sp-057-project-report.md).\n\nĐã đối chiếu SHA-256 65/65 file gốc theo [evidence-index](https://github.com/nigPeter2503/Social_Pilot/blob/17a349ea533aa301da245deed172ea9f0c6cd5c4/docs/evidence/sp-056/evidence-index.json) và 5/5 bản sao E061–E065. [Ma trận](https://github.com/nigPeter2503/Social_Pilot/blob/17a349ea533aa301da245deed172ea9f0c6cd5c4/docs/evidence/sp-056/matrix.json) gồm 44 bắt buộc + 2 tùy chọn, 22 chưa kết luận, 19 một phần, 5 bị chặn, 0 đạt. [E102 riêng](https://github.com/nigPeter2503/Social_Pilot/blob/17a349ea533aa301da245deed172ea9f0c6cd5c4/docs/evidence/sp-056/reply-receipt-2026-12-20/receipt.json) khớp hash cả hai log, nguồn 35918e3d, ghi nhận 959 JVM và 13 instrumentation API 37, 0 reply/readback thật. Không cộng các lượt này vào tổng nghiệm thu.\n\nrc=null, locked=false. Chờ RC Android/backend chung, biên nhận APK, SP-052 và xác nhận owner cùng revision. Giữ nguyên trạng thái trước khi khóa báo cáo."
+        },
+        {
+          "id": 7910001542,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7910001542",
+          "author": "dat532006",
+          "updatedAt": "2026-12-21T11:06:22Z",
+          "body": "@bob35306 @nigPeter2503 @PhuocThien06 SP-057 đã có [báo cáo #156 tại 780e36a4](https://github.com/nigPeter2503/Social_Pilot/blob/780e36a417d344fce8b7ef150313933930fa6541/docs/sp-057-project-report.md) và [kết quả M2 mới tại #36](https://github.com/nigPeter2503/Social_Pilot/issues/36#issuecomment-7909749631). Để khóa báo cáo, nhờ từng owner bàn giao tại đây khi có cùng RC.\n\n- Minh, SP-052 #54 — cặp SHA Android/backend, hash JAR, endpoint và kết quả callback, liên thông, phục hồi cùng hạn chế trên RC.\n- Thiện, SP-058 #60 — link APK của RC, SHA-256 và signer, biên nhận cài mới/nâng cấp và video đã mở thử. Mình đã nhận biên nhận QA 72c31abe, chỉ cần bổ sung phần RC cuối.\n- Nghị, SP-056 #58 — link ma trận khóa gắn RC, 44 yêu cầu và 2 optional tách riêng, trạng thái từng mã, nguồn, hạn chế và link video. Nhờ đối chiếu thêm ca M2 ở #36, không chuyển kết quả QA thành Đạt trên RC.\n\nNếu có giờ thực tế, nhờ gắn nguồn theo thành viên. Mình giữ chưa có số liệu nếu chưa có nguồn. Không cần đưa credential vào hồ sơ."
+        },
+        {
+          "id": 7911388268,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7911388268",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-12-21T12:04:21Z",
+          "body": "Đầu ra RC Minh đã chốt tại #54. Thiện giao APK/signer, Nghị giao ma trận/video cùng RC."
+        },
+        {
+          "id": 7946338810,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810",
+          "author": "bob35306",
+          "updatedAt": "2026-12-22T10:05:33Z",
+          "body": "<!-- tv4-m2-delta-20261222-59 -->\n[PR tích hợp M2 #167](https://github.com/nigPeter2503/Social_Pilot/pull/167) Ready, source **cbf4ae503632e537eed3db5efd5bfc575bff2d5a**, stacked trên #149890f8cc9. [Evidence #153 tại5d831c665da801490a9e402dbd98553642c1a7d6](https://github.com/nigPeter2503/Social_Pilot/tree/5d831c665da801490a9e402dbd98553642c1a7d6/docs/evidence/sp-056/m2-integration-2026-12-22).\n\nDelta: shared DB/lock cho revoke/policy→handoff; callback replyId/CAS; receipt+quota settlement nguyên tử manual/auto; retirement/clock pending và marker giữ mốc ngắt đầu. **985 JVM/90 suites,0 fail/error/skip; lint0/114;39 API37 executions (14+17+6+2)** thuộc source M2 trên, không thuộc head #149/#151. Seed/recover đã kết thúc seed trước force-stop, không phải kill trong HTTP. Tái sử dụng log/XML/receipt đúng source;199 hash entries khớp, corpus60 safety/56 classifier+8smoke PASS. Push CI M2 [50999514876](https://github.com/nigPeter2503/Social_Pilot/actions/runs/50999514876) SUCCESS. Fixture APK không thay APK reply production.\n\n4 review đã gửi và đọc lại đúng commit:\n- [#163 COMMENTED](https://github.com/nigPeter2503/Social_Pilot/pull/163#pullrequestreview-6457420361) @ dd907a85d3fb4c5731177e09d14eaf18d1cead4b\n- [#164 APPROVED](https://github.com/nigPeter2503/Social_Pilot/pull/164#pullrequestreview-6457421140) @ 13817fc4c02ca047063a184ad95e71105733cfee\n- [#165 APPROVED](https://github.com/nigPeter2503/Social_Pilot/pull/165#pullrequestreview-6457421897) @ 1682eb4a5f727ecfdd3f2a851b9e56cc324ddf99\n- [#158 COMMENTED](https://github.com/nigPeter2503/Social_Pilot/pull/158#pullrequestreview-6457422700) @ 3d8095f0ba00e214cf505aa9ee512c207ea33a29\n\n6 body #127/#149/#150/#151/#152/#153 đã cập nhật; reviewer thiếu đã request, không gửi lại các request Đạt/Minh đang tồn tại. Chưa có approval mới cho các head của Nghị.44 required(33B+11N)+2optional riêng; accepted0,RCnull/unlocked. AutoOFF;0 Meta/AI/spend mới. Delta này không phải signoff RC.\n\n@dat532006 nhận delta vào SP-057, giữ giờ thực tế chưa có nguồn; @nigPeter2503 chốt common RC Android/backend/HTTPS/callback và SP-052 từng ca; @PhuocThien06 nối evidence SP-058 cùng RC (APK/hash/signer,máy thứ hai,signoff/video mở được). TV4 trước đó và QA lượt1 đã nhận, chỉ bổ sung delta này. Nghị tổng hợp/khóa sau đúng gate, không xin lại báo cáo/QA cũ.\n\n<!-- tv4-m2-postpush-readback-20261222 -->\n**Push/readback cuối:** hồ sơ SP-056 đã push thường tại **9e5a6d37917a3c10f986711af4a782bf4050f6d5**, remote SHA MATCH; [push CI51029014138](https://github.com/nigPeter2503/Social_Pilot/actions/runs/51029014138) và [PR CI51029028674](https://github.com/nigPeter2503/Social_Pilot/actions/runs/51029028674) đều SUCCESS, Android/backend4/4jobs. [M2 PR CI51028204536](https://github.com/nigPeter2503/Social_Pilot/actions/runs/51028204536) cũng SUCCESS trên cbf4ae503632e537eed3db5efd5bfc575bff2d5a. [Hồ sơ/bảng đầu vào hiện hành](https://github.com/nigPeter2503/Social_Pilot/blob/9e5a6d37917a3c10f986711af4a782bf4050f6d5/docs/handoffs/tv4-publication-2026-12-22/REPORT.md) · [receipt review/handoff](https://github.com/nigPeter2503/Social_Pilot/blob/9e5a6d37917a3c10f986711af4a782bf4050f6d5/docs/handoffs/tv4-publication-2026-12-22/publication-receipt.json) · [SP-056 supplement](https://github.com/nigPeter2503/Social_Pilot/blob/9e5a6d37917a3c10f986711af4a782bf4050f6d5/docs/evidence/sp-056/PUBLICATION-2026-12-22.md). Diff-check,7relative links vàevidence validatorPASS;raw evidence199hashentries không đổi. Commit tài liệu này không đổi nguồn Android và không tạo kết quả Android local mới. Các gate production/RC ở trên giữ nguyên."
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60",
+      "updatedAt": "2026-12-22T11:33:24Z",
+      "comments": [
+        {
+          "id": 7728241499,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7728241499",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-15T08:14:02Z",
+          "body": "Tôi đã đối chiếu working matrix/evidence PR153 với SP058 và approve phạm vi hồ sơ, chưa khóa nghiệm thu. Bản QA tích hợp local mới có main1580f45 cùng các PR nguồn đã review, build/lint/977 JVM đạt, API23/36 mỗi API87 báo cáo(83 ca thực thi) đạt, thêm history→reapprove→queue và agent recovery qua force-stop mỗi API đều đạt. Đây không phải RC.\n\nĐầu vào còn thiếu cho SP058: Minh chốt Android/backend RC/SHA và kết quả liên thông SP052; APK/hash/signer/endpoint HTTPS đúng RC; từng owner signoff trên cùng bản, SP057 đồng bộ; video được quay/chạy lại và người nhận mở thử; cài sạch/nâng cấp demo, dựng lại máy thứhai và manifest8 nhóm sản phẩm. scripts/sp058-package.ps1 cần checkout sạch cùng endpoint đã chốt; tôi không dùng endpoint giả hoặc APK của PR đang mở để tạo gói cuối. Matrix vẫn rc=null/locked=false/0ĐẠT và video NOT_RECORDED; không nâng acceptance từ các ca QA/fixture. Phần Thiện đã có evidence để giao khi RC được chọn, không nhận là đã bàn giao SP058 cuối."
+        },
+        {
+          "id": 7861939261,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7861939261",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-19T05:56:42Z",
+          "body": "Tôi đã build Android từ main 1ee8e2c: 913 JVM, lint và APK kiểm thử đạt. APK cài/chạy trên API36, runner báo OK(25), gồm Sharesheet, RSS, dashboard/scope, Inbox và profile editor. Backend cùng revision pass test và bootJar. Đây là mốc Android để diễn tập SP052. Gói chung SP058 còn thiếu Android/backend SHA chốt, endpoint OAuth HTTPS, kiểm liên thông thiết bị thật và signoff/video."
+        },
+        {
+          "id": 7862091506,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7862091506",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-19T06:08:47Z",
+          "body": "Tôi đã chạy Android API36 gọi backend Spring Boot qua HTTPS: health trả 200 và Retrofit OAuthApi tạo được phiên OAuth start, response được deserialize và kiểm hợp đồng. Backend dùng cấu hình QA, chứng chỉ thử được tin riêng trong test, dừng trước trang đồng ý Meta. Link log/bằng chứng: https://github.com/nigPeter2503/Social_Pilot/blob/1d51a728/docs/evidence/sp-037/public-url-2026-12-19/README.md. Endpoint OAuth HTTPS dùng chung, callback và token thật còn chờ nghiệm thu RC."
+        },
+        {
+          "id": 7864331052,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7864331052",
+          "author": "bob35306",
+          "updatedAt": "2026-12-19T09:04:24Z",
+          "body": "<!-- tv4-w45-sp058-handoff-20261219 -->\n### Bàn giao bằng chứng diễn tập cho SP-058\n\n@PhuocThien06 dùng [supplement E091–E093](https://github.com/nigPeter2503/Social_Pilot/blob/7792bff0f3e89b45b8eda13a37f0cd5e43a359f0/docs/evidence/sp-056/owner-qa-2026-12-19/supplement.json) và [bảng yêu cầu → bằng chứng → giới hạn](https://github.com/nigPeter2503/Social_Pilot/blob/7792bff0f3e89b45b8eda13a37f0cd5e43a359f0/docs/evidence/sp-056/owner-qa-2026-12-19/README.md) để cập nhật checklist diễn tập.\n\n- E091 — URL IANA → Sharesheet → metadata → Room → mở lại bản nháp trên API36.\n- E092 — health 200 và Facebook OAuth start qua HTTPS loopback QA trên API36.\n- E093 — smoke main `1ee8e2c` theo báo cáo của Thiện, 913 JVM, API36 25 ca và backend test/bootJar. [Nguồn](https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7861939261)\n\nHai validator hồ sơ SP-056 đã qua. Khi chốt bộ cài/video, vẫn cần cùng SHA Android/backend, endpoint/callback thực tế, APK/hash/signer, cài mới/nâng cấp, máy thứ hai và owner signoff. Giữ các ca E091–E093 ở mức QA cho tới khi có kết quả trên RC chung."
+        },
+        {
+          "id": 7868867022,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7868867022",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-19T14:33:14Z",
+          "body": "Tôi đã bổ sung biên nhận QA ở PR #161 head 7161ce9: SHA Android/backend 1ee8e2c, hash APK/JAR, signer debug, mã harness và cách chạy lại hai ca URL công khai/HTTPS loopback. Hồ sơ dùng để đối chiếu bằng chứng SP052/SP058. Gói RC chờ SHA phát hành, hostname HTTPS và callback từ Minh, sau đó mới kiểm cài sạch/nâng cấp trên thiết bị đích và ký nghiệm thu."
+        },
+        {
+          "id": 7868895408,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7868895408",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-19T14:35:13Z",
+          "body": "Tôi bổ sung lượt API23 cho SP052/SP058: cài đè APK QA 15/12 bằng APK main 1ee8e2c giữ được file đánh dấu dữ liệu, MainActivity mở thành công và RSS/URL/dashboard scope đạt 11/11. Đây là cài đè cùng package/versionCode. Cài sạch, nâng version và kiểm migration trên thiết bị RC vẫn theo dõi riêng. Biên nhận hash/signer, log và harness: https://github.com/nigPeter2503/Social_Pilot/blob/18e8f91f/docs/evidence/sp-037/public-url-2026-12-19/README.md"
+        },
+        {
+          "id": 7870541734,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7870541734",
+          "author": "bob35306",
+          "updatedAt": "2026-12-19T16:26:23Z",
+          "body": "<!-- tv4-sp056-e094-sp058-20261219 -->\n### Cập nhật checklist diễn tập SP-058\n\n@PhuocThien06 hồ sơ [PR #153 tại `312267e7`](https://github.com/nigPeter2503/Social_Pilot/pull/153/commits/312267e7465389b7183a9cae1e71182c2ff7baae) đã ghim E094 với biên nhận hash APK/JAR, signer debug, mã harness và log API23 của #161 head `18e8f91f`. Có thể trỏ checklist QA vào phần cài đè cùng package/versionCode 1 giữ file đánh dấu và smoke 11/11. Khi cập nhật hướng dẫn dựng lại, bổ sung override tạo `com.socialpilot.app.sp047qa` cho checkout sạch như góp ý ở #161. [Hồ sơ QA](https://github.com/nigPeter2503/Social_Pilot/blob/312267e7465389b7183a9cae1e71182c2ff7baae/docs/evidence/sp-056/owner-qa-2026-12-19/README.md) · [Review #161](https://github.com/nigPeter2503/Social_Pilot/pull/161#pullrequestreview-6424835897)\n\nHai validator PASS, xác minh 9 hiện vật. Gói RC vẫn chờ SHA phát hành chung, HTTPS/callback, cài sạch hoặc nâng version trên máy đích và ký nghiệm thu. [Kết quả kiểm chứng](https://github.com/nigPeter2503/Social_Pilot/blob/312267e7465389b7183a9cae1e71182c2ff7baae/docs/evidence/sp-056/owner-qa-2026-12-19/validation.txt)"
+        },
+        {
+          "id": 7907515647,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7907515647",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-21T09:23:18Z",
+          "body": "Tôi đã cài sạch APK QA 72c31abe và kiểm nâng Room 7→8 từ bản 5937fa6 trên AVD API 23. Mở app thành công, bản nháp còn nguyên và hash APK cài thực tế khớp. Hồ sơ package, phiên bản, SHA-256, signer và trạng thái từng ca OAuth nằm ở https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7907515097."
+        },
+        {
+          "id": 7946343152,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7946343152",
+          "author": "bob35306",
+          "updatedAt": "2026-12-22T10:00:41Z",
+          "body": "<!-- tv4-m2-delta-20261222-60 -->\nDelta mới: [M2 #167](https://github.com/nigPeter2503/Social_Pilot/pull/167), source cbf4ae503632e537eed3db5efd5bfc575bff2d5a; evidence5d831c665da801490a9e402dbd98553642c1a7d6. [Receipt tổng hợp/test đúng source/4 review](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810).985 JVM/39 instrumentation thuộc M2 candidate, không phải head #149/#151 hay signoff RC.\n\n@PhuocThien06 nhận delta M2/4 review để SP-058 tham chiếu khi có APK chung; QA lượt1 đã nhận và giữ nguyên source72c31abe, không xin lại. Fixture API37 M2 không phải APK reply production/Samsung. Còn APK production có hash/signer/source receipt, máy thứ hai,signoff/video mở được trên common RC Minh chốt; không nhận985/39 là QA trên RC."
+        },
+        {
+          "id": 7949116600,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7949116600",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-22T11:33:24Z",
+          "body": "Tôi đã đưa APK QA 72c31abe và biên nhận lên draft release để nhóm có quyền repo tải cùng một file: https://github.com/nigPeter2503/Social_Pilot/releases/tag/untagged-3f850c7e82988bcf8b53 . APK SHA-256 6397227d654ca59ad675c1b415da169e6b9ae8a855515b13800a14f78013976d, com.socialpilot.app 0.1.0 (1), signer debug cục bộ. Đã kiểm cài sạch, nâng Room 7→8 và hash bản cài trên API23 tại #54#issuecomment-7907515097. Draft này phục vụ QA lượt 1; OAuth trên máy nhận và signoff RC tiếp tục theo #54."
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110",
+      "updatedAt": "2026-12-22T14:39:50Z",
+      "comments": [
+        {
+          "id": 7258231847,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7258231847",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-11-29T15:37:07Z",
+          "body": "@PhuocThien06 @dat532006 @bob35306 @nigPeter2503 nhờ cả nhóm chốt hướng UI dùng chung cho Android sau khi xem bản thử **Kênh của tôi**.\n\n- **A** — Dùng TypeGallery trên bản thử làm cơ sở, sau đó chốt các biến thể dùng chung.\n- **B** — Giữ theme SocialPilot trên main và chuẩn hóa component theo quy tắc đã thống nhất.\n- **C** — Chọn phương án thiết kế khác. Gửi kèm ảnh hoặc link mẫu.\n\nMỗi người giúp phản hồi theo mẫu **A/B/C · thay đổi cần có về màu/font/bo góc, component hoặc cách xử lý trạng thái · màn nên áp dụng tiếp**. Nếu chọn A, ghi rõ có giữ mức bo **8dp cho thẻ và 6dp cho nút/bộ lọc/nhãn** như bản thử hay muốn đổi. Nhờ Thiện tổng hợp và ghi quyết định, phần còn mở và phạm vi áp dụng vào issue này.\n\nMốc phản hồi đề xuất là **hết ngày 30/11/2026 (UTC+7)** để nhóm chốt phần áp dụng trước bàn giao. [Ảnh bản thử](https://github.com/nigPeter2503/Social_Pilot/blob/682b871/docs/evidence/sp-023/sp-023-typegallery-facebook.png) · [Task triển khai sau quyết định](https://github.com/nigPeter2503/Social_Pilot/issues/111)\r\n"
+        },
+        {
+          "id": 7271611679,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7271611679",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-11-30T07:19:51Z",
+          "body": "Tôi chọn **B**. Tôi đề xuất giữ theme SocialPilot trên main (`#176B61` cho primary), dùng cấu trúc dễ đọc của bản giao diện sáng SP-023, và đưa màu nút từ xanh lam bản thử về token chung. Tôi đề xuất bo **8dp cho thẻ, 6dp cho nút/bộ lọc/nhãn**; cần kiểm trên màn nhỏ, font lớn và light/dark. Màn đối chiếu là **Kênh của tôi**; màn áp dụng tiếp tôi đề xuất **form brief SP-035** sau khi SP-069 chuẩn hóa component.\n\nTôi đã ghi bản quy tắc và các trạng thái/biến thể cần kiểm trong [PR #117](https://github.com/nigPeter2503/Social_Pilot/pull/117). Đây là đề xuất, chưa ghi là quyết định của cả nhóm. @nigPeter2503 @bob35306 @dat532006 nhờ mỗi người phản hồi A/B/C cùng các điểm muốn đổi về màu, font, bo góc, trạng thái và màn tiếp theo. Khi có ý kiến, tôi sẽ tổng hợp điểm thống nhất và điểm còn mở ngay tại issue rồi cập nhật PR. Nếu chưa chốt trong ngày 30/11, tôi sẽ ghi mốc phản hồi mới thay vì đánh dấu task hoàn tất."
+        },
+        {
+          "id": 7284071887,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7284071887",
+          "author": "nigPeter2503",
+          "updatedAt": "2026-11-30T16:04:31Z",
+          "body": "@PhuocThien06 Thiện ơi, CI của PR #86 đã xanh trên 456724f, nhưng GitHub đang báo conflict với main. Nhờ Thiện đồng bộ main, giữ cả luồng nhập URL và chọn kênh của brief, rồi chạy lại Android build, unit test, lint và các ca Sharesheet trên commit mới nhé.\n\nĐể chốt F3.N1 và F3.N3, nhờ Thiện quay một clip ngắn chia sẻ URL công khai từ app khác vào đúng form, lưu brief và kiểm nguồn trỏ về đúng bài. Thử thêm ca hủy để xác nhận không tạo bài hay lệnh đăng, và ca link yêu cầu đăng nhập hoặc bị paywall để xác nhận app báo lý do và vẫn cho nhập tay. [Tiêu chí SP-037](https://github.com/nigPeter2503/Social_Pilot/blob/main/docs/TaskBrief/W4-W5/tv3-thien-taskbrief.md#sp-037)\n\nKhi hết conflict, nhờ Thiện cập nhật mô tả PR với mã yêu cầu, SHA đã kiểm thử và link clip, rồi chuyển sang Ready for review để Minh và Nghị review. Giữ #39 ở In Progress đến khi đủ hai approval, squash merge và cập nhật bằng chứng nghiệm thu. Cảm ơn Thiện!"
+        },
+        {
+          "id": 7310373651,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7310373651",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-01T11:55:54Z",
+          "body": "Tôi cập nhật SP-068 ngày 01/12: #117 đã có Minh approve; issue chưa có lựa chọn A/B/C và điểm điều chỉnh từ Nghị, Đạt. Tôi vẫn đề xuất B, primary #176B61, thẻ 8dp, điều khiển 6dp; màn đối chiếu Kênh của tôi, tiếp theo form brief. Tôi đề xuất mốc phản hồi mới hết ngày 02/12/2026 (UTC+7), cần nhóm xác nhận màu/font/bo góc/light-dark và phạm vi áp dụng trước bàn giao để tổng hợp quyết định cuối cho SP-069. Chưa ghi đề xuất này thành đồng thuận của nhóm."
+        },
+        {
+          "id": 7614918095,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7614918095",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-11T08:39:52Z",
+          "body": "Tôi cập nhật SP-068 ngày 11/12: #129 đã merge tại 8af40fb và Minh xác nhận demo luồng cơ bản ở #111. Baseline hiện tại là bộ token tím/Be Vietnam Pro trên main, không còn đề xuất B xanh/8dp–6dp ngày 30/11. Tôi đã sửa tiêu đề/body #117 để phân biệt hiện trạng với bản tổng hợp lịch sử ngày 07/12, chuyển Ready và nhờ Minh review lại; Nghị đã approve head hiện hành. Các màn bổ sung đi trong PR riêng #86/#115/#114/#131/#85, đang kiểm tích hợp trên baseline mới; component/màn Kênh của tôi theo #111. Tôi giữ #110 mở đến khi tài liệu được chốt/merge, không ghi proposal cũ thành quyết định hiện tại."
+        },
+        {
+          "id": 7650376406,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7650376406",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-12T11:01:07Z",
+          "body": "Tôi cập nhật ngày 12/12: #117 đã merge tại 643277e, #129 đã merge tại 8af40fb, dashboard mẫu #85 đã merge tại 45cb2f9. Baseline là token tím/Be Vietnam Pro; không dùng lại đề xuất xanh cũ. Tôi đã đồng bộ các màn đang review #86/#115/#114/#131 với main, CI hiện đạt và có bằng chứng thiết bị. #146 bổ sung giới hạn preview theo bàn giao SP-036. Tài liệu tổng hợp hiện đã vào main; #110 vẫn mở cho xác nhận phạm vi áp dụng chung ngoài sáu màn và đối chiếu SP-069, không vì tài liệu còn chờ merge như ghi trước."
+        },
+        {
+          "id": 7955082262,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7955082262",
+          "author": "bob35306",
+          "updatedAt": "2026-12-22T14:39:50Z",
+          "body": "<!-- tv4-ui-scope-response-20261222 -->\nNghị đã đối chiếu main `9086b14e5f4be1a9451906d341fda60a2876e315`, resource sáng/tối, theme, shared styles và ảnh sáu màn trong hồ sơ SP-068.\n\nTôi xác nhận hướng áp dụng cho phần TV4: giữ baseline tím/Be Vietnam Pro sau #129. Dùng token `sp_*`, `TextAppearance.SocialPilot.*`, `Widget.SocialPilot.Button/Outline/TextButton/Field/Segment` và `PrototypeChrome` của main; không đưa đề xuất xanh/TypeGallery cũ trở lại làm baseline. Token hiện tại: accent/brand #51288F, gutter 15dp, radius chung 16dp; nút/input 10dp và Segment 8dp là biến thể có chủ đích, không ép tất cả thành cùng bán kính.\n\nPhạm vi tôi xác nhận áp dụng quy tắc chung gồm Inbox/Composer SP-042/043, trạng thái auto/quota SP-044, phần hiển thị Goal SP-048/049 và Weekly Report SP-050. Việc triển khai UI SP-049 vẫn do Thiện; không chuyển ownership trong phản hồi này. Các màn tiếp tục giữ định danh kênh/revision, nháp và kết quả; duyệt nháp không đồng nghĩa gửi, thiếu nguồn/quyền không hiện 0 hoặc cho phép gửi.\n\nTiêu chí đối soát: VI/EN qua resources; trạng thái tải/rỗng/lỗi/offline/thiếu quyền có chữ; vùng chạm tối thiểu 48dp; CTA cuộn tới được khi IME mở/chữ 200%/màn hẹp; sáng/tối; Back giữ hoặc hỏi xử lý nháp; callback cũ không thay nội dung kênh/revision hiện hành. Đây là xác nhận hướng và phạm vi TV4 sau đọc source/ảnh lịch sử, chưa phải lượt kiểm thiết bị mới hoặc nghiệm thu toàn app.\n\nĐề xuất cho SP-069: giữ màn Kênh làm màn đối chiếu; trong nhóm component đầu tiên chọn **Inbox/Composer** làm tối đa một màn mở rộng khi Minh chốt lịch/phạm vi. Goal/Weekly dùng lại quy tắc nhưng đi theo PR module và production gates riêng, không gom mọi màn vào một ticket component.\n\n@nigPeter2503 nhờ ghi quyết định cuối về phạm vi ngoài sáu màn và màn mở rộng của SP-069. Danh mục resource/style, ảnh Kênh VI/EN/chữ lớn và kiểm thiết bị vẫn cần hoàn tất theo checklist #111. Phản hồi này không đóng #110/#111, không nhận các PR candidate hoặc QA lượt 1 là RC.\n\n[Quy tắc SP-068](https://github.com/nigPeter2503/Social_Pilot/blob/9086b14e5f4be1a9451906d341fda60a2876e315/docs/android-ui-rules-SP-068.md) · [Ảnh sáu màn và giới hạn test gốc](https://github.com/nigPeter2503/Social_Pilot/blob/9086b14e5f4be1a9451906d341fda60a2876e315/docs/evidence/sp-068-redesign-2026-12-02/README.md).\n"
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/111",
+      "updatedAt": "2026-12-22T14:39:52Z",
+      "comments": [
+        {
+          "id": 7949079560,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/111#issuecomment-7949079560",
+          "author": "PhuocThien06",
+          "updatedAt": "2026-12-22T11:32:17Z",
+          "body": "Tôi bàn giao mốc UI hiện tại cho SP-069. Bộ token tím/Be Vietnam Pro của #129 đã vào main tại 8af40fb. Quy tắc dùng chung và ảnh sáu màn nằm trong docs/android-ui-rules-SP-068.md và docs/evidence/sp-068-redesign-2026-12-02/README.md.\n\nPhần của tôi đã có trên main gồm form/preview, URL, RSS, dashboard đọc cache và history/restore. AI edit đang ở #131 head 0c560923, đã giữ cả Activity lịch sử khi ghép. Guard offline Start/Retry ở #168. Các màn tiếp tục dùng resource/style của main, resource VI/EN và hành vi Back/IME hiện có.\n\nDanh mục component, ảnh VI/EN/chữ lớn của màn Kênh và xác nhận phạm vi áp dụng ngoài sáu màn tiếp tục do SP-069 đối chiếu. Nhờ Minh/Nghị xác nhận hướng và phạm vi cuối ở #110 để đóng phần điều phối SP-068."
+        },
+        {
+          "id": 7955083565,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/111#issuecomment-7955083565",
+          "author": "bob35306",
+          "updatedAt": "2026-12-22T14:39:52Z",
+          "body": "<!-- tv4-ui-scope-response-20261222-111 -->\nNghị đã đối chiếu main9086b14e, token/theme và ảnh sáu màn; [xác nhận hướng/phạm vi TV4 và tiêu chí UI tại #110](https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7955082262). Giữ tím/Be Vietnam Pro, dùng shared styles; đề xuất Inbox/Composer là tối đa một màn mở rộng sau màn Kênh khi Minh chốt SP-069. Goal/Weekly tiếp tục theo PR module; SP-049 vẫn do Thiện.\n\nPhần SP-069 còn cần danh mục resource/style/biến thể và ảnh Kênh VI/EN/chữ lớn, trạng thái phù hợp, build/lint/device evidence. Đây là phản hồi source/tài liệu/ảnh, chưa phải kiểm thiết bị mới hoặc signoff RC. Không đóng #110/#111; nhờ Minh ghi quyết định cuối về phạm vi/lịch."
+        }
+      ]
+    }
+  ]
+}

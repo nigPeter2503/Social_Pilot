@@ -1,0 +1,47 @@
+{
+  "schema": "sp056-main-integration/1",
+  "observedAt": "2026-12-16T12:44:12.172Z",
+  "from": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+  "main": "6e84da91945ee21a90299cda7a44044a604747b1",
+  "mergedCommits": [
+    {
+      "sha": "33506c4e5eff3158c08f0e0343793a096f16ac65",
+      "message": "feat(editor): import public URL metadata from sharesheet [SP-037] (#86)"
+    },
+    {
+      "sha": "0b324beb7b39708593ecf187b90aaf31a0864a65",
+      "message": "fix(social): dọn job chưa gửi khi ngắt kênh [SP-070] (#138)"
+    },
+    {
+      "sha": "fc29fe91db5ee5ef0a2df07719902df39de3df3a",
+      "message": "fix(social): gửi đúng MIME ảnh Facebook đã duyệt [SP-025] (#142)"
+    },
+    {
+      "sha": "c5dc5852b0eed6dbfa9147fb51b57bad8787d88d",
+      "message": "fix(ai): checkpoint partial text during streaming [SP-033] (#140)"
+    },
+    {
+      "sha": "88e8b0d9656d02f2f5be718de04b6f532003a188",
+      "message": "feat(social): tách quyết định xử lý hàng đợi Instagram [SP-071] (#145)"
+    },
+    {
+      "sha": "e637dccf6315e97a8517b7f01d3c246753959671",
+      "message": "docs(project): reconcile integrated delivery evidence [SP-057] (#139)"
+    },
+    {
+      "sha": "6e84da91945ee21a90299cda7a44044a604747b1",
+      "message": "fix(ai): guard stream ordering and cancellation settlement [SP-033] (#155)"
+    }
+  ],
+  "reportSource": {
+    "pr": 139,
+    "sha": "e637dccf6315e97a8517b7f01d3c246753959671",
+    "file": "docs/sp-057-project-report.md",
+    "executionBoundary": "Historical baseline6939a62a and original owner packets; merge date is not execution date or RC acceptance."
+  },
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "oldQaSource": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+  "oldQaApkDoesNotIdentifyNewMain": true
+}

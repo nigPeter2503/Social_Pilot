@@ -1,0 +1,160 @@
+{
+  "id": "E090",
+  "kind": "CI_BINARY_CLEAN_INSTALL_OFFLINE_SMOKE",
+  "actual": "PASS",
+  "at": "2026-12-18T11:32:21.590Z",
+  "api": 23,
+  "serial": "emulator-5586",
+  "avd": "CiInstaller23",
+  "sourcePr": 152,
+  "sourceSha": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
+  "runId": 50282876508,
+  "artifactId": 17219647958,
+  "package": "com.socialpilot.app",
+  "apkSha256": "32d54db67ee2108208ed59991c3a4ba2a7b0fb946ad496be2768426205cf8b48",
+  "installed": {
+    "package": "com.socialpilot.app",
+    "apkPath": "/data/app/com.socialpilot.app-1/base.apk",
+    "sha256": "32d54db67ee2108208ed59991c3a4ba2a7b0fb946ad496be2768426205cf8b48",
+    "bytes": 10791020,
+    "verified": true
+  },
+  "cleanInstall": true,
+  "network": {
+    "airplaneMode": "1",
+    "wifi": "0"
+  },
+  "screens": [
+    {
+      "label": "welcome",
+      "activity": "WelcomeActivity",
+      "pid": 3748,
+      "hierarchy": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-welcome.xml",
+      "hierarchySha256": "9cac91d054add293a233e09c275e9c2a9c1a607292caeccf7bc16390969f92f2",
+      "screenshot": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-welcome.png",
+      "screenshotSha256": "5c8b6bd4447ddcc1d5b48009aa592d827870e28c9b0905df21e6f1cdec24c572",
+      "texts": [
+        "SocialPilot",
+        "Write for two&#10;channels from&#10;one brief.",
+        "AI drafts for Facebook and Instagram. Preview, edit and approve each post.",
+        "Sample posts from one brief",
+        "Facebook",
+        "Instagram",
+        "Mo Coffee Shop",
+        "Connect channels",
+        "Write a brief offline"
+      ]
+    },
+    {
+      "label": "workspace",
+      "activity": "MainActivity",
+      "pid": 3748,
+      "hierarchy": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-workspace.xml",
+      "hierarchySha256": "7b23c87beef93414b4aa4ce415038a0cfa1e28e4fa0a41e731482aff7922804c",
+      "screenshot": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-workspace.png",
+      "screenshotSha256": "ebfbb121ef7a929b9777a264c476755ef06f9567d3322affeb3153b22476c635",
+      "texts": [
+        "SocialPilot",
+        "Settings",
+        "Comment inbox",
+        "Home",
+        "Start a new post",
+        "Save the idea on this device and choose channels after connecting.",
+        "Create a brief",
+        "Offline: you can still save and read briefs on this device; network actions are unavailable.",
+        "Recent briefs",
+        "Saved briefs will appear here.",
+        "Connected channels",
+        "Manage channels",
+        "Home",
+        "Drafts",
+        "Channels"
+      ]
+    },
+    {
+      "label": "report",
+      "activity": "ui.report.WeeklyReportActivity",
+      "pid": 3748,
+      "hierarchy": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-report.xml",
+      "hierarchySha256": "e03435f471523100f1def9179f06ed44c96b15d2592df5a08adf0cd1a06e670e",
+      "screenshot": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-report.png",
+      "screenshotSha256": "aa8a386ed5215ca17abaed02cc6e3a75fd2d1d224cdac58d3888a62551ecdf40",
+      "texts": [
+        "Weekly report",
+        "Channel",
+        "Connect a channel to continue.",
+        "Week starting Monday",
+        "2026-12-07",
+        "Time zone",
+        "Asia/Ho_Chi_Minh",
+        "VI",
+        "Generate report",
+        "Cancel"
+      ]
+    },
+    {
+      "label": "inbox",
+      "activity": "ui.inbox.InboxActivity",
+      "pid": 3932,
+      "hierarchy": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-inbox.xml",
+      "hierarchySha256": "ff1c4128db1fbe898bd46fafdcf3ed370af2432de9f0096dbedf7f523968917e",
+      "screenshot": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-inbox.png",
+      "screenshotSha256": "1ed38715cab4c13da25269e45d66babbfdcbc98e14fc07af9236354fe8398c13",
+      "texts": [
+        "Comment inbox",
+        "Comments cached per query. Refresh from platform uses the network; replying is a separate step.",
+        "All channels",
+        "All posts",
+        "All statuses",
+        "Reload saved comments",
+        "Refresh from platform",
+        "Cancel refresh",
+        "No saved comments match these filters. This does not confirm an empty inbox on the platform."
+      ]
+    },
+    {
+      "label": "restart",
+      "activity": "MainActivity",
+      "pid": 4031,
+      "hierarchy": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-restart.xml",
+      "hierarchySha256": "7b23c87beef93414b4aa4ce415038a0cfa1e28e4fa0a41e731482aff7922804c",
+      "screenshot": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23-restart.png",
+      "screenshotSha256": "ebfbb121ef7a929b9777a264c476755ef06f9567d3322affeb3153b22476c635",
+      "texts": [
+        "SocialPilot",
+        "Settings",
+        "Comment inbox",
+        "Home",
+        "Start a new post",
+        "Save the idea on this device and choose channels after connecting.",
+        "Create a brief",
+        "Offline: you can still save and read briefs on this device; network actions are unavailable.",
+        "Recent briefs",
+        "Saved briefs will appear here.",
+        "Connected channels",
+        "Manage channels",
+        "Home",
+        "Drafts",
+        "Channels"
+      ]
+    }
+  ],
+  "restart": {
+    "beforePid": 3932,
+    "afterPid": 4031
+  },
+  "crashLog": "",
+  "uiNavigationToInternalActivities": true,
+  "liveCalls": 0,
+  "realAuthority": false,
+  "acceptance": false,
+  "rc": null,
+  "limits": [
+    "Downloaded CI binary, not rebuilt or repackaged; pristine disposable AVD.",
+    "Basic offline welcome/workspace/report/inbox/restart only; report and Inbox opened using visible buttons.",
+    "No connected account/producer/dataset; no report generation, composer real-context/send or live B0 approval.",
+    "Upgrade, physical second device, recipient install, common RC/backend and live E2E remain NOT_RUN."
+  ],
+  "log": "docs/evidence/sp-056/ci-runtime-2026-12-18/api23.txt",
+  "logSha256": "79bcb7a79611b1136347e78f97514e9e367cae6f21700dcd04972a07b83c6aaa"
+}

@@ -1,0 +1,24 @@
+{
+  "commitments": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "counts": {
+    "MỘT_PHẦN": 19,
+    "CHƯA_KẾT_LUẬN": 20,
+    "BỊ_CHẶN": 5
+  },
+  "total": 44,
+  "locked": false
+}
+{"status":"PASS","sources":6,"preservedEvidence":49,"totalEvidence":65,"storyboardSteps":44,"products":8,"rc":null,"locked":false,"video":"NOT_RECORDED","accepted":0}
+{"status":"PASS","preservedEvidence":55,"totalEvidence":60,"unchangedRows":46,"fixEvidence":5,"accepted":0,"rc":null,"locked":false,"video":"NOT_RECORDED"}
+{"status":"PASS","preservedEvidence":60,"totalEvidence":65,"unchangedRows":46,"branches":5,"deviceApis":[23,36],"acceptance":false,"rc":null,"locked":false,"video":"NOT_RECORDED"}
+{"evidence":3,"required":44,"optional":2,"accepted":0,"artifactBytesVerified":4,"rc":null,"locked":false,"videoRecorded":false}
+git diff --check PASS
+
+E094 follow-up against PR #161 head 18e8f91f
+node docs/verify-sp-056.cjs: PASS
+node docs/evidence/sp-056/owner-qa-2026-12-19/verify.cjs ..\sp056-artifacts-e094.base64.json: PASS
+{"evidence":4,"required":44,"optional":2,"accepted":0,"artifactBytesVerified":9,"rc":null,"locked":false,"videoRecorded":false}
+git diff --check PASS

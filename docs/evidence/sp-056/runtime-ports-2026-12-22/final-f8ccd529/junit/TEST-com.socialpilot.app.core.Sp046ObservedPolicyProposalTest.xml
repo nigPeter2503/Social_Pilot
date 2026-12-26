@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:15:57.589Z" hostname="BOB35306" time="0.138">
+  <properties/>
+  <testcase name="maximumSpanIsExplicitAndHistoricalFollowerCannotBeJoined" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.065"/>
+  <testcase name="netChangeUsesTwoOrderedObservationWindowsWithoutChangingInputs" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.009"/>
+  <testcase name="rateCanExceed100AndDoesNotUseDeltaFollowerOrImpressions" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.001"/>
+  <testcase name="aggregateOnlyPayloadParserRejectsMissingNullStringsErrorsWrongIdAndRows" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.02"/>
+  <testcase name="newNamesBoundedWindowAndNoClaimOfProviderAtomicity" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.02"/>
+  <testcase name="explicitZeroIsValidForEngagementButZeroFollowerIsNullRate" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.0"/>
+  <testcase name="followerParserRequiresExactPageAndExplicitNonNegativeInteger" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.004"/>
+  <testcase name="exactLongOverflowCannotReturnWrappedCount" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.003"/>
+  <testcase name="missingOmittedOrUnobservedFollowerNeverBecomesZeroPercent" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.001"/>
+  <testcase name="scopeRevisionGrantSourceDefinitionAndDuplicateCannotBeMixed" classname="com.socialpilot.app.core.Sp046ObservedPolicyProposalTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

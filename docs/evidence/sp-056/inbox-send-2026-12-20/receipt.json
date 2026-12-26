@@ -1,0 +1,33 @@
+{
+  "id": "E101",
+  "sourceHead": "e15b4258470cbb6e6bb621ca737eff091ccc0b2f",
+  "unit": {
+    "skipped": 0,
+    "tests": 956,
+    "failures": 0,
+    "errors": 0
+  },
+  "instrumentation": {
+    "api": 37,
+    "tests": 7,
+    "fixture": true,
+    "avd": "Pixel_9"
+  },
+  "lint": {
+    "warnings": 114,
+    "errors": 0
+  },
+  "liveReplies": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "artifacts": [
+    {
+      "path": "build.txt",
+      "sha256": "1ab8b777fb16c6fdf342095434a1dba8ecb2eacac665cb5b0d6fc5cd3159f1f7"
+    },
+    {
+      "path": "instrumentation.txt",
+      "sha256": "b466627b477f3066df485b30df6edf0c7d1741b07afbfe51955cc8e4ea6e7eb8"
+    }
+  ]
+}

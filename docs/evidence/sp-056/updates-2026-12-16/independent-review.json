@@ -1,0 +1,268 @@
+{
+  "schema": "sp056-independent-review/1",
+  "executor": "Nghị / bob35306",
+  "date": "2026-12-16",
+  "kind": "INDEPENDENT_BRANCH_REVIEW_NOT_RC",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "provider": "MO_PHONG",
+  "metaCalls": 0,
+  "realAiCalls": 0,
+  "runs": [
+    {
+      "pr": 146,
+      "source": "ee807456c9c5331533e331956b21a113b41d8d95",
+      "fullJvm": {
+        "suites": 59,
+        "tests": 810,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checks": "assembleDebug/testDebugUnitTest/lintDebug/assembleDebugAndroidTest PASS",
+      "devices": [
+        {
+          "api": 23,
+          "reported": 24,
+          "passed": 24,
+          "failed": 0
+        },
+        {
+          "api": 36,
+          "reported": 24,
+          "passed": 23,
+          "failed": 1,
+          "profileTestsPassed": 7
+        }
+      ],
+      "limitation": "Existing staleDraftNeedsExplicitChoiceBeforeReplacingApprovedVersion cannot click saveVersion outside viewport on API36. Reproduces on control editor without PR146 delta. Separate scroll-only probe passes original assertions; full24 is NOT reported as passing.",
+      "liveAcceptance": false
+    },
+    {
+      "pr": 157,
+      "source": "4cb73ca40d3f05a183f5d37d5c98bf5304752f1b",
+      "containsMain155": false,
+      "fullJvm": {
+        "suites": 61,
+        "tests": 838,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "checks": "Full checks PASS after resolving missing local okhttp-tls cache",
+      "devices": [
+        {
+          "api": 23,
+          "ordinaryPassed": 11,
+          "seedPassed": 1,
+          "recoverPassed": 1,
+          "pids": [
+            2850,
+            2900
+          ]
+        },
+        {
+          "api": 36,
+          "ordinaryPassed": 11,
+          "seedPassed": 1,
+          "recoverPassed": 1,
+          "pids": [
+            2642,
+            2687
+          ]
+        }
+      ],
+      "extraJvmProbes": {
+        "tests": 2,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sumWithFull": false,
+        "oracles": [
+          "Backup first/batched partial retains backup requestId and attempt2",
+          "Restoring interrupted backup preserves partial/requestId/attempt and creates zero new reservations/dispatch"
+        ]
+      },
+      "persistenceBoundary": "MemoryCheckpointStore in extra JVM probes; separate Room fixture and real Room ledger tests. No production checkpoint Schema binding or paid provider evidence."
+    }
+  ],
+  "artifacts": [
+    {
+      "pr": 146,
+      "file": "pr146/checks.log",
+      "bytes": 5433,
+      "sha256": "82c1238699d29e239c3a8969159bc8c6d4fd4b306b04c1f76b8514cdf000d556",
+      "terminal": [
+        "BUILD SUCCESSFUL in 3m 21s"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 146,
+      "file": "pr146/device-emulator-5584.log",
+      "bytes": 1506,
+      "sha256": "c58a59da5e8daaf9b35cd60d4167e7e100c8971b40117e08991488931572013d",
+      "terminal": [
+        "OK (24 tests)"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 146,
+      "file": "pr146/device-emulator-5588.log",
+      "bytes": 7591,
+      "sha256": "b71bfdfde27ba6079a1bf2e359214344387d0fad5741604d0d1d580691cbc71b",
+      "terminal": [
+        "Tests run: 24,  Failures: 1"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 146,
+      "file": "pr146/device-retry-emulator-5588.log",
+      "bytes": 7174,
+      "sha256": "8839477fe2a7a2f195cfbd83ac4f5fce401c6f27ceb5d26928128a8e93313d54",
+      "terminal": [
+        "Tests run: 8,  Failures: 1"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 146,
+      "file": "pr146/scroll-probe-device.log",
+      "bytes": 90,
+      "sha256": "c68270df998d5799259f83c76e7bead543d046697219be3de4a11d5fc0cd449b",
+      "terminal": [
+        "OK (1 test)"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/baseline-editor-control.log",
+      "bytes": 5902,
+      "sha256": "e9575553620b99ef6f7bdf88ddc72c164decfad970bc1b0357f6773bfd72bc47",
+      "terminal": [
+        "Tests run: 1,  Failures: 1"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/checks-retry.log",
+      "bytes": 5792,
+      "sha256": "cdc1bc9fb31bba912f32bd895269a168380774004a6dad6ef0d33208a7967e89",
+      "terminal": [
+        "BUILD SUCCESSFUL in 51s"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/checks.log",
+      "bytes": 3976,
+      "sha256": "05e9e38611a2c2c919d0d1fd9f30cbafe3c4955a29bb564826f78434a6cb0b01",
+      "terminal": [
+        "BUILD FAILED in 1m 46s"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/device-emulator-5584.log",
+      "bytes": 251,
+      "sha256": "9cc215e74b124afb07c9bc5ca29109d2b9fcd2b20130b7a9ad70d8f294c3c488",
+      "terminal": [
+        "OK (11 tests)"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/device-emulator-5588.log",
+      "bytes": 231,
+      "sha256": "1c85fedd52d51e8affd584ebab2fcc45299545ca433ec2ae2c31d82c8be992fc",
+      "terminal": [
+        "OK (11 tests)"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/probe-tests.log",
+      "bytes": 2266,
+      "sha256": "e222571a63cc68655a949228980a2f544580d1fc7c53074ccb7188c98bf241f8",
+      "terminal": [
+        "BUILD SUCCESSFUL in 17s"
+      ],
+      "pid": []
+    },
+    {
+      "pr": 157,
+      "file": "pr157/recover-emulator-5584.log",
+      "bytes": 191,
+      "sha256": "4b5d5a017ceabbc038dd6ad6081518310ebc6baadc4094234caeeb5f0bb37e83",
+      "terminal": [
+        "OK (1 test)"
+      ],
+      "pid": [
+        "sp033Pid=2900"
+      ]
+    },
+    {
+      "pr": 157,
+      "file": "pr157/recover-emulator-5588.log",
+      "bytes": 172,
+      "sha256": "b5786e0cfa785a7a94a7261da9e7d7be9958cd9439d9f2084da7b640229a4321",
+      "terminal": [
+        "OK (1 test)"
+      ],
+      "pid": [
+        "sp033Pid=2687"
+      ]
+    },
+    {
+      "pr": 157,
+      "file": "pr157/seed-emulator-5584.log",
+      "bytes": 194,
+      "sha256": "02e8298860c86091ccb1a75a8fc01a762ca24eabfc9611697d16509aa31ef1b0",
+      "terminal": [
+        "OK (1 test)"
+      ],
+      "pid": [
+        "sp033Pid=2850"
+      ]
+    },
+    {
+      "pr": 157,
+      "file": "pr157/seed-emulator-5588.log",
+      "bytes": 174,
+      "sha256": "c563b7356bfc153fe38aa3c4ddfa8a410fa7cd186a3972d3d14b88596bd005e1",
+      "terminal": [
+        "OK (1 test)"
+      ],
+      "pid": [
+        "sp033Pid=2642"
+      ]
+    }
+  ],
+  "reviewApprovals": [
+    {
+      "pr": 146,
+      "head": "ee807456c9c5331533e331956b21a113b41d8d95",
+      "state": "APPROVED",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/146#pullrequestreview-6371194371",
+      "at": "2026-12-16T12:33:03Z"
+    },
+    {
+      "pr": 157,
+      "head": "4cb73ca40d3f05a183f5d37d5c98bf5304752f1b",
+      "state": "APPROVED",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/157#pullrequestreview-6371195018",
+      "at": "2026-12-16T12:33:06Z"
+    }
+  ],
+  "artifactsLocalArchiveOnly": true
+}

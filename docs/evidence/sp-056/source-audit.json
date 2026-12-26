@@ -1,0 +1,200 @@
+{
+  "observedAt": "2026-12-12T17:23:52.167Z",
+  "zone": "Asia/Ho_Chi_Minh",
+  "main": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+  "PRs": [
+    {
+      "number": 127,
+      "head": "1bf441e9f86ea993cb1ec18eba6a3989d4563596",
+      "merged": false,
+      "draft": true,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127"
+    },
+    {
+      "number": 135,
+      "head": "a743ae749ca6cb1c6ffad557365e2296d9d83540",
+      "merged": true,
+      "draft": false,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/135"
+    },
+    {
+      "number": 139,
+      "head": "2d1649f7cc008e075f0e09d13098717167ad8f54",
+      "merged": false,
+      "draft": true,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/139"
+    },
+    {
+      "number": 148,
+      "head": "6dd2987ab01faba168753ee55ecdf50989caab69",
+      "merged": false,
+      "draft": false,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/148"
+    }
+  ],
+  "comments": [
+    {
+      "issue": 54,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7490650743",
+      "by": "dat532006",
+      "body": "## Bàn giao phụ thuộc W4 · SP-052 nghiệm thu liên thông\n\n@nigPeter2503 nhờ điều phối SP-052 theo brief W4–W5, chốt SHA Android/backend và thiết bị của bản ứng viên. Nhờ chạy các ca đủ đầu vào, ưu tiên brief → AI → editor → duyệt → đăng trên từng kênh. Ca còn chờ đường đăng Instagram từ editor hoặc khôi phục production thì ghi BLOCKED kèm PR, owner và điều kiện chạy lại. Gửi kết quả từng ca, SHA và link log đã che dữ liệu nhạy cảm tại đây để Nghị đưa vào #58 và Đạt chốt #59. [Phân công SP-052 theo brief W4–W5](https://github.com/nigPeter2503/Social_Pilot/blob/b5dc95fee71c52e07222c64a8a8c05cc401e19b1/docs/TaskBrief/W4-W5/tv1-minh-taskbrief.md#sp-052)\n\n@PhuocThien06 nhờ cung cấp APK/SHA cùng bộ test editor, đối chiếu gói chữ/ảnh vào đúng kênh và trở thành bản chưa duyệt. Đạt cung cấp đầu vào AI và ledger theo [hồ sơ 20 brief offline và ca bàn giao gói tới DAO](https://github.com/nigPeter2503/Social_Pilot/pull/135). Ca dùng dịch vụ thật thực hiện theo quyền và giới hạn thử đã xác nhận.\r\n"
+    },
+    {
+      "issue": 54,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7579476444",
+      "by": "nigPeter2503",
+      "body": "Minh nhận điều phối theo taskbrief W4–W5. QA fixture ngày 10/12 dùng main b5dc95f, emulator API 36 và package com.socialpilot.app.sp053qa. 26/26 ca JPEG HTTPS, checkpoint, ledger, migration, handoff đạt. 9/9 ca CommentRoom đạt với CommentDeviceRunner. Lần đầu chọn sai runner cho CommentRoom gây một ClassCastException trong fixture. JPEG 512 × 512, 5.050 byte, SHA-256 af29d1b6271ce443646b47ca9bb00894c3c19dc992def9d8fe65d325d2e2aa6a khớp sau khi tải và giải mã trên Android. Hồ sơ tám lớp kiểm thử riêng trên nhánh #130 nằm ở https://github.com/nigPeter2503/Social_Pilot/pull/130#issuecomment-7579463013.\n\nCòn chờ #119 rồi #127 trước lượt Room 8→9 của TV1 cho queue. Hai bài thật, recovery liên thông và nghiệm thu trên bản giao chung vẫn mở. Lượt này chỉ dùng fixture và thiết bị.\r\n"
+    },
+    {
+      "issue": 58,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/58#issuecomment-7490651958",
+      "by": "dat532006",
+      "body": "## Bàn giao phụ thuộc W4 · SP-056 ma trận nghiệm thu\n\n@bob35306 nhờ tổng hợp và chốt ma trận 44 yêu cầu và video SP-056 trên SHA bàn giao. Mỗi dòng cần trạng thái, người xác nhận, SHA và link bằng chứng hoặc điều kiện chạy lại. Nhờ đưa [hồ sơ SP-031 của 20 brief offline](https://github.com/nigPeter2503/Social_Pilot/pull/135) vào phần chứng cứ tương ứng và dùng kết quả [SP-052 #54](https://github.com/nigPeter2503/Social_Pilot/issues/54) để chốt các ca liên thông. Ca BLOCKED/PARTIAL giữ nguyên trạng thái và hai Optional theo dõi riêng.\n\nKhi khóa xong, nhờ gửi link bản ma trận, video và SHA vào #59 để Đạt chốt báo cáo. Thiện dùng cùng bộ hiện vật khi đóng gói SP-058.\r\n"
+    }
+  ],
+  "summary": {
+    "MỘT_PHẦN": 19,
+    "CHƯA_KẾT_LUẬN": 20,
+    "BỊ_CHẶN": 5
+  },
+  "rc": null,
+  "networkBudget": {
+    "MetaGET": 0,
+    "MetaWrite": 0,
+    "realAI": 0
+  },
+  "nextContentExecution": {
+    "at": "2026-12-15T09:04:28.176Z",
+    "main": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+    "prs": [
+      {
+        "number": 127,
+        "head": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127"
+      },
+      {
+        "number": 149,
+        "head": "f054f34e3c900512cc2253fb2c944bbec1d8fa4a",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149"
+      },
+      {
+        "number": 150,
+        "head": "e96ae29ed4eda7e12511a2acb048f0f08cfd99dc",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150"
+      },
+      {
+        "number": 151,
+        "head": "3fb9111917c9dc0209b4783c1cb5e91df28ed100",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/151"
+      },
+      {
+        "number": 152,
+        "head": "87d4bf182ca1243bec5e66ae000eb2482028c222",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152"
+      },
+      {
+        "number": 153,
+        "head": "1affb512cb68ed397339b34a363864ea9a268170",
+        "draft": false,
+        "merged": false,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/153"
+      }
+    ],
+    "checks": [
+      {
+        "sp": "sp048",
+        "counts": {
+          "failures": 0,
+          "skipped": 0,
+          "errors": 0,
+          "tests": 836
+        },
+        "lintErrors": 0,
+        "lintWarnings": 73,
+        "fullCommand": "--offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+        "suites": [
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.goal.GoalCalculatorTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 13
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.goal.GoalReadEnvelopeTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 3
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.goal.GoalRevisionEditorTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 13
+          }
+        ],
+        "apkSha256": "ABE258DA1953F260F356CFDC24F92C2D21BCF9DD4F8EC3F92323FF7DBF43F1EC",
+        "deviceRun": false,
+        "metaCalls": 0,
+        "realAi": 0,
+        "log": "sp048-final-checks.log"
+      },
+      {
+        "sp": "sp050",
+        "counts": {
+          "failures": 0,
+          "skipped": 0,
+          "errors": 0,
+          "tests": 833
+        },
+        "lintErrors": 0,
+        "lintWarnings": 73,
+        "fullCommand": "--offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+        "suites": [
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.data.report.WeeklyReportServiceTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 12
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.report.WeeklyLeafIdentityTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 3
+          },
+          {
+            "failures": 0,
+            "name": "com.socialpilot.app.domain.report.WeeklyReportTest",
+            "skipped": 0,
+            "errors": 0,
+            "tests": 11
+          }
+        ],
+        "apkSha256": "EFB56BA037B2C2058C33ABCF815D4998096E9CF92A713F7EDCE4547FF0083050",
+        "deviceRun": false,
+        "metaCalls": 0,
+        "realAi": 0,
+        "log": "sp050-final-checks.log"
+      }
+    ],
+    "accepted": 0,
+    "rc": null,
+    "locked": false,
+    "historyPreserved": true
+  }
+}

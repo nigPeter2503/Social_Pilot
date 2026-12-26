@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.commentai.DatasetEvaluatorTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:37.953Z" hostname="BOB35306" time="0.025">
+  <properties/>
+  <testcase name="sixtyRowsKnownMistakesAndErrorsRemainAccountedFor" classname="com.socialpilot.app.domain.commentai.DatasetEvaluatorTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

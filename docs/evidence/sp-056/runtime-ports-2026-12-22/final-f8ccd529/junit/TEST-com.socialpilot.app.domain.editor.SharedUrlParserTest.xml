@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.editor.SharedUrlParserTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:38.220Z" hostname="BOB35306" time="0.004">
+  <properties/>
+  <testcase name="rejectsUnsupportedOrOversizedShareText" classname="com.socialpilot.app.domain.editor.SharedUrlParserTest" time="0.0"/>
+  <testcase name="extractsLinkFromShareTextWithoutTrailingPunctuation" classname="com.socialpilot.app.domain.editor.SharedUrlParserTest" time="0.003"/>
+  <testcase name="rejectsLocalOrCredentialUrlsAndFindsNextPublicLink" classname="com.socialpilot.app.domain.editor.SharedUrlParserTest" time="0.001"/>
+  <testcase name="keepsBalancedParenthesesAndBareUrlPunctuation" classname="com.socialpilot.app.domain.editor.SharedUrlParserTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

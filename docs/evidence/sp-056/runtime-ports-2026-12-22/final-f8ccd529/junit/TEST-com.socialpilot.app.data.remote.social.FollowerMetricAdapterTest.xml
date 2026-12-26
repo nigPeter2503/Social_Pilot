@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" tests="42" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:28.592Z" hostname="BOB35306" time="2.267">
+  <properties/>
+  <testcase name="definitionsSeparateAccountsAndVersions" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.018"/>
+  <testcase name="http503BodyReadTimeoutPreservesHeaderDeadlineAndDeliversOnce" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="1.037"/>
+  <testcase name="disconnectedAndReauthNeverSend" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.009"/>
+  <testcase name="invalidCountsAreNotOmittedOrZero" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.044"/>
+  <testcase name="nullFieldAndEmptyMemberElementsAreMissing" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.017"/>
+  <testcase name="wrongPageIdIsDiscarded" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.015"/>
+  <testcase name="http503RevisionChangeWhileReadingBodyRejects" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.026"/>
+  <testcase name="facebook100NeedsEvidenceForExactScopeAndVersion" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.024"/>
+  <testcase name="revisionChangeWhileReceivingDiscardsResult" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.026"/>
+  <testcase name="transportFailureIsNullWithNetworkReason" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.017"/>
+  <testcase name="credentialExceptionIsLocalWithoutProviderInference" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.009"/>
+  <testcase name="retryAfterSecondsDateAndInvalidHeader" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.024"/>
+  <testcase name="facebookFixtureZeroAndProvenance" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.025"/>
+  <testcase name="http503WithRetryAfterReturnsNetworkErrorAndWait" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.015"/>
+  <testcase name="memberRejectsPeriodAndAmbiguousTotals" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.029"/>
+  <testcase name="http503CancelWhileReadingBodySuppressesCallback" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.19"/>
+  <testcase name="capabilityForOldRevisionOrOtherAccountNeverSends" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.005"/>
+  <testcase name="missingFieldNeverFallsBackToOtherCounts" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.023"/>
+  <testcase name="http503SlowBodyUsesHeaderReceiptTimeAndDeliversOnce" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.074"/>
+  <testcase name="publishCapabilityDoesNotAdmitFollowerRead" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.009"/>
+  <testcase name="capabilityRevocationWhileReceivingBlocksValue" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.027"/>
+  <testcase name="redirectsAreNotFollowed" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.028"/>
+  <testcase name="wireBudgetCapsActualRequestsAcrossRepeatedOperations" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.031"/>
+  <testcase name="wireBudgetRejectsMissingZeroNegativeBeforeAdmission" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.003"/>
+  <testcase name="linkedinErrorFixturesDoNotInventForbiddenCause" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.035"/>
+  <testcase name="facebookErrorFixturesAreConservative" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.027"/>
+  <testcase name="http503WithoutRetryAfter" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.006"/>
+  <testcase name="sp066FollowerBelongsToInstagramAccountNotLinkedPage" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.01"/>
+  <testcase name="zeroIsValidForAllAccounts" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.028"/>
+  <testcase name="wrongAccountChannelPlatformOrRevisionNeverSends" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.003"/>
+  <testcase name="capabilityBlocksWithoutNetwork" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.004"/>
+  <testcase name="malformedSuccessfulBodyAndErrorEnvelopeDoNotBecomeZero" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.013"/>
+  <testcase name="wireBudgetRejectsWriteHostPathAndQueryWithoutNetwork" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.013"/>
+  <testcase name="invalidTypedRequestsAreRejected" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.009"/>
+  <testcase name="cancelSuppressesLateCallback" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.283"/>
+  <testcase name="organizationFixtureUsesFollowerEdge" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.018"/>
+  <testcase name="missingCredentialRequiresReauthentication" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.007"/>
+  <testcase name="memberFixtureZeroUsesMeAndVersionHeaders" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.014"/>
+  <testcase name="http503TruncatedBodyIoErrorPreservesHeaderDeadlineAndDeliversOnce" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.022"/>
+  <testcase name="http503WithRetryAfterZeroSendsSingleRequestWithoutConsumingQueued200" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.02"/>
+  <testcase name="credentialLookupRevisionChangePreventsSend" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.01"/>
+  <testcase name="wireBudgetRedirectAnd503DoNotMultiplyRequests" classname="com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

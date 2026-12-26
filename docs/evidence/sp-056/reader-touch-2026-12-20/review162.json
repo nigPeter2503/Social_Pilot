@@ -1,0 +1,19 @@
+{
+  "head": "75dd4833d2d3dc6e5892f7aebbaa32fc0610fe9f",
+  "review": "https://github.com/nigPeter2503/Social_Pilot/pull/162#pullrequestreview-6431218332",
+  "state": "APPROVED",
+  "ci": [
+    {
+      "id": 50643532038,
+      "event": "pull_request",
+      "conclusion": "success",
+      "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50643532038"
+    },
+    {
+      "id": 50643175695,
+      "event": "push",
+      "conclusion": "success",
+      "html_url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/50643175695"
+    }
+  ]
+}

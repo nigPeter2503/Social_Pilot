@@ -1,0 +1,277 @@
+{
+  "schema": "sp056-lifecycle-delta/1",
+  "id": "E087",
+  "actual": "PASS",
+  "at": "2026-12-18T11:13:29.187Z",
+  "sp": "sp056",
+  "pr": 153,
+  "sourceBaseSha": "808dab6c05c1cd24f96f1c021983bac1b79c9669",
+  "workingTreeManifest": [],
+  "workingTreeManifestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "index": [
+    {
+      "id": "E082",
+      "pr": 152,
+      "head": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5/docs/evidence/sp-050/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp050-execution.json",
+      "sha256": "b2aded21d81ce577bf2a417443df6fb2983161d87a85581bd7e60fc7689424ce",
+      "scope": "Sửa mất channel/form và báo cáo lịch sử sau ordinary-app SIGKILL. Bundle chỉ chứa định danh; nạp lại lịch sử từ SQLite qua current authority. Lịch sử khác kỳ/zone/ngôn ngữ với form vẫn khôi phục đúng; không generate/AI lại.",
+      "acceptance": false
+    },
+    {
+      "id": "E083",
+      "pr": 149,
+      "head": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/docs/evidence/sp-043/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp043-execution.json",
+      "sha256": "6dd7f5e31134c8a9469e60745d254470aeb253d1a6400397411c23bf788313b0",
+      "scope": "Chứng minh dialog composer thực sau ordinary-app SIGKILL: chọn lại comment synthetic, exact draft/approval, đổi B không lộ draft A; authority bị từ chối thì rỗng và không cho suggest/approve. Inbox filter/cache và offline cache qua PID mới đã chạy riêng.",
+      "acceptance": false
+    },
+    {
+      "id": "E084",
+      "pr": 150,
+      "head": "29735d7961d08185a495308933fc8158a08e76f6",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/29735d7961d08185a495308933fc8158a08e76f6/docs/evidence/sp-048/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp048-execution.json",
+      "sha256": "715c7f115301d18110c43a39861292265f4446ff15c2f9f56f733362e8f42b05",
+      "scope": "SIGKILL khi outer SQLite transaction đang mở: rollback goal revision và delete B chưa commit; baseline A/r1, A/r2 và B còn nguyên, cleanup có scope.",
+      "acceptance": false
+    },
+    {
+      "id": "E085",
+      "pr": 127,
+      "head": "1865e71913220e36aa01d2e35b732a37a2f09404",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1865e71913220e36aa01d2e35b732a37a2f09404/docs/evidence/sp-046/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp046-execution.json",
+      "sha256": "2909ae91097e599eb2b931b2925f8d75bc05d5f011355cf53ea16438433a93d4",
+      "scope": "SIGKILL khi outer SQLite transaction đang mở: rollback completion và delete B chưa commit; pending được INTERRUPTED đúng một lần, last-good/raw/as-of giữ nguyên, B/r+1 còn nguyên.",
+      "acceptance": false
+    },
+    {
+      "id": "E086",
+      "pr": 151,
+      "head": "3310439c0da304d515bbb28a33a22420060cca92",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3310439c0da304d515bbb28a33a22420060cca92/docs/evidence/sp-044/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp044-execution.json",
+      "sha256": "379c0591a5e4ac25cb5c9616f229378ed0cf40786fc11382dce131286375704c",
+      "scope": "Manual/auto cùng comment tranh shared SQLite claim trên hai connection: đúng một reservation/attempt/dispatch, exact payload, lost result giữ UNKNOWN/quota và chặn retry. SIGKILL transaction settlement chưa commit rollback về DISPATCHING/RESERVED rồi recover UNKNOWN, config OFF.",
+      "acceptance": false
+    }
+  ],
+  "jvm": {
+    "tests": 1048,
+    "suites": 101,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 117
+  },
+  "build": {
+    "file": "docs/evidence/sp-056/lifecycle-2026-12-18/composition-build.txt",
+    "sha256": "5ad71a07b9296ebfa86ce2668c80a6068ce5522e9c9f4195c3ba106b9549f81d"
+  },
+  "devices": [
+    {
+      "actual": "PASS",
+      "serial": "emulator-5580",
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.composition",
+          "apkPath": "/data/app/~~LufRmxruVCQ74wIn_QuP2g==/com.socialpilot.app.qa.composition-Sor_7H6jHjlsAXIcPUdR3w==/base.apk",
+          "sha256": "9ae867270631a0b7c868a91d0466b519d3a6b500e22abfa02a7c0e2d47bbca7f",
+          "bytes": 12242561,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.composition.test",
+          "apkPath": "/data/app/~~Fd61VoPlDURqMGjse3Qhvw==/com.socialpilot.app.qa.composition.test-KvVxDf0UjhVgkU7WDxO4HQ==/base.apk",
+          "sha256": "4804ff58453b581a8616d0ce30686a5a88944a72626b3c3e8d0326709463b91c",
+          "bytes": 1989060,
+          "verified": true
+        }
+      ],
+      "passes": [
+        {
+          "target": "com.socialpilot.app.feature",
+          "extra": [],
+          "passed": 32,
+          "skipped": 12
+        },
+        {
+          "target": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest,com.socialpilot.app.feature.ComposerOrdinaryBuildGateDeviceTest",
+          "extra": [
+            "-e",
+            "ordinary",
+            "true"
+          ],
+          "passed": 2,
+          "skipped": 0
+        },
+        {
+          "target": "com.socialpilot.app.core.InboxCacheDeviceTest#threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel,com.socialpilot.app.core.InboxDiscoveryDeviceTest,com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "extra": [],
+          "passed": 9,
+          "skipped": 0
+        },
+        {
+          "target": "com.socialpilot.app.core.InboxCacheDeviceTest#cacheAndTimestampsSurviveNewProcessOffline",
+          "extra": [
+            "-e",
+            "inboxPhase",
+            "seed"
+          ],
+          "passed": 1,
+          "skipped": 0
+        },
+        {
+          "target": "com.socialpilot.app.core.InboxCacheDeviceTest#cacheAndTimestampsSurviveNewProcessOffline",
+          "extra": [
+            "-e",
+            "inboxPhase",
+            "resume"
+          ],
+          "passed": 1,
+          "skipped": 0
+        }
+      ],
+      "apkSha256": "9ae867270631a0b7c868a91d0466b519d3a6b500e22abfa02a7c0e2d47bbca7f",
+      "testApkSha256": "4804ff58453b581a8616d0ce30686a5a88944a72626b3c3e8d0326709463b91c",
+      "log": "docs/evidence/sp-056/lifecycle-2026-12-18/composition-api36.txt",
+      "logSha256": "ff15abb8044f63b886e6d83332b5ed8da2978d65b0fca7be036b1f6e52548374",
+      "at": "2026-12-18T11:09:01.890Z",
+      "api": 36
+    },
+    {
+      "actual": "PASS",
+      "serial": "emulator-5582",
+      "installed": [
+        {
+          "package": "com.socialpilot.app.qa.composition",
+          "apkPath": "/data/app/com.socialpilot.app.qa.composition-1/base.apk",
+          "sha256": "9ae867270631a0b7c868a91d0466b519d3a6b500e22abfa02a7c0e2d47bbca7f",
+          "bytes": 12242561,
+          "verified": true
+        },
+        {
+          "package": "com.socialpilot.app.qa.composition.test",
+          "apkPath": "/data/app/com.socialpilot.app.qa.composition.test-1/base.apk",
+          "sha256": "4804ff58453b581a8616d0ce30686a5a88944a72626b3c3e8d0326709463b91c",
+          "bytes": 1989060,
+          "verified": true
+        }
+      ],
+      "passes": [
+        {
+          "target": "com.socialpilot.app.feature",
+          "extra": [],
+          "passed": 32,
+          "skipped": 12
+        },
+        {
+          "target": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest,com.socialpilot.app.feature.ComposerOrdinaryBuildGateDeviceTest",
+          "extra": [
+            "-e",
+            "ordinary",
+            "true"
+          ],
+          "passed": 2,
+          "skipped": 0
+        },
+        {
+          "target": "com.socialpilot.app.core.InboxCacheDeviceTest#threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel,com.socialpilot.app.core.InboxDiscoveryDeviceTest,com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "extra": [],
+          "passed": 9,
+          "skipped": 0
+        },
+        {
+          "target": "com.socialpilot.app.core.InboxCacheDeviceTest#cacheAndTimestampsSurviveNewProcessOffline",
+          "extra": [
+            "-e",
+            "inboxPhase",
+            "seed"
+          ],
+          "passed": 1,
+          "skipped": 0
+        },
+        {
+          "target": "com.socialpilot.app.core.InboxCacheDeviceTest#cacheAndTimestampsSurviveNewProcessOffline",
+          "extra": [
+            "-e",
+            "inboxPhase",
+            "resume"
+          ],
+          "passed": 1,
+          "skipped": 0
+        }
+      ],
+      "apkSha256": "9ae867270631a0b7c868a91d0466b519d3a6b500e22abfa02a7c0e2d47bbca7f",
+      "testApkSha256": "4804ff58453b581a8616d0ce30686a5a88944a72626b3c3e8d0326709463b91c",
+      "log": "docs/evidence/sp-056/lifecycle-2026-12-18/composition-api23.txt",
+      "logSha256": "207b3eb588f1d26b5a921c02dc0dc95df8f7a25ce4c16eaa082b11a847d1ac9d",
+      "at": "2026-12-18T11:10:08.282Z",
+      "api": 23
+    }
+  ],
+  "artifacts": [
+    {
+      "fileName": "app-debug.apk",
+      "localPath": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/composition/app-debug.apk",
+      "sha256": "9ae867270631a0b7c868a91d0466b519d3a6b500e22abfa02a7c0e2d47bbca7f",
+      "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+      "bytes": 12242561
+    },
+    {
+      "fileName": "app-debug-androidTest.apk",
+      "localPath": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/composition/app-debug-androidTest.apk",
+      "sha256": "4804ff58453b581a8616d0ce30686a5a88944a72626b3c3e8d0326709463b91c",
+      "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+      "bytes": 1989060
+    }
+  ],
+  "sourceManifestFile": "docs/evidence/sp-056/lifecycle-2026-12-18/source-manifest.json",
+  "sourceManifestSha256": "51c4a90169245a7cc07e642bbede341e076024bfd5d1075f2c2d1b840199344d",
+  "historical": [
+    {
+      "file": "docs/evidence/sp-056/evidence-index.json",
+      "sha256": "ce9fdf4d4eccdd98a1a90ad2380150f1a31bbc028f65c23261c380863d519d4c"
+    },
+    {
+      "file": "docs/evidence/sp-056/matrix.json",
+      "sha256": "1dfdb6eb5275047b3f98d607d341866409c361b6167ef90797e46f53432db51f"
+    },
+    {
+      "file": "docs/evidence/sp-056/process-death-2026-12-18/index-delta.json",
+      "sha256": "323e2026c7719647a4062b1f1d1c71c99b85496c59542b42300403858db6436a"
+    },
+    {
+      "file": "docs/evidence/sp-056/main-sync-2026-12-18/index-delta.json",
+      "sha256": "f97632a7fc6523f9114445113ba6bcb7ce31171b5879f4566b6791d8e2fa25ac"
+    },
+    {
+      "file": "docs/evidence/sp-056/current-composition-2026-12-18/execution.json",
+      "sha256": "b4ac7f9493b17210acae6049d72b9a432bab911b205c3b0d3800fdeb1a58366d"
+    }
+  ],
+  "canonical": 65,
+  "rows": 46,
+  "accepted": 0,
+  "productionVersion": 8,
+  "newMigration": false,
+  "defaultPortsUnavailable": true,
+  "realAiCalls": 0,
+  "liveMetaCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "limits": [
+    "32 executed feature passes +12 explicit phase/gate skips in package suite per API; two ordinary gates run separately; Inbox/discovery/UI9 plus offline seed/recover2.",
+    "UI SIGKILL proofs are separate explicit lifecycle QA variants in E082/E083; not the ordinary composition APK.",
+    "Composite source parents+manifest, no released single SHA, no live B0 approval or full RC."
+  ]
+}

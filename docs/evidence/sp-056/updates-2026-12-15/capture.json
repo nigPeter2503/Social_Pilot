@@ -1,0 +1,588 @@
+{
+  "version": "sp056-owner-input-capture/2026-12-15",
+  "observedAt": "2026-12-15T06:38:16.776Z",
+  "zone": "Asia/Saigon",
+  "main": "1580f453a9325badc02ae75aa078822ec8e38eba",
+  "capturedBy": "Tô Lãng Nghị (bob35306)",
+  "rc": null,
+  "locked": false,
+  "sourceVerification": "Eight text artifacts downloaded from GitHub contents at immutable commit refs; SHA256 and Git blob SHA1 verified from exact bytes during capture. Media was not downloaded.",
+  "artifacts": [
+    {
+      "pr": 156,
+      "path": "docs/evidence/sp-057-working-update-2026-12-15.md",
+      "sourceSha": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "gitBlob": "8d071982a287222d33e6540bffe6f571a02d7252",
+      "sha256": "c92c75aa31399c339693989265943a6aec59e781faf87e066db3148776aa7d6f",
+      "bytes": 5300,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-057-working-update-2026-12-15.md",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 156,
+      "path": "docs/evidence/sp-030-034-offline-2026-12-15.md",
+      "sourceSha": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "gitBlob": "13c6123f0a5acf838f600c628426bc1699870f07",
+      "sha256": "e5af07e07d213716cffec462d8432b9829c58ec502d79806d9ec5d437ae90a11",
+      "bytes": 13103,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-030-034-offline-2026-12-15.md",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 156,
+      "path": "docs/evidence/sp-031-2026-12-15.txt",
+      "sourceSha": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "gitBlob": "1da98deb6a4bfba36fa47819cb58bba113cd1da3",
+      "sha256": "e59e8a09a2ea2a4b2eaf8db60fe2c0b43eaba6dc0ecb5e6019a68c6c654ff721",
+      "bytes": 5024,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-031-2026-12-15.txt",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 154,
+      "path": "android/app/src/test/java/com/socialpilot/app/qa/inbox/InboxRequestGateTest.java",
+      "sourceSha": "d74a9bfddfe2958481a1126598a5f69c9663c655",
+      "gitBlob": "bc8e169c132739b5478c2c7ed952ca92510f48d0",
+      "sha256": "cd0c4d32e28ecaee9bf7e4caf9d8480ca77afdaad0b9864b796808abdafc1205",
+      "bytes": 8259,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/d74a9bfddfe2958481a1126598a5f69c9663c655/android/app/src/test/java/com/socialpilot/app/qa/inbox/InboxRequestGateTest.java",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 149,
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/commentai/CommentResponse.java",
+      "sourceSha": "bdabb0863b0b2e674f3b67a2439f07fce69cb0c9",
+      "gitBlob": "7c134c3d9b384398e29e790080160fb0e797a0a7",
+      "sha256": "0c010081233d45e67517c98fdec2ff22a4c89194b9931270adf7e6d148de1e22",
+      "bytes": 2961,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/bdabb0863b0b2e674f3b67a2439f07fce69cb0c9/android/app/src/main/java/com/socialpilot/app/domain/commentai/CommentResponse.java",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 150,
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalCalculator.java",
+      "sourceSha": "c40b22e8c6fb321bf9ae2794a7e16c6357cb3897",
+      "gitBlob": "037380b316e2bc2318b90d732e20ec4fb8190938",
+      "sha256": "4faa9e67cc3930c4470be8a6a7a6190fab91a3aaf683d3c6eec1f630a301ce4f",
+      "bytes": 6777,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c40b22e8c6fb321bf9ae2794a7e16c6357cb3897/android/app/src/main/java/com/socialpilot/app/domain/goal/GoalCalculator.java",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 152,
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "sourceSha": "1f19ee68a24f7cc144722ff9f8af3e621c8c4c49",
+      "gitBlob": "893f2358dd7d0744ecc1f9af9b9de31f44fc9d05",
+      "sha256": "bf6a9969b5f60d4c3e90dcc6a33ff9fa5654b866a06e269309d4153d8b585452",
+      "bytes": 10533,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1f19ee68a24f7cc144722ff9f8af3e621c8c4c49/android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "gitBlobVerified": true
+    },
+    {
+      "pr": 159,
+      "path": "android/app/src/androidTest/java/com/socialpilot/app/data/ai/pipeline/ChannelPackageHandoffDeviceTest.java",
+      "sourceSha": "b92c47c10c88a2a960648b48df91f593f3d2d6e1",
+      "gitBlob": "9c63be3ed3121593808eb422c232fd8b52a7356d",
+      "sha256": "a070229af949544b31e36e54ce087785acd45bdaa8a70ae1c405223125ee75c0",
+      "bytes": 20101,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/b92c47c10c88a2a960648b48df91f593f3d2d6e1/android/app/src/androidTest/java/com/socialpilot/app/data/ai/pipeline/ChannelPackageHandoffDeviceTest.java",
+      "gitBlobVerified": true
+    }
+  ],
+  "prs": [
+    {
+      "number": 156,
+      "author": "dat532006",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/156",
+      "head": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "branch": "docs/sp-057-offline-evidence",
+      "draftAtCapture": true,
+      "mergedAtCapture": false,
+      "bodySnapshot": "## SP-057 · Báo cáo dự án và bằng chứng đóng góp\n\nRefs #59 · DOCS · Liên quan #54, #58, #60 và #139.\n\nĐối chiếu [main 1580f453](https://github.com/nigPeter2503/Social_Pilot/commit/1580f453a9325badc02ae75aa078822ec8e38eba) với [head e5aec79f](https://github.com/nigPeter2503/Social_Pilot/commit/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2). Bổ sung mốc sau #85, #148 và #143 vào báo cáo. Giữ bản cập nhật ở phụ lục để có thể đối chiếu với bản trước. Mỗi thành viên trong nhóm 4 người có nguồn truy vết. Giờ thực tế chưa có nguồn được để trống trong tổng kết.\n\n## Phạm vi kiểm chứng\n\n- [Phụ lục SP-057](https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-057-working-update-2026-12-15.md) đối chiếu [ma trận SP-056 của #153](https://github.com/nigPeter2503/Social_Pilot/blob/d6273a8b0b656620b0171c63044a059cd663515c/docs/evidence/sp-056/matrix.json). Có 44 mã bắt buộc riêng biệt, 19 một phần, 5 chặn, 20 chưa kết luận và 0 được ghi đạt. Hai mã optional tách riêng. Ma trận chưa khóa và chưa có RC.\n- [Hồ sơ Android](https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-030-034-offline-2026-12-15.md) ghi đúng phạm vi của lần chạy trước khi tách nhánh trên nền #155 và bản ghép tạm #140, #141. Số liệu của từng nhánh code được kiểm riêng ở PR tương ứng. PR tài liệu này không đưa source của các PR đó vào main.\n- Đã kiểm 57 đường dẫn nội bộ trong các tài liệu thay đổi, 6 ảnh PNG và [28 dòng trace](https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-031-2026-12-15.txt) của 20 brief giả, gồm 10 VI và 10 EN. 26 nhánh hoàn tất, 2 lỗi IG có chủ đích ở VI-04 và EN-04. Hai ảnh trước và sau khi tạo lại Activity trùng nội dung từng byte. Đã xác minh 3 formal review của M2 khớp head #138, #142, #145.\n- `git diff --check` đạt. Chỉ thay đổi tài liệu và bằng chứng. Chưa có bản chốt SP-056, video và gói bàn giao đã xác nhận trên cùng SHA.\n\n## Nhờ review\n\n@nigPeter2503 đối chiếu phạm vi SP-052, OAuth và mốc build. @bob35306 kiểm số liệu, trạng thái khóa và hạn chế của SP-056. Giữ ticket mở đến khi đủ bằng chứng trên bản giao.",
+      "ciAtCapture": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49374869681/job/151963830647"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49374869681/job/151963826570"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49374899126/job/151957420446"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49374899126/job/151957419958"
+        }
+      ],
+      "resultProvenance": "M2 owner-reported combined local fixture run; e5aec79f is documentary source, not the combined tested code commit",
+      "localExecutionSummary": null
+    },
+    {
+      "number": 159,
+      "author": "dat532006",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/159",
+      "head": "b92c47c10c88a2a960648b48df91f593f3d2d6e1",
+      "branch": "test/sp-031-032-editor-handoff",
+      "draftAtCapture": true,
+      "mergedAtCapture": false,
+      "bodySnapshot": "## SP-031 và SP-032 · Kiểm tra bàn giao gói cho editor\n\nRefs #33, #34 · F2.B1, F2.B2, F2.B3 · Liên quan #38 và #141.\n\nĐối chiếu [main 1580f453](https://github.com/nigPeter2503/Social_Pilot/commit/1580f453a9325badc02ae75aa078822ec8e38eba) với [head b92c47c1](https://github.com/nigPeter2503/Social_Pilot/commit/b92c47c10c88a2a960648b48df91f593f3d2d6e1). Chỉ thay đổi ChannelPackageHandoffDeviceTest trong androidTest. Dùng provider giả, template thật, Room v7 và EditorPreviewActivity. ID phiên bản trong test dùng cùng cách tính UUID với AgentRunViewModel trên main để có thể chạy độc lập với nhánh lịch sử.\n\n- Mở lần lượt hai gói sinh cho brief Đổi sách. Kiểm ảnh theo kênh, caption, tỉ lệ và phiên bản chưa duyệt. Hai PNG template có kích thước 1080×1080 và 1080×1350.\n- Sinh lần kế cho FB giữ hình cũ đọc được và giữ IG đã duyệt. Callback muộn ở parent cũ hoặc connection revision cũ không chèn thêm version và không thay approval hiện tại.\n- Ca 4c ngắt kênh dùng chung tệp thuộc #141. PR này không chứa patch của #141. Chưa xác nhận preset provider, giá ảnh hoặc quyền thử API thật.\n\n## Kết quả trên nhánh này\n\n- Windows, JBR 21, SDK 36, Gradle offline. Build được cả APK debug và APK androidTest. Nhóm 12 suite AI đạt 170/170. AVD API 37 bật chế độ máy bay, 9/9 ca thông thường đã chạy đạt.\n- Full JVM đạt 805/807. Hai ca InboxRequestGateTest ở dòng 76 và 92 vẫn lỗi trên máy này. Lint còn 42 MissingTranslation ở inbox_strings.xml và 76 cảnh báo. [Ảnh hưởng và cách tái hiện trên main](https://github.com/nigPeter2503/Social_Pilot/pull/154#issuecomment-7709794379). Lệnh tổng hợp còn đỏ. Cần kiểm CI trên đúng head trước khi duyệt.\n- Lệnh kiểm tra trong thư mục android là `gradlew.bat --offline :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug --continue`. Dùng AndroidJUnitRunner trên AVD riêng cho các ca thiết bị. Không gọi provider thật hoặc đăng Meta.\n\nCác ca thiết bị gồm ChannelPackageHandoffDeviceTest, TemplateRendererDeviceTest và hai ca EditorPreviewInstrumentedTest về mất tệp cùng tạo lại Activity. Không cần key, token hay thay đổi DB production.\n\nẢnh [Facebook](https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-031-2026-12-15/facebook.png) và [Instagram](https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-031-2026-12-15/instagram.png) được chụp từ bản kiểm thử kết hợp trước khi tách nhánh. [Trace 20 brief](https://github.com/nigPeter2503/Social_Pilot/blob/e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2/docs/evidence/sp-031-2026-12-15.txt) là kết quả offline có mốc riêng.\n\n@PhuocThien06 nhờ đối chiếu hai preview, ràng buộc version và preset. @bob35306 nhờ kiểm tính độc lập của hai nhánh và bằng chứng cho SP-056.",
+      "ciAtCapture": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49375786637/job/151960616777"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49375786637/job/151960616036"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49375755604/job/151960507614"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49375755604/job/151960506858"
+        }
+      ],
+      "resultProvenance": "M2 owner-reported tests on b92c47c1; combined screenshots/20-brief trace have separate documentary provenance",
+      "localExecutionSummary": null
+    },
+    {
+      "number": 154,
+      "author": "bob35306",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/154",
+      "head": "d74a9bfddfe2958481a1126598a5f69c9663c655",
+      "branch": "feat/sp-042-unified-comment-inbox",
+      "draftAtCapture": false,
+      "mergedAtCapture": false,
+      "bodySnapshot": "## SP-042 · [Issue #44](https://github.com/nigPeter2503/Social_Pilot/issues/44) · Ready for review\n\n### 15/12/2026 · Asia/Saigon\n[7a6d57c6039837adc53935422bee13e9de6ee85e → d74a9bfddfe2958481a1126598a5f69c9663c655](https://github.com/nigPeter2503/Social_Pilot/compare/7a6d57c6039837adc53935422bee13e9de6ee85e...d74a9bfddfe2958481a1126598a5f69c9663c655)\n\n[Đạt báo lỗi Windows](https://github.com/nigPeter2503/Social_Pilot/pull/154#issuecomment-7709794379) và [kết quả M2](https://github.com/nigPeter2503/Social_Pilot/pull/154#issuecomment-7712004434). Hai URL /phase dùng HttpUrl.Builder.host và kiểm host 127.0.0.1. Giữ bind, proxy, guard, budget và các assertion redirect, retry, transport. Locale 42 key VI khớp default/EN và placeholder, không sửa resource hay production ở commit này.\n\n### Kiểm chứng tại d74a9bfddfe2958481a1126598a5f69c9663c655\nMột máy Windows. JVM test dùng jdk.net.hosts.file riêng với 127.0.0.1 alternate-loopback localhost. Trước sửa, actualHttpRedirect429AndSecondAttemptNeverEscapeBudget và transportFailureConsumesPermitAndCannotRetry cùng lỗi LOOPBACK_ONLY (exit 1). Sau sửa 2/2 trên alias và 2/2 mặc định, InboxRequestGateTest 10/10. Full 807 JVM/58 suites gồm 2 InboxRefreshConcurrencyTest, 0 fail/error/skip, lint 0 lỗi/74 cảnh báo. Các lượt sau sửa exit 0.\n\nWindows, JDK 21.0.13+9. Từ android/ chạy wrapper --offline, :app:testDebugUnitTest --tests theo ca và suite ở trên, sau đó :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest không filter. [CI theo commit](https://github.com/nigPeter2503/Social_Pilot/commit/d74a9bfddfe2958481a1126598a5f69c9663c655/checks) được theo dõi riêng. Device NOT_RUN vì phạm vi JVM, không đổi UI hoặc API thiết bị. Không gọi Meta hoặc AI thật.\n\nFIXED_VERIFIED · CI 4/4 thành công.\n\n### Bàn giao\nApproval Minh ở 7a6d57c6 là lịch sử. Cần review lại head mới. [Minh đã hướng dẫn D1](https://github.com/nigPeter2503/Social_Pilot/pull/154#issuecomment-7689324293). Còn thiếu bằng chứng ownership, READ_COMMENTS đúng bản cài và revision, expiry, bootstrap và quyền thử riêng. Chưa nghiệm thu live.\n\n[Packet locale và thiết bị ngày 14/12](https://github.com/nigPeter2503/Social_Pilot/blob/7a6d57c6039837adc53935422bee13e9de6ee85e/docs/sp-042-locale-integration-2026-12-14.md) · [PR148 đã merge](https://github.com/nigPeter2503/Social_Pilot/pull/148)\n\n### Ready for review — 15/12/2026\nHead `d74a9bfddfe2958481a1126598a5f69c9663c655`. Reviewers: @dat532006 và @PhuocThien06. Phạm vi: resource VI inbox và sửa test loopback Windows. CI đúng head 4/4 success. Các phần runtime/live chưa mở giữ nguyên; chưa merge hoặc đánh toàn SP Done.\n",
+      "ciAtCapture": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474165877/job/152301589445"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474165877/job/152301588978"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474158841/job/152301564499"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474158841/job/152301564181"
+        }
+      ],
+      "resultProvenance": "Nghị execution packet from four-PR session; aggregated here without rerunning Android tests",
+      "localExecutionSummary": {
+        "head": "d74a9bfddfe2958481a1126598a5f69c9663c655",
+        "status": "FIXED_VERIFIED",
+        "checks": "Hai cấu hình 2/2, gate 10/10, full 807, lint 0/74",
+        "ciSummary": "FIXED_VERIFIED · CI 4/4 thành công."
+      }
+    },
+    {
+      "number": 149,
+      "author": "bob35306",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149",
+      "head": "bdabb0863b0b2e674f3b67a2439f07fce69cb0c9",
+      "branch": "feat/sp-043-comment-core",
+      "draftAtCapture": false,
+      "mergedAtCapture": false,
+      "bodySnapshot": "## SP-043 · [Issue #45](https://github.com/nigPeter2503/Social_Pilot/issues/45) · Ready for review\n\n### 15/12/2026 · Asia/Saigon\n[b97979ce1b63285fb18d66af071cc5cfd8f10144 → bdabb0863b0b2e674f3b67a2439f07fce69cb0c9](https://github.com/nigPeter2503/Social_Pilot/compare/b97979ce1b63285fb18d66af071cc5cfd8f10144...bdabb0863b0b2e674f3b67a2439f07fce69cb0c9)\n\n[Finding của Đạt](https://github.com/nigPeter2503/Social_Pilot/pull/149#discussion_r4918204907). Parser loại tên trùng ngay sau giải mã, chỉ nhận string không rỗng đúng schema, context và mode trong một object đến END_DOCUMENT. Service trả MALFORMED, không có suggestion hoặc retry. Mỗi CommentAiService là một phiên soạn, dùng một UUID cho các bước classification/reply. Gateway cấp requestId riêng cho mỗi attempt. Không log context.\n\n### Kiểm chứng tại bdabb0863b0b2e674f3b67a2439f07fce69cb0c9\nTrước sửa 5/19 ca commentai lỗi (exit 1), gồm negativeThenPraiseIsAmbiguous và praiseThenNegativeIsAmbiguous, tên trùng, listener và session. Sau sửa CommentCoreTest, CommentAiServiceTest, DatasetEvaluatorTest và AiGatewayTest đạt 45/45 với provider MO_PHONG, gồm join reserve/usage, callback đảo thứ tự, cancel, close, reconnect, approval và UNKNOWN. Full 801 JVM/57 suites, 0 fail/error/skip, lint 0 lỗi/71 cảnh báo. Cả hai lệnh sau sửa exit 0.\n\nWindows, JDK 21.0.13+9. Từ android/ chạy wrapper --offline, :app:testDebugUnitTest --tests theo ca và suite ở trên, sau đó :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest không filter. [CI theo commit](https://github.com/nigPeter2503/Social_Pilot/commit/bdabb0863b0b2e674f3b67a2439f07fce69cb0c9/checks) được theo dõi riêng. Device NOT_RUN vì phạm vi JVM, không đổi UI hoặc API thiết bị. Không gọi Meta hoặc AI thật.\n\nFIXED_WAIT_DEPENDENCY · CI 3/4 thành công. [Android 152302802378](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474539713/job/152302802378) dừng ở lintDebug với 42 lỗi, 87 cảnh báo. Lỗi đầu là inbox_title thiếu VI trong values/inbox_strings.xml dòng 2. Cần kiểm lại sau [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154). Job lỗi chạy trên merge với main 1580f453. Android push trên nhánh đã qua.\n\n### Bàn giao\n[Đạt đã ACK](https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7709788447) 5 nhãn, 60 mẫu synthetic và QUESTION cho 005/011. Canned predictions chỉ kiểm cách tính. Thiếu model VERIFIED, giá và ngân sách. [Minh đề nghị thử quyền riêng](https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7689269384), chưa chạy. Còn cần bằng chứng REPLY_COMMENT, Minh chốt parent/ownership, reconcile và retention, Đạt chốt draft/approval/attempt/claim bền vững và cleanup, Thiện chốt composer. 11→12 dự kiến. Chưa gửi, chưa có Room hay restart.\n\n[Packet core trước sửa](https://github.com/nigPeter2503/Social_Pilot/blob/b97979ce1b63285fb18d66af071cc5cfd8f10144/docs/sp-043-offline-core.md)\n\n### Ready for review bản sửa — 15/12/2026\nHead `bdabb0863b0b2e674f3b67a2439f07fce69cb0c9`. Reviewers: @dat532006 và @PhuocThien06. Phạm vi: core parser JSON nghiêm ngặt và truy vết phiên/request. CI hiện 3/4 success, Android còn42 MissingTranslation inbox, chờ #154 merge rồi đồng bộ main và kiểm lại đúng head mới. Ready cho phạm vi bản sửa; Room/UI/runtime/live và các quyết định owner còn thiếu giữ nguyên. Chưa đủ điều kiện merge hoặc hoàn tất toàn SP.\n",
+      "ciAtCapture": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474539713/job/152302802378"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474539713/job/152302802069"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474531126/job/152302773999"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474531126/job/152302773627"
+        }
+      ],
+      "resultProvenance": "Nghị execution packet from four-PR session; aggregated here without rerunning Android tests",
+      "localExecutionSummary": {
+        "head": "bdabb0863b0b2e674f3b67a2439f07fce69cb0c9",
+        "status": "FIXED_WAIT_DEPENDENCY",
+        "checks": "45 riêng, 801 full, lint 0/71",
+        "ciSummary": "FIXED_WAIT_DEPENDENCY · CI 3/4 thành công. [Android 152302802378](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49474539713/job/152302802378) dừng ở lintDebug với 42 lỗi, 87 cảnh báo. Lỗi đầu là inbox_title thiếu VI trong values/inbox_strings.xml dòng 2. Cần kiểm lại sau [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154). Job lỗi chạy trên merge với main 1580f453. Android push trên nhánh đã qua."
+      }
+    },
+    {
+      "number": 150,
+      "author": "bob35306",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150",
+      "head": "c40b22e8c6fb321bf9ae2794a7e16c6357cb3897",
+      "branch": "feat/sp-048-goal-domain",
+      "draftAtCapture": false,
+      "mergedAtCapture": false,
+      "bodySnapshot": "## SP-048 · [Issue #50](https://github.com/nigPeter2503/Social_Pilot/issues/50) · Ready for review\n\n### 15/12/2026 · Asia/Saigon\n[4f5d93196350a33690e9b46f59a0cc7e1779e51c → c40b22e8c6fb321bf9ae2794a7e16c6357cb3897](https://github.com/nigPeter2503/Social_Pilot/compare/4f5d93196350a33690e9b46f59a0cc7e1779e51c...c40b22e8c6fb321bf9ae2794a7e16c6357cb3897)\n\n[Đạt báo lỗi chốt kỳ](https://github.com/nigPeter2503/Social_Pilot/pull/150#discussion_r4918161934). LEVEL vẫn lọc theo at trong [start,end). DELTA sắp theo actualStart, chỉ cộng khoảng không rỗng trong kỳ, actualEnd ≤ at ≤ now, kiểm nguồn, trùng lặp và coverage. Kết luận theo giá trị exact.\n\n### Kiểm chứng tại c40b22e8c6fb321bf9ae2794a7e16c6357cb3897\nTrước sửa 6/13 GoalCalculatorTest lỗi (exit 1), gồm UNKNOWN/MISSING_CURRENT tại 2000 và 2001 cho kỳ [1000,2000). Sau sửa finalDeltaAtEnd, finalDeltaRecordedLate đạt 60/60, 59/60 NOT_REACHED, gap UNKNOWN. contributionOrderIsIndependentOfArrival giữ tổng và refs khi đảo thứ tự. GoalCalculatorTest và GoalRevisionEditorTest 26/26 (exit 0).\n\nStandalone 833 JVM/60 suites, 0 fail/error/skip, assembleDebug qua. Full exit 1 tại lint với 42 MissingTranslation inbox/74 cảnh báo. assembleDebugAndroidTest chạy riêng exit 0. Export QA cùng source chỉ thêm values-vi/inbox_strings.xml từ [d74a9bf](https://github.com/nigPeter2503/Social_Pilot/blob/d74a9bfddfe2958481a1126598a5f69c9663c655/android/app/src/main/res/values-vi/inbox_strings.xml), blob b71d3941. Lượt export chỉ android thiếu file hợp đồng và evidence, 9 lỗi/827. Sau khi xuất đủ repo, QA full exit 0, 833 JVM/60 suites, 0 fail/error/skip, lint 0 lỗi/74 cảnh báo. Không đưa locale vào nhánh.\n\nWindows, JDK 21.0.13+9. Từ android/ chạy wrapper --offline, :app:testDebugUnitTest --tests theo ca và suite ở trên, sau đó :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest không filter. [CI theo commit](https://github.com/nigPeter2503/Social_Pilot/commit/c40b22e8c6fb321bf9ae2794a7e16c6357cb3897/checks) được theo dõi riêng. Device NOT_RUN vì phạm vi JVM, không đổi UI hoặc API thiết bị. Không gọi Meta hoặc AI thật.\n\nFIXED_WAIT_DEPENDENCY · CI 2/4 thành công. [Android 152305130430](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475245263/job/152305130430) · [Android 152305101294](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475237304/job/152305101294) dừng ở lintDebug với 42 lỗi, 87 cảnh báo. Lỗi đầu là inbox_title thiếu VI trong values/inbox_strings.xml dòng 2. Cần kiểm lại sau [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154).\n\n### Bàn giao\n[Thiện ACK save/observe/count](https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7675912491), [Đạt đồng ý count exact](https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7709700392). Cần Thiện và Đạt chốt envelope, typed scope, precision và provenance. Đạt chốt CAS, entity/index/FK, lifecycle và cleanup. Chưa có main export v12 cho lịch dự kiến 12→13. Room, observe, UI và restart chưa kiểm.\n\n[Handoff](https://github.com/nigPeter2503/Social_Pilot/blob/4f5d93196350a33690e9b46f59a0cc7e1779e51c/docs/handoffs/sp-048-count-input-2026-12-14.md) · [Packet input 14/12](https://github.com/nigPeter2503/Social_Pilot/blob/4f5d93196350a33690e9b46f59a0cc7e1779e51c/docs/evidence/sp-048/count-input-2026-12-14/results.json)\n\n### Ready for review bản sửa — 15/12/2026\nHead `c40b22e8c6fb321bf9ae2794a7e16c6357cb3897`. Reviewers: @dat532006 và @PhuocThien06. Phạm vi: GoalCalculator chốt kỳ DELTA, giữ LEVEL/count/source guards. CI hiện 2/4 success, Android còn42 MissingTranslation inbox, chờ #154 merge rồi đồng bộ main và kiểm lại đúng head mới. Ready cho phạm vi bản sửa; Room/UI/runtime/live và các quyết định owner còn thiếu giữ nguyên. Chưa đủ điều kiện merge hoặc hoàn tất toàn SP.\n",
+      "ciAtCapture": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475245263/job/152305130430"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475245263/job/152305130178"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475237304/job/152305101294"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475237304/job/152305100769"
+        }
+      ],
+      "resultProvenance": "Nghị execution packet from four-PR session; aggregated here without rerunning Android tests",
+      "localExecutionSummary": {
+        "head": "c40b22e8c6fb321bf9ae2794a7e16c6357cb3897",
+        "status": "FIXED_WAIT_DEPENDENCY",
+        "checks": "26 riêng, 833 full, lint 42/74. QA với locale 833, lint 0/74",
+        "ciSummary": "FIXED_WAIT_DEPENDENCY · CI 2/4 thành công. [Android 152305130430](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475245263/job/152305130430) · [Android 152305101294](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475237304/job/152305101294) dừng ở lintDebug với 42 lỗi, 87 cảnh báo. Lỗi đầu là inbox_title thiếu VI trong values/inbox_strings.xml dòng 2. Cần kiểm lại sau [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154)."
+      }
+    },
+    {
+      "number": 152,
+      "author": "bob35306",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152",
+      "head": "1f19ee68a24f7cc144722ff9f8af3e621c8c4c49",
+      "branch": "feat/sp-050-report-source-validator",
+      "draftAtCapture": false,
+      "mergedAtCapture": false,
+      "bodySnapshot": "## SP-050 · [Issue #52](https://github.com/nigPeter2503/Social_Pilot/issues/52) · Ready for review\n\n### 15/12/2026 · Asia/Saigon\n[dd1022cde63c956b4d305817743ea361bed382e3 → 1f19ee68a24f7cc144722ff9f8af3e621c8c4c49](https://github.com/nigPeter2503/Social_Pilot/compare/dd1022cde63c956b4d305817743ea361bed382e3...1f19ee68a24f7cc144722ff9f8af3e621c8c4c49)\n\n[Finding của Đạt](https://github.com/nigPeter2503/Social_Pilot/pull/152#discussion_r4918205794). WeeklySource dùng ID duy nhất trong một lần freeze, theo tập ids cũ và oracle duplicate của WeeklyReportTest. [MetricSource của #127](https://github.com/nigPeter2503/Social_Pilot/blob/1bf441e9f86ea993cb1ec18eba6a3989d4563596/android/app/src/main/java/com/socialpilot/app/domain/contract/analytics/AnalyticsTypes.java#L69) cung cấp provenance nhưng chưa chốt mapping Sample.id. Đề xuất owner xác nhận khóa gồm scope, revision, snapshot, entity, definition/version và periodKey trước khi dùng snapshot chung.\n\nLoại mọi mẫu lặp ID, kể cả giống nhau. Lưu sample/metric/collection và DUPLICATE_SOURCE trong exclusions, đặt CONFLICT trước MISSING cho các metric và RATE phụ thuộc. Cố định thứ tự danh sách nguồn và loại trừ. Không cho trích nguồn bị loại.\n\n[Truy vết](https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7709792330) qua AttemptTrace trả về mỗi lần start và callback startTraced. reportId là session, logical request là step, gatewayRequestId từ Submission/Finished dùng đối chiếu ledger. Khi không có ID trả về thì để null. Không retry hay lưu lịch sử.\n\n### Kiểm chứng tại 1f19ee68a24f7cc144722ff9f8af3e621c8c4c49\nTrước sửa 5/10 WeeklyReportTest lỗi (exit 1), deltaFirstDoesNotWin giữ m=5 và levelFirstDoesNotWin giữ z=42. Sau sửa cả hai null/CONFLICT, đảo thứ tự giữ khóa và citation. WeeklyReportTest, WeeklyReportServiceTest và AiGatewayTest 47/47, gồm tuần DST 167 giờ, callback inline, đảo VI/EN, đổi report/revision, hủy, admission, ledger và budget MO_PHONG. Full 803 JVM/56 suites, 0 fail/error/skip, lint 0 lỗi/71 cảnh báo. Hai lệnh cuối exit 0.\n\nWindows, JDK 21.0.13+9. Từ android/ chạy wrapper --offline, :app:testDebugUnitTest --tests theo ca và suite ở trên, sau đó :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest không filter. [CI theo commit](https://github.com/nigPeter2503/Social_Pilot/commit/1f19ee68a24f7cc144722ff9f8af3e621c8c4c49/checks) được theo dõi riêng. Device NOT_RUN vì phạm vi JVM, không đổi UI hoặc API thiết bị. Không gọi Meta hoặc AI thật.\n\nFIXED_WAIT_DEPENDENCY · CI 3/4 thành công. [Android 152307151111](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475863490/job/152307151111) dừng ở lintDebug với 42 lỗi, 82 cảnh báo. Lỗi đầu là inbox_title thiếu VI trong values/inbox_strings.xml dòng 2. Cần kiểm lại sau [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154). Job lỗi chạy trên merge với main 1580f453. Android push trên nhánh đã qua.\n\n### Bàn giao\nĐạt và Thiện chốt producer binding #127, identity, envelope/storage và renderer VI–EN. Minh chốt quyền nguồn và retention. Cần dữ liệu đủ tuần, model VERIFIED, giá và ngân sách. Chưa có Room/history/UI/restart. 15→16 chỉ dự kiến.\n\n[Hợp đồng và packet trước sửa](https://github.com/nigPeter2503/Social_Pilot/blob/dd1022cde63c956b4d305817743ea361bed382e3/docs/sp-050-weekly-source-report.md)\n\n### Ready for review bản sửa — 15/12/2026\nHead `1f19ee68a24f7cc144722ff9f8af3e621c8c4c49`. Reviewers: @dat532006 và @PhuocThien06. Phạm vi: source collision/CONFLICT và logical-to-gateway request tracing. CI hiện 3/4 success, Android còn42 MissingTranslation inbox, chờ #154 merge rồi đồng bộ main và kiểm lại đúng head mới. Ready cho phạm vi bản sửa; Room/UI/runtime/live và các quyết định owner còn thiếu giữ nguyên. Chưa đủ điều kiện merge hoặc hoàn tất toàn SP.\n",
+      "ciAtCapture": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475863490/job/152307151535"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475863490/job/152307151111"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475853941/job/152307122070"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475853941/job/152307121703"
+        }
+      ],
+      "resultProvenance": "Nghị execution packet from four-PR session; aggregated here without rerunning Android tests",
+      "localExecutionSummary": {
+        "head": "1f19ee68a24f7cc144722ff9f8af3e621c8c4c49",
+        "status": "FIXED_WAIT_DEPENDENCY",
+        "checks": "47 riêng, 803 full, lint 0/71",
+        "ciSummary": "FIXED_WAIT_DEPENDENCY · CI 3/4 thành công. [Android 152307151111](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49475863490/job/152307151111) dừng ở lintDebug với 42 lỗi, 82 cảnh báo. Lỗi đầu là inbox_title thiếu VI trong values/inbox_strings.xml dòng 2. Cần kiểm lại sau [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154). Job lỗi chạy trên merge với main 1580f453. Android push trên nhánh đã qua."
+      }
+    }
+  ],
+  "m2BriefRun": {
+    "documentarySource": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+    "executionSource": "Combined local checkout based on main1580f453 and PR155, with PR140/141 copies and unpublished changes described by M2; exact combined code commit not supplied",
+    "sourceArtifact": "docs/evidence/sp-031-2026-12-15.txt",
+    "count": 20,
+    "VI": 10,
+    "EN": 10,
+    "branchCount": 28,
+    "complete": 26,
+    "failed": 2,
+    "branches": [
+      {
+        "sampleId": "VI-01",
+        "session": "c2b79cf3-4500-4e11-9912-a64daf44dd2c",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1001-1002,draft=1003-1004,rule-check=1005-1006,image-prompt=1007-1008,image=1009-1010,package=1011-1012"
+      },
+      {
+        "sampleId": "VI-02",
+        "session": "918ccb54-bbfb-452c-a826-c94d862e8a78",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1013-1014,draft=1015-1016,rule-check=1017-1018,image-prompt=1019-1020,image=1021-1022,package=1023-1024"
+      },
+      {
+        "sampleId": "VI-03",
+        "session": "722d3d72-e10f-46f7-ad58-543febd79665",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1025-1027,draft=1029-1031,rule-check=1032-1034,image-prompt=1036-1039,image=1040-1043,package=1044-1045"
+      },
+      {
+        "sampleId": "VI-03",
+        "session": "722d3d72-e10f-46f7-ad58-543febd79665",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1026-1028,draft=1030-1033,rule-check=1035-1037,image-prompt=1038-1041,image=1042-1046,package=1047-1048"
+      },
+      {
+        "sampleId": "VI-04",
+        "session": "94bcde83-6cc6-44c5-b739-3f611ca7e6b7",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1049-1051,draft=1052-1057,rule-check=1058-1060,image-prompt=1061-1063,image=1064-1068,package=1069-1070"
+      },
+      {
+        "sampleId": "VI-04",
+        "session": "94bcde83-6cc6-44c5-b739-3f611ca7e6b7",
+        "channel": "ig-1",
+        "state": "FAILED",
+        "completedSteps": 4,
+        "timings": "outline=1050-1053,draft=1054-1055,rule-check=1056-1059,image-prompt=1062-1065,image=1066-1067,package=0-0"
+      },
+      {
+        "sampleId": "VI-05",
+        "session": "148dbfef-2e8d-46ab-9ed8-d4d393f91677",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1071-1072,draft=1073-1074,rule-check=1075-1076,image-prompt=1077-1078,image=1079-1080,package=1081-1082"
+      },
+      {
+        "sampleId": "VI-06",
+        "session": "bc6aff73-ac1d-444c-b7ee-4a9db7158ef7",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1083-1084,draft=1085-1086,rule-check=1087-1088,image-prompt=1089-1090,image=1091-1092,package=1093-1094"
+      },
+      {
+        "sampleId": "VI-07",
+        "session": "b979fac4-734d-4621-9c58-0bea497ba934",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1095-1098,draft=1100-1103,rule-check=1104-1105,image-prompt=1106-1111,image=1112-1116,package=1117-1118"
+      },
+      {
+        "sampleId": "VI-07",
+        "session": "b979fac4-734d-4621-9c58-0bea497ba934",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1096-1097,draft=1099-1101,rule-check=1102-1107,image-prompt=1108-1109,image=1110-1113,package=1114-1115"
+      },
+      {
+        "sampleId": "VI-08",
+        "session": "b859018c-eb74-4161-a6bd-cf99d18b67b7",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1119-1120,draft=1121-1122,rule-check=1123-1124,image-prompt=1125-1126,image=1127-1128,package=1129-1130"
+      },
+      {
+        "sampleId": "VI-09",
+        "session": "8406bd5d-5433-4ce2-b678-d965100a6e59",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1131-1132,draft=1133-1134,rule-check=1135-1136,image-prompt=1137-1138,image=1139-1140,package=1141-1142"
+      },
+      {
+        "sampleId": "VI-10",
+        "session": "48d2b1cf-1224-426b-b8d9-b120fcf693e3",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1143-1146,draft=1148-1150,rule-check=1151-1153,image-prompt=1154-1157,image=1158-1161,package=1162-1163"
+      },
+      {
+        "sampleId": "VI-10",
+        "session": "48d2b1cf-1224-426b-b8d9-b120fcf693e3",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1144-1145,draft=1147-1149,rule-check=1152-1155,image-prompt=1156-1159,image=1160-1164,package=1165-1166"
+      },
+      {
+        "sampleId": "EN-01",
+        "session": "352ec46c-63e2-459b-b3e3-ec7bd0cb4149",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1167-1168,draft=1169-1170,rule-check=1171-1172,image-prompt=1173-1174,image=1175-1176,package=1177-1178"
+      },
+      {
+        "sampleId": "EN-02",
+        "session": "4a85b47f-8277-43df-8dd1-529fb3c780b7",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1179-1180,draft=1181-1182,rule-check=1183-1184,image-prompt=1185-1186,image=1187-1188,package=1189-1190"
+      },
+      {
+        "sampleId": "EN-03",
+        "session": "f2b9c61f-dbf6-45be-825e-5d4b50a24f01",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1191-1194,draft=1196-1197,rule-check=1199-1201,image-prompt=1202-1207,image=1208-1209,package=1210-1211"
+      },
+      {
+        "sampleId": "EN-03",
+        "session": "f2b9c61f-dbf6-45be-825e-5d4b50a24f01",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1192-1193,draft=1195-1198,rule-check=1200-1203,image-prompt=1204-1205,image=1206-1212,package=1213-1214"
+      },
+      {
+        "sampleId": "EN-04",
+        "session": "0cdb282a-fbc4-41ec-96c6-67f404a65e5f",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1215-1219,draft=1220-1221,rule-check=1222-1225,image-prompt=1226-1229,image=1230-1234,package=1235-1236"
+      },
+      {
+        "sampleId": "EN-04",
+        "session": "0cdb282a-fbc4-41ec-96c6-67f404a65e5f",
+        "channel": "ig-1",
+        "state": "FAILED",
+        "completedSteps": 4,
+        "timings": "outline=1216-1217,draft=1218-1223,rule-check=1224-1227,image-prompt=1228-1231,image=1232-1233,package=0-0"
+      },
+      {
+        "sampleId": "EN-05",
+        "session": "cc5b2df6-14e7-46ba-b33e-75ce32327ffa",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1237-1238,draft=1239-1240,rule-check=1241-1242,image-prompt=1243-1244,image=1245-1246,package=1247-1248"
+      },
+      {
+        "sampleId": "EN-06",
+        "session": "c40b7f6d-11e2-423f-8224-db97b636dcb7",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1249-1250,draft=1251-1252,rule-check=1253-1254,image-prompt=1255-1256,image=1257-1258,package=1259-1260"
+      },
+      {
+        "sampleId": "EN-07",
+        "session": "6548b9fe-1552-40cc-b6ab-f09bee341272",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1262-1264,draft=1265-1268,rule-check=1270-1271,image-prompt=1272-1277,image=1278-1282,package=1283-1284"
+      },
+      {
+        "sampleId": "EN-07",
+        "session": "6548b9fe-1552-40cc-b6ab-f09bee341272",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1261-1263,draft=1266-1267,rule-check=1269-1273,image-prompt=1274-1275,image=1276-1279,package=1280-1281"
+      },
+      {
+        "sampleId": "EN-08",
+        "session": "cacba1ee-83c7-46cb-84b8-e4c27bf64634",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1285-1286,draft=1287-1288,rule-check=1289-1290,image-prompt=1291-1292,image=1293-1294,package=1295-1296"
+      },
+      {
+        "sampleId": "EN-09",
+        "session": "98f5420f-03ef-4ac2-8186-0eba1fec1f8f",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1297-1298,draft=1299-1300,rule-check=1301-1302,image-prompt=1303-1304,image=1305-1306,package=1307-1308"
+      },
+      {
+        "sampleId": "EN-10",
+        "session": "d176758f-90a3-4d65-9207-3641b6370295",
+        "channel": "page-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1309-1312,draft=1314-1317,rule-check=1318-1321,image-prompt=1322-1325,image=1326-1330,package=1331-1332"
+      },
+      {
+        "sampleId": "EN-10",
+        "session": "d176758f-90a3-4d65-9207-3641b6370295",
+        "channel": "ig-1",
+        "state": "COMPLETE",
+        "completedSteps": 6,
+        "timings": "outline=1310-1311,draft=1313-1315,rule-check=1316-1319,image-prompt=1320-1323,image=1324-1327,package=1328-1329"
+      }
+    ],
+    "clock": "Fixture ticks, not wall-clock latency",
+    "sumWithHistoricalRun": false
+  },
+  "limitations": [
+    "No owner acceptance promoted; no common release candidate/signoff/video supplied.",
+    "No Meta/AI/provider calls or Android suites rerun in this aggregation.",
+    "Source-file hashes prove artifact identity, not that source tests or CI passed. CI is a separate observed snapshot.",
+    "M2 combined fixtures and branch-specific tests are separate runs, not additive counts.",
+    "PR body snapshots are mutable upstream statements captured here; immutable code/document links and artifact hashes are recorded separately."
+  ]
+}
