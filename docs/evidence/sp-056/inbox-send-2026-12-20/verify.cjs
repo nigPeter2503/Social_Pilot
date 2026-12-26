@@ -17,9 +17,23 @@ assert.equal(m.rows.filter(x => x.optional).length, 2);
 assert.equal(m.rows.filter(x => x.status === 'ĐẠT').length, 0);
 assert.equal(m.rc, null);
 assert.equal(m.locked, false);
-for (const a of r.artifacts) {
-  const b = fs.readFileSync(path.join(__dirname, a.path));
-  assert.equal(crypto.createHash('sha256').update(b).digest('hex'), a.sha256);
+const {execFileSync} = require('node:child_process');
+const pinned = require('./git-hashes.json');
+const repository = path.resolve(__dirname, '../../../..');
+assert.deepEqual(pinned.artifacts.map(a=>a.path), r.artifacts.map(a=>a.path));
+for (const a of pinned.artifacts) {
+ const file = path.posix.join('docs/evidence/sp-056/inbox-send-2026-12-20',a.path);
+ const blob = execFileSync('git',['show',pinned.source+':'+file],{cwd:repository});
+ assert.equal(execFileSync('git',['rev-parse',pinned.source+':'+file],{cwd:repository,encoding:'utf8'}).trim(),a.gitBlob);
+ assert.equal(crypto.createHash('sha256').update(blob).digest('hex'),a.sha256);
+ const working = fs.readFileSync(path.join(__dirname,a.path));
+ const text = new TextDecoder('utf-8',{fatal:true}).decode(blob);
+ assert.ok(!text.includes('\r'), 'Pinned logs must be LF UTF-8');
+ assert.ok(working.equals(blob) || working.equals(Buffer.from(text.replace(/\n/g,'\r\n'))),
+  'Content changed beyond LF/CRLF checkout: '+a.path);
+ // Preserve and verify the originally captured CRLF receipt, without rewriting old evidence.
+ const original = r.artifacts.find(x=>x.path===a.path);
+ assert.equal(crypto.createHash('sha256').update(Buffer.from(text.replace(/\n/g,'\r\n'))).digest('hex'),original.sha256);
 }
 assert.match(fs.readFileSync(path.join(__dirname, 'instrumentation.txt'), 'utf8'), /OK \(7 tests\)/);
 assert.match(fs.readFileSync(path.join(__dirname, 'build.txt'), 'utf8'), /BUILD SUCCESSFUL/);

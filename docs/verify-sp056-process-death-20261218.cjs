@@ -1,3 +1,13 @@
+// Historical validator: the assertions below describe the pinned 18 December snapshot only.
+const historicalSource = '6f68ac933b5eff2c0d327d7661285652acd935d5';
+if (!process.argv.includes('--check-historical-checkout')) {
+ console.log(JSON.stringify({status:'HISTORICAL_NOT_RUN',source:historicalSource,
+  instruction:'Use the original validator in a separate checkout of source; this is not a current-evidence PASS.'}));
+ return;
+}
+require('node:assert/strict').equal(require('node:child_process').execFileSync('git',
+ ['rev-parse','HEAD'],{cwd:__dirname,encoding:'utf8'}).trim(),historicalSource,
+ 'Historical assertions require the exact original checkout; do not compare against the current matrix');
 const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..'),folder='docs/evidence/sp-056/process-death-2026-12-18',bytes=f=>fs.readFileSync(path.join(root,f)),read=f=>bytes(f).toString('utf8').replace(/\r\n/g,'\n'),json=f=>JSON.parse(read(f)),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),c=json(folder+'/index-delta.json');
 for(const file of ['docs/evidence/sp-056/evidence-index.json','docs/evidence/sp-056/matrix.json','docs/evidence/sp-056/handoff-2026-12-18/index-delta.json','docs/evidence/sp-056/continue-2026-12-18/index-delta.json'])assert.equal(read(file),cp.execFileSync('git',['show',c.historicalBase+':'+file],{cwd:root,encoding:'utf8'}).replace(/\r\n/g,'\n'));

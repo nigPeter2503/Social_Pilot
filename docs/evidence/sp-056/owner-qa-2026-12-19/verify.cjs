@@ -18,13 +18,15 @@ for (const doc of [matrix, packet]) {
 assert.equal(packet.videoRecorded, false);
 assert.equal(packet.acceptance, false);
 
+// Count evidence definitions, never references in README, reviews or captured timelines.
 const priorIds = new Set();
 for (const file of fs.readdirSync(evidenceRoot, { recursive: true })) {
-  const filename = path.join(evidenceRoot, file);
-  if (filename.startsWith(__dirname + path.sep) || !fs.statSync(filename).isFile()) continue;
-  if (/\.(json|md|cjs)$/.test(file)) {
-    for (const id of fs.readFileSync(filename, 'utf8').match(/\bE\d{3}\b/g) ?? []) priorIds.add(id);
-  }
+ const filename = path.join(evidenceRoot, file);
+ if (filename.startsWith(__dirname + path.sep) || !file.endsWith('.json') || !fs.statSync(filename).isFile()) continue;
+ const document = JSON.parse(fs.readFileSync(filename, 'utf8'));
+ for (const entry of Array.isArray(document.evidence) ? document.evidence : []) {
+  if (/^E\d{3}$/.test(entry.id)) priorIds.add(entry.id);
+ }
 }
 const verifiedBytes = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
 for (const [name, artifact] of Object.entries(packet.artifacts)) {
