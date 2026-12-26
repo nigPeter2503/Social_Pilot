@@ -2,7 +2,11 @@
 
 Android Java/XML → ViewModel/LiveData → nghiệp vụ Java → Repository → Room/API.
 ExecutorService dùng chung cho tác vụ nền trong process. WorkManager dành cho công việc bền vững có thể trì hoãn.
-AI gọi trực tiếp từ thiết bị đến provider. Backend Spring Boot chỉ phục vụ OAuth có client secret.
+AI gọi trực tiếp từ thiết bị đến provider. Backend Spring Boot phục vụ OAuth có client secret.
+
+Ứng viên SP-024 bổ sung endpoint đọc giờ backend cho vòng đời reply; endpoint mặc định tắt,
+không tự chứng minh clock tin cậy hoặc cho phép gửi. Hợp đồng và điều kiện phát hành tại
+[backend UTC](backend-utc-contract.md).
 
 Hiện đã nối luồng topic → kiểm tra → lưu Room → quan sát danh sách. Room chưa chứa key/token.
 Các interface trong domain/contract là điểm mở rộng, chưa có thực thi AI, đăng bài, ngân sách hoặc đồng bộ.
