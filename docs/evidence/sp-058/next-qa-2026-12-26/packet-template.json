@@ -1,0 +1,50 @@
+{
+  "purpose": "SP-058 next common QA receipt template; not execution evidence",
+  "preparedAt": "2026-12-26",
+  "preparedBy": "PhuocThien06",
+  "status": "WAIT_COMMON_RC",
+  "accepted": false,
+  "rcLocked": false,
+  "videoLocked": false,
+  "previousQaAlreadyAcknowledged": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+  "commonInput": {
+    "approvedBy": null,
+    "receivedAt": null,
+    "androidSha": null,
+    "backendSha": null,
+    "endpoint": null,
+    "backendJar": null,
+    "backendJarSha256": null,
+    "preflightReceipt": null
+  },
+  "androidArtifact": {
+    "apk": null,
+    "package": null,
+    "versionName": null,
+    "versionCode": null,
+    "variant": null,
+    "sha256": null,
+    "signerCertificateSha256": null,
+    "installedApkSha256": null,
+    "buildManifest": null
+  },
+  "devices": [
+    {"id": "device1", "model": null, "api": null, "operator": null},
+    {"id": "device2", "model": null, "api": null, "operator": null}
+  ],
+  "cases": [
+    {"id": "INPUT", "device": null, "date": null, "person": null, "expected": "Android/backend source, deployed endpoint and JAR hash match the common receipt approved by Minh", "actual": null, "status": "BLOCKED", "reason": "Common receipt not delivered", "evidence": null},
+    {"id": "INSTALL_CLEAN_1", "device": "device1", "date": null, "person": null, "expected": "Fresh install and launch succeed on the agreed QA package; installed APK hash and signer match the manifest", "actual": null, "status": "BLOCKED", "reason": "Common APK and device not pinned", "evidence": null},
+    {"id": "UPGRADE_1", "device": "device1", "date": null, "person": null, "expected": "Upgrade from a pinned compatible QA APK preserves its synthetic draft/version/approval/queue/usage/snapshot data with explicit before/after assertions; no database reset", "fromApkSha256": null, "fromSourceSha": null, "fromSchema": null, "toSchema": null, "seedReceipt": null, "actual": null, "status": "BLOCKED", "reason": "Common APK and upgrade pair not pinned", "evidence": null},
+    {"id": "DEVICE_2", "device": "device2", "date": null, "person": null, "expected": "Second agreed device installs, launches and completes agreed smoke on the exact common APK; rebuild reproducibility is recorded separately if required", "actual": null, "status": "BLOCKED", "reason": "Second device and common APK not delivered", "evidence": null},
+    {"id": "OAUTH_FB", "device": "device1", "date": null, "person": null, "expected": "After authorized login, callback returns to the app and reopening restores the intended Facebook Page scope/revision", "actual": null, "status": "BLOCKED", "reason": "Common build, permitted QA session and preflight not delivered", "evidence": null},
+    {"id": "OAUTH_IG", "device": "device1", "date": null, "person": null, "expected": "After authorized login, callback returns to the app and reopening restores the intended Instagram Professional scope/revision", "actual": null, "status": "BLOCKED", "reason": "Common build, permitted QA session and preflight not delivered", "evidence": null},
+    {"id": "REPLY", "device": "device1", "date": null, "person": null, "expected": "Only after Nghi runtime build and Minh exact-APK preflight: correct parent, one send, durable SUCCESS/UNKNOWN blocking resend; revoke rejects stale callback without recreating payload/receipt", "actual": null, "status": "BLOCKED", "reason": "Production binding and authorized preflight not delivered", "evidence": null},
+    {"id": "GOAL", "device": "device1", "date": null, "person": null, "expected": "After reply v12, released Goal storage and authoritative sources: save CAS, read/deliver/cancel, exact progress and offline reopen pass on common APK", "actual": null, "status": "BLOCKED", "reason": "Reply v12, Goal release and real source pending", "evidence": null}
+  ],
+  "deliveryDependencies": {
+    "matrixAndVideo": "SP-056 Nghi; same common RC required",
+    "projectReport": "SP-057 Dat; same common RC required",
+    "slidesAndManifest": "SP-058 Thien; final lock follows verified inputs"
+  }
+}
