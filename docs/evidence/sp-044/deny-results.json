@@ -1,0 +1,107 @@
+[
+  {
+    "case": "default-off",
+    "reason": "OFF",
+    "dispatch": 0
+  },
+  {
+    "case": "negative",
+    "reason": "LABEL_DENIED",
+    "dispatch": 0
+  },
+  {
+    "case": "feedback",
+    "reason": "LABEL_DENIED",
+    "dispatch": 0
+  },
+  {
+    "case": "spam",
+    "reason": "LABEL_DENIED",
+    "dispatch": 0
+  },
+  {
+    "case": "unknown-label",
+    "reason": "UNCERTAIN",
+    "dispatch": 0
+  },
+  {
+    "case": "pii",
+    "reason": "PII",
+    "dispatch": 0
+  },
+  {
+    "case": "uncertain",
+    "reason": "UNCERTAIN",
+    "dispatch": 0
+  },
+  {
+    "case": "unapproved-faq",
+    "reason": "FAQ_NOT_APPROVED",
+    "dispatch": 0
+  },
+  {
+    "case": "faq-version-changed",
+    "reason": "FAQ_NOT_APPROVED",
+    "dispatch": 0
+  },
+  {
+    "case": "grant-lost",
+    "reason": "NO_GRANT",
+    "dispatch": 0
+  },
+  {
+    "case": "reply-unavailable",
+    "reason": "NO_GRANT",
+    "dispatch": 0
+  },
+  {
+    "case": "scope-changed",
+    "reason": "STALE_SCOPE",
+    "dispatch": 0
+  },
+  {
+    "case": "reconnected",
+    "reason": "STALE_SCOPE",
+    "dispatch": 0
+  },
+  {
+    "case": "answered",
+    "reason": "PRIOR_OUTCOME",
+    "dispatch": 0
+  },
+  {
+    "case": "unknown-after-send",
+    "reason": "PRIOR_OUTCOME",
+    "dispatch": 0
+  },
+  {
+    "case": "already-in-flight",
+    "reason": "PRIOR_OUTCOME",
+    "dispatch": 0
+  },
+  {
+    "case": "quota-exhausted",
+    "reason": "QUOTA",
+    "dispatch": 0
+  },
+  {
+    "case": "config-changed",
+    "reason": "STALE_CONFIG",
+    "dispatch": 0
+  },
+  {
+    "case": "evaluation-unreviewed",
+    "reason": "EVALUATION_MISSING",
+    "dispatch": 0
+  },
+  {
+    "case": "empty-content",
+    "reason": "CONTENT_MISSING",
+    "dispatch": 0
+  },
+  {
+    "case": "parent-unknown",
+    "reason": "UNKNOWN_PARENT",
+    "dispatch": 0
+  }
+]

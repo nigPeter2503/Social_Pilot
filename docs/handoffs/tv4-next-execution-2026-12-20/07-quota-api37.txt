@@ -1,0 +1,6 @@
+
+com.socialpilot.app.feature.QuotaStoreDeviceTest:...
+
+Time: 0.226
+
+OK (3 tests)

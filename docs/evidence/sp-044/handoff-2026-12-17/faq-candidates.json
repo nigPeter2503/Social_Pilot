@@ -1,0 +1,187 @@
+{
+  "schema": "sp044-faq-candidates/1",
+  "candidateVersion": "illustrative-v1",
+  "productionApprovedFaq": [],
+  "businessDataSupplied": false,
+  "items": [
+    {
+      "id": "illustrative-schedule",
+      "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+      "questionVariants": {
+        "vi": [
+          "Lịch workshop ở đâu?",
+          "Mấy giờ bắt đầu?"
+        ],
+        "en": [
+          "Where is the workshop schedule?",
+          "What time does it start?"
+        ]
+      },
+      "answer": {
+        "vi": "Vui lòng xem lịch workshop đã công bố trong bài.",
+        "en": "Please see the workshop schedule published in the post."
+      },
+      "appliesTo": {
+        "channelId": null,
+        "postId": null,
+        "accountId": null,
+        "validFrom": null,
+        "validUntil": null,
+        "language": [
+          "vi",
+          "en"
+        ]
+      },
+      "source": {
+        "kind": "SYNTHETIC_WORKSHOP_THEME_FROM_SP043",
+        "businessSource": null
+      },
+      "ownerMustConfirm": [
+        "publishedPostRef",
+        "scheduleVersion",
+        "timeZone"
+      ],
+      "approval": {
+        "approvedVersion": null,
+        "approvedContentHash": null,
+        "approver": null,
+        "approvedAt": null
+      },
+      "eligibleForProduction": false
+    },
+    {
+      "id": "illustrative-registration",
+      "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+      "questionVariants": {
+        "vi": [
+          "Đăng ký ở đâu?",
+          "Cho mình thông tin đăng ký."
+        ],
+        "en": [
+          "Where can I register?",
+          "How do I sign up?"
+        ]
+      },
+      "answer": {
+        "vi": "Vui lòng xem hướng dẫn đăng ký đã công bố trong bài.",
+        "en": "Please see the registration instructions published in the post."
+      },
+      "appliesTo": {
+        "channelId": null,
+        "postId": null,
+        "accountId": null,
+        "validFrom": null,
+        "validUntil": null,
+        "language": [
+          "vi",
+          "en"
+        ]
+      },
+      "source": {
+        "kind": "SYNTHETIC_WORKSHOP_THEME_FROM_SP043",
+        "businessSource": null
+      },
+      "ownerMustConfirm": [
+        "publishedPostRef",
+        "registrationInstructions",
+        "linkAllowlist"
+      ],
+      "approval": {
+        "approvedVersion": null,
+        "approvedContentHash": null,
+        "approver": null,
+        "approvedAt": null
+      },
+      "eligibleForProduction": false
+    },
+    {
+      "id": "illustrative-fee",
+      "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+      "questionVariants": {
+        "vi": [
+          "Phí tham dự?",
+          "Lớp này miễn phí không?"
+        ],
+        "en": [
+          "What is the fee?",
+          "Is it free?"
+        ]
+      },
+      "answer": {
+        "vi": null,
+        "en": null
+      },
+      "appliesTo": {
+        "channelId": null,
+        "postId": null,
+        "accountId": null,
+        "validFrom": null,
+        "validUntil": null,
+        "language": [
+          "vi",
+          "en"
+        ]
+      },
+      "source": {
+        "kind": "SYNTHETIC_WORKSHOP_THEME_FROM_SP043",
+        "businessSource": null
+      },
+      "ownerMustConfirm": [
+        "fee",
+        "currency",
+        "effectiveDates",
+        "refundPolicy"
+      ],
+      "approval": {
+        "approvedVersion": null,
+        "approvedContentHash": null,
+        "approver": null,
+        "approvedAt": null
+      },
+      "eligibleForProduction": false
+    },
+    {
+      "id": "illustrative-online",
+      "kind": "ILLUSTRATIVE_NOT_CHANNEL_FAQ",
+      "questionVariants": {
+        "vi": [
+          "Có học trực tuyến không?"
+        ],
+        "en": [
+          "Is there an online session?"
+        ]
+      },
+      "answer": {
+        "vi": null,
+        "en": null
+      },
+      "appliesTo": {
+        "channelId": null,
+        "postId": null,
+        "accountId": null,
+        "validFrom": null,
+        "validUntil": null,
+        "language": [
+          "vi",
+          "en"
+        ]
+      },
+      "source": {
+        "kind": "SYNTHETIC_WORKSHOP_THEME_FROM_SP043",
+        "businessSource": null
+      },
+      "ownerMustConfirm": [
+        "deliveryMode",
+        "region",
+        "capacity"
+      ],
+      "approval": {
+        "approvedVersion": null,
+        "approvedContentHash": null,
+        "approver": null,
+        "approvedAt": null
+      },
+      "eligibleForProduction": false
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "version": "fixture-v1",
+  "cases": [
+    {
+      "id": "default-off",
+      "expected": "OFF",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "negative",
+      "expected": "LABEL_DENIED",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "feedback",
+      "expected": "LABEL_DENIED",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "spam",
+      "expected": "LABEL_DENIED",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "unknown-label",
+      "expected": "UNCERTAIN",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "pii",
+      "expected": "PII",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "uncertain",
+      "expected": "UNCERTAIN",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "unapproved-faq",
+      "expected": "FAQ_NOT_APPROVED",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "faq-version-changed",
+      "expected": "FAQ_NOT_APPROVED",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "grant-lost",
+      "expected": "NO_GRANT",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "reply-unavailable",
+      "expected": "NO_GRANT",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "scope-changed",
+      "expected": "STALE_SCOPE",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "reconnected",
+      "expected": "STALE_SCOPE",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "answered",
+      "expected": "PRIOR_OUTCOME",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "unknown-after-send",
+      "expected": "PRIOR_OUTCOME",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "already-in-flight",
+      "expected": "PRIOR_OUTCOME",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "quota-exhausted",
+      "expected": "QUOTA",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "config-changed",
+      "expected": "STALE_CONFIG",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "evaluation-unreviewed",
+      "expected": "EVALUATION_MISSING",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "empty-content",
+      "expected": "CONTENT_MISSING",
+      "expectedDispatch": 0
+    },
+    {
+      "id": "parent-unknown",
+      "expected": "UNKNOWN_PARENT",
+      "expectedDispatch": 0
+    }
+  ],
+  "language": "VI/EN FAQ fixture; no real approvals"
+}

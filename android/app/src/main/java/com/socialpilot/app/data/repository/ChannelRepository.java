@@ -52,6 +52,9 @@ public final class ChannelRepository {
 
     public interface RetiredWork {
         void clean(Scope scope, String externalAccountId, long retiredAtMillis);
+        /** Shared reply binding lock, when reply is installed. Never call back into this repository
+         * while holding it. Null keeps the existing, unbound constructor behavior. */
+        default Object authorityLock() { return null; }
     }
 
     public static final class ExpiredGrantException extends IllegalStateException {
@@ -63,6 +66,7 @@ public final class ChannelRepository {
     private final SecretStore secrets;
     private final InstagramGraphClient graph;
     private final RetiredWork retireWork;
+    private final Object authorityLock;
     private final Gson gson = new Gson();
     private final ConcurrentHashMap<Platform, Snapshot> selected = new ConcurrentHashMap<>();
 
@@ -96,6 +100,8 @@ public final class ChannelRepository {
         this.secrets = secrets;
         this.graph = graph;
         this.retireWork = retireWork;
+        Object sharedLock = retireWork.authorityLock();
+        authorityLock = sharedLock == null ? new Object() : sharedLock;
     }
 
     public synchronized void restore() {
@@ -199,6 +205,12 @@ public final class ChannelRepository {
      * previous ref in the same transaction as the Channel update.
      */
     private Snapshot save(OAuthExchangeResponse response, boolean requireFreshGrant) {
+        synchronized (authorityLock) {
+            return saveAuthorityLocked(response, requireFreshGrant);
+        }
+    }
+
+    private Snapshot saveAuthorityLocked(OAuthExchangeResponse response, boolean requireFreshGrant) {
         Grant grant = ConnectionLifecycle.fromExchange(response.sessionId, response.provider, response);
         Long expiry = grant.effectiveExpiryMillis();
         if (requireFreshGrant) requireUnexpired(expiry);
@@ -281,9 +293,11 @@ public final class ChannelRepository {
     }
 
     public synchronized boolean requireReconnect(Scope scope) {
-        if (channels.requireReconnect(scope.channelId, scope.platform, scope.connectionRevision) == 0) return false;
-        refreshSelected(Platform.valueOf(scope.platform));
-        return true;
+        synchronized (authorityLock) {
+            if (channels.requireReconnect(scope.channelId, scope.platform, scope.connectionRevision) == 0) return false;
+            refreshSelected(Platform.valueOf(scope.platform));
+            return true;
+        }
     }
 
     private final java.util.Map<String, Long> retiredRevisions = new java.util.HashMap<>();
@@ -297,9 +311,12 @@ public final class ChannelRepository {
 
     public synchronized DisconnectResult disconnect(Scope scope) {
         ChannelEntity retired;
-        synchronized (retiredRevisions) {
-            retired = commitDisconnect(scope);
-            if (retired != null) retiredRevisions.put(scope.channelId, scope.connectionRevision);
+        // Invalidation itself must share the dispatch lock; locking only the later cleanup is too late.
+        synchronized (authorityLock) {
+            synchronized (retiredRevisions) {
+                retired = commitDisconnect(scope);
+                if (retired != null) retiredRevisions.put(scope.channelId, scope.connectionRevision);
+            }
         }
         if (retired == null) return DisconnectResult.STALE;
         refreshSelected(Platform.valueOf(scope.platform));
@@ -381,6 +398,12 @@ public final class ChannelRepository {
     }
 
     private boolean recordCapability(Scope scope, Snapshot grant, ChannelCapability expected, ChannelCapability capability) {
+        synchronized (authorityLock) {
+            return recordCapabilityAuthorityLocked(scope, grant, expected, capability);
+        }
+    }
+
+    private boolean recordCapabilityAuthorityLocked(Scope scope, Snapshot grant, ChannelCapability expected, ChannelCapability capability) {
         boolean changed = database.runInTransaction(() -> {
             ChannelEntity row = current(scope);
             if (!usable(row) || readCredential(row) == null) return false;

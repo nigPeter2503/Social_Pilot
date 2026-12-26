@@ -1,0 +1,35 @@
+import com.google.gson.*;
+import com.socialpilot.app.domain.autoreply.AutoReplyPolicy;
+import java.nio.file.*;
+import java.util.*;
+/** Offline policy fixture; no provider, credentials or transport. */
+public final class OwnerFaqPolicyCheck {
+ private static int checks;
+ private static void expect(AutoReplyPolicy.Config c,String text,String faqId,String version,boolean reviewed,boolean grant,boolean parent,boolean pii,boolean uncertain,AutoReplyPolicy.Prior prior,AutoReplyPolicy.Label label,AutoReplyPolicy.Reason reason){
+  var i=new AutoReplyPolicy.Input("synthetic-context","synthetic-scope",1,1,label,prior,grant,true,parent,pii,uncertain,"synthetic-eval",reviewed,faqId,version,text,0);
+  var actual=new AutoReplyPolicy().evaluate(c,i).reason;if(actual!=reason)throw new AssertionError(faqId+": expected "+reason+" got "+actual);checks++;
+ }
+ public static void main(String[] args)throws Exception{
+  var draft=JsonParser.parseString(Files.readString(Path.of(args[0]))).getAsJsonObject();if(!draft.getAsJsonObject("approval").get("state").getAsString().equals("PENDING_OWNER_REVIEW")||draft.getAsJsonObject("config").get("enabled").getAsBoolean()||!draft.getAsJsonArray("productionApprovedFaq").isEmpty())throw new AssertionError("Draft may not be approved/enabled");
+  var map=new HashMap<String,String>();for(var item:draft.getAsJsonArray("items")){var r=item.getAsJsonObject();for(String language:List.of("vi","en"))map.put(r.get("id").getAsString()+"."+language,r.getAsJsonObject("answer").get(language).getAsString());}
+  var off=AutoReplyPolicy.Config.disabled("synthetic-channel","synthetic-scope",1);
+  var fixture=new AutoReplyPolicy.Config("synthetic-channel","synthetic-scope",1,1,true,10,"synthetic-eval","synthetic-faq",map,"Asia/Ho_Chi_Minh");
+  var noFaq=new AutoReplyPolicy.Config("synthetic-channel","synthetic-scope",1,1,true,10,"synthetic-eval","synthetic-faq",Map.of(),"Asia/Ho_Chi_Minh");
+  for(var e:map.entrySet()){
+   var id=e.getKey();var text=e.getValue();
+   expect(off,text,id,"synthetic-faq",false,true,true,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.OFF);
+   expect(fixture,text,id,"synthetic-faq",false,true,true,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.EVALUATION_MISSING);
+   expect(noFaq,text,id,"synthetic-faq",true,true,true,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.FAQ_NOT_APPROVED);
+   expect(fixture,text,id,"synthetic-faq",true,true,true,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.ELIGIBLE);
+   expect(fixture,text+" ",id,"synthetic-faq",true,true,true,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.FAQ_NOT_APPROVED);
+   expect(fixture,text,id,"synthetic-faq",true,false,true,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.NO_GRANT);
+   expect(fixture,text,id,"synthetic-faq",true,true,true,false,false,AutoReplyPolicy.Prior.UNKNOWN,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.PRIOR_OUTCOME);
+   expect(fixture,text,id,"synthetic-faq",true,true,true,true,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.PII);
+   expect(fixture,text,id,"synthetic-faq",true,true,false,false,false,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.QUESTION,AutoReplyPolicy.Reason.UNKNOWN_PARENT);
+  }
+  for(var item:draft.getAsJsonArray("denyCases"))for(String language:List.of("vi","en")){
+   var r=item.getAsJsonObject();expect(fixture,r.getAsJsonObject("comment").get(language).getAsString(),r.get("id").getAsString(),"synthetic-faq",true,true,true,false,true,AutoReplyPolicy.Prior.NEVER,AutoReplyPolicy.Label.UNKNOWN,AutoReplyPolicy.Reason.UNCERTAIN);
+  }
+  System.out.println("{\"status\":\"PASS_SYNTHETIC_POLICY_ONLY\",\"checks\":"+checks+",\"faqAnswers\":"+map.size()+",\"realApprovedFaq\":0,\"dispatches\":0,\"modelCalls\":0,\"warning\":\"trusted test flags, not NLP or model evaluation; fixture ELIGIBLE is not owner approval\"}");
+ }
+}

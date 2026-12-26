@@ -1,0 +1,56 @@
+{
+  "schema": "sp044-owner-faq-authoring/1",
+  "kind": "AUTHORING_AND_SYNTHETIC_POLICY_CHECK_NOT_MODEL_EVALUATION",
+  "at": "2026-12-18T11:49:50.913Z",
+  "sourceBaseSha": "592ed26882be8c52fd3131c7d224a3a88cf3aff8",
+  "draftFile": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-faq-draft.json",
+  "candidateVersion": "socialpilot-demo-owner-review-v1",
+  "contentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe",
+  "policyResult": {
+    "status": "PASS_SYNTHETIC_POLICY_ONLY",
+    "checks": 132,
+    "faqAnswers": 12,
+    "realApprovedFaq": 0,
+    "dispatches": 0,
+    "modelCalls": 0,
+    "warning": "trusted test flags, not NLP or model evaluation; fixture ELIGIBLE is not owner approval"
+  },
+  "policySource": {
+    "kind": "EXISTING_DEFAULT_DENY_POLICY",
+    "file": "android/app/src/main/java/com/socialpilot/app/domain/autoreply/AutoReplyPolicy.java",
+    "sourceSha": "592ed26882be8c52fd3131c7d224a3a88cf3aff8",
+    "sha256Utf8Lf": "11ffc514ae2d79809853a7e829b4ce0bb0e3f4c951f360fd67509c91e7324d69",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/592ed26882be8c52fd3131c7d224a3a88cf3aff8/android/app/src/main/java/com/socialpilot/app/domain/autoreply/AutoReplyPolicy.java"
+  },
+  "ownerStatement": {
+    "source": "User chat18/12: use existing FB/IG; user states ownership of Page and ability to review",
+    "reportedOwner": "bob35306",
+    "pageOwnershipReported": true,
+    "instagramAuthorityIndependentlyVerified": false,
+    "meaning": "Owner contact identified; FAQ wording not yet approved; no live/read/send authorization inferred"
+  },
+  "proposedItems": 6,
+  "paraphrases": 36,
+  "denyGroups": 12,
+  "productionApprovedFaq": 0,
+  "acceptance": false,
+  "rc": null,
+  "files": [
+    {
+      "file": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-faq-draft.json",
+      "sha256Utf8Lf": "e70dfddc7583d325e2f637c359c866b11595d8f9b1a489f848cdfbb28d0b794a"
+    },
+    {
+      "file": "docs/handoffs/sp044-owner-faq-2026-12-18/README.md",
+      "sha256Utf8Lf": "603df70e2c2ae97adba41ecef9916a7233a53d17218e3d71a370cfb28d1d0ac3"
+    },
+    {
+      "file": "docs/handoffs/sp044-owner-faq-2026-12-18/OwnerFaqPolicyCheck.java",
+      "sha256Utf8Lf": "aee89edd07fdf9302d0723fb3a80ef6c6407482472616ce58c7cc098e2a84147"
+    },
+    {
+      "file": "docs/handoffs/sp044-owner-faq-2026-12-18/policy-result.json",
+      "sha256Utf8Lf": "14615f6d9f4f3dfc09065d45f44ccb8f1c4e3e7358e67ce663d0b5ee7c62dac8"
+    }
+  ]
+}
