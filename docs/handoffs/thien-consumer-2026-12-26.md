@@ -13,6 +13,18 @@ Ngày 26/12/2026 · SP-049/SP-058 · refs #51, #60. Tôi đối chiếu source t
 | SP050 candidate report | `30b535f10523ea11a28eb18fdcf95eece272cfa1` — #152 |
 | SP056 validator | `afc521bc53fc62350ca614282a4fb9a4e6c6360b` — #153 |
 
+### Review đã thực hiện
+
+| PR / đúng SHA trên | Kiểm tra trong lượt này | Kết quả |
+|---|---|---|
+| #149 | Build app/APK test, 1007 JVM test, lint; đọc delta L1 và composer/receipt | Đạt; approve lại |
+| #167 | Build app/APK test, 1036 JVM test, lint; QA package riêng, 38 ca API36 | Đạt, 0 bỏ qua; approve lại |
+| #150 | 36 test goal/consumer; đối chiếu code Goal không đổi sau ghép main | Đạt; approve lại |
+| #152 | 40 test report/service; đối chiếu code report không đổi sau ghép main | Đạt; approve lại |
+| #153 | verify-sp-056.cjs và test-sp056-validator-portability.cjs | Đạt: LF/CRLF, sửa thật bị từ chối, E091 trùng bị từ chối, lịch sử báo chưa chạy; approve lại |
+
+Các tổng test thuộc từng nhánh, không cộng thành một bản nghiệm thu. [Log 38 ca API36](../evidence/sp-058/next-qa-2026-12-26/reply-candidate-api36.txt) thuộc #167 `ea4843fb`, package `com.socialpilot.app.qa.tv4sp043`: L1 manual 4, ChannelRepository 2, shared binding 15, Inbox send receipt 3, Inbox scope/composer 3, reply store 5, quota store 6. Loopback/fixture, không Meta/AI thật. SUCCESS/UNKNOWN giữ chặn resend; revoke không bị HTTP giữ khóa, callback muộn không tái tạo payload/receipt. Không coi đây là QA common RC hoặc thiết bị thứ hai cho SP058.
+
 ## SP049 save / read-observe / deliver / cancel
 
 Các path Java tính từ `android/app/src/main/java/com/socialpilot/app/`.
