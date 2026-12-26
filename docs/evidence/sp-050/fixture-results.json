@@ -1,0 +1,501 @@
+[
+  {
+    "source": {
+      "query": {
+        "reportId": "report",
+        "requestId": "request-vi",
+        "scope": "scope-a",
+        "channelId": "a",
+        "language": "vi",
+        "zone": "Asia/Ho_Chi_Minh",
+        "revision": 1,
+        "start": 1796576400000,
+        "end": 1797181200000
+      },
+      "rows": {
+        "engagement": {
+          "metric": {
+            "id": "engagement",
+            "definition": "engagement-definition",
+            "version": "v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "value": 30,
+          "reason": "NONE",
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "sourceIds": [
+            "a1",
+            "a2"
+          ],
+          "collectionIds": [
+            "collection-a1",
+            "collection-a2"
+          ]
+        },
+        "followers-window": {
+          "metric": {
+            "id": "followers-window",
+            "definition": "followers-window-definition",
+            "version": "v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "value": 60,
+          "reason": "NONE",
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "sourceIds": [
+            "b1"
+          ],
+          "collectionIds": [
+            "collection-b1"
+          ]
+        },
+        "rate": {
+          "metric": {
+            "id": "rate",
+            "definition": "fixture-aligned-ratio",
+            "version": "v1",
+            "unit": "PERCENT",
+            "numerator": "engagement",
+            "denominator": "followers-window",
+            "kind": "RATE"
+          },
+          "value": 50,
+          "reason": "NONE",
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "sourceIds": [
+            "a1",
+            "a2",
+            "b1"
+          ],
+          "collectionIds": [
+            "collection-a1",
+            "collection-a2",
+            "collection-b1"
+          ]
+        }
+      },
+      "excluded": [],
+      "included": [
+        {
+          "id": "a1",
+          "scope": "scope-a",
+          "metric": "engagement",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "collectionId": "collection-a1",
+          "revision": 1,
+          "eventAt": 1796576401000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1797181200000,
+          "kind": "DELTA",
+          "value": 10,
+          "stale": false,
+          "full": true
+        },
+        {
+          "id": "a2",
+          "scope": "scope-a",
+          "metric": "engagement",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "collectionId": "collection-a2",
+          "revision": 1,
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "kind": "DELTA",
+          "value": 20,
+          "stale": false,
+          "full": true
+        },
+        {
+          "id": "b1",
+          "scope": "scope-a",
+          "metric": "followers-window",
+          "definition": "followers-window-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "collectionId": "collection-b1",
+          "revision": 1,
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "kind": "DELTA",
+          "value": 60,
+          "stale": false,
+          "full": true
+        }
+      ]
+    },
+    "output": {
+      "sourceKey": "ea3b9423181160c9b9cc8543ed4fdf9c6492ba7ac9eac2517c4d103a6f626a6b",
+      "language": "vi",
+      "claims": [
+        {
+          "rowId": "engagement",
+          "value": 30,
+          "reason": "NONE",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2"
+          ]
+        },
+        {
+          "rowId": "followers-window",
+          "value": 60,
+          "reason": "NONE",
+          "definition": "followers-window-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "b1"
+          ]
+        },
+        {
+          "rowId": "rate",
+          "value": 50,
+          "reason": "NONE",
+          "definition": "fixture-aligned-ratio",
+          "version": "v1",
+          "unit": "PERCENT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2",
+            "b1"
+          ]
+        }
+      ],
+      "interpretations": [
+        {
+          "code": "OBSERVATION",
+          "rowId": "engagement"
+        },
+        {
+          "code": "OBSERVATION",
+          "rowId": "followers-window"
+        },
+        {
+          "code": "OBSERVATION",
+          "rowId": "rate"
+        }
+      ],
+      "hypotheses": [],
+      "actions": [
+        {
+          "code": "REVIEW_CONTENT",
+          "rowId": "engagement"
+        },
+        {
+          "code": "REVIEW_CONTENT",
+          "rowId": "followers-window"
+        },
+        {
+          "code": "REVIEW_CONTENT",
+          "rowId": "rate"
+        }
+      ]
+    },
+    "validation": "PASS"
+  },
+  {
+    "source": {
+      "query": {
+        "reportId": "report",
+        "requestId": "request-en",
+        "scope": "scope-a",
+        "channelId": "a",
+        "language": "en",
+        "zone": "Asia/Ho_Chi_Minh",
+        "revision": 1,
+        "start": 1796576400000,
+        "end": 1797181200000
+      },
+      "rows": {
+        "engagement": {
+          "metric": {
+            "id": "engagement",
+            "definition": "engagement-definition",
+            "version": "v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "value": 30,
+          "reason": "PARTIAL",
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "sourceIds": [
+            "a1",
+            "a2"
+          ],
+          "collectionIds": [
+            "collection-a1",
+            "collection-a2"
+          ]
+        },
+        "followers-window": {
+          "metric": {
+            "id": "followers-window",
+            "definition": "followers-window-definition",
+            "version": "v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "reason": "MISSING",
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "sourceIds": [
+            "b1"
+          ],
+          "collectionIds": [
+            "collection-b1"
+          ]
+        },
+        "rate": {
+          "metric": {
+            "id": "rate",
+            "definition": "fixture-aligned-ratio",
+            "version": "v1",
+            "unit": "PERCENT",
+            "numerator": "engagement",
+            "denominator": "followers-window",
+            "kind": "RATE"
+          },
+          "reason": "MISSING_DENOMINATOR_OR_NUMERATOR",
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "sourceIds": [
+            "a1",
+            "a2",
+            "b1"
+          ],
+          "collectionIds": [
+            "collection-a1",
+            "collection-a2",
+            "collection-b1"
+          ]
+        }
+      },
+      "excluded": [],
+      "included": [
+        {
+          "id": "a1",
+          "scope": "scope-a",
+          "metric": "engagement",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "collectionId": "collection-a1",
+          "revision": 1,
+          "eventAt": 1796576401000,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1797181200000,
+          "kind": "DELTA",
+          "value": 10,
+          "stale": false,
+          "full": false
+        },
+        {
+          "id": "a2",
+          "scope": "scope-a",
+          "metric": "engagement",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "collectionId": "collection-a2",
+          "revision": 1,
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "kind": "DELTA",
+          "value": 20,
+          "stale": false,
+          "full": false
+        },
+        {
+          "id": "b1",
+          "scope": "scope-a",
+          "metric": "followers-window",
+          "definition": "followers-window-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "collectionId": "collection-b1",
+          "revision": 1,
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "kind": "DELTA",
+          "stale": false,
+          "full": false
+        }
+      ]
+    },
+    "output": {
+      "sourceKey": "30e40007a55150a4c38f3032829d707ad9fa7ffbd84fcc17d6a3f18a6b8d7c22",
+      "language": "en",
+      "claims": [
+        {
+          "rowId": "engagement",
+          "value": 30,
+          "reason": "PARTIAL",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2"
+          ]
+        },
+        {
+          "rowId": "followers-window",
+          "reason": "MISSING",
+          "definition": "followers-window-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "b1"
+          ]
+        },
+        {
+          "rowId": "rate",
+          "reason": "MISSING_DENOMINATOR_OR_NUMERATOR",
+          "definition": "fixture-aligned-ratio",
+          "version": "v1",
+          "unit": "PERCENT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2",
+            "b1"
+          ]
+        }
+      ],
+      "interpretations": [
+        {
+          "code": "OBSERVATION",
+          "rowId": "engagement"
+        },
+        {
+          "code": "INSUFFICIENT_DATA",
+          "rowId": "followers-window"
+        },
+        {
+          "code": "INSUFFICIENT_DATA",
+          "rowId": "rate"
+        }
+      ],
+      "hypotheses": [],
+      "actions": [
+        {
+          "code": "COLLECT_MORE",
+          "rowId": "engagement"
+        },
+        {
+          "code": "COLLECT_MORE",
+          "rowId": "followers-window"
+        },
+        {
+          "code": "COLLECT_MORE",
+          "rowId": "rate"
+        }
+      ]
+    },
+    "validation": "PASS"
+  },
+  {
+    "source": {
+      "query": {
+        "reportId": "report",
+        "requestId": "empty",
+        "scope": "scope-a",
+        "channelId": "a",
+        "language": "en",
+        "zone": "Asia/Ho_Chi_Minh",
+        "revision": 1,
+        "start": 1796576400000,
+        "end": 1797181200000
+      },
+      "rows": {
+        "a": {
+          "metric": {
+            "id": "a",
+            "definition": "a-definition",
+            "version": "v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "reason": "MISSING",
+          "actualStart": 0,
+          "actualEnd": 0,
+          "sourceIds": [],
+          "collectionIds": []
+        }
+      },
+      "excluded": [],
+      "included": []
+    },
+    "output": {
+      "sourceKey": "8c2e046a7c660f2795ee9404d7c2f9deb8a07d2973530e2883cf23d9b82fad9b",
+      "language": "en",
+      "claims": [
+        {
+          "rowId": "a",
+          "reason": "MISSING",
+          "definition": "a-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 0,
+          "end": 0,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": []
+        }
+      ],
+      "interpretations": [
+        {
+          "code": "INSUFFICIENT_DATA",
+          "rowId": "a"
+        }
+      ],
+      "hypotheses": [],
+      "actions": [
+        {
+          "code": "COLLECT_MORE",
+          "rowId": "a"
+        }
+      ]
+    },
+    "validation": "PASS"
+  }
+]

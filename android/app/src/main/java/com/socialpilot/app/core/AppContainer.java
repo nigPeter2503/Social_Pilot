@@ -93,6 +93,7 @@ public final class AppContainer {
     /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
     public final AttemptLedger ledger;
     public final AiGateway ai;
+    public com.socialpilot.app.data.report.WeeklyReportAccess weeklyReports = com.socialpilot.app.data.report.WeeklyReportAccess.unavailable();
     /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
     /** Durable agent checkpoints and history in the shared Room database (SP-033/034). */

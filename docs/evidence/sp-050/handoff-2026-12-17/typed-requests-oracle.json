@@ -1,0 +1,1211 @@
+{
+  "schema": "sp050-typed-consumer-samples/1",
+  "kind": "SYNTHETIC_MO_PHONG",
+  "realAi": "NOT_RUN",
+  "cases": [
+    {
+      "id": "prior",
+      "query": {
+        "reportId": "synthetic-report-prior",
+        "requestId": "synthetic-logical-prior",
+        "scope": "synthetic|report/scope",
+        "channelId": "synthetic-channel",
+        "revision": 7,
+        "language": "vi",
+        "start": 1795971600000,
+        "zone": "Asia/Ho_Chi_Minh"
+      },
+      "scope": {
+        "scopeKey": "synthetic|report/scope",
+        "channel": {
+          "platform": "FACEBOOK",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "accountType": "PAGE",
+        "externalAccountId": "synthetic-account"
+      },
+      "metrics": [
+        {
+          "id": "engagement",
+          "definition": "synthetic-attested-engagement-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "exposures",
+          "definition": "synthetic-attested-exposure-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "ratio",
+          "definition": "synthetic-aligned-ratio",
+          "version": "synthetic-v1",
+          "unit": "PERCENT",
+          "kind": "RATE",
+          "numerator": "engagement",
+          "denominator": "exposures"
+        }
+      ],
+      "readings": [
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-prior-a1",
+            "collectionId": "synthetic-collection-prior-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "5",
+          "eventAt": 1795971600999,
+          "actualStart": 1795971600000,
+          "actualEnd": 1795971601000,
+          "collectedAt": 1795971601000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/prior-a1"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-prior-a2",
+            "collectionId": "synthetic-collection-prior-a2",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "15",
+          "eventAt": 1796576399999,
+          "actualStart": 1795971601000,
+          "actualEnd": 1796576400000,
+          "collectedAt": 1796576400000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/prior-a2"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-prior-b",
+            "collectionId": "synthetic-collection-prior-b",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-exposure-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "exposures",
+            "definition": "synthetic-attested-exposure-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "40",
+          "eventAt": 1796576399999,
+          "actualStart": 1795971600000,
+          "actualEnd": 1796576400000,
+          "collectedAt": 1796576400000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/prior-b"
+        }
+      ],
+      "expected": {
+        "engagement": {
+          "value": "20",
+          "reason": "NONE"
+        },
+        "exposures": {
+          "value": "40",
+          "reason": "NONE"
+        },
+        "ratio": {
+          "value": "50",
+          "reason": "NONE"
+        }
+      }
+    },
+    {
+      "id": "full",
+      "query": {
+        "reportId": "synthetic-report-full",
+        "requestId": "synthetic-logical-full",
+        "scope": "synthetic|report/scope",
+        "channelId": "synthetic-channel",
+        "revision": 7,
+        "language": "vi",
+        "start": 1796576400000,
+        "zone": "Asia/Ho_Chi_Minh"
+      },
+      "scope": {
+        "scopeKey": "synthetic|report/scope",
+        "channel": {
+          "platform": "FACEBOOK",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "accountType": "PAGE",
+        "externalAccountId": "synthetic-account"
+      },
+      "metrics": [
+        {
+          "id": "engagement",
+          "definition": "synthetic-attested-engagement-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "exposures",
+          "definition": "synthetic-attested-exposure-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "ratio",
+          "definition": "synthetic-aligned-ratio",
+          "version": "synthetic-v1",
+          "unit": "PERCENT",
+          "kind": "RATE",
+          "numerator": "engagement",
+          "denominator": "exposures"
+        }
+      ],
+      "readings": [
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-full-a1",
+            "collectionId": "synthetic-collection-full-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "10",
+          "eventAt": 1796576400999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1796576401000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/full-a1"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-full-a2",
+            "collectionId": "synthetic-collection-full-a2",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "20",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/full-a2"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-full-b",
+            "collectionId": "synthetic-collection-full-b",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-exposure-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "exposures",
+            "definition": "synthetic-attested-exposure-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "60",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/full-b"
+        }
+      ],
+      "expected": {
+        "engagement": {
+          "value": "30",
+          "reason": "NONE"
+        },
+        "exposures": {
+          "value": "60",
+          "reason": "NONE"
+        },
+        "ratio": {
+          "value": "50",
+          "reason": "NONE"
+        }
+      }
+    },
+    {
+      "id": "sparse",
+      "query": {
+        "reportId": "synthetic-report-sparse",
+        "requestId": "synthetic-logical-sparse",
+        "scope": "synthetic|report/scope",
+        "channelId": "synthetic-channel",
+        "revision": 7,
+        "language": "en",
+        "start": 1796576400000,
+        "zone": "Asia/Ho_Chi_Minh"
+      },
+      "scope": {
+        "scopeKey": "synthetic|report/scope",
+        "channel": {
+          "platform": "FACEBOOK",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "accountType": "PAGE",
+        "externalAccountId": "synthetic-account"
+      },
+      "metrics": [
+        {
+          "id": "engagement",
+          "definition": "synthetic-attested-engagement-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "exposures",
+          "definition": "synthetic-attested-exposure-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "ratio",
+          "definition": "synthetic-aligned-ratio",
+          "version": "synthetic-v1",
+          "unit": "PERCENT",
+          "kind": "RATE",
+          "numerator": "engagement",
+          "denominator": "exposures"
+        }
+      ],
+      "readings": [
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-sparse-a1",
+            "collectionId": "synthetic-collection-sparse-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "10",
+          "eventAt": 1796576400999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1796576401000,
+          "full": false,
+          "stale": false,
+          "sourceRef": "synthetic/source/sparse-a1"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-sparse-a2",
+            "collectionId": "synthetic-collection-sparse-a2",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "20",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": false,
+          "stale": false,
+          "sourceRef": "synthetic/source/sparse-a2"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-sparse-b",
+            "collectionId": "synthetic-collection-sparse-b",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-exposure-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "exposures",
+            "definition": "synthetic-attested-exposure-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": null,
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": false,
+          "stale": false,
+          "sourceRef": "synthetic/source/sparse-b"
+        }
+      ],
+      "expected": {
+        "engagement": {
+          "value": "30",
+          "reason": "PARTIAL"
+        },
+        "exposures": {
+          "value": null,
+          "reason": "MISSING"
+        },
+        "ratio": {
+          "value": null,
+          "reason": "MISSING_DENOMINATOR_OR_NUMERATOR"
+        }
+      }
+    },
+    {
+      "id": "stale",
+      "query": {
+        "reportId": "synthetic-report-stale",
+        "requestId": "synthetic-logical-stale",
+        "scope": "synthetic|report/scope",
+        "channelId": "synthetic-channel",
+        "revision": 7,
+        "language": "vi",
+        "start": 1796576400000,
+        "zone": "Asia/Ho_Chi_Minh"
+      },
+      "scope": {
+        "scopeKey": "synthetic|report/scope",
+        "channel": {
+          "platform": "FACEBOOK",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "accountType": "PAGE",
+        "externalAccountId": "synthetic-account"
+      },
+      "metrics": [
+        {
+          "id": "engagement",
+          "definition": "synthetic-attested-engagement-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "exposures",
+          "definition": "synthetic-attested-exposure-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "ratio",
+          "definition": "synthetic-aligned-ratio",
+          "version": "synthetic-v1",
+          "unit": "PERCENT",
+          "kind": "RATE",
+          "numerator": "engagement",
+          "denominator": "exposures"
+        }
+      ],
+      "readings": [
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-stale-a1",
+            "collectionId": "synthetic-collection-stale-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "10",
+          "eventAt": 1796576400999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1796576401000,
+          "full": true,
+          "stale": true,
+          "sourceRef": "synthetic/source/stale-a1"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-stale-a2",
+            "collectionId": "synthetic-collection-stale-a2",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "20",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/stale-a2"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-stale-b",
+            "collectionId": "synthetic-collection-stale-b",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-exposure-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "exposures",
+            "definition": "synthetic-attested-exposure-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "60",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/stale-b"
+        }
+      ],
+      "expected": {
+        "engagement": {
+          "value": "30",
+          "reason": "STALE"
+        },
+        "exposures": {
+          "value": "60",
+          "reason": "NONE"
+        },
+        "ratio": {
+          "value": "50",
+          "reason": "PARTIAL"
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "query": {
+        "reportId": "synthetic-report-conflict",
+        "requestId": "synthetic-logical-conflict",
+        "scope": "synthetic|report/scope",
+        "channelId": "synthetic-channel",
+        "revision": 7,
+        "language": "vi",
+        "start": 1796576400000,
+        "zone": "Asia/Ho_Chi_Minh"
+      },
+      "scope": {
+        "scopeKey": "synthetic|report/scope",
+        "channel": {
+          "platform": "FACEBOOK",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "accountType": "PAGE",
+        "externalAccountId": "synthetic-account"
+      },
+      "metrics": [
+        {
+          "id": "engagement",
+          "definition": "synthetic-attested-engagement-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "exposures",
+          "definition": "synthetic-attested-exposure-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "ratio",
+          "definition": "synthetic-aligned-ratio",
+          "version": "synthetic-v1",
+          "unit": "PERCENT",
+          "kind": "RATE",
+          "numerator": "engagement",
+          "denominator": "exposures"
+        }
+      ],
+      "readings": [
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-conflict-a1",
+            "collectionId": "synthetic-collection-conflict-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "10",
+          "eventAt": 1796576400999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1796576401000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/conflict-a1"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-conflict-a2",
+            "collectionId": "synthetic-collection-conflict-a2",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "20",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/conflict-a2"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-conflict-b",
+            "collectionId": "synthetic-collection-conflict-b",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-exposure-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "exposures",
+            "definition": "synthetic-attested-exposure-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "60",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/conflict-b"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-conflict-a1",
+            "collectionId": "synthetic-collection-conflict-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "999",
+          "eventAt": 1796576400999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1796576401000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/conflict-a1"
+        }
+      ],
+      "expected": {
+        "engagement": {
+          "value": null,
+          "reason": "CONFLICT"
+        },
+        "exposures": {
+          "value": "60",
+          "reason": "NONE"
+        },
+        "ratio": {
+          "value": null,
+          "reason": "CONFLICT"
+        }
+      }
+    },
+    {
+      "id": "identity-mismatch",
+      "query": {
+        "reportId": "synthetic-report-identity-mismatch",
+        "requestId": "synthetic-logical-identity-mismatch",
+        "scope": "synthetic|report/scope",
+        "channelId": "synthetic-channel",
+        "revision": 7,
+        "language": "vi",
+        "start": 1796576400000,
+        "zone": "Asia/Ho_Chi_Minh"
+      },
+      "scope": {
+        "scopeKey": "synthetic|report/scope",
+        "channel": {
+          "platform": "FACEBOOK",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "accountType": "PAGE",
+        "externalAccountId": "synthetic-account"
+      },
+      "metrics": [
+        {
+          "id": "engagement",
+          "definition": "synthetic-attested-engagement-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "exposures",
+          "definition": "synthetic-attested-exposure-interval",
+          "version": "synthetic-v1",
+          "unit": "COUNT",
+          "kind": "DELTA",
+          "numerator": null,
+          "denominator": null
+        },
+        {
+          "id": "ratio",
+          "definition": "synthetic-aligned-ratio",
+          "version": "synthetic-v1",
+          "unit": "PERCENT",
+          "kind": "RATE",
+          "numerator": "engagement",
+          "denominator": "exposures"
+        }
+      ],
+      "readings": [
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-identity-mismatch-a1",
+            "collectionId": "synthetic-collection-identity-mismatch-a1",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "other",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "10",
+          "eventAt": 1796576400999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1796576401000,
+          "collectedAt": 1796576401000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/identity-mismatch-a1"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-identity-mismatch-a2",
+            "collectionId": "synthetic-collection-identity-mismatch-a2",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-engagement-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "engagement",
+            "definition": "synthetic-attested-engagement-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "20",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576401000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/identity-mismatch-a2"
+        },
+        {
+          "identity": {
+            "namespace": "MO_PHONG",
+            "scope": {
+              "scopeKey": "synthetic|report/scope",
+              "channel": {
+                "platform": "FACEBOOK",
+                "channelId": "synthetic-channel",
+                "connectionRevision": 7
+              },
+              "accountType": "PAGE",
+              "externalAccountId": "synthetic-account"
+            },
+            "snapshotId": "synthetic-snapshot-identity-mismatch-b",
+            "collectionId": "synthetic-collection-identity-mismatch-b",
+            "subject": "POST",
+            "localPostId": "synthetic-local-post",
+            "nativePostId": "synthetic-native-post",
+            "definitionId": "synthetic-attested-exposure-interval",
+            "definitionVersion": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA"
+          },
+          "metric": {
+            "id": "exposures",
+            "definition": "synthetic-attested-exposure-interval",
+            "version": "synthetic-v1",
+            "unit": "COUNT",
+            "kind": "DELTA",
+            "numerator": null,
+            "denominator": null
+          },
+          "value": "60",
+          "eventAt": 1797181199999,
+          "actualStart": 1796576400000,
+          "actualEnd": 1797181200000,
+          "collectedAt": 1797181200000,
+          "full": true,
+          "stale": false,
+          "sourceRef": "synthetic/source/identity-mismatch-b"
+        }
+      ],
+      "expected": {
+        "rejectedBeforeFreeze": true
+      }
+    }
+  ],
+  "manualComparison": {
+    "compatibleSyntheticOnly": true,
+    "scope": {
+      "scopeKey": "synthetic|report/scope",
+      "channel": {
+        "platform": "FACEBOOK",
+        "channelId": "synthetic-channel",
+        "connectionRevision": 7
+      },
+      "accountType": "PAGE",
+      "externalAccountId": "synthetic-account"
+    },
+    "definition": {
+      "id": "engagement",
+      "definition": "synthetic-attested-engagement-interval",
+      "version": "synthetic-v1",
+      "unit": "COUNT",
+      "kind": "DELTA",
+      "numerator": null,
+      "denominator": null
+    },
+    "previous": "20",
+    "current": "30",
+    "absoluteChange": "10",
+    "relativePercent": "50",
+    "formula": "(30-20)*100/20",
+    "lifetimeLevelConvertedToDelta": false
+  }
+}

@@ -1,0 +1,37 @@
+<resources>
+    <string name="report_title">Weekly report</string>
+    <string name="report_channel">Channel</string>
+    <string name="report_week">Week starting Monday</string>
+    <string name="report_zone">Time zone</string>
+    <string name="report_generate">Generate report</string>
+    <string name="report_cancel">Cancel</string>
+    <string name="report_no_channel">Connect a channel to continue.</string>
+    <string name="report_loading">Preparing report…</string>
+    <string name="report_cancelled">Report cancelled.</string>
+    <string name="report_source_unavailable">This week’s verified data is not available yet.</string>
+    <string name="report_failed">The report could not be completed. Try again later.</string>
+    <string name="report_select">Select a channel and week to begin.</string>
+    <string name="report_invalid_week">Enter a valid Monday and time zone.</string>
+    <string name="report_missing">Insufficient data</string>
+    <string name="report_reason">Data status: %1$s</string>
+    <string name="report_sources">Sources: %1$s</string>
+    <string name="report_observation">Observation — %1$s</string>
+    <string name="report_insufficient">Insufficient data — %1$s</string>
+    <string name="report_hypothesis">Unverified hypothesis: content may contribute — %1$s</string>
+    <string name="report_collect">Next week: collect more data — %1$s</string>
+    <string name="report_review">Next week: review content — %1$s</string>
+<string name="report_history">Saved reports</string>
+<string name="report_history_unavailable">Saved reports are not available yet.</string>
+<string name="report_history_empty">No saved reports for this channel.</string>
+<string name="report_show_sources">View sources</string>
+<string name="report_period">Week: %1$s → %2$s (%3$s)</string>
+<string name="report_verified">Verified data</string>
+<string name="report_source_detail">Snapshot: %1$s\nCollection: %2$s\nMetric: %3$s (%4$s), %5$s\nObserved: %6$s\nCollected: %7$s</string>
+<string name="report_permission">Permission to use this channel’s data has not been verified.</string>
+<string name="report_budget">The AI budget is exhausted. No new report was created.</string>
+<string name="report_model">Select an available AI model and key before generating a report.</string>
+<string name="report_invalid_output">The response did not match the verified sources. No report was saved.</string>
+<string name="report_changed">The channel or data changed. Select the current channel and week again.</string>
+<string name="report_duplicate">This request already exists. Check saved reports.</string>
+<string name="report_storage_unavailable">Report storage is not available yet.</string>
+</resources>
