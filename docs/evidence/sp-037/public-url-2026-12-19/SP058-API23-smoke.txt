@@ -1,0 +1,15 @@
+
+
+com.socialpilot.app.data.repository.FeedRuntimeDeviceTest:...
+
+com.socialpilot.app.ui.SharedUrlInstrumentedTest:......
+
+com.socialpilot.app.ui.AnalyticsScopeRetirementDeviceTest:..
+
+
+
+Time: 8.731
+
+
+
+OK (11 tests)

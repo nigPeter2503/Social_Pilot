@@ -137,26 +137,37 @@ public final class DualStreamHttpTest {
     }
 
     @Test public void disconnectKeepsPartialAAndDoesNotFailB() throws Exception {
+        CountDownLatch arrived = new CountDownLatch(2);
         server.setDispatcher(new Dispatcher() {
-            @Override public MockResponse dispatch(RecordedRequest request) {
-                if (!request.getBody().readUtf8().contains("disconnect-a")) {
+            @Override public MockResponse dispatch(RecordedRequest request) throws InterruptedException {
+                boolean disconnect = request.getBody().readUtf8().contains("disconnect-a");
+                // Keep both requests in flight before cutting A's connection.
+                arrived.countDown();
+                if (!arrived.await(5, TimeUnit.SECONDS)) return new MockResponse().setResponseCode(503);
+                if (!disconnect) {
                     return stream().setBody(result("keep", " B"));
                 }
+                // MockWebServer disconnects halfway through the body, after exactly one SSE event.
                 String first = delta("prefix");
-                StringBuilder body = new StringBuilder(first);
-                for (int i = 0; i < 300; i++) body.append(' ');
-                return stream().setBody(body.toString()).setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY);
+                return stream().setBody(first + first).setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY);
             }
         });
         try (DualStreamCoordinator coordinator = coordinator(adapter(10_000))) {
-            coordinator.start(request("A", "a1", "disconnect-a"), request("B", "b1", "keep-b"));
-            DualStreamCoordinator.Snapshot result = await(coordinator, s -> s.first.canRetry && s.second.phase == COMPLETED);
+            assertTrue(coordinator.start(request("A", "a1", "disconnect-a"), request("B", "b1", "keep-b")));
+            // Wait for terminal outcomes, then assert success so a failed peer is not reported as a timeout.
+            DualStreamCoordinator.Snapshot result = await(coordinator,
+                    s -> (s.first.canRetry || s.first.phase == COMPLETED) && s.second.phase != RUNNING);
+            assertEquals("B error: " + (result.second.error == null ? result.second.problem : result.second.error.code),
+                    COMPLETED, result.second.phase);
             assertEquals(FAILED, result.first.phase);
+            assertTrue(result.first.canRetry);
             // A body shorter than its declared Content-Length is a protocol error in the adapter.
+            assertNotNull(result.first.error);
             assertEquals(AiError.Code.PROTOCOL_ERROR, result.first.error.code);
             assertEquals("prefix", result.first.text);
             assertTrue(result.first.partial);
             assertEquals("keep B", result.second.text);
+            assertEquals(2, server.getRequestCount());
         }
     }
 

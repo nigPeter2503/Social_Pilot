@@ -1,5 +1,7 @@
 # SP-033 — Mapping checkpoint và khôi phục pipeline
 
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md) · The registry remains blocked and the shared database stays on v7.
+
 Issue [#35](https://github.com/nigPeter2503/Social_Pilot/issues/35) · F2.B4/B5 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-031 ([pipeline văn bản](agent-pipeline-text-stages.md)), SP-029 ([ledger](ai-budget-ledger-contract.md)). Người cần chốt cùng: Thiện (schema/boundary), Minh (sự kiện ngắt kênh).
 
 > **Trạng thái: PARTIAL.** Đã có policy, giữ phiên qua tạo lại Activity và kiểm chứng Room thử qua hai tiến trình, gồm gói sáu bước của nhánh đã hoàn tất. Store Room production, khôi phục UI sau process death và thử tiếp tục phiên từ ứng dụng còn mở trong #35.
@@ -62,7 +64,9 @@ Checkpoint không quyết toán chi phí. Ledger SP-029 tự khôi phục lúc k
 
 Theo [Room contract](room-schema-contract.md), checkpoint, partial text và log riêng của kênh được dọn khi ngắt. `CheckpointStore.forgetChannel(channelId, retiredConnectionRevision)` ghi mốc revision đã ngắt cùng lượt dọn. Snapshot đến sau bị lọc nhánh cùng kênh ở revision đã ngắt hoặc cũ hơn. Lượt dọn giữ revision checkpoint để nhánh còn lại lưu được cập nhật kế tiếp. Session rỗng bị xóa và không nhận ghi trễ. Kết nối mới hơn vẫn được lưu. Ledger dùng `BudgetLedger.forgetChannel` riêng. Hook ngắt kênh theo revision của SP-024 đã vào main qua #108. Nối hook đó với store checkpoint production thuộc phần tích hợp.
 
-## 7. Đề xuất schema Room — CHƯA ÁP DỤNG, cần chốt với Thiện
+## 7. Đề xuất schema Room ban đầu
+
+Bảng dưới là đề xuất trước khi triển khai. Schema đã nối vào `AppDatabase` v10 ghi ở [mục 15](#15-nối-store-vào-appdatabase-v10).
 
 Đề xuất lưu checkpoint trong `socialpilot.db` của editor để đối chiếu scope và áp dụng version cùng transaction. `main` tại `b5dc95fe` ở v6. Lượt `4 → 5` đã vào main qua SP-041 và `5 → 6` qua SP-026. Checkpoint chờ lượt schema riêng sau hai lượt bàn giao cho Nghị. [Thứ tự analytics](https://github.com/nigPeter2503/Social_Pilot/pull/119#issuecomment-7489400830)
 
@@ -161,3 +165,9 @@ Ca trên tạo snapshot thử với Facebook còn `RUNNING` và Instagram đã h
 Ngày 11/12/2026, trên nhánh phát triển từ `6939a62a`, unit test nhận đủ bốn cập nhật đúng thứ tự, hai checkpoint khi đang stream và toàn bộ văn bản ở terminal. Trên emulator API 37 x86_64, ca mới gửi hai delta từ provider fixture qua gateway thật. UI snapshot có cả hai đoạn. Room thử đọc lại đoạn đầu cùng `requestId` sau khi đóng và mở file trước terminal. Restore trả `INTERRUPTED`, giữ khoản `UNCERTAIN` và không chọn hoặc gọi provider mới. Ca seed/force-stop/recover ở mục 13 cũng chạy lại đạt ở hai PID.
 
 Lượt này dùng Windows build 26300, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và SDK 36. Bốn tác vụ ở mục 11 đạt, gồm 782 unit test và lint 0 lỗi, 73 cảnh báo. Build production hiện dùng Room v7 sau #119. Lượt Room 7 → 8 còn ở #127 của Nghị. Writer production, slot migration checkpoint và khôi phục qua UI vẫn chờ tích hợp.
+
+## 15. Nối store vào AppDatabase v10
+
+Ngày 25/12/2026, SP-033 và SP-034 nối `RoomAgentStore` vào `AppDatabase` tại [`40b8b2d3`](https://github.com/nigPeter2503/Social_Pilot/commit/40b8b2d37f58f8a9a9c9e104b929dcb8a6ec6d8b). Lượt 9 → 10 đi sau lượt 8 → 9 của SP-026 ở #166. Bảng, cách xóa và mốc ngắt kênh ghi trong [Room contract](room-schema-contract.md#sp-033-và-sp-034--lượt-910-cho-phiên-agent). Kết quả chạy, gồm ca dừng tiến trình giữa stream, nằm trong [hồ sơ kiểm chứng](evidence/sp-033-034-room-v10-2026-12-25.md).
+
+Kênh cần kết nối lại vẫn giữ phiên đã lưu, nhưng màn hình chỉ mở lại phiên khi kênh có credential đọc được. Stream từ provider thật và retry hai kênh qua UI sau khi khôi phục giữ `NOT_RUN`.
