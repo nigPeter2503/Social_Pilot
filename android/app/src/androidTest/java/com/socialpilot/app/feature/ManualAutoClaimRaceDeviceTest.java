@@ -1,4 +1,5 @@
 package com.socialpilot.app.feature;
+import static com.socialpilot.app.data.repository.commentai.ReplyTransportFixtures.*;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.*;import org.junit.runner.RunWith;
@@ -27,7 +28,7 @@ public class ManualAutoClaimRaceDeviceTest extends CandidateDatabaseTest {
   var other=additionalConnection();var start=new CountDownLatch(1);var pool=Executors.newFixedThreadPool(2);var identity=identity("same-comment");
   try{
    var manual=pool.submit(()->{start.await();return new Winner(true,db,replies(db).reserve("manual",1,"manual-attempt",identity,new SqlQuotaStore(db,b->true).reservation(bucket(),1)));});
-   var auto=pool.submit(()->{start.await();var quota=new SqlQuotaStore(other,b->true);var gate=new SqlAutoReplyAdmission(other,configAt(other),quota,cfg->new SqlAutoReplyAdmission.Fresh(autoInput(cfg,c),bucket()),replies(other));return new Winner(false,other,replies(other).reserve("auto",1,"auto-attempt",identity,gate.reservation("a",1,new AutoReplyPolicy().evaluate(on,autoInput(on,c)))));});
+   var auto=pool.submit(()->{start.await();var quota=new SqlQuotaStore(other,b->true);var gate=new SqlAutoReplyAdmission(other,configAt(other),quota,cfg->new SqlAutoReplyAdmission.Fresh(autoInput(cfg,c),bucket()),replies(other),other);return new Winner(false,other,replies(other).reserve("auto",1,"auto-attempt",identity,gate.reservation("a",1,new AutoReplyPolicy().evaluate(on,autoInput(on,c)))));});
    start.countDown();var m=manual.get(10,TimeUnit.SECONDS);var a=auto.get(10,TimeUnit.SECONDS);assertEquals(1,(m.ticket()!=null?1:0)+(a.ticket()!=null?1:0));var winner=m.ticket()!=null?m:a;
    assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_claims"));assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_attempts"));assertEquals(1,number(db,"SELECT COUNT(*) FROM quota_reservations"));assertEquals(1,new SqlQuotaStore(db,b->true).held(bucket()));
    var connection=winner.connection();var reply=replies(connection);var quota=new SqlQuotaStore(connection,b->true);int[] sends={0};
@@ -35,8 +36,8 @@ public class ManualAutoClaimRaceDeviceTest extends CandidateDatabaseTest {
     var dispatched=reply.transition(winner.ticket(),ReplyDispatchFence.Event.DISPATCH);assertNotNull(dispatched);assertEquals("manual exact",reply.dispatchPayload(dispatched).exactText());sends[0]++;
     transaction(connection,()->{assertNotNull(reply.transition(dispatched,ReplyDispatchFence.Event.LOST_RESULT));assertTrue(quota.settle(dispatched.attemptId(),QuotaProtocol.Outcome.UNCERTAIN,false));return null;});
    }else{
-    var gate=new SqlAutoReplyAdmission(connection,configAt(connection),quota,cfg->new SqlAutoReplyAdmission.Fresh(autoInput(cfg,c),bucket()),reply);
-    var executor=new SqlAutoReplyExecutor(connection,gate,reply,quota,(payload,callback)->{assertEquals("auto exact",payload.exactText());sends[0]++;callback.complete(false);});
+    var gate=new SqlAutoReplyAdmission(connection,configAt(connection),quota,cfg->new SqlAutoReplyAdmission.Fresh(autoInput(cfg,c),bucket()),reply,connection);
+    var executor=new SqlAutoReplyExecutor(connection,gate,reply,quota, auto((payload,callback)->{assertEquals("auto exact",payload.exactText());sends[0]++;callback.complete(null);}));
     assertTrue(executor.execute(winner.ticket(),result->assertEquals(SqlAutoReplyExecutor.Result.UNKNOWN,result)));assertFalse(executor.execute(winner.ticket(),result->{}));
    }
    assertEquals(1,sends[0]);assertEquals("UNKNOWN",text(db,"SELECT state FROM reply_claims"));assertEquals("UNKNOWN",text(db,"SELECT state FROM quota_reservations"));assertEquals(1,quota.held(bucket()));assertEquals(0,number(db,"SELECT used FROM quota_buckets"));

@@ -15,11 +15,13 @@ public final class SqlReplyStore {
         public ProtectedIdentity { required(actionKey);required(targetKey); }
     }
     public interface Protector { ProtectedIdentity protect(ReplyActionIdentity identity); }
+    /** DAO-only on this SQLite connection; never acquire ChannelRepository or perform IO here. */
     public interface Authority { boolean permits(CommentContext context); }
     /** Participant uses THIS database transaction; false aborts draft/claim/attempt/quota together. */
     public interface Reservation { boolean reserve(SupportSQLiteDatabase database,String attemptId); }
     public record Ticket(String actionKey,String attemptId,long generation,long revision,String approvedHash,long casVersion) {}
     public static final String[] SCHEMA={
+        "CREATE TABLE reply_receipts(attemptId TEXT NOT NULL PRIMARY KEY,draftId TEXT NOT NULL,replyId TEXT NOT NULL,verification TEXT NOT NULL,FOREIGN KEY(draftId) REFERENCES reply_drafts(draftId) ON DELETE CASCADE)",
         "CREATE TABLE reply_drafts(draftId TEXT NOT NULL PRIMARY KEY,channelId TEXT NOT NULL,connectionRevision INTEGER NOT NULL,contextJson TEXT NOT NULL,contentRevision INTEGER NOT NULL,generation INTEGER NOT NULL,text TEXT NOT NULL)",
         "CREATE TABLE reply_approvals(draftId TEXT NOT NULL,approvedVersion INTEGER NOT NULL,generation INTEGER NOT NULL,exactText TEXT NOT NULL,approvedHash TEXT NOT NULL,contextJson TEXT NOT NULL,PRIMARY KEY(draftId,approvedVersion),FOREIGN KEY(draftId) REFERENCES reply_drafts(draftId) ON DELETE CASCADE)",
         "CREATE TABLE reply_attempts(attemptId TEXT NOT NULL PRIMARY KEY,actionKey TEXT NOT NULL,targetKey TEXT NOT NULL,draftId TEXT NOT NULL,approvedVersion INTEGER NOT NULL,generation INTEGER NOT NULL,connectionRevision INTEGER NOT NULL,approvedHash TEXT,state TEXT NOT NULL CHECK(state IN ('RESERVED','DISPATCHING','REVOKED','UNKNOWN','SUCCESS')),UNIQUE(draftId,approvedVersion),UNIQUE(actionKey,attemptId))",
@@ -52,15 +54,64 @@ public final class SqlReplyStore {
         });}catch(Conflict unavailable){return null;}
     }
     public record ApprovedReply(CommentContext context,String exactText) {}
+    /** Preparation read only. Dispatch rechecks the exact revision, hash and authority under scopeLock. */
+    public ApprovedReply approvedPayload(String draftId,long approvedVersion){return transaction(db,()->{
+        try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT a.contextJson,a.exactText FROM reply_approvals a JOIN reply_drafts d ON d.draftId=a.draftId AND d.contentRevision=a.approvedVersion AND d.generation=a.generation AND d.text=a.exactText WHERE a.draftId=? AND a.approvedVersion=?",new Object[]{draftId,approvedVersion}))){
+            if(!row.moveToFirst())return null;
+            var context=gson.fromJson(row.getString(0),CommentContext.class);
+            return authority.permits(context)?new ApprovedReply(context,row.getString(1)):null;
+        }
+    });}
+
     public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     /** Read the exact approved payload only for the committed, still-current dispatch ticket. */
-    public ApprovedReply dispatchPayload(Ticket ticket){return transaction(db,()->{
-        if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state='DISPATCHING'",ticket.actionKey(),ticket.attemptId(),ticket.casVersion())!=1)return null;
+    public ApprovedReply dispatchPayload(Ticket ticket){return payload(ticket,"DISPATCHING");}
+    public ApprovedReply reservedPayload(Ticket ticket){return payload(ticket,"RESERVED");}
+    private ApprovedReply payload(Ticket ticket,String state){return transaction(db,()->{
+        if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state=?",ticket.actionKey(),ticket.attemptId(),ticket.casVersion(),state)!=1)return null;
         try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT a.contextJson,a.exactText,a.approvedHash FROM reply_attempt_payload p JOIN reply_approvals a ON p.draftId=a.draftId AND p.approvedVersion=a.approvedVersion JOIN reply_drafts d ON d.draftId=a.draftId AND d.contentRevision=a.approvedVersion AND d.generation=a.generation AND d.text=a.exactText WHERE p.attemptId=? AND a.generation=?",new Object[]{ticket.attemptId(),ticket.generation()}))){
             if(!row.moveToFirst()||!ticket.approvedHash().equals(row.getString(2)))return null;var context=gson.fromJson(row.getString(0),CommentContext.class);return authority.permits(context)?new ApprovedReply(context,row.getString(1)):null;
         }
     });}
     public boolean current(CommentContext context){return context!=null&&transaction(db,()->authority.permits(context));}
+    /** Candidate schema only. ID and terminal claim commit atomically; private receipt follows draft cleanup. */
+    public Ticket confirm(Ticket ticket,String replyId) {
+        required(replyId);
+        try { return transaction(db,()->{
+            var payload=dispatchPayload(ticket);if(payload==null)throw new Conflict();
+            var terminal=transition(ticket,ReplyDispatchFence.Event.CONFIRMED_SUCCESS);
+            if(terminal==null)throw new Conflict();
+            db.execSQL("INSERT INTO reply_receipts SELECT attemptId,draftId,?,'NOT_CHECKED' FROM reply_attempt_payload WHERE attemptId=?",
+                    new Object[]{replyId,ticket.attemptId()});
+            if(number(db,"SELECT COUNT(*) FROM reply_receipts WHERE attemptId=?",ticket.attemptId())!=1)throw new Conflict();
+            return terminal;
+        }); } catch(Conflict conflict) { return null; }
+    }
+    public void verification(Ticket ticket,String status) {
+        com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.valueOf(status);
+        transaction(db,()->{
+            update(db,"UPDATE reply_receipts SET verification=? WHERE attemptId=? AND EXISTS (SELECT 1 FROM reply_claims WHERE currentAttemptId=? AND casVersion=? AND state='SUCCESS')",
+                    status,ticket.attemptId(),ticket.attemptId(),ticket.casVersion());return null;
+        });
+    }
+    public com.socialpilot.app.data.repository.commentai.ReplySendResult receipt(String draftId,CommentContext context) {
+        return transaction(db,()->{
+            if(context==null||!authority.permits(context))return null;
+            try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT r.replyId,r.verification,a.state FROM reply_attempts a JOIN reply_drafts d ON d.draftId=a.draftId LEFT JOIN reply_receipts r ON r.attemptId=a.attemptId WHERE d.draftId=? AND d.contextJson=? ORDER BY a.rowid DESC LIMIT 1",new Object[]{draftId,gson.toJson(context)}))){
+                if(!row.moveToFirst())return null;
+                var outcome="SUCCESS".equals(row.getString(2))?com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS:com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN;
+                return new com.socialpilot.app.data.repository.commentai.ReplySendResult(outcome,row.isNull(0)?null:row.getString(0),row.isNull(1)?com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.NOT_CHECKED:com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.valueOf(row.getString(1)));
+            }
+        });
+    }
+    public com.socialpilot.app.data.repository.commentai.ReplySendResult receipt(CommentContext context) {
+        if(context==null)return null;
+        return transaction(db,()->{
+            if(!authority.permits(context))return null;
+            String id=text(db,"SELECT draftId FROM reply_drafts WHERE contextJson=? ORDER BY contentRevision DESC,draftId LIMIT 1",gson.toJson(context));
+            return id==null?null:receipt(id,context);
+        });
+    }
     public com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.Draft loadDraft(String id,CommentContext expected){
         if(expected==null)return null;
         return transaction(db,()->{
@@ -128,9 +179,13 @@ public final class SqlReplyStore {
         return update(db,"UPDATE reply_claims SET state='UNKNOWN',casVersion=CASE WHEN casVersion<9223372036854775807 THEN casVersion+1 ELSE casVersion END WHERE state IN ('RESERVED','DISPATCHING') AND currentAttemptId IN (SELECT attemptId FROM reply_attempts WHERE generation=?)",deadGeneration);
     });}
     /** Scope invalidation and payload deletion share one transaction; retained keyed claims never cascade. */
-    public void deleteRetired(String channel,long throughRevision){transaction(db,()-> {
+    public void invalidateRetired(String channel,long throughRevision){transaction(db,()-> {
         update(db,"UPDATE reply_claims SET state=CASE WHEN state='RESERVED' THEN 'REVOKED' ELSE 'UNKNOWN' END,casVersion=CASE WHEN casVersion<9223372036854775807 THEN casVersion+1 ELSE casVersion END WHERE state IN ('RESERVED','DISPATCHING') AND currentAttemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON d.draftId=p.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
         update(db,"UPDATE reply_attempts SET state=(SELECT c.state FROM reply_claims c WHERE c.currentAttemptId=reply_attempts.attemptId) WHERE attemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON p.draftId=d.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
+        return null;
+    });}
+    public void deleteRetired(String channel,long throughRevision){transaction(db,()-> {
+        invalidateRetired(channel,throughRevision);
         update(db,"UPDATE reply_attempts SET approvedHash=NULL WHERE attemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON p.draftId=d.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
         db.execSQL("DELETE FROM reply_drafts WHERE channelId=? AND connectionRevision<=?",new Object[]{channel,throughRevision});return null;
     });}

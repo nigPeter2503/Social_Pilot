@@ -13,7 +13,9 @@ public final class SqlAutoReplyAdmission {
     public static final String SCHEMA="CREATE TABLE auto_reply_attempts(attemptId TEXT NOT NULL PRIMARY KEY,channelId TEXT NOT NULL,connectionRevision INTEGER NOT NULL,configVersion INTEGER NOT NULL,decisionJson TEXT NOT NULL,FOREIGN KEY(attemptId) REFERENCES reply_attempts(attemptId))";
     private final SupportSQLiteDatabase db;private final SqlAutoReplyConfig configs;private final SqlQuotaStore quota;
     private final Context contexts;private final SqlReplyStore replies;private final AutoReplyPolicy policy=new AutoReplyPolicy();private final Gson gson=new Gson();
-    public SqlAutoReplyAdmission(SupportSQLiteDatabase db,SqlAutoReplyConfig configs,SqlQuotaStore quota,Context contexts,SqlReplyStore replies){this.db=Objects.requireNonNull(db);this.configs=configs;this.quota=quota;this.contexts=contexts;this.replies=replies;}
+    private final Object scopeLock;
+    public SqlAutoReplyAdmission(SupportSQLiteDatabase db,SqlAutoReplyConfig configs,SqlQuotaStore quota,Context contexts,SqlReplyStore replies,Object scopeLock){this.db=Objects.requireNonNull(db);this.configs=Objects.requireNonNull(configs);this.quota=Objects.requireNonNull(quota);this.contexts=Objects.requireNonNull(contexts);this.replies=Objects.requireNonNull(replies);this.scopeLock=Objects.requireNonNull(scopeLock);if(!configs.usesDatabase(db)||!replies.usesDatabase(db)||!quota.usesDatabase(db)||configs.scopeLock()!=scopeLock)throw new IllegalArgumentException("One shared SQLite connection and policy lock required");}
+    public Object scopeLock(){return scopeLock;}
     public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     public static void createCandidateSchema(SupportSQLiteDatabase db){db.execSQL(SCHEMA);}
     public SqlReplyStore.Reservation reservation(String channel,long revision,AutoReplyPolicy.Decision proposed){return (connection,attempt)-> {
@@ -35,5 +37,5 @@ public final class SqlAutoReplyAdmission {
         return replies.transition(ticket,ReplyDispatchFence.Event.DISPATCH);
     });}
     /** Delete policy/context payload; quota holds and keyed claim metadata remain. */
-    public void deleteRetired(String channel,long revision){transaction(db,()-> {db.execSQL("DELETE FROM auto_reply_attempts WHERE channelId=? AND connectionRevision<=?",new Object[]{channel,revision});configs.deleteRetired(channel,revision);replies.deleteRetired(channel,revision);return null;});}
+    public void deleteRetired(String channel,long revision){synchronized(scopeLock){transaction(db,()-> {db.execSQL("DELETE FROM auto_reply_attempts WHERE channelId=? AND connectionRevision<=?",new Object[]{channel,revision});configs.deleteRetired(channel,revision);replies.deleteRetired(channel,revision);return null;});}}
 }
