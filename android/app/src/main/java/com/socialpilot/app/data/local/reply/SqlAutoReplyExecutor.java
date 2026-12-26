@@ -5,6 +5,9 @@ import com.socialpilot.app.domain.autoreply.QuotaProtocol;
 import com.socialpilot.app.domain.commentai.ReplyDispatchFence;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
+
+import com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher;
+import com.socialpilot.app.data.repository.commentai.ReplyCompletion;
 import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 
 /** Candidate only. Final checks and transport handoff share the lifecycle scope lock. */
@@ -12,7 +15,7 @@ public final class SqlAutoReplyExecutor {
     public enum Result { BLOCKED, SUCCESS, UNKNOWN, STORAGE_UNAVAILABLE }
     public interface Completion { void complete(String verifiedReplyId); }
     /** Supply an ID only after verifying the exact reply and parent; null means uncertainty. */
-    public interface Transport { void send(SqlReplyStore.ApprovedReply approved, Completion result); }
+    public interface Transport extends CandidateReplyDispatcher.Transport {}
     public interface Observer { void completed(Result result); }
     private final SupportSQLiteDatabase db;
     private final SqlAutoReplyAdmission gate;
@@ -36,38 +39,43 @@ public final class SqlAutoReplyExecutor {
     public boolean execute(SqlReplyStore.Ticket reserved, Observer observer) {
         Objects.requireNonNull(reserved);
         Objects.requireNonNull(observer);
-        synchronized (scopeLock) {
-            final SqlReplyStore.Ticket dispatch;
-            try {
-                dispatch = gate.beginDispatch(reserved);
-                if (dispatch == null) {
-                    cancelReserved(reserved);
-                    observer.completed(Result.BLOCKED);
-                    return false;
-                }
-            } catch (RuntimeException storage) {
-                observer.completed(Result.STORAGE_UNAVAILABLE);
-                return false;
+        final CandidateReplyDispatcher.Prepared prepared;
+        final SqlReplyStore.ApprovedReply initial;
+        try {
+            initial=replies.reservedPayload(reserved);
+            // An invalid reservation is still handled through beginDispatch/cancelReserved below.
+            prepared=initial==null?null:transport.prepare(initial);
+        }catch(Exception unavailable){
+            Result reason=Result.BLOCKED;
+            synchronized(scopeLock){
+                try{cancelReserved(reserved);}catch(RuntimeException storage){reason=Result.STORAGE_UNAVAILABLE;}
             }
-            AtomicBoolean once = new AtomicBoolean();
-            Completion finish = replyId -> {
-                if (!once.compareAndSet(false, true)) return;
-                observer.completed(settle(dispatch, replyId));
-            };
-            try {
-                var payload = replies.dispatchPayload(dispatch);
-                if (payload == null) {
-                    finish.complete(null);
-                    return false;
-                }
-                if (db.inTransaction()) throw new IllegalStateException("Transport inside transaction");
-                transport.send(payload, finish);
-                return true;
-            } catch (RuntimeException uncertain) {
-                finish.complete(null);
-                return false;
-            }
+            observer.completed(reason);return false;
         }
+        SqlReplyStore.Ticket dispatch=null;
+        var result=new ReplyCompletion();
+        var once=new AtomicBoolean();
+        boolean handedOff=false;
+        Result blocked=null;
+        synchronized(scopeLock){
+            try {
+                dispatch=prepared==null?null:gate.beginDispatch(reserved);
+                if(dispatch==null){cancelReserved(reserved);blocked=Result.BLOCKED;}
+                else {
+                    var payload=replies.dispatchPayload(dispatch);
+                    if(payload!=null&&CandidateReplyDispatcher.same(initial,payload)){
+                        if(db.inTransaction())throw new IllegalStateException("Transport inside transaction");
+                        try{prepared.start(id->{if(once.compareAndSet(false,true))result.complete(id);});handedOff=true;}
+                        catch(RuntimeException uncertain){result.complete(null);}
+                    }else result.complete(null);
+                }
+            }catch(RuntimeException storage){blocked=Result.STORAGE_UNAVAILABLE;}
+        }
+        if(blocked!=null){observer.completed(blocked);return false;}
+        // Register observers only after releasing scopeLock, including synchronous fixture callbacks.
+        var ticket=dispatch;
+        result.observe(id->observer.completed(settle(ticket,id)));
+        return handedOff;
     }
 
     private void cancelReserved(SqlReplyStore.Ticket reserved) {

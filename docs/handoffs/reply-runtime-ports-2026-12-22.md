@@ -1,5 +1,24 @@
 # Reply runtime ports and owner decisions
 
+## Continuation, 26 December 2026
+
+The inventory and proposals below retain their original 22 December source/date meaning.
+K1 alias/continuity, L1 lock order and T1 deletion/quota order were accepted by Đạt in
+the 25 December review of #167; they are no longer requests to redesign those decisions.
+Main now contains v11 at `5937170f0559de1a9cea0ec925ec21c55da8b301`.
+
+L1 is implemented in this continuation: prepare credentials outside scopeLock/Room,
+DAO-only authority in the same DB, final ticket + DISPATCHING + nonblocking enqueue
+inside the shared lock, HTTP/readback wait outside, and settlement by ticket/CAS.
+ChannelRepository's RetiredWork must expose that same lock before reply is installed;
+authority mutation itself takes the lock before its transaction, not just the later
+cleanup hook. Existing constructors remain unbound and production reply stays unavailable.
+See [red/green evidence](../evidence/sp-043/shared-l1-2026-12-26/README.md).
+
+The current-authority/grants/lifecycle/source inputs and approved UTC origin/route/TLS/
+freshness plus reconciliation after restore/TTL are still required. This patch does
+not configure production, allocate v12, apply the full T1 purge or enable auto/live.
+
 Status: IMPLEMENTED_PORTS / PROPOSED_COMPOSITION, not production release. Based on
 M2 `cbf4ae503632e537eed3db5efd5bfc575bff2d5a`, #149 `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`,
 #151 `a75db5f2bce25cf5343d7d69518bc99cef0564a7`, main `9086b14e5f4be1a9451906d341fda60a2876e315`.

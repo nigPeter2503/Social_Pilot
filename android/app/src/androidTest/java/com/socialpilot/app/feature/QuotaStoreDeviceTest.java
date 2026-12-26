@@ -30,6 +30,20 @@ public class QuotaStoreDeviceTest extends CandidateDatabaseTest {
         var quota=new SqlQuotaStore(db,b->true);assertTrue(quota.settle(ticket.attemptId(),QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED,true));assertEquals(0,quota.held(bucket()));
     }
 
+    @Test public void dispatchedClaimRejectsRefundAndStaleReservedCas() {
+        var reserved=reserve("dispatch-no-refund",1);
+        assertNotNull(replies().transition(reserved,ReplyDispatchFence.Event.DISPATCH));
+        assertNull(replies().transition(reserved,ReplyDispatchFence.Event.REVOKE));
+        var quota=new SqlQuotaStore(db,b->true);
+        assertTrue(quota.settle(reserved.attemptId(),QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED,true));
+        assertEquals(1,quota.held(bucket()));
+        assertEquals("DISPATCHING",text(db,"SELECT state FROM reply_claims"));
+        assertEquals("UNKNOWN",text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(0,number(db,"SELECT used FROM quota_buckets"));
+        assertFalse(quota.settle(reserved.attemptId(),QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED,true));
+        assertEquals(1,quota.held(bucket()));
+    }
+
     @Test public void disconnectRemovesContentButUnknownBlocksReconnectAcrossDayAndThirtyDayBoundary() {
         var ticket=reserve("same-comment",1);
         assertNotNull(ticket);

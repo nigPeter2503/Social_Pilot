@@ -1,4 +1,5 @@
 package com.socialpilot.app.data.repository.commentai;
+import static com.socialpilot.app.data.repository.commentai.ReplyTransportFixtures.*;
 
 import android.os.SystemClock;
 import android.view.*;
@@ -47,7 +48,7 @@ public class ReplyHttpCrashFixtureTest {
             assertTrue(store.saveDraft("crash-draft",c,0,1,ReplyHttpFixture.TEXT));assertTrue(store.approve("crash-draft",1,1,ReplyHttpFixture.TEXT));
             loop.server.enqueue(new MockResponse().setBody("{\"id\":\"789\"}"));
             var http=new MetaManualReplyTransport(loop.client,x->new MetaManualReplyTransport.Grant(x.key(),"fixture-token"),loop.server.url("/"));
-            var dispatcher=new CandidateReplyDispatcher(store,new Object(),payload->{
+            var dispatcher=new CandidateReplyDispatcher(store,new Object(), immediate(payload->{
                 String replyId=http.send(payload);assertEquals("789",replyId);
                 var request=loop.server.takeRequest(5,TimeUnit.SECONDS);assertNotNull(request);assertEquals("POST",request.getMethod());assertEquals("/v27.0/456/comments",request.getPath());assertEquals(1,loop.server.getRequestCount());
                 assertEquals("DISPATCHING",text(db,"SELECT state FROM reply_claims"));assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_receipts"));
@@ -58,7 +59,7 @@ public class ReplyHttpCrashFixtureTest {
                 // Test-only decorator pauses after the real HTTP adapter returned the fake provider ID.
                 // No DB transaction is open and the production dispatcher has not received that ID yet.
                 new CountDownLatch(1).await(60,TimeUnit.SECONDS);throw new AssertionError("Host must force-stop at the barrier");
-            },new ReplyReadbackVerifier((p,id)->{throw new AssertionError("Readback must not start before receipt commit");}));
+            }),new ReplyReadbackVerifier((p,id)->{throw new AssertionError("Readback must not start before receipt commit");}));
             dispatcher.sendResult("crash-draft",1,"crash-attempt",ReplyHttpFixture.identity(c),(connection,attempt)->true);
             fail("Seed is expected to be interrupted by host");
         }
@@ -73,7 +74,7 @@ public class ReplyHttpCrashFixtureTest {
             assertEquals("DISPATCHING",text(db,"SELECT state FROM reply_claims"));assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_receipts"));
             var store=ReplyHttpFixture.store(db);assertEquals(1,store.interruptPending(1));assertEquals("UNKNOWN",text(db,"SELECT state FROM reply_claims"));
             var access=new SqlReplyDraftAccess(store);var sends=new java.util.concurrent.atomic.AtomicInteger();
-            var dispatcher=new CandidateReplyDispatcher(store,new Object(),payload->{sends.incrementAndGet();throw new AssertionError("Recovery must never send");});
+            var dispatcher=new CandidateReplyDispatcher(store,new Object(), immediate(payload->{sends.incrementAndGet();throw new AssertionError("Recovery must never send");}));
             container.replyDrafts=access;container.replySender=access.sender(dispatcher,"e104",(connection,attempt)->true);container.replyContextAuthority=ReplyHttpFixture::stamps;
             var model=new AtomicReference<InboxViewModel>();
             try(var scenario=ActivityScenario.launch(InboxActivity.class)){

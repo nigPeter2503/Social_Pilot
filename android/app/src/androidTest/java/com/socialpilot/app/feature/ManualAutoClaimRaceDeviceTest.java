@@ -1,4 +1,5 @@
 package com.socialpilot.app.feature;
+import static com.socialpilot.app.data.repository.commentai.ReplyTransportFixtures.*;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.*;import org.junit.runner.RunWith;
@@ -36,7 +37,7 @@ public class ManualAutoClaimRaceDeviceTest extends CandidateDatabaseTest {
     transaction(connection,()->{assertNotNull(reply.transition(dispatched,ReplyDispatchFence.Event.LOST_RESULT));assertTrue(quota.settle(dispatched.attemptId(),QuotaProtocol.Outcome.UNCERTAIN,false));return null;});
    }else{
     var gate=new SqlAutoReplyAdmission(connection,configAt(connection),quota,cfg->new SqlAutoReplyAdmission.Fresh(autoInput(cfg,c),bucket()),reply,connection);
-    var executor=new SqlAutoReplyExecutor(connection,gate,reply,quota,(payload,callback)->{assertEquals("auto exact",payload.exactText());sends[0]++;callback.complete(null);});
+    var executor=new SqlAutoReplyExecutor(connection,gate,reply,quota, auto((payload,callback)->{assertEquals("auto exact",payload.exactText());sends[0]++;callback.complete(null);}));
     assertTrue(executor.execute(winner.ticket(),result->assertEquals(SqlAutoReplyExecutor.Result.UNKNOWN,result)));assertFalse(executor.execute(winner.ticket(),result->{}));
    }
    assertEquals(1,sends[0]);assertEquals("UNKNOWN",text(db,"SELECT state FROM reply_claims"));assertEquals("UNKNOWN",text(db,"SELECT state FROM quota_reservations"));assertEquals(1,quota.held(bucket()));assertEquals(0,number(db,"SELECT used FROM quota_buckets"));

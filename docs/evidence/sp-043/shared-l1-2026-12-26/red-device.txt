@@ -1,0 +1,19 @@
+
+com.socialpilot.app.data.repository.commentai.ReplyL1DeviceTest:
+Error in pendingHttpDoesNotBlockDisconnectAndLateReceiptCannotRestoreContent(com.socialpilot.app.data.repository.commentai.ReplyL1DeviceTest):
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.FutureTask.get(FutureTask.java:206)
+	at com.socialpilot.app.data.repository.commentai.ReplyL1DeviceTest.pendingHttpDoesNotBlockDisconnectAndLateReceiptCannotRestoreContent(ReplyL1DeviceTest.java:47)
+
+
+Time: 2.268
+There was 1 failure:
+1) pendingHttpDoesNotBlockDisconnectAndLateReceiptCannotRestoreContent(com.socialpilot.app.data.repository.commentai.ReplyL1DeviceTest)
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.FutureTask.get(FutureTask.java:206)
+	at com.socialpilot.app.data.repository.commentai.ReplyL1DeviceTest.pendingHttpDoesNotBlockDisconnectAndLateReceiptCannotRestoreContent(ReplyL1DeviceTest.java:47)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

@@ -1,4 +1,5 @@
 package com.socialpilot.app.ui.inbox;
+import static com.socialpilot.app.data.repository.commentai.ReplyTransportFixtures.*;
 
 import android.os.SystemClock;
 import android.view.*;
@@ -61,7 +62,7 @@ public class InboxTouchRestoreFixtureTest {
         var store=new SqlReplyStore(db,c->c.channelId.equals("touch-fixture")&&c.connectionRevision==1,
                 id->new SqlReplyStore.ProtectedIdentity("synthetic-action","synthetic-target"));
         var access=new SqlReplyDraftAccess(store);
-        var dispatcher=new CandidateReplyDispatcher(store,new Object(),p->{if(!seed)throw new AssertionError("Restoration must never send");assertEquals(EXACT,p.exactText());return "789";},
+        var dispatcher=new CandidateReplyDispatcher(store,new Object(), immediate(p->{if(!seed)throw new AssertionError("Restoration must never send");assertEquals(EXACT,p.exactText());return "789";}),
                 new ReplyReadbackVerifier((p,id)->new ReplyReadbackVerifier.Observation(p.context().key(),id,"456",EXACT)));
         container.replyDrafts=access;container.replySender=access.sender(dispatcher,"fixture",(connection,attempt)->true);
         container.replyContextAuthority=f->new SelectedCommentContext.Stamps(f,"fixture-source","fixture-content","fixture-tone","friendly","en");

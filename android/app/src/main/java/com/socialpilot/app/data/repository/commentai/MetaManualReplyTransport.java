@@ -40,7 +40,7 @@ public final class MetaManualReplyTransport implements CandidateReplyDispatcher.
                 .callTimeout(30, TimeUnit.SECONDS).build();
     }
 
-    @Override public String send(SqlReplyStore.ApprovedReply payload) throws IOException {
+    @Override public CandidateReplyDispatcher.Prepared prepare(SqlReplyStore.ApprovedReply payload) {
         Objects.requireNonNull(payload);
         var context = payload.context();
         boolean facebook = "FACEBOOK".equals(context.platform) && "PAGE".equals(context.accountType);
@@ -56,17 +56,38 @@ public final class MetaManualReplyTransport implements CandidateReplyDispatcher.
         var request = new Request.Builder().url(url)
                 .header("Authorization", "Bearer " + grant.accessToken())
                 .post(new FormBody.Builder().add("message", payload.exactText()).build()).build();
-        try (Response response = http.newCall(request).execute()) {
+        Call call=http.newCall(request);
+        return completion -> call.enqueue(new Callback(){
+            public void onFailure(Call ignored,IOException error){completion.complete(null);}
+            public void onResponse(Call ignored,Response response){
+                String id=null;
+                try(response){id=replyId(response);}
+                catch(IOException|RuntimeException unavailable){ /* No response bodies or secrets exposed. */ }
+                completion.complete(id);
+            }
+        });
+    }
+
+    /** Direct adapter exercise only; durable callers must use the dispatcher and its ticket boundary. */
+    public String send(SqlReplyStore.ApprovedReply payload) throws IOException {
+        var prepared=prepare(payload);if(prepared==null)return null;
+        var result=new ReplyCompletion();
+        prepared.start(result::complete);
+        try{return result.await();}
+        catch(InterruptedException cancelled){Thread.currentThread().interrupt();return null;}
+
+    }
+
+    private static String replyId(Response response) throws IOException {
+        try {
             if (!response.isSuccessful() || response.body() == null) return null;
-            var bytes = response.peekBody(16385).bytes();
-            if (bytes.length > 16384) return null;
-            var json = JsonParser.parseString(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
-            if (!json.isJsonObject()) return null;
-            var id = json.getAsJsonObject().get("id");
-            return id != null && id.isJsonPrimitive() && id.getAsJsonPrimitive().isString()
-                    && id.getAsString().matches("[0-9]+(?:_[0-9]+)?") ? id.getAsString() : null;
-        } catch (RuntimeException invalidResponse) {
-            return null;
-        }
+            var bytes=response.peekBody(16385).bytes();
+            if(bytes.length>16384)return null;
+            var json=JsonParser.parseString(new String(bytes,java.nio.charset.StandardCharsets.UTF_8));
+            if(!json.isJsonObject())return null;
+            var id=json.getAsJsonObject().get("id");
+            return id!=null&&id.isJsonPrimitive()&&id.getAsJsonPrimitive().isString()
+                    &&id.getAsString().matches("[0-9]+(?:_[0-9]+)?")?id.getAsString():null;
+        }catch(RuntimeException invalidResponse){return null;}
     }
 }

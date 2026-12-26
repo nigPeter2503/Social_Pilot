@@ -1,4 +1,5 @@
 package com.socialpilot.app.feature;
+import static com.socialpilot.app.data.repository.commentai.ReplyTransportFixtures.*;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -73,8 +74,8 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
             return new AutoReplyPolicy.Input(context.key(),c.scope,1,c.version,AutoReplyPolicy.Label.PRAISE,
                     AutoReplyPolicy.Prior.NEVER,true,true,true,false,false,"eval",true,null,null,"exact",0);
         }
-        SqlAutoReplyExecutor executor(SqlAutoReplyExecutor.Transport transport) {
-            return new SqlAutoReplyExecutor(db,gate,stores.replies,stores.quota,transport);
+        SqlAutoReplyExecutor executor(java.util.function.BiConsumer<SqlReplyStore.ApprovedReply,SqlAutoReplyExecutor.Completion> transport) {
+            return new SqlAutoReplyExecutor(db,gate,stores.replies,stores.quota,auto(transport));
         }
     }
 
@@ -240,14 +241,34 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         assertTrue(stores.replies.approve(id,1,10,"exact"));
     }
 
+    @Test public void optOutWhilePreparingCredentialsPreventsEnqueueAndReleasesQuota() throws Exception {
+        var f=new Fixture("prepare-off");var preparing=new CountDownLatch(1);var release=new CountDownLatch(1);
+        var sends=new AtomicInteger();var pool=Executors.newSingleThreadExecutor();
+        SqlAutoReplyExecutor.Transport transport=payload->{
+            assertFalse(Thread.holdsLock(f.stores.binding.scopeLock));assertFalse(db.inTransaction());
+            preparing.countDown();assertTrue(release.await(5,TimeUnit.SECONDS));
+            return callback->sends.incrementAndGet();
+        };
+        try{
+            var executor=new SqlAutoReplyExecutor(db,f.gate,f.stores.replies,f.stores.quota,transport);
+            var result=pool.submit(()->executor.execute(f.ticket,r->assertEquals(SqlAutoReplyExecutor.Result.BLOCKED,r)));
+            assertTrue(preparing.await(5,TimeUnit.SECONDS));
+            assertTrue(f.configs.save(new AutoReplyPolicy.Config("a","scope",1,3,false,10,"eval",null,
+                    Map.of(),"Asia/Ho_Chi_Minh"),2));
+            release.countDown();assertFalse(result.get(5,TimeUnit.SECONDS));assertEquals(0,sends.get());
+            assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));
+            assertEquals(0,f.stores.quota.held(bucket()));
+        }finally{release.countDown();pool.shutdownNow();}
+    }
+
     @Test public void manualAndAutoShareQuotaAndAtomicallyPersistBothReceipts() {
         var f = new Fixture("auto-with-manual");
         manualDraft(f.stores,"manual");
-        var manual = f.stores.manualDispatcher(payload -> {
+        var manual = f.stores.manualDispatcher( immediate(payload -> {
             assertTrue(Thread.holdsLock(f.stores.binding.scopeLock));
             assertFalse(db.inTransaction());
             return "manual-id";
-        },null);
+        }),null);
         var result = manual.sendResult("manual",1,"manual-attempt",identity("manual"),
                 f.stores.quota.reservation(bucket(),10));
         assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS,result.outcome());
@@ -266,7 +287,7 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         manualDraft(f.stores,"manual-rollback");
         db.execSQL("CREATE TRIGGER fail_manual_receipt BEFORE INSERT ON reply_receipts BEGIN SELECT RAISE(ABORT,'fixture'); END");
         var sends = new AtomicInteger();
-        var manual = f.stores.manualDispatcher(payload -> { sends.incrementAndGet(); return "accepted-id"; },null);
+        var manual = f.stores.manualDispatcher( immediate(payload -> { sends.incrementAndGet(); return "accepted-id"; }),null);
         var result = manual.sendResult("manual-rollback",1,"manual-failed",identity("manual-rollback"),
                 f.stores.quota.reservation(bucket(),10));
         assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN,result.outcome());

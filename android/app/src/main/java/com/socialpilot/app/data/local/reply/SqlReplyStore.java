@@ -15,6 +15,7 @@ public final class SqlReplyStore {
         public ProtectedIdentity { required(actionKey);required(targetKey); }
     }
     public interface Protector { ProtectedIdentity protect(ReplyActionIdentity identity); }
+    /** DAO-only on this SQLite connection; never acquire ChannelRepository or perform IO here. */
     public interface Authority { boolean permits(CommentContext context); }
     /** Participant uses THIS database transaction; false aborts draft/claim/attempt/quota together. */
     public interface Reservation { boolean reserve(SupportSQLiteDatabase database,String attemptId); }
@@ -53,10 +54,21 @@ public final class SqlReplyStore {
         });}catch(Conflict unavailable){return null;}
     }
     public record ApprovedReply(CommentContext context,String exactText) {}
+    /** Preparation read only. Dispatch rechecks the exact revision, hash and authority under scopeLock. */
+    public ApprovedReply approvedPayload(String draftId,long approvedVersion){return transaction(db,()->{
+        try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT a.contextJson,a.exactText FROM reply_approvals a JOIN reply_drafts d ON d.draftId=a.draftId AND d.contentRevision=a.approvedVersion AND d.generation=a.generation AND d.text=a.exactText WHERE a.draftId=? AND a.approvedVersion=?",new Object[]{draftId,approvedVersion}))){
+            if(!row.moveToFirst())return null;
+            var context=gson.fromJson(row.getString(0),CommentContext.class);
+            return authority.permits(context)?new ApprovedReply(context,row.getString(1)):null;
+        }
+    });}
+
     public boolean usesDatabase(SupportSQLiteDatabase connection){return connection==db;}
     /** Read the exact approved payload only for the committed, still-current dispatch ticket. */
-    public ApprovedReply dispatchPayload(Ticket ticket){return transaction(db,()->{
-        if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state='DISPATCHING'",ticket.actionKey(),ticket.attemptId(),ticket.casVersion())!=1)return null;
+    public ApprovedReply dispatchPayload(Ticket ticket){return payload(ticket,"DISPATCHING");}
+    public ApprovedReply reservedPayload(Ticket ticket){return payload(ticket,"RESERVED");}
+    private ApprovedReply payload(Ticket ticket,String state){return transaction(db,()->{
+        if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state=?",ticket.actionKey(),ticket.attemptId(),ticket.casVersion(),state)!=1)return null;
         try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT a.contextJson,a.exactText,a.approvedHash FROM reply_attempt_payload p JOIN reply_approvals a ON p.draftId=a.draftId AND p.approvedVersion=a.approvedVersion JOIN reply_drafts d ON d.draftId=a.draftId AND d.contentRevision=a.approvedVersion AND d.generation=a.generation AND d.text=a.exactText WHERE p.attemptId=? AND a.generation=?",new Object[]{ticket.attemptId(),ticket.generation()}))){
             if(!row.moveToFirst()||!ticket.approvedHash().equals(row.getString(2)))return null;var context=gson.fromJson(row.getString(0),CommentContext.class);return authority.permits(context)?new ApprovedReply(context,row.getString(1)):null;
         }
