@@ -14,7 +14,9 @@ import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
 import com.socialpilot.app.domain.contract.ai.AiUsage;
 import com.socialpilot.app.domain.contract.ai.AttemptLedger;
+import com.socialpilot.app.domain.contract.ai.ImageTokenPrice;
 import com.socialpilot.app.domain.contract.ai.ModelEntry;
+import com.socialpilot.app.domain.contract.ai.PriceSheet;
 import com.socialpilot.app.domain.contract.ai.UsageRecord;
 import java.io.IOException;
 import java.util.Collections;
@@ -29,7 +31,7 @@ import java.util.concurrent.RejectedExecutionException;
 
 /**
  * Channel images (SP-032). A generation goes through the same model selection, BYOK gate and
- * shared ledger as text: reserve the per-image price before dispatch, settle or hold after. When
+ * shared ledger as text: reserve the image price before dispatch, settle or hold after. When
  * generation cannot start (no usable model, size or budget), the local template is used instead;
  * it makes no provider call and costs nothing. A provider failure after dispatch is reported, not
  * silently replaced: the caller may ask for {@link #template} explicitly. Text is never touched.
@@ -271,7 +273,11 @@ public final class ImageService {
             AiRequest ai = new AiRequest(request.sessionId, request.target.channelId, request.target.connectionRevision,
                     request.stepId, UUID.randomUUID().toString(), entry.provider(), entry.model(),
                     AiRequest.Task.IMAGE, prompt(), 1);
-            AiCostEstimate bound = entry.price.imageCost(1);
+            AiCostEstimate bound = entry.price.imageUpperBound(ai, request.spec.providerSize);
+            if (bound == null) {
+                renderTemplate("IMAGE_SIZE_UNPRICED");
+                return;
+            }
             // Registered before reserve: a cap lowered right after the reservation commits must stop this job.
             budgetJobs.add(this);
             BudgetManager.Admission admission;
@@ -294,14 +300,15 @@ public final class ImageService {
             }
             ImageProvider.Response response;
             try {
-                response = invokeProvider(ai);
+                response = invokeProvider(ai, entry.price.imageTokens);
             } finally {
                 budgetJobs.remove(this);
                 attempt = null;
             }
             boolean succeeded = response.outcome == ImageProvider.Response.Outcome.SUCCEEDED;
-            // Billed per image: a produced image is charged even if the user cancelled meanwhile.
-            UsageRecord record = complete(ai, succeeded || response.mayHaveDispatched, succeeded ? bound : null,
+            // A produced image is charged even if the user cancelled meanwhile.
+            UsageRecord record = complete(ai, succeeded || response.mayHaveDispatched,
+                    succeeded ? cost(entry.price, bound, response.breakdown) : null,
                     response.usage == null ? AiUsage.MISSING : response.usage);
             UsageRecord.Settlement settlement = record == null ? null : record.settlement;
             Long micros = record == null ? null : record.estimateMicros;
@@ -330,11 +337,18 @@ public final class ImageService {
             commit(response.image, info, ImageAsset.Kind.GENERATED, ai.requestId, null, null, settlement, micros);
         }
 
-        private ImageProvider.Response invokeProvider(AiRequest ai) {
+        /** Token-priced images without a complete breakdown keep the reservation as UNCERTAIN. */
+        private AiCostEstimate cost(PriceSheet price, AiCostEstimate bound, ImageTokenUsage tokens) {
+            if (price.imageTokens == null) return bound;
+            return tokens == null ? null : price.imageTokenCost(tokens.textIn, tokens.imageIn, tokens.imageOut);
+        }
+
+        private ImageProvider.Response invokeProvider(AiRequest ai, ImageTokenPrice tokenPrice) {
             if (cancelled) return ImageProvider.Response.cancelled(false);
             ImageProvider.Attempt prepared;
             try {
-                prepared = Objects.requireNonNull(providers.get(ai.provider).prepare(ai, request.spec.providerSize));
+                prepared = Objects.requireNonNull(providers.get(ai.provider).prepare(ai, request.spec.providerSize,
+                        tokenPrice == null ? null : tokenPrice.quality));
             } catch (RuntimeException failure) {
                 // prepare() cannot perform network I/O.
                 return ImageProvider.Response.failed(new AiError(AiError.Code.PROVIDER_UNAVAILABLE, null), false);

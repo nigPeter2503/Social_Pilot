@@ -9,6 +9,12 @@ public interface ImageProvider {
     /** Builds an attempt without network I/O. Only run() may dispatch a request. */
     Attempt prepare(AiRequest request, String size);
 
+    /** Token-priced models reserve for one quality, so a provider that cannot pin it must not send. */
+    default Attempt prepare(AiRequest request, String size, String quality) {
+        if (quality != null) throw new UnsupportedOperationException("Image quality cannot be pinned");
+        return prepare(request, size);
+    }
+
     interface Attempt {
         Response run();
 
