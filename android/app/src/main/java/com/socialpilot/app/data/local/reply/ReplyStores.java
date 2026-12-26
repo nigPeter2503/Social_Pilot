@@ -60,7 +60,24 @@ public final class ReplyStores {
             throw new IllegalArgumentException("Retirement must share the database and scope lock");
         boolean[] complete = {false};
         binding.atomic(() -> {
+            // The shared lock and transaction prove these claims have not reached handoff.
+            // Collect only reservations belonging to this retired scope before invalidation.
+            var undispatched = new ArrayList<String>();
+            try (var rows = db.query("SELECT a.attemptId FROM reply_attempts a "
+                    + "JOIN reply_claims c ON c.currentAttemptId=a.attemptId AND c.actionKey=a.actionKey "
+                    + "JOIN reply_attempt_payload p ON p.attemptId=a.attemptId "
+                    + "JOIN reply_drafts d ON d.draftId=p.draftId "
+                    + "JOIN quota_reservations q ON q.attemptId=a.attemptId "
+                    + "WHERE d.channelId=? AND d.connectionRevision<=? "
+                    + "AND c.state='RESERVED' AND a.state='RESERVED' AND q.state='RESERVED'",
+                    new Object[]{channel, throughRevision})) {
+                while (rows.moveToNext()) undispatched.add(rows.getString(0));
+            }
             replies.invalidateRetired(channel, throughRevision);
+            for (String attempt : undispatched) {
+                if (!quota.settle(attempt, QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED, true))
+                    throw new FeatureSql.Conflict();
+            }
             quota.recoverUnknown();
             if (originalDisconnect == null || originalDisconnect.toEpochMilli() < 0) return;
             long disconnectedAt = originalDisconnect.toEpochMilli();
