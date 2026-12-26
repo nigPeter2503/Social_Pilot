@@ -23,8 +23,9 @@ const repository = path.resolve(__dirname, '../../../..');
 assert.deepEqual(pinned.artifacts.map(a=>a.path), r.artifacts.map(a=>a.path));
 for (const a of pinned.artifacts) {
  const file = path.posix.join('docs/evidence/sp-056/inbox-send-2026-12-20',a.path);
- const blob = execFileSync('git',['show',pinned.source+':'+file],{cwd:repository});
- assert.equal(execFileSync('git',['rev-parse',pinned.source+':'+file],{cwd:repository,encoding:'utf8'}).trim(),a.gitBlob);
+ // The original blob is also in the current tree: works with a depth-1 checkout, without fetching history.
+ assert.equal(execFileSync('git',['rev-parse','HEAD:'+file],{cwd:repository,encoding:'utf8'}).trim(),a.gitBlob);
+ const blob = execFileSync('git',['cat-file','blob',a.gitBlob],{cwd:repository});
  assert.equal(crypto.createHash('sha256').update(blob).digest('hex'),a.sha256);
  const working = fs.readFileSync(path.join(__dirname,a.path));
  const text = new TextDecoder('utf-8',{fatal:true}).decode(blob);

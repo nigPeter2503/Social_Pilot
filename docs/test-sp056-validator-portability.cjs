@@ -20,7 +20,7 @@ for (const ending of ['LF', 'CRLF']) {
     }
     fs.copyFileSync(path.join(root,'docs/evidence/sp-056/matrix.json'), path.join(folder,'../matrix.json'));
     for (const artifact of pinned.artifacts) {
-        const bytes = cp.execFileSync('git',['show',pinned.source+':'+relative+'/'+artifact.path],{cwd:root});
+        const bytes = cp.execFileSync('git',['cat-file','blob',artifact.gitBlob],{cwd:root});
         const text = new TextDecoder('utf-8',{fatal:true}).decode(bytes);
         fs.writeFileSync(path.join(folder,artifact.path),ending==='LF'?text:text.replace(/\n/g,'\r\n'));
     }
