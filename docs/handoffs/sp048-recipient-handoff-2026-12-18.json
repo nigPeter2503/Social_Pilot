@@ -1,0 +1,227 @@
+{
+  "capturedAt": "2026-12-18T05:06:28.653Z",
+  "timezone": "Asia/Saigon",
+  "metaCalls": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "productionRegistration": false,
+  "schema": "sp048-recipient-handoff/1",
+  "sourceSha": "70b1770b8422c0b18c8821a00e5998c2dfd4229d",
+  "recipient": "Thien/SP049",
+  "status": "PARTIAL",
+  "available": [
+    "30 exact request/response samples",
+    "CountRevision/saveRevision contract",
+    "SqlGoalStore",
+    "PersistedGoalReader"
+  ],
+  "requests": {
+    "file": "docs/evidence/sp-048/consumer-2026-12-17/requests-oracle.json",
+    "sourceSha": "70b1770b8422c0b18c8821a00e5998c2dfd4229d",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/70b1770b8422c0b18c8821a00e5998c2dfd4229d/docs/evidence/sp-048/consumer-2026-12-17/requests-oracle.json",
+    "sha256Utf8Lf": "4cfe3244845cde589f09e559aa60de74926419dc8334df0b7866c69365b4d18e"
+  },
+  "responses": {
+    "file": "docs/evidence/sp-048/consumer-2026-12-17/responses.json",
+    "sourceSha": "70b1770b8422c0b18c8821a00e5998c2dfd4229d",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/70b1770b8422c0b18c8821a00e5998c2dfd4229d/docs/evidence/sp-048/consumer-2026-12-17/responses.json",
+    "sha256Utf8Lf": "35bd2de5d066a54703f71e3dfdd6f765ecb84420d1144e4e10b1b4fc9f2447ed"
+  },
+  "sampleCount": 30,
+  "oracle": [
+    {
+      "id": "half",
+      "input": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "evidence": "SYNTHETIC_MO_PHONG",
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "platform": "FACEBOOK",
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "definitionId": "synthetic-follower-definition",
+        "definitionVersion": "synthetic-reviewed-version",
+        "unit": "COUNT",
+        "namespace": "MO_PHONG",
+        "apiVersion": "v25.0",
+        "zone": "Asia/Ho_Chi_Minh",
+        "start": 1796576400000,
+        "end": 1797181200000,
+        "baselineAt": 1796576400000,
+        "actualAt": 1796662800000,
+        "now": 1796662800001,
+        "baseline": "100",
+        "target": "120",
+        "actual": "110",
+        "fullCoverage": true,
+        "stale": false,
+        "reset": false,
+        "sourceRef": "synthetic/source-only",
+        "registryVersion": "synthetic-reviewed-version"
+      },
+      "expected": {
+        "stage": "ENVELOPE",
+        "actualDecimal": "110",
+        "rawProgressDecimal": "50",
+        "completion": "IN_PROGRESS",
+        "reason": "NONE"
+      }
+    },
+    {
+      "id": "negative",
+      "input": {
+        "contractVersion": "sp048-count-goal/0.1.0",
+        "evidence": "SYNTHETIC_MO_PHONG",
+        "scope": {
+          "scopeKey": "synthetic|opaque/goal",
+          "platform": "FACEBOOK",
+          "accountType": "PAGE",
+          "externalAccountId": "synthetic-account",
+          "channelId": "synthetic-channel",
+          "connectionRevision": 7
+        },
+        "definitionId": "synthetic-follower-definition",
+        "definitionVersion": "synthetic-reviewed-version",
+        "unit": "COUNT",
+        "namespace": "MO_PHONG",
+        "apiVersion": "v25.0",
+        "zone": "Asia/Ho_Chi_Minh",
+        "start": 1796576400000,
+        "end": 1797181200000,
+        "baselineAt": 1796576400000,
+        "actualAt": 1796662800000,
+        "now": 1796662800001,
+        "baseline": "100",
+        "target": "120",
+        "actual": "95",
+        "fullCoverage": true,
+        "stale": false,
+        "reset": false,
+        "sourceRef": "synthetic/source-only",
+        "registryVersion": "synthetic-reviewed-version"
+      },
+      "expected": {
+        "stage": "ENVELOPE",
+        "actualDecimal": "95",
+        "rawProgressDecimal": "-25",
+        "completion": "IN_PROGRESS",
+        "reason": "NONE"
+      }
+    }
+  ],
+  "exactOracle": [
+    {
+      "baseline": "100",
+      "target": "120",
+      "actual": "110",
+      "progress": "50"
+    },
+    {
+      "baseline": "100",
+      "target": "120",
+      "actual": "95",
+      "progress": "-25"
+    },
+    {
+      "baseline": "100",
+      "target": "120",
+      "actual": "125",
+      "progress": "125"
+    }
+  ],
+  "contract": "sp048-count-goal/0.1.0",
+  "sequence": [
+    {
+      "symbol": "GoalRevisionEditor.saveRevision(Input,expectedPreviousRevision,currentScope,currentConnectionRevision)",
+      "thread": "IO",
+      "expected": "create expected0; edit expected current revision, immutable revision+1; SAVED/INVALID/CONFLICT/STALE_SCOPE"
+    },
+    {
+      "symbol": "SqlGoalStore.saveRevision",
+      "thread": "same DB transaction",
+      "expected": "guard + refs + insert + head CAS; CAS loser rolls back whole revision/refs; preserve form input, no retry overwrite"
+    },
+    {
+      "symbol": "PersistedGoalReader.select(goalId)",
+      "thread": "caller serialized",
+      "expected": "generation increments; no implicit subscription"
+    },
+    {
+      "symbol": "PersistedGoalReader.prepare()",
+      "thread": "IO after committed source sync",
+      "expected": "store.current + Producer.read; null metadata remains unavailable"
+    },
+    {
+      "symbol": "PersistedGoalReader.calculate(Request,currentScope,currentRevision,now)",
+      "thread": "IO",
+      "expected": "exact calculator+envelope; completion/reason independent of formatted percentage"
+    },
+    {
+      "symbol": "PersistedGoalReader.deliver(Request,Result)",
+      "thread": "publish after current scope authority check",
+      "expected": "reject generation/selected/revision mismatch; UI uses accepted value only"
+    },
+    {
+      "symbol": "PersistedGoalReader.cancel()",
+      "thread": "on goal/scope/Activity lifecycle change",
+      "expected": "no later publish"
+    }
+  ],
+  "observeStatus": "EXPLICIT_SYNC_REFRESH_ADAPTER_AVAILABLE; no production observe subscription registered",
+  "sameLeaf": "baselineSources and actualSources may contain the same leaf in different roles; do not deduplicate across roles",
+  "format": "progressExact.actualDecimal/rawProgressDecimal with DECIMAL128; no UI recalc/completion from Double",
+  "runtime": {
+    "file": "docs/evidence/sp-048/implementation-2026-12-17/execution.json",
+    "sourceSha": "70b1770b8422c0b18c8821a00e5998c2dfd4229d",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/70b1770b8422c0b18c8821a00e5998c2dfd4229d/docs/evidence/sp-048/implementation-2026-12-17/execution.json",
+    "sha256Utf8Lf": "8d5f085f16c0487948ec38fd5d14004b9954bfd430bdcc99afb3acdb87d533ef"
+  },
+  "release": {
+    "status": "WAIT_CANDIDATE_SLOT_ONLY",
+    "owner": "Dat/SP012 + Minh/SP026",
+    "mainSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "mainExportVersion": 8,
+    "mainV8Sha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "order": [
+      "production7→8 already merged through115",
+      "Minh owns queue8→9; no slot assigned by this packet",
+      "later candidates require owner release/order"
+    ],
+    "requested": [
+      "SCHEMA-RELEASE: candidate allocation/order and actual future released base/export when assigned; known mainv8/export is not missing"
+    ],
+    "alreadyDecided": "M2 PK/FK/CAS/order/rollback/cleanup; mainv8/export; do not ask again",
+    "mainExport": {
+      "main": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+      "file": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+      "gitBlob": "151fcc12a2e40618ad5caf681a22358ddd8571f9",
+      "sha256": "f043a3e62fd5cc4e1a8b53baef777c03e0b5bf0d438288e4ec53e801ddbf9eed",
+      "version": 8,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json"
+    }
+  },
+  "wait": [
+    {
+      "owner": "Nghi/SP046 + Minh",
+      "field": "PersistedGoalReader.Producer.read metadata/provenance/current typed scope",
+      "reason": "production authority must be real; UI must not infer scopeKey/account/version"
+    },
+    {
+      "owner": "Nghi/SP046",
+      "field": "DELTA interval/cohort evidence",
+      "reason": "cumulative point difference cannot stand in for weekly actual contribution"
+    },
+    {
+      "owner": "Dat",
+      "field": "SCHEMA-RELEASE candidate allocation/order; mainv8/export already ready",
+      "reason": "candidate only"
+    }
+  ],
+  "currentImplementationSha": "29735d7961d08185a495308933fc8158a08e76f6",
+  "currentInputPacket": "docs/handoffs/sp048-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true
+}
