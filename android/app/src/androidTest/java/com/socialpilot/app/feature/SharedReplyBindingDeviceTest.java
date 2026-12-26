@@ -34,7 +34,10 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         return new ReplyStores(db, new SecretKeySpec(new byte[32], "HmacSHA256"), c -> true, b -> true);
     }
     private CommentContext context(String comment, long revision) {
-        return new CommentContext("FACEBOOK","PAGE","owner","a",revision,"local","native",
+        return context(comment,revision,"a");
+    }
+    private CommentContext context(String comment, long revision, String channel) {
+        return new CommentContext("FACEBOOK","PAGE","owner",channel,revision,"local","native",
                 comment,"query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1",
                 "c1","t1","post","comment","friendly","en");
     }
@@ -148,9 +151,68 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
             assertFalse(future.get(10,TimeUnit.SECONDS));
             assertEquals(0,sends.get());
             assertEquals("REVOKED",text(db,"SELECT state FROM reply_claims"));
+            assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));
+            assertEquals(0,f.stores.quota.held(bucket()));
             assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
             assertEquals(1,number(db,"SELECT COUNT(*) FROM retired_reply_markers"));
+            reopen();
+            assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));
+            assertEquals(0,stores().quota.held(bucket()));
         } finally { pool.shutdownNow(); }
+    }
+
+    @Test public void retirementReleasesOnlyUndispatchedAttemptsInRetiredRevision() {
+        var f = new Fixture("reserved");
+        manualDraft(f.stores,"in-flight");
+        var inFlight = f.stores.replies.reserve("in-flight",1,"attempt-in-flight",identity("in-flight"),
+                f.stores.quota.reservation(bucket(),10));
+        assertNotNull(inFlight);
+        assertNotNull(f.stores.replies.transition(inFlight,ReplyDispatchFence.Event.DISPATCH));
+        assertTrue(f.stores.replies.saveDraft("new-revision",context("new-revision",2),0,10,"exact"));
+        assertTrue(f.stores.replies.approve("new-revision",1,10,"exact"));
+        assertNotNull(f.stores.replies.reserve("new-revision",1,"attempt-new",identity("new-revision"),
+                f.stores.quota.reservation(bucket(),10)));
+        assertTrue(f.stores.replies.saveDraft("other-channel",context("other-channel",1,"b"),0,10,"exact"));
+        assertTrue(f.stores.replies.approve("other-channel",1,10,"exact"));
+        assertNotNull(f.stores.replies.reserve("other-channel",1,"attempt-other",identity("other-channel"),
+                f.stores.quota.reservation(bucket(),10)));
+
+        assertTrue(f.stores.retire("a",1,DISCONNECT,f.gate));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-reserved"));
+        assertEquals("UNKNOWN",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-in-flight"));
+        assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-new"));
+        assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-other"));
+        assertEquals(3,f.stores.quota.held(bucket()));
+        assertTrue(f.stores.retire("a",1,DISCONNECT,f.gate));
+        reopen();
+        assertEquals(3,stores().quota.held(bucket()));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-reserved"));
+        assertEquals("UNKNOWN",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-in-flight"));
+        assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-new"));
+        assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations WHERE attemptId=?","attempt-other"));
+    }
+
+    @Test public void failedRetirementQuotaReleaseRollsBackInvalidation() {
+        var f = new Fixture("release-failure");
+        db.execSQL("CREATE TRIGGER fail_release BEFORE UPDATE ON quota_reservations "
+                + "WHEN NEW.state='RELEASED' BEGIN SELECT RAISE(ABORT,'fixture'); END");
+        assertThrows(RuntimeException.class,() -> f.stores.retire("a",1,DISCONNECT,f.gate));
+        assertEquals("RESERVED",text(db,"SELECT state FROM reply_claims"));
+        assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(1,f.stores.quota.held(bucket()));
+        assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_drafts"));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM retired_reply_markers"));
+        db.execSQL("DROP TRIGGER fail_release");
+        db.execSQL("CREATE TRIGGER fail_marker_after_release BEFORE INSERT ON retired_reply_markers "
+                + "BEGIN SELECT RAISE(ABORT,'fixture'); END");
+        assertThrows(RuntimeException.class,() -> f.stores.retire("a",1,DISCONNECT,f.gate));
+        assertEquals("RESERVED",text(db,"SELECT state FROM reply_claims"));
+        assertEquals("RESERVED",text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(1,f.stores.quota.held(bucket()));
+        db.execSQL("DROP TRIGGER fail_marker_after_release");
+        assertTrue(f.stores.retire("a",1,DISCONNECT,f.gate));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(0,f.stores.quota.held(bucket()));
     }
 
     @Test public void handoffThenRevokeAndLateSuccessCannotReleaseOrConfirm() {
@@ -185,6 +247,8 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         assertFalse(f.stores.retire("a",1,null,f.gate));
         assertFalse(f.stores.retire("a",1,Instant.ofEpochMilli(-1),f.gate));
         assertEquals("REVOKED",text(db,"SELECT state FROM reply_claims"));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(0,f.stores.quota.held(bucket()));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_drafts"));
         assertTrue(f.stores.retire("a",1,DISCONNECT,f.gate));
         assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
