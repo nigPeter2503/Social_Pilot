@@ -239,7 +239,14 @@ public final class AiGateway {
 
     /** Resolves, reserves and starts one attempt. Does I/O; call from a worker. */
     public Submission submit(Call call, Callback callback) {
-        return submit(call, callback, selections.selected(call.taskType), () -> true);
+        return submit(call, callback, () -> true);
+    }
+
+    /** Consumer lifetime guard, checked again by the adapter immediately before dispatch.
+     * It must be thread-safe, nonblocking and contain no Room/network work. */
+    public Submission submit(Call call, Callback callback, Supplier<Boolean> activeScope) {
+        Objects.requireNonNull(activeScope);
+        return submit(call, callback, selections.selected(call.taskType), activeScope);
     }
 
     Submission submit(Call call, Callback callback, ModelEntry model, Supplier<Boolean> activeScope) {

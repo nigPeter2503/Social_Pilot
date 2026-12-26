@@ -98,6 +98,42 @@ public final class AiGatewayTest {
         return new AiGateway.Call("session-1", "channel-a", 3L, step, AiTaskType.CONTENT_TEXT, "Viết bài", 100);
     }
 
+    @Test public void consumerCancelledWhileQueuedReleasesWithoutRunningProvider() {
+        var provider = new Scripted();
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        budget.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        var active = new java.util.concurrent.atomic.AtomicBoolean(true);
+        var collector = new Collector();
+        var submission = gateway(budget, manual).submit(call("consumer-queued"), collector, active::get);
+        assertTrue(submission.accepted());
+        active.set(false);
+        queued.remove(0).run();
+        assertEquals(0, provider.runs);
+        assertEquals(UsageRecord.Settlement.RELEASED, collector.finished.get().usage.settlement);
+    }
+
+    @Test public void adapterChecksConsumerAgainAtItsFinalDispatchBoundary() {
+        var active = new java.util.concurrent.atomic.AtomicBoolean(true);
+        var sends = new AtomicInteger();
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            public void cancel() { }
+            public void run() {
+                active.set(false); // Consumer cancelled after the gateway worker's initial checks.
+                if (listener.mayDispatch()) sends.incrementAndGet();
+                listener.onEvent(AiEvent.terminal(request, 1, AiEvent.Type.CANCELLED,
+                        null, AiUsage.MISSING, false, false));
+            }
+        });
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        budget.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        var collector = new Collector();
+        assertTrue(gateway(budget, manual).submit(call("consumer-final-gate"), collector, active::get).accepted());
+        queued.remove(0).run();
+        assertEquals(0, sends.get());
+        assertEquals(UsageRecord.Settlement.RELEASED, collector.finished.get().usage.settlement);
+    }
+
     @Test public void withoutProductionLedgerNothingIsPreparedOrSent() {
         selections.select(AiTaskType.CONTENT_TEXT, openAi);
         Scripted provider = new Scripted();

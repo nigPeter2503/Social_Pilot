@@ -1,0 +1,13 @@
+<resources>
+    <string name="alt_title">Image description</string>
+    <string name="alt_channel_notice">The description is saved with this version and requires new approval after editing. Delivery to the channel is unconfirmed. AI only rewrites the description you provide.</string>
+    <string name="alt_suggest">Suggest wording</string>
+    <string name="alt_use_suggestion">Edit using suggestion</string>
+    <string name="alt_description_required">Describe the image before requesting a suggestion.</string>
+    <string name="alt_unavailable">The current image or version is unavailable.</string>
+    <string name="alt_stale">The image, content or connection changed. Keep your text and reopen the current version.</string>
+    <string name="alt_saved">Saved as a new version. Approve it again before publishing.</string>
+    <string name="alt_discard">Discard the unsaved description?</string>
+    <string name="alt_input_limit">App description limit: %1$d characters.</string>
+    <string name="alt_too_long">The description is too long. Shorten it or request a shorter suggestion.</string>
+</resources>

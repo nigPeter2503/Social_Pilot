@@ -1,0 +1,1216 @@
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.AltTextDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changedCurrentVersionDoesNotAcceptSuggestedDescription
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changedCurrentVersionDoesNotAcceptSuggestedDescription
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changedImageBytesDoNotRestoreAnOldDescriptionOrRemoveApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=changedImageBytesDoNotRestoreAnOldDescriptionOrRemoveApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=typedDraftSurvivesSavedStateBundleAndNewViewModel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=typedDraftSurvivesSavedStateBundleAndNewViewModel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=clearingDescriptionKeepsTheOldVersionAndRequiresApprovalAgain
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=clearingDescriptionKeepsTheOldVersionAndRequiresApprovalAgain
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=cancelledSuggestionKeepsTheTypedDraftAndApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=cancelledSuggestionKeepsTheTypedDraftAndApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=editorOpensDescriptionAndShowsUnconfirmedChannelDelivery
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=editorOpensDescriptionAndShowsUnconfirmedChannelDelivery
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=savedDescriptionSurvivesProcessRestart
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=savedDescriptionSurvivesProcessRestart
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Explicit phase required
+
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+
+	at com.socialpilot.app.ui.AltTextDeviceTest.savedDescriptionSurvivesProcessRestart(AltTextDeviceTest.java:335)
+
+	at java.lang.reflect.Method.invoke(Native Method)
+
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:1879)
+
+
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS_CODE: -4
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=descriptionCreatesUnapprovedVersionAndSurvivesTextEditAndRestore
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=descriptionCreatesUnapprovedVersionAndSurvivesTextEditAndRestore
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=typedDraftSurvivesActivityRecreationWithoutCreatingVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=typedDraftSurvivesActivityRecreationWithoutCreatingVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=clearingDescriptionDraftSurvivesSavedStateBundle
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=clearingDescriptionDraftSurvivesSavedStateBundle
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=savedDraftForOldVersionIsNotAppliedToNewVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=savedDraftForOldVersionIsNotAppliedToNewVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=suggestionRequiresAcceptanceAndSaveBeforeChangingRoom
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=suggestionRequiresAcceptanceAndSaveBeforeChangingRoom
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AltTextDeviceTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.AiTextEditDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reservationExceptionUnlocksUiWithoutDispatchOrVersionChange
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=reservationExceptionUnlocksUiWithoutDispatchOrVersionChange
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=13
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=delayedOldSubmitCannotHideNewHandleFromCancel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=delayedOldSubmitCannotHideNewHandleFromCancel
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=14
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=insufficientBudgetSendsNoProviderRequestAndKeepsApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=insufficientBudgetSendsNoProviderRequestAndKeepsApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=15
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=fallbackImageChangesOnlySelectedChannelsImageAndRequiresApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=16
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=fallbackImageChangesOnlySelectedChannelsImageAndRequiresApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=16
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleApprovedVersionCannotBeReplacedBySuggestion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=17
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleApprovedVersionCannotBeReplacedBySuggestion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=17
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=periodBeforeEmojiKeepsOfferAfterApply
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=18
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=periodBeforeEmojiKeepsOfferAfterApply
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=18
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=threeHooksApplyOnlyOpeningAndRequireApprovalAgain
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=19
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=threeHooksApplyOnlyOpeningAndRequireApprovalAgain
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=19
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=lowerCaseSecondSentenceSurvivesHookWithOtherChannelUnchanged
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=20
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=lowerCaseSecondSentenceSurvivesHookWithOtherChannelUnchanged
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=20
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=singleLineHookKeepsOfferAndRequiresApprovalAgain
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=21
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=singleLineHookKeepsOfferAndRequiresApprovalAgain
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=21
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=narrowNonBreakingSpaceKeepsOfferAfterApplyAndReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=22
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=narrowNonBreakingSpaceKeepsOfferAfterApplyAndReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=22
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=delayedOldSubmitCannotHideNewHandleFromDestroy
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=23
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=delayedOldSubmitCannotHideNewHandleFromDestroy
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=23
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=nonBreakingSpaceKeepsOfferAfterApplyAndReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=24
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=nonBreakingSpaceKeepsOfferAfterApplyAndReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=24
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=figureSpaceKeepsOfferAfterApplyAndReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=25
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=figureSpaceKeepsOfferAfterApplyAndReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=25
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=selectedRewriteKeepsSurroundingTextAfterReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=26
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=selectedRewriteKeepsSurroundingTextAfterReload
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AiTextEditDeviceTest
+
+INSTRUMENTATION_STATUS: current=26
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.ui.EditorHistoryInstrumentedTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=emptyImageDuringConfirmationKeepsApprovedCurrentVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=27
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=emptyImageDuringConfirmationKeepsApprovedCurrentVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=27
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=restoreFacebookCaptionKeepsOuterWhitespaceAndSharedImage
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=28
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=restoreFacebookCaptionKeepsOuterWhitespaceAndSharedImage
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=28
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=corruptImageDuringConfirmationKeepsApprovedCurrentVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=29
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=corruptImageDuringConfirmationKeepsApprovedCurrentVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=29
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=imageRemovedDuringConfirmationDoesNotInvalidateCurrentApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=30
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=imageRemovedDuringConfirmationDoesNotInvalidateCurrentApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=30
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=missingSourceImageDoesNotReplaceApprovedCurrentVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=31
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=missingSourceImageDoesNotReplaceApprovedCurrentVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=31
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=restoreFromHistoryKeepsOldVersionsAndImageWithoutApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=32
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=restoreFromHistoryKeepsOldVersionsAndImageWithoutApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.EditorHistoryInstrumentedTest
+
+INSTRUMENTATION_STATUS: current=32
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=upgradeFrom10KeepsVersionsAndAddsNoGuessedRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=33
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=upgradeFrom10KeepsVersionsAndAddsNoGuessedRows
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=33
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleSuggestionsCreateNoVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=34
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=staleSuggestionsCreateNoVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=34
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=textEditKeepsTheDescriptionAndNewImageDropsIt
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=35
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=textEditKeepsTheDescriptionAndNewImageDropsIt
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=35
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=oldVersionWithoutFactsStaysReadableAndIsNeverGuessed
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=36
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=oldVersionWithoutFactsStaysReadableAndIsNeverGuessed
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=36
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=wrongImageFactsRollBackTheWholeVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=37
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=wrongImageFactsRollBackTheWholeVersion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=37
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=restoreCopiesTheDescriptionWithoutApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=38
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=restoreCopiesTheDescriptionWithoutApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=38
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=twoChannelsShareOneImageWithTheirOwnDescriptions
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=39
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=twoChannelsShareOneImageWithTheirOwnDescriptions
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=39
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=describingAnApprovedVersionLeavesItUntouchedAndNeedsNewApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=40
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=40
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=describingAnApprovedVersionLeavesItUntouchedAndNeedsNewApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=40
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 30.136
+
+
+
+OK (40 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1
+

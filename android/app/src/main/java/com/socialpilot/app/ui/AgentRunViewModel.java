@@ -288,7 +288,8 @@ public final class AgentRunViewModel extends AndroidViewModel {
         String parent = original.baseVersions.get(channelId);
         ContentVersion version = new ContentVersion(versionId, draft.briefId, channelId, parent, draft.draft,
                 draft.image.ref, System.currentTimeMillis());
-        app.database.editor().saveGeneratedVersion(version, parent, original.briefRevision,
+        new com.socialpilot.app.data.repository.VersionMediaStore(app.database)
+                .saveGeneratedVersion(version, null, parent, original.briefRevision,
                 draft.target.connectionRevision);
         return true;
     }
