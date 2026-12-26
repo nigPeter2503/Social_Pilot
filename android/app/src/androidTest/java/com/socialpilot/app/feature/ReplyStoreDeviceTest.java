@@ -1,4 +1,5 @@
 package com.socialpilot.app.feature;
+import static com.socialpilot.app.data.repository.commentai.ReplyTransportFixtures.*;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.*;import org.junit.runner.RunWith;
@@ -14,13 +15,13 @@ public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
         assertTrue(s.saveDraft("receipt",c,0,1,"exact"));assertTrue(s.approve("receipt",1,1,"exact"));
         var id=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,c.accountId,"native",null,CommentContext.Parent.ROOT,null,"comment");
         var verifier=new com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier((p,r)->new com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Observation(c.key(),r,"comment","exact"));
-        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(s,new Object(),p->"123",verifier);
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(s,new Object(), immediate(p->"123"),verifier);
         var result=dispatcher.sendResult("receipt",1,"receipt-attempt",id,(database,a)->true);
         assertEquals("123",result.replyId());assertEquals(com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.VERIFIED,result.verification());
         reopen();assertEquals(result,store().receipt("receipt",c));
         var reopenedStore=store();
         var restoredPort=new com.socialpilot.app.data.repository.commentai.SqlReplyDraftAccess(reopenedStore).sender(
-            new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(reopenedStore,new Object(),p->{throw new AssertionError("restore must not send");}),"qa",(database,a)->true);
+            new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(reopenedStore,new Object(), immediate(p->{throw new AssertionError("restore must not send");})),"qa",(database,a)->true);
         assertEquals(result,restoredPort.restored(c));
         assertNull(new SqlReplyStore(db,x->false,x->null).receipt("receipt",c));
         assertNull(store().receipt("receipt",context("other",1)));
@@ -39,7 +40,7 @@ public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
         var c=context("mismatch",1);var s=store();s.saveDraft("mismatch",c,0,1,"exact");s.approve("mismatch",1,1,"exact");
         var id=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,c.accountId,"native",null,CommentContext.Parent.ROOT,null,"comment");
         var calls=new java.util.concurrent.atomic.AtomicInteger();
-        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(s,new Object(),p->{calls.incrementAndGet();return "123";},
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(s,new Object(), immediate(p->{calls.incrementAndGet();return "123";}),
             new com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier((p,r)->new com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Observation(c.key(),r,"wrong","exact")));
         var result=dispatcher.sendResult("mismatch",1,"mismatch-attempt",id,(database,a)->true);
         assertEquals("123",result.replyId());assertEquals(com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.MISMATCH,result.verification());
@@ -49,9 +50,9 @@ public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
         var store=store();var c=context("a",1);
         var access=new com.socialpilot.app.data.repository.commentai.SqlReplyDraftAccess(store);
         var calls=new java.util.concurrent.atomic.AtomicInteger();
-        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(),payload->{
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(), immediate(payload->{
             assertEquals("exact manual text",payload.exactText());calls.incrementAndGet();return "123";
-        });
+        }));
         var suggestions=new ReplyComposer.Suggestions(){public void start(CommentContext x,ReplyComposer.Callback cb){}public void cancel(){}};
         var composer=new com.socialpilot.app.data.repository.commentai.DurableReplyComposer(access,suggestions,s->{},Runnable::run,Runnable::run);
         composer.select("selected",c);composer.edit("exact manual text");composer.approve("exact manual text");
@@ -100,10 +101,10 @@ public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
         assertTrue(store.approve("send",1,10,"Edited exact bytes"));
         var id=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,c.accountId,"native",null,CommentContext.Parent.ROOT,null,"comment");
         var calls=new java.util.concurrent.atomic.AtomicInteger();
-        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(),payload->{
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(), immediate(payload->{
             calls.incrementAndGet();assertEquals("Edited exact bytes",payload.exactText());
             assertEquals("comment",payload.context().nativeCommentId);return "fake-reply";
-        });
+        }));
         var expected=com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS;
         assertEquals(expected,dispatcher.send("send",1,"send-1",id,(database,attempt)->true));
         assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.BLOCKED,
@@ -117,7 +118,7 @@ public class ReplyStoreDeviceTest extends CandidateDatabaseTest {
         assertTrue(store.saveDraft("lost",c,0,10,"Approved"));
         assertTrue(store.approve("lost",1,10,"Approved"));
         var id=new ReplyActionIdentity("qa",Platform.FACEBOOK,AccountType.PAGE,c.accountId,"native",null,CommentContext.Parent.ROOT,null,"comment");
-        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(),payload->null);
+        var dispatcher=new com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher(store,new Object(), immediate(payload->null));
         assertEquals(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN,
                 dispatcher.send("lost",1,"lost-1",id,(database,attempt)->true));
         reopen();
