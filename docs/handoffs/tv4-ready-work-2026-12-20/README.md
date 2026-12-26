@@ -1,3 +1,10 @@
+> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #151.
+> Source nhánh trước ghép: `a75db5f2bce25cf5343d7d69518bc99cef0564a7`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
+> Hai phần dưới giữ nội dung bàn giao ngày 20/12, không phải bảng trạng thái hiện hành.
+> Các ghi chú còn chờ review/slot hoặc main v7/v8 bên dưới thuộc thời điểm đó.
+> Slot đã chốt: alt text10→11 (#169), reply11→12, Goal12→13, Weekly13→14;
+> mỗi lượt chỉ đăng ký sau predecessor vào main. Production authority/nguồn/RC vẫn cần bằng chứng riêng.
+
 # SP-044 · Đề xuất bộ ca smoke và nhãn corpus · 20/12/2026
 
 [Phiếu rà nhãn và smoke](ai-review-proposal.json) ghi 10 ca cần phân xử: 6 có đề xuất nhãn, 4 chờ chốt rubric. Bộ smoke đề xuất gồm 4 ca phân loại ở 4 family calibration, 2 reply nháp VI/EN và 2 báo cáo đủ/thưa. Dự toán tham chiếu 0,02496 USD. Trần đã duyệt: 0,01 USD/yêu cầu, 0,30 USD/đợt, 0,50 USD/ngày, 0,75 USD/tổng và tối đa 100 lượt. [Kết quả diễn tập gốc](../../evidence/sp-044/ai-dry-run-2026-12-19/results.json)
@@ -9,3 +16,19 @@
 | Thiện | Khi consumer QA có binding, kiểm trạng thái mặc định OFF, opt-out và UI phù hợp đợt nghiệm thu. Đầu vào model, gold và quota do Đạt chốt. |
 
 Auto-reply OFF. Lượt này có 0 call bên ngoài, 0 USD phát sinh và 0 reply gửi. Giữ khoản UNCERTAIN khi thiếu usage hoặc outcome chưa rõ; các ca reply thuộc phạm vi bản nháp.
+
+---
+
+# SP-046 · Nguồn follower và base schema · 20/12/2026
+
+Base đã đối chiếu là main `1ee8e2c` và export Room v8. Diff v7→v8 thêm `analytics_projection_commits` và `analytics_projection_executions`. #127 và #152 có cùng export v8. Head #149, #150 và #151 vẫn mang export v7. [Inventory các bảng candidate và checksum export](schema-inventory.json)
+
+Hai cặp follower FB/IG từ capture SP-045 có định nghĩa GAUGE/LATEST, đơn vị COUNT, mốc COLLECTION và hai quan sát cách nhau khoảng 97 giây. Có thể dùng làm tham chiếu đối chiếu mapping `FOLLOWER_LEVEL` khi scope hiện tại được xác nhận. Hai điểm này chưa đủ coverage cho DELTA tuần. [Replay nguồn đã lọc](../../evidence/sp-046/review-2026-12-11/real-input-mapping.json)
+
+| Người | Đầu vào còn chờ |
+|---|---|
+| Minh | Receipt `SOURCE-OBSERVED` gồm scope/account/revision, ownership, grantDigest, quyền đọc/tái sử dụng, definition version và chất lượng; ghim snapshot/collection/attempt và coverage nếu xác nhận số theo kỳ. |
+| Đạt | Xác nhận base phát hành và thứ tự/slot cho observed 0.2, reply/quota, Goal và report. Giữ slot IG queue 8→9. Main v8 và export đã có. Review adapter/readback trên head hiện tại. |
+| Thiện | ACK DTO đã có. Sau khi producer/binding được nối, giao readback SP-047/SP-049 trên app tích hợp, có SHA, scope/revision, bounds, giá trị hoặc lý do thiếu dữ liệu, và provenance. |
+
+Các bảng candidate trong inventory phục vụ review schema. Collector production 0.2 chờ nguồn và schema phát hành.

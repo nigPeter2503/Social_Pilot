@@ -258,7 +258,7 @@ public final class PublicShareProductionReplayDeviceTest {
         report.addProperty("package", context.getPackageName()); report.addProperty("kind", "REDACTED_REAL_INPUT_REPLAY_PRIVATE_QA_DB_NOT_LIVE_COLLECTION");
         AnalyticsProductionFactory.Binding binding = null;
         try {
-            assertEquals(8, db.getOpenHelper().getReadableDatabase().getVersion()); verifyRaw(db);
+            assertEquals(10, db.getOpenHelper().getReadableDatabase().getVersion()); verifyRaw(db);
             if (phase.equals("GUARDS")) { consumerGuards(db); report.addProperty("consumerGuards", "PASS_CANCEL_FILTER_SCOPE_REVISION_AND_CLOSE"); }
             else {
                 binding = bind(db, Runnable::run, Runnable::run);
