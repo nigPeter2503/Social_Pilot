@@ -61,7 +61,7 @@ public final class PriceSheet {
      * </ul>
      */
     public AiCostEstimate fromUsage(AiRequest.Provider provider, AiUsage usage) {
-        if (usage == null || usage.inputTokens == null || usage.outputTokens == null) return null;
+        if (provider == null || usage == null || usage.state != AiUsage.State.REPORTED) return null;
         long cached = usage.cachedInputTokens == null ? 0 : usage.cachedInputTokens;
         if (cached > usage.inputTokens) return null;
         try {
@@ -69,6 +69,10 @@ public final class PriceSheet {
             if (provider == AiRequest.Provider.GEMINI && usage.reasoningTokens != null) {
                 output = Math.addExact(output, usage.reasoningTokens);
             }
+            // These adapters only send text, without tools. Never guess the rate of unexplained tokens.
+            if (provider == AiRequest.Provider.OPENAI && usage.reasoningTokens != null
+                    && usage.reasoningTokens > output) return null;
+            if (Math.addExact(usage.inputTokens, output) != usage.totalTokens) return null;
             return AiCostEstimate.text(usage.inputTokens - cached, cached, output,
                     uncachedInputPerMillion, cachedInputPerMillion, outputPerMillion, currency, priceRevision);
         } catch (ArithmeticException unpriceable) {

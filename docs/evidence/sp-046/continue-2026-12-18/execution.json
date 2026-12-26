@@ -1,0 +1,82 @@
+{
+  "schema": "tv4-continue-runtime/1",
+  "at": "2026-12-18T05:59:39.826Z",
+  "sp": "sp046",
+  "pr": 127,
+  "sourceBaseSha": "b409dd8379af990930d3067b5a2ce1121756725e",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ObservedStoreDeviceTest.java",
+      "sha256Utf8Lf": "2d85f8ee83cec6c8de12f76ed957df3add7c2130efd85e4614c4ea5d1fccb1d0",
+      "originalSha256Utf8Lf": "d35bd23f1af50400b64aaf871f96a2fed40b5bdd7727c1957db4d637781f15e9"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/analytics/SqlObservedStore.java",
+      "sha256Utf8Lf": "4d450454622608dcfb9c22064f41a2f4bc16e55526a1b775b7058b62f2cfa49a",
+      "originalSha256Utf8Lf": "dc9d812dbe6ddf2ca43eb4312ae5905ce05c2f5759f6b42bf277dd9d4e3fe7fb"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/repository/analytics/ObservedReadback.java",
+      "sha256Utf8Lf": "f6e715e2528d5ecc4e4b73b3b178a926474300ae1113cc5489c3fa9904b82c03",
+      "originalSha256Utf8Lf": null
+    }
+  ],
+  "workingTreeManifestSha256": "376218f2a0465e8dee7065feea0caa82749c05ab907ac62dbbebde6b7ab7cfa8",
+  "jvm": {
+    "tests": 911,
+    "suites": 75,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 72
+  },
+  "devices": [
+    {
+      "api": 36,
+      "serial": "emulator-5580",
+      "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp046.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 7,
+      "skipped": 0,
+      "result": "OK (7 tests)",
+      "file": "docs/evidence/sp-046/continue-2026-12-18/api36.txt",
+      "sha256Utf8Lf": "ac6ddf21d504e509a914fd656d2e525ae591c6222cdd9ba73e779e7226f1caf4",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
+    },
+    {
+      "api": 23,
+      "serial": "emulator-5582",
+      "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp046.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 7,
+      "skipped": 0,
+      "result": "OK (7 tests)",
+      "file": "docs/evidence/sp-046/continue-2026-12-18/api23.txt",
+      "sha256Utf8Lf": "df6c959372128ba5fe559299b574ca8792abed643cfa3fa7f3ee0ee7e5213519",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
+    }
+  ],
+  "apk": {
+    "applicationId": "com.socialpilot.app.qa.sp046",
+    "sha256": "7305a6093c59d0c55782754266bf58fee5c6774f8e7f3059b804e808ffdc211b",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  },
+  "command": "gradlew --offline --no-daemon --max-workers=2 -PsocialpilotQaSuffix=.qa.sp046 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "description": "Atomic persisted per-metric latest/lastGood/provenance readback through explicit opt-in0.2 candidate; concurrency/order rollover/recovery/cleanup.",
+  "waiting": "Released schema and versioned production binding/registry/collector + Minh authority; no new collector or live collection.",
+  "productionSchemaRegistered": false,
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "processDeathTested": false,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "sumAcrossBranches": false,
+  "sourceHashNormalization": "UTF8-LF"
+}

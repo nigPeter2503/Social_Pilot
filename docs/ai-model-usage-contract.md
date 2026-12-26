@@ -1,5 +1,7 @@
 # SP-028 — Provider, lựa chọn model và usage dùng chung
 
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md) · The registry remains blocked and the shared database stays on v7.
+
 Issue [#30](https://github.com/nigPeter2503/Social_Pilot/issues/30) · F8.B1, F8.B3, F8.B4 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-027 (BYOK) và adapter SP-013. Bên tiêu thụ: Thiện (nội dung), Nghị (phân loại/trả lời comment, báo cáo), SP-031 pipeline, SP-029 ledger.
 
 ## 1. Đường gọi duy nhất

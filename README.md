@@ -4,6 +4,8 @@ SocialPilot là ứng dụng Android sử dụng AI Agent để hỗ trợ xây 
 
 SocialPilot là đồ án môn học của **4 thành viên**. Nhóm phát triển ứng dụng Android và backend OAuth bằng **Java**.
 
+Xem [kế hoạch hoàn thiện 44 yêu cầu ngày 17/12/2026](docs/TaskBrief/completion-plan.md) để tra phân công, thứ tự review và ca nghiệm thu cho từng mã F.
+
 ## Bối cảnh và đối tượng sử dụng
 
 Người sáng tạo nội dung và người quản lý truyền thông phải tìm chủ đề, viết bài, chuẩn bị ảnh, điều chỉnh nội dung cho từng nền tảng, xử lý bình luận và tổng hợp số liệu bằng nhiều công cụ khác nhau. SocialPilot tập trung các bước đó vào một quy trình, đồng thời giữ quyền quyết định xuất bản ở người dùng.
