@@ -57,7 +57,7 @@ public final class AiKeysActivity extends AppCompatActivity {
         binding.taskModels.removeAllViews();
         for (AiModelsViewModel.TaskRow row : state.rows) {
             ItemTaskModelBinding item = ItemTaskModelBinding.inflate(getLayoutInflater(), binding.taskModels, true);
-            item.taskTitle.setText(taskTitle(row.task));
+            item.taskTitle.setText(row.fallback ? R.string.ai_fallback_label : taskTitle(row.task));
             java.util.List<String> labels = new java.util.ArrayList<>();
             labels.add(getString(R.string.ai_model_none));
             int selected = 0;
@@ -69,13 +69,18 @@ public final class AiKeysActivity extends AppCompatActivity {
             android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<>(this,
                     android.R.layout.simple_spinner_item, labels);
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            // Every dynamic row uses the same resource ID. The store is authoritative on recreation.
+            item.modelSpinner.setSaveEnabled(false);
             item.modelSpinner.setAdapter(adapter);
             item.modelSpinner.setSelection(selected, false);
             item.modelSpinner.setEnabled(!row.options.isEmpty());
             final int current = selected;
             item.modelSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
                 @Override public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
-                    if (position != current) models.select(row.task, position == 0 ? null : row.options.get(position - 1));
+                    if (position == current) return;
+                    ModelEntry selectedModel = position == 0 ? null : row.options.get(position - 1);
+                    if (row.fallback) models.selectFallback(row.primary, selectedModel);
+                    else models.select(row.task, selectedModel);
                 }
                 @Override public void onNothingSelected(android.widget.AdapterView<?> parent) { }
             });

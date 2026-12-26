@@ -2,6 +2,8 @@
 
 Bản dự thảo do Nguyễn Đức Đạt lập ngày 01/12/2026 cho [SP-057](https://github.com/nigPeter2503/Social_Pilot/issues/59). Cập nhật ngày 11/12/2026 theo `main` tại [`6939a62a`](https://github.com/nigPeter2503/Social_Pilot/commit/6939a62afb22adf01c04f87620819b6afd7c9537). Mỗi ca kiểm dưới đây giữ revision của hồ sơ gốc. Số giờ thực tế của từng thành viên đang chờ nguồn xác nhận.
 
+> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi đến ngày 25/12/2026 nằm ở mục Cập nhật ngày 25/12/2026.
+
 ## Sản phẩm và cách tái lập
 
 SocialPilot là ứng dụng Android Java/XML cho quy trình lập brief, tạo nội dung, duyệt từng phiên bản và quản lý kênh Facebook Page hoặc Instagram Professional. Android dùng ViewModel/LiveData, repository, Room và WorkManager. AI đi trực tiếp từ Android tới provider qua BYOK và ngân sách dùng chung. Backend Spring Boot giữ bí mật ứng dụng OAuth và xử lý phiên/handoff. Phạm vi sản phẩm và cách chia ownership có trong [đề xuất dự án](SocialPilot_Proposal_Java.md), [yêu cầu](requirements.md), [kiến trúc](architecture.md) và [hợp đồng Room](room-schema-contract.md).
@@ -31,6 +33,43 @@ SocialPilot là ứng dụng Android Java/XML cho quy trình lập brief, tạo 
 | Khôi phục phiên AI | #134 ghi lượt seed và recover trên hai PID sau force-stop. Room thử giữ partial text, gói Instagram đã hoàn tất và khoản chi phí Facebook `UNCERTAIN`. Restore chọn provider 0 lần. [Hồ sơ SP-033](agent-checkpoint-mapping.md#13-phục-hồi-gói-và-ledger-qua-hai-tiến-trình-thử) · [#134](https://github.com/nigPeter2503/Social_Pilot/pull/134) | Room production và khôi phục qua UI sau process death còn mở. |
 | Snapshot và projection analytics | #119 đã lên `main` với Room 6 → 7 cho Snapshot. Hồ sơ SP-045 ngày 11/12 ghi hai lượt thu reach thật trên clone, cùng readback Room khi offline sau restart, trên nguồn `3117e35`. [#119](https://github.com/nigPeter2503/Social_Pilot/pull/119) · [Hồ sơ live SP-045](sp-045-live-2026-12-11.md) | T1/T2 chỉ xác nhận reach trên clone của SP-045. Projection SP-046 và Room 7 → 8 còn ở draft #127. [Hồ sơ SP-046](sp-046-attempt-identity-verification-2026-11-30.md) · [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127) |
 | Xuất bản qua Editor | #125 và #126 thêm adapter ảnh và lưu job. #130 đã vào `main` và mở form đăng Instagram thủ công từ caption đã duyệt. Lượt kiểm #130 dùng fixture với hai revision kết nối trên API 36. [#125](https://github.com/nigPeter2503/Social_Pilot/pull/125) · [#126](https://github.com/nigPeter2503/Social_Pilot/pull/126) · [Bằng chứng #130](https://github.com/nigPeter2503/Social_Pilot/pull/130#issuecomment-7579463013) | Upload ảnh đúng phiên bản từ Editor, gửi Instagram qua hàng đợi và hai bài thật trong chuỗi SP-052 còn mở. [SP-025](https://github.com/nigPeter2503/Social_Pilot/issues/27) · [SP-026](https://github.com/nigPeter2503/Social_Pilot/issues/28) |
+
+## TV4 evidence supplement (working copy)
+
+Snapshot: [SP-056 matrix `working-2026-12-17-v9` at `9e5a6d37`](https://github.com/nigPeter2503/Social_Pilot/blob/9e5a6d37917a3c10f986711af4a782bf4050f6d5/docs/evidence/sp-056/matrix.json). The denominator is the **44 required rows** (33 B and 11 N). The two optional rows, F3.N2 and F6.N1, are listed separately. The matrix is unlocked and has no common RC.
+
+| Status | Required, of 44 | Optional, of 2 |
+|---|---:|---:|
+| Accepted | 0 | 0 |
+| Partial | 19 | 0 |
+| Blocked | 5 | 0 |
+| Undetermined | 20 | 2 |
+
+M2 recomputed SHA-256 for all 65 [indexed source files](https://github.com/nigPeter2503/Social_Pilot/blob/17a349ea533aa301da245deed172ea9f0c6cd5c4/docs/evidence/sp-056/evidence-index.json) at their individual source revisions and five captured copies E061–E065. All matched. The separate [E102 receipt](https://github.com/nigPeter2503/Social_Pilot/blob/17a349ea533aa301da245deed172ea9f0c6cd5c4/docs/evidence/sp-056/reply-receipt-2026-12-20/receipt.json) records 959 JVM and 13 API 37 tests from 35918e3d. Both log hashes matched. The fixture recorded zero live replies, readbacks and AI calls. These are owner results. Hash verification does not establish execution on the release candidate.
+
+Before signoff, link the shared Android and backend revisions, APK digest and signer, SP-052, SP-058, locked matrix, video and owner confirmations. Keep actual hours pending until supplied. [Issue handoff](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7909165637).
+
+### TV4 delta on December 22
+
+| Source | Owner result | Boundary |
+|---|---|---|
+| [#167 at `cbf4ae50`](https://github.com/nigPeter2503/Social_Pilot/commit/cbf4ae503632e537eed3db5efd5bfc575bff2d5a) | 985 JVM tests in 90 suites, lint 0 errors and 114 warnings, 39 API 37 executions | Integration candidate for SP-043 and SP-044. These results do not belong to #149, #151 or an RC. |
+| [#167 at `f8ccd529`](https://github.com/nigPeter2503/Social_Pilot/commit/f8ccd529a4048d566d0613ff3816e9a05072d096) | 999 JVM tests in 92 suites, lint 0 errors and 114 warnings, 17 API 37 executions | Adds the reply key and UTC ports. They are not connected in production and auto reply stays off. |
+
+Nghị also reviewed four M2 PRs. [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158#pullrequestreview-6457422700) and [#163](https://github.com/nigPeter2503/Social_Pilot/pull/163#pullrequestreview-6457420361) received comments. [#164](https://github.com/nigPeter2503/Social_Pilot/pull/164#pullrequestreview-6457421140) and [#165](https://github.com/nigPeter2503/Social_Pilot/pull/165#pullrequestreview-6457421897) were approved. Each review applies to the head it names. The test counts come from the owner receipts and were not rerun for this report. [Combined receipt](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810).
+
+## Cập nhật ngày 25/12/2026
+
+Đối chiếu với `main` [`d0fe9dfe`](https://github.com/nigPeter2503/Social_Pilot/commit/d0fe9dfe). Bảng này bổ sung cho các mốc ngày 11/12 và 15/12 ở trên.
+
+| Thành viên | Đã vào `main` sau `1580f453` | Còn mở |
+|---|---|---|
+| TV1 · Minh | [#138](https://github.com/nigPeter2503/Social_Pilot/pull/138), [#142](https://github.com/nigPeter2503/Social_Pilot/pull/142), [#145](https://github.com/nigPeter2503/Social_Pilot/pull/145), [#160](https://github.com/nigPeter2503/Social_Pilot/pull/160) | [#162](https://github.com/nigPeter2503/Social_Pilot/pull/162), Room v9 [#166](https://github.com/nigPeter2503/Social_Pilot/pull/166) |
+| TV2 · Đạt | [#139](https://github.com/nigPeter2503/Social_Pilot/pull/139), [#140](https://github.com/nigPeter2503/Social_Pilot/pull/140), [#141](https://github.com/nigPeter2503/Social_Pilot/pull/141), [#155](https://github.com/nigPeter2503/Social_Pilot/pull/155), [#159](https://github.com/nigPeter2503/Social_Pilot/pull/159), [#164](https://github.com/nigPeter2503/Social_Pilot/pull/164), [#165](https://github.com/nigPeter2503/Social_Pilot/pull/165) | [#157](https://github.com/nigPeter2503/Social_Pilot/pull/157), Room v10 [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158), [#163](https://github.com/nigPeter2503/Social_Pilot/pull/163) |
+| TV3 · Thiện | [#114](https://github.com/nigPeter2503/Social_Pilot/pull/114), [#115](https://github.com/nigPeter2503/Social_Pilot/pull/115), [#146](https://github.com/nigPeter2503/Social_Pilot/pull/146), [#161](https://github.com/nigPeter2503/Social_Pilot/pull/161) | [#131](https://github.com/nigPeter2503/Social_Pilot/pull/131), [#168](https://github.com/nigPeter2503/Social_Pilot/pull/168) |
+| TV4 · Nghị | [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154) | [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127), [#149](https://github.com/nigPeter2503/Social_Pilot/pull/149), [#150](https://github.com/nigPeter2503/Social_Pilot/pull/150), [#151](https://github.com/nigPeter2503/Social_Pilot/pull/151), [#152](https://github.com/nigPeter2503/Social_Pilot/pull/152), [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153), [#167](https://github.com/nigPeter2503/Social_Pilot/pull/167) |
+
+Giờ thực tế của cả bốn thành viên vẫn chưa có nguồn. RC chung, video và xác nhận nghiệm thu chưa có. PR đã vào `main` không đồng nghĩa yêu cầu tương ứng đã đạt.
 
 ## Chốt báo cáo và bàn giao
 
