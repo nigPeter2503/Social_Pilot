@@ -1,0 +1,112 @@
+{
+  "status": "PASS_REVIEW_SCOPE_ONLY",
+  "base": "edbcf8623a1ff51bf11d6fbd67539da0aad4fece",
+  "unit": {
+    "tests": 869,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 73
+  },
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/DurableComposerDeviceTest.java",
+      "sha256Utf8Lf": "69a0f00f3ae11a6a2fbb7799f4a7b7747083372970c9fb8c8b12b85afda0c11e",
+      "originalSha256Utf8Lf": "ceeaede9d4e1689a45d9196bcb65bddfe0043cc4e07ad9b738f8ed9c15732b3a"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/UiReviewCapture.java",
+      "sha256Utf8Lf": "a7ba67641e5586662697810dd35b26d98306be93213a5dcb38bce7c0dda89314",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxActivity.java",
+      "sha256Utf8Lf": "6d2468a761a28f5ac901ab202b79d5f86468c6cf4e437a277f18c38a17b5c90d",
+      "originalSha256Utf8Lf": "520e4ce4c987d5935d8b4b3e7048f8ab30f58b939e0597006b36df504c9dfe09"
+    },
+    {
+      "file": "android/app/src/main/res/values/reply_strings.xml",
+      "sha256Utf8Lf": "d39f17dcdb489b284e711060e7abea625dbe85520de224f4cf3ae2674ee3940d",
+      "originalSha256Utf8Lf": "96615927e296fbb2e44d124d10e3d8f0739dadf04fa78e758dd156706e3b9e21"
+    },
+    {
+      "file": "android/app/src/main/res/values-en/reply_strings.xml",
+      "sha256Utf8Lf": "d39f17dcdb489b284e711060e7abea625dbe85520de224f4cf3ae2674ee3940d",
+      "originalSha256Utf8Lf": "96615927e296fbb2e44d124d10e3d8f0739dadf04fa78e758dd156706e3b9e21"
+    },
+    {
+      "file": "android/app/src/main/res/values-vi/reply_strings.xml",
+      "sha256Utf8Lf": "ea034bea973182060888165e5254201563235cd771c713b81640f77db1a5b909",
+      "originalSha256Utf8Lf": "02871f5552f6c963727f3397539f78f62f6d2ef60014070fe59ced99a657eac5"
+    }
+  ],
+  "workingTreeManifestSha256": "9f2dbd69b62efb9e30bc4b24686448327e44a18faf403ff19d746170352416a3",
+  "evidence": [
+    {
+      "file": "sp043-final.log",
+      "sha256": "4023392f1796d8ef7ade67837bbbc7b8bdd941261dcf3ba4ebff47c4b03d1169"
+    },
+    {
+      "file": "sp043-emulator-5588-final-composer.json",
+      "sha256": "2a398c732937eec5d3bb3123088f910c9c33ac94af5884a923d37f651034b8b8"
+    },
+    {
+      "file": "sp043-emulator-5588-final-composer.txt",
+      "sha256": "1aea1ebf8deb5d817e55972cdbdc6590a8768cf9ef108da83cdd3ff28318a652"
+    },
+    {
+      "file": "sp043-emulator-5590-final-composer.json",
+      "sha256": "2b4e6442c66118f62a20992e3c2e4c33ac9e0da15b0ab74c4b1e12596b73cf57"
+    },
+    {
+      "file": "sp043-emulator-5590-final-composer.txt",
+      "sha256": "dac0d8b0144708491ac956a2c6f2a36489959bcecd9bafb6b6ae2a9d85314e25"
+    },
+    {
+      "file": "sp043-emulator-5590-red-composer.json",
+      "sha256": "a084dfe7e3048863ad9cdb7fedf458b80f0b304bba32de756e49297037e4d182"
+    },
+    {
+      "file": "sp043-emulator-5590-red-composer.txt",
+      "sha256": "7cee838a94a2399a64aa18918e8a97c417a3605b54c82e4c077302fd00a7f93a"
+    },
+    {
+      "file": "emulator-5588-sp043-verified-composer-en.png",
+      "sha256": "135e8fcf2d0b1ff5fe21daab44457f42c886c047ba973df9687b9858284a7cbe"
+    },
+    {
+      "file": "emulator-5588-sp043-verified-composer-vi.png",
+      "sha256": "cb330a9dbbc39ce2908b19b963d2d0c698fddeb8318db06e7c7c75e33f75e221"
+    },
+    {
+      "file": "emulator-5588-sp043-approved-composer-en.png",
+      "sha256": "60117d044dade579dc891a596e11262a0fed15f96e0768e27dbe5c5a5856b5bb"
+    },
+    {
+      "file": "emulator-5588-sp043-approved-composer-vi.png",
+      "sha256": "1b33c433ef438f185d20720f8d6d28d7a49193a5b450411455c8c54b85580572"
+    },
+    {
+      "file": "emulator-5590-sp043-verified-composer-en.png",
+      "sha256": "d2774e84dd80d616cd312791aca7c9c383f39ef213f35544ddae0e24fc9857d2"
+    },
+    {
+      "file": "emulator-5590-sp043-verified-composer-vi.png",
+      "sha256": "d2774e84dd80d616cd312791aca7c9c383f39ef213f35544ddae0e24fc9857d2"
+    },
+    {
+      "file": "emulator-5590-sp043-approved-composer-en.png",
+      "sha256": "55a5e156ceeabf24fdf590d3a55741bf667353c4d50540f34680cadab6480373"
+    },
+    {
+      "file": "emulator-5590-sp043-approved-composer-vi.png",
+      "sha256": "55a5e156ceeabf24fdf590d3a55741bf667353c4d50540f34680cadab6480373"
+    }
+  ],
+  "deviceLimits": "API23 fresh task AVD; API36 existing QA AVD read-only overlay. Fake scoped authority, no network/model/send. Installed APK bytes verified.",
+  "productionAcceptance": false,
+  "buildLogNormalization": "UTF-16LE BOM decoded to UTF-8 LF; trailing whitespace removed per line; original raw build log retained locally"
+}

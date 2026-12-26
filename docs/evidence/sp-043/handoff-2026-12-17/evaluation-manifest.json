@@ -1,0 +1,567 @@
+{
+  "schema": "sp043-evaluation-manifest/1",
+  "evidence": "PREPARED_NOT_MODEL_EVALUATION",
+  "dataset": {
+    "version": "synthetic-v1",
+    "sha256": "80be4fcbc7485a31741bf7874e038093d757d39011b53f1dd0b3de2bbbb22934",
+    "count": 60,
+    "source": "SYNTHETIC_MO_PHONG"
+  },
+  "prompt": {
+    "symbol": "CommentResponse.prompt",
+    "version": null,
+    "sourceCommit": "50e6fab3982e2d19e8285c8f3de35213d2c625c7",
+    "sha256": "0c010081233d45e67517c98fdec2ff22a4c89194b9931270adf7e6d148de1e22"
+  },
+  "model": null,
+  "config": null,
+  "runId": null,
+  "startedAt": null,
+  "finishedAt": null,
+  "requests": [
+    {
+      "sampleId": "SP043-001",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-002",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-003",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-004",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-005",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-006",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-007",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-008",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-009",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-010",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-011",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-012",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-013",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-014",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-015",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-016",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-017",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-018",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-019",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-020",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-021",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-022",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-023",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-024",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-025",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-026",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-027",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-028",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-029",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-030",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-031",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-032",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-033",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-034",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-035",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-036",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-037",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-038",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-039",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-040",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-041",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-042",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-043",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-044",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-045",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-046",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-047",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-048",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-049",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-050",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-051",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-052",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-053",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-054",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-055",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-056",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-057",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-058",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-059",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    },
+    {
+      "sampleId": "SP043-060",
+      "sessionId": null,
+      "gatewayRequestId": null,
+      "usage": null,
+      "rawResponseRef": null,
+      "prediction": null,
+      "status": "NOT_RUN"
+    }
+  ],
+  "budgetApproval": null,
+  "calibration": null,
+  "ownerSignoff": null,
+  "modelEvaluation": "NOT_RUN"
+}

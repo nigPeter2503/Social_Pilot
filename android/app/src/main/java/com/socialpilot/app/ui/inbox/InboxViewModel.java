@@ -23,6 +23,41 @@ public final class InboxViewModel extends AndroidViewModel {
     private final Handler main = new Handler(Looper.getMainLooper());
     private long generation, refreshGeneration;
     private boolean active;
+    public final MutableLiveData<com.socialpilot.app.domain.commentai.ReplyComposer.State> composerState = new MutableLiveData<>();
+    public final com.socialpilot.app.data.repository.commentai.DurableReplyComposer composer;
+    public final MutableLiveData<com.socialpilot.app.data.repository.commentai.SelectedCommentContext.Result> composerContext = new MutableLiveData<>();
+    private volatile long contextGeneration;
+    private volatile com.socialpilot.app.domain.commentai.CommentContext verifiedComposerContext;
+    private final Object composerAiLock = new Object();
+    private long composerAiGeneration;
+    public final MutableLiveData<String> sendStatus = new MutableLiveData<>("IDLE");
+    public final MutableLiveData<com.socialpilot.app.data.repository.commentai.ReplySendResult> sendResult = new MutableLiveData<>();
+    public boolean sendAvailable(){return container.replySender.available();}
+    public void sendApproved(){
+        if("SENDING".equals(sendStatus.getValue())||"SUCCESS".equals(sendStatus.getValue())||"UNKNOWN".equals(sendStatus.getValue()))return;
+        long selected=contextGeneration;
+        sendStatus.setValue("SENDING");
+        composer.sendResult(container.replySender,result->{
+            if(active&&selected==contextGeneration){sendResult.setValue(result);sendStatus.setValue(result.outcome().name());}
+        });
+    }
+    public void compose(InboxRepository.SelectedComment selected) {
+        sendStatus.setValue("IDLE");sendResult.setValue(null);
+        var q = selected.selection().query(); var c = selected.selection().comment();
+        String key = new com.google.gson.Gson().toJson(java.util.Arrays.asList(q.queryFingerprint,c.observation.commentId,q.connectionRevision));
+        long operation=++contextGeneration;
+        composer.select(key,null);
+        container.io.execute(()->{
+            var result=com.socialpilot.app.data.repository.commentai.SelectedCommentContext.resolve(selected,container.replyContextAuthority);
+            main.post(()->{if(operation!=contextGeneration||!active)return;verifiedComposerContext=result.context();composerContext.setValue(result);composer.select(key,result.context());
+                container.io.execute(()->{
+                    com.socialpilot.app.data.repository.commentai.ReplySendResult restored;
+                    try{restored=container.replySender.restored(result.context());}catch(RuntimeException unavailable){return;}
+                    var receipt=restored;
+                    main.post(()->{if(active&&operation==contextGeneration&&receipt!=null&&!"SENDING".equals(sendStatus.getValue())){sendResult.setValue(receipt);sendStatus.setValue(receipt.outcome().name());}});
+                });});
+        });
+    }
     private Cancelable refresh, observer;
     private final android.content.BroadcastReceiver connectivity = new android.content.BroadcastReceiver() {
         @Override public void onReceive(Context context, android.content.Intent intent) { if (active) reload(); }
@@ -32,12 +67,20 @@ public final class InboxViewModel extends AndroidViewModel {
         this.saved = saved;
         container = ((SocialPilotApplication) app).container();
         inbox = new InboxRepository(container.database, container::comments);
+        var ai = new com.socialpilot.app.data.commentai.CommentAiService(container.ai, context -> context == verifiedComposerContext && container.replyDrafts.current(context));
+        composer = new com.socialpilot.app.data.repository.commentai.DurableReplyComposer(container.replyDrafts,new com.socialpilot.app.domain.commentai.ReplyComposer.Suggestions() {
+            public void start(com.socialpilot.app.domain.commentai.CommentContext context, com.socialpilot.app.domain.commentai.ReplyComposer.Callback callback) {
+                final long operation; synchronized(composerAiLock){operation=composerAiGeneration;}
+                container.io.execute(() -> { synchronized(composerAiLock){if(operation!=composerAiGeneration)return;ai.start(context,true,(response,error) -> main.post(() -> callback.complete(response,error)));} });
+            }
+            public void cancel() { synchronized(composerAiLock){composerAiGeneration++;ai.cancel();} }
+        }, composerState::setValue, container.io, main::post);
         preferences = app.getSharedPreferences("inbox_filters_v1", Context.MODE_PRIVATE);
         for (String key : new String[]{"channel", "post", "handled"})
             if (!saved.contains(key)) saved.set(key, preferences.getString(key, null));
     }
     void select(String channel, String post, CommentStore.Handled handled) {
-        cancelRefresh();
+        contextGeneration++; composer.invalidate(); verifiedComposerContext = null; cancelRefresh();
         saved.set("channel", channel); saved.set("post", post); saved.set("handled", handled.name());
         preferences.edit().putString("channel", channel).putString("post", post).putString("handled", handled.name()).apply();
         State previous = state.getValue();
@@ -63,7 +106,8 @@ public final class InboxViewModel extends AndroidViewModel {
     void cacheChanged(boolean channelChanged) {
         main.post(() -> {
             if (!active) return;
-            if (channelChanged) { cancelRefresh(); state.setValue(new State(true, false, null, null, null)); }
+            contextGeneration++; composer.invalidate(); verifiedComposerContext = null;
+            if (channelChanged) { contextGeneration++; composer.invalidate(); verifiedComposerContext = null; cancelRefresh(); state.setValue(new State(true, false, null, null, null)); }
             reload();
         });
     }
@@ -120,10 +164,11 @@ public final class InboxViewModel extends AndroidViewModel {
     }
     synchronized void cancelRefresh() { refreshGeneration++; if (refresh != null) { refresh.cancel(); refresh = null; } }
     synchronized void detach() {
+        contextGeneration++; composer.invalidate(); verifiedComposerContext = null;
         boolean wasActive = active;
         active = false; generation++; cancelRefresh();
         if (wasActive) getApplication().unregisterReceiver(connectivity);
         if (observer != null) { observer.cancel(); observer = null; }
     }
-    @Override protected void onCleared() { detach(); }
+    @Override protected void onCleared() { detach(); composer.close(); }
 }

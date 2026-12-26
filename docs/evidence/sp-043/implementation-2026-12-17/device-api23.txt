@@ -1,0 +1,143 @@
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp043\android\app\build\outputs\apk\debug\app-debug.apk: 1 file pushed, 0 skipped. 70.7 MB/s (10698843 bytes in 0.144s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+
+Success
+
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp043\android\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk: 1 file pushed, 0 skipped. 265.5 MB/s (1481509 bytes in 0.005s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+
+Success
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.feature.ComposerUiDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=dialogEditsWithoutAuthorityAndRetainsDraftOnDismiss
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=dialogEditsWithoutAuthorityAndRetainsDraftOnDismiss
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.feature.ReplyStoreDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sharedClaimRevokeWinsAndRestartNeverReopensUnknown
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sharedClaimRevokeWinsAndRestartNeverReopensUnknown
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=editAfterReservationAndPermissionLossBlockDispatch
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=editAfterReservationAndPermissionLossBlockDispatch
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=quotaDenialRollsBackAttemptClaimAndEditingInvalidatesApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=quotaDenialRollsBackAttemptClaimAndEditingInvalidatesApproval
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 1.342
+
+
+
+OK (4 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

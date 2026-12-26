@@ -1,0 +1,91 @@
+{
+  "case": "SP-042/SP-043 · Inbox offline",
+  "data": "SYNTHETIC",
+  "environment": {
+    "avd": "Tv4QA36",
+    "device": "emulator-5584",
+    "api": 36,
+    "airplaneMode": 1,
+    "wifi": 0,
+    "versionName": "0.1.0",
+    "versionCode": 1,
+    "runner": "androidx.test.runner.AndroidJUnitRunner"
+  },
+  "main": {
+    "head": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "package": "com.socialpilot.app",
+    "log": "main-api36.txt",
+    "completedAt": "2026-12-19T14:59:10+07:00",
+    "apkSha256": "9cdedb57ba89fd2afc363dbe730200d3c1105a05d35b10c7e9097f48c5d9d87b",
+    "testApkSha256": "7eb7d6af7767b2e60f1d09ffd967bd70f4f12d76ad4362e94c0d27f2d5357d5b",
+    "signerSha256": "152ffb096818637cfe65daa683db6a4fa26d49751f606ac04ec0afceedbb472f",
+    "phases": [
+      8,
+      2,
+      2
+    ],
+    "passedExecutions": 12,
+    "pidChangedAsserted": true,
+    "seedPid": 2544,
+    "resumePid": 2610,
+    "pidSource": "qa-inbox-pids.txt",
+    "lastCompleteSyncAtFixtureMillis": 123,
+    "lastAttemptAtFixtureMillis": 200,
+    "expectedAndAsserted": {
+      "all": 4,
+      "handled": 2,
+      "unhandled": 2,
+      "igPostAll": 2,
+      "igPostHandled": 1,
+      "igPostUnhandled": 1,
+      "cacheAfterRestart": 4
+    },
+    "providerCallsAcrossApp": null,
+    "isolatedRoomProviderCalls": 0,
+    "providerCounterScope": "The isolated Room fixture throws on provider invocation; main navigation check does not measure a global dispatch counter."
+  },
+  "composer": {
+    "head": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+    "package": "com.socialpilot.app.qa.tv4sp043",
+    "testSource": "android/app/src/androidTest/java/com/socialpilot/app/ui/inbox/InboxScopeComposerFixtureTest.java",
+    "log": "composer-api36.txt",
+    "completedAt": "2026-12-19T15:42:29.3514723+07:00",
+    "apkSha256": "b72b2dd859c572ba0d1d5f61abfa36961d224cebfe915b8f250386616134ea52",
+    "testApkSha256": "39bcc546638b7bba321825a50eabbc36d29a640cb4836643559177859756c48f",
+    "signerSha256": "b9862f9e9939fafde587c06510870e5bba9d907c17b75bc44ac9efa9ebf16151",
+    "passedExecutions": 2,
+    "expectedAndAsserted": {
+      "fbR1Handled": 1,
+      "igR2Unhandled": 1,
+      "retiredIgR1": 0,
+      "parent": "ROOT",
+      "localPost": "local-switch-ig-2",
+      "nativePost": "qa-post-ig-2",
+      "nativeComment": "same-comment",
+      "account": "qa-account-ig",
+      "scope": "switch-ig",
+      "revision": 2,
+      "canSuggest": false,
+      "canApprove": false
+    },
+    "providerCalls": 0,
+    "refreshActions": 0,
+    "replySends": 0
+  },
+  "live": {
+    "status": "BLOCKED",
+    "reason": "Samsung manualqa from D1/D2 was absent from device inventory; same-install cache and current scope could not be observed.",
+    "historicOnly": [
+      "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873",
+      "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+    ],
+    "package": "com.socialpilot.app.manualqa",
+    "missing": [
+      "Minh confirms current device and authorizes aggregate-only offline observation on the same installation.",
+      "Identify current build/version and APK hash/signer when artifacts are available.",
+      "Minh confirms current FB r1 and IG r2 target/revision and supplies per-target cached row count and last sync/attempt times, or authorizes read-only observation.",
+      "Agree on permitted B0 read-only steps and request budget with Minh before any live GET phase."
+    ],
+    "liveCalls": 0
+  }
+}
