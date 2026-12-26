@@ -104,6 +104,107 @@ public final class AltTextDeviceTest {
         exerciseSuggestion(true, false);
     }
 
+    @Test public void typedDraftSurvivesActivityRecreationWithoutCreatingVersion() throws Exception {
+        try (Fixture fixture = new Fixture(); var screen = open(fixture)) {
+            screen.onActivity(activity -> ((EditText) activity.findViewById(R.id.altDescription))
+                    .setText("Mô tả vẫn đang gõ"));
+            screen.recreate();
+            await(screen, activity -> activity.findViewById(R.id.altSave).isEnabled());
+            screen.onActivity(activity -> assertEquals("Mô tả vẫn đang gõ",
+                    ((EditText) activity.findViewById(R.id.altDescription)).getText().toString()));
+            assertEquals(1, app.database.editor().history(fixture.brief, fixture.channel).size());
+            assertEquals(fixture.version, app.database.editor().link(fixture.brief, fixture.channel).approvedVersionId);
+        }
+    }
+
+    @Test public void typedDraftSurvivesSavedStateBundleAndNewViewModel() throws Exception {
+        savedDraftRoundTrip(false, false);
+    }
+
+    @Test public void savedDraftForOldVersionIsNotAppliedToNewVersion() throws Exception {
+        savedDraftRoundTrip(true, false);
+    }
+
+    @Test public void clearingDescriptionDraftSurvivesSavedStateBundle() throws Exception {
+        savedDraftRoundTrip(false, true);
+    }
+
+    /** Recreates the handle and ViewModel from the framework's saved-state Bundle, not a DB draft. */
+    private void savedDraftRoundTrip(boolean changeVersion, boolean clear) throws Exception {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        try (Fixture fixture = new Fixture()) {
+            if (clear) {
+                var repository = new com.socialpilot.app.data.repository.AltTextRepository(app.database, app.imageStore);
+                var loaded = repository.load(fixture.brief, fixture.channel);
+                repository.save(loaded, "Mô tả trước đó");
+                loaded.preview().recycle();
+            }
+            var handle = new androidx.lifecycle.SavedStateHandle();
+            AltTextViewModel[] first = {null}, restored = {null};
+            instrumentation.runOnMainSync(() -> {
+                first[0] = new AltTextViewModel((android.app.Application) context.getApplicationContext(), handle);
+                first[0].load(fixture.brief, fixture.channel);
+            });
+            awaitModel(first[0]);
+            android.os.Bundle[] bundle = {null};
+            String text = clear ? "" : "Mô tả chưa lưu";
+            instrumentation.runOnMainSync(() -> {
+                first[0].edit(text);
+                bundle[0] = handle.savedStateProvider().saveState();
+            });
+            String current = app.database.editor().link(fixture.brief, fixture.channel).currentVersionId;
+            if (changeVersion) {
+                app.database.editor().saveVersion(new ContentVersion(UUID.randomUUID().toString(),
+                        fixture.brief, fixture.channel, current, "Caption mới", fixture.image,
+                        System.currentTimeMillis()), current, fixture.revision);
+            }
+            int versions = app.database.editor().history(fixture.brief, fixture.channel).size();
+            var parcel = android.os.Parcel.obtain();
+            try {
+                parcel.writeBundle(bundle[0]);
+                parcel.setDataPosition(0);
+                var recovered = parcel.readBundle(getClass().getClassLoader());
+                instrumentation.runOnMainSync(() -> {
+                    restored[0] = new AltTextViewModel((android.app.Application) context.getApplicationContext(),
+                            androidx.lifecycle.SavedStateHandle.createHandle(recovered, null));
+                    restored[0].load(fixture.brief, fixture.channel);
+                });
+                awaitModel(restored[0]);
+                instrumentation.runOnMainSync(() -> {
+                    var state = restored[0].state().getValue();
+                    assertEquals(changeVersion ? "" : text, state.text());
+                    assertEquals(!changeVersion, state.dirty());
+                    assertNull(state.suggestion());
+                    assertFalse(state.generating());
+                });
+                assertEquals(versions, app.database.editor().history(fixture.brief, fixture.channel).size());
+            } finally {
+                parcel.recycle();
+                instrumentation.runOnMainSync(() -> {
+                    first[0].onCleared();
+                    first[0].state().getValue().image().preview().recycle();
+                    if (restored[0] != null && restored[0].state().getValue().image() != null) {
+                        restored[0].onCleared();
+                        restored[0].state().getValue().image().preview().recycle();
+                    }
+                });
+            }
+        }
+    }
+
+    private void awaitModel(AltTextViewModel model) throws Exception {
+        for (int i = 0; i < 200; i++) {
+            boolean[] ready = {false};
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                var state = model.state().getValue();
+                ready[0] = !state.loading() && state.image() != null;
+            });
+            if (ready[0]) return;
+            Thread.sleep(25);
+        }
+        fail("ViewModel image did not load");
+    }
+
     @Test public void changedImageBytesDoNotRestoreAnOldDescriptionOrRemoveApproval() throws Exception {
         try (Fixture fixture = new Fixture(); var screen = open(fixture)) {
             enterAndSave(screen, "Bìa sách màu xanh.");

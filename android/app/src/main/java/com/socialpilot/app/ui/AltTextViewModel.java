@@ -3,9 +3,11 @@ package com.socialpilot.app.ui;
 import android.app.Application;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Bundle;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 import com.google.gson.Gson;
 import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
@@ -26,14 +28,16 @@ public final class AltTextViewModel extends AndroidViewModel {
 
     private final AppContainer app;
     private final AltTextRepository repository;
+    private final SavedStateHandle savedState;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<State> state = new MutableLiveData<>(
             new State(null, "", null, true, false, false, R.string.history_loading));
     private volatile int generation;
     private AiGateway.Submission pending;
 
-    public AltTextViewModel(Application application) {
+    public AltTextViewModel(Application application, SavedStateHandle savedState) {
         super(application);
+        this.savedState = savedState;
         app = ((SocialPilotApplication) application).container();
         repository = new AltTextRepository(app.database, app.imageStore);
     }
@@ -47,7 +51,7 @@ public final class AltTextViewModel extends AndroidViewModel {
             try {
                 var loaded = repository.load(briefId, channelId);
                 main.post(() -> {
-                    if (request == generation) state.setValue(new State(loaded, loaded.description(),
+                    if (request == generation) state.setValue(new State(loaded, restoredText(loaded),
                             null, false, false, false, 0));
                     else loaded.preview().recycle();
                 });
@@ -63,12 +67,14 @@ public final class AltTextViewModel extends AndroidViewModel {
     public void edit(String text) {
         State value = state.getValue();
         if (value.busy() || value.image() == null || value.text().equals(text)) return;
+        remember(value.image(), text);
         state.setValue(new State(value.image(), text, null, false, false, false, 0));
     }
 
     public void useSuggestion() {
         State value = state.getValue();
         if (!value.busy() && value.suggestion() != null) {
+            remember(value.image(), value.suggestion());
             state.setValue(new State(value.image(), value.suggestion(), null, false, false, false, 0));
         }
     }
@@ -82,8 +88,11 @@ public final class AltTextViewModel extends AndroidViewModel {
             try {
                 var loaded = repository.save(value.image(), value.text());
                 main.post(() -> {
-                    if (request == generation) state.setValue(new State(loaded, loaded.description(),
-                            null, false, false, false, R.string.alt_saved));
+                    if (request == generation) {
+                        savedState.remove("altDraft");
+                        state.setValue(new State(loaded, loaded.description(),
+                                null, false, false, false, R.string.alt_saved));
+                    }
                 });
             } catch (RuntimeException stale) {
                 main.post(() -> {
@@ -175,6 +184,33 @@ public final class AltTextViewModel extends AndroidViewModel {
         pending = null;
         state.setValue(new State(value.image(), value.text(), null, false, false, false,
                 R.string.ai_edit_cancelled));
+    }
+
+    private void remember(AltTextRepository.Draft image, String text) {
+        Bundle draft = new Bundle();
+        draft.putString("brief", image.briefId());
+        draft.putString("channel", image.channelId());
+        draft.putString("version", image.versionId());
+        draft.putLong("briefRevision", image.briefRevision());
+        draft.putLong("connectionRevision", image.connectionRevision());
+        draft.putString("sha256", image.image().sha256());
+        draft.putString("text", text);
+        savedState.set("altDraft", draft);
+    }
+
+    private String restoredText(AltTextRepository.Draft image) {
+        Bundle draft = savedState.get("altDraft");
+        if (draft == null) return image.description();
+        if (image.briefId().equals(draft.getString("brief"))
+                && image.channelId().equals(draft.getString("channel"))
+                && image.versionId().equals(draft.getString("version"))
+                && image.briefRevision() == draft.getLong("briefRevision", -1)
+                && image.connectionRevision() == draft.getLong("connectionRevision", -1)
+                && image.image().sha256().equals(draft.getString("sha256"))) {
+            return draft.getString("text", image.description());
+        }
+        savedState.remove("altDraft");
+        return image.description();
     }
 
     @Override protected void onCleared() {

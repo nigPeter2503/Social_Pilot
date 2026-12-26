@@ -15,7 +15,7 @@
         <EditText android:id="@+id/altDescription" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:minHeight="96dp" android:gravity="top"
             android:inputType="textMultiLine|textCapSentences" android:hint="@string/alt_title"
-            android:importantForAutofill="no" />
+              android:importantForAutofill="no" android:saveEnabled="false" />
         <TextView android:id="@+id/altStatus" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
         <ProgressBar android:id="@+id/altBusy" android:layout_width="48dp"
