@@ -1,0 +1,79 @@
+{
+  "ticket": "SP-046",
+  "revision": "share-followup-v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "approvedNewGet": 0,
+  "requestedNewGet": 1,
+  "usedNewGet": 0,
+  "purpose": "EXPLICIT_NEW_SHARE_VERIFICATION_WITH_FILTERED_WIRE_SHAPE_NOT_AUTOMATIC_RETRY_OF_VS",
+  "target": {
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "providerAccountId": "1427548503779474",
+    "postId": "1427548503779474_122109617565532657",
+    "localPostId": "60566544-6472-4283-a303-1b5b13f885fa",
+    "connectionRevision": 1,
+    "apiVersion": "v27.0",
+    "grantDigest": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "newPhases": [
+    {
+      "id": "VS2",
+      "kind": "NEW_EXPLICIT_SHARE_VERIFY_AND_SHAPE_DIAGNOSTIC",
+      "url": "https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares",
+      "maxGet": 1,
+      "createsMeasurement": false,
+      "onValidNonnegativeInteger": "VERIFY_CURRENT_QUERY_ONLY_NO_SAMPLE_ATTEMPT_OR_T1;RECORD_SEPARATE_VS2_RECEIPT",
+      "onAbsentNullOrMissingCount": "STOP_PROVIDER_OMITTED_NO_ZERO_NO_AVAILABLE_NO_COLLECTION_PHASES",
+      "onOtherFailure": "STOP_NO_RETRY_NO_REDIRECT_NO_LATER_PHASE"
+    }
+  ],
+  "oldBudget": {
+    "approvedCeiling": 10,
+    "used": 4,
+    "unusedCollectionSlots": 6,
+    "failedPhase": "VS",
+    "failedReceiptImmutable": true,
+    "reset": false,
+    "transferToShareVerifyAllowed": false,
+    "currentState": "BLOCKED_BY_VS;NO_AUTOMATIC_RESUME",
+    "conditionalResumeRequiresExplicitApproval": "User must explicitly permit VS2 success to satisfy the share gate for the six unused original collection phases; never rewrite VS as passed."
+  },
+  "conditionalOldCollectionPhases": [
+    {"id":"T1R","url":"https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1","maxGet":1,"requires":["VS2"]},
+    {"id":"T1C","url":"https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1","maxGet":1,"requires":["T1R"]},
+    {"id":"T1S","url":"https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares","maxGet":1,"requires":["T1C"]},
+    {"id":"T2R","url":"https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/reactions?summary=true&limit=1","maxGet":1,"requires":["T1S"],"baseline":"T1R","minElapsedMillis":60000},
+    {"id":"T2C","url":"https://graph.facebook.com/v27.0/1427548503779474_122109617565532657/comments?summary=true&filter=toplevel&limit=1","maxGet":1,"requires":["T2R"],"baseline":"T1C","minElapsedMillis":60000},
+    {"id":"T2S","url":"https://graph.facebook.com/v27.0/1427548503779474_122109617565532657?fields=id%2Cshares","maxGet":1,"requires":["T2C"],"baseline":"T1S","minElapsedMillis":60000}
+  ],
+  "totalsIfApprovedAndEveryGatePasses": {
+    "newApprovalIncrement": 1,
+    "nextRunMaxGet": 7,
+    "nextRunDistinctUrls": 3,
+    "historicalGetAlreadyUsed": 4,
+    "cumulativeCeiling": 11,
+    "explanation": "One new VS2 GET plus six existing unused collection slots. O1/VR/VC/VS are not rerun. If VS2 fails, use only one new GET and stop."
+  },
+  "wirePolicy": {
+    "avd": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "method": "GET",
+    "oneExactUrlPerPhase": true,
+    "retries": 0,
+    "redirects": 0,
+    "pagination": 0,
+    "followerGet": 0,
+    "preserveData": true,
+    "listenerBeforeBoot": true,
+    "requireCloneOnlinePolicyRouteBeforeProbes": true,
+    "requireClosedProbeFailClosedAndOpenHostConnect403": true,
+    "requireMatchingFreshSourceApkSignerGrantRootJournalRoomPreflight": true,
+    "stopOnMismatchPermissionAuthRateTransportCounterOrMissingMetric": true,
+    "doNotInstallNewTestApkWithoutSourceManifest": true
+  },
+  "alignment": "NOT_PROVEN_BY_ENDPOINT_COUNTS_KEEP_NULL_WITHOUT_INDEPENDENT_PROOF",
+  "denominator": "NO_IMPRESSION_GET_PROPOSED_NO_VIEWS_REACH_ALIAS",
+  "mediaVerification": "UNVERIFIED_CALLER_INPUT_UNCHANGED",
+  "executionReadiness": "FUTURE_VS2_PHASE_HOST_AND_CLIENT_NEED_NEW_APPROVAL_BOUND_PROTOCOL;EXISTING_USED_VS_GUARD_MUST_NOT_BE_RESET_OR_BYPASSED",
+  "alternativeWithoutNewGet": "Keep existing PROVIDER_OMITTED/null evidence and blocked raw collections. This does not complete numeric real engagement/rate acceptance."
+}

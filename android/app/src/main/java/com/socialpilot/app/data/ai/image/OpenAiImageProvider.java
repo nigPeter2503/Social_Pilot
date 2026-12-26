@@ -137,7 +137,10 @@ public final class OpenAiImageProvider implements ImageProvider {
             }
             ByteString image = ByteString.decodeBase64(encoded.getAsString());
             if (image == null || image.size() == 0) return protocol();
-            return ImageProvider.Response.succeeded(image.toByteArray(), usage(root.get("usage")));
+            JsonElement raw = root.get("usage");
+            AiUsage summary = usage(raw);
+            return ImageProvider.Response.generated(image.toByteArray(), summary,
+                    ImageTokenUsage.parse(raw, summary));
         } catch (JsonParseException | IllegalStateException | ClassCastException | NumberFormatException malformed) {
             return protocol();
         }
@@ -153,7 +156,7 @@ public final class OpenAiImageProvider implements ImageProvider {
         return new AiUsage(input, output, total, null, null);
     }
 
-    private static Long number(JsonObject object, String name) {
+    static Long number(JsonObject object, String name) {
         JsonElement value = object.get(name);
         if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) return null;
         try {

@@ -1,0 +1,12 @@
+{
+  "ticket": "SP-046",
+  "sourceCommit": "37055c1b5929a308a26fbd235b471f2a0b4f138e",
+  "captureParentHead": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
+  "sourceOverlaySha256": "943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e",
+  "sourcePatchSha256": "f31f60edc41a858bd87d80b175418a22d662fdf7e75292c32db6a7f123dfbab4",
+  "sourceBlobsVerifiedAgainstCommit": true,
+  "authorization": "User explicitly requested commit, push and short review comments.",
+  "state": "SOURCE_COMMITTED_PUBLICATION_PREPARED",
+  "productionV8Gate": "WAIT_MAIN_V7_SHA",
+  "live": "NOT_RUN"
+}

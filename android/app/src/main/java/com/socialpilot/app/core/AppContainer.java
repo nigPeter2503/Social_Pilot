@@ -21,6 +21,7 @@ import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
+import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
 import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
@@ -42,6 +43,7 @@ import com.socialpilot.app.data.remote.instagram.InstagramGraphClient;
 import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
+import com.socialpilot.app.data.repository.analytics.AnalyticsProductionFactory;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
@@ -65,6 +67,7 @@ public final class AppContainer {
     public final DraftRepository drafts;
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
+    public final AnalyticsProductionFactory.Binding analytics;
     /** Shared production v7 store; provider requests still require current scoped capabilities. */
     public final RoomSnapshotDao snapshots;
     public final ChannelMetricProvider metricAccess;
@@ -92,6 +95,8 @@ public final class AppContainer {
     public final AiGateway ai;
     /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
+    /** Durable agent checkpoints and history in the shared Room database (SP-033/034). */
+    public final RoomAgentStore agentHistory;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
     /** Channel images and template fallback (SP-032); same selection, BYOK and ledger as text. */
@@ -100,6 +105,11 @@ public final class AppContainer {
     public AppContainer(Context context) { this(context, null); }
 
     public AppContainer(Context context, MetricCollectionCoordinator collector) {
+        this(context, collector, null);
+    }
+
+    public AppContainer(Context context, MetricCollectionCoordinator collector,
+            AnalyticsProductionFactory.Provider analyticsProvider) {
         Context app = context.getApplicationContext();
         database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
@@ -132,6 +142,7 @@ public final class AppContainer {
         // Only rows of earlier processes are touched, so this may run while new calls reserve.
         io.execute(budgetLedger::recoverInterrupted);
         ledger = budgetLedger;
+        agentHistory = RoomAgentStore.bind(database, budgetLedger);
         ai = new AiGateway(modelSelections, AiGateway.adapters(aiKeys, modelRegistry),
                 provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis,
                 (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
@@ -157,6 +168,8 @@ public final class AppContainer {
             ai.cancelChannel(scope.channelId, scope.connectionRevision);
             images.cancelChannel(scope.channelId, scope.connectionRevision);
             budgetLedger.forgetChannel(scope.channelId, scope.connectionRevision);
+            // No trusted UTC source yet: retiredAt is device time, so the marker stays pending.
+            if (agentHistory != null) agentHistory.forgetChannel(scope.channelId, scope.connectionRevision);
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }
@@ -181,6 +194,23 @@ public final class AppContainer {
                     metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
+        AnalyticsProductionFactory.Provider provider = analyticsProvider == null
+                ? new com.socialpilot.app.data.repository.analytics.DefaultAnalyticsProvider() : analyticsProvider;
+        analytics = AnalyticsProductionFactory.bind(database, channels,
+                provider.onRuntime(database, channels, snapshots, metricCollector),
+                java.util.concurrent.TimeUnit.HOURS.toMillis(48), io, io);
+        if (analytics.source() != null) {
+            io.execute(() -> database.getInvalidationTracker().addObserver(new androidx.room.InvalidationTracker.Observer("published_posts") {
+                @Override public void onInvalidated(java.util.Set<String> tables) {
+                    io.execute(() -> {
+                        try { analytics.source().materializePostMetadata(); }
+                        catch (com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure pending) {
+                            android.util.Log.w("SP046", "Metadata materialization pending");
+                        }
+                    });
+                }
+            }));
+        }
         pipeline = new ChannelPipeline(ai, io, System::currentTimeMillis,
                 CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
@@ -202,7 +232,24 @@ public final class AppContainer {
             throw new IllegalStateException("metric cancellation pending", failed);
         }
         metrics.forgetDaily(scope.channelId, scope.connectionRevision);
-        if (snapshots != null) snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision);
+        com.socialpilot.app.data.local.analytics.RoomAnalyticsSource.retireShared(database,
+                new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                        com.socialpilot.app.domain.contract.social.Platform.valueOf(scope.platform),
+                        scope.channelId, scope.connectionRevision),
+                () -> snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision));
+    }
+
+    /** IO after the collection transaction; materialization never issues another provider read. */
+    void afterMetricCollection(com.socialpilot.app.data.repository.metrics.MetricJob job) {
+        if (analytics.source() == null) return;
+        try {
+            analytics.source().materializeAffected(
+                    new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
+                            job.scope().platform(), job.scope().channelId(), job.scope().connectionRevision()), job);
+        } catch (com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure failure) {
+            // The durable collection is already committed. Its replay can retry materialization.
+            throw new IllegalStateException("Projection materialization pending", failure);
+        }
     }
 
     /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */

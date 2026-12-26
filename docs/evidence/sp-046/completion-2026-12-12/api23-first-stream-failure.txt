@@ -1,0 +1,81 @@
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=realCaptureThroughDefaultBindingAndRestart
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in realCaptureThroughDefaultBindingAndRestart(com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest):
+
+java.lang.NoSuchMethodError: No interface method stream()Ljava/util/stream/Stream; in class Ljava/util/List; or its super classes (declaration of 'java.util.List' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.selected(PublicShareProductionReplayDeviceTest.java:117)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.replay(PublicShareProductionReplayDeviceTest.java:166)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.realCaptureThroughDefaultBindingAndRestart(PublicShareProductionReplayDeviceTest.java:247)
+
+
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=realCaptureThroughDefaultBindingAndRestart
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest
+
+INSTRUMENTATION_STATUS: stack=java.lang.NoSuchMethodError: No interface method stream()Ljava/util/stream/Stream; in class Ljava/util/List; or its super classes (declaration of 'java.util.List' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.selected(PublicShareProductionReplayDeviceTest.java:117)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.replay(PublicShareProductionReplayDeviceTest.java:166)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.realCaptureThroughDefaultBindingAndRestart(PublicShareProductionReplayDeviceTest.java:247)
+
+
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.133
+
+There was 1 failure:
+
+1) realCaptureThroughDefaultBindingAndRestart(com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest)
+
+java.lang.NoSuchMethodError: No interface method stream()Ljava/util/stream/Stream; in class Ljava/util/List; or its super classes (declaration of 'java.util.List' appears in /system/framework/core-libart.jar)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.selected(PublicShareProductionReplayDeviceTest.java:117)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.replay(PublicShareProductionReplayDeviceTest.java:166)
+
+	at com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest.realCaptureThroughDefaultBindingAndRestart(PublicShareProductionReplayDeviceTest.java:247)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,13 +1,16 @@
 package com.socialpilot.app.ui;
 
+import android.app.Application;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.MainThread;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.AndroidViewModel;
 import com.socialpilot.app.core.AppContainer;
+import com.socialpilot.app.core.NetworkStatus;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.data.local.BriefDao.BriefSnapshot;
 import com.socialpilot.app.data.local.BriefTargetEntity;
 import com.socialpilot.app.data.local.ContentVersionEntity;
@@ -21,20 +24,18 @@ import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.editor.Brief;
 import com.socialpilot.app.domain.editor.ContentVersion;
 import java.io.File;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
 /** Owns one explicit run for the lifetime of the preview screen's ViewModel. */
-public final class AgentRunViewModel extends ViewModel {
+public final class AgentRunViewModel extends AndroidViewModel {
     enum State { READY, LOADING, RUNNING, INVALID_INPUT }
-    private static final class RunInput {
+    static final class RunInput {
         final PipelineInput input;
         final long briefRevision;
         final Map<String, String> baseVersions;
@@ -54,6 +55,8 @@ public final class AgentRunViewModel extends ViewModel {
     private final MutableLiveData<State> state = new MutableLiveData<>(State.READY);
     private final MutableLiveData<PipelineSnapshot> snapshots = new MutableLiveData<>();
     private final MutableLiveData<String> handoff = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> offline = new MutableLiveData<>(false);
+    private final NetworkStatus network;
     private ChannelPipeline.Session session;
     private RunInput runInput;
     enum PackageState { SAVING, SAVED, FAILED }
@@ -63,13 +66,30 @@ public final class AgentRunViewModel extends ViewModel {
     private boolean stopped;
     private boolean cleared;
 
+    public AgentRunViewModel(Application application) {
+        this(application, NetworkStatus.of(application));
+    }
+
+    AgentRunViewModel(Application application, NetworkStatus network) {
+        super(application);
+        this.network = network;
+    }
+
     LiveData<State> state() { return state; }
     LiveData<PipelineSnapshot> snapshots() { return snapshots; }
     LiveData<String> handoff() { return handoff; }
+    LiveData<Boolean> offline() { return offline; }
     LiveData<Integer> packageChanges() { return packageChanges; }
     PackageState packageState(String channelId) { return packageStates.get(channelId); }
 
     void acknowledgeHandoff() { handoff.setValue(null); }
+    void acknowledgeOffline() { offline.setValue(false); }
+
+    private boolean requireNetwork() {
+        if (network.isOnline()) return true;
+        offline.setValue(true);
+        return false;
+    }
 
     String account(String channelId) {
         return runInput == null ? null : runInput.accounts.get(channelId);
@@ -81,9 +101,64 @@ public final class AgentRunViewModel extends ViewModel {
 
     @MainThread
     void startForBrief(AppContainer app, String briefId, ChannelPipeline pipeline) {
-        if (session != null || state.getValue() == State.LOADING) return;
+        loadSession(app, briefId, pipeline, null);
+    }
+
+    String currentSessionId() {
+        return session == null ? null : session.sessionId;
+    }
+
+    @MainThread
+    void loadSession(AppContainer app, String briefId, ChannelPipeline pipeline, String expectedId) {
+        if (cleared || stopped || session != null || state.getValue() == State.LOADING) return;
         persistence = app;
-        startPrepared(app.io, () -> prepare(app, briefId), pipeline);
+        if (app.agentHistory == null) {
+            if (expectedId == null) startPrepared(app.io, () -> prepare(app, briefId), pipeline);
+            return;
+        }
+        loadWithHistory(app.io, () -> prepare(app, briefId), app.agentHistory, pipeline, expectedId);
+    }
+
+    /** The snapshot and the current brief must be validated together before starting or restoring. */
+    @MainThread
+    void loadWithHistory(Executor reader, androidx.core.util.Supplier<RunInput> load, RoomAgentStore history,
+                         ChannelPipeline pipeline, String expectedId) {
+        if (cleared || stopped || session != null || state.getValue() == State.LOADING) return;
+        state.setValue(State.LOADING);
+        try {
+            reader.execute(() -> {
+                try {
+                    RunInput prepared = load.get();
+                    if (prepared == null || prepared.input == null) throw new IllegalArgumentException();
+                    RoomAgentStore scoped = history.forInput(prepared.briefRevision,
+                            prepared.baseVersions, prepared.input);
+                    ChannelPipeline bound = pipeline.forCheckpoints(scoped);
+                    PipelineSnapshot stored = scoped.interrupted(prepared.input, expectedId);
+                    if (stored == null) {
+                        // A saved Activity may only restore its own session. Never replay a paid start.
+                        if (expectedId != null) throw new IllegalArgumentException();
+                        main.post(() -> begin(prepared, bound));
+                        return;
+                    }
+                    ChannelPipeline.Session restored = bound.restore(prepared.input, stored,
+                            next -> main.post(() -> show(next)));
+                    main.post(() -> {
+                        if (cleared || stopped) return;
+                        runInput = prepared;
+                        session = restored;
+                        state.setValue(State.RUNNING);
+                        // The first callback may already have arrived on a fast executor.
+                        show(restored.snapshot());
+                    });
+                } catch (RuntimeException unavailable) {
+                    main.post(() -> {
+                        if (!cleared && !stopped) state.setValue(State.INVALID_INPUT);
+                    });
+                }
+            });
+        } catch (RuntimeException rejected) {
+            state.setValue(State.INVALID_INPUT);
+        }
     }
 
     @MainThread
@@ -94,6 +169,7 @@ public final class AgentRunViewModel extends ViewModel {
 
     private void startPrepared(Executor reader, Callable<RunInput> load, ChannelPipeline pipeline) {
         if (cleared || stopped || session != null || state.getValue() == State.LOADING) return;
+        if (!requireNetwork()) return;
         state.setValue(State.LOADING);
         try {
             reader.execute(() -> {
@@ -134,6 +210,10 @@ public final class AgentRunViewModel extends ViewModel {
         if (cleared || stopped) return;
         if (prepared == null || prepared.input == null) {
             state.setValue(State.INVALID_INPUT);
+            return;
+        }
+        if (!requireNetwork()) {
+            state.setValue(State.READY);
             return;
         }
         runInput = prepared;
@@ -201,8 +281,7 @@ public final class AgentRunViewModel extends ViewModel {
         if (!draft.matchesCurrentInput(PipelineInput.from(current, revisions).input)) return false;
         File image = app.imageStore.file(draft.image.ref);
         if (image == null || !image.isFile() || image.length() == 0) return false;
-        String versionId = UUID.nameUUIDFromBytes((draft.sessionId + "\n" + channelId)
-                .getBytes(StandardCharsets.UTF_8)).toString();
+        String versionId = RoomAgentStore.versionId(draft.sessionId, channelId);
         ContentVersionEntity saved = app.database.editor().version(versionId);
         if (saved != null) return draft.briefId.equals(saved.briefId) && channelId.equals(saved.channelId);
 
@@ -249,10 +328,13 @@ public final class AgentRunViewModel extends ViewModel {
     }
 
     @MainThread
-    void retryBranch(String channelId) {
+    boolean retryBranch(String channelId) {
         if (session != null && session.snapshot().branch(channelId) != null) {
+            if (!requireNetwork()) return false;
             session.retry(channelId);
+            return true;
         }
+        return false;
     }
 
     @MainThread

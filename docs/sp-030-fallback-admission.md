@@ -1,5 +1,7 @@
 # SP-030 — Điều kiện chuyển provider dự phòng
 
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md) · The registry remains blocked and the shared database stays on v7.
+
 Phần chuẩn bị của [SP-030](https://github.com/nigPeter2503/Social_Pilot/issues/32), đối chiếu [AI Gateway](ai-provider-contract.md), [ledger](ai-budget-ledger-contract.md) và [checkpoint](agent-checkpoint-mapping.md). Wiring production chờ cùng vòng đời attempt/cancel của SP-033. Quyết định trong tài liệu áp dụng cho fixture hiện tại.
 
 | Trạng thái lượt chính hoặc điều kiện lượt phụ | Quyết định |

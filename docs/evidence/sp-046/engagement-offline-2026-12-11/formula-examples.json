@@ -1,0 +1,254 @@
+{
+  "v27.0": [
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+        "metricKey": "ENGAGEMENT",
+        "unit": "COUNT",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "reaction+comment+share",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+        "key": "ENGAGEMENT",
+        "kind": "CUMULATIVE",
+        "subject": "POST",
+        "unit": "COUNT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+        ]
+      }
+    },
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+        "metricKey": "ENGAGEMENT_RATE",
+        "unit": "PERCENT",
+        "entityType": "POST",
+        "measurementKind": "UNVERIFIED",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "100*(reaction+comment+share)/impression",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+        "key": "ENGAGEMENT_RATE",
+        "kind": "UNVERIFIED",
+        "subject": "POST",
+        "unit": "PERCENT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+        ]
+      }
+    },
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+        "metricKey": "ENGAGEMENT",
+        "unit": "COUNT",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "reaction+comment+share",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+        "key": "ENGAGEMENT",
+        "kind": "CUMULATIVE",
+        "subject": "POST",
+        "unit": "COUNT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1"
+        ]
+      }
+    },
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+        "metricKey": "ENGAGEMENT_RATE",
+        "unit": "PERCENT",
+        "entityType": "POST",
+        "measurementKind": "UNVERIFIED",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "100*(reaction+comment+share)/impression",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4",
+        "key": "ENGAGEMENT_RATE",
+        "kind": "UNVERIFIED",
+        "subject": "POST",
+        "unit": "PERCENT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v27.0-UNVERIFIED-v1"
+        ]
+      }
+    }
+  ],
+  "v28.0": [
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement-v1-8f28ea8edc0aa34e2bba0685cad2a0715539cb8eae81844ee7d8543589662db8",
+        "metricKey": "ENGAGEMENT",
+        "unit": "COUNT",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "reaction+comment+share",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement-v1-8f28ea8edc0aa34e2bba0685cad2a0715539cb8eae81844ee7d8543589662db8",
+        "key": "ENGAGEMENT",
+        "kind": "CUMULATIVE",
+        "subject": "POST",
+        "unit": "COUNT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+        ]
+      }
+    },
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement_rate-v1-433b14e48a4e65b564804ace58d56d66a852ba7e9da6879b335c79e31af624dd",
+        "metricKey": "ENGAGEMENT_RATE",
+        "unit": "PERCENT",
+        "entityType": "POST",
+        "measurementKind": "UNVERIFIED",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "100*(reaction+comment+share)/impression",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement_rate-v1-433b14e48a4e65b564804ace58d56d66a852ba7e9da6879b335c79e31af624dd",
+        "key": "ENGAGEMENT_RATE",
+        "kind": "UNVERIFIED",
+        "subject": "POST",
+        "unit": "PERCENT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+        ]
+      }
+    },
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement-v1-8fbfe2cd5e4df3e620e37f49cfa6e7d7e9029b5517e86d4a42a02abd3fe42a26",
+        "metricKey": "ENGAGEMENT",
+        "unit": "COUNT",
+        "entityType": "POST",
+        "measurementKind": "CUMULATIVE",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "reaction+comment+share",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement-v1-8fbfe2cd5e4df3e620e37f49cfa6e7d7e9029b5517e86d4a42a02abd3fe42a26",
+        "key": "ENGAGEMENT",
+        "kind": "CUMULATIVE",
+        "subject": "POST",
+        "unit": "COUNT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1"
+        ]
+      }
+    },
+    {
+      "descriptor": {
+        "definitionId": "analytics-facebook-engagement_rate-v1-06de505cc4af2a72bdf9dca78e1c1c1b30ec564ef43e9c31ab8ad3ada6788c18",
+        "metricKey": "ENGAGEMENT_RATE",
+        "unit": "PERCENT",
+        "entityType": "POST",
+        "measurementKind": "UNVERIFIED",
+        "aggregation": "LOCAL_DERIVED_V1",
+        "providerFilter": "100*(reaction+comment+share)/impression",
+        "measurementWindow": "REVIEWED_COMPONENT_ALIGNMENT_REQUIRED",
+        "permitsNegative": false,
+        "componentDefinitionIds": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+        ]
+      },
+      "definition": {
+        "id": "analytics-facebook-engagement_rate-v1-06de505cc4af2a72bdf9dca78e1c1c1b30ec564ef43e9c31ab8ad3ada6788c18",
+        "key": "ENGAGEMENT_RATE",
+        "kind": "UNVERIFIED",
+        "subject": "POST",
+        "unit": "PERCENT",
+        "components": [
+          "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_COMMENTS_STREAM-COMMENT_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v28.0-CUMULATIVE-v1",
+          "post-FACEBOOK_PAGE-FB_IMPRESSIONS-IMPRESSION_COUNT-v28.0-UNVERIFIED-v1"
+        ]
+      }
+    }
+  ]
+}

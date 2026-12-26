@@ -1,0 +1,51 @@
+{
+  "ticket": "SP-046",
+  "assessmentDate": "2026-12-12",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "phase": "SHARES_OBJECT_D1",
+  "approvalIdIfAuthorized": "SP046_SHARES_OBJECT_D1_20261212_ONE",
+  "method": "GET",
+  "url": "https://graph.facebook.com/v27.0/1427548503779474_122117042619532657?fields=id%2Cfrom%7Bid%7D%2Cparent_id%2Cattachments.limit(1)%7Btype%2Ctarget%7Bid%7D%7D%2Cshares",
+  "budget": { "proposedMaximum": 1, "approved": 0, "used": 0, "retry": false, "redirect": false, "pagination": false },
+  "target": {
+    "postId": "1427548503779474_122117042619532657",
+    "localPostId": "abbd6400-7e2c-414a-9158-568b230f9f76",
+    "pageId": "1427548503779474",
+    "channelId": "177aaa57-8803-4f30-ae25-68f82da5a07b",
+    "revision": 1,
+    "graphApiVersion": "v27.0",
+    "grantSha256": "f3fc29dc87a38f33adc29de972bcc14b30efe952ab90b89f47459083d70ee18b"
+  },
+  "runtime": {
+    "avd": "SP045_Live",
+    "package": "com.socialpilot.app.manualqa",
+    "databaseVersion": 7,
+    "credentialSource": "Exact current clone grant; app-private memory only",
+    "appSecretRequired": false,
+    "backendRequired": false,
+    "reconnect": false
+  },
+  "intent": "Read independently returned owner/parent/first attachment identity/type and shares shape for the already confirmed photo post; no metric grant or collection",
+  "preflight": [
+    "Separate explicit approval for this exact URL and one phase; old failed phases cannot supply authority",
+    "Pin new harness source/APK/signer and unchanged production app APK; build harness against pinned v7 tree, never install a v8 app on clone",
+    "Exact clone/account/Channel/revision/Graph/scopes/local expiry/grant digest; DBv7/14 root tables all columns/Room readback/pending publish0 match saved baseline",
+    "Listener before boot, proxy10.0.2.2:18888; closed probe fails closed, open CONNECT sp045-probe.invalid receives403",
+    "Arm exact phase/client URL max1 and host CONNECT/SNI gate max1; no encrypted-path visibility claim",
+    "Persist one-use consumption before IO; mismatch or proxy/counter anomaly stops before any further work"
+  ],
+  "effects": {
+    "roomWrites": 0,
+    "grantOrJournalWrites": 0,
+    "samplesOrAttempts": 0,
+    "oneUseTestReceiptWriteOnly": true,
+    "automaticResume": false,
+    "automaticParentOrAttachmentRequest": false,
+    "automaticMediaReclassification": false
+  },
+  "stop": "Always stop after this response. Missing/null shares remains PROVIDER_OMITTED; invalid counts/errors/permission/identity mismatch/redirect/counter anomalies never AVAILABLE. Even an explicit count is diagnostic only, no T1/T2 or unfreezing.",
+  "redaction": "Allowlisted public object IDs, known type enum, shape/reason/count if explicit, timestamps and admitted/network/sent plus filtered host audit only; no headers/token/raw body/caption/media URL/cursor",
+  "oldBudgetUnchanged": { "approved": 21, "used": 7, "unusedFrozen": 14 },
+  "ifSeparatelyApproved": { "cumulativeCeiling": 22, "maximumCumulativeUsedAfterD1": 8, "oldFrozenRemain": 14 },
+  "alternativeNotBundled": "OAUTH_METADATA_READONLY debug_token remains a separate proposal approved0/used0; this proposal does not authorize it"
+}

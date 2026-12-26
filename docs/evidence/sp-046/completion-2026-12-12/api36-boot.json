@@ -1,0 +1,11 @@
+{
+  "originalAvdBooted": false,
+  "pid": 12172,
+  "avd": "SP045_Review36",
+  "denyProxyBeforeBoot": true,
+  "path": "D:/CNTT/mobile/tmp/sp045-prereview-20261211/avds/SP045_Review36.avd",
+  "api": 36,
+  "liveCloneBooted": false,
+  "serial": "emulator-5582",
+  "newMetaGet": 0
+}

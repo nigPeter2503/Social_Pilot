@@ -1,4 +1,34 @@
+> Hiện hành 11/12/2026 sau NEW_VS: main `6939a62` đã có schema v7; SP-046 production schema v8/migration7→8, default Provider/registry/shared store/planner và formula binding đã implement/QA. Production source `458ac44`; DTO/query **0.1.0** giữ nguyên. [Trạng thái và đầu vào hiện hành](../sp-046-completion-inputs-2026-12-11.md) · [manifest](../sp-046-current-verification.json).
+>
+> Live clonev7 đã dùng7/21GET: budget9GET mới đã duyệt, NEW_VS dùng1GET HTTP200 exact ID/shares ABSENT→PARTIAL/PROVIDER_OMITTED, dừng. Target1427548503779474_122117042619532657 user đã xác nhận, rootabbd6400 giữ nguyên. Chưa provider pfbid proof/count, không import/grant/sample/attempt/T1 mới;8phase mới và6slots cũ frozen. Consumer không lấy journal/verify làm measurement; missing raw vẫn NOT_SYNCED, receipt verify giữ PROVIDER_OMITTED riêng. Numeric E/ER chưa đạt: cần raw inputs, independent alignment có observedAt/bounds tương thích và supported denominator. Thiện cần ACK binding production458ac44, không tự tính lại trong UI. Lượt mới source33beea6: JVM828/61, harnessv7 806/59, Node26/26, lint0/74, fixture75 và follower replay2account PASS; source mới thực chạy preflight/probes/NEW_VS/offline readback, baseline test restore và clone/gate tắt. API23/36 88+6/API giữ lịch sử production458ac44. [Kết quả và đầu vào hiện hành](../sp-046-confirmed-target-2026-12-11.md).
+>
+> **Toàn bộ các mốc “hiện hành” theo ngày/SHA cũ bên dưới là lịch sử, không phải blocker main-v7 hiện tại.** Bản này chưa được gửi thành comment/request review.
+
 # SP-046 — Source port và query đề xuất
+
+## Hiện hành · 01/12/2026 · continuation production
+
+Main fetch/remote **`8f1438f8a1a861d5bfd79a92b260ddc2e581ede5`**, AppDatabase **v5**.
+SP-046/#89 đã merge tại `8ca0a07`, SP-041/#87 tại `8af857a`: Channel,
+PublishedPost/comment DAO, migration và binding production đã có. Không còn chờ hai PR này.
+Phần ngày 30/11/23/11 dưới đây giữ làm lịch sử ở SHA đã ghi.
+
+Continuation `feat/sp-046-production-projection` thêm `RoomAnalyticsSource`, projection
+entity/DAO candidate, `SnapshotProjectionInputs`, publication qua ChannelRepository monitor
+và factory có điều kiện trong AppContainer. [Transaction, gate và kiểm chứng mới](../sp-046-production-integration-2026-12-01.md).
+Commit lưu UUID riêng cho toàn exact query/namespace/scopes, full payload và input refs
+nguyên tử; read/deserialization không cấp UUID. Replay không promote commit cũ.
+`prepareCached(query)` là bước đăng ký query trên IO từ cache local, không collector;
+chỉ cấp/lưu commit đầu khi query chưa tồn tại. Repository gọi trước cache read, reattach
+giữ nguyên commit/errors. DTO/query consumer 0.1.0 không đổi.
+
+SP-045 candidate đối chiếu `bfa61be7` có Room adapter nhưng **chưa vào main**; chưa có
+slot Snapshot/projection trên database chung. Factory mặc định trả
+`DEPENDENCIES_UNAVAILABLE`, không RAM fallback. Đạt/Thiện cấp slot kết hợp; Nghị/SP-045
+giao DAO/collector bridge và hook materialize/invalidate/cleanup query sau background hoặc
+metadata commit. Thiện ACK source revision mới; T1/T2 và reconciliation live **NOT_RUN**.
+
+## Lịch sử contract · 30/11/2026 và trước đó
 
 **Cập nhật contract 30/11/2026:** `AnalyticsSource.Attempt` bắt buộc nhận `attemptId`
 của commit source; repository kiểm khóa này **và** metadata/multiset lỗi theo giá trị.

@@ -1,0 +1,90 @@
+{
+  "assessmentDate": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "verifiedRemoteMain": "b5dc95fee71c52e07222c64a8a8c05cc401e19b1",
+  "live": "NOT_RUN",
+  "metaRequests": 0,
+  "externalWrites": 0,
+  "ticket": "SP-046",
+  "sourceState": "UNCOMMITTED_REVIEWABLE_DIFF",
+  "head": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
+  "sourceOverlaySha256": "943e3f980f5dddf50cbeaad0dca5c957612f248006d8a77c6b6b6010f2a46a8e",
+  "sourceManifest": "docs/evidence/sp-046/preparation-2026-12-08/source-manifest.json",
+  "sourcePatch": "docs/evidence/sp-046/preparation-2026-12-08/source.patch",
+  "branch": "feat/sp-046-production-projection",
+  "appDatabaseVersion": 5,
+  "productionSchemaChanged": false,
+  "productionBinding": "DEPENDENCIES_UNAVAILABLE",
+  "productionGate": "WAIT_MAIN_V7_SHA",
+  "plannedMigration": "7->8 AFTER #119 production v7 is merged into main",
+  "exportV8": "NOT_CREATED_GATE_CLOSED",
+  "consumerContract": "0.1.0 unchanged",
+  "candidate": {
+    "database": "ProjectionPreparationDatabase",
+    "version": 1,
+    "rootBasis": "12 v5 tables from #127; NOT production v7; no queue upgrade claim",
+    "tables": 18,
+    "snapshotInputStore": "REAL_ROOM_SAME_DB",
+    "provider": "FAKE/MO_PHONG",
+    "durablePlanner": true,
+    "exactRefsReadInsideMaterialization": true,
+    "freshAttemptsAfterRequestedEnd": true,
+    "lifecycleHooks": "CALLABLE_AND_DEVICE_TESTED; production AppContainer/Worker/metadata wiring NOT_DONE_UNTIL_MAIN_V7",
+    "cleanup": "same-transaction source/projection removal across namespace + multi-scope; preserves B/r+1",
+    "retention": "conservative exact reference scan under same transaction; no new TTL",
+    "secondAnalyticsRuntimeDatabaseOpened": false
+  },
+  "jvm": {
+    "tests": 735,
+    "skipped": 0,
+    "suites": 49,
+    "errors": 0,
+    "failures": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 8
+  },
+  "devices": {
+    "api23": {
+      "runs": [
+        27,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "tests": 33,
+      "provider": "FAKE/MO_PHONG",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-046/preparation-2026-12-08/api23.txt"
+    },
+    "api36": {
+      "runs": [
+        27,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "tests": 33,
+      "provider": "FAKE/MO_PHONG",
+      "metaRequests": 0,
+      "log": "docs/evidence/sp-046/preparation-2026-12-08/api36.txt"
+    }
+  },
+  "validators": {
+    "analytics": "75/75 PASS new run"
+  },
+  "productionFreshAndAllUpgradesToV8": "NOT_RUN_GATE_CLOSED",
+  "productionConsumerAcceptance": "NOT_RUN",
+  "ci": {
+    "head": "bc1872f0c98dd6dd9030bfc904a60b27cf8ee7e4",
+    "status": "4/4 success on published head; UNCOMMITTED_SOURCE_NOT_RUN_ON_CI"
+  },
+  "ticketComplete": false
+}
