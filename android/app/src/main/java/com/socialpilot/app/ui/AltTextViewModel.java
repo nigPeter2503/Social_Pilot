@@ -20,6 +20,8 @@ import com.socialpilot.app.domain.contract.ai.AiTaskType;
 import java.util.UUID;
 
 public final class AltTextViewModel extends AndroidViewModel {
+    /** App draft bound, not a claim about a platform's alt-text capability. UTF-16 units. */
+    public static final int MAX_DESCRIPTION_LENGTH = 2048;
     public record State(AltTextRepository.Draft image, String text, String suggestion,
             boolean loading, boolean saving, boolean generating, int message) {
         public boolean dirty() { return image != null && !text.trim().equals(image.description()); }
@@ -67,6 +69,10 @@ public final class AltTextViewModel extends AndroidViewModel {
     public void edit(String text) {
         State value = state.getValue();
         if (value.busy() || value.image() == null || value.text().equals(text)) return;
+        if (text.length() > MAX_DESCRIPTION_LENGTH) {
+            tooLong(value);
+            return;
+        }
         remember(value.image(), text);
         state.setValue(new State(value.image(), text, null, false, false, false, 0));
     }
@@ -74,6 +80,10 @@ public final class AltTextViewModel extends AndroidViewModel {
     public void useSuggestion() {
         State value = state.getValue();
         if (!value.busy() && value.suggestion() != null) {
+            if (value.suggestion().length() > MAX_DESCRIPTION_LENGTH) {
+                tooLong(value);
+                return;
+            }
             remember(value.image(), value.suggestion());
             state.setValue(new State(value.image(), value.suggestion(), null, false, false, false, 0));
         }
@@ -107,6 +117,10 @@ public final class AltTextViewModel extends AndroidViewModel {
     public void suggest() {
         State value = state.getValue();
         if (value.busy() || value.image() == null) return;
+        if (value.text().length() > MAX_DESCRIPTION_LENGTH) {
+            tooLong(value);
+            return;
+        }
         if (value.text().isBlank()) {
             state.setValue(new State(value.image(), value.text(), null, false, false, false,
                     R.string.alt_description_required));
@@ -127,6 +141,7 @@ public final class AltTextViewModel extends AndroidViewModel {
                     fail(request, value, R.string.alt_stale);
                     return;
                 }
+                if (request != generation) return;
                 String prompt = "Rewrite the supplied image description as concise accessible alt text "
                         + "in the same language. Preserve only the supplied visible facts. "
                         + "Do not infer facts from a caption or imagine image details. "
@@ -142,6 +157,10 @@ public final class AltTextViewModel extends AndroidViewModel {
                             fail(request, value, R.string.ai_edit_failed);
                             return;
                         }
+                        if (result.text.trim().length() > MAX_DESCRIPTION_LENGTH) {
+                            fail(request, value, R.string.alt_too_long);
+                            return;
+                        }
                         boolean current;
                         try { current = repository.current(value.image()); }
                         catch (RuntimeException unavailable) { current = false; }
@@ -155,7 +174,7 @@ public final class AltTextViewModel extends AndroidViewModel {
                                     R.string.ai_edit_review));
                         });
                     }
-                });
+                }, () -> request == generation);
                 main.post(() -> {
                     if (request != generation) submitted.cancel();
                     else {
@@ -176,6 +195,11 @@ public final class AltTextViewModel extends AndroidViewModel {
         });
     }
 
+    private void tooLong(State previous) {
+        state.setValue(new State(previous.image(), previous.text(), null, false, false, false,
+                R.string.alt_too_long));
+    }
+
     public void cancelSuggestion() {
         State value = state.getValue();
         if (!value.generating()) return;
@@ -187,6 +211,7 @@ public final class AltTextViewModel extends AndroidViewModel {
     }
 
     private void remember(AltTextRepository.Draft image, String text) {
+        if (text.length() > MAX_DESCRIPTION_LENGTH) return;
         Bundle draft = new Bundle();
         draft.putString("brief", image.briefId());
         draft.putString("channel", image.channelId());
@@ -207,7 +232,8 @@ public final class AltTextViewModel extends AndroidViewModel {
                 && image.briefRevision() == draft.getLong("briefRevision", -1)
                 && image.connectionRevision() == draft.getLong("connectionRevision", -1)
                 && image.image().sha256().equals(draft.getString("sha256"))) {
-            return draft.getString("text", image.description());
+            String text = draft.getString("text", image.description());
+            if (text.length() <= MAX_DESCRIPTION_LENGTH) return text;
         }
         savedState.remove("altDraft");
         return image.description();

@@ -239,6 +239,130 @@ public final class AltTextDeviceTest {
         exerciseSuggestion(false, true);
     }
 
+    @Test public void cancelWhileProviderPreparesDoesNotDispatchBeforeHandleReturns() throws Exception {
+        cancelBeforeSubmitReturns(false);
+    }
+
+    @Test public void leavingWhileModelResolvesDoesNotDispatchBeforeHandleReturns() throws Exception {
+        cancelBeforeSubmitReturns(true);
+    }
+
+    private void cancelBeforeSubmitReturns(boolean leave) throws Exception {
+        var original = app.ai;
+        var field = app.getClass().getField("ai");
+        field.setAccessible(true);
+        var db = Room.inMemoryDatabaseBuilder(context, LedgerDatabase.class).build();
+        var ledger = new BudgetLedger(db.store(), System::currentTimeMillis);
+        ledger.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        var preparing = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var sends = new AtomicInteger();
+        Runnable hold = () -> {
+            preparing.countDown();
+            try {
+                if (!release.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("Preparation not released");
+            }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new IllegalStateException(e); }
+        };
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> {
+            if (!leave) hold.run();
+            return new AiProvider.Attempt() {
+                public void cancel() { }
+                public void run() {
+                    if (listener.mayDispatch()) {
+                        sends.incrementAndGet();
+                        listener.onEvent(AiEvent.text(request, 1, "Late description"));
+                        listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.COMPLETED,
+                                null, new AiUsage(5L, 5L, 10L, 0L, null), false, true));
+                    } else listener.onEvent(AiEvent.terminal(request, 1, AiEvent.Type.CANCELLED,
+                            null, AiUsage.MISSING, false, false));
+                }
+            };
+        });
+        // Inline provider execution deliberately runs before submit can return its handle.
+        field.set(app, new AiGateway(task -> { if (leave) hold.run(); return model(); }, providers,
+                provider -> true, ledger, Runnable::run, System::currentTimeMillis));
+        try (Fixture fixture = new Fixture(); var screen = open(fixture)) {
+            AltTextActivity[] active = {null};
+            AltTextViewModel[] model = {null};
+            screen.onActivity(activity -> {
+                active[0] = activity;
+                model[0] = new ViewModelProvider(activity).get(AltTextViewModel.class);
+                ((EditText) activity.findViewById(R.id.altDescription)).setText("Mô tả đang giữ");
+                activity.findViewById(R.id.altSuggest).performClick();
+            });
+            assertTrue(preparing.await(5, TimeUnit.SECONDS));
+            if (leave) {
+                // Do not wait for Espresso idle while the loading animation is deliberately held.
+                var instrumentation = InstrumentationRegistry.getInstrumentation();
+                instrumentation.runOnMainSync(active[0]::finish);
+                boolean[] stopped = {false};
+                for (int i = 0; i < 200 && !stopped[0]; i++) {
+                    instrumentation.runOnMainSync(() -> stopped[0] = !model[0].state().getValue().generating());
+                    if (!stopped[0]) Thread.sleep(25);
+                }
+                assertTrue("Leaving cancels the pending consumer", stopped[0]);
+            } else InstrumentationRegistry.getInstrumentation().runOnMainSync(
+                    () -> active[0].findViewById(R.id.altCancel).performClick());
+            release.countDown();
+            String month = java.time.YearMonth.now(java.time.ZoneOffset.UTC).toString();
+            for (int i = 0; i < 200 && ledger.forMonth(month).isEmpty(); i++) Thread.sleep(25);
+            assertEquals(1, ledger.forMonth(month).size());
+            assertEquals(UsageRecord.Settlement.RELEASED, ledger.forMonth(month).get(0).settlement);
+            assertEquals(0, ledger.currentSpend().monthMicros);
+            assertEquals(0, sends.get());
+            assertEquals(1, app.database.editor().history(fixture.brief, fixture.channel).size());
+            assertEquals(fixture.version, app.database.editor().link(fixture.brief, fixture.channel).approvedVersionId);
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                assertFalse(model[0].state().getValue().generating());
+                assertNull(model[0].state().getValue().suggestion());
+                assertEquals("Mô tả đang giữ", model[0].state().getValue().text());
+            });
+        } finally {
+            release.countDown();
+            field.set(app, original);
+            db.close();
+        }
+    }
+
+    @Test public void descriptionInputIsBoundedAndHugeEditsDoNotEnterSavedState() throws Exception {
+        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        try (Fixture fixture = new Fixture(); var screen = open(fixture)) {
+            String huge = "x".repeat(100_000);
+            screen.onActivity(activity -> {
+                var input = (EditText) activity.findViewById(R.id.altDescription);
+                input.setText(huge);
+                assertEquals(AltTextViewModel.MAX_DESCRIPTION_LENGTH, input.length());
+            });
+            var saved = new androidx.lifecycle.SavedStateHandle();
+            AltTextViewModel[] model = {null};
+            instrumentation.runOnMainSync(() -> {
+                model[0] = new AltTextViewModel((android.app.Application) context.getApplicationContext(), saved);
+                model[0].load(fixture.brief, fixture.channel);
+            });
+            awaitModel(model[0]);
+            instrumentation.runOnMainSync(() -> {
+                String bound = "v".repeat(AltTextViewModel.MAX_DESCRIPTION_LENGTH);
+                model[0].edit(bound);
+                model[0].edit(huge);
+                assertEquals(bound, model[0].state().getValue().text());
+                var parcel = android.os.Parcel.obtain();
+                try {
+                    parcel.writeBundle(saved.savedStateProvider().saveState());
+                    assertTrue("Bounded draft Bundle", parcel.dataSize() < 16_384);
+                } finally { parcel.recycle(); }
+                model[0].onCleared();
+                model[0].state().getValue().image().preview().recycle();
+            });
+            assertEquals(1, app.database.editor().history(fixture.brief, fixture.channel).size());
+        }
+    }
+
+    @Test public void oversizedSuggestionCannotBeAcceptedOrStored() throws Exception {
+        exerciseSuggestion(false, false, "x".repeat(AltTextViewModel.MAX_DESCRIPTION_LENGTH + 1));
+    }
+
     @Test public void clearingDescriptionKeepsTheOldVersionAndRequiresApprovalAgain() throws Exception {
         try (Fixture fixture = new Fixture(); var screen = open(fixture)) {
             enterAndSave(screen, "Bìa sách màu xanh.");
@@ -253,6 +377,10 @@ public final class AltTextDeviceTest {
     }
 
     private void exerciseSuggestion(boolean stale, boolean cancel) throws Exception {
+        exerciseSuggestion(stale, cancel, "Bìa sách màu xanh.");
+    }
+
+    private void exerciseSuggestion(boolean stale, boolean cancel, String output) throws Exception {
         var original = app.ai;
         var field = app.getClass().getField("ai");
         var ledgerDb = Room.inMemoryDatabaseBuilder(context, LedgerDatabase.class).build();
@@ -274,7 +402,7 @@ public final class AltTextDeviceTest {
                     Thread.currentThread().interrupt();
                     throw new IllegalStateException("Fixture interrupted", interrupted);
                 }
-                listener.onEvent(AiEvent.text(request, 1, "Bìa sách màu xanh."));
+                listener.onEvent(AiEvent.text(request, 1, output));
                 listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.COMPLETED, null,
                         new AiUsage(5L, 5L, 10L, 0L, null), false, true));
             }
@@ -311,6 +439,15 @@ public final class AltTextDeviceTest {
                     assertEquals(android.view.View.GONE, activity.findViewById(R.id.altUseSuggestion).getVisibility());
                 });
                 assertEquals(2, app.database.editor().history(fixture.brief, fixture.channel).size());
+            } else if (output.length() > AltTextViewModel.MAX_DESCRIPTION_LENGTH) {
+                screen.onActivity(activity -> {
+                    var state = new ViewModelProvider(activity).get(AltTextViewModel.class).state().getValue();
+                    assertNull(state.suggestion());
+                    assertEquals(R.string.alt_too_long, state.message());
+                    assertEquals("Một bìa sách màu xanh", state.text());
+                });
+                assertEquals(1, app.database.editor().history(fixture.brief, fixture.channel).size());
+                assertEquals(fixture.version, app.database.editor().link(fixture.brief, fixture.channel).approvedVersionId);
             } else {
                 assertEquals(1, app.database.editor().history(fixture.brief, fixture.channel).size());
                 screen.onActivity(activity -> activity.findViewById(R.id.altUseSuggestion).performClick());

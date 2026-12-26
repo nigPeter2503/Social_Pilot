@@ -8,4 +8,6 @@
     <string name="alt_stale">Ảnh, nội dung hoặc kết nối đã thay đổi. Giữ nội dung bạn nhập và mở lại phiên bản hiện tại.</string>
     <string name="alt_saved">Đã lưu thành phiên bản mới. Cần duyệt lại trước khi đăng.</string>
     <string name="alt_discard">Bỏ mô tả chưa lưu?</string>
+    <string name="alt_input_limit">Giới hạn mô tả trong ứng dụng: %1$d ký tự.</string>
+    <string name="alt_too_long">Mô tả quá dài. Hãy rút gọn nội dung hoặc yêu cầu gợi ý ngắn hơn.</string>
 </resources>

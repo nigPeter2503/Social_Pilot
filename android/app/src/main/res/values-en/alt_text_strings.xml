@@ -8,4 +8,6 @@
     <string name="alt_stale">The image, content or connection changed. Keep your text and reopen the current version.</string>
     <string name="alt_saved">Saved as a new version. Approve it again before publishing.</string>
     <string name="alt_discard">Discard the unsaved description?</string>
+    <string name="alt_input_limit">App description limit: %1$d characters.</string>
+    <string name="alt_too_long">The description is too long. Shorten it or request a shorter suggestion.</string>
 </resources>

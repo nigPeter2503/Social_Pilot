@@ -28,6 +28,11 @@ public final class AltTextActivity extends AppCompatActivity {
             return;
         }
         model = new ViewModelProvider(this).get(AltTextViewModel.class);
+        var lengthFilter = new android.text.InputFilter.LengthFilter(AltTextViewModel.MAX_DESCRIPTION_LENGTH);
+        binding.altDescription.setFilters(new android.text.InputFilter[]{
+                (source, start, end, dest, dstart, dend) -> rendering ? null
+                        : lengthFilter.filter(source, start, end, dest, dstart, dend)});
+        binding.altLengthHint.setText(getString(R.string.alt_input_limit, AltTextViewModel.MAX_DESCRIPTION_LENGTH));
         binding.altDescription.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence text, int start, int before, int count) {
