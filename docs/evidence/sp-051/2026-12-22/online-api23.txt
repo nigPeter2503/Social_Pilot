@@ -1,0 +1,9 @@
+com.socialpilot.app.ui.AgentRunLifecycleDeviceTest:.....
+
+
+
+Time: 1.773
+
+
+
+OK (5 tests)

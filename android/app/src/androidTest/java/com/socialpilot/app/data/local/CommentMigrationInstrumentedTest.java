@@ -52,7 +52,7 @@ public final class CommentMigrationInstrumentedTest {
                 AppDatabase reopened = AppDatabase.open(context, name);
                 try {
                     SupportSQLiteDatabase sql = reopened.getOpenHelper().getWritableDatabase();
-                    assertEquals(8, sql.getVersion());
+                    assertEquals(11, sql.getVersion());
                     assertEquals(before, snapshot(sql, from));
                     integrity(sql);
                     assertEquals(from == 5 ? 1 : 0, count(sql, "published_posts"));
@@ -78,12 +78,12 @@ public final class CommentMigrationInstrumentedTest {
         }
     }
 
-    @Test public void fresh7EnforcesForeignKeysUniqueIndexesAndMembershipCascade() {
+    @Test public void freshProductionEnforcesForeignKeysUniqueIndexesAndMembershipCascade() {
         String name = "sp041-fresh-" + UUID.randomUUID() + ".db";
         AppDatabase db = AppDatabase.open(context, name);
         try {
             SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
-            assertEquals(7, sql.getVersion());
+            assertEquals(11, sql.getVersion());
             seed(sql, 4);
             integrity(sql);
             assertThrows(SQLiteConstraintException.class, () -> sql.execSQL(

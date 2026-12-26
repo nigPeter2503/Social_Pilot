@@ -190,6 +190,17 @@ trả INVALID_CONTENT và mock server nhận 0 request. [Contract SP-025/SP-036]
 Instagram chuẩn bị container bằng URL ảnh HTTPS. Worker lưu container ID trước lệnh
 publish để có thể tra lại trạng thái khi mất phản hồi.
 
+Room 9 bổ sung ba trường trên `publish_jobs` cho lượt SP-026. `preparedInstagramContainerId`
+lưu container đã chuẩn bị trong khi job còn `QUEUED`. Hai trường `instagramStepAttempts`
+và `instagramRetryAtMillis` giữ số lần thử và hạn thử lại của bước hiện tại.
+Job cũ mở với container chuẩn bị rỗng và hai giá trị retry bằng 0. Dấu gửi, media ID
+và request key đã có được giữ nguyên khi nâng cấp. Room kiểm version duyệt và revision
+khi ghi container, rồi chỉ cấp claim cho đúng container đã lưu. Khi claim thành công,
+container chuyển sang `containerId` đi cùng `dispatchId`. Ngắt kênh vẫn xóa được job
+chỉ mới chuẩn bị container. Lượt schema này cấp hợp đồng lưu trữ cho worker Instagram
+và lượt migration agent tiếp theo. Luồng tự chạy từ editor và chứng cứ đăng thật
+tiếp tục được theo dõi ở [SP-026](https://github.com/nigPeter2503/Social_Pilot/issues/28).
+
 Khi gửi trả ID bài, adapter trả `PUBLISHED_URL_PENDING`. Worker lưu ID trước khi gọi
 `readPermalink`. Phép đọc lỗi giữ nguyên ID và trạng thái chờ link. Lỗi I/O khi gửi
 được phân loại `UNKNOWN`. Worker giữ kết quả qua restart và chỉ chạy đối soát.

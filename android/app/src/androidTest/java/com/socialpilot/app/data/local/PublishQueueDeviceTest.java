@@ -2,6 +2,7 @@ package com.socialpilot.app.data.local;
 
 import android.content.Context;
 import androidx.room.Room;
+import androidx.room.testing.MigrationTestHelper;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -17,6 +18,7 @@ import com.socialpilot.app.domain.editor.ContentVersion;
 import java.util.Collections;
 import java.util.UUID;
 import org.junit.Test;
+import org.junit.Rule;
 import org.junit.runner.RunWith;
 
 import static com.socialpilot.app.data.local.PublishJobDao.Decision.APPROVAL_REQUIRED;
@@ -34,6 +36,53 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
 public final class PublishQueueDeviceTest {
+    @Rule public final MigrationTestHelper helper = new MigrationTestHelper(
+            InstrumentationRegistry.getInstrumentation(), AppDatabase.class);
+
+    @Test public void migrationKeepsLegacyDispatchAndRelatedProductionData() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String name = "publish-v8-" + UUID.randomUUID() + ".db";
+        try {
+            try (SupportSQLiteDatabase old = helper.createDatabase(name, 8)) {
+                old.execSQL("INSERT INTO drafts(id,topic,createdAt) VALUES(42,'keep draft',1)");
+                old.execSQL("INSERT INTO metric_definitions VALUES('definition','snapshot fixture')");
+                old.execSQL("INSERT INTO analytics_projection_executions VALUES('commit','query','projection fixture')");
+                old.execSQL("INSERT INTO publish_jobs(jobId, channelId, briefId, approvedVersionId, "
+                        + "connectionRevision, createdAt, state, dispatchId, containerId) "
+                        + "VALUES('job','ig','brief','version',2,1,'UNKNOWN','dispatch','123456')");
+                old.execSQL("INSERT INTO publish_request_keys VALUES('request','job',2)");
+            }
+            AppDatabase upgraded = AppDatabase.open(context, name);
+            try {
+                PublishJobEntity job = upgraded.publishJobs().job("job");
+                assertEquals("UNKNOWN", job.state);
+                assertEquals("dispatch", job.dispatchId);
+                assertEquals("123456", job.containerId);
+                assertNull(job.preparedInstagramContainerId);
+                assertEquals(0, job.instagramStepAttempts);
+                assertEquals(0, job.instagramRetryAtMillis);
+                SupportSQLiteDatabase sql = upgraded.getOpenHelper().getReadableDatabase();
+                assertEquals(11, sql.getVersion());
+                try (var rows = sql.query("SELECT topic, payload, "
+                        + "(SELECT payload FROM analytics_projection_executions WHERE commitId='commit'), "
+                        + "(SELECT jobId FROM publish_request_keys WHERE requestId='request') "
+                        + "FROM drafts, metric_definitions WHERE id=42 AND definitionId='definition'")) {
+                    assertTrue(rows.moveToFirst());
+                    assertEquals("keep draft", rows.getString(0));
+                    assertEquals("snapshot fixture", rows.getString(1));
+                    assertEquals("projection fixture", rows.getString(2));
+                    assertEquals("job", rows.getString(3));
+                }
+                try (var violations = sql.query("PRAGMA foreign_key_check")) {
+                    assertFalse(violations.moveToFirst());
+                }
+            } finally {
+                upgraded.close();
+            }
+        } finally {
+            context.deleteDatabase(name);
+        }
+    }
     @Test public void restartFindsPendingPermalinkAfterSavingNewVersion() {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         String name = "publish-permalink-" + UUID.randomUUID() + ".db";
@@ -262,9 +311,15 @@ public final class PublishQueueDeviceTest {
             sql.execSQL("UPDATE brief_targets SET platform = 'INSTAGRAM'");
             String jobId = db.publishJobs().admit(request("instagram", 2), 10).jobId;
             assertNull(db.publishJobs().claimForDispatch(jobId, null, 11));
+            assertNull(db.publishJobs().claimForDispatch(jobId, "123456", 11));
+            assertTrue(db.publishJobs().prepareInstagramDispatch(jobId, "123456", 11));
+            assertFalse(db.publishJobs().prepareInstagramDispatch(jobId, "123457", 11));
+            assertNull(db.publishJobs().job(jobId).dispatchId);
+            assertNull(db.publishJobs().claimForDispatch(jobId, "123457", 11));
             PublishRequest dispatch = db.publishJobs().claimForDispatch(jobId, "123456", 11);
             assertNotNull(dispatch);
             assertEquals("123456", db.publishJobs().job(jobId).containerId);
+            assertNull(db.publishJobs().job(jobId).preparedInstagramContainerId);
 
             sql.execSQL("UPDATE channels SET status = 'DISCONNECTED'");
             assertFalse(db.publishJobs().recordResult(jobId, PublishResult.publishedUrlPending(dispatch, "post")));

@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -36,6 +37,8 @@ import java.util.Set;
 public final class AgentRunActivity extends AppCompatActivity {
     static final String BRIEF_ID = "briefId";
     static final String START_NOW = "startNow";
+    private static final String SESSION_ID = "agentSessionId";
+    private AgentHistoryDialog history;
     private static final String EXPANDED = "expandedBranches";
     private final Map<String, BranchViews> rows = new HashMap<>();
     private final Set<String> expanded = new HashSet<>();
@@ -73,6 +76,11 @@ public final class AgentRunActivity extends AppCompatActivity {
         });
         binding.agentStart.setOnClickListener(view -> model.startForBrief(app, briefId, app.pipeline));
         model.state().observe(this, this::renderState);
+        model.offline().observe(this, offline -> {
+            if (!Boolean.TRUE.equals(offline)) return;
+            model.acknowledgeOffline();
+            Toast.makeText(this, R.string.agent_offline, Toast.LENGTH_LONG).show();
+        });
         model.snapshots().observe(this, this::render);
         model.packageChanges().observe(this, changes -> {
             PipelineSnapshot snapshot = model.snapshots().getValue();
@@ -86,7 +94,15 @@ public final class AgentRunActivity extends AppCompatActivity {
                     .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId)
                     .putExtra(EditorPreviewActivity.SHOW_PREVIEW, true));
         });
-        if (state == null && getIntent().getBooleanExtra(START_NOW, false)) {
+        if (app.agentHistory != null) {
+            history = new AgentHistoryDialog(this, app.agentHistory, app.io, briefId, app.channels::wasRetired);
+            binding.agentHistory.setVisibility(View.VISIBLE);
+            binding.agentHistory.setOnClickListener(v -> history.open());
+        }
+        String savedId = state == null ? null : state.getString(SESSION_ID);
+        if (savedId != null && app.agentHistory != null) {
+            model.loadSession(app, briefId, app.pipeline, savedId);
+        } else if (state == null && getIntent().getBooleanExtra(START_NOW, false)) {
             model.startForBrief(app, briefId, app.pipeline);
         }
         getIntent().removeExtra(START_NOW);
@@ -113,7 +129,13 @@ public final class AgentRunActivity extends AppCompatActivity {
         model.refresh();
     }
 
+    @Override protected void onStop() {
+        if (history != null) history.close();
+        super.onStop();
+    }
+
     @Override protected void onSaveInstanceState(Bundle out) {
+        out.putString(SESSION_ID, model.currentSessionId());
         out.putStringArrayList(EXPANDED, new ArrayList<>(expanded));
         super.onSaveInstanceState(out);
     }
@@ -254,7 +276,7 @@ public final class AgentRunActivity extends AppCompatActivity {
             retry.setText(getString(R.string.agent_retry_named, name));
             retry.setOnClickListener(view -> {
                 retry.setEnabled(false);
-                model.retryBranch(channelId);
+                if (!model.retryBranch(channelId)) retry.setEnabled(true);
             });
             android.util.TypedValue ripple = new android.util.TypedValue();
             getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true);
