@@ -96,7 +96,7 @@ public final class AgentProductionRoomDeviceTest {
             AppDatabase db = AppDatabase.open(context, name);
             try {
                 SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
-                assertEquals(10, sql.getVersion());
+                assertEquals(11, sql.getVersion());
                 assertEquals("123456", db.publishJobs().job("job").preparedInstagramContainerId);
                 assertEquals(3, db.publishJobs().job("job").instagramStepAttempts);
                 assertEquals(99, db.publishJobs().job("job").instagramRetryAtMillis);
@@ -183,7 +183,7 @@ public final class AgentProductionRoomDeviceTest {
         String phase = args.getString("agentPhase");
         Assume.assumeTrue("Explicit two-process phase required", phase != null);
         AppContainer app = ((SocialPilotApplication) context.getApplicationContext()).container();
-        assertEquals(10, app.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(11, app.database.getOpenHelper().getWritableDatabase().getVersion());
         assertNotNull(app.agentHistory);
         if ("stream".equals(phase)) stream(app);
         else recover(app, Integer.parseInt(args.getString("streamPid")));

@@ -57,7 +57,7 @@ public class ProjectionProductionDeviceTest {
         }
         AppDatabase reopened = AppDatabase.open(context, NAME);
         try {
-            assertEquals(10, reopened.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(11, reopened.getOpenHelper().getWritableDatabase().getVersion());
             try (Cursor c = reopened.getOpenHelper().getReadableDatabase().query("SELECT topic FROM drafts WHERE id=42")) {
                 assertTrue(c.moveToFirst()); assertEquals("QA-before-fault", c.getString(0));
             }
@@ -96,7 +96,7 @@ public class ProjectionProductionDeviceTest {
                 AppDatabase db = AppDatabase.open(context, NAME);
                 AnalyticsProductionFactory.Binding binding = null;
                 try {
-                    assertEquals(10, db.getOpenHelper().getReadableDatabase().getVersion());
+                    assertEquals(11, db.getOpenHelper().getReadableDatabase().getVersion());
                     try (Cursor c = db.getOpenHelper().getReadableDatabase().query("SELECT topic FROM drafts WHERE id=42")) {
                         assertTrue(c.moveToFirst()); assertEquals("QA-kept", c.getString(0));
                     }
