@@ -29,6 +29,13 @@ class StatusControllerTest {
                 .andExpect(jsonPath("$.oauth").value("CONFIGURED"));
     }
 
+    @Test void utcEndpointIsDisabledByDefaultInApplication() throws Exception {
+        mvc.perform(get("/api/runtime/utc").param("requestId", "f4fa218f-36ce-4bb2-8796-546872101a68"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.code").value("UTC_DISABLED"));
+    }
+
     @Test void oauthStartUsesConfiguredFacebookClient() throws Exception {
         mvc.perform(post(FACEBOOK_START).contentType(MediaType.APPLICATION_JSON)
                         .content(startBody("FACEBOOK", "android-dev")))
