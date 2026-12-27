@@ -1,0 +1,102 @@
+{
+  "recordedUtc": "2026-12-27T08:58:46.3091699Z",
+  "serial": "emulator-5554",
+  "api": "37",
+  "bootCompleted": true,
+  "cases": [
+    {
+      "name": "167-auto-key-6",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-https-6",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-auto-seed",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-auto-recover",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-key-seed",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-key-recover",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "175-current-pixels-4",
+      "source": "3a655c3014f104d1c7ad954dbe72d07bd73cb6ae",
+      "package": "com.socialpilot.app.qa.review175",
+      "expected": 4,
+      "passed": 4,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "175-resolved-pixels-4",
+      "source": "2894fbca934a9ae17606ca73c00e23e01ef9e82e",
+      "package": "com.socialpilot.app.qa.minh175",
+      "expected": 4,
+      "passed": 4,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-dedicated-inbox-4",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.tv4sp043",
+      "expected": 4,
+      "passed": 4,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    }
+  ],
+  "liveMetaCalls": 0,
+  "liveAiCalls": 0,
+  "productionBinding": false,
+  "commonRc": false
+}

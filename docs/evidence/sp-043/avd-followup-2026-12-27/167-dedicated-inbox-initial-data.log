@@ -1,0 +1,258 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest:
+INSTRUMENTATION_STATUS: test=launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stack=android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: published_posts.channelId, published_posts.externalPostId (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:764)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:48)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insert(EntityInsertAdapter.kt:59)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.lambda$insert$0(CommentSyncDao_Impl.java:289)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.$r8$lambda$cnfsuT_OUb770TtgaFGIMC5-Tkc(CommentSyncDao_Impl.java:0)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl$$ExternalSyntheticLambda18.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:173)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invoke(DBUtil.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invoke(DBUtil.kt:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3431:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invokeSuspend(DBUtil.android.kt:260)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:156)
+	at kotlinx.coroutines.BuildersKt.withContext(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3431:1)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invokeSuspend(DBUtil.android.kt:72)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt:4)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invokeSuspend(RunBlockingUninterruptible.android.kt:52)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt:8)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startCoroutineUndispatched(Undispatched.kt:20)
+	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:360)
+	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+	at kotlinx.coroutines.BuildersKt.launch(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3427:1)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1.invokeSuspend(RunBlockingUninterruptible.android.kt:51)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3429:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3430:1)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt.runBlockingUninterruptible(RunBlockingUninterruptible.android.kt:45)
+	at androidx.room.util.DBUtil__DBUtil_androidKt.performBlocking(DBUtil.android.kt:71)
+	at androidx.room.util.DBUtil.performBlocking(dex-id-a46c9b9f680b4c7e78c1172d5c2451406f0be64c-33493:1)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.insert(CommentSyncDao_Impl.java:288)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.seed(InboxScopeComposerFixtureTest.java:188)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.lambda$launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer$3(InboxScopeComposerFixtureTest.java:55)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest$$ExternalSyntheticLambda17.run(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction$lambda$10(RoomDatabase.android.kt:751)
+	at androidx.room.RoomDatabase.$r8$lambda$bNnW08bMruDX4DuvntvGeRm0ICM(RoomDatabase.android.kt:0)
+	at androidx.room.RoomDatabase$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:776)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:751)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer(InboxScopeComposerFixtureTest.java:54)
+
+INSTRUMENTATION_STATUS: stream=
+Error in launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer(com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest):
+android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: published_posts.channelId, published_posts.externalPostId (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:764)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:48)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insert(EntityInsertAdapter.kt:59)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.lambda$insert$0(CommentSyncDao_Impl.java:289)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.$r8$lambda$cnfsuT_OUb770TtgaFGIMC5-Tkc(CommentSyncDao_Impl.java:0)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl$$ExternalSyntheticLambda18.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:173)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invoke(DBUtil.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invoke(DBUtil.kt:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3431:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invokeSuspend(DBUtil.android.kt:260)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:156)
+	at kotlinx.coroutines.BuildersKt.withContext(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3431:1)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invokeSuspend(DBUtil.android.kt:72)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt:4)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invokeSuspend(RunBlockingUninterruptible.android.kt:52)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt:8)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startCoroutineUndispatched(Undispatched.kt:20)
+	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:360)
+	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+	at kotlinx.coroutines.BuildersKt.launch(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3427:1)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1.invokeSuspend(RunBlockingUninterruptible.android.kt:51)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3429:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3430:1)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt.runBlockingUninterruptible(RunBlockingUninterruptible.android.kt:45)
+	at androidx.room.util.DBUtil__DBUtil_androidKt.performBlocking(DBUtil.android.kt:71)
+	at androidx.room.util.DBUtil.performBlocking(dex-id-a46c9b9f680b4c7e78c1172d5c2451406f0be64c-33493:1)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.insert(CommentSyncDao_Impl.java:288)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.seed(InboxScopeComposerFixtureTest.java:188)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.lambda$launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer$3(InboxScopeComposerFixtureTest.java:55)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest$$ExternalSyntheticLambda17.run(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction$lambda$10(RoomDatabase.android.kt:751)
+	at androidx.room.RoomDatabase.$r8$lambda$bNnW08bMruDX4DuvntvGeRm0ICM(RoomDatabase.android.kt:0)
+	at androidx.room.RoomDatabase$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:776)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:751)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer(InboxScopeComposerFixtureTest.java:54)
+
+INSTRUMENTATION_STATUS: test=launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest:
+INSTRUMENTATION_STATUS: test=switchingSelectionDiscardsLateReceipt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=switchingSelectionDiscardsLateReceipt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=successShowsIdAndReadbackAndRemainsBlockedAfterDialogReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=successShowsIdAndReadbackAndRemainsBlockedAfterDialogReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownDisablesRetryAcrossDialogReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownDisablesRetryAcrossDialogReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.752
+There was 1 failure:
+1) launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer(com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest)
+android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: published_posts.channelId, published_posts.externalPostId (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(Native Method)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:764)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:48)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insert(EntityInsertAdapter.kt:59)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.lambda$insert$0(CommentSyncDao_Impl.java:289)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.$r8$lambda$cnfsuT_OUb770TtgaFGIMC5-Tkc(CommentSyncDao_Impl.java:0)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl$$ExternalSyntheticLambda18.invoke(D8$$SyntheticClass:0)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:173)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invoke(DBUtil.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1$invokeSuspend$$inlined$internalPerform$1.invoke(DBUtil.kt:4)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt:8)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:164)
+	at kotlinx.coroutines.BuildersKt.withContext(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3431:1)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:620)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invokeSuspend(DBUtil.android.kt:260)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1$1.invoke(DBUtil.android.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:42)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:156)
+	at kotlinx.coroutines.BuildersKt.withContext(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3431:1)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invokeSuspend(DBUtil.android.kt:72)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt:8)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performBlocking$1.invoke(DBUtil.android.kt:4)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invokeSuspend(RunBlockingUninterruptible.android.kt:52)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt:8)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1$1.invoke(RunBlockingUninterruptible.android.kt:4)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startCoroutineUndispatched(Undispatched.kt:20)
+	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:360)
+	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+	at kotlinx.coroutines.BuildersKt.launch(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3427:1)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1.invokeSuspend(RunBlockingUninterruptible.android.kt:51)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3429:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-d729d1a62d93f249354e44039c021e78c0edf0ec-3430:1)
+	at androidx.room.coroutines.RunBlockingUninterruptible_androidKt.runBlockingUninterruptible(RunBlockingUninterruptible.android.kt:45)
+	at androidx.room.util.DBUtil__DBUtil_androidKt.performBlocking(DBUtil.android.kt:71)
+	at androidx.room.util.DBUtil.performBlocking(dex-id-a46c9b9f680b4c7e78c1172d5c2451406f0be64c-33493:1)
+	at com.socialpilot.app.data.local.commentsync.CommentSyncDao_Impl.insert(CommentSyncDao_Impl.java:288)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.seed(InboxScopeComposerFixtureTest.java:188)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.lambda$launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer$3(InboxScopeComposerFixtureTest.java:55)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest$$ExternalSyntheticLambda17.run(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction$lambda$10(RoomDatabase.android.kt:751)
+	at androidx.room.RoomDatabase.$r8$lambda$bNnW08bMruDX4DuvntvGeRm0ICM(RoomDatabase.android.kt:0)
+	at androidx.room.RoomDatabase$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:776)
+	at androidx.room.RoomDatabase.runInTransaction(RoomDatabase.android.kt:751)
+	at com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest.launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer(InboxScopeComposerFixtureTest.java:54)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

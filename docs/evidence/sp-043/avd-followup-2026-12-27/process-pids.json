@@ -1,0 +1,8 @@
+{
+  "autoSeedPid": "8434",
+  "autoRecoverPid": "8510",
+  "keySeedPid": "8586",
+  "keyRecoveryDifferentPidVerifiedByTest": true,
+  "forceStoppedBetweenPhases": true,
+  "seedCompletedBeforeStop": true
+}

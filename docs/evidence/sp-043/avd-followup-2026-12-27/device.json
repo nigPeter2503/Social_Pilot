@@ -1,0 +1,9 @@
+{
+  "ro.product.model": "sdk_gphone16k_x86_64",
+  "ro.build.version.sdk": "37",
+  "ro.build.version.release": "17",
+  "ro.product.cpu.abi": "x86_64",
+  "ro.build.fingerprint": "google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.007/16416850:user/dev-keys",
+  "sys.boot_completed": "1",
+  "pageSize": "16384"
+}

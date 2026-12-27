@@ -1,0 +1,42 @@
+{
+  "recordedUtc": "2026-12-27T08:54:38.4415833Z",
+  "serial": "emulator-5554",
+  "api": "37",
+  "bootCompleted": true,
+  "cases": [
+    {
+      "name": "167-auto-key-6",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-https-6",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "name": "167-auto-seed",
+      "source": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+      "package": "com.socialpilot.app.qa.minhsync",
+      "expected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": 0,
+      "ok": true
+    }
+  ],
+  "liveMetaCalls": 0,
+  "liveAiCalls": 0,
+  "productionBinding": false,
+  "commonRc": false
+}
