@@ -31,20 +31,22 @@ public final class ReplyMigrationDeviceTest {
                     old.execSQL("INSERT INTO drafts(id,topic,createdAt) VALUES(97,'legacy',1234)");
                     old.close();
                     if (validateExport) helper.runMigrationsAndValidate(name,12,true,CHAIN).close();
-                    try (var room=AppDatabase.open(context,name)) {
+                    var room=AppDatabase.open(context,name);
+                    try {
                         var db=room.getOpenHelper().getWritableDatabase();
                         assertEquals(12,db.getVersion());
                         assertEquals(1,scalar(db,"SELECT COUNT(*) FROM drafts WHERE id=97 AND topic='legacy' AND createdAt=1234"));
                         exerciseReplyConstraints(db);
                         integrity(db);
-                    }
-                    try (var room=AppDatabase.open(context,name)) {
-                        var db=room.getOpenHelper().getWritableDatabase();
+                    } finally { room.close(); }
+                    var reopened=AppDatabase.open(context,name);
+                    try {
+                        var db=reopened.getOpenHelper().getWritableDatabase();
                         assertEquals(1,scalar(db,"SELECT COUNT(*) FROM reply_drafts"));
                         assertEquals(1,scalar(db,"SELECT COUNT(*) FROM reply_cleanup_pending WHERE firstDisconnectUtcMs IS NULL"));
                         assertThrows(RuntimeException.class,()->db.execSQL("UPDATE reply_claims SET state='WRONG'"));
                         integrity(db);
-                    }
+                    } finally { reopened.close(); }
                 } finally { context.deleteDatabase(name); }
             }
         }
@@ -53,16 +55,18 @@ public final class ReplyMigrationDeviceTest {
     @Test public void freshProductionHasSameConstraintsAndDurableReplyRows() {
         String name="reply-fresh-"+UUID.randomUUID()+".db";
         try {
-            try (var room=AppDatabase.open(context,name)) {
+            var room=AppDatabase.open(context,name);
+            try {
                 var db=room.getOpenHelper().getWritableDatabase();
                 exerciseReplyConstraints(db);
                 integrity(db);
-            }
-            try (var room=AppDatabase.open(context,name)) {
-                var db=room.getOpenHelper().getWritableDatabase();
+            } finally { room.close(); }
+            var reopened=AppDatabase.open(context,name);
+            try {
+                var db=reopened.getOpenHelper().getWritableDatabase();
                 assertEquals(1,scalar(db,"SELECT COUNT(*) FROM reply_claims"));
                 assertThrows(RuntimeException.class,()->db.execSQL("UPDATE quota_buckets SET reserved=-1"));
-            }
+            } finally { reopened.close(); }
         } finally { context.deleteDatabase(name); }
     }
 
@@ -73,9 +77,10 @@ public final class ReplyMigrationDeviceTest {
             old.execSQL("INSERT INTO drafts(id,topic,createdAt) VALUES(97,'legacy',1234)");
             old.execSQL("CREATE TABLE quota_buckets(collision TEXT)");
             old.close();
-            try (var room=AppDatabase.open(context,name)) {
+            var room=AppDatabase.open(context,name);
+            try {
                 assertThrows(RuntimeException.class,()->room.getOpenHelper().getWritableDatabase());
-            }
+            } finally { room.close(); }
             try (var raw=SQLiteDatabase.openDatabase(context.getDatabasePath(name).getPath(),null,SQLiteDatabase.OPEN_READWRITE)) {
                 assertEquals(11,raw.getVersion());
                 try (var rows=raw.rawQuery("SELECT topic FROM drafts WHERE id=97",null)) {
