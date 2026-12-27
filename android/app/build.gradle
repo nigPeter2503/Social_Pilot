@@ -22,6 +22,14 @@ android {
     sourceSets.androidTest.java.srcDir 'src/test/java/com/socialpilot/app/data/local/snapshot'
     sourceSets.test.java.srcDir 'src/metricTest/java'
     sourceSets.androidTest.java.srcDir 'src/metricTest/java'
+    // Explicit QA-only bootstrap; absent from ordinary production/debug builds.
+    def lifecycleQa = providers.gradleProperty('socialpilotLifecycleQa').getOrElse('')
+    if (lifecycleQa) {
+        if (!(lifecycleQa in ['report','composer'])) throw new GradleException('Unknown lifecycle QA mode')
+        if (!providers.gradleProperty('socialpilotQaSuffix').getOrElse('').startsWith('.qa.')) throw new GradleException('Lifecycle QA requires an isolated package')
+        sourceSets.debug.java.srcDir 'src/lifecycleQa/java'
+        sourceSets.debug.manifest.srcFile "src/lifecycleQa/${lifecycleQa}-AndroidManifest.xml"
+    }
     buildFeatures { viewBinding true; buildConfig true }
     // Both test environments use the same transactional MO_PHONG stores.
     sourceSets.androidTest.java.srcDir 'src/test/java/com/socialpilot/app/data/local/publishedpost'

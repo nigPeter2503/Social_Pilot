@@ -102,15 +102,23 @@ public class CommentRoomDeviceTest {
     }
 
     private ChannelRepository.Snapshot connect(boolean ig) {
+        var channel = saveFixtureGrant(ig);
+        attestFixtureReadCapability(channel);
+        return channel;
+    }
+
+    private ChannelRepository.Snapshot saveFixtureGrant(boolean ig) {
         OAuthExchangeResponse grant = ig ? new OAuthExchangeResponse("ig-session", "INSTAGRAM", "00017",
                 "PROFESSIONAL", "IG fixture", "fixture-ig", null, "bearer", null, "00012",
                 Collections.singletonList("instagram_manage_comments"), "v27.0")
                 : new OAuthExchangeResponse("fb-session", "FACEBOOK", "00012", "PAGE", "Page fixture",
                         "fixture-fb", null, "bearer", null);
-        var channel = channels.save(grant);
+        return channels.save(grant);
+    }
+
+    private void attestFixtureReadCapability(ChannelRepository.Snapshot channel) {
         assertTrue(channels.recordCapability(channel.scope, new ChannelCapability(SocialOperation.READ_COMMENTS,
                 CapabilityAvailability.AVAILABLE, null, "2026-11-01T00:00:00Z")));
-        return channel;
     }
 
     private void reply(String path, String token, String body) {
@@ -174,6 +182,58 @@ public class CommentRoomDeviceTest {
         var result = done.poll(15, TimeUnit.SECONDS);
         assertNotNull(result);
         return result;
+    }
+
+    @Test public void firstInboxQueryPerChannelIsDiscoverableAfterOfflineReopen() throws Exception {
+        var fb = saveFixtureGrant(false);
+        var ig = saveFixtureGrant(true);
+        var fbQuery = query(fb, null);
+        var igQuery = query(ig, null);
+        var fbScope = PublishedPostScope.from(fb.info);
+        var igScope = PublishedPostScope.from(ig.info);
+
+        assertTrue(new CommentRoomStore(db).inboxQueries().isEmpty());
+        assertThrows(IOException.class, () -> access.importPost(posts, fbScope, MEDIA));
+        assertThrows(IOException.class, () -> access.importPost(posts, igScope, MEDIA));
+        assertEquals(0, calls.get());
+        assertEquals(PublishedPostRepository.Status.MISSING, posts.lookupByExternalId(fbScope, MEDIA).status);
+        assertEquals(PublishedPostRepository.Status.MISSING, posts.lookupByExternalId(igScope, MEDIA).status);
+
+        // The fixture supplies the capability decision. All ownership and comment reads below are intercepted.
+        attestFixtureReadCapability(fb);
+        attestFixtureReadCapability(ig);
+        var fbPost = importOwned(fb);
+        var igPost = importOwned(ig);
+        assertNotEquals(fbPost.id, igPost.id);
+        assertTrue(new CommentRoomStore(db).inboxQueries().isEmpty());
+
+        reply(MEDIA + "/comments", "fixture-fb", "{\"data\":[{\"id\":\"first-fb\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(fbQuery).state());
+        reply(MEDIA + "/comments", "fixture-ig", "{\"data\":[{\"id\":\"first-ig\"}]}");
+        assertEquals(CommentSyncCoordinator.State.COMPLETE, pull(igQuery).state());
+        assertEquals(4, calls.get());
+        assertTrue(replies.isEmpty());
+
+        db.close();
+        online = false;
+        open();
+        assertEquals(2, new CommentRoomStore(db).inboxQueries().size());
+        assertFirstCachedComment(fbQuery, fbPost, "first-fb");
+        assertFirstCachedComment(igQuery, igPost, "first-ig");
+        assertEquals(4, calls.get());
+    }
+
+    private void assertFirstCachedComment(CommentPageRequest query, PublishedPost post, String expectedId) {
+        var inbox = new InboxRepository(db, () -> repo);
+        var filter = new CommentInbox.Filter(query.channelId, post.id, CommentStore.Handled.ALL);
+        var snapshot = inbox.load(filter).snapshot();
+        assertEquals(1, snapshot.threads().size());
+        assertEquals(CommentRepository.State.OFFLINE_CACHED, snapshot.threads().get(0).view().state());
+        assertNotNull(snapshot.threads().get(0).view().lastCompleteSyncAt());
+        assertEquals(1, snapshot.rows().size());
+        var row = snapshot.rows().get(0);
+        assertEquals(query.queryFingerprint, row.query().queryFingerprint);
+        assertEquals(expectedId, row.comment().observation.commentId);
     }
 
     @Test public void importedOwnerAndParentStayBoundToChannelAndRevision() throws Exception {

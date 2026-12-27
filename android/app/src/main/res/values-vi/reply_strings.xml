@@ -1,0 +1,23 @@
+<resources>
+    <string name="reply_title">Soạn trả lời</string>
+    <string name="reply_text">Nội dung trả lời</string>
+    <string name="reply_suggest">Gợi ý trả lời</string>
+    <string name="reply_approve">Duyệt nội dung này</string>
+    <string name="reply_confirm">Xác nhận nội dung trả lời</string>
+    <string name="reply_generating">Đang tạo gợi ý…</string>
+    <string name="reply_approved">Đã duyệt bản nháp. Chưa gửi trả lời.</string>
+    <string name="reply_unavailable">Bạn có thể soạn nội dung. Gợi ý và gửi chưa khả dụng khi ngữ cảnh và quyền của bình luận chưa được xác minh.</string>
+    <string name="reply_ready">Bạn có thể sửa bản nháp hoặc yêu cầu gợi ý. Duyệt nội dung không gửi trả lời.</string>
+    <string name="reply_suggested">Đã có gợi ý. Hãy kiểm tra và sửa trước khi duyệt. Duyệt nội dung không gửi trả lời.</string>
+    <string name="reply_failed">Chưa thể hoàn tất gợi ý hoặc duyệt. Hãy kiểm tra bản nháp và thử lại khi khả dụng.</string>
+    <string name="reply_send">Gửi phản hồi đã duyệt</string>
+    <string name="reply_send_confirm">Xác nhận gửi phản hồi này</string>
+    <string name="reply_sending">Đang gửi phản hồi…</string>
+    <string name="reply_sent">Đã nhận xác nhận gửi. Kiểm tra lại bình luận trên nền tảng.</string>
+    <string name="reply_send_unknown">Chưa rõ kết quả gửi. Dừng gửi lại để đối soát.</string>
+    <string name="reply_send_blocked">Chưa đủ điều kiện gửi. Kiểm tra kết nối và quyền hiện tại.</string>
+    <string name="reply_receipt">Mã phản hồi: %1$s</string>
+    <string name="reply_readback_verified">Đã đối chiếu đúng bình luận cha và nội dung.</string>
+    <string name="reply_readback_mismatch">Đối chiếu không khớp. Cần kiểm tra, không gửi lại.</string>
+    <string name="reply_readback_pending">Chưa xác minh đọc lại. Không gửi lại phản hồi.</string>
+</resources>

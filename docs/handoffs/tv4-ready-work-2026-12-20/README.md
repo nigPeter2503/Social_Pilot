@@ -1,9 +1,24 @@
+> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #149.
+> Source nhánh trước ghép: `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
+>
 > Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #150.
 > Source nhánh trước ghép: `f9b605223de6b973e4efe3443698cd591a5fa051`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
-> Hai phần dưới giữ nội dung bàn giao ngày 20/12, không phải bảng trạng thái hiện hành.
+> Các phần dưới giữ nội dung bàn giao ngày 20/12, không phải bảng trạng thái hiện hành.
 > Các ghi chú còn chờ review/slot hoặc main v7/v8 bên dưới thuộc thời điểm đó.
 > Slot đã chốt: alt text10→11 (#169), reply11→12, Goal12→13, Weekly13→14;
 > mỗi lượt chỉ đăng ký sau predecessor vào main. Production authority/nguồn/RC vẫn cần bằng chứng riêng.
+
+# SP-043 · Inbox → Composer và đầu vào runtime · 20/12/2026
+
+[Receipt API36](../../evidence/sp-043/inbox-offline-2026-12-19/inbox-receipt.json) ghi 12 lượt Inbox main và 2 ca Composer fixture. Chuyển FB r1 sang IG r2 áp đúng scope và parent. Thiếu authority thì chặn gợi ý và duyệt. ADB lượt kiểm tiếp theo chưa thấy bản Samsung manualqa. Hai ca reply VI/EN trong đề xuất #151 chỉ tạo bản nháp. [Schema inventory dùng chung](https://github.com/nigPeter2503/Social_Pilot/pull/127) · [Đề xuất smoke](https://github.com/nigPeter2503/Social_Pilot/pull/151)
+
+| Người | Đầu vào còn chờ |
+|---|---|
+| Minh | Chỉ bản Samsung manualqa còn cache hoặc receipt từng kênh gồm package/build, scope/revision, số hàng, last sync và last attempt. Trước lượt gửi thật, xác nhận quyền REPLY_COMMENT, installation/ownership/continuity, post/comment cha, source version/locale và quy tắc đối soát UNKNOWN. |
+| Đạt | Review storage/claim theo M2, giao base/slot cho Draft/Approval/Attempt/Claim và quy tắc giữ/xóa marker. Chốt model/tier/giá và bộ ca draft qua cùng receipt #151. |
+| Thiện | Review lại luồng đổi scope/parent và trạng thái duyệt bản nháp. Khi có bản tích hợp, giao log UI có SHA và scope/revision; phần fixture dùng receipt đã có. |
+
+Host dùng export v7 trên head ứng viên. Việc nối schema production chờ base/slot theo #127. B0 cache thật và reply thật giữ trạng thái chờ.
 
 # SP-048 · Handoff render Goal chính xác cho SP-049 · 20/12/2026
 
