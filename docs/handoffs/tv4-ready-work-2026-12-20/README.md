@@ -1,8 +1,8 @@
 > Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #149.
 > Source nhánh trước ghép: `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
 >
-> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #152.
-> Source nhánh trước ghép: `276f78ed79834a0c1961db2a2c1f0b2674aa1577`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
+> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #150.
+> Source nhánh trước ghép: `f9b605223de6b973e4efe3443698cd591a5fa051`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
 > Các phần dưới giữ nội dung bàn giao ngày 20/12, không phải bảng trạng thái hiện hành.
 > Các ghi chú còn chờ review/slot hoặc main v7/v8 bên dưới thuộc thời điểm đó.
 > Slot đã chốt: alt text10→11 (#169), reply11→12, Goal12→13, Weekly13→14;
@@ -20,17 +20,19 @@
 
 Host dùng export v7 trên head ứng viên. Việc nối schema production chờ base/slot theo #127. B0 cache thật và reply thật giữ trạng thái chờ.
 
-# SP-050 · Rà wording VI–EN và nguồn hai kỳ · 20/12/2026
+# SP-048 · Handoff render Goal chính xác cho SP-049 · 20/12/2026
 
-[Phiếu wording](wording-review.json) đề xuất KEEP cả 5 cặp: quan sát, thiếu dữ liệu, giả thuyết, thu thập thêm và rà nội dung. Kiểm 15 giá trị resource mặc định/EN/VI, một đối số `%1$s` mỗi chuỗi và đủ tham chiếu tại renderer. Đã đọc ảnh QA hiện có. Hai kỳ thật P1/P2 vẫn thiếu nguồn hoặc coverage. [Manifest hai kỳ](../../evidence/sp-050/handoff-2026-12-17/period-source-manifest.json)
+[Probe JVM](goal-dashboard-probe.txt) chạy 24 kiểm tra trên `GoalRevisionEditor` và `PersistedGoalReader` ở `9fdf4b50`, với store và write port giả lập. Bao phủ create/edit, CAS conflict giữ input, stale scope, callback nhầm request, rời màn, 0/UNKNOWN/−25%/125%.
+
+[Dashboard main](https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardActivity.java#L154) đang đọc `GoalView.progress()`. Legacy progress của envelope opt-in để null; consumer đọc `progressExact` để hiển thị đủ số chính xác, reason và completion. Giữ cặp request/calculation tới `deliver`, chỉ render phần được chấp nhận, hủy khi đổi scope hoặc rời màn. Với CAS conflict giữ nội dung form; reload sau `SAVED`.
 
 | Người | Đầu vào còn chờ |
 |---|---|
-| Minh | Giao P1/P2 có scope/account/revision, quyền provider/nguồn, snapshot/collection/attempt IDs, definition version/unit/kind, event/provider bounds, timezone, cohort, coverage và quyền reuse/cleanup. |
-| Đạt | Review validator và duplicate-field guard. Xác nhận base/slot, binding producer/provenance và deletion hook. Cấu hình AI, giá và ledger dùng receipt chung #151. |
-| Thiện | Nếu cần đồng bộ thuật ngữ với màn khác, phản hồi KEEP/REPLACE từng cặp và gửi VI/EN chính xác, giữ `%1$s`. Sau binding, đối chiếu hiển thị trên app tích hợp. |
+| Minh | Metric LEVEL thật đã xác nhận, scope/revision, baseline/current IDs, version/unit/quality/provenance. DELTA cần interval, cohort, coverage và điều kiện reset nếu muốn dùng. Capture follower cũ chỉ dùng đối chiếu. |
+| Đạt | Review tương quan request/cache và shared-leaf provenance, xác nhận base phát hành + slot Goal theo #127. Head ứng viên còn export v7; export v8 main đã có. |
+| Thiện | Nối form và dashboard qua save/observe, giữ giá trị exact và provenance. Giao log tạo → mở lại, sửa revision, CAS, stale scope A/B/r+1 và 0/UNKNOWN/âm/>100% trên app tích hợp. |
 
-Việc rà wording không cần chờ dữ liệu thật. Báo cáo production dùng đúng hai kỳ đã được xác nhận và nguồn có quyền.
+Bản probe kiểm boundary JVM; bằng chứng lưu bền và UI chính thức thuộc lượt Room/SP-049 sau khi có binding.
 
 ---
 

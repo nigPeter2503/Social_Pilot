@@ -1,0 +1,82 @@
+{
+  "schema": "tv4-continue-runtime/1",
+  "at": "2026-12-18T05:59:39.148Z",
+  "sp": "sp048",
+  "pr": 150,
+  "sourceBaseSha": "d5700229e25cb514eead834f461831e014e6da5b",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/GoalStoreDeviceTest.java",
+      "sha256Utf8Lf": "9aabdec8a56216b6f88e834463e98ef8d93778ea8c54b7e2ae62cd1a5fb05291",
+      "originalSha256Utf8Lf": "6728008568aea4c285b7a9a7f3f160dd6bdf369559e115d021b1f6adad40b358"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/goal/SqlGoalStore.java",
+      "sha256Utf8Lf": "47cff5fe48ce2936de1779a20123c0b648f580e3bc65fbe31eadf86b3dee633e",
+      "originalSha256Utf8Lf": "57f0c772bb650087932989563ca3f7947bbb559fae390a83c45ad62f2d82256a"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/repository/goal/PersistedGoalReader.java",
+      "sha256Utf8Lf": "4c5d0e18be72fadc6ba0ed7e3ea0a2209d65142cb1ca56704e6fda62b6e29af9",
+      "originalSha256Utf8Lf": "a322edb2bc4a4fc94735317b13d72c9f1ea8380423f794968baf2752f6e95e3e"
+    }
+  ],
+  "workingTreeManifestSha256": "56b4bfe2fa5502ed057f3ea1e877d25c8ba2987ac725ef92d9ced56e39536b57",
+  "jvm": {
+    "tests": 868,
+    "suites": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 72
+  },
+  "devices": [
+    {
+      "api": 36,
+      "serial": "emulator-5580",
+      "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp048.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 6,
+      "skipped": 0,
+      "result": "OK (6 tests)",
+      "file": "docs/evidence/sp-048/continue-2026-12-18/api36.txt",
+      "sha256Utf8Lf": "f80f0b31766441b1bbe2bc90869e24c4f1b4cc184da6d5a2e5764f3a05816c01",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
+    },
+    {
+      "api": 23,
+      "serial": "emulator-5582",
+      "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp048.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 6,
+      "skipped": 0,
+      "result": "OK (6 tests)",
+      "file": "docs/evidence/sp-048/continue-2026-12-18/api23.txt",
+      "sha256Utf8Lf": "ed51c5362e4175a890410777c64a84fd1dc145bf8e33dd8e143225999aa42064",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
+    }
+  ],
+  "apk": {
+    "applicationId": "com.socialpilot.app.qa.sp048",
+    "sha256": "b1fd5d79f3b5191b59f18946d39c457233f35f90d0b283f465428dc61add441d",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  },
+  "command": "gradlew --offline --no-daemon --max-workers=2 -PsocialpilotQaSuffix=.qa.sp048 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "description": "Exact envelope cache and guarded as-of restore; refresh generation and monotonic calculated-at across readers; independent SQLite writers and cleanup.",
+  "waiting": "Released schema/authoritative producer quality/DELTA cohort evidence; Thien ownsSP049 form. Restore is historical as-of and must revalidate time before current completion.",
+  "productionSchemaRegistered": false,
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "processDeathTested": false,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "sumAcrossBranches": false,
+  "sourceHashNormalization": "UTF8-LF"
+}

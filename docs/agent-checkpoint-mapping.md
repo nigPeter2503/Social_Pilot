@@ -101,10 +101,10 @@ Bảng dưới là đề xuất trước khi triển khai. Schema đã nối và
 | Restore không gửi, không reserve; retry dùng requestId mới, giữ outline | PASS (unit, fake provider qua gateway thật) | `ChannelPipelineTest.restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest` |
 | Store Room thử: ghi/đọc/guard và rollback trong transaction | PASS (emulator) | `RoomCheckpointDeviceTest`, DB file riêng thuộc APK test |
 | Đọc lại DB thử và gói sáu bước sau khi dừng tiến trình | PASS (emulator, fixture) | `restorePackageAndUncertainAttemptAcrossProcesses` có lượt seed, `am force-stop` và lượt recover với PID khác. |
-| Process death thật (`am kill` khi đang stream) rồi mở lại app | NOT_RUN | Chưa nối store/UI |
+| Process death thật (`am force-stop` khi đang stream) rồi mở lại app | PASS (emulator, provider fixture) | [Hồ sơ ngày 25/12](evidence/sp-033-034-room-v10-2026-12-25.md) |
 | Tạo lại Activity khi hai nhánh còn chờ xử lý giữ cùng session | PASS (emulator, fixture) | `AgentRunLifecycleDeviceTest` kiểm tra cùng ViewModel, sessionId và số tác vụ đã xếp hàng, rồi hủy và thử lại riêng Facebook. Xoay khi provider thật đang stream còn NOT_RUN. |
 | Ledger `UNCERTAIN` khớp stage `INTERRUPTED` cùng requestId sau mở lại DB | PASS (emulator, hai DB thử) | `reopenedCheckpointAndLedgerCorrelateTheSameInterruptedAttempt`. Ca production khi app khởi động lại còn NOT_RUN. |
-| Retry độc lập từng kênh sau restore với hai kênh | NOT_RUN ở production | Unit chỉ phủ một kênh sau restore; hai kênh độc lập đã phủ ở SP-031 khi không restore |
+| Retry độc lập từng kênh sau restore với hai kênh | PASS (emulator, provider fixture) | Nút thử lại trên màn hình, `AppDatabase` và ledger của app. [Hồ sơ ngày 26/12](evidence/sp-033-034-retry-privacy-2026-12-26.md) |
 | Ngắt kênh gọi `forgetChannel` của store checkpoint production | NOT_RUN | SP-024 đã có hook và store thử đã qua ca dọn theo revision. Chờ nối store production. |
 
 Không dùng evidence prototype SP-017 thay cho các ca NOT_RUN.
@@ -170,4 +170,4 @@ Lượt này dùng Windows build 26300, JDK 21.0.10, Gradle 8.13, AGP 8.13.2 và
 
 Ngày 25/12/2026, SP-033 và SP-034 nối `RoomAgentStore` vào `AppDatabase` tại [`40b8b2d3`](https://github.com/nigPeter2503/Social_Pilot/commit/40b8b2d37f58f8a9a9c9e104b929dcb8a6ec6d8b). Lượt 9 → 10 đi sau lượt 8 → 9 của SP-026 ở #166. Bảng, cách xóa và mốc ngắt kênh ghi trong [Room contract](room-schema-contract.md#sp-033-và-sp-034--lượt-910-cho-phiên-agent). Kết quả chạy, gồm ca dừng tiến trình giữa stream, nằm trong [hồ sơ kiểm chứng](evidence/sp-033-034-room-v10-2026-12-25.md).
 
-Kênh cần kết nối lại vẫn giữ phiên đã lưu, nhưng màn hình chỉ mở lại phiên khi kênh có credential đọc được. Stream từ provider thật và retry hai kênh qua UI sau khi khôi phục giữ `NOT_RUN`.
+Kênh cần kết nối lại vẫn giữ phiên đã lưu, nhưng màn hình chỉ mở lại phiên khi kênh có credential đọc được. Retry từng kênh qua UI sau khi khôi phục đã đạt với provider fixture, xem [hồ sơ ngày 26/12](evidence/sp-033-034-retry-privacy-2026-12-26.md). Stream từ provider thật giữ `NOT_RUN`.
