@@ -72,8 +72,8 @@ public class ReportStoreDeviceTest extends CandidateDatabaseTest {
         JsonObject root=new JsonObject();root.addProperty("sourceKey",source.key());root.addProperty("language",source.query.language);
         JsonArray claims=new JsonArray(),interpretations=new JsonArray(),actions=new JsonArray();
         source.rows.forEach((id,row)->{JsonObject claim=new JsonObject();claim.addProperty("rowId",id);claim.addProperty("value",row.value);claim.addProperty("reason",row.reason);claim.addProperty("definition",row.metric.definition);claim.addProperty("version",row.metric.version);claim.addProperty("unit",row.metric.unit);claim.addProperty("start",row.actualStart);claim.addProperty("end",row.actualEnd);claim.addProperty("zone",source.query.zone);claim.add("sourceIds",new Gson().toJsonTree(row.sourceIds));claims.add(claim);
-            JsonObject interpretation=new JsonObject();interpretation.addProperty("code","OBSERVATION");interpretation.addProperty("rowId",id);interpretations.add(interpretation);
-            JsonObject action=new JsonObject();action.addProperty("code","REVIEW_CONTENT");action.addProperty("rowId",id);actions.add(action);});
+            JsonObject interpretation=new JsonObject();interpretation.addProperty("code",row.value==null?"INSUFFICIENT_DATA":"OBSERVATION");interpretation.addProperty("rowId",id);interpretations.add(interpretation);
+            JsonObject action=new JsonObject();action.addProperty("code",row.value==null?"COLLECT_MORE":"REVIEW_CONTENT");action.addProperty("rowId",id);actions.add(action);});
         root.add("claims",claims);root.add("interpretations",interpretations);root.add("hypotheses",new JsonArray());root.add("actions",actions);return root.toString();
     }
     private SqlReportStore store(){return new SqlReportStore(db,(s,r)->true,sample->new SqlReportStore.RawRef("s1","raw","period"));}
