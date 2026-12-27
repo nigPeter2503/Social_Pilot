@@ -1,0 +1,5 @@
+<resources>
+<item type="id" name="report_week_field" />
+<item type="id" name="report_zone_field" />
+<item type="id" name="report_language_field" />
+</resources>

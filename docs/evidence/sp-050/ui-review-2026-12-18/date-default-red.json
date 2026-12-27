@@ -1,0 +1,7 @@
+{
+  "actual": "FAIL",
+  "expected": "FAIL",
+  "sourceBlockSha256": "552ddaa38f9254927299993e8a46ef8ed3ee19df3e86068e07bd28abdcc98ee8",
+  "method": "Executed exact current Activity default-date block with only the clock injected",
+  "at": "2026-12-18T12:38:09.447Z"
+}

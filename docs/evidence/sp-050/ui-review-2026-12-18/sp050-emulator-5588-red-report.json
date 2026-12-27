@@ -1,0 +1,30 @@
+{
+  "sp": "sp050",
+  "serial": "emulator-5588",
+  "mode": "red-report",
+  "classes": "com.socialpilot.app.feature.ReportFlowDeviceTest#openingScreenDoesNotClaimAUserCancellation,com.socialpilot.app.feature.ReportFlowDeviceTest#backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority",
+  "actual": "FAIL",
+  "expected": "FAIL",
+  "installed": [
+    {
+      "package": "com.socialpilot.app.qa.sp050",
+      "apkPath": "/data/app/com.socialpilot.app.qa.sp050-1/base.apk",
+      "sha256": "8c00a7724a45425385f176de23eb830242b2c1a19ee2e16489e725149b1f771a",
+      "bytes": 10791147,
+      "verified": true
+    },
+    {
+      "package": "com.socialpilot.app.qa.sp050.test",
+      "apkPath": "/data/app/com.socialpilot.app.qa.sp050.test-1/base.apk",
+      "sha256": "cdf33438d703d475b9de7ae4cb11c27a9a98a4a42a0a84263b9505118f831319",
+      "bytes": 1803378,
+      "verified": true
+    }
+  ],
+  "passed": 0,
+  "skipped": 0,
+  "failed": 2,
+  "log": "sp050-emulator-5588-red-report.txt",
+  "logSha256": "1cc204fe5bd3187e84d42cb23511caf6f290e54212d6ba950d131155442aa82d",
+  "at": "2026-12-18T12:41:03.364Z"
+}
