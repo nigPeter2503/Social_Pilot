@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.core.Sp046ResolvePlanTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:03:49.556Z" hostname="BOB35306" time="0.042">
+  <properties/>
+  <testcase name="absentAndNullSharesNeverResolveOrBecomeZero" classname="com.socialpilot.app.core.Sp046ResolvePlanTest" time="0.027"/>
+  <testcase name="numericPermalinkPreservesOnlySafeCandidateAndRequiresUserConfirmation" classname="com.socialpilot.app.core.Sp046ResolvePlanTest" time="0.002"/>
+  <testcase name="emptyMultipleProviderErrorAndOversizedBodyStopWithoutRawContent" classname="com.socialpilot.app.core.Sp046ResolvePlanTest" time="0.005"/>
+  <testcase name="exactOwnerPfbidAndCountResolveWithoutGrantOrMeasurement" classname="com.socialpilot.app.core.Sp046ResolvePlanTest" time="0.001"/>
+  <testcase name="onlyOneFreshDiscoveryCanFollowFiveImmutableReceipts" classname="com.socialpilot.app.core.Sp046ResolvePlanTest" time="0.002"/>
+  <testcase name="wrongOwnerWrongPfbidAndUnexpectedAliasStop" classname="com.socialpilot.app.core.Sp046ResolvePlanTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

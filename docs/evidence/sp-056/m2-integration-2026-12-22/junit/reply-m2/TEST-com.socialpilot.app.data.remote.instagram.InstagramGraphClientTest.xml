@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:11.215Z" hostname="BOB35306" time="0.08">
+  <properties/>
+  <testcase name="injectedOwnershipClientRechecksGrantBeforeEveryGet" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.006"/>
+  <testcase name="pageVerificationUsesReadOnlyGraphRequestAndDistinguishesRevocation" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.009"/>
+  <testcase name="adapterPreservesKnownPostIdWhenPermalinkReadFails" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.01"/>
+  <testcase name="pagePhotoReturnsPostIdAndFetchesPermalinkWithoutResending" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.017"/>
+  <testcase name="publishCompletionVerifiesOwnerBeforeCreatingSharedPostInput" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.006"/>
+  <testcase name="pagePermissionErrorsUseGraphCodesAcrossHttpStatuses" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.015"/>
+  <testcase name="graphRejectsRevokedTokensEvenWhenHttpStatusIsBadRequest" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.005"/>
+  <testcase name="lostPublishResponseIsFollowedByAReadOnlyStatusCheck" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.006"/>
+  <testcase name="adapterKeepsPostPendingWhenInstagramPermalinkIsNull" classname="com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

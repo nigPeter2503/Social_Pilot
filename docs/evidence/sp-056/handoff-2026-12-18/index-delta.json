@@ -1,0 +1,79 @@
+{
+  "schema": "sp056-index-delta/1",
+  "historicalBase": "ea44ac0d7f4e6ac703b2949135b34600ef69bb49",
+  "canonicalHistoricalEvidence": 65,
+  "canonicalIndexUnchanged": true,
+  "matrixRowsUnchanged": 46,
+  "newDocumentaryEntries": 2,
+  "evidence": [
+    {
+      "id": "E066",
+      "kind": "OWNER_REPORTED_QA_NOT_INTEGRATED_ACCEPTANCE",
+      "sourceSha": "261552962cc79712b6e49e94cbbb1463502a9a23",
+      "file": "docs/evidence/sp-056/handoff-2026-12-18/e066-owner-qa.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/261552962cc79712b6e49e94cbbb1463502a9a23/docs/evidence/sp-056/handoff-2026-12-18/e066-owner-qa.json",
+      "contentSha256": "f6abdb015f57adc91094e435c2e5e9ba20f61472b3257a9bc7ade762401aa505",
+      "gitBlob": "6a13a4d28514dcaf7ddae06d8245025228be1314",
+      "sourceComment": {
+        "id": 7827611873,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873",
+        "author": "nigPeter2503",
+        "createdAt": "2026-12-18T02:01:32Z",
+        "updatedAt": "2026-12-18T02:01:32Z",
+        "originalBodySha256Utf8Lf": "fd3fec41c551590d215f4bd41afc338e7e65241f615340c356dc2a52fb35bc3d"
+      },
+      "actualExecutionSource": null,
+      "apkSha256": null,
+      "acceptance": false,
+      "rc": null,
+      "locked": false
+    },
+    {
+      "id": "E067",
+      "kind": "OWNER_REPORTED_QA_NOT_INTEGRATED_ACCEPTANCE",
+      "sourceSha": "261552962cc79712b6e49e94cbbb1463502a9a23",
+      "file": "docs/evidence/sp-056/handoff-2026-12-18/e067-owner-qa.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/261552962cc79712b6e49e94cbbb1463502a9a23/docs/evidence/sp-056/handoff-2026-12-18/e067-owner-qa.json",
+      "contentSha256": "ce8bb95e3395c0f38ef4235954ad7362400fe95813660511e56de7379de6fbdd",
+      "gitBlob": "2ff8a2b745f262d7bc30980a168644d5209401a8",
+      "sourceComment": {
+        "id": 7827612448,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448",
+        "author": "nigPeter2503",
+        "createdAt": "2026-12-18T02:01:34Z",
+        "updatedAt": "2026-12-18T02:01:34Z",
+        "originalBodySha256Utf8Lf": "4172162347c48bc81a42b7fa29ab13a781d0b6bae94667a55b33d06a2e370477"
+      },
+      "actualExecutionSource": null,
+      "apkSha256": null,
+      "acceptance": false,
+      "rc": null,
+      "locked": false
+    }
+  ],
+  "requirementsAssociation": [
+    {
+      "id": "E066",
+      "requirements": [
+        "F6.B1",
+        "F6.B2",
+        "F1.B2"
+      ],
+      "associationOnly": true,
+      "acceptance": false
+    },
+    {
+      "id": "E067",
+      "requirements": [
+        "F6.B4",
+        "F1.B2"
+      ],
+      "associationOnly": true,
+      "acceptance": false
+    }
+  ],
+  "note": "Delta is separate from the historical65 index; it neither promotes row statuses nor proves integrated Inbox/composer/timeout/auto",
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED"
+}

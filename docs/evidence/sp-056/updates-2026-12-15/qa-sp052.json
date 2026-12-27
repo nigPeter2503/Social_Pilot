@@ -1,0 +1,323 @@
+{
+  "schema": "sp056-owner-qa-capture/1",
+  "capturedAt": "2026-12-15T12:10:46.235Z",
+  "aggregatedBy": "Tô Lãng Nghị / bob35306",
+  "sourceSha": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "comment": {
+    "url": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7733210186",
+    "id": 7733210186,
+    "author": "nigPeter2503",
+    "createdAt": "2026-12-15T11:24:07Z",
+    "updatedAt": "2026-12-15T11:31:31Z",
+    "body": "## SP-052 · Bàn giao QA trên main 5937fa6 · 15/12/2026\n\n@bob35306 @PhuocThien06 Dùng bản QA dưới đây để bắt đầu các ca offline/fixture trên cùng một revision. Nghị có thể dùng SHA và kết quả CI để lập cột bằng chứng QA cho SP-056. Thiện có thể bắt đầu kiểm tải APK, xác minh hash và cài sạch trên máy thử.\n\n- **SHA nguồn Android và backend:** `5937fa642b7597f98fb462dd4e1828729f395e7a` trên `main`. [Commit](https://github.com/nigPeter2503/Social_Pilot/commit/5937fa642b7597f98fb462dd4e1828729f395e7a)\n- **APK CI dùng chung:** tải artifact `socialpilot-debug-apk` sau khi đăng nhập GitHub. SHA-256 của **file `app-debug.apk` sau giải nén** là `aa091912ee61084a38028d44baf81b9340a5f181869476867cda3c2b0d5820e2`. Chữ ký Android Debug đã xác minh, SHA-256 chứng thư `a6e00a1b38f5502cf10a9217f7dba638f6b2cb5467c7e8b9e68d59577dab0320`. [Tải APK](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49495502859/artifacts/16858210554)\n- **Kết quả đã có:** CI Android assemble/test/lint và backend test/bootJar đều đạt trên SHA này. Lượt backend cục bộ đạt 53/53, SHA-256 JAR `15b75051a774c1e2d46f6a09f382eb26f337bb00aff036fc344cea24a9d92f2e`. [CI trên main](https://github.com/nigPeter2503/Social_Pilot/actions/runs/49495502859)\n\nAPK CI dùng base URL loopback `https://127.0.0.1/`. Dùng AVD hoặc máy thử sạch để tránh đụng cài đặt đang có. Endpoint HTTPS bàn giao và callback Meta đang chờ SP-053; #127 vẫn mở nên migration Room 7→8 và ca queue Instagram tiếp theo vẫn chờ. Ma trận SP-056 giữ mở đến khi nhóm có đúng bộ RC và kết quả liên thông. [SP-053](https://github.com/nigPeter2503/Social_Pilot/issues/55) · [PR #127](https://github.com/nigPeter2503/Social_Pilot/pull/127)\n\n### Kết quả SP-052 đã chạy trên 5937fa6\n\nAPK tải từ CI đã cài sạch, mở được màn chào và được kéo ngược từ AVD để đối chiếu hash trên **API 23 và API 36**. Các ca instrumentation dùng APK QA build cục bộ từ cùng mã nguồn với chữ ký debug cục bộ. Android Wrapper đã chạy assemble, unit test, lint và build APK test. **807/807 JVM, lint 0 lỗi, 73 cảnh báo.** Mỗi API đạt **75 ca thiết bị**, cộng ca checkpoint hai pha seed/recover qua hai tiến trình riêng. Không tính lượt checkpoint bị bỏ qua khi chạy suite thiếu tham số.\n\n| Ca SP-052 | Kết quả hiện có và phần còn chờ |\n| --- | --- |\n| E01 OAuth và quyền | HTTPS loopback với chứng thư thử trả health UP. Phiên Facebook/Instagram mô phỏng dùng chung callback; từ chối trả 303 ACCESS_DENIED, phát lại trả 400 INVALID_STATE, có no-store. OAuth thật chờ endpoint và callback Meta của SP-053. |\n| E02 Brief → AI → editor → duyệt → đăng | Nhóm handoff/queue fixture đạt 9 ca mỗi API. Lượt liên thông ghi bài thật và permalink chờ SP-025 và tài khoản thử. |\n| E03 Retry/chống trùng | Fixture queue đạt trong nhóm E02. Queue Instagram bền vững và ca đếm bài thật chờ SP-026/#127. |\n| E04 Ngắt kênh | CommentRoom fixture có ca dọn khi ngắt và chạy lại. Ca ngắt kênh khi toàn bộ worker liên thông đang chạy vẫn mở. |\n| E05 Ledger và khôi phục | 13 ca ledger/checkpoint đạt mỗi API. Ca checkpoint hai pha cũng đạt trên cả hai API. Không có lượt AI thật. |\n| E06 Inbox, reply, analytics | CommentRoom đạt 10 ca mỗi API. Inbox/cache và Snapshot Room nằm trong các nhóm dưới. D1 live/B0, gửi reply và dữ liệu thật cần bằng chứng riêng. |\n| E07 Offline và VI/EN | Nhóm Inbox cache/discovery/UI và locale đạt 12 ca mỗi API. |\n| E08 Migration | Nhóm Room brief/comment/snapshot đạt 31 ca mỗi API trong phạm vi schema hiện tại. Room 7→8 chờ #127; queue 8→9 chờ SP-026. |\n| E09 Bảo mật và lỗi | Callback từ chối/phát lại có kết quả ở E01. Vòng đời grant và lỗi quyền với tài khoản thật chưa chạy. |\n| E10 Tái lập bộ cài | APK CI trên hai AVD đều cài/mở thành công và SHA-256 khớp. Đóng gói với endpoint thật, kiểm nâng cấp và chạy lại trên máy nhận theo SP-058. |\n\nNghị có thể lấy ngay các kết quả **QA/fixture** trên để cập nhật hồ sơ SP-056. Thiện có thể dùng APK và checksum ở trên cho lượt cài thử độc lập. Để chuyển sang bản nghiệm thu chung, Minh và Thiện cần ghim endpoint HTTPS ngoài máy, xác nhận callback Meta theo SP-053, build APK với base URL đó, ghi checksum mới và chạy lại các ca liên quan trên cùng bản."
+  },
+  "ci": {
+    "kind": "GITHUB_API_VERIFIED",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49495502859",
+    "runId": 49495502859,
+    "headSha": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 152372370993,
+        "name": "android",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-java@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run android-actions/setup-android@v3",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run sdkmanager \"platforms;android-36\" \"build-tools;36.0.0\"",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run chmod +x gradlew && ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-java@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 152372371896,
+        "name": "backend",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-java@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run chmod +x gradlew && ./gradlew test bootJar",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-java@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 16858210554,
+      "name": "socialpilot-debug-apk",
+      "expired": false,
+      "createdAt": "2026-12-15T08:17:27Z",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/49495502859/artifacts/16858210554"
+    }
+  ],
+  "ownerReported": {
+    "apkSha256": "aa091912ee61084a38028d44baf81b9340a5f181869476867cda3c2b0d5820e2",
+    "apkHashTarget": "Extracted app-debug.apk, NOT the artifact ZIP",
+    "debugCertificateSha256": "a6e00a1b38f5502cf10a9217f7dba638f6b2cb5467c7e8b9e68d59577dab0320",
+    "jarSha256": "15b75051a774c1e2d46f6a09f382eb26f337bb00aff036fc344cea24a9d92f2e",
+    "backend": {
+      "suite": "local backend",
+      "tests": 53,
+      "passed": 53,
+      "failures": null,
+      "errors": null,
+      "skipped": null
+    },
+    "jvm": {
+      "suite": "local Android JVM",
+      "tests": 807,
+      "passed": 807,
+      "failures": null,
+      "errors": null,
+      "skipped": null
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 73
+    },
+    "devices": [
+      {
+        "api": 23,
+        "fixtureCasesPassed": 75,
+        "failures": null,
+        "errors": null,
+        "skipped": null,
+        "checkpoint": "Separate seed/recover across two processes; parameterless skipped suite excluded"
+      },
+      {
+        "api": 36,
+        "fixtureCasesPassed": 75,
+        "failures": null,
+        "errors": null,
+        "skipped": null,
+        "checkpoint": "Separate seed/recover across two processes; parameterless skipped suite excluded"
+      }
+    ],
+    "countLimit": "53/53 and 807/807 are owner ratios; raw fail/error/skip counters not supplied. Do not infer missing counters or add overlapping groups/targeted/full/device results."
+  },
+  "environment": {
+    "ciApk": "CI Android Debug APK, loopback base URL https://127.0.0.1/; clean install/open/hash readback OWNER_REPORTED on API23/36",
+    "instrumentation": "Separate local QA APK same source with local debug signature; not instrumentation of CI APK",
+    "backend": "Loopback HTTPS/test certificate, simulated FB/IG OAuth; not external Meta OAuth"
+  },
+  "independentActions": {
+    "apiRunAndArtifactMetadataVerified": true,
+    "apkDownloaded": false,
+    "apkInstalled": false,
+    "apkHashVerified": false,
+    "signerVerified": false,
+    "deviceTestsRun": false,
+    "metaCalls": 0,
+    "realAiCalls": 0
+  },
+  "limits": [
+    "Main source excludes open module branches; branch fixtures remain pinned separately.",
+    "QA is not RC. External HTTPS/Meta callback/new endpoint APK/integrated results/owner signoff/SP057/video/SP058 manifest remain gates.",
+    "Case-to-requirement links are documentary associations only; 75 cases are not allocated to requirements."
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F1.B1",
+        "F1.B2",
+        "F1.B3"
+      ],
+      "associationOnly": true,
+      "observed": "Loopback HTTPS health UP; simulated FB/IG callback, 303 ACCESS_DENIED, replay 400 INVALID_STATE, no-store.",
+      "notRunAndDependencies": "Real OAuth, external endpoint and Meta callbacks NOT_RUN; SP053 Minh/Thiện.",
+      "acceptance": false
+    },
+    {
+      "id": "E02",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F2.B2",
+        "F4.B1",
+        "F5.B1",
+        "F5.B5"
+      ],
+      "associationOnly": true,
+      "observed": "Handoff/queue fixture group: 9 cases per API.",
+      "notRunAndDependencies": "Real publish/permalink NOT_RUN; SP025 and authorized test account.",
+      "acceptance": false
+    },
+    {
+      "id": "E03",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F5.B2",
+        "F5.B3",
+        "F5.B4"
+      ],
+      "associationOnly": true,
+      "observed": "Queue fixture in E02; no separate count.",
+      "notRunAndDependencies": "Durable IG queue and real duplicate-count NOT_RUN; SP026/PR127.",
+      "acceptance": false
+    },
+    {
+      "id": "E04",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F1.B4"
+      ],
+      "associationOnly": true,
+      "observed": "CommentRoom fixture disconnect cleanup/rerun.",
+      "notRunAndDependencies": "Disconnect while all integrated workers run NOT_RUN.",
+      "acceptance": false
+    },
+    {
+      "id": "E05",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F2.B4",
+        "F8.B4",
+        "F8.N1"
+      ],
+      "associationOnly": true,
+      "observed": "Ledger/checkpoint group: 13 per API; separate two-phase seed/recover across two processes per API.",
+      "notRunAndDependencies": "No real AI. Suite run without checkpoint parameters was skipped and is NOT process-death evidence.",
+      "acceptance": false
+    },
+    {
+      "id": "E06",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F6.B1",
+        "F6.B2",
+        "F6.B4",
+        "F7.B1",
+        "F7.B2",
+        "F7.B3"
+      ],
+      "associationOnly": true,
+      "observed": "CommentRoom group: 10 per API; Inbox/cache and snapshot Room also occur in the owner groups below.",
+      "notRunAndDependencies": "D1 live/B0, reply and real analytics require separate evidence. Main excludes open PR127/149/150/151/152/153; no branch-only runtime inferred.",
+      "acceptance": false
+    },
+    {
+      "id": "E07",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F9.B1",
+        "F9.B2"
+      ],
+      "associationOnly": true,
+      "observed": "Inbox cache/discovery/UI and locale group: 12 per API.",
+      "notRunAndDependencies": "Whole integrated offline/VI–EN acceptance still needs common RC and owner signoff.",
+      "acceptance": false
+    },
+    {
+      "id": "E08",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [],
+      "associationOnly": true,
+      "observed": "Room brief/comment/snapshot group: 31 per API in current schema.",
+      "notRunAndDependencies": "7→8 NOT_RUN/pending PR127; queue 8→9 pending SP026. Proposed later schema schedule is not approval.",
+      "acceptance": false
+    },
+    {
+      "id": "E09",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [
+        "F1.B2",
+        "F1.B3"
+      ],
+      "associationOnly": true,
+      "observed": "Callback denial/replay results are shared with E01, not additional cases.",
+      "notRunAndDependencies": "Real-account grant lifecycle/permission errors NOT_RUN.",
+      "acceptance": false
+    },
+    {
+      "id": "E10",
+      "kind": "OWNER_REPORTED_QA_FIXTURE",
+      "relatedRequirements": [],
+      "associationOnly": true,
+      "observed": "CI APK clean-installed/opened/hash pulled back on API23 and API36, reported by Minh.",
+      "notRunAndDependencies": "New endpoint APK/checksum, upgrade and receiver replay SP058 pending. Nghị did not download/install/verify signer.",
+      "acceptance": false
+    }
+  ]
+}

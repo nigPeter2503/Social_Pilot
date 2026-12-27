@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:23.394Z" hostname="BOB35306" time="0.006">
+  <properties/>
+  <testcase name="differentDefinitionAndKindAreRejected" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="freshnessThresholdIsInjectedStrictAndNullable" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.001"/>
+  <testcase name="missingShareRetainsOriginalReasonAndInputSources" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="detectsCountSumAndDeltaOverflow" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.001"/>
+  <testcase name="scopePlatformChannelRevisionAndEntityAreExact" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="zeroIsAValueAndZeroDenominatorHasReason" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="equalAndReverseTimesAreRejected" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="baselineZeroAndMissingEndpointsAreNotFilled" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.001"/>
+  <testcase name="noEarlyRoundingOrLongPrecisionLoss" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="completeCountsAndRateAreCalculatedFromInputs" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="dstAndZoneChangesUseRealCalendarBoundaries" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.001"/>
+  <testcase name="periodDifferentWindowsCannotBecomeCumulative" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.001"/>
+  <testcase name="negativeDeltaAndGrowthArePreserved" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="sourceAndObservationBasisAreNotMixed" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="collectionIdAloneDoesNotProveComponentAlignment" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <testcase name="mondaySundayWeekAndEndExclusiveEvents" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

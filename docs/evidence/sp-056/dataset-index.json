@@ -1,0 +1,886 @@
+{
+  "briefs": {
+    "sha256": "b7b3254705db440c4ccabeb14593be81688033b91edfbf568345b764c792a442",
+    "count": 20,
+    "VI": 10,
+    "EN": 10,
+    "rows": [
+      {
+        "sampleId": "VI-01",
+        "language": "vi",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-01",
+            "session": "3c80d5b3-c1e7-4a8b-8bec-c202788f9d4b",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1001-1002,draft=1003-1004,rule-check=1005-1006,image-prompt=1007-1008,image=1009-1010,package=1011-1012",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-02",
+        "language": "vi",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-02",
+            "session": "997b5ddd-3d76-4ad9-bf1c-127c04be84d1",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1013-1014,draft=1015-1016,rule-check=1017-1018,image-prompt=1019-1020,image=1021-1022,package=1023-1024",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-03",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-03",
+            "session": "44849cf5-4c0a-4c0c-b4ed-33e5fab26a12",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1025-1027,draft=1030-1031,rule-check=1033-1035,image-prompt=1037-1039,image=1040-1044,package=1047-1048",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "VI-03",
+            "session": "44849cf5-4c0a-4c0c-b4ed-33e5fab26a12",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1026-1028,draft=1029-1032,rule-check=1034-1036,image-prompt=1038-1041,image=1042-1043,package=1045-1046",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-04",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "IG_IMAGE",
+        "expected": "IG_IMAGE_FAILURE_FB_COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-04",
+            "session": "00aaed2b-4a1f-4603-960d-da72273d8e9e",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1050-1052,draft=1053-1055,rule-check=1057-1059,image-prompt=1060-1063,image=1064-1068,package=1069-1070",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "VI-04",
+            "session": "00aaed2b-4a1f-4603-960d-da72273d8e9e",
+            "channel": "ig-1",
+            "state": "FAILED",
+            "completedSteps": 4,
+            "timings": "outline=1049-1051,draft=1054-1056,rule-check=1058-1061,image-prompt=1062-1065,image=1066-1067,package=0-0",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-05",
+        "language": "vi",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-05",
+            "session": "1b8786f1-fabc-4307-8f46-fe27889c5aad",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1071-1072,draft=1073-1074,rule-check=1075-1076,image-prompt=1077-1078,image=1079-1080,package=1081-1082",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-06",
+        "language": "vi",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-06",
+            "session": "1b670a5c-80ae-4238-8e63-c1ad394d28fc",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1083-1084,draft=1085-1086,rule-check=1087-1088,image-prompt=1089-1090,image=1091-1092,package=1093-1094",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-07",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-07",
+            "session": "e5333cf0-ca1c-4076-97ed-21875a988616",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1096-1098,draft=1099-1101,rule-check=1103-1106,image-prompt=1108-1110,image=1111-1114,package=1115-1116",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "VI-07",
+            "session": "e5333cf0-ca1c-4076-97ed-21875a988616",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1095-1097,draft=1100-1102,rule-check=1104-1105,image-prompt=1107-1109,image=1112-1113,package=1117-1118",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-08",
+        "language": "vi",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-08",
+            "session": "0ae05026-ffab-46c7-bc8b-09059c7a112e",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1119-1120,draft=1121-1122,rule-check=1123-1124,image-prompt=1125-1126,image=1127-1128,package=1129-1130",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-09",
+        "language": "vi",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-09",
+            "session": "299ff350-e142-43eb-a073-98d92b3afef5",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1131-1132,draft=1133-1134,rule-check=1135-1136,image-prompt=1137-1138,image=1139-1140,package=1141-1142",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "VI-10",
+        "language": "vi",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "VI-10",
+            "session": "ebe5a27f-2c6d-4010-b73b-860ff71dd39e",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1144-1146,draft=1147-1149,rule-check=1151-1153,image-prompt=1155-1157,image=1158-1161,package=1163-1164",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "VI-10",
+            "session": "ebe5a27f-2c6d-4010-b73b-860ff71dd39e",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1143-1145,draft=1148-1150,rule-check=1152-1154,image-prompt=1156-1159,image=1160-1162,package=1165-1166",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-01",
+        "language": "en",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-01",
+            "session": "c3e3c7f8-c587-4f1a-b5cf-e63183db5aa3",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1167-1168,draft=1169-1170,rule-check=1171-1172,image-prompt=1173-1174,image=1175-1176,package=1177-1178",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-02",
+        "language": "en",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-02",
+            "session": "08aa2aeb-286b-4229-af70-9747e5704b5f",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1179-1180,draft=1181-1182,rule-check=1183-1184,image-prompt=1185-1186,image=1187-1188,package=1189-1190",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-03",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-03",
+            "session": "164d9633-a94b-4ffc-b6e9-c0b1d7ddd43b",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1191-1194,draft=1196-1197,rule-check=1199-1201,image-prompt=1203-1205,image=1206-1212,package=1213-1214",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "EN-03",
+            "session": "164d9633-a94b-4ffc-b6e9-c0b1d7ddd43b",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1192-1193,draft=1195-1198,rule-check=1200-1202,image-prompt=1204-1207,image=1208-1209,package=1210-1211",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-04",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "IG_IMAGE",
+        "expected": "IG_IMAGE_FAILURE_FB_COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-04",
+            "session": "9d38609e-1f49-4395-916f-78d31f7a933a",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1216-1219,draft=1220-1222,rule-check=1223-1227,image-prompt=1228-1232,image=1233-1234,package=1235-1236",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "EN-04",
+            "session": "9d38609e-1f49-4395-916f-78d31f7a933a",
+            "channel": "ig-1",
+            "state": "FAILED",
+            "completedSteps": 4,
+            "timings": "outline=1215-1217,draft=1218-1221,rule-check=1224-1225,image-prompt=1226-1229,image=1230-1231,package=0-0",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-05",
+        "language": "en",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-05",
+            "session": "44aaad8a-b898-42c0-994f-3db656f6287d",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1237-1238,draft=1239-1240,rule-check=1241-1242,image-prompt=1243-1244,image=1245-1246,package=1247-1248",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-06",
+        "language": "en",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-06",
+            "session": "8e464838-7013-40ab-871b-584af9ae4dba",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1249-1250,draft=1251-1252,rule-check=1253-1254,image-prompt=1255-1256,image=1257-1258,package=1259-1260",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-07",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-07",
+            "session": "9c5f32af-2f6e-4cb7-b66d-65aba192616e",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1261-1263,draft=1265-1267,rule-check=1268-1271,image-prompt=1272-1274,image=1276-1279,package=1280-1281",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "EN-07",
+            "session": "9c5f32af-2f6e-4cb7-b66d-65aba192616e",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1262-1264,draft=1266-1269,rule-check=1270-1273,image-prompt=1275-1277,image=1278-1282,package=1283-1284",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-08",
+        "language": "en",
+        "targets": "FB",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-08",
+            "session": "27a49cbd-8c47-4f91-99f1-0fefc95f2f8b",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1285-1286,draft=1287-1288,rule-check=1289-1290,image-prompt=1291-1292,image=1293-1294,package=1295-1296",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-09",
+        "language": "en",
+        "targets": "IG",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-09",
+            "session": "110aa55f-6ea8-4328-a52d-e14d41192b5e",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1297-1298,draft=1299-1300,rule-check=1301-1302,image-prompt=1303-1304,image=1305-1306,package=1307-1308",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      },
+      {
+        "sampleId": "EN-10",
+        "language": "en",
+        "targets": "BOTH",
+        "injectedError": "-",
+        "expected": "COMPLETE",
+        "actual": "Historical trace in PR135 owner packet; not rerun here",
+        "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+        "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1/docs/evidence/sp-031-offline-briefs.md",
+        "retry": "Not asserted per-row; see separate pipeline tests",
+        "actualBranches": [
+          {
+            "sampleId": "EN-10",
+            "session": "f1eb6d3d-6f35-4270-880a-49b7aa2de6d5",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1309-1311,draft=1313-1316,rule-check=1318-1319,image-prompt=1321-1323,image=1324-1327,package=1328-1329",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          },
+          {
+            "sampleId": "EN-10",
+            "session": "f1eb6d3d-6f35-4270-880a-49b7aa2de6d5",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1310-1312,draft=1314-1315,rule-check=1317-1320,image-prompt=1322-1325,image=1326-1330,package=1331-1332",
+            "kind": "HISTORICAL_OWNER_FIXTURE_TRACE"
+          }
+        ]
+      }
+    ],
+    "branchTotals": {
+      "total": 28,
+      "completedPackages": 26,
+      "failedIGImage": 2
+    },
+    "additionalRuns": [
+      {
+        "id": "M2-combined-2026-12-15",
+        "evidence": [
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "sourceSha": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+        "executionSource": "Combined local checkout based on main1580f453 and PR155, with PR140/141 copies and unpublished changes described by M2; exact combined code commit not supplied",
+        "fixture": true,
+        "ownerReported": true,
+        "inputDatasetBytesIdentityNotEstablished": true,
+        "count": 20,
+        "VI": 10,
+        "EN": 10,
+        "branchCount": 28,
+        "complete": 26,
+        "failed": 2,
+        "branches": [
+          {
+            "sampleId": "VI-01",
+            "session": "c2b79cf3-4500-4e11-9912-a64daf44dd2c",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1001-1002,draft=1003-1004,rule-check=1005-1006,image-prompt=1007-1008,image=1009-1010,package=1011-1012"
+          },
+          {
+            "sampleId": "VI-02",
+            "session": "918ccb54-bbfb-452c-a826-c94d862e8a78",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1013-1014,draft=1015-1016,rule-check=1017-1018,image-prompt=1019-1020,image=1021-1022,package=1023-1024"
+          },
+          {
+            "sampleId": "VI-03",
+            "session": "722d3d72-e10f-46f7-ad58-543febd79665",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1025-1027,draft=1029-1031,rule-check=1032-1034,image-prompt=1036-1039,image=1040-1043,package=1044-1045"
+          },
+          {
+            "sampleId": "VI-03",
+            "session": "722d3d72-e10f-46f7-ad58-543febd79665",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1026-1028,draft=1030-1033,rule-check=1035-1037,image-prompt=1038-1041,image=1042-1046,package=1047-1048"
+          },
+          {
+            "sampleId": "VI-04",
+            "session": "94bcde83-6cc6-44c5-b739-3f611ca7e6b7",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1049-1051,draft=1052-1057,rule-check=1058-1060,image-prompt=1061-1063,image=1064-1068,package=1069-1070"
+          },
+          {
+            "sampleId": "VI-04",
+            "session": "94bcde83-6cc6-44c5-b739-3f611ca7e6b7",
+            "channel": "ig-1",
+            "state": "FAILED",
+            "completedSteps": 4,
+            "timings": "outline=1050-1053,draft=1054-1055,rule-check=1056-1059,image-prompt=1062-1065,image=1066-1067,package=0-0"
+          },
+          {
+            "sampleId": "VI-05",
+            "session": "148dbfef-2e8d-46ab-9ed8-d4d393f91677",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1071-1072,draft=1073-1074,rule-check=1075-1076,image-prompt=1077-1078,image=1079-1080,package=1081-1082"
+          },
+          {
+            "sampleId": "VI-06",
+            "session": "bc6aff73-ac1d-444c-b7ee-4a9db7158ef7",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1083-1084,draft=1085-1086,rule-check=1087-1088,image-prompt=1089-1090,image=1091-1092,package=1093-1094"
+          },
+          {
+            "sampleId": "VI-07",
+            "session": "b979fac4-734d-4621-9c58-0bea497ba934",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1095-1098,draft=1100-1103,rule-check=1104-1105,image-prompt=1106-1111,image=1112-1116,package=1117-1118"
+          },
+          {
+            "sampleId": "VI-07",
+            "session": "b979fac4-734d-4621-9c58-0bea497ba934",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1096-1097,draft=1099-1101,rule-check=1102-1107,image-prompt=1108-1109,image=1110-1113,package=1114-1115"
+          },
+          {
+            "sampleId": "VI-08",
+            "session": "b859018c-eb74-4161-a6bd-cf99d18b67b7",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1119-1120,draft=1121-1122,rule-check=1123-1124,image-prompt=1125-1126,image=1127-1128,package=1129-1130"
+          },
+          {
+            "sampleId": "VI-09",
+            "session": "8406bd5d-5433-4ce2-b678-d965100a6e59",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1131-1132,draft=1133-1134,rule-check=1135-1136,image-prompt=1137-1138,image=1139-1140,package=1141-1142"
+          },
+          {
+            "sampleId": "VI-10",
+            "session": "48d2b1cf-1224-426b-b8d9-b120fcf693e3",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1143-1146,draft=1148-1150,rule-check=1151-1153,image-prompt=1154-1157,image=1158-1161,package=1162-1163"
+          },
+          {
+            "sampleId": "VI-10",
+            "session": "48d2b1cf-1224-426b-b8d9-b120fcf693e3",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1144-1145,draft=1147-1149,rule-check=1152-1155,image-prompt=1156-1159,image=1160-1164,package=1165-1166"
+          },
+          {
+            "sampleId": "EN-01",
+            "session": "352ec46c-63e2-459b-b3e3-ec7bd0cb4149",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1167-1168,draft=1169-1170,rule-check=1171-1172,image-prompt=1173-1174,image=1175-1176,package=1177-1178"
+          },
+          {
+            "sampleId": "EN-02",
+            "session": "4a85b47f-8277-43df-8dd1-529fb3c780b7",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1179-1180,draft=1181-1182,rule-check=1183-1184,image-prompt=1185-1186,image=1187-1188,package=1189-1190"
+          },
+          {
+            "sampleId": "EN-03",
+            "session": "f2b9c61f-dbf6-45be-825e-5d4b50a24f01",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1191-1194,draft=1196-1197,rule-check=1199-1201,image-prompt=1202-1207,image=1208-1209,package=1210-1211"
+          },
+          {
+            "sampleId": "EN-03",
+            "session": "f2b9c61f-dbf6-45be-825e-5d4b50a24f01",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1192-1193,draft=1195-1198,rule-check=1200-1203,image-prompt=1204-1205,image=1206-1212,package=1213-1214"
+          },
+          {
+            "sampleId": "EN-04",
+            "session": "0cdb282a-fbc4-41ec-96c6-67f404a65e5f",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1215-1219,draft=1220-1221,rule-check=1222-1225,image-prompt=1226-1229,image=1230-1234,package=1235-1236"
+          },
+          {
+            "sampleId": "EN-04",
+            "session": "0cdb282a-fbc4-41ec-96c6-67f404a65e5f",
+            "channel": "ig-1",
+            "state": "FAILED",
+            "completedSteps": 4,
+            "timings": "outline=1216-1217,draft=1218-1223,rule-check=1224-1227,image-prompt=1228-1231,image=1232-1233,package=0-0"
+          },
+          {
+            "sampleId": "EN-05",
+            "session": "cc5b2df6-14e7-46ba-b33e-75ce32327ffa",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1237-1238,draft=1239-1240,rule-check=1241-1242,image-prompt=1243-1244,image=1245-1246,package=1247-1248"
+          },
+          {
+            "sampleId": "EN-06",
+            "session": "c40b7f6d-11e2-423f-8224-db97b636dcb7",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1249-1250,draft=1251-1252,rule-check=1253-1254,image-prompt=1255-1256,image=1257-1258,package=1259-1260"
+          },
+          {
+            "sampleId": "EN-07",
+            "session": "6548b9fe-1552-40cc-b6ab-f09bee341272",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1262-1264,draft=1265-1268,rule-check=1270-1271,image-prompt=1272-1277,image=1278-1282,package=1283-1284"
+          },
+          {
+            "sampleId": "EN-07",
+            "session": "6548b9fe-1552-40cc-b6ab-f09bee341272",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1261-1263,draft=1266-1267,rule-check=1269-1273,image-prompt=1274-1275,image=1276-1279,package=1280-1281"
+          },
+          {
+            "sampleId": "EN-08",
+            "session": "cacba1ee-83c7-46cb-84b8-e4c27bf64634",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1285-1286,draft=1287-1288,rule-check=1289-1290,image-prompt=1291-1292,image=1293-1294,package=1295-1296"
+          },
+          {
+            "sampleId": "EN-09",
+            "session": "98f5420f-03ef-4ac2-8186-0eba1fec1f8f",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1297-1298,draft=1299-1300,rule-check=1301-1302,image-prompt=1303-1304,image=1305-1306,package=1307-1308"
+          },
+          {
+            "sampleId": "EN-10",
+            "session": "d176758f-90a3-4d65-9207-3641b6370295",
+            "channel": "page-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1309-1312,draft=1314-1317,rule-check=1318-1321,image-prompt=1322-1325,image=1326-1330,package=1331-1332"
+          },
+          {
+            "sampleId": "EN-10",
+            "session": "d176758f-90a3-4d65-9207-3641b6370295",
+            "channel": "ig-1",
+            "state": "COMPLETE",
+            "completedSteps": 6,
+            "timings": "outline=1310-1311,draft=1313-1315,rule-check=1316-1319,image-prompt=1320-1323,image=1324-1327,package=1328-1329"
+          }
+        ],
+        "clock": "Fixture ticks; no wall-clock latency",
+        "sumWithHistoricalRun": false,
+        "resultSnapshot": {
+          "file": "docs/evidence/sp-056/updates-2026-12-15/capture.json",
+          "sourceSha": "53abeca03d0bcdff24593b179790add615ef9f06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/53abeca03d0bcdff24593b179790add615ef9f06/docs/evidence/sp-056/updates-2026-12-15/capture.json",
+          "contentSha256": "1b71db2ce7f49c37ad5797a65ad5d48c4a1e7a9c3823929cd185f61beebe1937",
+          "hashNormalization": "UTF8-LF",
+          "gitBlob": "5daf1510307826a0001b863e97f18e2fd7b1a92b"
+        }
+      }
+    ],
+    "branchSpecificChecks": [
+      {
+        "pr": 159,
+        "head": "b92c47c10c88a2a960648b48df91f593f3d2d6e1",
+        "evidence": [
+          "E033"
+        ],
+        "deviceReported": 9,
+        "scope": "Branch-specific template/editor/parent/revision checks; combined screenshots and28 branch traces are separate",
+        "ownerReported": true,
+        "rc": null
+      }
+    ]
+  },
+  "comments": {
+    "version": "synthetic-v1",
+    "sha256": "80be4fcbc7485a31741bf7874e038093d757d39011b53f1dd0b3de2bbbb22934",
+    "count": 60,
+    "perLabel": 12,
+    "reviewer": null,
+    "modelEvaluation": "NOT_RUN",
+    "note": "Gold fixed independently of canned predictions; synthetic labels need Dat review.",
+    "packet": "https://github.com/nigPeter2503/Social_Pilot/blob/b97979ce1b63285fb18d66af071cc5cfd8f10144/docs/evidence/sp-043/evaluation.json",
+    "expected": "60 synthetic/12 per label; canned valid60/errors0/wrong3; verify actual Java evaluator result before use",
+    "modelAccuracy": "NOT_RUN",
+    "sourceSha": "b97979ce1b63285fb18d66af071cc5cfd8f10144",
+    "actual": {
+      "valid": 60,
+      "errors": 0,
+      "wrong": 3,
+      "matrix": [
+        [
+          11,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          11
+        ]
+      ],
+      "datasetSha256": "80be4fcbc7485a31741bf7874e038093d757d39011b53f1dd0b3de2bbbb22934"
+    },
+    "additionalValidation": [
+      {
+        "pr": 149,
+        "head": "bdabb0863b0b2e674f3b67a2439f07fce69cb0c9",
+        "evidence": [
+          "E035"
+        ],
+        "focusedTests": 45,
+        "fullJvm": 801,
+        "scope": "Parser/gateway/approval/UNKNOWN regressions; not a new classifier accuracy evaluation",
+        "changesGoldOrPredictions": false,
+        "resultSnapshot": {
+          "file": "docs/evidence/sp-056/updates-2026-12-15/capture.json",
+          "sourceSha": "53abeca03d0bcdff24593b179790add615ef9f06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/53abeca03d0bcdff24593b179790add615ef9f06/docs/evidence/sp-056/updates-2026-12-15/capture.json",
+          "contentSha256": "1b71db2ce7f49c37ad5797a65ad5d48c4a1e7a9c3823929cd185f61beebe1937",
+          "hashNormalization": "UTF8-LF",
+          "gitBlob": "5daf1510307826a0001b863e97f18e2fd7b1a92b"
+        }
+      }
+    ]
+  },
+  "latestUpdate": {
+    "at": "2026-12-15T06:38:16.776Z",
+    "capture": {
+      "file": "docs/evidence/sp-056/updates-2026-12-15/capture.json",
+      "sourceSha": "53abeca03d0bcdff24593b179790add615ef9f06",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/53abeca03d0bcdff24593b179790add615ef9f06/docs/evidence/sp-056/updates-2026-12-15/capture.json",
+      "contentSha256": "1b71db2ce7f49c37ad5797a65ad5d48c4a1e7a9c3823929cd185f61beebe1937",
+      "hashNormalization": "UTF8-LF",
+      "gitBlob": "5daf1510307826a0001b863e97f18e2fd7b1a92b"
+    },
+    "aggregateRuns": false
+  }
+}

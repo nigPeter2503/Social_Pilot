@@ -1,0 +1,9 @@
+
+com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest:.
+com.socialpilot.app.ui.inbox.InboxSendReceiptFixtureTest:...
+com.socialpilot.app.feature.ReplyStoreDeviceTest:.........
+com.socialpilot.app.ui.inbox.InboxTouchRestoreFixtureTest:.
+
+Time: 12.284
+
+OK (14 tests)

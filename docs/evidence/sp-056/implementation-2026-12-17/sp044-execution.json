@@ -1,0 +1,123 @@
+{
+  "schema": "tv4-ready-runtime-implementation/1",
+  "at": "2026-12-17T16:24:26.528Z",
+  "sp": "sp044",
+  "pr": 151,
+  "sourceBaseSha": "07b67ce811a14a8564335b6e5854a3bd33b0a904",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/build.gradle",
+      "sha256Utf8Lf": "67234ac2a54f3b36f8bddf32e91a867cb817030a3e9701d1c2be22c448b4ef36"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/AutoReplyGateDeviceTest.java",
+      "sha256Utf8Lf": "7f0a09badae7952530e2ab1570a25b1d774dc2210702e48826f2e5b0fa17ced8"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/CandidateDatabaseTest.java",
+      "sha256Utf8Lf": "608bf4facffbd156b84b17fdfb6419bc364c1d482a4d7c9924bb500db9da626c"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/QuotaStoreDeviceTest.java",
+      "sha256Utf8Lf": "78fac73ce8c7c762b5fa4add0f9f03bfc8c725a15f81837b523201c593cd2fc0"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReplyStoreDeviceTest.java",
+      "sha256Utf8Lf": "7b82e8905f88910981cab2322832779fc26f4121f3e9dfdeaf833a073af5d7e9"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/feature/FeatureSql.java",
+      "sha256Utf8Lf": "da5616d240cea5540330d0a382ba0c0c00123b36464ba39f2541392dd864f8af"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlAutoReplyAdmission.java",
+      "sha256Utf8Lf": "f0ca82fac77ff4b0d75e9dee7f1544ccb0927300db98c28cb72992fcb97ea332"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlAutoReplyConfig.java",
+      "sha256Utf8Lf": "f0ba92e9800d5a44a05cf2af3e9cfcca15ec496c431299cc5bbca1f2a10ba0da"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlQuotaStore.java",
+      "sha256Utf8Lf": "f7e94e877b76cad22f38f49f3c562d3a93fe8d212fb078ed2902abc5dab4fd49"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java",
+      "sha256Utf8Lf": "d7203921a5ba64c9fc70c555550383ca65baf84f8e2e5b00450016c8145a7b19"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/commentai/CommentContext.java",
+      "sha256Utf8Lf": "cb65d04c65a981fdfe4612fca0b02e8d8a79d95fb2f58a5d228e370d9270b03c"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/commentai/ReplyActionIdentity.java",
+      "sha256Utf8Lf": "cea6e60578775f5b9c5144ebbc711e24b43411c453f04325c4236e8ca4baf6dd"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/commentai/ReplyDispatchFence.java",
+      "sha256Utf8Lf": "2587422d463e4a3550ae1b62a036eecfad3af33ffd19222a4d832cf0c0b12450"
+    }
+  ],
+  "workingTreeManifestSha256": "80478ef67276989b239f37d839fa32d4f616977dcdf82bfa7d4d31bb9e21d242",
+  "command": "gradlew.bat --offline --no-daemon --max-workers=2 -PsocialpilotQaSuffix=.qa.sp044 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "java": "21.0.13+9",
+  "jvm": {
+    "tests": 846,
+    "suites": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 72
+  },
+  "devices": [
+    {
+      "api": 23,
+      "serial": "emulator-5582",
+      "tests": 7,
+      "result": "OK (7 tests)",
+      "log": "sp044-emulator-5582-device.log",
+      "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner",
+      "sha256": "b174103ff162582b48127acf666bb1de0eb561b5c776c19b1326d9c387c1cd82",
+      "rawLogSha256": "1353e8edeb92e99537a6ffb1613f8d7aa49879429c37138cce6a9f2507c20655",
+      "hashNormalization": "UTF8-LF",
+      "kind": "ISOLATED_CANDIDATE_SQLITE_AND_SYNTHETIC_UI",
+      "processRestart": "Database close/reopen within instrumentation; not process-death or production migration",
+      "artifact": "device-api23.txt"
+    },
+    {
+      "api": 36,
+      "serial": "emulator-5580",
+      "tests": 7,
+      "result": "OK (7 tests)",
+      "log": "sp044-emulator-5580-device.log",
+      "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner",
+      "sha256": "803709aeb56359874abae37ef14f133f66daf0a220377ab8c7fa4e1d6f1b2e59",
+      "rawLogSha256": "f9c45646e34cb229ce1729398a64e774ada8bc52411e6a16e2ac0dff906fdd21",
+      "hashNormalization": "UTF8-LF",
+      "kind": "ISOLATED_CANDIDATE_SQLITE_AND_SYNTHETIC_UI",
+      "processRestart": "Database close/reopen within instrumentation; not process-death or production migration",
+      "artifact": "device-api36.txt"
+    }
+  ],
+  "apk": {
+    "applicationId": "com.socialpilot.app.qa.sp044",
+    "sha256": "1da18662a4ae71b9cf1caaf7009cba281cfc4367b32bdd24f69b02e68466ed59",
+    "packaging": "QA suffix only; default production ID unchanged"
+  },
+  "productionSchemaRegistered": false,
+  "roomMigration": "NOT_RUN_UNRELEASED",
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "sumWithOtherBranches": false,
+  "description": "SqlQuotaStore dùng cùng SqlReplyStore của149, reserve+claim+attempt cùng transaction, settlement và UNKNOWN hold. Persist config mặc định OFF/CAS, policy recheck bind exact approved text/context, final gate opt-out, hai DB connections tranh suất cuối. Chưa FAQ/evaluation authority, worker/transport production hoặc enable live.",
+  "buildLog": "build.txt",
+  "textLogNormalization": "UTF8-LF, trailing line whitespace trimmed; raw original logs retained in local execution folder",
+  "buildLogSha256": "0433b560ed04f462cdf6907f4aebfe1e349b8fe312c0813413046556c16c1286"
+}

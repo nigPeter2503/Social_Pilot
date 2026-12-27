@@ -1,0 +1,10 @@
+{
+  "seedPid": "6391",
+  "restorePid": "6526",
+  "forceStopped": true,
+  "tests": 16,
+  "package": "com.socialpilot.app.qa.tv4sp043",
+  "avd": "Pixel_9",
+  "api": 37,
+  "realMetaCalls": 0
+}

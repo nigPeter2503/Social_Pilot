@@ -1,0 +1,44 @@
+[
+  {
+    "file": "android/app/src/androidTest/java/com/socialpilot/app/data/security/AndroidReplyKeyStoreDeviceTest.java",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "adb682f11301d44875203f1ae83594d6754b85bc",
+    "sha256": "9c47e1fa80bf97dff6dd400d0883af9e5c7b152444f1a6973b5720411f6ee8c1"
+  },
+  {
+    "file": "android/app/src/main/java/com/socialpilot/app/data/remote/social/BackendReplyClock.java",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "6980cee607d0416f69557d01ccc301bb86106230",
+    "sha256": "56964b84be0093bb928e1d811349d26e2fb7d8ca7998fc92be22c887d4209089"
+  },
+  {
+    "file": "android/app/src/main/java/com/socialpilot/app/data/security/AndroidReplyKeyStore.java",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "b7d835b982307d8edda5e298cb51af8ad7e1ab63",
+    "sha256": "3efae40c95fb40e88c7112ca1b3d46fc893c4490aa8c6e2f0249f51288fff57c"
+  },
+  {
+    "file": "android/app/src/main/java/com/socialpilot/app/data/security/ReplyKeyLifecycle.java",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "e1155332691631849a3233c28e7617e6f4f2175f",
+    "sha256": "ef31d2fc8f9042132a4546e3f913b2491689f49039ee0eef22d2728f63362019"
+  },
+  {
+    "file": "android/app/src/test/java/com/socialpilot/app/data/remote/social/BackendReplyClockTest.java",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "6562523c045a2cddf8c9f77646198e8894bc3b52",
+    "sha256": "3892def530773f934542c890bf7587d0629c907a2bda525cccb01980e87e3fa9"
+  },
+  {
+    "file": "android/app/src/test/java/com/socialpilot/app/data/security/ReplyKeyLifecycleTest.java",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "d5f5c745c3117878ea7446964170d6ad7049fc31",
+    "sha256": "2474ee5d81fd862b361035ef89b0bcade6c9fb2de665a88866420f71588104c8"
+  },
+  {
+    "file": "docs/handoffs/reply-runtime-ports-2026-12-22.md",
+    "sourceSha": "19942265e2d9ff15b07ed1d8027a04d4447cf072",
+    "gitBlob": "e4ce0e083ef41214d86b9efbcb24d064ec159fa7",
+    "sha256": "f4536d3ae592b19f9f30cba7a5dc31fdaffba390351ec86b70af3675b670f96c"
+  }
+]

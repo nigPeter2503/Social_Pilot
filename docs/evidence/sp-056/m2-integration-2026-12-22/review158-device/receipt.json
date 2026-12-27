@@ -1,0 +1,19 @@
+{
+  "sourceHead": "3d8095f0ba00e214cf505aa9ee512c207ea33a29",
+  "package": "com.socialpilot.app.qa.tv4rv158",
+  "regularCases": 6,
+  "seedCases": 1,
+  "recoverCases": 1,
+  "seedPid": "19537",
+  "restorePid": "19626",
+  "separateProcesses": true,
+  "appSha256": "b4c72bb84d16a529b18ab7e0c13eaf3f6331242bd26c6bd36c1a78a393bf48ec",
+  "testApkSha256": "36b4eca91376f662dde4e2d4cd3a17eeac86b0e68c35e3df2f3f808a3fad2551",
+  "qaInitSha256": "6d8f043e873b25d25f5c6e60aa82b1bfbac3fe4b64b42b9121b21536418328a5",
+  "limits": [
+    "AgentTestDatabase; no production migration",
+    "applicationId changed by external Gradle init only",
+    "no live provider or Meta calls",
+    "completed seed instrumentation followed by force-stop; not in-flight kill"
+  ]
+}

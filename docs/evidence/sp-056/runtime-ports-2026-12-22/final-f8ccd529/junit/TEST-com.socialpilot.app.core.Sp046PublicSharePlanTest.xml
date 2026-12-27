@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.core.Sp046PublicSharePlanTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:15:57.736Z" hostname="BOB35306" time="0.054">
+  <properties/>
+  <testcase name="oneNewShareVerifyAndEightOriginalExactSlotsUseThreeUrls" classname="com.socialpilot.app.core.Sp046PublicSharePlanTest" time="0.007"/>
+  <testcase name="explicitPositiveOnlyCanReachVerificationCommit" classname="com.socialpilot.app.core.Sp046PublicSharePlanTest" time="0.014"/>
+  <testcase name="freshPositiveFeedUiEvidenceIsRequiredWithoutBecomingProviderCount" classname="com.socialpilot.app.core.Sp046PublicSharePlanTest" time="0.009"/>
+  <testcase name="failedHistoryCannotBeResetOrTreatedAsPassed" classname="com.socialpilot.app.core.Sp046PublicSharePlanTest" time="0.004"/>
+  <testcase name="allEightStayOrderedAndT2UsesTheRealMatchingBaseline" classname="com.socialpilot.app.core.Sp046PublicSharePlanTest" time="0.009"/>
+  <testcase name="oneOnlyApprovalDoesNotUnlockExistingSlotsAndFailedVerifyCannotRetry" classname="com.socialpilot.app.core.Sp046PublicSharePlanTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

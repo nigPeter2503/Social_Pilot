@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" tests="62" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:37.330Z" hostname="BOB35306" time="3.137">
+  <properties/>
+  <testcase name="facebookSharesOmittedIsPartialSuccessfulRequest" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.035"/>
+  <testcase name="wrongTypesNegativeFractionAndOverflowNeverBecomeZero" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.081"/>
+  <testcase name="wrongCapabilityOperationRevisionPostOrVersionRejectsWithoutNetwork" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.016"/>
+  <testcase name="commentFiltersHaveSeparateDefinitionsAndCounts" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.036"/>
+  <testcase name="periodTotalPreservesBoundsWithoutCallingThemObservationTime" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.025"/>
+  <testcase name="foreignInsightSubjectIsRejectedAndUnexpectedPeriodIsInvalid" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.032"/>
+  <testcase name="http503BodyReadTimeoutPreservesHeaderDeadlineAndDeliversOnce" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="1.031"/>
+  <testcase name="failedConnectionLookupInHttpCallbackIsTerminalLocalFailure" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.033"/>
+  <testcase name="optionalEchoedAccountAndPostMustMatch" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.03"/>
+  <testcase name="instagramImpressionStaysUnverifiedWithoutProviderMapping" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.008"/>
+  <testcase name="malformedProviderErrorCodeCannotMatchEvidenceByCoercion" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.032"/>
+  <testcase name="operationAvailableDoesNotGrantEverySubmetric" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.028"/>
+  <testcase name="periodMissingOrMismatchingBoundsIsNotLifetimeOrZero" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.039"/>
+  <testcase name="forbiddenAndFacebook100AloneDoNotProvePermissionOrUnsupported" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.023"/>
+  <testcase name="credentialFailureIsLocalAndRedirectNotFollowed" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.033"/>
+  <testcase name="orgOnlyProviderLikeMayBeNegative" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.035"/>
+  <testcase name="http503WithRetryAfterReturnsNetworkErrorAndWait" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.024"/>
+  <testcase name="totalRejectsPeriodPayloadRatherThanRelabelingIt" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.026"/>
+  <testcase name="noMetricGrantSkipsNetworkAndCredentialLookup" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.009"/>
+  <testcase name="blockedOperationKeepsItsReason" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.011"/>
+  <testcase name="reactionsAndLikeHaveSeparateFieldsFiltersAndDefinitions" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.024"/>
+  <testcase name="orgPeriodAggregateCannotBecomeSinglePostMeasurement" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.026"/>
+  <testcase name="http503CancelWhileReadingBodySuppressesCallback" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.172"/>
+  <testcase name="wrongFacebookFieldTypesDoNotBecomeOmittedOrZero" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.077"/>
+  <testcase name="memberEachMetricMapsIndependently" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.051"/>
+  <testcase name="authErrorsAreNotOmittedOrZero" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.038"/>
+  <testcase name="facebook100EvidenceCannotBeReusedForAnotherPostAccountOrVersion" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.038"/>
+  <testcase name="existingFacebookFixtureUsesSummaryNotArrayLength" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.018"/>
+  <testcase name="cancelSuppressesCallback" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.163"/>
+  <testcase name="instagramReachKeepsMediaLifetimeAndZero" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.046"/>
+  <testcase name="graphRateAndAuthEnvelopeOn200AreFailures" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.031"/>
+  <testcase name="facebookSharePermissionFailureIsDistinctFromOmittedMetric" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.019"/>
+  <testcase name="facebookShareAbsentNullOrMissingCountRemainsProviderOmitted" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.023"/>
+  <testcase name="existingOrganizationFixturePreservesSignedLikeWithoutReactionFallback" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.016"/>
+  <testcase name="missingAndNullAreNotZeroAcrossAccounts" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.038"/>
+  <testcase name="http503SlowBodyUsesHeaderReceiptTimeAndDeliversOnce" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.075"/>
+  <testcase name="wrongPostAndOrganizationAreRejected" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.03"/>
+  <testcase name="sp066ReachPermissionErrorNeedsExactMetricScope" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.033"/>
+  <testcase name="http503DisconnectWhileReadingBodyRejects" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.022"/>
+  <testcase name="http503WithoutRetryAfter" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.018"/>
+  <testcase name="opaqueUgcPostIsKeptAndEncodedOnce" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.037"/>
+  <testcase name="emptyRowsAndMissingSummaryDoNotInferZero" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.059"/>
+  <testcase name="wrongChannelAccountPlatformAndRevisionRejectBeforeCredentials" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.01"/>
+  <testcase name="revisionChangeDuringCredentialsPreventsSending" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.014"/>
+  <testcase name="invalidRequestAndPeriodDoNotSilentlyNormalize" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.013"/>
+  <testcase name="facebookShareExplicitZeroIsAValidMeasurementButStringZeroIsNot" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.018"/>
+  <testcase name="zeroCountsValidForEveryFacebookEndpoint" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.035"/>
+  <testcase name="revisionChangesWhileReceivingRejectsSamples" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.013"/>
+  <testcase name="metricPermissionRevokedDuringResponseDoesNotLeakCount" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.02"/>
+  <testcase name="sp066UnsupportedImpressionDoesNotDisableReachOrReadCredentials" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.042"/>
+  <testcase name="facebook100RequiresEvidenceForExactPostMetricScopeVersionAndRevision" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.029"/>
+  <testcase name="retryAfterSecondsDateInvalidAndOverflow" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.03"/>
+  <testcase name="networkBodyFailureIsSeparateFromSuccessfulEmptyResponse" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.025"/>
+  <testcase name="insightsWrongMetricPeriodBreakdownAndMultipleValuesAreInvalid" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.037"/>
+  <testcase name="metricRevokedWhileReadingCredentialsPreventsRequest" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.015"/>
+  <testcase name="viewsAndUniqueViewersAreNotImpressions" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.036"/>
+  <testcase name="malformedEnvelopeAndMultipleMemberRowsFail" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.035"/>
+  <testcase name="http503TruncatedBodyIoErrorPreservesHeaderDeadlineAndDeliversOnce" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.027"/>
+  <testcase name="disconnectAndTokenReferenceChangesDiscardLateResponses" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.023"/>
+  <testcase name="memberTotalZeroHasVerifiedProvenanceAndUnionRequest" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.022"/>
+  <testcase name="http503WithRetryAfterZeroSendsSingleRequestWithoutConsumingQueued200" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.021"/>
+  <testcase name="invalidOrgFieldPreservesOtherGoodFieldsIncludingFollowingFields" classname="com.socialpilot.app.data.remote.social.PostMetricAdapterTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

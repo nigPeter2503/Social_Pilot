@@ -1,0 +1,58 @@
+{
+  "candidate": "f8ccd529a4048d566d0613ff3816e9a05072d096",
+  "ownerUsageFix": "13817fc4c02ca047063a184ad95e71105733cfee",
+  "runtime": "UNVERIFIED",
+  "providerCalls": 0,
+  "spend": 0,
+  "files": [
+    {
+      "file": "android/app/src/main/assets/ai_model_registry.json",
+      "candidateBlob": "51398c6a211d29e2a1f85c2baed346180eda090c",
+      "usageFixBlob": "51398c6a211d29e2a1f85c2baed346180eda090c",
+      "equal": true,
+      "sha256": "17b88ecc4d6065b494b20ceb5e66adf4375b6776a418881a8bcfdabde1dc8e4d"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/ai/AiGateway.java",
+      "candidateBlob": "85a8ced011c35ecfd076ef900051a31b433c1e85",
+      "usageFixBlob": "85a8ced011c35ecfd076ef900051a31b433c1e85",
+      "equal": true,
+      "sha256": "ad3cc2d3de8a70b8065ab2b35e01c809501f3c2da3c15ef7b8f0f75da1b6b0b5"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/ai/HttpTextProvider.java",
+      "candidateBlob": "95c3e55778b33efe19346a077c175d45004339f3",
+      "usageFixBlob": "95c3e55778b33efe19346a077c175d45004339f3",
+      "equal": true,
+      "sha256": "3aa09181936caa09c716bd9c0bf02569672d1f712aa313737a1ca4868a2e9a5f"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/ai/GeminiAiProvider.java",
+      "candidateBlob": "254166185644c3e13e26ea32af66577b7edf211e",
+      "usageFixBlob": "254166185644c3e13e26ea32af66577b7edf211e",
+      "equal": true,
+      "sha256": "f37888df97aa53edc5fa6d8dc5ddb6a3ef37ab30282b4841267e108ae18daea6"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/ai/OpenAiProvider.java",
+      "candidateBlob": "650f87c64e90d3730e7ce9df55062a957b5ba173",
+      "usageFixBlob": "650f87c64e90d3730e7ce9df55062a957b5ba173",
+      "equal": true,
+      "sha256": "17f63a3aa3464f6213f57518d6236ece6f9917329916cb467c99c829cb751881"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/ai/ledger/BudgetLedger.java",
+      "candidateBlob": "8553cbcfdb685e0b6a728121e40efd6e5bae9e6b",
+      "usageFixBlob": "8553cbcfdb685e0b6a728121e40efd6e5bae9e6b",
+      "equal": true,
+      "sha256": "f912193635beb95d54206e87d239bf50c94f02ab270f8fd9ab6d1fa530647edb"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/contract/ai/AiUsage.java",
+      "candidateBlob": "8bd51ebefd87f1a000040ed04d1c358d7d05da29",
+      "usageFixBlob": "8bd51ebefd87f1a000040ed04d1c358d7d05da29",
+      "equal": true,
+      "sha256": "7f87a19232b4b376e54ee5be02f1ae0a8be791c6c7f8a52da501c20d3c563541"
+    }
+  ]
+}

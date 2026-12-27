@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "kind": "OWNER_REPORTED_QA_DELTA",
+  "observedFrom": "owner-inputs.json",
+  "acceptanceChanged": false,
+  "rc": null,
+  "locked": false,
+  "required": 44,
+  "optional": 2,
+  "accepted": 0,
+  "groups": [
+    {
+      "owner": "dat532006",
+      "source": "https://github.com/nigPeter2503/Social_Pilot/issues/36#issuecomment-7909749631",
+      "sourceHeads": {"158": "3d8095f0", "157": "b1c78702", "141": "650e44a7", "159": "8785e852"},
+      "package": "com.socialpilot.app.m2final",
+      "api": 37,
+      "apkSha256": "8741d78be1197b4ccbb7460f5a39591389bd073e4940db20daf646b0db40f8d3",
+      "jvmPassedReported": 924,
+      "lintErrorsReported": 0,
+      "lintWarningsReported": 117,
+      "deviceGroupsReported": {"fallbackEditorImage": 6, "lifecycleUiStream": 4, "room": 6},
+      "processPhase": {"seedPid": 9835, "restorePid": 9893, "state": "INTERRUPTED", "automaticProviderSelections": 0},
+      "limits": ["AgentTestDatabase", "fixture clock and providers", "process phases counted separately from group totals", "not production migration or common RC", "not rerun by documentary aggregation"]
+    },
+    {
+      "owner": "PhuocThien06",
+      "source": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7907515097",
+      "sourceHead": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+      "baselineHead": "5937fa6",
+      "package": "com.socialpilot.app",
+      "versionName": "0.1.0",
+      "versionCode": 1,
+      "api": 23,
+      "apkSha256": "6397227d654ca59ad675c1b415da169e6b9ae8a855515b13800a14f78013976d",
+      "signerSha256": "98534b04852399eca599b142305591b5c15e831196896e77fb7f5db45e11e5e7",
+      "cleanInstall": "PASS_REPORTED",
+      "upgradeRoom7To8DraftPreserved": "PASS_REPORTED_1_TEST",
+      "installedApkHash": "MATCH_REPORTED",
+      "oauthOnRecipientAvd": "BLOCKED_NO_META_SESSION",
+      "limits": ["QA round 1", "different artifact/signer from Minh Samsung APK", "not common RC or reply-integrated APK", "not rerun by documentary aggregation"]
+    },
+    {
+      "owner": "dat532006",
+      "source": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7910001542",
+      "reportPr": 156,
+      "reportHead": "780e36a4",
+      "tv4EvidenceAcknowledged": true,
+      "outstanding": ["common Android/backend RC", "APK/signer", "SP-052", "SP-058", "locked matrix with limits and video", "actual hours only with source"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.qa.inbox.InboxRequestGateTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:44.706Z" hostname="BOB35306" time="0.197">
+  <properties/>
+  <testcase name="concurrentCallsCannotExceedSinglePhaseBudget" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.019"/>
+  <testcase name="actualHttpRedirect429AndSecondAttemptNeverEscapeBudget" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.085"/>
+  <testcase name="retryRedirectAndAuthenticationAreDisabled" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.002"/>
+  <testcase name="closeAndDeadlinePreventNewDispatch" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.009"/>
+  <testcase name="lockedClientRejectsBeforeProxyOrDns" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.011"/>
+  <testcase name="exactPageAndMethodOnlyNoPaginationOrWrite" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.01"/>
+  <testcase name="phaseDoesNotAcceptCursorTokenOrOversizedBudget" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.008"/>
+  <testcase name="changedRevisionAndUnreadableStateFailClosed" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.023"/>
+  <testcase name="missingExpiryRootOrCapabilityNeverDispatches" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.004"/>
+  <testcase name="transportFailureConsumesPermitAndCannotRetry" classname="com.socialpilot.app.qa.inbox.InboxRequestGateTest" time="0.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" tests="35" skipped="0" failures="0" errors="0" timestamp="2026-12-22T15:16:20.095Z" hostname="BOB35306" time="0.982">
+  <properties/>
+  <testcase name="budgetExhaustionMidStreamFailsTheBranchWithItsPartial" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.028"/>
+  <testcase name="singleTargetRunsOneBranchWithOneAttemptPerTextStage" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.021"/>
+  <testcase name="staleCheckpointCannotRestoreCompletedStagesForRetry" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.008"/>
+  <testcase name="restoreRejectsEditedBriefWithTheSameIdBeforeChangingTheCheckpoint" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.012"/>
+  <testcase name="retryAfterCheckpointBetweenImageAndPackagingReusesTheImage" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.032"/>
+  <testcase name="storeDropsLateWritesAndForgetsDisconnectedChannels" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.026"/>
+  <testcase name="observerFailureDuringOutlineDoesNotPreventSubmission" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.006"/>
+  <testcase name="staleImageCannotReachPackaging" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.014"/>
+  <testcase name="twoPackagesMapToDistinctUnapprovedVersions" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.05"/>
+  <testcase name="retiredChannelDropsLateContentBeforeCancellationAndKeepsOtherBranch" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.022"/>
+  <testcase name="retiredConnectionAtImageHandoffDiscardsOnlyItsUnsharedFile" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.047"/>
+  <testcase name="checkpointsFirstPartialAndBatchesLaterChunksWithoutSkippingUiUpdates" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.016"/>
+  <testcase name="cancellationCallbackCannotRestoreADisconnectedCheckpoint" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.023"/>
+  <testcase name="cancelImageAndRetryOnlyThatImageWhileKeepingCompletedSibling" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.037"/>
+  <testcase name="slowObserverDoesNotHoldSessionLockOrStopBothBranches" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.028"/>
+  <testcase name="completedWithoutTextIsAFailureNotAnEmptyStage" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.008"/>
+  <testcase name="selectedChannelCompletesAllSixStages" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.028"/>
+  <testcase name="submissionFailureLeavesTheBranchRetryable" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.015"/>
+  <testcase name="twentyBriefFixtureChecksDispatchOverlapAndHandoff" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.374"/>
+  <testcase name="restoreAfterProcessDeathSendsNothingAndRetryUsesANewRequest" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.025"/>
+  <testcase name="imageFailureKeepsDraftAndDoesNotAffectTheOtherPackage" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.016"/>
+  <testcase name="adapterPrepareFailureReleasesTheReservationAndCanRetry" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.003"/>
+  <testcase name="concurrentRecoveryClaimsFromTheSameRevisionHaveOneWinner" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.006"/>
+  <testcase name="sessionCancelStopsAllBranches" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.011"/>
+  <testcase name="disconnectKeepsTheOtherBranchNextRevisionAndAllowsReconnect" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.014"/>
+  <testcase name="budgetRejectionStopsTheBranchBeforeAnythingIsSent" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.003"/>
+  <testcase name="checkpointWriterFailureDoesNotLeaveAnAsyncStageRunning" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.01"/>
+  <testcase name="adapterRunFailureKeepsPartialAndUncertainUsage" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.003"/>
+  <testcase name="restoreRefusesACheckpointBoundToAnOldConnection" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.017"/>
+  <testcase name="retryResumesFromTheFailedStageWithANewRequestAndKeepsEarlierStages" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.004"/>
+  <testcase name="twoTargetsOverlapAndOneFailureDoesNotTouchTheOther" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.009"/>
+  <testcase name="staleTerminalFromAnOlderAttemptNeverOverwritesTheRetry" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.025"/>
+  <testcase name="noModelSelectedIsReportedOnTheOutlineStage" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.002"/>
+  <testcase name="cancellingOneBranchMidStreamKeepsPartialTextAndTheOtherBranch" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.009"/>
+  <testcase name="completedRuleCheckAfterCancellationKeepsTheCancelledBranchAndPartial" classname="com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest" time="0.021"/>
+  <system-out><![CDATA[SP031 VI-01 c14e4d58-32fb-4d5c-aa64-d6578f81dff9 page-1 COMPLETE 6/6 outline=1001-1002,draft=1003-1004,rule-check=1005-1006,image-prompt=1007-1008,image=1009-1010,package=1011-1012
+SP031 VI-02 5cbe3ba3-31bd-4937-8708-695b3b115675 ig-1 COMPLETE 6/6 outline=1013-1014,draft=1015-1016,rule-check=1017-1018,image-prompt=1019-1020,image=1021-1022,package=1023-1024
+SP031 VI-03 23eaf909-2b56-4dce-9969-866c3fe87319 page-1 COMPLETE 6/6 outline=1026-1028,draft=1029-1032,rule-check=1033-1035,image-prompt=1037-1039,image=1041-1043,package=1044-1045
+SP031 VI-03 23eaf909-2b56-4dce-9969-866c3fe87319 ig-1 COMPLETE 6/6 outline=1025-1027,draft=1030-1031,rule-check=1034-1036,image-prompt=1038-1040,image=1042-1046,package=1047-1048
+SP031 VI-04 f3f46403-27b7-4120-90de-32186b903859 page-1 COMPLETE 6/6 outline=1049-1052,draft=1053-1055,rule-check=1056-1059,image-prompt=1061-1063,image=1064-1068,package=1069-1070
+SP031 VI-04 f3f46403-27b7-4120-90de-32186b903859 ig-1 FAILED 4/6 outline=1050-1051,draft=1054-1057,rule-check=1058-1060,image-prompt=1062-1065,image=1066-1067,package=0-0
+SP031 VI-05 bbf94c57-353c-4d8b-bc33-b0a182c95636 ig-1 COMPLETE 6/6 outline=1071-1072,draft=1073-1074,rule-check=1075-1076,image-prompt=1077-1078,image=1079-1080,package=1081-1082
+SP031 VI-06 b6337530-c37c-4311-ad9e-82c9528d2113 page-1 COMPLETE 6/6 outline=1083-1084,draft=1085-1086,rule-check=1087-1088,image-prompt=1089-1090,image=1091-1092,package=1093-1094
+SP031 VI-07 400f1db1-e2f0-46a8-8ea2-1abe7c9b08ed page-1 COMPLETE 6/6 outline=1095-1098,draft=1100-1101,rule-check=1102-1105,image-prompt=1106-1109,image=1110-1116,package=1117-1118
+SP031 VI-07 400f1db1-e2f0-46a8-8ea2-1abe7c9b08ed ig-1 COMPLETE 6/6 outline=1096-1097,draft=1099-1103,rule-check=1104-1107,image-prompt=1108-1111,image=1112-1113,package=1114-1115
+SP031 VI-08 75b4ae89-3a6b-41c2-9ce6-61efc4d7a259 page-1 COMPLETE 6/6 outline=1119-1120,draft=1121-1122,rule-check=1123-1124,image-prompt=1125-1126,image=1127-1128,package=1129-1130
+SP031 VI-09 8f5c420e-3de6-433a-b9e4-6e501af7595e ig-1 COMPLETE 6/6 outline=1131-1132,draft=1133-1134,rule-check=1135-1136,image-prompt=1137-1138,image=1139-1140,package=1141-1142
+SP031 VI-10 98238244-dc4d-4385-aa4f-c413a19d793e page-1 COMPLETE 6/6 outline=1143-1145,draft=1147-1149,rule-check=1151-1153,image-prompt=1154-1157,image=1158-1162,package=1165-1166
+SP031 VI-10 98238244-dc4d-4385-aa4f-c413a19d793e ig-1 COMPLETE 6/6 outline=1144-1146,draft=1148-1150,rule-check=1152-1155,image-prompt=1156-1159,image=1160-1161,package=1163-1164
+SP031 EN-01 adcbb24f-0ed1-44a5-a736-ee22d2123024 page-1 COMPLETE 6/6 outline=1167-1168,draft=1169-1170,rule-check=1171-1172,image-prompt=1173-1174,image=1175-1176,package=1177-1178
+SP031 EN-02 dafa0a6d-deeb-4baf-8e10-33c6468b284c ig-1 COMPLETE 6/6 outline=1179-1180,draft=1181-1182,rule-check=1183-1184,image-prompt=1185-1186,image=1187-1188,package=1189-1190
+SP031 EN-03 af165679-36a7-4e84-ae96-3a358b0bc06a page-1 COMPLETE 6/6 outline=1191-1195,draft=1196-1199,rule-check=1200-1202,image-prompt=1203-1205,image=1206-1212,package=1213-1214
+SP031 EN-03 af165679-36a7-4e84-ae96-3a358b0bc06a ig-1 COMPLETE 6/6 outline=1192-1193,draft=1194-1197,rule-check=1198-1201,image-prompt=1204-1207,image=1208-1209,package=1210-1211
+SP031 EN-04 3a1d4c37-63ab-44f9-ab2f-623296a2b221 page-1 COMPLETE 6/6 outline=1215-1219,draft=1220-1223,rule-check=1224-1227,image-prompt=1228-1232,image=1233-1234,package=1235-1236
+SP031 EN-04 3a1d4c37-63ab-44f9-ab2f-623296a2b221 ig-1 FAILED 4/6 outline=1216-1217,draft=1218-1221,rule-check=1222-1225,image-prompt=1226-1229,image=1230-1231,package=0-0
+SP031 EN-05 102c0cb0-a22f-4488-93c1-6739e879a2fb page-1 COMPLETE 6/6 outline=1237-1238,draft=1239-1240,rule-check=1241-1242,image-prompt=1243-1244,image=1245-1246,package=1247-1248
+SP031 EN-06 b78f7651-152c-4705-92a4-864bddb0bb7c ig-1 COMPLETE 6/6 outline=1249-1250,draft=1251-1252,rule-check=1253-1254,image-prompt=1255-1256,image=1257-1258,package=1259-1260
+SP031 EN-07 35d0bff3-780d-459b-873e-884be8062b1f page-1 COMPLETE 6/6 outline=1261-1263,draft=1266-1267,rule-check=1268-1271,image-prompt=1272-1274,image=1276-1279,package=1280-1281
+SP031 EN-07 35d0bff3-780d-459b-873e-884be8062b1f ig-1 COMPLETE 6/6 outline=1262-1264,draft=1265-1269,rule-check=1270-1273,image-prompt=1275-1277,image=1278-1282,package=1283-1284
+SP031 EN-08 97354578-5487-4615-927a-4201030477cb page-1 COMPLETE 6/6 outline=1285-1286,draft=1287-1288,rule-check=1289-1290,image-prompt=1291-1292,image=1293-1294,package=1295-1296
+SP031 EN-09 10d1d3bb-994b-4c93-9fc2-c4a4af081683 ig-1 COMPLETE 6/6 outline=1297-1298,draft=1299-1300,rule-check=1301-1302,image-prompt=1303-1304,image=1305-1306,package=1307-1308
+SP031 EN-10 28a69170-c581-49e9-a2ef-707b74812a40 page-1 COMPLETE 6/6 outline=1309-1312,draft=1314-1317,rule-check=1318-1319,image-prompt=1322-1323,image=1324-1327,package=1328-1329
+SP031 EN-10 28a69170-c581-49e9-a2ef-707b74812a40 ig-1 COMPLETE 6/6 outline=1310-1311,draft=1313-1315,rule-check=1316-1320,image-prompt=1321-1325,image=1326-1330,package=1331-1332
+]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 10:16:20 PM com.socialpilot.app.data.ai.pipeline.ChannelPipeline saveCheckpoint
+WARNING: Pipeline checkpoint write failed
+Dec 22, 2026 10:16:20 PM com.socialpilot.app.data.ai.pipeline.ChannelPipeline saveCheckpoint
+WARNING: Pipeline checkpoint write failed
+Dec 22, 2026 10:16:20 PM com.socialpilot.app.data.ai.pipeline.ChannelPipeline saveCheckpoint
+WARNING: Pipeline checkpoint write failed
+]]></system-err>
+</testsuite>

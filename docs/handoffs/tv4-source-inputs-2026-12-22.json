@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-22",
+  "lastApiObservation": "2026-12-21T12:05:39.7250288+07:00",
+  "evidenceClass": "owner-reported Graph observations, read from GitHub; no new provider calls",
+  "runtimeAuthority": "BLOCKED",
+  "scopePolicy": "Do not join historical samples to these channels without an explicit scope linkage receipt.",
+  "channels": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "fadff296-a0d7-456c-b67f-4e37fa6347c1",
+      "accountId": "1427548503779474",
+      "revision": 2,
+      "ownership": "PROVIDED",
+      "readEvidence": "PROVIDED",
+      "followerCount": 1,
+      "followerObservedOn": "2026-12-21",
+      "replyCapabilityInApp": "UNVERIFIED",
+      "qaRootOnIntegratedApk": "NOT_CHECKED"
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "998a2ea0-b264-42af-a59d-bbaabcf077c6",
+      "accountId": "17841459976957663",
+      "revision": 1,
+      "ownership": "PROVIDED",
+      "readEvidence": "PROVIDED",
+      "followerCount": 1,
+      "followerObservedOn": "2026-12-21",
+      "replyCapabilityInApp": "UNVERIFIED",
+      "qaRootOnIntegratedApk": "NOT_CHECKED"
+    }
+  ],
+  "collector": {
+    "pr": 127,
+    "sourceReceipt": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7900083858",
+    "providerApi": "Graph v27",
+    "successfulGetsReported": 6,
+    "observations": [
+      {
+        "platform": "FACEBOOK",
+        "metric": "post_media_view",
+        "value": 30,
+        "window": "LIFETIME"
+      },
+      {
+        "platform": "INSTAGRAM",
+        "metric": "reach",
+        "value": 0,
+        "window": "LIFETIME"
+      }
+    ],
+    "runtimeReady": false,
+    "missing": [
+      "Meta reuse basis",
+      "current scope linkage",
+      "lifecycle deletion receipt",
+      "release storage and producer contracts"
+    ],
+    "contract": {
+      "sha": "f111db1976b065d3925b6b21adff0b860de8fe7d",
+      "file": "docs/handoffs/sp046-unblock-inputs-2026-12-18.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/f111db1976b065d3925b6b21adff0b860de8fe7d/docs/handoffs/sp046-unblock-inputs-2026-12-18.json",
+      "requestIds": [
+        "SOURCE-OBSERVED",
+        "SCHEMA-RELEASE"
+      ]
+    },
+    "mapping": [
+      {
+        "fields": "platform/account/channel/revision",
+        "existing": "Snapshot.Scope; CollectionAttempt.scope",
+        "consumer": "SqlObservedStore.Scope",
+        "missing": "Authority.current on exact connected scope; no historical scope join"
+      },
+      {
+        "fields": "grantDigest",
+        "existing": "Required by SqlObservedStore.Scope; not supplied by raw Snapshot",
+        "consumer": "Authority.current admission/completion/read",
+        "missing": "Canonical digest version/inputs/issuer/producer symbol from Minh/Đạt"
+      },
+      {
+        "fields": "definition/version/unit/kind",
+        "existing": "MetricSample.definition ID/unit/kind; version supplied by registry",
+        "consumer": "Observed key + Goal/Weekly source",
+        "missing": "Authoritative immutable definition version; no default v1"
+      },
+      {
+        "fields": "observedAt/actual interval/period/zone",
+        "existing": "observedAt/basis, requested/provider bounds, persisted row.periodKey",
+        "consumer": "ObservedInputReferenceMapper and readback",
+        "missing": "Attested actual interval and coverage; points/cumulative totals do not imply weekly DELTA"
+      },
+      {
+        "fields": "snapshot/collection/attempt IDs",
+        "existing": "RawAttemptKey 6-field and SampleKey 3-field mapped from persisted raw rows",
+        "consumer": "Exact raw FK/ordinal membership",
+        "missing": "Real same-scope rows, never generated IDs in a source request"
+      },
+      {
+        "fields": "quality/coverage/provenance",
+        "existing": "sourceRef/API version/missingReason/collection times",
+        "consumer": "Latest versus per-definition last-good; sparse unavailable",
+        "missing": "Producer quality/freshness/reset with provenance"
+      },
+      {
+        "fields": "reuse/linkage/deletion",
+        "existing": "Owner demo report/AI consent received; delete at disconnect",
+        "consumer": "Scoped invalidation/refs before raw",
+        "missing": "Current per-source/provider restrictions, scope linkage and deletion receipt; do not ask general consent again"
+      }
+    ]
+  },
+  "goal": {
+    "pr": 150,
+    "sourceReceipt": "https://github.com/nigPeter2503/Social_Pilot/pull/150#issuecomment-7900126903",
+    "proposalStatus": "PROPOSED_BY_MINH",
+    "definition": "FOLLOWER_LEVEL",
+    "sourceMetric": "FOLLOWER_COUNT",
+    "measure": "GAUGE",
+    "aggregation": "LATEST",
+    "unit": "COUNT",
+    "selectedChannelId": null,
+    "period": null,
+    "followerEvidence": "PROVIDED",
+    "baseline": "MISSING",
+    "current": "BLOCKED",
+    "delta": "MISSING",
+    "producerFieldsRequired": [
+      "observedAt",
+      "leafId",
+      "snapshotId",
+      "collectionId",
+      "attemptId",
+      "quality",
+      "freshness",
+      "provenance"
+    ],
+    "runtimeReady": false,
+    "contract": {
+      "sha": "f9b605223de6b973e4efe3443698cd591a5fa051",
+      "file": "docs/handoffs/sp048-unblock-inputs-2026-12-18.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/f9b605223de6b973e4efe3443698cd591a5fa051/docs/handoffs/sp048-unblock-inputs-2026-12-18.json",
+      "requestIds": [
+        "R048-METRIC",
+        "R048-UI"
+      ]
+    },
+    "proposal": {
+      "status": "PROPOSED_UNAPPROVED",
+      "kind": "FOLLOWER_LEVEL",
+      "platform": "FACEBOOK",
+      "accountType": "PAGE",
+      "accountId": "1427548503779474",
+      "channelId": "fadff296-a0d7-456c-b67f-4e37fa6347c1",
+      "ownerReportedRevision": 2,
+      "currentAuthorityRevision": null,
+      "scopeKey": null,
+      "definition": "FOLLOWER_COUNT",
+      "definitionVersion": null,
+      "unit": "COUNT",
+      "target": "10",
+      "start": "2026-12-22T17:00:00Z",
+      "end": "2026-12-29T17:00:00Z",
+      "startLocal": "2026-12-23T00:00:00+07:00",
+      "endLocal": "2026-12-30T00:00:00+07:00",
+      "zoneId": "Asia/Ho_Chi_Minh",
+      "baseline": null,
+      "baselineIds": [],
+      "currentSampleIds": [],
+      "cohort": [],
+      "progress": "UNKNOWN",
+      "baselineRequirement": "Valid same-scope/version/unit LEVEL point at or before start, with freshness/coverage/reset. Reported follower1 alone is not a baseline.",
+      "currentRequirement": "Same scope/definition/version/unit with observedAt + snapshot/collection/attempt/source refs; otherwise UNKNOWN.",
+      "questionForMinh": "Approve follower target10 for this Page in [23/12,30/12/2026), Asia/Ho_Chi_Minh, or replace channel/target/period. Provide current authority and valid baseline/current; no persisted GoalDefinition is created from this proposal."
+    }
+  },
+  "reports": {
+    "pr": 152,
+    "sourceReceipt": "https://github.com/nigPeter2503/Social_Pilot/pull/152#issuecomment-7900185273",
+    "zoneId": "Asia/Ho_Chi_Minh",
+    "bounds": "START_INCLUSIVE_END_EXCLUSIVE",
+    "periods": [
+      {
+        "id": "P1",
+        "start": "2026-11-30T00:00:00+07:00",
+        "end": "2026-12-07T00:00:00+07:00",
+        "dataset": "MISSING",
+        "status": "BLOCKED",
+        "sourceIds": null,
+        "fullTypedScope": null,
+        "citations": [],
+        "coverage": null,
+        "missing": [
+          "same-scope raw leaves + exact IDs",
+          "definition/version/unit/kind",
+          "actual interval + coverage/freshness/reset",
+          "current per-source rights/linkage/deletion attestation"
+        ],
+        "noGet21DecemberSubstitution": true
+      },
+      {
+        "id": "P2",
+        "start": "2026-12-07T00:00:00+07:00",
+        "end": "2026-12-14T00:00:00+07:00",
+        "weeklyCoverage": "MISSING",
+        "status": "BLOCKED",
+        "sourceIds": null,
+        "fullTypedScope": null,
+        "citations": [],
+        "coverage": null,
+        "missing": [
+          "same-scope raw leaves + exact IDs",
+          "definition/version/unit/kind",
+          "actual interval + coverage/freshness/reset",
+          "current per-source rights/linkage/deletion attestation"
+        ],
+        "noGet21DecemberSubstitution": true
+      }
+    ],
+    "observationsOn20261221WithinPeriods": false,
+    "ownerConsent": "PROVIDED_FOR_DEMO_REPORT_AI_AND_DELETE_ON_DISCONNECT",
+    "runtimeReady": false,
+    "contract": {
+      "sha": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+      "file": "docs/handoffs/sp050-unblock-inputs-2026-12-18.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/276f78ed79834a0c1961db2a2c1f0b2674aa1577/docs/handoffs/sp050-unblock-inputs-2026-12-18.json",
+      "requestIds": [
+        "R050-P1",
+        "R050-P2",
+        "R050-WORDING",
+        "R050-OWNER-CONSENT"
+      ]
+    },
+    "businessDependencies": [
+      "SP-046",
+      "SP-029"
+    ],
+    "outstandingSourceRequestIds": [
+      "R050-P1",
+      "R050-P2"
+    ],
+    "doNotRequestAgain": [
+      "R050-OWNER-CONSENT: received; current per-source restrictions remain separate",
+      "R050-WORDING: validator/VI-EN/template already implemented; no new generic wording request"
+    ],
+    "migrationOrder": "Weekly after Goal is release ordering, not business dependency on SP-048",
+    "existingPeriodManifest": {
+      "sha": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+      "path": "docs/evidence/sp-050/handoff-2026-12-17/period-source-manifest.json"
+    }
+  },
+  "reply": {
+    "pr": 149,
+    "sourceReceipts": [
+      "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900578437",
+      "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7900681255"
+    ],
+    "integratedApk": "MISSING",
+    "nextSamsungStep": "PREFLIGHT_ONLY",
+    "metaSendReady": false,
+    "artifactFieldsRequired": [
+      "artifactUrl",
+      "androidSourceSha",
+      "applicationId",
+      "versionName",
+      "versionCode",
+      "buildVariant",
+      "apkSha256",
+      "signerSha256",
+      "sourceBuildReceipt"
+    ],
+    "productionBindings": "BLOCKED_PENDING_RELEASE_CONTRACTS"
+  },
+  "oauthApkReference": {
+    "artifactKind": "oauth-qa",
+    "sourceRevisionReported": "72c31abe",
+    "applicationId": "com.socialpilot.app",
+    "versionName": "0.1.0",
+    "versionCode": 1,
+    "buildVariant": "debug",
+    "apkSha256": "cd30c88a890d45a8f0ed28cf42036216c2b3d569915ca350fa33d0f37a2cc21d",
+    "signerSha256": "8b7c167fd4bc1dc8e62402f86dad03e0308d6c8840a5dda681d9ac6c4b1a17cc",
+    "replyIntegratedReady": false
+  },
+  "continuation": {
+    "checkedAt": "2026-12-22T15:18:39.729Z",
+    "kind": "INPUT_REQUEST_NOT_EXECUTION_EVIDENCE",
+    "originalSchemaReused": true,
+    "originalEvidenceSource": "ce7885b728231f28fd7d0d596bd33dbff2faada8",
+    "sourceIds": "Use real IDs or null=MISSING. No synthetic source promotion.",
+    "authorityAttested": false
+  },
+  "release": {
+    "main": "9086b14e5f4be1a9451906d341fda60a2876e315",
+    "queue": [
+      "v9/#166",
+      "Agent",
+      "alt text",
+      "shared reply",
+      "Goal",
+      "Weekly"
+    ],
+    "slot": null,
+    "status": "WAIT_RELEASE_OWNER"
+  }
+}

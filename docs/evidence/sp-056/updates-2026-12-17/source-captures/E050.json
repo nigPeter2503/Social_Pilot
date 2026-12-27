@@ -1,0 +1,61 @@
+{
+  "roomRun": false,
+  "date": "2026-12-17",
+  "initialEnvironmentFailure": "Default Java 25 could not configure AndroidUnitTest (Type T not present); rerun with project JDK21 succeeded.",
+  "deviceRun": false,
+  "exit": 0,
+  "liveCalls": 0,
+  "sourceManifest": [
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/data/repository/goal/Sp046GoalSourceMapper.java",
+      "sha256": "51e4b6b388efe048e4d46458ed460a0cb4a7f35fe2dba25441e82672ea54e616"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/data/repository/goal/Sp046GoalSourceMapperTest.java",
+      "sha256": "17d218f75e28423bf2f6f7d1d72a796b86b98eff6c60de3a5ae62ae4bf46b18b"
+    }
+  ],
+  "command": "gradlew.bat --offline --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "producerHead": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+  "focused": [
+    {
+      "errors": 0,
+      "name": "com.socialpilot.app.data.repository.goal.Sp046GoalSourceMapperTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "errors": 0,
+      "name": "com.socialpilot.app.domain.goal.GoalCalculatorTest",
+      "tests": 13,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "errors": 0,
+      "name": "com.socialpilot.app.domain.goal.GoalReadEnvelopeTest",
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "errors": 0,
+      "name": "com.socialpilot.app.domain.goal.GoalRevisionEditorTest",
+      "tests": 13,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "java": "21.0.13+9",
+  "kind": "local working tree execution; source pinned by SHA256",
+  "baseHead": "f13257fe8a711014e0af31898cc39bbc96ffdace",
+  "counts": {
+    "errors": 0,
+    "suites": 65,
+    "tests": 865,
+    "skipped": 0,
+    "failures": 0
+  },
+  "runtimeBinding": false
+}

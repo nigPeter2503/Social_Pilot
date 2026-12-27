@@ -1,0 +1,36 @@
+{
+  "id": "E102",
+  "sourceHead": "35918e3dd61dc65350c177da1546e7995377a477",
+  "unit": {
+    "errors": 0,
+    "tests": 959,
+    "failures": 0,
+    "skipped": 0
+  },
+  "instrumentation": {
+    "tests": 13,
+    "api": 37,
+    "inputMethod": "WindowInspector/View.performClick",
+    "avd": "Pixel_9",
+    "fixture": true
+  },
+  "lint": {
+    "warnings": 114,
+    "errors": 0
+  },
+  "apkSha256": "a13e5998d595b524fa2967ce7448f282c28bf57284723bab5dd6d69feb6c78c4",
+  "liveReplies": 0,
+  "liveReadbacks": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "artifacts": [
+    {
+      "sha256": "0fec45a2ca3f0079d160d2ccea7d4a12f21a5e1e9eee250fe1da42bf088b2c41",
+      "path": "build.txt"
+    },
+    {
+      "sha256": "596226eefdd7144ac0ce7dd9f2d125a58935231debf18d5e2b1be8e990fc60fe",
+      "path": "instrumentation.txt"
+    }
+  ]
+}

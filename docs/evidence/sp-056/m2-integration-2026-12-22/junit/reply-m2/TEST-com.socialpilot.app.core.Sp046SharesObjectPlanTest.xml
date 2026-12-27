@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.core.Sp046SharesObjectPlanTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:03:49.627Z" hostname="BOB35306" time="0.025">
+  <properties/>
+  <testcase name="oldApprovalOrConsumedOrChangedHistoryCannotArm" classname="com.socialpilot.app.core.Sp046SharesObjectPlanTest" time="0.009"/>
+  <testcase name="absentAndNullNeverBecomeZero" classname="com.socialpilot.app.core.Sp046SharesObjectPlanTest" time="0.004"/>
+  <testcase name="keepsOnlyPublicObjectLineageAndNeverFollowsPagingOrAttachmentUrl" classname="com.socialpilot.app.core.Sp046SharesObjectPlanTest" time="0.002"/>
+  <testcase name="onlyExplicitNonnegativeLongCountsSurviveWithoutMeasurementOrResume" classname="com.socialpilot.app.core.Sp046SharesObjectPlanTest" time="0.004"/>
+  <testcase name="exactUrlHasNoSecretAndOnlyApprovedFields" classname="com.socialpilot.app.core.Sp046SharesObjectPlanTest" time="0.001"/>
+  <testcase name="permissionRedirectIdentityAndOversizeStopWithoutRawErrorText" classname="com.socialpilot.app.core.Sp046SharesObjectPlanTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
