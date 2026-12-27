@@ -157,9 +157,12 @@ public final class AiTextEditActivity extends AppCompatActivity {
         app.io.execute(() -> {
             if (token != generation) return;
             try {
+            var selectedModel = app.modelSelections.selected(AiTaskType.CONTENT_TEXT);
+            int outputLimit = selectedModel == null ? 2048
+                    : Math.min(2048, selectedModel.capabilities.maxOutputTokens);
             AiGateway.Submission submitted = app.ai.submit(new AiGateway.Call(UUID.randomUUID().toString(),
                     channelId, connectionRevision, threeHooks ? "editor-hooks" : "editor-rewrite",
-                    AiTaskType.CONTENT_TEXT, prompt, 2048), new AiGateway.Callback() {
+                    AiTaskType.CONTENT_TEXT, prompt, outputLimit), new AiGateway.Callback() {
                 @Override public void onEvent(AiEvent event) { }
                 @Override public void onFinished(AiGateway.Finished result) {
                     main.post(() -> {
@@ -187,7 +190,7 @@ public final class AiTextEditActivity extends AppCompatActivity {
                         render();
                     });
                 }
-            });
+            }, () -> token == generation);
             main.post(() -> {
                 if (isDestroyed() || token != generation) { submitted.cancel(); return; }
                 // Publishing and cancelling the current handle both run on the main thread.
