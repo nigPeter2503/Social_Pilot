@@ -90,7 +90,17 @@ public final class ReplyRuntimeFactoryDeviceTest {
         assertEquals(CandidateReplyDispatcher.Outcome.SUCCESS,result.outcome());assertEquals(1,sends.get());
         assertEquals(ReplyReadbackVerifier.Status.VERIFIED,result.verification());
         assertEquals(NOW,water.load());assertEquals(1,server.getRequestCount());
+        var preferences=InstrumentationRegistry.getInstrumentation().getTargetContext().getSharedPreferences(name,0);
+        assertEquals(NOW,new DurableUtcHighWater(new PreferencesUtcHighWaterStore(preferences),continuity::get).load());
         assertThrows(IllegalStateException.class,()->factory.bind(inputs(p->c->{})));
+    }
+    @Test public void currentAuthorityCanWithdrawAfterBindingWithoutCreatingDraftOrRequest(){
+        var a=bind(p->completion->{sends.incrementAndGet();completion.complete("unexpected");});
+        authority.set(false);
+        assertFalse(a.drafts().current(context()));assertNull(a.drafts().load("selection",context()));
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,a.sender().send(context(),1,0,"exact"));
+        assertEquals(0,server.getRequestCount());assertEquals(0,sends.get());
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
     }
     @Test public void revokedDuringUtcNetworkWaitDoesNotWaitOnScopeLockOrHandoff() throws Exception {
         var requested=new CountDownLatch(1);var release=new CountDownLatch(1);var pool=Executors.newSingleThreadExecutor();
