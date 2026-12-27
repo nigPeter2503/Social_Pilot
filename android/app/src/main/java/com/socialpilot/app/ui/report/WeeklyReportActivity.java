@@ -5,10 +5,14 @@ import android.view.View;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.core.view.*;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.socialpilot.app.R;
 import com.socialpilot.app.data.local.ChannelEntity;
+import com.socialpilot.app.databinding.ActivityWeeklyReportBinding;
 import com.socialpilot.app.domain.report.*;
+import com.socialpilot.app.ui.PrototypeChrome;
+import com.socialpilot.app.ui.UiKit;
 import java.text.*;
 import java.util.*;
 
@@ -24,50 +28,60 @@ public final class WeeklyReportActivity extends AppCompatActivity {
     private boolean restoring;
     private androidx.appcompat.app.AlertDialog activeDialog;
     private List<ChannelEntity> channels = Collections.emptyList();
-    private LinearLayout root;
+    private ActivityWeeklyReportBinding binding;
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         pendingRestore = saved == null ? null : saved.getBundle("report-ui-v1");
-        ScrollView scroll = new ScrollView(this); root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
-        int padding = (int)(16 * getResources().getDisplayMetrics().density); root.setPadding(padding,padding,padding,padding);
-        scroll.addView(root); setContentView(scroll);
-        ViewCompat.setOnApplyWindowInsetsListener(scroll, (v, insets) -> { var bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            scroll.setPadding(bars.left,bars.top,bars.right,bars.bottom); return insets; });
-        text(getString(R.string.report_title));
-        text(getString(R.string.report_channel)); channel = new Spinner(this); root.addView(channel);
-        text(getString(R.string.report_week)); week = input("yyyy-MM-dd", R.id.report_week_field);
-        text(getString(R.string.report_zone)); zone = input("Asia/Ho_Chi_Minh", R.id.report_zone_field);
+        binding = ActivityWeeklyReportBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.header.headerTitle.setText(R.string.report_title);
+        channel = binding.reportChannel;
+        week = binding.reportWeekField; zone = binding.reportZoneField;
+        week.setSaveEnabled(false); zone.setSaveEnabled(false);
         zone.setText("Asia/Ho_Chi_Minh");
         week.setText(WeeklyReportDateDefaults.previousWeekMonday(System.currentTimeMillis(),"Asia/Ho_Chi_Minh"));
-        language = new Spinner(this); language.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"VI","EN"}));
-        language.setId(R.id.report_language_field); root.addView(language);
-        generate = new Button(this); generate.setText(R.string.report_generate); root.addView(generate);
-        Button cancel = new Button(this); cancel.setText(R.string.report_cancel); root.addView(cancel);
-        Button history=new Button(this);history.setText(R.string.report_history);root.addView(history);
-        Button sources=new Button(this);sources.setText(R.string.report_show_sources);root.addView(sources);
-        sources.setOnClickListener(v->showSources());
-        result = new TextView(this); result.setTextIsSelectable(true); root.addView(result);
+        binding.reportWeekLayout.setEndIconMode(com.google.android.material.textfield.TextInputLayout.END_ICON_CUSTOM);
+        binding.reportWeekLayout.setEndIconDrawable(R.drawable.sp_calendar);
+        binding.reportWeekLayout.setEndIconContentDescription(R.string.report_week_pick);
+        binding.reportWeekLayout.setEndIconOnClickListener(v -> pickWeek());
+        language = binding.reportLanguageField;
+        language.setAdapter(options(Arrays.asList(getString(R.string.report_lang_vi),getString(R.string.report_lang_en))));
+        generate = binding.reportGenerate;
+        Button cancel = binding.reportCancel, history = binding.reportHistory;
+        binding.reportSources.setOnClickListener(v->showSources());
+        result = binding.reportMessage;
+        binding.header.headerBack.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        binding.reportAgain.setOnClickListener(v -> showForm());
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (binding.reportResult.getVisibility() == View.VISIBLE) showForm(); else finish();
+            }
+        });
+        say(R.string.report_select);
+        describeWeek();
         model = new ViewModelProvider(this).get(WeeklyReportViewModel.class);
         model.channels.observe(this, loaded -> { channels = loaded; List<String> names = new ArrayList<>();
             for (var c : loaded) names.add(c.displayName == null ? c.platform : c.displayName);
             if (names.isEmpty()) names.add(getString(R.string.report_no_channel));
-            channel.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names)); channel.post(this::restoreIfReady); });
+            channel.setAdapter(options(names)); channel.post(this::restoreIfReady); });
         model.state.observe(this,this::render);
         history.setOnClickListener(v->{if(select())model.loadHistory();});
         model.history.observe(this,loaded->{
             if(loaded==null)return;
-            if(!loaded.available()){restoreReportId=null;lastReportId=null;result.setText(R.string.report_history_unavailable);return;}
-            if(loaded.reports().isEmpty()){restoreReportId=null;lastReportId=null;result.setText(R.string.report_history_empty);return;}
+            if(!loaded.available()){restoreReportId=null;lastReportId=null;say(R.string.report_history_unavailable);return;}
+            if(loaded.reports().isEmpty()){restoreReportId=null;lastReportId=null;say(R.string.report_history_empty);return;}
             var historySelection=model.controller.state().selection();
             if(restoreReportId!=null){
                 String expected=restoreReportId;restoreReportId=null;
                 for(var report:loaded.reports())if(expected.equals(report.source.query.reportId)&&matches(report,historySelection)){
                     render(new WeeklyReportController.State(WeeklyReportController.Status.READY,historySelection,report,null));return;
                 }
-                lastReportId=null;result.setText(R.string.report_history_unavailable);return;
+                lastReportId=null;say(R.string.report_history_unavailable);return;
             }
-            String[] names=loaded.reports().stream().map(report->report.source.query.language+" · "+report.source.query.start).toArray(String[]::new);
-            activeDialog=new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.report_history).setItems(names,(dialog,index)->{
+            String[] names=loaded.reports().stream().map(report->getString(R.string.report_history_item,day(report.source.query.start,report.source.query.zone),
+                    getString("en".equals(report.source.query.language)?R.string.report_lang_en:R.string.report_lang_vi))).toArray(String[]::new);
+            activeDialog=new MaterialAlertDialogBuilder(this).setTitle(R.string.report_history).setItems(names,(dialog,index)->{
                 if(!getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
                     ||loaded!=model.history.getValue()||historySelection==null||!historySelection.equals(model.controller.state().selection()))return;
                 var report=loaded.reports().get(index);
@@ -92,16 +106,76 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         android.text.TextWatcher edits = new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
             public void onTextChanged(CharSequence s,int start,int before,int count) { if(!restoring&&pendingRestore==null&&model.controller.state().selection()!=null){clearRestoration();model.cancel();} }
-            public void afterTextChanged(android.text.Editable s) {}
+            public void afterTextChanged(android.text.Editable s) { describeWeek(); }
         };
         week.addTextChangedListener(edits); zone.addTextChangedListener(edits);
     }
-    private EditText input(String hint,int id) { EditText input = new EditText(this); input.setId(id); input.setHint(hint); input.setSingleLine(true); root.addView(input); return input; }
-    private void text(String value) { TextView label = new TextView(this); label.setText(value); root.addView(label); }
+    private ArrayAdapter<String> options(List<String> values) {
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.item_select, values);
+        adapter.setDropDownViewResource(R.layout.item_select_option);
+        return adapter;
+    }
+    private void say(int message) {
+        boolean attention = message != R.string.report_select && message != R.string.report_loading
+                && message != R.string.report_cancelled && message != R.string.report_history_empty;
+        UiKit.setMessage(result, attention ? UiKit.Tone.WARN : UiKit.Tone.INFO, getString(message));
+        result.setVisibility(View.VISIBLE);
+        showForm();
+    }
+    private void showForm() {
+        binding.reportForm.setVisibility(View.VISIBLE);
+        binding.reportResult.setVisibility(View.GONE);
+        binding.reportGenerate.setVisibility(View.VISIBLE);
+        binding.reportAgain.setVisibility(View.GONE);
+        // A report that is no longer on screen must not linger in the hidden result block.
+        binding.reportCards.removeAllViews();
+        binding.reportHeadline.setText("");
+        binding.reportPeriod.setText("");
+    }
+    /** Reads the typed Monday back as a full week, or clears the hint while the date is incomplete. */
+    private void describeWeek() {
+        try {
+            SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT); format.setLenient(false);
+            format.setTimeZone(TimeZone.getTimeZone("UTC"));
+            String typed = week.getText().toString().trim();
+            Date monday = format.parse(typed);
+            if (monday == null || !format.format(monday).equals(typed)) throw new ParseException(typed, 0);
+            SimpleDateFormat words = new SimpleDateFormat("EEEE dd/MM", getResources().getConfiguration().locale);
+            words.setTimeZone(TimeZone.getTimeZone("UTC"));
+            String text = getString(R.string.report_week_help, words.format(monday),
+                    words.format(new Date(monday.getTime() + 6 * 24 * 60 * 60 * 1000L)));
+            binding.reportWeekLayout.setHelperText(text);
+        } catch (ParseException incomplete) {
+            binding.reportWeekLayout.setHelperText(getString(R.string.report_week_hint));
+        }
+    }
+    private void pickWeek() {
+        MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
+                .setTitleText(R.string.report_week_pick).build();
+        picker.addOnPositiveButtonClickListener(chosen -> {
+            Calendar day = Calendar.getInstance(TimeZone.getTimeZone("UTC"), Locale.ROOT);
+            day.setTimeInMillis(chosen);
+            day.add(Calendar.DAY_OF_YEAR, -((day.get(Calendar.DAY_OF_WEEK) + 5) % 7));
+            SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
+            format.setTimeZone(TimeZone.getTimeZone("UTC"));
+            week.setText(format.format(day.getTime()));
+        });
+        picker.show(getSupportFragmentManager(), "report-week");
+    }
+    private String day(long value, String zoneId) {
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", Locale.ROOT);
+        format.setTimeZone(TimeZone.getTimeZone(zoneId));
+        return format.format(new Date(value));
+    }
+    private static String metric(android.content.Context wording, String definition) {
+        int id = wording.getResources().getIdentifier("analytics_metric_" + definition.toLowerCase(Locale.ROOT),
+                "string", wording.getPackageName());
+        return id == 0 ? definition : wording.getString(id).toLowerCase(wording.getResources().getConfiguration().locale);
+    }
     private void start() { if(select())model.controller.generate(); }
     private boolean select() {
         int index = channel.getSelectedItemPosition();
-        if(index < 0 || index >= channels.size()) { result.setText(R.string.report_no_channel); return false; }
+        if(index < 0 || index >= channels.size()) { say(R.string.report_no_channel); return false; }
         try {
             String zoneId = zone.getText().toString().trim();
             if(!Arrays.asList(TimeZone.getAvailableIDs()).contains(zoneId)) throw new IllegalArgumentException("zone");
@@ -111,28 +185,60 @@ public final class WeeklyReportActivity extends AppCompatActivity {
             var c = channels.get(index);
             model.controller.select(new WeeklyReportController.Selection(c.channelId,c.connectionRevision,parsed.getTime(),zoneId,language.getSelectedItemPosition()==0?"vi":"en"));
             return true;
-        } catch (IllegalArgumentException | ParseException invalid) { result.setText(R.string.report_invalid_week); return false; }
+        } catch (IllegalArgumentException | ParseException invalid) { say(R.string.report_invalid_week); return false; }
     }
     private void render(WeeklyReportController.State state) {
         if(state.status()!=WeeklyReportController.Status.READY&&activeDialog!=null)activeDialog.dismiss();
         visibleReport=state.report();
         if(visibleReport!=null)lastReportId=visibleReport.source.query.reportId;
         generate.setEnabled(state.status()!=WeeklyReportController.Status.LOADING);
+        binding.reportCancel.setVisibility(state.status()==WeeklyReportController.Status.LOADING?View.VISIBLE:View.GONE);
         if(state.status()==WeeklyReportController.Status.READY) {
             var query=state.report().source.query;
             android.content.Context wording=reportWording(query.language);
-            java.text.DateFormat dates=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.DEFAULT,java.text.DateFormat.DEFAULT,Locale.forLanguageTag(query.language));dates.setTimeZone(TimeZone.getTimeZone(query.zone));
-            StringBuilder output = new StringBuilder(wording.getString(R.string.report_period,dates.format(new Date(query.start)),dates.format(new Date(query.end)),query.zone)).append("\n\n"); var view = WeeklyReportPresentation.from(state.report());
-            for(var c:view.claims) output.append(c.definition()).append(": ").append(c.value()==null?wording.getString(R.string.report_missing):c.value()+" "+c.unit())
-                .append("\n").append(wording.getString(c.reason().equals("NONE")?R.string.report_verified:R.string.report_missing)).append("\n")
-                .append(wording.getString(R.string.report_sources,String.join("\n",c.sources()))).append("\n\n");
-            for(var section:view.sections) output.append(wording.getString(sectionText(section.code()),section.rowId())).append("\n");
-            result.setText(output.toString()); return;
+            binding.reportPeriod.setText(wording.getString(R.string.report_period, day(query.start, query.zone), day(query.end - 1, query.zone)));
+            binding.reportCards.removeAllViews();
+            var view = WeeklyReportPresentation.from(state.report());
+            Map<String,String> facts = new HashMap<>();
+            String headline = null; boolean verified = true;
+            for (var claim : view.claims) {
+                String name = metric(wording, claim.definition());
+                String fact = claim.value() == null ? name : wording.getString(R.string.report_metric,
+                        claim.value() + ("PERCENT".equals(claim.unit()) ? "%" : ""), name);
+                facts.put(claim.id(), fact);
+                verified &= "NONE".equals(claim.reason());
+                if (headline == null && claim.value() != null) headline = fact;
+            }
+            binding.reportHeadline.setText(headline == null ? wording.getString(R.string.report_missing) : headline);
+            UiKit.setBadge(binding.reportBadge, verified ? UiKit.Tone.OK : UiKit.Tone.WARN,
+                    verified ? R.drawable.sp_check : R.drawable.sp_warn,
+                    wording.getString(verified ? R.string.report_verified : R.string.report_missing));
+            if (view.claims.size() > 1) {
+                LinearLayout all = UiKit.card(binding.reportCards);
+                for (var claim : view.claims) UiKit.text(all, R.style.TextAppearance_SocialPilot_Body, claim.value() == null
+                        ? wording.getString(R.string.report_insufficient, facts.get(claim.id())) : facts.get(claim.id()));
+            }
+            LinearLayout card = null; String kind = null;
+            for (var section : view.sections) {
+                if (card == null || !section.kind().equals(kind)) {
+                    kind = section.kind(); card = UiKit.card(binding.reportCards);
+                    UiKit.text(card, R.style.TextAppearance_SocialPilot_Section, wording.getString(switch (kind) {
+                        case "interpretations" -> R.string.report_heading_interpretations;
+                        case "hypotheses" -> R.string.report_heading_hypotheses;
+                        default -> R.string.report_heading_actions; }));
+                }
+                UiKit.text(card, R.style.TextAppearance_SocialPilot_Body,
+                        wording.getString(sectionText(section.code()), facts.getOrDefault(section.rowId(), section.rowId())));
+            }
+            result.setText(""); result.setVisibility(View.GONE);
+            binding.reportForm.setVisibility(View.GONE); binding.reportResult.setVisibility(View.VISIBLE);
+            binding.reportGenerate.setVisibility(View.GONE); binding.reportAgain.setVisibility(View.VISIBLE);
+            return;
         }
         int message = switch(state.status()) { case LOADING -> R.string.report_loading; case CANCELLED -> R.string.report_cancelled;
             case UNAVAILABLE -> R.string.report_source_unavailable; case ERROR -> R.string.report_failed; default -> R.string.report_select; };
         if(state.reason()!=null)message=errorText(state.reason(),message);
-        result.setText(message);
+        say(message);
     }
     private int errorText(String reason,int fallback){return switch(reason){
         case "PERMISSION_REQUIRED" -> R.string.report_permission;
@@ -150,12 +256,12 @@ public final class WeeklyReportActivity extends AppCompatActivity {
     }
     private void showSources(){
         if(visibleReport==null)return;var source=visibleReport.source;
-        String[] titles=source.included.stream().map(sample->sample.definition+" · "+sample.id.substring(0,Math.min(8,sample.id.length()))).toArray(String[]::new);
-        activeDialog=new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.report_show_sources).setItems(titles,(dialog,index)->{
+        String[] titles=source.included.stream().map(sample->metric(this,sample.definition)+", "+day(sample.eventAt,source.query.zone)).toArray(String[]::new);
+        activeDialog=new MaterialAlertDialogBuilder(this).setTitle(R.string.report_show_sources).setItems(titles,(dialog,index)->{
             var sample=source.included.get(index);var identity=sample.identity;
             java.text.DateFormat dates=java.text.DateFormat.getDateTimeInstance();dates.setTimeZone(TimeZone.getTimeZone(source.query.zone));
-            String detail=getString(R.string.report_source_detail,identity.snapshotId(),identity.collectionId(),sample.definition,sample.version,sample.unit,dates.format(new Date(sample.eventAt)),dates.format(new Date(sample.collectedAt)));
-            activeDialog=new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.report_show_sources).setMessage(detail).setPositiveButton(android.R.string.ok,null).create();activeDialog.show();
+            String detail=getString(R.string.report_source_detail,identity.snapshotId(),identity.collectionId(),metric(this,sample.definition),sample.version,sample.unit,dates.format(new Date(sample.eventAt)),dates.format(new Date(sample.collectedAt)));
+            activeDialog=new MaterialAlertDialogBuilder(this).setTitle(R.string.report_show_sources).setMessage(detail).setPositiveButton(R.string.sp_close,null).create();activeDialog.show();
         }).create();activeDialog.show();
     }
     private int sectionText(String code) { return switch(code) { case "OBSERVATION" -> R.string.report_observation;
@@ -172,7 +278,7 @@ public final class WeeklyReportActivity extends AppCompatActivity {
         Bundle saved=pendingRestore;pendingRestore=null;restoring=true;
         try{
             int chosen=-1;for(int i=0;i<channels.size();i++)if(channels.get(i).channelId.equals(saved.getString("channel"))&&channels.get(i).connectionRevision==saved.getLong("revision")){chosen=i;break;}
-            if(chosen<0){lastReportId=null;result.setText(R.string.report_changed);return;}
+            if(chosen<0){lastReportId=null;say(R.string.report_changed);return;}
             channel.setSelection(chosen);week.setText(saved.getString("week",""));zone.setText(saved.getString("zone",""));language.setSelection("en".equals(saved.getString("language"))?1:0);
             if(select()){restoreReportId=saved.getString("reportId");if(restoreReportId!=null)model.loadHistory();}
         }finally{restoring=false;}

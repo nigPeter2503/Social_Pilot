@@ -2,56 +2,45 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@color/sp_paper">
-  <include android:id="@+id/header" layout="@layout/prototype_header" />
   <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
       android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
-        android:paddingTop="20dp" android:paddingBottom="16dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:text="@string/sp_intro_title" android:accessibilityHeading="true"
-          android:includeFontPadding="false" android:lineSpacingExtra="-3dp"
-          android:textAppearance="@style/TextAppearance.SocialPilot.Intro" />
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:layout_marginTop="9dp" android:text="@string/sp_intro_subtitle"
-          android:textAppearance="@style/TextAppearance.SocialPilot.Lead" />
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:layout_marginTop="22dp" android:text="@string/sp_intro_demo_heading"
-          android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:accessibilityHeading="true" />
-      <LinearLayout android:id="@+id/demoChannels" android:layout_width="match_parent"
-          android:layout_height="wrap_content" android:layout_marginTop="10dp"
-          android:background="@drawable/sp_segment" android:orientation="horizontal" android:padding="4dp">
-        <com.google.android.material.button.MaterialButton android:id="@+id/demoFacebook"
-            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="4dp"
-            android:text="@string/agent_facebook" app:icon="@drawable/sp_facebook" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/demoInstagram"
-            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="@string/agent_instagram" app:icon="@drawable/sp_instagram" />
+        android:orientation="vertical">
+      <LinearLayout android:id="@+id/welcomeHero" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical"
+          android:background="@color/sp_hero_instagram">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:gravity="center_vertical" android:paddingHorizontal="@dimen/sp_page_gutter">
+          <ImageView android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp"
+              android:background="@drawable/sp_brand_tile" android:backgroundTint="@color/sp_on_hero_bold"
+              android:src="@drawable/sp_pilot" app:tint="@color/sp_hero_instagram" android:contentDescription="@null" />
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+              android:layout_marginStart="10dp" android:text="@string/app_name"
+              android:textAppearance="@style/TextAppearance.SocialPilot.HeroLabel" />
+        </LinearLayout>
+        <ImageView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:minHeight="120dp" android:paddingHorizontal="24dp" android:scaleType="fitEnd"
+            android:src="@drawable/sp_plane" android:contentDescription="@null"
+            android:importantForAccessibility="no" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/sp_page_gutter" android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp" android:text="@string/sp_intro_title"
+            android:accessibilityHeading="true" android:textColor="@color/sp_on_hero_bold"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Intro" />
       </LinearLayout>
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:layout_marginTop="8dp" android:background="@drawable/sp_card"
-          android:clipToOutline="true" android:orientation="vertical">
-        <TextView android:id="@+id/demoAccount" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:paddingHorizontal="13dp" android:paddingVertical="10dp"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
-        <com.socialpilot.app.ui.PostImageView android:id="@+id/demoImage"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:scaleType="centerCrop" android:src="@drawable/sp_demo_coffee"
-            android:contentDescription="@string/sp_intro_demo_photo" />
-        <TextView android:id="@+id/demoCaption" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:paddingHorizontal="13dp" android:paddingVertical="11dp"
-            android:lineSpacingExtra="2dp" android:textSize="13sp"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Body"
-            android:accessibilityLiveRegion="polite" />
+          android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
+          android:paddingTop="24dp" android:paddingBottom="20dp"
+          android:divider="@drawable/sp_gap_16" android:showDividers="middle">
+        <include android:id="@+id/welcomeWrite" layout="@layout/item_welcome_step" />
+        <include android:id="@+id/welcomeCreate" layout="@layout/item_welcome_step" />
+        <include android:id="@+id/welcomeReview" layout="@layout/item_welcome_step" />
       </LinearLayout>
     </LinearLayout>
   </ScrollView>
   <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
-      android:paddingTop="10dp" android:paddingBottom="4dp">
+  <LinearLayout style="@style/Widget.SocialPilot.BottomBar" android:layout_width="match_parent"
+      android:layout_height="wrap_content">
     <com.google.android.material.button.MaterialButton android:id="@+id/welcomeConnect"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/sp_intro_start" app:icon="@drawable/sp_nav_channels" app:iconGravity="textStart" />

@@ -192,14 +192,6 @@ public final class EditorHistoryInstrumentedTest {
 
     private static Button findRestore(EditorHistoryActivity screen, String versionId) {
         LinearLayout entries = screen.findViewById(R.id.historyEntries);
-        for (int index = 0; index < entries.getChildCount(); index++) {
-            if (entries.getChildAt(index) instanceof Button) {
-                Button button = (Button) entries.getChildAt(index);
-                if (screen.getString(R.string.history_restore).contentEquals(button.getText())
-                        && button.getContentDescription() != null
-                        && button.getContentDescription().toString().contains(versionId)) return button;
-            }
-        }
-        return null;
+        return entries.findViewWithTag("restore-" + versionId);
     }
 }

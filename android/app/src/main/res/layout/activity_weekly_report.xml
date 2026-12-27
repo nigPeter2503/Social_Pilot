@@ -1,0 +1,73 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <LinearLayout android:id="@+id/reportForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_16" android:showDividers="middle">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/report_channel" android:labelFor="@+id/reportChannel"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+          <Spinner android:id="@+id/reportChannel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:minHeight="52dp"
+              android:background="@drawable/sp_select" android:popupBackground="@drawable/sp_card" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@id/report_week_field" android:text="@string/report_week"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/reportWeekLayout" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@id/report_week_field" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="date" android:hint="@string/report_week_hint" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@id/report_zone_field" android:text="@string/report_zone"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" app:helperText="@string/report_zone_help">
+          <com.google.android.material.textfield.TextInputEditText android:id="@id/report_zone_field" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textNoSuggestions" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/report_language" android:labelFor="@id/report_language_field"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+          <Spinner android:id="@id/report_language_field" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:minHeight="52dp"
+              android:background="@drawable/sp_select" android:popupBackground="@drawable/sp_card" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/reportHistory" style="@style/Widget.SocialPilot.TextButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/report_history" app:icon="@drawable/sp_history" app:iconTint="@color/sp_accent" android:layout_marginStart="-8dp" />
+      </LinearLayout>
+      <TextView android:id="@+id/reportMessage" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/reportCancel" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/report_cancel" android:visibility="gone" />
+      <LinearLayout android:id="@+id/reportResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:divider="@drawable/sp_gap_8" android:showDividers="middle">
+          <TextView android:id="@+id/reportPeriod" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+          <TextView android:id="@+id/reportHeadline" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Title" android:accessibilityHeading="true" />
+          <TextView android:id="@+id/reportBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/reportCards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:divider="@drawable/sp_gap_12" android:showDividers="middle" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/reportSources" style="@style/Widget.SocialPilot.TextButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/report_show_sources" app:icon="@drawable/sp_info" app:iconTint="@color/sp_accent" android:layout_marginStart="-8dp" />
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+  <View android:id="@+id/reportFooterDivider" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
+  <LinearLayout android:id="@+id/reportFooter" style="@style/Widget.SocialPilot.BottomBar" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.button.MaterialButton android:id="@+id/reportGenerate"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/report_generate" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/reportAgain" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/report_other_week" android:visibility="gone" />
+  </LinearLayout>
+</LinearLayout>

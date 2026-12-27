@@ -3,11 +3,9 @@ package com.socialpilot.app.ui;
 import android.content.Context;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import com.socialpilot.app.domain.editor.SharedUrlParser;
 import com.socialpilot.app.data.repository.PublicArticleRepository;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.net.ConnectivityManager;
@@ -80,8 +78,9 @@ public final class MainActivity extends AppCompatActivity {
     private static final String INSTAGRAM_PUBLISH_CAPTION = "instagram_publish_caption";
 
     enum Panel {
-        HOME(R.string.sp_home), CONNECT(R.string.sp_connect_title), BRIEF(R.string.sp_brief_create),
-        DRAFTS(R.string.sp_nav_drafts), CHANNELS(R.string.sp_nav_channels), SETTINGS(R.string.sp_settings);
+        HOME(R.string.sp_home), CONNECT(R.string.sp_connect_heading), BRIEF(R.string.sp_brief_title),
+        DRAFTS(R.string.sp_nav_drafts), CHANNELS(R.string.sp_nav_channels),
+        PUBLISH(R.string.instagram_publish_title), SETTINGS(R.string.sp_settings);
 
         final int title;
         Panel(int title) { this.title = title; }
@@ -136,12 +135,20 @@ public final class MainActivity extends AppCompatActivity {
 
     static Intent instagramPublishIntent(Context context, String channelId, long revision,
             String briefId, String versionId, String caption) {
-        return workspaceIntent(context, Panel.SETTINGS)
+        return workspaceIntent(context, Panel.PUBLISH)
                 .putExtra(INSTAGRAM_PUBLISH_CHANNEL, channelId)
                 .putExtra(INSTAGRAM_PUBLISH_REVISION, revision)
                 .putExtra(INSTAGRAM_PUBLISH_BRIEF, briefId)
                 .putExtra(INSTAGRAM_PUBLISH_VERSION, versionId)
                 .putExtra(INSTAGRAM_PUBLISH_CAPTION, caption);
+    }
+
+    /** Bottom navigation from another top level screen returns to the running workspace. */
+    public static void openTab(Context context, int button) {
+        Panel panel = button == R.id.navDrafts ? Panel.DRAFTS
+                : button == R.id.my_channels_button ? Panel.CHANNELS : Panel.HOME;
+        context.startActivity(workspaceIntent(context, panel)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
     }
 
     public static void openConnection(Context context, Platform platform) {
@@ -179,10 +186,8 @@ public final class MainActivity extends AppCompatActivity {
                 ? getIntent().getStringExtra(INSTAGRAM_PUBLISH_VERSION)
                 : savedInstanceState.getString(INSTAGRAM_PUBLISH_VERSION);
         setupWorkspace(savedInstanceState);
-        setupHomeMarks();
+        setupRows();
         setBriefLanguageExpanded(savedInstanceState != null && savedInstanceState.getBoolean("languageExpanded"));
-        binding.briefLanguageToggle.setOnClickListener(view ->
-                setBriefLanguageExpanded(binding.briefLanguageFields.getVisibility() != View.VISIBLE));
         binding.briefConnect.setOnClickListener(view -> {
             returnToBrief = true;
             showPanel(Panel.CONNECT, true);
@@ -231,8 +236,6 @@ public final class MainActivity extends AppCompatActivity {
             renderFacebookConnection();
             renderInstagramControls();
         });
-        binding.openInbox.setOnClickListener(v -> startActivity(new Intent(this, com.socialpilot.app.ui.inbox.InboxActivity.class)));
-        binding.openAiKeysButton.setOnClickListener(view -> startActivity(new Intent(this, AiKeysActivity.class)));
         binding.connectInstagramButton.setOnClickListener(view -> startConnection(Platform.INSTAGRAM));
         model.disconnectState().observe(this, state -> {
             renderFacebookConnection();
@@ -282,7 +285,6 @@ public final class MainActivity extends AppCompatActivity {
         setupInstagram();
         if (savedInstanceState == null && instagramPublishChannel != null) {
             binding.instagramCaption.setText(getIntent().getStringExtra(INSTAGRAM_PUBLISH_CAPTION));
-            reveal(binding.instagramPublishTitle);
         }
         model.drafts().observe(this, drafts -> {
             StringBuilder text = new StringBuilder();
@@ -290,7 +292,8 @@ public final class MainActivity extends AppCompatActivity {
                 text.append("• ").append(draft.topic == null
                         ? getString(R.string.legacy_empty_topic) : draft.topic).append("\n\n");
             }
-            binding.legacyDraftList.setText(text.length() == 0 ? getString(R.string.empty) : text.toString());
+            binding.legacyDrafts.setVisibility(text.length() == 0 ? View.GONE : View.VISIBLE);
+            binding.legacyDraftList.setText(text.toString().trim());
         });
         model.briefs().observe(this, this::renderBriefs);
         model.saveState().observe(this, state -> {
@@ -381,15 +384,11 @@ public final class MainActivity extends AppCompatActivity {
         });
         binding.saveButton.setOnClickListener(view -> saveBrief(false));
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
-        android.widget.Button weeklyReport = new android.widget.Button(this);
-        weeklyReport.setText(R.string.report_title);
-        ((android.view.ViewGroup) binding.openDashboardButton.getParent()).addView(weeklyReport);
-        weeklyReport.setOnClickListener(view -> startActivity(new Intent(this, com.socialpilot.app.ui.report.WeeklyReportActivity.class)));
-        binding.openSuggestionsButton.setOnClickListener(view -> suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
-        binding.openDashboardButton.setOnClickListener(view ->
-                startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
-        binding.openPrototype.setOnClickListener(view ->
-                startActivity(new Intent(this, PrototypeActivity.class)));
+        View.OnClickListener openSuggestions = view ->
+                suggestions.launch(new Intent(this, TopicSuggestionsActivity.class));
+        binding.openSuggestionsButton.setOnClickListener(openSuggestions);
+        binding.homeSuggestions.setOnClickListener(openSuggestions);
+        binding.draftsCreateBrief.setOnClickListener(view -> showPanel(Panel.BRIEF, true));
         handleOAuthIntent(getIntent());
         if (savedInstanceState == null) handleShareIntent(getIntent());
         showConnection(getIntent());
@@ -441,18 +440,20 @@ public final class MainActivity extends AppCompatActivity {
                     setBriefInputsEnabled(true);
                     showPanel(Panel.DRAFTS, true);
                 } else if ((panel == Panel.CONNECT && returnToWelcome)
-                        || (panel == Panel.SETTINGS && instagramPublishChannel != null)) finish();
+                        || (panel == Panel.PUBLISH && instagramPublishChannel != null)) finish();
                 else showPanel(Panel.HOME, true);
             }
         };
         getOnBackPressedDispatcher().addCallback(this, workspaceBack);
         binding.workspaceHeader.headerBack.setOnClickListener(view -> workspaceBack.handleOnBackPressed());
-        binding.navHome.setOnClickListener(view -> showPanel(Panel.HOME, true));
-        binding.navDrafts.setOnClickListener(view -> showPanel(Panel.DRAFTS, true));
+        binding.workspaceNav.navHome.setOnClickListener(view -> showPanel(Panel.HOME, true));
+        binding.workspaceNav.openInbox.setOnClickListener(view -> startActivity(
+                new Intent(this, com.socialpilot.app.ui.inbox.InboxActivity.class)));
+        binding.workspaceNav.navDrafts.setOnClickListener(view -> showPanel(Panel.DRAFTS, true));
         binding.homeCreateBrief.setOnClickListener(view -> showPanel(Panel.BRIEF, true));
         binding.homeViewDrafts.setOnClickListener(view -> showPanel(Panel.DRAFTS, true));
         binding.homeManageChannels.setOnClickListener(view -> showPanel(Panel.CHANNELS, true));
-        binding.myChannelsButton.setOnClickListener(view -> showPanel(Panel.CHANNELS, true));
+        binding.workspaceNav.myChannelsButton.setOnClickListener(view -> showPanel(Panel.CHANNELS, true));
         binding.connectOffline.setOnClickListener(view -> {
             if (choosingBriefId != null || returnToBrief) {
                 workspaceBack.handleOnBackPressed();
@@ -499,24 +500,25 @@ public final class MainActivity extends AppCompatActivity {
         boolean topLevel = next == Panel.HOME || next == Panel.DRAFTS || next == Panel.CHANNELS;
         boolean channelsTab = next == Panel.CHANNELS;
         binding.connectPanel.setVisibility(next == Panel.CONNECT || channelsTab ? View.VISIBLE : View.GONE);
-        binding.connectHeading.setText(channelsTab ? R.string.sp_nav_channels : R.string.sp_connect_heading);
-        binding.connectLead.setText(channelsTab ? R.string.sp_channels_hint : R.string.sp_connect_min);
-        binding.briefHeading.setText(choosingBriefId == null ? R.string.sp_brief_title : R.string.brief_choose_channels_title);
         binding.briefLead.setText(choosingBriefId == null ? R.string.sp_brief_hint : R.string.sp_brief_choose_hint);
         binding.briefPanel.setVisibility(next == Panel.BRIEF ? View.VISIBLE : View.GONE);
         binding.draftsPanel.setVisibility(next == Panel.DRAFTS ? View.VISIBLE : View.GONE);
+        boolean publishing = next == Panel.PUBLISH;
+        binding.publishPanel.setVisibility(publishing ? View.VISIBLE : View.GONE);
+        binding.publishFooter.setVisibility(publishing ? View.VISIBLE : View.GONE);
+        binding.publishFooterDivider.setVisibility(publishing ? View.VISIBLE : View.GONE);
         binding.settingsPanel.setVisibility(next == Panel.SETTINGS ? View.VISIBLE : View.GONE);
-        binding.workspaceNav.setVisibility(topLevel ? View.VISIBLE : View.GONE);
+        binding.workspaceNav.getRoot().setVisibility(topLevel ? View.VISIBLE : View.GONE);
         binding.workspaceDivider.setVisibility(topLevel || next == Panel.CONNECT ? View.VISIBLE : View.GONE);
         updateBriefPrimaryAction();
         binding.connectFooter.setVisibility(next == Panel.CONNECT ? View.VISIBLE : View.GONE);
-        binding.navHome.setSelected(next == Panel.HOME);
-        binding.navDrafts.setSelected(next == Panel.DRAFTS);
-        binding.myChannelsButton.setSelected(channelsTab);
-        binding.workspaceHeader.headerTitle.setText(topLevel ? R.string.app_name
-                : next == Panel.BRIEF ? R.string.sp_brief_header : next.title);
-        binding.workspaceHeader.headerLogo.setVisibility(topLevel ? View.VISIBLE : View.GONE);
-        binding.workspaceHeader.headerBack.setVisibility(topLevel ? View.GONE : View.VISIBLE);
+        binding.workspaceNav.navHome.setSelected(next == Panel.HOME);
+        binding.workspaceNav.navDrafts.setSelected(next == Panel.DRAFTS);
+        binding.workspaceNav.myChannelsButton.setSelected(channelsTab);
+        binding.workspaceHeader.headerTitle.setText(next == Panel.HOME ? R.string.app_name
+                : next == Panel.BRIEF && choosingBriefId != null ? R.string.brief_choose_channels_title : next.title);
+        binding.workspaceHeader.headerLogo.setVisibility(next == Panel.HOME ? View.VISIBLE : View.GONE);
+        PrototypeChrome.showBack(binding.workspaceHeader, !topLevel);
         binding.workspaceHeader.headerAction.setVisibility(next == Panel.HOME || channelsTab
                 ? View.VISIBLE : View.GONE);
         binding.workspaceHeader.headerAction.setText(channelsTab ? R.string.sp_connect_manage : R.string.sp_settings);
@@ -547,70 +549,47 @@ public final class MainActivity extends AppCompatActivity {
         binding.continueConnection.setEnabled(count != 0);
         binding.continueConnection.setText(choosingBriefId != null || returnToBrief
                 ? R.string.brief_return_to_channels : R.string.sp_connect_continue);
-        String summary = getString(R.string.sp_connect_summary, count);
-        if (!summary.contentEquals(binding.connectSummary.getText())) binding.connectSummary.setText(summary);
-        binding.connectFooterNote.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
-        binding.connectFooterNote.setText(count > 1 ? R.string.sp_home_with_channels
+        String lead = panel == Panel.CHANNELS ? getString(R.string.sp_connect_summary, count)
+                : getString(R.string.sp_connect_min);
+        if (!lead.contentEquals(binding.connectLead.getText())) binding.connectLead.setText(lead);
+        binding.connectFooterNote.setText(count == 0 ? R.string.sp_connect_need_one
+                : count > 1 ? R.string.sp_home_with_channels
                 : connected.containsKey(Platform.FACEBOOK) ? R.string.sp_home_with_facebook : R.string.sp_home_with_instagram);
         binding.connectOffline.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
         binding.connectOffline.setText(choosingBriefId != null || returnToBrief ? R.string.sp_back : R.string.sp_intro_offline);
         binding.briefConnect.setVisibility(count < 2 ? View.VISIBLE : View.GONE);
         binding.homeIntroHint.setText(count == 0 ? R.string.sp_home_offline_hint : R.string.sp_home_hint);
         binding.homeConnections.removeAllViews();
-        if (connected.isEmpty()) addLabel(binding.homeConnections, getString(R.string.no_target_available), false);
+        binding.homeManageChannels.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+        if (count == 0) {
+            LinearLayout empty = UiKit.column(binding.homeConnections, 12);
+            empty.setPadding(0, 0, 0, UiKit.dp(this, 16));
+            UiKit.text(empty, R.style.TextAppearance_SocialPilot_Lead, getString(R.string.sp_home_no_channels));
+            UiKit.outline(empty, getString(R.string.sp_intro_start), R.drawable.sp_nav_channels,
+                    view -> showPanel(Panel.CONNECT, true));
+        }
         for (Snapshot channel : connected.values()) {
-            LinearLayout labels = addHomeRow(binding.homeConnections,
-                    PrototypeChrome.channelTile(this, channel.info.platform == Platform.INSTAGRAM, 39), null);
-            addLabel(labels, channel.info.displayName, true).setTextAppearance(R.style.TextAppearance_SocialPilot_Label);
-            addLabel(labels, channelName(channel.info.platform.name()), false);
+            UiKit.setChannelIcon(UiKit.linkRow(binding.homeConnections, 0, channel.info.displayName,
+                    channelName(channel.info.platform.name()), view -> showPanel(Panel.CHANNELS, true)),
+                    channel.info.platform == Platform.INSTAGRAM);
         }
+        binding.openChannelAccounts.rowSubtitle.setText(getString(R.string.sp_connect_summary, count));
+        binding.openChannelAccounts.rowSubtitle.setVisibility(View.VISIBLE);
     }
 
-    private void setupHomeMarks() {
-        android.widget.ImageView facebook = PrototypeChrome.tile(this, R.drawable.sp_facebook,
-                R.color.sp_lime, R.color.sp_lime_ink, 28);
-        android.widget.ImageView instagram = PrototypeChrome.tile(this, R.drawable.sp_instagram,
-                R.color.sp_hero_instagram, android.R.color.white, 28);
-        facebook.setRotation(-8);
-        instagram.setRotation(8);
-        LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) facebook.getLayoutParams();
-        params.setMarginEnd(PrototypeChrome.dp(this, 6));
-        binding.homeMarks.addView(facebook);
-        binding.homeMarks.addView(instagram);
-    }
-
-    private LinearLayout addHomeRow(LinearLayout parent, View icon, View.OnClickListener action) {
-        View divider = new View(this);
-        divider.setBackgroundColor(ContextCompat.getColor(this, R.color.sp_border));
-        parent.addView(divider, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                PrototypeChrome.dp(this, 1)));
-        LinearLayout row = new LinearLayout(this);
-        row.setMinimumHeight(PrototypeChrome.dp(this, 64));
-        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        int vertical = PrototypeChrome.dp(this, 9);
-        row.setPadding(0, vertical, 0, vertical);
-        row.addView(icon);
-        LinearLayout labels = new LinearLayout(this);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-        params.setMarginStart(PrototypeChrome.dp(this, 11));
-        row.addView(labels, params);
-        if (action != null) {
-            android.widget.ImageView next = new android.widget.ImageView(this);
-            next.setImageResource(R.drawable.sp_next);
-            next.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.sp_muted)));
-            next.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            row.addView(next, PrototypeChrome.dp(this, 18), PrototypeChrome.dp(this, 18));
-            android.util.TypedValue ripple = new android.util.TypedValue();
-            getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
-            row.setBackgroundResource(ripple.resourceId);
-            row.setOnClickListener(action);
-            row.setFocusable(true);
-            ViewCompat.setScreenReaderFocusable(row, true);
-        }
-        parent.addView(row);
-        return labels;
+    private void setupRows() {
+        UiKit.bindRow(binding.homeMetrics, R.drawable.sp_chart, getString(R.string.analytics_title), null,
+                view -> startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
+        UiKit.bindRow(binding.briefLanguageToggle, R.drawable.sp_globe, getString(R.string.sp_brief_language_source),
+                null, view -> setBriefLanguageExpanded(binding.briefLanguageFields.getVisibility() != View.VISIBLE));
+        UiKit.bindRow(binding.openAiKeysButton, R.drawable.sp_spark, getString(R.string.ai_keys_title),
+                getString(R.string.sp_settings_ai_hint), view -> startActivity(new Intent(this, AiKeysActivity.class)));
+        UiKit.bindRow(binding.openDashboardButton, R.drawable.sp_chart, getString(R.string.analytics_title), null,
+                view -> startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
+        UiKit.bindRow(binding.openWeeklyReport, R.drawable.sp_nav_drafts, getString(R.string.report_title), null,
+                view -> startActivity(new Intent(this, com.socialpilot.app.ui.report.WeeklyReportActivity.class)));
+        UiKit.bindRow(binding.openChannelAccounts, R.drawable.sp_nav_channels, getString(R.string.my_channels), null,
+                view -> openChannels());
     }
 
     private void renderBriefs(List<BriefListItem> briefs) {
@@ -619,64 +598,98 @@ public final class MainActivity extends AppCompatActivity {
         draftCards.clear();
         binding.draftList.setVisibility(briefs.isEmpty() ? View.VISIBLE : View.GONE);
         binding.homeViewDrafts.setVisibility(briefs.isEmpty() ? View.GONE : View.VISIBLE);
-        if (briefs.isEmpty()) addLabel(binding.homeBriefs, getString(R.string.home_briefs_empty), false);
+        if (briefs.isEmpty()) {
+            UiKit.text(binding.homeBriefs, R.style.TextAppearance_SocialPilot_Lead, getString(R.string.home_briefs_empty));
+        }
         for (int i = 0; i < briefs.size(); i++) {
             BriefListItem item = briefs.get(i);
             if (i < 3) {
-                LinearLayout recent = addHomeRow(binding.homeBriefs, PrototypeChrome.tile(this,
-                        R.drawable.sp_nav_drafts, R.color.sp_inset_surface, R.color.sp_accent, 39), view -> {
+                UiKit.linkRow(binding.homeBriefs, R.drawable.sp_nav_drafts, item.brief.topic, briefSummary(item), view -> {
                     showPanel(Panel.DRAFTS, true);
                     LinearLayout card = draftCards.get(item.brief.briefId);
                     if (card != null) reveal(card.getChildAt(0));
                 });
-                addLabel(recent, item.brief.topic, false).setTextAppearance(R.style.TextAppearance_SocialPilot_Label);
-                if (item.targets.isEmpty()) {
-                    addLabel(recent, getString(R.string.sp_draft_without_targets), false);
-                }
-                for (BriefTargetEntity target : item.targets) {
-                    boolean instagram = "INSTAGRAM".equals(target.platform);
-                    TextView status = addLabel(recent, getString(briefStatus(target)), false);
-                    status.setContentDescription(getString(R.string.sp_draft_channel_status,
-                            channelName(target.platform), status.getText()));
-                    if (instagram || "FACEBOOK".equals(target.platform)) {
-                        PrototypeChrome.setChannelMark(status, instagram);
-                    } else {
-                        status.setText(status.getContentDescription());
-                    }
-                }
             }
-            LinearLayout card = addCard(binding.briefEditorList);
+            LinearLayout card = UiKit.card(binding.briefEditorList);
             draftCards.put(item.brief.briefId, card);
-            addLabel(card, item.brief.topic, true);
-            addLabel(card, briefChannels(item), false);
-            if (item.targets.isEmpty()) {
-                addTextAction(card, getString(R.string.brief_choose_channels))
-                        .setOnClickListener(view -> chooseBriefChannels(item.brief.briefId));
-            } else {
-                addTextAction(card, getString(R.string.agent_open_for, item.brief.topic))
-                        .setOnClickListener(view -> openAgent(item.brief.briefId, false));
-            }
-            for (BriefTargetEntity target : item.targets) {
-                if (target.currentVersionId == null) continue;
-                addTextAction(card, getString(R.string.sp_draft_open_editor, channelName(target.platform)))
-                        .setOnClickListener(view -> startActivity(new Intent(this, EditorPreviewActivity.class)
-                                .putExtra(EditorPreviewActivity.BRIEF_ID, item.brief.briefId)
-                                .putExtra(EditorPreviewActivity.CHANNEL_ID, target.channelId)
-                                .putExtra(EditorPreviewActivity.SHOW_PREVIEW, true)));
-                addTextAction(card, getString(R.string.history_open, item.brief.topic, channelName(target.platform)))
-                        .setOnClickListener(view -> startActivity(new Intent(this, EditorHistoryActivity.class)
-                                .putExtra(EditorHistoryActivity.BRIEF_ID, item.brief.briefId)
-                                .putExtra(EditorHistoryActivity.CHANNEL_ID, target.channelId)));
-            }
-            MaterialButton toggle = addTextAction(card, getString(R.string.sp_brief_show_details));
-            TextView details = addLabel(card, briefDetails(item), false);
+            UiKit.text(card, R.style.TextAppearance_SocialPilot_Section, item.brief.topic);
+            renderDraftChannels(card, item);
+            TextView details = UiKit.text(card, R.style.TextAppearance_SocialPilot_Support, briefDetails(item));
+            details.setLineSpacing(UiKit.dp(this, 3), 1);
             details.setVisibility(View.GONE);
+            LinearLayout actions = UiKit.row(card, 8);
+            PrototypeChrome.stackAtLargeText(actions);
+            addDraftActions(actions, item);
+            LinearLayout quiet = UiKit.cardActions(card);
+            if (hasEveryDraft(item)) {
+                // Nothing left to write, but the run and its session log stay one tap away.
+                UiKit.textButton(quiet, getString(R.string.sp_agent_title), 0, view -> openAgent(item.brief.briefId, false));
+            }
+            MaterialButton toggle = UiKit.textButton(quiet, getString(R.string.sp_brief_show_details), 0, null);
             toggle.setOnClickListener(view -> {
                 boolean show = details.getVisibility() != View.VISIBLE;
                 details.setVisibility(show ? View.VISIBLE : View.GONE);
                 toggle.setText(show ? R.string.sp_brief_hide_details : R.string.sp_brief_show_details);
             });
         }
+    }
+
+    private void renderDraftChannels(LinearLayout card, BriefListItem item) {
+        if (item.targets.isEmpty()) {
+            UiKit.text(card, R.style.TextAppearance_SocialPilot_Support, getString(R.string.sp_draft_without_targets));
+            return;
+        }
+        LinearLayout channels = UiKit.column(card, 8);
+        for (BriefTargetEntity target : item.targets) {
+            LinearLayout row = UiKit.row(channels, 8);
+            row.addView(PrototypeChrome.channelTile(this, "INSTAGRAM".equals(target.platform), 24));
+            UiKit.grow(UiKit.text(row, R.style.TextAppearance_SocialPilot_Body, channelName(target.platform)));
+            boolean approved = target.currentVersionId != null && target.currentVersionId.equals(target.approvedVersionId);
+            boolean empty = target.currentVersionId == null;
+            UiKit.setBadge(UiKit.badge(row), approved ? UiKit.Tone.OK : empty ? UiKit.Tone.PLAIN : UiKit.Tone.INFO,
+                    approved ? R.drawable.sp_check : empty ? 0 : R.drawable.sp_clock, getString(briefStatus(target)));
+            ViewCompat.setScreenReaderFocusable(row, true);
+        }
+    }
+
+    private static boolean hasEveryDraft(BriefListItem item) {
+        for (BriefTargetEntity target : item.targets) if (target.currentVersionId == null) return false;
+        return !item.targets.isEmpty();
+    }
+
+    /** The editor switches channels itself, so one button opens it on the first saved version. */
+    private void addDraftActions(LinearLayout actions, BriefListItem item) {
+        if (item.targets.isEmpty()) {
+            UiKit.primary(actions, getString(R.string.brief_choose_channels), 0,
+                    view -> chooseBriefChannels(item.brief.briefId));
+            return;
+        }
+        BriefTargetEntity saved = null;
+        for (BriefTargetEntity target : item.targets) {
+            if (target.currentVersionId != null && saved == null) saved = target;
+        }
+        if (saved != null) {
+            String channelId = saved.channelId;
+            UiKit.primary(actions, getString(R.string.sp_draft_open), 0, view -> startActivity(
+                    new Intent(this, EditorPreviewActivity.class)
+                            .putExtra(EditorPreviewActivity.BRIEF_ID, item.brief.briefId)
+                            .putExtra(EditorPreviewActivity.CHANNEL_ID, channelId)
+                            .putExtra(EditorPreviewActivity.SHOW_PREVIEW, true)));
+        }
+        if (!hasEveryDraft(item)) {
+            UiKit.outline(actions, getString(R.string.sp_agent_title), R.drawable.sp_spark,
+                    view -> openAgent(item.brief.briefId, false));
+        }
+    }
+
+    private String briefSummary(BriefListItem item) {
+        if (item.targets.isEmpty()) return getString(R.string.sp_draft_without_targets);
+        List<String> channels = new ArrayList<>();
+        for (BriefTargetEntity target : item.targets) {
+            channels.add(getString(R.string.sp_draft_channel_status, channelName(target.platform),
+                    getString(briefStatus(target))));
+        }
+        return TextUtils.join("\n", channels);
     }
 
     private void chooseBriefChannels(String briefId) {
@@ -776,15 +789,6 @@ public final class MainActivity extends AppCompatActivity {
         return TextUtils.join("\n", lines);
     }
 
-    private String briefChannels(BriefListItem item) {
-        List<String> channels = new ArrayList<>();
-        for (BriefTargetEntity target : item.targets) {
-            int status = briefStatus(target);
-            channels.add(getString(R.string.sp_draft_channel_status, channelName(target.platform), getString(status)));
-        }
-        return channels.isEmpty() ? getString(R.string.sp_draft_without_targets) : TextUtils.join("\n", channels);
-    }
-
     private static int briefStatus(BriefTargetEntity target) {
         if (target.currentVersionId == null) return R.string.sp_draft_no_version;
         return target.currentVersionId.equals(target.approvedVersionId)
@@ -795,19 +799,6 @@ public final class MainActivity extends AppCompatActivity {
         if (Platform.FACEBOOK.name().equals(platform)) return getString(R.string.agent_facebook);
         if (Platform.INSTAGRAM.name().equals(platform)) return getString(R.string.agent_instagram);
         return platform;
-    }
-
-    private LinearLayout addCard(LinearLayout parent) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundResource(R.drawable.sp_card);
-        int inset = PrototypeChrome.dp(this, 12);
-        card.setPadding(inset, inset, inset, inset);
-        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        layout.bottomMargin = PrototypeChrome.dp(this, 8);
-        parent.addView(card, layout);
-        return card;
     }
 
     private TextView addLabel(LinearLayout parent, String label, boolean heading) {
@@ -903,7 +894,16 @@ public final class MainActivity extends AppCompatActivity {
             handleShareIntent(intent); return;
         }
         setIntent(intent); handleOAuthIntent(intent);
+        showRequestedTab(intent);
         showConnection(intent);
+    }
+
+    /** Only tabs: every other panel belongs to a flow that starts its own screen. */
+    private void showRequestedTab(Intent intent) {
+        String route = intent.getStringExtra(OPEN_PANEL);
+        for (Panel tab : new Panel[] {Panel.HOME, Panel.DRAFTS, Panel.CHANNELS}) {
+            if (tab.name().equals(route) && !savingBrief) showPanel(tab, true);
+        }
     }
 
     private void showConnection(Intent intent) {
@@ -937,7 +937,7 @@ public final class MainActivity extends AppCompatActivity {
         String existing = String.valueOf(binding.sourceInput.getText()).trim();
         if (choosingBriefId == null && !existing.isEmpty() && (!binding.sourceUrlSwitch.isChecked()
                 || !existing.equals(url))) {
-            new AlertDialog.Builder(this).setMessage(R.string.share_replace_source)
+            new MaterialAlertDialogBuilder(this).setMessage(R.string.share_replace_source)
                     .setPositiveButton(R.string.share_replace, (dialog, which) -> applySharedUrl(url))
                     .setNegativeButton(android.R.string.cancel, null).show();
         } else {
@@ -988,7 +988,7 @@ public final class MainActivity extends AppCompatActivity {
             reveal(binding.sourceInput);
         };
         if (binding.topicInput.length() > 0 || binding.sourceInput.length() > 0) {
-            new AlertDialog.Builder(this).setMessage(R.string.suggestions_replace)
+            new MaterialAlertDialogBuilder(this).setMessage(R.string.suggestions_replace)
                     .setPositiveButton(R.string.suggestions_replace_yes, (dialog, which) -> apply.run())
                     .setNegativeButton(android.R.string.cancel, null).show();
         } else {
@@ -1160,10 +1160,8 @@ public final class MainActivity extends AppCompatActivity {
                 || model.currentFacebookPageCheck() == PageCheck.IDLE)) {
             status.setText(R.string.sp_connected);
         }
-        status.setTextColor(ContextCompat.getColor(this, issue ? R.color.sp_warning
-                : usable ? R.color.sp_success : R.color.sp_muted));
-        PrototypeChrome.setStatusMark(status, issue ? R.drawable.sp_warn
-                : usable && !connecting ? R.drawable.sp_check : 0);
+        UiKit.setBadge(status, issue ? UiKit.Tone.WARN : usable ? UiKit.Tone.OK : UiKit.Tone.PLAIN,
+                issue ? R.drawable.sp_warn : usable && !connecting ? R.drawable.sp_check : 0, status.getText());
         connect.setVisibility(!usable || issue || connecting ? View.VISIBLE : View.GONE);
         details.setVisibility(account == null ? View.GONE : View.VISIBLE);
     }
@@ -1388,7 +1386,10 @@ public final class MainActivity extends AppCompatActivity {
             option.setTextAppearance(R.style.TextAppearance_SocialPilot_Label);
             int inset = PrototypeChrome.dp(this, 8);
             option.setPaddingRelative(inset, inset, inset, inset);
-            option.setMinHeight(PrototypeChrome.dp(this, 54));
+            option.setLineSpacing(PrototypeChrome.dp(this, 2), 1);
+            option.setMinHeight(PrototypeChrome.dp(this, 60));
+            option.setCompoundDrawablePadding(inset);
+            setTargetMark(option, channel.info.platform == Platform.INSTAGRAM);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             params.bottomMargin = inset;
@@ -1417,17 +1418,33 @@ public final class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void setTargetMark(CheckBox option, boolean instagram) {
+        android.graphics.drawable.Drawable mark = ContextCompat.getDrawable(this,
+                instagram ? R.drawable.sp_instagram : R.drawable.sp_facebook);
+        if (mark == null) return;
+        mark = mark.mutate();
+        mark.setTint(ContextCompat.getColor(this, instagram ? R.color.sp_instagram_mark : R.color.sp_facebook_mark));
+        android.graphics.drawable.LayerDrawable tile = new android.graphics.drawable.LayerDrawable(
+                new android.graphics.drawable.Drawable[] {PrototypeChrome.rounded(this,
+                        instagram ? R.color.sp_instagram_tile : R.color.sp_facebook_tile, 0, 10), mark});
+        int size = PrototypeChrome.dp(this, 36);
+        int inset = PrototypeChrome.dp(this, 8);
+        tile.setLayerInset(1, inset, inset, inset, inset);
+        tile.setBounds(0, 0, size, size);
+        option.setCompoundDrawablesRelative(tile, null, null, null);
+    }
+
     private void styleTarget(CheckBox option) {
         option.setBackground(PrototypeChrome.rounded(this,
                 option.isChecked() ? R.color.sp_inset_surface : R.color.sp_surface,
-                !option.isEnabled() ? R.color.sp_border : option.isChecked() ? R.color.sp_accent : R.color.sp_control, 11));
+                !option.isEnabled() ? R.color.sp_border : option.isChecked() ? R.color.sp_accent : R.color.sp_control, 16));
     }
 
     private void setBriefLanguageExpanded(boolean expanded) {
         binding.briefLanguageFields.setVisibility(expanded ? View.VISIBLE : View.GONE);
-        ViewCompat.setStateDescription(binding.briefLanguageToggle, getString(expanded
+        ViewCompat.setStateDescription(binding.briefLanguageToggle.getRoot(), getString(expanded
                 ? R.string.sp_section_expanded : R.string.sp_section_collapsed));
-        binding.briefLanguageToggle.setIconResource(expanded ? R.drawable.sp_chevron_down : R.drawable.sp_next);
+        binding.briefLanguageToggle.rowNext.setImageResource(expanded ? R.drawable.sp_chevron_down : R.drawable.sp_next);
     }
 
     private void renderTargetSelection() {
@@ -1541,6 +1558,10 @@ public final class MainActivity extends AppCompatActivity {
         binding.instagramConfirmPrior.setVisibility(needsPriorCheck ? android.view.View.VISIBLE : android.view.View.GONE);
         binding.instagramConfirmPrior.setEnabled(needsPriorCheck && !busy && !disconnecting);
         binding.instagramOpen.setEnabled(result != null && result.permalink != null && !busy);
+        binding.instagramOpen.setVisibility(result != null && result.permalink != null ? View.VISIBLE : View.GONE);
+        // One action at a time: approving swaps the footer to publishing the approved content.
+        binding.instagramPublish.setVisibility(approved ? View.VISIBLE : View.GONE);
+        binding.instagramApprove.setVisibility(approved ? View.GONE : View.VISIBLE);
         renderConnectionError(Platform.INSTAGRAM);
         if (connected) {
             binding.instagramAccountStatus.setText(getString(R.string.channel_account_connected, connection.displayName));

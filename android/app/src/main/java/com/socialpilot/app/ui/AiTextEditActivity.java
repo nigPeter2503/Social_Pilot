@@ -3,11 +3,9 @@ package com.socialpilot.app.ui;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.ImageView;
 import android.graphics.BitmapFactory;
@@ -18,6 +16,7 @@ import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.AppContainer;
 import com.socialpilot.app.core.NetworkStatus;
+import com.socialpilot.app.databinding.ActivityAiTextEditBinding;
 import com.socialpilot.app.data.ai.AiGateway;
 import com.socialpilot.app.data.ai.image.ImageService;
 import com.socialpilot.app.domain.agent.ChannelPlatform;
@@ -43,7 +42,8 @@ public final class AiTextEditActivity extends AppCompatActivity {
     private long briefRevision, connectionRevision;
     private EditText text, instruction;
     private TextView status, suggestion;
-    private MaterialButton rewrite, hooks, regenerate, apply, cancel;
+    private MaterialButton rewrite, apply, cancel;
+    private View hooks, regenerate, result;
     private LinearLayout choices;
     private ImageView imagePreview;
     private ChannelPlatform platform;
@@ -60,39 +60,33 @@ public final class AiTextEditActivity extends AppCompatActivity {
         briefId = getIntent().getStringExtra(EditorPreviewActivity.BRIEF_ID);
         channelId = getIntent().getStringExtra(EditorPreviewActivity.CHANNEL_ID);
         if (briefId == null || channelId == null) { finish(); return; }
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (24 * getResources().getDisplayMetrics().density);
-        column.setPadding(pad, pad, pad, pad);
-        scroll.addView(column);
-        setContentView(scroll);
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(scroll, (view, insets) -> {
-            androidx.core.graphics.Insets bars = insets.getInsets(
-                    androidx.core.view.WindowInsetsCompat.Type.systemBars()
-                            | androidx.core.view.WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
-        });
-        status = new TextView(this); status.setTag("aiEditStatus"); column.addView(status);
-        TextView help = new TextView(this); help.setText(R.string.ai_edit_help); column.addView(help);
-        text = new EditText(this);
-        text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        text.setMinLines(6); text.setShowSoftInputOnFocus(false);
-        text.setTag("aiEditText"); column.addView(text);
-        instruction = new EditText(this); instruction.setHint(R.string.ai_edit_instruction); column.addView(instruction);
-        rewrite = button(column, R.string.ai_edit_rewrite, () -> generate(false));
-        rewrite.setTag("aiEditRewrite");
-        hooks = button(column, R.string.ai_edit_hooks, () -> generate(true)); hooks.setTag("aiEditHooks");
-        regenerate = button(column, R.string.ai_edit_image, this::regenerateImage);
+        ActivityAiTextEditBinding binding = ActivityAiTextEditBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.header.headerTitle.setText(R.string.ai_edit_open);
+        binding.header.headerBack.setOnClickListener(view -> finish());
+        status = binding.aiEditStatus;
+        text = binding.aiEditText;
+        text.setShowSoftInputOnFocus(false);
+        instruction = binding.aiEditInstruction;
+        rewrite = binding.aiEditRewrite;
+        rewrite.setOnClickListener(view -> generate(false));
+        UiKit.bindRow(binding.aiEditHooks, R.drawable.sp_pencil, getString(R.string.ai_edit_hooks),
+                getString(R.string.ai_edit_hooks_help), view -> generate(true));
+        hooks = binding.aiEditHooks.getRoot();
+        hooks.setTag("aiEditHooks");
+        UiKit.bindRow(binding.aiEditImage, R.drawable.sp_expand, getString(R.string.ai_edit_image), null,
+                view -> regenerateImage());
+        regenerate = binding.aiEditImage.getRoot();
         regenerate.setTag("aiEditImage");
-        cancel = button(column, android.R.string.cancel, this::cancelGeneration);
-        cancel.setTag("aiEditCancel");
-        suggestion = new TextView(this); column.addView(suggestion);
-        imagePreview = new ImageView(this); imagePreview.setAdjustViewBounds(true);
-        imagePreview.setContentDescription(getString(R.string.editor_image_preview)); column.addView(imagePreview);
-        choices = new LinearLayout(this); choices.setTag("aiEditChoices"); choices.setOrientation(LinearLayout.VERTICAL); column.addView(choices);
-        apply = button(column, R.string.ai_edit_apply, this::save); apply.setTag("aiEditApply");
+        cancel = binding.aiEditCancel;
+        cancel.setOnClickListener(view -> cancelGeneration());
+        result = binding.aiEditResult;
+        suggestion = binding.aiEditSuggestion;
+        imagePreview = binding.aiEditPreview;
+        choices = binding.aiEditChoices;
+        apply = binding.aiEditApply;
+        apply.setOnClickListener(view -> save());
         render();
         // Suggestions are deliberately not replayed after recreation; cancelled callbacks cannot write.
         app.io.execute(() -> {
@@ -118,18 +112,20 @@ public final class AiTextEditActivity extends AppCompatActivity {
         });
     }
 
-    private MaterialButton button(LinearLayout parent, int label, Runnable action) {
-        MaterialButton button = new MaterialButton(this);
-        button.setText(label); button.setOnClickListener(view -> action.run()); parent.addView(button); return button;
-    }
-
     private void render() {
         boolean ready = base != null && !busy && !writing;
         rewrite.setEnabled(ready); hooks.setEnabled(ready); instruction.setEnabled(ready);
         regenerate.setEnabled(ready && platform != null);
         text.setEnabled(ready);
         apply.setEnabled(ready && candidate != null);
+        hooks.setAlpha(hooks.isEnabled() ? 1 : .5f);
+        regenerate.setAlpha(regenerate.isEnabled() ? 1 : .5f);
         cancel.setEnabled(busy && !writing);
+        cancel.setVisibility(busy && !writing ? View.VISIBLE : View.GONE);
+        result.setVisibility(candidate != null || choices.getChildCount() != 0 ? View.VISIBLE : View.GONE);
+        suggestion.setVisibility(suggestion.length() == 0 ? View.GONE : View.VISIBLE);
+        imagePreview.setVisibility(imagePreview.getDrawable() == null ? View.GONE : View.VISIBLE);
+        apply.setVisibility(candidate == null ? View.GONE : View.VISIBLE);
     }
 
     private void generate(boolean threeHooks) {
@@ -164,25 +160,24 @@ public final class AiTextEditActivity extends AppCompatActivity {
                     channelId, connectionRevision, threeHooks ? "editor-hooks" : "editor-rewrite",
                     AiTaskType.CONTENT_TEXT, prompt, outputLimit), new AiGateway.Callback() {
                 @Override public void onEvent(AiEvent event) { }
-                @Override public void onFinished(AiGateway.Finished result) {
+                @Override public void onFinished(AiGateway.Finished finished) {
                     main.post(() -> {
                         if (isDestroyed() || token != generation) return;
                         busy = false;
-                        if (result.terminal.type != AiEvent.Type.COMPLETED || result.budgetStopped || result.ledgerWriteFailed) {
+                        if (finished.terminal.type != AiEvent.Type.COMPLETED || finished.budgetStopped || finished.ledgerWriteFailed) {
                             status.setText(R.string.ai_edit_failed); render(); return;
                         }
                         try {
                             if (threeHooks) {
-                                List<String> options = TextRevision.hooks(result.text);
+                                List<String> options = TextRevision.hooks(finished.text);
                                 for (String option : options) {
-                                    MaterialButton choice = button(choices, R.string.ai_edit_choose, () -> {
+                                    UiKit.fullWidth(UiKit.outline(choices, option, 0, view -> {
                                         candidate = TextRevision.replace(base.text, start, end, option);
                                         suggestion.setText(candidate); render();
-                                    });
-                                    choice.setText(option);
+                                    }));
                                 }
                             } else {
-                                candidate = TextRevision.replace(base.text, start, end, result.text);
+                                candidate = TextRevision.replace(base.text, start, end, finished.text);
                                 suggestion.setText(candidate);
                             }
                             status.setText(R.string.ai_edit_review);

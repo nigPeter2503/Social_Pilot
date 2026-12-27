@@ -1,12 +1,8 @@
 package com.socialpilot.app.ui.channels;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.socialpilot.app.R;
 import com.socialpilot.app.data.repository.ChannelDirectory.Channel;
@@ -20,6 +16,8 @@ import com.socialpilot.app.domain.contract.social.ConnectionStatus;
 import com.socialpilot.app.domain.contract.social.Platform;
 import com.socialpilot.app.domain.contract.social.SocialOperation;
 import com.socialpilot.app.ui.MainActivity;
+import com.socialpilot.app.ui.PrototypeChrome;
+import com.socialpilot.app.ui.UiKit;
 import com.socialpilot.app.ui.channels.MyChannelsViewModel.State;
 import com.socialpilot.app.ui.channels.MyChannelsViewModel.Status;
 import java.util.ArrayList;
@@ -37,11 +35,8 @@ public final class MyChannelsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMyChannelsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
-        });
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.channelsBack.setOnClickListener(view -> finish());
         model = new ViewModelProvider(this).get(MyChannelsViewModel.class);
         if (savedInstanceState != null) {
             binding.channelsFilters.check(savedInstanceState.getInt(FILTER, R.id.channels_filter_all));
@@ -125,22 +120,15 @@ public final class MyChannelsActivity extends AppCompatActivity {
         item.channelAccount.setText(facebookPage ? R.string.channels_facebook_page
                 : instagramProfessional ? R.string.channels_instagram_professional : R.string.channels_other_account);
         item.channelAccountId.setText(getString(R.string.channels_account_id, channel.externalAccountId));
-        item.channelStatus.setText(switch (channel.status) {
-            case CONNECTED -> R.string.channels_connected;
-            case REAUTH_REQUIRED -> R.string.channels_reauth_required;
-            case DISCONNECTED -> R.string.channels_disconnected;
-        });
-        item.channelStatus.setTextColor(getColor(switch (channel.status) {
-            case CONNECTED -> R.color.channel_ui_success;
-            case REAUTH_REQUIRED -> R.color.channel_ui_warning;
-            case DISCONNECTED -> R.color.channel_ui_text;
-        }));
-        item.channelStatus.setBackgroundTintList(ColorStateList.valueOf(
-                getColor(switch (channel.status) {
-                    case CONNECTED -> R.color.channel_ui_success_surface;
-                    case REAUTH_REQUIRED -> R.color.channel_ui_warning_surface;
-                    case DISCONNECTED -> R.color.channel_ui_raised;
-                })));
+        UiKit.setTile(item.channelTile, channel.platform == Platform.INSTAGRAM);
+        boolean connected = channel.status == ConnectionStatus.CONNECTED;
+        boolean expired = channel.status == ConnectionStatus.REAUTH_REQUIRED;
+        UiKit.setBadge(item.channelStatus, connected ? UiKit.Tone.OK : expired ? UiKit.Tone.WARN : UiKit.Tone.PLAIN,
+                connected ? R.drawable.sp_check : expired ? R.drawable.sp_warn : 0, getString(switch (channel.status) {
+                    case CONNECTED -> R.string.channels_connected;
+                    case REAUTH_REQUIRED -> R.string.channels_reauth_required;
+                    case DISCONNECTED -> R.string.channels_disconnected;
+                }));
         boolean connectionNeeded = channel.status != ConnectionStatus.CONNECTED;
         item.channelCachedNotice.setVisibility(!online || connectionNeeded ? View.VISIBLE : View.GONE);
         boolean permissionRequired = false;

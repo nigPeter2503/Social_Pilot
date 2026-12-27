@@ -1,45 +1,95 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="24dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/ai_keys_title" android:textSize="24sp" android:textStyle="bold" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" android:text="@string/ai_keys_intro" android:textSize="15sp" />
-    <include android:id="@+id/openAiKey" layout="@layout/item_ai_key" />
-    <include android:id="@+id/geminiKey" layout="@layout/item_ai_key" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="32dp" android:text="@string/ai_models_title" android:textSize="20sp" android:textStyle="bold" />
-    <TextView android:id="@+id/dispatchStatus" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="15sp" />
-    <LinearLayout android:id="@+id/taskModels" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:orientation="vertical" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="32dp" android:text="@string/ai_budget_title" android:textSize="20sp" android:textStyle="bold" />
-    <TextView android:id="@+id/budgetStatus" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:accessibilityLiveRegion="polite" android:textSize="15sp" />
-    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:hint="@string/ai_budget_daily_hint">
-      <com.google.android.material.textfield.TextInputEditText android:id="@+id/dailyLimitInput"
-          android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:importantForAutofill="no" android:inputType="numberDecimal" android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
-    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:hint="@string/ai_budget_monthly_hint">
-      <com.google.android.material.textfield.TextInputEditText android:id="@+id/monthlyLimitInput"
-          android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:importantForAutofill="no" android:inputType="numberDecimal" android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
-    <com.google.android.material.button.MaterialButton android:id="@+id/saveBudgetButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:text="@string/ai_budget_save" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="32dp" android:text="@string/ai_usage_title" android:textSize="20sp" android:textStyle="bold" />
-    <TextView android:id="@+id/usageSummary" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="15sp" />
-  </LinearLayout>
-</ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <LinearLayout android:id="@+id/aiTabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+          android:padding="4dp" android:background="@drawable/sp_segment">
+        <com.google.android.material.button.MaterialButton android:id="@+id/aiTabKeys"
+            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginEnd="4dp" android:text="@string/ai_tab_keys" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/aiTabModels"
+            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginEnd="4dp" android:text="@string/ai_tab_models" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/aiTabCost"
+            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="@string/ai_tab_cost" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/aiKeysTab" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_16" android:showDividers="middle">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Lead" android:text="@string/ai_keys_intro" />
+        <include android:id="@+id/openAiKey" layout="@layout/item_ai_key" />
+        <include android:id="@+id/geminiKey" layout="@layout/item_ai_key" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/aiModelsTab" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:visibility="gone">
+        <TextView android:id="@+id/dispatchStatus" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" />
+        <LinearLayout android:id="@+id/taskModels" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/aiCostTab" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:visibility="gone">
+        <LinearLayout android:id="@+id/budgetCard" style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:divider="@drawable/sp_gap_16">
+        <LinearLayout android:id="@+id/dailyMeter" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/ai_budget_today" android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+            <TextView android:id="@+id/dailyUsed" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SocialPilot.Body" android:fontFeatureSettings="tnum" />
+          </LinearLayout>
+          <ProgressBar android:id="@+id/dailyBar" style="?android:attr/progressBarStyleHorizontal"
+              android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp"
+              android:max="1000" android:progressDrawable="@drawable/sp_meter" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/monthlyMeter" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/ai_budget_month" android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+            <TextView android:id="@+id/monthlyUsed" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SocialPilot.Body" android:fontFeatureSettings="tnum" />
+          </LinearLayout>
+          <ProgressBar android:id="@+id/monthlyBar" style="?android:attr/progressBarStyleHorizontal"
+              android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp"
+              android:max="1000" android:progressDrawable="@drawable/sp_meter" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <TextView android:id="@+id/usageSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+        </LinearLayout>
+        <TextView android:id="@+id/budgetStatus" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:text="@string/ai_budget_title" android:accessibilityHeading="true" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/dailyLimitInput" android:text="@string/ai_budget_daily_hint"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/dailyLimitInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="numberDecimal" android:importantForAutofill="no" android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/monthlyLimitInput" android:text="@string/ai_budget_monthly_hint"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" app:helperText="@string/ai_budget_help">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/monthlyLimitInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="numberDecimal" android:importantForAutofill="no" android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/saveBudgetButton"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ai_budget_save" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:text="@string/ai_usage_note" />
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>
