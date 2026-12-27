@@ -1,0 +1,16 @@
+{
+  "source": "92a3014a7a5ebbe27cf1c114c61fcf6866aad8d8",
+  "byteDefinition": "Git blob bytes at source; working text must equal blob LF or its complete CRLF checkout. Only these two UTF-8 text logs are covered; raw receipt hashes stay historical.",
+  "artifacts": [
+    {
+      "path": "build.txt",
+      "gitBlob": "e955bd3f244e52ccd1fbd4d4c3de2162e2d3133d",
+      "sha256": "d48351e0cb63fe743e3b411ad964da407b1e98092220a1eac21a78f3cf463c79"
+    },
+    {
+      "path": "instrumentation.txt",
+      "gitBlob": "2da4551baeb978696c5edfdc24bc5d0a5aabb0a1",
+      "sha256": "686416f1c6005693c184f258a6a764070e28957ae3dd0b7f8117613f0cb82893"
+    }
+  ]
+}

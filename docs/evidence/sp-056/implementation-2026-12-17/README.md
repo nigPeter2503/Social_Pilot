@@ -1,0 +1,15 @@
+# SP056 — UI và SQLite adapter execution
+
+Thêm E061–E065, giữ nguyên60 evidence và46 dòng nghiệm thu cũ. Báo cáo/composer và các SQLite candidate adapter đã chạy trên API23/36; không còn mô tả toàn bộ các adapter mới là NOT_RUN. Chưa production migration, observed collector/producer authority, live model/reply hoặc RC chung.
+
+| Evidence | PR | JVM | API23 / API36 | Phạm vi |
+|---|---|---|---|---|
+|E061|[#152](https://github.com/nigPeter2503/Social_Pilot/pull/152)|868 / 68 suites|4 / 4|Màn báo cáo từ MainActivity: chọn channel/week/zone/VI–EN, cancel/invalidation, render claim/citation/hypothesis/action đã validate, xem nguồn và history qua access port. SQLite candidate cho admission/replay/CAS/source-set manifest/claim refs/trace/history/cleanup. Default access vẫn unavailable vì chưa có producer authority/schema release.|
+|E062|[#149](https://github.com/nigPeter2503/Social_Pilot/pull/149)|860 / 68 suites|4 / 4|Composer từ SelectedComment trong Inbox: soạn và giữ draft trong phiên, exact-text confirmation/controller, cancel/scope/content invalidation và gateway suggestion seam. Context chưa đủ stamps thì khóa suggestion/approve, không fake metadata. Shared SQLite draft/approval/attempt/keyed claim/fence/recovery/cleanup adapter được kiểm cô lập; chưa production transport.|
+|E063|[#150](https://github.com/nigPeter2503/Social_Pilot/pull/150)|868 / 66 suites|4 / 4|SqlGoalStore triển khai WritePort: immutable revision, baseline/raw FK, head CAS, cache và refs riêng vai trò, rollback/cleanup. PersistedGoalReader nối current goal với producer samples/envelope, refresh 110→50% và125→125%, generation chặn kết quả cũ. Chưa đăng ký migration/producer authority.|
+|E064|[#127](https://github.com/nigPeter2503/Social_Pilot/pull/127)|911 / 75 suites|3 / 3|SqlObservedStore thực thi admission order/replay, atomic completion CAS+metrics+inputs, raw collection revision guard, per-metric latest/last-good, pending dead generation→INTERRUPTED và cleanup. Dùng candidate DDL M2 hiện có trong SQLite Android; chưa production observed collector/Room0.2.|
+|E065|[#151](https://github.com/nigPeter2503/Social_Pilot/pull/151)|846 / 64 suites|7 / 7|SqlQuotaStore dùng cùng SqlReplyStore của149, reserve+claim+attempt cùng transaction, settlement và UNKNOWN hold. Persist config mặc định OFF/CAS, policy recheck bind exact approved text/context, final gate opt-out, hai DB connections tranh suất cuối. Chưa FAQ/evaluation authority, worker/transport production hoặc enable live.|
+
+Close/reopen là mở lại database trong instrumentation, không phải process-death. Counts từng branch độc lập; shared reply tests tại149/151 chồng lấp và không cộng thành tổng nghiệm thu. Default sản phẩm vẫn fail closed khi thiếu authority; production AppDatabase/builder/registry/contract không đổi. Debug QA package riêng tránh trộn dữ liệu v7/v8.
+
+Matrix vẫn44+2:0ĐẠT/19MỘT_PHẦN/20CHƯA_KẾT_LUẬN/5BỊ_CHẶN,rc=null,locked=false,videoNOT_RECORDED. Nguồn/log GitHub ghim exact commit đã đối chiếu Git blob+SHA256. Receipt gồm working-tree execution manifest; commit source có thêm evidence không giả làm commit đã chạy trước khi tồn tại.

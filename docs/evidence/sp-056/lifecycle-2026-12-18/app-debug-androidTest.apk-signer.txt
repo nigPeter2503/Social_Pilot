@@ -1,0 +1,20 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d
+Signer #1 certificate SHA-1 digest: 32cc97fe30dab666ef566f44de16d841d3bec4ca
+Signer #1 certificate MD5 digest: 17b93c82a0b5dbad67c26f8c28e808ff
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 4833e734d82b75bcef2b00e21ced65dd37c8644e443b618a9ac7614bb0d6cb3a
+Signer #1 public key SHA-1 digest: 415951cf7b1cc3bf16eecdd9fa1169b74d0e175f
+Signer #1 public key MD5 digest: 49d5bffdc4062785e8a49c1e569b4854
+WARNING: META-INF/androidx.room_room-testing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.work_work-testing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx/room/room-migration/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.

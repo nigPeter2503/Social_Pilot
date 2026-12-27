@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.AiProvidersTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:01.930Z" hostname="BOB35306" time="7.994">
+  <properties/>
+  <testcase name="oversizedUnterminatedLineIsRejected" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.147"/>
+  <testcase name="unsupportedCapabilityDoesNotReadCredentialsOrSend" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.03"/>
+  <testcase name="normalizesAuthPermissionRateLimitQuotaAndUnavailable" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.227"/>
+  <testcase name="geminiEofWithoutStopMarksInterimUsagePartial" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.07"/>
+  <testcase name="malformedOrTruncatedSseAndWrongContentTypeAreProtocolErrors" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.112"/>
+  <testcase name="openAiIncompleteAndRefusalAreNotSuccess" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.15"/>
+  <testcase name="openAiRejectsSecondOutputPart" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.079"/>
+  <testcase name="cancellationDuringCredentialLoadPreventsDispatch" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.05"/>
+  <testcase name="redirectAndRetryAfterZeroDoNotSendAnotherRequest" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.135"/>
+  <testcase name="cancelUnblocksAnHttpCallWaitingForHeaders" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.568"/>
+  <testcase name="connectionInterruptedAndMissingTerminalCannotComplete" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.037"/>
+  <testcase name="readTimeoutIsDistinctFromCancellation" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="3.028"/>
+  <testcase name="geminiHandlesTextPartsAndTrailingUsageWithoutSumming" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.084"/>
+  <testcase name="missingCredentialDoesNotDispatch" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.021"/>
+  <testcase name="cancelBeforeRunAndRunTwiceOnlyEmitOneTerminal" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.018"/>
+  <testcase name="cancelInterruptsBlockedHttpReadAndKeepsPartial" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="3.06"/>
+  <testcase name="geminiRecognizesBlockedPromptAndIncompleteCandidate" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.066"/>
+  <testcase name="openAiUsageAbsentIsNotZero" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.031"/>
+  <testcase name="openAiReadsFragmentedUtf8AndDoesNotAppendDoneText" classname="com.socialpilot.app.data.ai.AiProvidersTest" time="0.055"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 12:57:03 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[58473] connection from /127.0.0.1 didn't make a request
+Dec 22, 2026 12:57:03 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[58475] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+
+com.socialpilot.app.data.repository.VersionMediaStoreDeviceTest:........
+com.socialpilot.app.data.local.BriefMigrationInstrumentedTest:....
+com.socialpilot.app.data.local.CommentMigrationInstrumentedTest:......
+
+Time: 1.305
+
+OK (18 tests)
+
+

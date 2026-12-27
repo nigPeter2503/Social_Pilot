@@ -9,6 +9,7 @@
 *.jks
 *.keystore
 *.log
+!docs/evidence/sp-056/m2-integration-2026-12-22/**/*.log
 .DS_Store
 /.agents/skills/
 /AGENTS.md

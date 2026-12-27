@@ -1,0 +1,161 @@
+{
+  "accepted": 0,
+  "m2": {
+    "head": "cbf4ae503632e537eed3db5efd5bfc575bff2d5a",
+    "base": "feat/sp-043-comment-core",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/pull/167"
+  },
+  "at": "2026-12-22T17:01:49.2592013+07:00",
+  "reviewQueue": [
+    {
+      "pr": 127,
+      "missing": [
+        "PhuocThien06"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ]
+    },
+    {
+      "pr": 149,
+      "missing": [
+        "PhuocThien06"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ]
+    },
+    {
+      "pr": 150,
+      "missing": [
+        "PhuocThien06"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ]
+    },
+    {
+      "pr": 151,
+      "missing": [
+        "nigPeter2503"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "nigPeter2503",
+        "dat532006"
+      ]
+    },
+    {
+      "pr": 152,
+      "missing": [
+        "PhuocThien06"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "PhuocThien06",
+        "dat532006"
+      ]
+    },
+    {
+      "pr": 153,
+      "missing": [
+        "PhuocThien06"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "nigPeter2503",
+        "PhuocThien06"
+      ]
+    },
+    {
+      "pr": 167,
+      "missing": [
+        "dat532006",
+        "nigPeter2503",
+        "PhuocThien06"
+      ],
+      "result": "REQUESTED",
+      "requested": [
+        "nigPeter2503",
+        "PhuocThien06",
+        "dat532006"
+      ]
+    }
+  ],
+  "login": "bob35306",
+  "main": "d5717ad48fded88e82b7c1f9c938e9338c157f4d",
+  "validators": [
+    "verify-tv4-m2-protocol.cjs PASS",
+    "verify-tv4-m2-evidence.cjs PASS"
+  ],
+  "sourceEvidence": "5d831c665da801490a9e402dbd98553642c1a7d6",
+  "locked": false,
+  "handoffs": [
+    {
+      "id": 7946338810,
+      "issue": 59,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-7946338810"
+    },
+    {
+      "id": 7946339930,
+      "issue": 45,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7946339930"
+    },
+    {
+      "id": 7946340883,
+      "issue": 46,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7946340883"
+    },
+    {
+      "id": 7946341918,
+      "issue": 156,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/156#issuecomment-7946341918"
+    },
+    {
+      "id": 7946343152,
+      "issue": 60,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7946343152"
+    }
+  ],
+  "hashEntries": 199,
+  "rc": null,
+  "required": 44,
+  "hashMismatch": 0,
+  "optional": 2,
+  "reviews": [
+    {
+      "pr": 163,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/163#pullrequestreview-6457420361",
+      "commit": "dd907a85d3fb4c5731177e09d14eaf18d1cead4b",
+      "state": "COMMENTED",
+      "id": 6457420361
+    },
+    {
+      "pr": 164,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/164#pullrequestreview-6457421140",
+      "commit": "13817fc4c02ca047063a184ad95e71105733cfee",
+      "state": "APPROVED",
+      "id": 6457421140
+    },
+    {
+      "pr": 165,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/165#pullrequestreview-6457421897",
+      "commit": "1682eb4a5f727ecfdd3f2a851b9e56cc324ddf99",
+      "state": "APPROVED",
+      "id": 6457421897
+    },
+    {
+      "pr": 158,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/158#pullrequestreview-6457422700",
+      "commit": "3d8095f0ba00e214cf505aa9ee512c207ea33a29",
+      "state": "COMMENTED",
+      "id": 6457422700
+    }
+  ]
+}

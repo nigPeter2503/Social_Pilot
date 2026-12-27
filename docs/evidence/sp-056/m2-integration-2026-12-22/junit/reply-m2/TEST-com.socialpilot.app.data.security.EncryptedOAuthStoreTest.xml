@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:22.217Z" hostname="BOB35306" time="0.036">
+  <properties/>
+  <testcase name="invalidatingInstagramLeavesFacebookAndNewerInstagramSessionIntact" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.007"/>
+  <testcase name="failedConsumptionNeverReleasesVerifier" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="supersededSharedPendingCannotReappearAfterNewSessionIsConsumed" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="connectionIsOneEncryptedCommitAndSurvivesReload" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.003"/>
+  <testcase name="olderSharedPendingRemainsAvailableOnlyForItsProvider" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="failedCommitCannotExposeNewPageWithOldTokenEvenIfMemoryChanged" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.003"/>
+  <testcase name="pendingIsScopedByProviderAndConsumedOnceAcrossReload" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="pendingWriteFailureAndClearCannotLeaveHalfAPair" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="corruptedCiphertextInvalidatesWholeConnectionButKeepsPending" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="disconnectedSnapshotDoesNotMatchAfterAnInterveningReconnect" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="rejectsIncompleteConnectionInsteadOfDisplayingMetadata" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.001"/>
+  <testcase name="legacyFieldsRequireReconnectAndDoNotDeleteUnrelatedData" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.001"/>
+  <testcase name="swappingRecordCiphertextsFailsAuthentication" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="pendingSessionAndVerifierStayTogetherOnEncryptionFailure" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="reconnectEncryptionFailurePreservesWholeOldRecord" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.002"/>
+  <testcase name="rejectsUnknownRecordVersion" classname="com.socialpilot.app.data.security.EncryptedOAuthStoreTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

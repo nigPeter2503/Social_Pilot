@@ -71,12 +71,25 @@
       "verification": "UNVERIFIED",
       "text": "UNSUPPORTED",
       "streamingText": "UNSUPPORTED",
-      "image": "UNKNOWN",
-      "usage": "UNKNOWN",
+      "image": "SUPPORTED",
+      "usage": "SUPPORTED",
       "maxOutputTokens": 1,
       "tasks": ["IMAGE"],
-      "price": null,
-      "source": "Image candidate for SP-032. Endpoint model list: https://developers.openai.com/api/reference/resources/images/methods/generate. Verify response, request size and per-image cost before enabling."
+      "price": {
+        "currency": "USD",
+        "uncachedInputPerMillion": "5",
+        "cachedInputPerMillion": "5",
+        "outputPerMillion": "30",
+        "imageTokens": {
+          "imageInputPerMillion": "8",
+          "quality": "low",
+          "maxOutputTokensBySize": { "1024x1024": 400, "1024x1280": 400 }
+        },
+        "priceRevision": "gpt-image-2.5-flare-standard-low-2026-12-27",
+        "source": "https://developers.openai.com/api/docs/guides/image-generation#calculating-costs",
+        "capturedAt": "2026-12-27"
+      },
+      "source": "Image candidate for SP-032, blocked until a live check on the team project. https://developers.openai.com/api/docs/models/gpt-image-2.5-flare"
     }
   ]
 }

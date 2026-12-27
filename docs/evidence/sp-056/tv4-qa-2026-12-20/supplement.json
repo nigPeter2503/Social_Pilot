@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-20",
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "videoRecorded": false,
+  "evidence": [
+    {
+      "id": "E095",
+      "requirements": [
+        "F6.B1",
+        "F6.B4",
+        "F9.B2"
+      ],
+      "pr": 149,
+      "head": "2c5fc052e6999f4203e96c1a00eb554379ad4339",
+      "kind": "ANDROID_API36_OFFLINE_FIXTURE",
+      "executionHeads": [
+        "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+        "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/sp-043/inbox-offline-2026-12-19/inbox-receipt.json",
+          "sha256": "47c1631c02765652ad0576500211d7f804e3e86adb56c92616143aa8a0e25191",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2c5fc052e6999f4203e96c1a00eb554379ad4339/docs/evidence/sp-043/inbox-offline-2026-12-19/inbox-receipt.json"
+        },
+        {
+          "path": "docs/evidence/sp-043/inbox-offline-2026-12-19/main-api36.txt",
+          "sha256": "9bd385b2b830f0d246f9a15b5b91373818f4930b878e204362bf0e7a35bb2816",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2c5fc052e6999f4203e96c1a00eb554379ad4339/docs/evidence/sp-043/inbox-offline-2026-12-19/main-api36.txt"
+        },
+        {
+          "path": "docs/evidence/sp-043/inbox-offline-2026-12-19/composer-api36.txt",
+          "sha256": "ed804fd093e7dfb09ca7a97f9c2fd19e5af8cdcb9fded05ea3efd70f62b901c4",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2c5fc052e6999f4203e96c1a00eb554379ad4339/docs/evidence/sp-043/inbox-offline-2026-12-19/composer-api36.txt"
+        },
+        {
+          "path": "docs/evidence/sp-043/inbox-offline-2026-12-19/qa-inbox-pids.txt",
+          "sha256": "0d9452592b8f0ebef6292b28ae7f2e5f6abf1d58b6bb06a7d4f85e8823d0bce9",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/2c5fc052e6999f4203e96c1a00eb554379ad4339/docs/evidence/sp-043/inbox-offline-2026-12-19/qa-inbox-pids.txt"
+        }
+      ]
+    },
+    {
+      "id": "E096",
+      "requirements": [
+        "F7.N3"
+      ],
+      "pr": 150,
+      "head": "9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a",
+      "kind": "ANDROID_API36_CANDIDATE_REGRESSION",
+      "executionHeads": [
+        "17f7a9c0ef4257d6c31001f18acc518571617d27",
+        "9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/sp-048/request-correlation-2026-12-19/README.md",
+          "sha256": "b17043d12f2aab8796d0555c7c636bdbd8a05c35c6f389673838748e7e8cae47",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a/docs/evidence/sp-048/request-correlation-2026-12-19/README.md"
+        },
+        {
+          "path": "docs/evidence/sp-048/request-correlation-2026-12-19/goal-green-api36.txt",
+          "sha256": "513723965537124fefa489da549d1b745d3b4fb2b8d35092658c96a5304f3833",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a/docs/evidence/sp-048/request-correlation-2026-12-19/goal-green-api36.txt"
+        },
+        {
+          "path": "docs/evidence/sp-048/request-correlation-2026-12-19/goal-red-api36.txt",
+          "sha256": "e46d34136f96e671c29e7a7ea41ca519e4c9750fa8a9ec2283eb4661d0830005",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a/docs/evidence/sp-048/request-correlation-2026-12-19/goal-red-api36.txt"
+        }
+      ]
+    },
+    {
+      "id": "E097",
+      "requirements": [
+        "F6.B3",
+        "F6.B4",
+        "F6.B5",
+        "F7.N2"
+      ],
+      "pr": 151,
+      "head": "8197c55f4e6d1980d24130d0d96e73f1d9010db2",
+      "kind": "JVM_FAKE_PROVIDER_WITH_LEDGER",
+      "executionHeads": [
+        "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+        "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+        "494460eb9c24880dafd2e599276bac5e9a4ce9fa"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/evidence/sp-044/ai-dry-run-2026-12-19/README.md",
+          "sha256": "c7e80aad903d32b1ccc7618270c869a1b243579f6cc5d7cbeab3c1d321b942d0",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/8197c55f4e6d1980d24130d0d96e73f1d9010db2/docs/evidence/sp-044/ai-dry-run-2026-12-19/README.md"
+        },
+        {
+          "path": "docs/evidence/sp-044/ai-dry-run-2026-12-19/results.json",
+          "sha256": "3fdcef14d90111863248be113f00dc99ca08085f02ecdbc1934668b4763b7ee4",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/8197c55f4e6d1980d24130d0d96e73f1d9010db2/docs/evidence/sp-044/ai-dry-run-2026-12-19/results.json"
+        },
+        {
+          "path": "docs/evidence/sp-044/ai-dry-run-2026-12-19/selection.json",
+          "sha256": "13cff7ef007a2dd976abec99d49d1828063b2c1534c735c37d1c37d85d52f818",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/blob/8197c55f4e6d1980d24130d0d96e73f1d9010db2/docs/evidence/sp-044/ai-dry-run-2026-12-19/selection.json"
+        }
+      ]
+    }
+  ]
+}

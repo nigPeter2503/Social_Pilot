@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:44.348Z" hostname="BOB35306" time="0.115">
+  <properties/>
+  <testcase name="changingRevisionRejectsBothOldCallbacksAlreadyPostedToUi" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.02"/>
+  <testcase name="permissionIsExposedOnTheMetricAndRefreshError" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.004"/>
+  <testcase name="chartGapHasNoSnapshotAndMissingBaselineDoesNotBecomeZero" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.004"/>
+  <testcase name="successfulEmptyIsDistinctFromZero" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.0"/>
+  <testcase name="partialWeekAndFullSignedDeltaUseTheirPinnedProjections" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.002"/>
+  <testcase name="staleCacheAndEvidenceSurviveAnOfflineRefreshError" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.003"/>
+  <testcase name="reattachDoesNotRefreshAndCancelDropsCallbacks" classname="com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

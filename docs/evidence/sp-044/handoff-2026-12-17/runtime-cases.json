@@ -1,0 +1,112 @@
+{
+  "schema": "sp044-runtime-protocol/1",
+  "autoReply": "OFF",
+  "durableRuntime": "NOT_RUN",
+  "cases": [
+    {
+      "id": "OFF_ON_OFF",
+      "input": "OFFv1 → ONv2 classify → OFFv3 before claim",
+      "expected": "OFF; old decision invalidated; zero new claim/send",
+      "localSymbol": "PolicyTransitionHandoffTest",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    },
+    {
+      "id": "REDUCE_N",
+      "input": "ONv1 N10 used2 proposed → ONv2 N2 before claim",
+      "expected": "old proposal false; latest QUOTA; no refund of prior UNKNOWN",
+      "localSymbol": "PolicyTransitionHandoffTest",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    },
+    {
+      "id": "N_PLUS_ONE",
+      "input": "N successful/reserved; N+1 same local day",
+      "expected": "deny QUOTA",
+      "localSymbol": "AutoReplyPolicyTest.eleventhAndReducedNPlusOneAreDeniedWithSeparateChannelAndDay",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    },
+    {
+      "id": "TWO_JOBS_SAME_COMMENT",
+      "input": "two jobs same stable action identity",
+      "expected": "at most one durable claim/send; RAM fake evidence only",
+      "localSymbol": "AutoReplyPolicyTest.lastSlotAndTwoJobsSameCommentClaimAtMostOnce",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    },
+    {
+      "id": "TWO_JOBS_LAST_SLOT",
+      "input": "two distinct comments last daily slot",
+      "expected": "one reservation; same atomic transaction as claim",
+      "localSymbol": "AutoReplyPolicyTest.lastSlotAndTwoJobsSameCommentClaimAtMostOnce",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    },
+    {
+      "id": "RECONNECT_OUTCOME",
+      "input": "SUCCESS/UNKNOWN/IN_FLIGHT before reconnect + config/FAQ change",
+      "expected": "PRIOR_OUTCOME; tombstone remains by stable action identity",
+      "localSymbol": "PolicyTransitionHandoffTest",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    },
+    {
+      "id": "CALLBACK_DISCONNECT",
+      "input": "classify pending → disconnect A/r → late callback",
+      "expected": "no A claim/send/cache resurrection; B survives; r+1 respects prior outcome",
+      "localSymbol": "AutoReplyPolicyTest.optOutDisconnectConfigContentChangeAndLateCallbacksFailFinalGate",
+      "localEvidence": "PURE_POLICY_OR_TEST_FAKE",
+      "durableRuntime": "NOT_RUN",
+      "requiredEvidence": [
+        "currentConfigAndContext",
+        "transactionClaimQuota",
+        "sourceAttemptAndOutcome",
+        "restartAndReconnect",
+        "scopeCleanupA_B"
+      ]
+    }
+  ]
+}

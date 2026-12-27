@@ -1,0 +1,437 @@
+
+$ adb install -r -t D:\CNTT\mobile\tmp\execute-next-20261218/source/sp050/android/app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
+
+$ adb install -r -t D:\CNTT\mobile\tmp\execute-next-20261218/source/sp050/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+Performing Streamed Install
+Success
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.ReportUiKillDeviceTest -e phase seed -e runId sp050-1797590107595 -e deny false com.socialpilot.app.qa.sp050.test/com.socialpilot.app.feature.LifecycleProbeRunner
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportUiKillDeviceTest:
+INSTRUMENTATION_STATUS: test=historyAndSelectionRestoreAfterBackgroundSigkill
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaPhase=seed
+INSTRUMENTATION_STATUS: qaPid=2654
+INSTRUMENTATION_STATUS: qaSeedPid=2654
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyAndSelectionRestoreAfterBackgroundSigkill
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.209
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am start -W -n com.socialpilot.app.qa.sp050/com.socialpilot.app.qa.LifecycleQaLauncherActivity
+Starting: Intent { cmp=com.socialpilot.app.qa.sp050/com.socialpilot.app.qa.LifecycleQaLauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.socialpilot.app.qa.sp050/com.socialpilot.app.ui.report.WeeklyReportActivity
+TotalTime: 1076
+WaitTime: 1077
+Complete
+
+REGULAR_SEED_UI={"pid":2690,"frameworkSavedState":false,"ready":true,"loadCalls":0,"channel":"zz-report-sp050-1797590107595","week":"2026-12-07","zone":"Asia/Ho_Chi_Minh","result":"Tuần: 7 thg 12, 2026 00:00:00 → 14 thg 12, 2026 00:00:00 (Asia/Ho_Chi_Minh)\n\ndefinition: 30 COUNT\nDữ liệu đã xác minh\nNguồn: 8af7719b248e0236c12c45ea6a8ccf70c64a3e9d3b2052d9078f394c064dc156\n\nQuan sát — engagement\nTuần tới: xem lại nội dung — engagement\n","reportId":"report-zz-report-sp050-17975901075951","sourceKey":"cb0285ea0b9d5b0e928f65663bfae6bf4356293f9a04183845ef73570fb44b5f"}
+
+$ adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.android.launcher3/.uioverrides.QuickstepLauncher
+TotalTime: 38
+WaitTime: 51
+Complete
+
+$ adb shell ps
+USER           PID  PPID        VSZ    RSS WCHAN            ADDR S NAME
+root             1     0   10951488  14348 0                   0 S init
+root             2     0          0      0 0                   0 S [kthreadd]
+root             3     2          0      0 0                   0 S [pool_workqueue_release]
+root             4     2          0      0 0                   0 I [kworker/R-rcu_g]
+root             5     2          0      0 0                   0 I [kworker/R-slub_]
+root             6     2          0      0 0                   0 I [kworker/R-netns]
+root             8     2          0      0 0                   0 I [kworker/0:1-events]
+root             9     2          0      0 0                   0 I [kworker/0:0H-kverityd]
+root            10     2          0      0 0                   0 I [kworker/u4:0-ext4-rsv-conversion]
+root            11     2          0      0 0                   0 I [kworker/u4:1]
+root            12     2          0      0 0                   0 I [kworker/R-mm_pe]
+root            13     2          0      0 0                   0 I [rcu_tasks_kthread]
+root            14     2          0      0 0                   0 I [rcu_tasks_trace_kthread]
+root            15     2          0      0 0                   0 S [ksoftirqd/0]
+root            16     2          0      0 0                   0 I [rcu_preempt]
+root            17     2          0      0 0                   0 S [rcub/0]
+root            18     2          0      0 0                   0 S [rcu_exp_gp_kthread_worker]
+root            19     2          0      0 0                   0 S [rcu_exp_par_gp_kthread_worker]
+root            20     2          0      0 0                   0 S [migration/0]
+root            21     2          0      0 0                   0 S [idle_inject/0]
+root            22     2          0      0 0                   0 S [cpuhp/0]
+root            23     2          0      0 0                   0 S [cpuhp/1]
+root            24     2          0      0 0                   0 S [idle_inject/1]
+root            25     2          0      0 0                   0 S [migration/1]
+root            26     2          0      0 0                   0 S [ksoftirqd/1]
+root            29     2          0      0 0                   0 I [kworker/u5:0-writeback]
+root            30     2          0      0 0                   0 I [kworker/u6:0-events_unbound]
+root            31     2          0      0 0                   0 I [kworker/R-inet_]
+root            33     2          0      0 0                   0 S [kauditd]
+root            34     2          0      0 0                   0 S [khungtaskd]
+root            35     2          0      0 0                   0 S [oom_reaper]
+root            36     2          0      0 0                   0 I [kworker/R-write]
+root            37     2          0      0 0                   0 S [kcompactd0]
+root            38     2          0      0 0                   0 S [khugepaged]
+root            39     2          0      0 0                   0 I [kworker/R-crypt]
+root            40     2          0      0 0                   0 I [kworker/R-kbloc]
+root            41     2          0      0 0                   0 I [kworker/1:1-virtio_vsock]
+root            42     2          0      0 0                   0 I [kworker/R-edac-]
+root            43     2          0      0 0                   0 I [kworker/R-devfr]
+root            44     2          0      0 0                   0 S [watchdogd]
+root            45     2          0      0 0                   0 I [kworker/1:1H-kblockd]
+root            46     2          0      0 0                   0 S [kswapd0]
+root            47     2          0      0 0                   0 I [kworker/u7:0-hci0]
+root            48     2          0      0 0                   0 I [kworker/u8:0-fscrypt_read_queue]
+root            49     2          0      0 0                   0 I [kworker/u9:0-fscrypt_read_queue]
+root            50     2          0      0 0                   0 S [erofs_worker/0]
+root            51     2          0      0 0                   0 S [erofs_worker/1]
+root            52     2          0      0 0                   0 I [kworker/R-kthro]
+root            53     2          0      0 0                   0 S [dmabuf-deferred-free-worker]
+root            54     2          0      0 0                   0 I [kworker/R-nvme-]
+root            55     2          0      0 0                   0 I [kworker/R-nvme-]
+root            56     2          0      0 0                   0 I [kworker/R-nvme-]
+root            57     2          0      0 0                   0 I [kworker/R-uas]
+root            59     2          0      0 0                   0 I [kworker/R-dm_bu]
+root            60     2          0      0 0                   0 I [kworker/R-mld]
+root            61     2          0      0 0                   0 I [kworker/R-ipv6_]
+root            62     2          0      0 0                   0 I [kworker/R-kstrp]
+root            64     2          0      0 0                   0 S [khvcd]
+root            65     2          0      0 0                   0 S [hwrng]
+root            69     2          0      0 0                   0 S [jbd2/vdd1-8]
+root            70     2          0      0 0                   0 I [kworker/R-ext4-]
+root            71     2          0      0 0                   0 I [kworker/R-kdmfl]
+root            72     2          0      0 0                   0 I [kworker/R-kdmfl]
+root            73     2          0      0 0                   0 I [kworker/R-kdmfl]
+root            74     2          0      0 0                   0 I [kworker/R-kdmfl]
+root            75     2          0      0 0                   0 I [kworker/R-kdmfl]
+root            76     2          0      0 0                   0 I [kworker/R-kdmfl]
+root            77     2          0      0 0                   0 I [kworker/R-kveri]
+root            78     2          0      0 0                   0 I [kworker/R-ext4-]
+root            81     2          0      0 0                   0 I [kworker/R-ext4-]
+root            82     2          0      0 0                   0 I [kworker/R-ext4-]
+root            83     2          0      0 0                   0 I [kworker/R-ext4-]
+root            87     2          0      0 0                   0 I [kworker/0:4H-kblockd]
+root            88     2          0      0 0                   0 I [kworker/1:4H-kverityd]
+root            91     1   10820808   8052 0                   0 S init
+root            92     1   10929480   8948 0                   0 S ueventd
+root           144     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           145     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           147     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           148     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           149     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           151     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           153     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           154     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           157     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           158     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           159     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           160     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           162     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           165     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           166     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           167     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           170     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           174     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           178     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           180     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           184     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           186     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           187     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           189     2          0      0 0                   0 I [kworker/R-kdmfl]
+root           196     2          0      0 0                   0 I [kworker/R-ext4-]
+root           197     2          0      0 0                   0 I [kworker/R-ext4-]
+root           198     2          0      0 0                   0 I [kworker/u6:2-loop39]
+root           199     2          0      0 0                   0 I [kworker/R-ext4-]
+root           200     2          0      0 0                   0 I [kworker/R-ext4-]
+root           201     2          0      0 0                   0 I [kworker/R-ext4-]
+prng_seeder    206     1   10785056   6888 0                   0 S prng_seeder
+logd           208     1   10840972   7112 0                   0 S logd
+lmkd           209     1   10786336   4352 0                   0 S lmkd
+root           210     2          0      0 0                   0 I [kworker/R-cfg80]
+system         211     1   10813568   6640 0                   0 S servicemanager
+root           212     2          0      0 0                   0 S [sugov:0]
+system         213     1   10929876   7168 0                   0 S hwservicemanager
+root           214     2          0      0 0                   0 S [sugov:1]
+root           216     2          0      0 0                   0 S [psimon]
+root           221     1   10833664   3964 0                   0 S qemu-props
+root           223     2          0      0 0                   0 I [kworker/1:2-virtio_vsock]
+root           224     2          0      0 0                   0 S [irq/18-goldfish_pipe_dprctd]
+root           229     1   10817828   9848 0                   0 S vold
+root           233     2          0      0 0                   0 I [kworker/R-kdmfl]
+system         239     1   10854988   5740 0                   0 S android.system.suspend-service
+keystore       240     1   10949592  15804 0                   0 S keystore2
+nobody         241     1   10904580   8928 0                   0 S android.hardware.security.keymint-service
+system         244     1   10903060   7648 0                   0 S android.hardware.gatekeeper-service.nonsecure
+root           247     2          0      0 0                   0 I [kworker/R-usbip]
+root           257     2          0      0 0                   0 I [kworker/R-blk_c]
+root           260     2          0      0 0                   0 I [kworker/u9:2-fscrypt_read_queue]
+root           265     2          0      0 0                   0 I [kworker/u8:1-fscrypt_read_queue]
+root           266     2          0      0 0                   0 S [jbd2/dm-53-8]
+root           267     2          0      0 0                   0 I [kworker/R-ext4-]
+tombstoned     272     1   10820120   3456 0                   0 S tombstoned
+root           278     2          0      0 0                   0 I [kworker/0:3-kdmflush/254:53]
+root           329     2          0      0 0                   0 I [kworker/R-ext4-]
+root           330     2          0      0 0                   0 I [kworker/R-ext4-]
+root           331     2          0      0 0                   0 I [kworker/R-ext4-]
+root           332     2          0      0 0                   0 I [kworker/R-kveri]
+root           333     2          0      0 0                   0 I [kworker/R-ext4-]
+root           335     2          0      0 0                   0 I [kworker/R-ext4-]
+root           336     2          0      0 0                   0 I [kworker/R-ext4-]
+root           337     2          0      0 0                   0 I [kworker/R-ext4-]
+root           338     2          0      0 0                   0 I [kworker/R-ext4-]
+root           339     2          0      0 0                   0 I [kworker/R-ext4-]
+root           340     2          0      0 0                   0 I [kworker/R-ext4-]
+root           341     2          0      0 0                   0 I [kworker/R-ext4-]
+root           342     2          0      0 0                   0 I [kworker/R-ext4-]
+root           343     2          0      0 0                   0 I [kworker/R-ext4-]
+root           344     2          0      0 0                   0 I [kworker/R-ext4-]
+root           345     2          0      0 0                   0 I [kworker/R-ext4-]
+root           346     2          0      0 0                   0 I [kworker/R-ext4-]
+root           347     2          0      0 0                   0 I [kworker/R-ext4-]
+root           348     2          0      0 0                   0 I [kworker/R-ext4-]
+root           349     2          0      0 0                   0 I [kworker/R-ext4-]
+root           350     2          0      0 0                   0 I [kworker/R-ext4-]
+root           351     2          0      0 0                   0 I [kworker/R-ext4-]
+root           352     2          0      0 0                   0 I [kworker/R-ext4-]
+root           353     2          0      0 0                   0 I [kworker/R-ext4-]
+root           354     2          0      0 0                   0 I [kworker/R-kveri]
+root           355     2          0      0 0                   0 I [kworker/R-kveri]
+root           356     2          0      0 0                   0 I [kworker/R-kveri]
+root           357     2          0      0 0                   0 I [kworker/R-ext4-]
+root           358     2          0      0 0                   0 I [kworker/R-kveri]
+root           359     2          0      0 0                   0 I [kworker/R-ext4-]
+root           360     2          0      0 0                   0 I [kworker/R-kveri]
+root           361     2          0      0 0                   0 I [kworker/R-ext4-]
+root           362     2          0      0 0                   0 I [kworker/R-kveri]
+root           363     2          0      0 0                   0 I [kworker/R-ext4-]
+root           364     2          0      0 0                   0 I [kworker/R-kveri]
+root           365     2          0      0 0                   0 I [kworker/R-kveri]
+root           366     2          0      0 0                   0 I [kworker/R-ext4-]
+root           367     2          0      0 0                   0 I [kworker/R-kveri]
+root           368     2          0      0 0                   0 I [kworker/R-ext4-]
+root           369     2          0      0 0                   0 I [kworker/R-ext4-]
+root           370     2          0      0 0                   0 I [kworker/R-ext4-]
+root           371     2          0      0 0                   0 I [kworker/R-kveri]
+root           372     2          0      0 0                   0 I [kworker/R-ext4-]
+root           373     2          0      0 0                   0 I [kworker/R-kveri]
+root           375     2          0      0 0                   0 I [kworker/R-kveri]
+root           376     2          0      0 0                   0 I [kworker/R-kveri]
+root           377     2          0      0 0                   0 I [kworker/R-kveri]
+root           378     2          0      0 0                   0 I [kworker/R-ext4-]
+root           379     2          0      0 0                   0 I [kworker/R-ext4-]
+root           380     2          0      0 0                   0 I [kworker/R-ext4-]
+root           381     2          0      0 0                   0 I [kworker/R-ext4-]
+root           382     2          0      0 0                   0 I [kworker/R-kveri]
+root           383     2          0      0 0                   0 I [kworker/R-kveri]
+root           384     2          0      0 0                   0 I [kworker/R-ext4-]
+root           385     2          0      0 0                   0 I [kworker/R-kveri]
+root           386     2          0      0 0                   0 I [kworker/u6:3]
+root           387     2          0      0 0                   0 I [kworker/R-ext4-]
+root           388     2          0      0 0                   0 I [kworker/R-kveri]
+root           389     2          0      0 0                   0 I [kworker/R-ext4-]
+root           390     2          0      0 0                   0 I [kworker/R-ext4-]
+root           391     2          0      0 0                   0 I [kworker/R-kveri]
+root           392     2          0      0 0                   0 I [kworker/R-kveri]
+root           393     2          0      0 0                   0 I [kworker/R-kveri]
+root           394     2          0      0 0                   0 I [kworker/R-ext4-]
+root           395     2          0      0 0                   0 I [kworker/R-kveri]
+root           396     2          0      0 0                   0 I [kworker/R-ext4-]
+root           397     2          0      0 0                   0 I [kworker/R-ext4-]
+root           398     2          0      0 0                   0 I [kworker/R-ext4-]
+root           399     2          0      0 0                   0 I [kworker/R-ext4-]
+root           400     2          0      0 0                   0 I [kworker/R-kveri]
+root           401     2          0      0 0                   0 I [kworker/R-ext4-]
+root           402     2          0      0 0                   0 I [kworker/R-ext4-]
+root           434     1   10953984  13040 0                   0 S netd
+statsd         436     1   10771276   6780 0                   0 S statsd
+root           437     1   15281316 193776 0                   0 S zygote64
+system         444     1   10767148   4348 0                   0 S android.hidl.allocator@1.0-service
+audioserver    445     1   10928376  15764 0                   0 S android.hardware.audio.service
+system         446     1   10954812  11212 0                   0 S android.hardware.camera.provider.ranchu
+system         447     1   10974728  17940 0                   0 S android.hardware.camera.provider@2.7-service-google
+system         448     1   10875864  12740 0                   0 S android.hardware.graphics.allocator-service.ranchu
+system         449     1   10870788   6512 0                   0 S android.hardware.health-service.example
+media          450     1   11006856  17232 0                   0 S android.hardware.media.c2@1.0-service-goldfish
+radio          451     1   10847896   8772 0                   0 S android.hardware.radio-service.ranchu
+system         454     1   10818380   7492 0                   0 S android.hardware.sensors-service.multihal
+system         455     1   10817192   5464 0                   0 S android.hardware.usb-service.example
+wifi           456     1   10939084   7252 0                   0 S android.hardware.wifi-service
+bluetooth      457     1   10765296   6324 0                   0 S android.hardware.bluetooth-service.default
+system         458     1   10899640  16076 0                   0 S android.hardware.graphics.composer3-service.ranchu
+nobody         459     1   10871520   7240 0                   0 S android.hardware.identity-service.example
+nobody         460     1   10816984   5624 0                   0 S android.hardware.lights-service.example
+hsm            461     1   10785964   4568 0                   0 S android.hardware.authsecret-service.example
+root           462   434   10795716   3792 0                   0 S iptables-restore
+media          463     1   10767260   4448 0                   0 S android.hardware.cas-service.example
+root           467   434   10781380   3712 0                   0 S ip6tables-restore
+context_hub    469     1   10897956   5348 0                   0 S android.hardware.contexthub-service.example
+system         470     1   10867568  11252 0                   0 S android.hardware.neuralnetworks-service-sample-all
+system         475     1   10918512   9180 0                   0 S android.hardware.neuralnetworks-service-sample-limited
+system         478     1   10933048  10980 0                   0 S android.hardware.neuralnetworks-shim-service-sample
+nobody         479     1   10801208   5712 0                   0 S android.hardware.power-service.example
+system         480     1   10836292   5352 0                   0 S android.hardware.power.stats-service.example
+system         481     1   10759476   4352 0                   0 S android.hardware.rebootescrow-service.default
+nobody         483     1   10806604   4708 0                   0 S android.hardware.thermal-service.example
+thread_network 487     1   10839392   4604 0                   0 S android.hardware.threadnetwork-service
+nobody         493     1   10822140   5356 0                   0 S android.hardware.vibrator-service.example
+audioserver    500     1   11261640  29816 0                   0 S audioserver
+credstore      503     1   10885320   8292 0                   0 S credstore
+gpu_service    508     1   10854520   9040 0                   0 S gpuservice
+system         510     1   11027716  33928 0                   0 S surfaceflinger
+shell          519     1   10916544  10956 0                   0 S adbd
+uwb            520     1   10842624   5236 0                   0 S android.hardware.uwb-service
+mdnsr          532     1   10756820   3840 0                   0 S mdnsd
+nobody         534     1   10779552   4224 0                   0 S traced_probes
+nobody         539     1   10808496   7036 0                   0 S traced
+logd           549     1   10768900   4732 0                   0 S logcat
+bluetooth      550     1   10794808   4084 0                   0 S bt_vhci_forwarder
+cameraserver   551     1   11309148  28860 0                   0 S cameraserver
+incidentd      554     1   10853220   5884 0                   0 S incidentd
+root           555     1   10807328   7876 0                   0 S installd
+mediaex        556     1   11256404  29588 0                   0 S media.extractor
+media          567     1   10818276   9144 0                   0 S media.metrics
+media          569     1   11553876  32012 0                   0 S mediaserver
+root           572     1   10856960   6400 0                   0 S storaged
+wifi           575     1   10844332   7792 0                   0 S wificond
+mediacodec     577     1   11863396  42656 0                   0 S media.swcodec
+system         588     1   10875220   7048 0                   0 S gatekeeperd
+root           599     2          0      0 0                   0 I [kworker/u7:2-hci0]
+system         646   437   18939700 412620 0                   0 S system_server
+system         837     1   10784692   5620 0                   0 S android.hardware.biometrics.fingerprint-service.ranchu
+thread_network 858     1   10869396   7676 0                   0 S ot-daemon
+wifi           869     1   10958320  11432 0                   0 S wpa_supplicant
+u0_a124        883   437   16488744 248044 0                   0 S com.android.systemui
+gps            937     1   10828892   6092 0                   0 S android.hardware.gnss-service.ranchu
+network_stack  965   437   16280196 129528 0                   0 S com.android.networkstack.process
+secure_element 982   437   16263680 108560 0                   0 S com.android.se
+webview_zygote 992   437   34096760 104380 0                   0 S webview_zygote
+radio         1009   437   16328048 156716 0                   0 S com.android.phone
+system        1025   437   16432616 160312 0                   0 S com.android.settings
+bluetooth     1037   437   16359920 145792 0                   0 S com.android.bluetooth
+u0_a136       1074   437   16305440 130608 0                   0 S com.android.permissioncontroller
+u0_a130       1149   437   16280504 120436 0                   0 S com.android.cellbroadcastreceiver.module
+u0_a121       1227   437   16341392 189272 0                   0 S com.android.launcher3
+u0_a99        1283   437   16279676 115520 0                   0 S com.android.dialer
+u0_a126       1332   437   16275536 113996 0                   0 S android.ext.services
+u0_a113       1355   437   16380312 136120 0                   0 S com.android.inputmethod.latin
+u0_a141       1382   437   16330636 143252 0                   0 S com.android.providers.media.module
+system        1398   437   16262512 106680 0                   0 S com.android.emulator.multidisplay
+u0_a84        1420   437   16667888 104364 0                   0 S com.android.printspooler
+u0_a102       1421   437   16666304 101804 0                   0 S com.android.music
+u0_a108       1438   437   16666376 103212 0                   0 S com.android.quicksearchbox
+u0_a63        1463   437   16273360 120048 0                   0 S android.process.acore
+u0_a62        1491   437   16277408 121204 0                   0 S android.process.media
+system        1504   437   16337380 112272 0                   0 S com.android.keychain
+u0_a89        1533   437   16265956 106460 0                   0 S com.android.traceur
+u0_a126       1597   437   16676932 108716 0                   0 S .adservices
+u0_a100       1620   437   16670724 106924 0                   0 S com.android.imsserviceentitlement
+u0_a107       1642   437   16263088 102772 0                   0 S com.android.calendar
+u0_a106       1658   437   17461380 105236 0                   0 S com.android.camera2
+u0_a101       1680   437   16270584 107056 0                   0 S com.android.contacts
+u0_a73        1697   437   16274720 107968 0                   0 S com.android.devicediagnostics
+system        1709   437   16266888 103964 0                   0 S com.android.dynsystem
+u0_a128       1727   437   16261924 102528 0                   0 S com.android.federatedcompute.services
+system        1740   437   16266888 104056 0                   0 S com.android.dynsystem:dynsystem
+u0_a133       1756   437   16274432 104896 0                   0 S com.android.healthconnect.controller
+u0_a67        1769   437   16266936 106512 0                   0 S com.android.managedprovisioning
+u0_a112       1781   437   16272960 118448 0                   0 S com.android.messaging
+u0_a127       1800   437   16263640 102684 0                   0 S com.android.ondevicepersonalization.services
+system        1810   437   16266780 104864 0                   0 S com.android.localtransport
+u0_a75        1828   437   16264400 104024 0                   0 S com.android.packageinstaller
+u0_a78        1842   437   16264132 110444 0                   0 S com.android.providers.calendar
+u0_a146       1857   437   16274828 116968 0                   0 S com.android.rkpdapp
+shell         1871   437   16263532 102936 0                   0 S com.android.shell
+u0_a116       1894   437   16270548 110960 0                   0 S com.android.statementservice
+u0_a140       1907   437   16670784 103596 0                   0 S com.android.photopicker
+u0_a66        1924   437   16664948 104092 0                   0 S com.android.externalstorage
+shell         1965   519   10799436   5100 unix_stream_read_generic 0 S abb
+artd          1974     1   10874744  10324 0                   0 S artd
+root          2164     2          0      0 0                   0 I [kworker/u5:4-events_unbound]
+root          2351     2          0      0 0                   0 I [kworker/1:0-virtio_vsock]
+root          2452     2          0      0 0                   0 I [kworker/0:0]
+root          2620     2          0      0 0                   0 I [kworker/u5:1-events_unbound]
+root          2621     2          0      0 0                   0 I [kworker/1:3-virtio_vsock]
+u0_a172       2690   437   16786136 207136 0                   0 S com.socialpilot.app.qa.sp050
+shell         2749   519   10812436   5144 0                   0 R ps
+
+HOST_READY seedPid=2690 STOPPED=true
+
+$ adb shell run-as com.socialpilot.app.qa.sp050 kill -9 2690
+
+UNINSTRUMENTED_APP_SIGKILL=true
+
+$ adb shell am start -W -n com.socialpilot.app.qa.sp050/com.socialpilot.app.qa.LifecycleQaLauncherActivity
+Starting: Intent { cmp=com.socialpilot.app.qa.sp050/com.socialpilot.app.qa.LifecycleQaLauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: COLD
+Activity: com.socialpilot.app.qa.sp050/com.socialpilot.app.ui.report.WeeklyReportActivity
+TotalTime: 856
+WaitTime: 859
+Complete
+
+REGULAR_RELAUNCH_UI={"pid":2759,"frameworkSavedState":true,"ready":false,"loadCalls":0,"channel":"aa-other-sp050-1797589475021","week":"2026-12-07","zone":"Asia/Ho_Chi_Minh","result":"Report cancelled."}
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.ReportUiKillDeviceTest -e phase recover -e runId sp050-1797590107595 -e deny false com.socialpilot.app.qa.sp050.test/com.socialpilot.app.feature.LifecycleProbeRunner
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportUiKillDeviceTest:
+INSTRUMENTATION_STATUS: test=historyAndSelectionRestoreAfterBackgroundSigkill
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: UI must recover from the store
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ReportUiKillDeviceTest.historyAndSelectionRestoreAfterBackgroundSigkill(ReportUiKillDeviceTest.java:45)
+
+INSTRUMENTATION_STATUS: stream=
+Error in historyAndSelectionRestoreAfterBackgroundSigkill(com.socialpilot.app.feature.ReportUiKillDeviceTest):
+java.lang.AssertionError: UI must recover from the store
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ReportUiKillDeviceTest.historyAndSelectionRestoreAfterBackgroundSigkill(ReportUiKillDeviceTest.java:45)
+
+INSTRUMENTATION_STATUS: test=historyAndSelectionRestoreAfterBackgroundSigkill
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.024
+There was 1 failure:
+1) historyAndSelectionRestoreAfterBackgroundSigkill(com.socialpilot.app.feature.ReportUiKillDeviceTest)
+java.lang.AssertionError: UI must recover from the store
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ReportUiKillDeviceTest.historyAndSelectionRestoreAfterBackgroundSigkill(ReportUiKillDeviceTest.java:45)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

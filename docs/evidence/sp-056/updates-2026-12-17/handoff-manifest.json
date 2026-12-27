@@ -1,0 +1,129 @@
+{
+  "schema": "sp056-delivery-manifest/1",
+  "status": "PREPARED_NOT_FINAL_PACKAGE",
+  "rc": null,
+  "locked": false,
+  "android": {
+    "sourceSha": null,
+    "apkUrl": null,
+    "apkSha256": null,
+    "certificateSha256": null,
+    "applicationId": null,
+    "versionCode": null,
+    "baseUrl": null
+  },
+  "backend": {
+    "sourceSha": null,
+    "jarUrl": null,
+    "jarSha256": null,
+    "httpsEndpoint": null,
+    "callbackUri": null,
+    "healthEvidence": null
+  },
+  "devices": [
+    {
+      "owner": null,
+      "model": null,
+      "api": null,
+      "installMode": null,
+      "installedApkSha256": null
+    }
+  ],
+  "ownerSignoff": {
+    "Minh": null,
+    "Dat": null,
+    "Thien": null,
+    "Nghi": null
+  },
+  "testCases": {
+    "matrix": "docs/evidence/sp-056/matrix.json",
+    "storyboard": "docs/evidence/sp-056/updates-2026-12-17/storyboard-steps.json",
+    "sameRcResults": null,
+    "sp052Acceptance": null
+  },
+  "video": {
+    "url": null,
+    "sha256": null,
+    "status": "NOT_RECORDED",
+    "recordedRc": null,
+    "openedBy": null,
+    "openedAt": null,
+    "playbackResult": null
+  },
+  "slides": {
+    "url": null,
+    "sourceRc": null,
+    "openedBy": null
+  },
+  "reproduction": {
+    "secondMachine": null,
+    "cleanInstall": null,
+    "upgrade": null,
+    "readmeCommands": "scripts/sp058-package.ps1",
+    "status": "NOT_RUN"
+  },
+  "products": [
+    {
+      "name": "APK Android",
+      "owner": "Thiện/SP058",
+      "required": "APK hash after extraction + signer + install/smoke",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Mã nguồn Android/backend",
+      "owner": "Thiện/Minh",
+      "required": "same pinned revisions, both Gradle wrappers and locked dependencies",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Proposal/yêu cầu/truy vết",
+      "owner": "Nghị/SP056",
+      "required": "44 results + signoff + two optional separately",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Kiến trúc/model/luồng",
+      "owner": "Đạt/SP057 + owners",
+      "required": "matching schema/migrations/AI/OAuth/approval/sync",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Môi trường/vận hành",
+      "owner": "Minh/Đạt/Thiện",
+      "required": "JDK/SDK/HTTPS/callback/BYOK and receiver-machine reproduction",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Tests/kết quả/hạn chế",
+      "owner": "Minh/SP052 + Nghị",
+      "required": "CI/local/device/live per source, no overlapping totals",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Báo cáo/đóng góp",
+      "owner": "Đạt/SP057",
+      "required": "merged report reused; update new evidence only",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Slides/demo/video",
+      "owner": "Thiện/SP058 + Minh/SP059 + Nghị/SP056",
+      "required": "same RC; replayed and opened by receiver",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    }
+  ],
+  "historicalQaReference": {
+    "sourceSha": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+    "capture": "docs/evidence/sp-056/updates-2026-12-15/qa-sp052.json",
+    "isFinalRc": false,
+    "independentlyInstalledThisTurn": false
+  }
+}

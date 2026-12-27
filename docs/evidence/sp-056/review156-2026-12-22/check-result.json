@@ -1,0 +1,487 @@
+{
+  "reviewHead": "780e36a417d344fce8b7ef150313933930fa6541",
+  "results": [
+    {
+      "id": "E001",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/evidence/sp-053-quick-tunnel-verification-2026-11-29.md",
+      "match": true
+    },
+    {
+      "id": "E002",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/social-contract.md",
+      "match": true
+    },
+    {
+      "id": "E003",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/evidence/sp-031-offline-briefs.md",
+      "match": true
+    },
+    {
+      "id": "E004",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/ai-channel-images-contract.md",
+      "match": true
+    },
+    {
+      "id": "E005",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/agent-checkpoint-mapping.md",
+      "match": true
+    },
+    {
+      "id": "E006",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/agent-pipeline-text-stages.md",
+      "match": true
+    },
+    {
+      "id": "E007",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-034-agent-log-scope.md",
+      "match": true
+    },
+    {
+      "id": "E008",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-035-brief-form.md",
+      "match": true
+    },
+    {
+      "id": "E009",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-036-editor-preview.md",
+      "match": true
+    },
+    {
+      "id": "E010",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-065-instagram-oauth-verification.md",
+      "match": true
+    },
+    {
+      "id": "E011",
+      "source": "6dd2987ab01faba168753ee55ecdf50989caab69",
+      "file": "docs/sp-042-review-readiness-2026-12-12.md",
+      "match": true
+    },
+    {
+      "id": "E012",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-041-live-verification-2026-12-01.md",
+      "match": true
+    },
+    {
+      "id": "E013",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-045-seven-get-resume-2026-12-11.md",
+      "match": true
+    },
+    {
+      "id": "E014",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-045-follower-live-verification.md",
+      "match": true
+    },
+    {
+      "id": "E015",
+      "source": "1bf441e9f86ea993cb1ec18eba6a3989d4563596",
+      "file": "docs/sp-046-review-readiness-2026-12-12.md",
+      "match": true
+    },
+    {
+      "id": "E016",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/ai-provider-contract.md",
+      "match": true
+    },
+    {
+      "id": "E017",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/evidence/sp-027-device-check-2026-11-23.md",
+      "match": true
+    },
+    {
+      "id": "E018",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/ai-model-usage-contract.md",
+      "match": true
+    },
+    {
+      "id": "E019",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/evidence/sp-029-device-check-2026-11-23.md",
+      "match": true
+    },
+    {
+      "id": "E020",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-030-fallback-admission.md",
+      "match": true
+    },
+    {
+      "id": "E021",
+      "source": "45cb2f9f045330fcfe3a1b2dd9f5cd430c665ae1",
+      "file": "docs/sp-051-language-offline.md",
+      "match": true
+    },
+    {
+      "id": "E022",
+      "source": "173d57970c70aa618eea737516dbc0cc402fb6b4",
+      "file": "docs/evidence/sp-043/checks.json",
+      "match": true
+    },
+    {
+      "id": "E023",
+      "source": "3b91754a262169ef875d25ea3b75581d783ff228",
+      "file": "docs/evidence/sp-044/checks.json",
+      "match": true
+    },
+    {
+      "id": "E024",
+      "source": "7fdbf24d1d408d77d307096c9dabd357ff531218",
+      "file": "docs/evidence/sp-048/checks.json",
+      "match": true
+    },
+    {
+      "id": "E025",
+      "source": "b8b127a2aba605aae3024736b7b43d5aaae20e97",
+      "file": "docs/evidence/sp-050/checks.json",
+      "match": true
+    },
+    {
+      "id": "E026",
+      "source": "b97979ce1b63285fb18d66af071cc5cfd8f10144",
+      "file": "docs/evidence/sp-043/checks.json",
+      "match": true
+    },
+    {
+      "id": "E027",
+      "source": "4d085dd125c7407331808048a3a1173a022833a2",
+      "file": "docs/evidence/sp-044/checks.json",
+      "match": true
+    },
+    {
+      "id": "E028",
+      "source": "7dc155f4ffa75e8bee19a282b67f00eb70a8c00c",
+      "file": "docs/evidence/sp-048/checks.json",
+      "match": true
+    },
+    {
+      "id": "E029",
+      "source": "dd1022cde63c956b4d305817743ea361bed382e3",
+      "file": "docs/evidence/sp-050/checks.json",
+      "match": true
+    },
+    {
+      "id": "E030",
+      "source": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "file": "docs/evidence/sp-057-working-update-2026-12-15.md",
+      "match": true
+    },
+    {
+      "id": "E031",
+      "source": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "file": "docs/evidence/sp-030-034-offline-2026-12-15.md",
+      "match": true
+    },
+    {
+      "id": "E032",
+      "source": "e5aec79fcc00f8d8c2d1644fd01fd35fd6032ce2",
+      "file": "docs/evidence/sp-031-2026-12-15.txt",
+      "match": true
+    },
+    {
+      "id": "E033",
+      "source": "b92c47c10c88a2a960648b48df91f593f3d2d6e1",
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/data/ai/pipeline/ChannelPackageHandoffDeviceTest.java",
+      "match": true
+    },
+    {
+      "id": "E034",
+      "source": "d74a9bfddfe2958481a1126598a5f69c9663c655",
+      "file": "android/app/src/test/java/com/socialpilot/app/qa/inbox/InboxRequestGateTest.java",
+      "match": true
+    },
+    {
+      "id": "E035",
+      "source": "bdabb0863b0b2e674f3b67a2439f07fce69cb0c9",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/commentai/CommentResponse.java",
+      "match": true
+    },
+    {
+      "id": "E036",
+      "source": "c40b22e8c6fb321bf9ae2794a7e16c6357cb3897",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalCalculator.java",
+      "match": true
+    },
+    {
+      "id": "E037",
+      "source": "1f19ee68a24f7cc144722ff9f8af3e621c8c4c49",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "match": true
+    },
+    {
+      "id": "E038",
+      "source": "e96ae29ed4eda7e12511a2acb048f0f08cfd99dc",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/goal/GoalReadEnvelope.java",
+      "match": true
+    },
+    {
+      "id": "E039",
+      "source": "e96ae29ed4eda7e12511a2acb048f0f08cfd99dc",
+      "file": "docs/evidence/sp-048/read-envelope-execution-2026-12-15.json",
+      "match": true
+    },
+    {
+      "id": "E040",
+      "source": "87d4bf182ca1243bec5e66ae000eb2482028c222",
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "match": true
+    },
+    {
+      "id": "E041",
+      "source": "87d4bf182ca1243bec5e66ae000eb2482028c222",
+      "file": "docs/evidence/sp-050/read-envelope-execution-2026-12-15.json",
+      "match": true
+    },
+    {
+      "id": "E042",
+      "source": "2dc8d4258c03403ec157900fec062a29e37974b1",
+      "file": "docs/evidence/sp-056/updates-2026-12-15/qa-sp052.json",
+      "match": true
+    },
+    {
+      "id": "E043",
+      "source": "fd6aaaba488a13eb6e87cb5a499d8dd956fac35f",
+      "file": "docs/handoffs/sp046-observed-storage-readback-2026-12-15.md",
+      "match": true
+    },
+    {
+      "id": "E044",
+      "source": "4b85e1ad04f51c7be0cd2e28197559495f95e0f3",
+      "file": "docs/handoffs/sp043-reply-identity-storage-2026-12-15.md",
+      "match": true
+    },
+    {
+      "id": "E045",
+      "source": "08c136c232d863fbee02a76d72b72d56944ae626",
+      "file": "docs/handoffs/sp044-shared-claim-mapping-2026-12-15.md",
+      "match": true
+    },
+    {
+      "id": "E046",
+      "source": "906263c3cefd1a8ec8c762c33b1fde56e571caec",
+      "file": "docs/handoffs/sp050-source-mapping-inventory-2026-12-15.md",
+      "match": true
+    },
+    {
+      "id": "E047",
+      "source": "e637dccf6315e97a8517b7f01d3c246753959671",
+      "file": "docs/sp-057-project-report.md",
+      "match": true
+    },
+    {
+      "id": "E048",
+      "source": "c2fde56fca1a1cd5e554e96013e4265a6f59c938",
+      "file": "docs/evidence/sp-056/updates-2026-12-16/independent-review.json",
+      "match": true
+    },
+    {
+      "id": "E049",
+      "source": "c2fde56fca1a1cd5e554e96013e4265a6f59c938",
+      "file": "docs/evidence/sp-056/updates-2026-12-16/sync-checks.json",
+      "match": true
+    },
+    {
+      "id": "E050",
+      "source": "1f74454e8a49155520e423a8b1e46a76a5f8cf2a",
+      "file": "docs/evidence/sp-048/source-mapping-2026-12-17/results.json",
+      "match": true
+    },
+    {
+      "id": "E051",
+      "source": "be07c145857755b8ca5fd412e46705350e563728",
+      "file": "docs/evidence/sp-048/consumer-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E052",
+      "source": "4e0b8d013dba422e1f69e23167541afd828925ff",
+      "file": "docs/evidence/sp-046/handoff-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E053",
+      "source": "bdd9ede377f8c53f812c7f2d2ccf403d07ae2d09",
+      "file": "docs/evidence/sp-043/handoff-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E054",
+      "source": "3a1002e7d3f3c078c2758166059d2bb2d6f168cd",
+      "file": "docs/evidence/sp-044/handoff-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E055",
+      "source": "40698d654ec491053ddc0c07577daf41c5363e2e",
+      "file": "docs/evidence/sp-050/handoff-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E056",
+      "source": "afd105dab63e67f1b63ce07d8460350c1347d1ee",
+      "file": "docs/evidence/sp-048/owner-fix-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E057",
+      "source": "2785ce5399f8c798c0b55291da5ee83051e436d8",
+      "file": "docs/evidence/sp-050/owner-fix-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E058",
+      "source": "90ca6ac527b5c98e06351e74ad4d9af239bedf87",
+      "file": "docs/evidence/sp-043/owner-fix-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E059",
+      "source": "07b67ce811a14a8564335b6e5854a3bd33b0a904",
+      "file": "docs/evidence/sp-044/owner-fix-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E060",
+      "source": "2e63d5b0d55525532eac5f72fc2a3f0e9186c18f",
+      "file": "docs/evidence/sp-046/owner-fix-2026-12-17/execution.json",
+      "match": true
+    },
+    {
+      "id": "E061",
+      "source": "36d8518de0d9777877645ea32693e5cb2c1847f5",
+      "file": "docs/evidence/sp-050/implementation-2026-12-17/execution.json",
+      "match": true,
+      "copyMatch": true
+    },
+    {
+      "id": "E062",
+      "source": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "file": "docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+      "match": true,
+      "copyMatch": true
+    },
+    {
+      "id": "E063",
+      "source": "70b1770b8422c0b18c8821a00e5998c2dfd4229d",
+      "file": "docs/evidence/sp-048/implementation-2026-12-17/execution.json",
+      "match": true,
+      "copyMatch": true
+    },
+    {
+      "id": "E064",
+      "source": "77391a30b00b806e8ba9152dbc5c3c942d4ff323",
+      "file": "docs/evidence/sp-046/implementation-2026-12-17/execution.json",
+      "match": true,
+      "copyMatch": true
+    },
+    {
+      "id": "E065",
+      "source": "1f203ce9ce81714a70efded835856d86c63e0a9c",
+      "file": "docs/evidence/sp-044/implementation-2026-12-17/execution.json",
+      "match": true,
+      "copyMatch": true
+    }
+  ],
+  "matrices": [
+    {
+      "sha": "d6273a8b0b656620b0171c63044a059cd663515c",
+      "version": "working-2026-12-13-v2",
+      "rc": null,
+      "locked": false,
+      "groups": {
+        "required": {
+          "rows": 44,
+          "unique": 44,
+          "counts": {
+            "MỘT_PHẦN": 19,
+            "CHƯA_KẾT_LUẬN": 20,
+            "BỊ_CHẶN": 5
+          }
+        },
+        "optional": {
+          "rows": 2,
+          "unique": 2,
+          "counts": {
+            "CHƯA_KẾT_LUẬN": 2
+          }
+        }
+      }
+    },
+    {
+      "sha": "17a349ea533aa301da245deed172ea9f0c6cd5c4",
+      "version": "working-2026-12-17-v9",
+      "rc": null,
+      "locked": false,
+      "groups": {
+        "required": {
+          "rows": 44,
+          "unique": 44,
+          "counts": {
+            "MỘT_PHẦN": 19,
+            "CHƯA_KẾT_LUẬN": 20,
+            "BỊ_CHẶN": 5
+          }
+        },
+        "optional": {
+          "rows": 2,
+          "unique": 2,
+          "counts": {
+            "CHƯA_KẾT_LUẬN": 2
+          }
+        }
+      }
+    },
+    {
+      "sha": "HEAD",
+      "version": "working-2026-12-17-v9",
+      "rc": null,
+      "locked": false,
+      "groups": {
+        "required": {
+          "rows": 44,
+          "unique": 44,
+          "counts": {
+            "MỘT_PHẦN": 19,
+            "CHƯA_KẾT_LUẬN": 20,
+            "BỊ_CHẶN": 5
+          }
+        },
+        "optional": {
+          "rows": 2,
+          "unique": 2,
+          "counts": {
+            "CHƯA_KẾT_LUẬN": 2
+          }
+        }
+      }
+    }
+  ],
+  "logs": [
+    {
+      "path": "build.txt",
+      "match": true
+    },
+    {
+      "path": "instrumentation.txt",
+      "match": true
+    }
+  ],
+  "links": 42,
+  "broken": [],
+  "execution": "Offline document/blob checks only; no Android/backend/provider tests rerun"
+}

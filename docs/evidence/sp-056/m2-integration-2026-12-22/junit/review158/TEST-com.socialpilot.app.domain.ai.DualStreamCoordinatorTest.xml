@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:44.026Z" hostname="BOB35306" time="0.057">
+  <properties/>
+  <testcase name="rotateAndRestoreDoNotSubmitAgainAndCoalesceSnapshots" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.016"/>
+  <testcase name="executorRejectionReleasesBothReservations" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.006"/>
+  <testcase name="abnormalProviderExitAndSequenceGapFailIndependently" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.008"/>
+  <testcase name="cancelStopsFutureAndTransportAndRetryRejectsOldCallbacks" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.008"/>
+  <testcase name="rejectsAWithoutStoppingBAndAcceptsFreshRetry" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.006"/>
+  <testcase name="ledgerFailureDoesNotDispatchAOrBlockB" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.005"/>
+  <testcase name="cancellingQueuedFuturesReleasesBeforeDispatch" classname="com.socialpilot.app.domain.ai.DualStreamCoordinatorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

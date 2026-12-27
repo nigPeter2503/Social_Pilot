@@ -1,0 +1,23 @@
+{
+  "kind": "MO_PHONG",
+  "version": "faq-fixture-v1",
+  "approvedBy": "SYNTHETIC_TEST_OWNER_ONLY",
+  "productionApproval": null,
+  "items": [
+    {
+      "id": "hours",
+      "question": "When is the workshop?",
+      "answer": "Please see the published workshop schedule."
+    },
+    {
+      "id": "gio",
+      "question": "Lịch workshop?",
+      "answer": "Vui lòng xem lịch workshop trong bài."
+    }
+  ],
+  "evaluation": {
+    "version": "evaluation-fixture-v1",
+    "calibratedProductionThreshold": null,
+    "productionModelEvaluation": "NOT_RUN"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "kind": "QA_ARTIFACT_AND_REVIEW_RECONCILIATION_NOT_RC",
+  "observedAt": "2026-12-22T14:38:52.102Z",
+  "baseEvidence": "51fbd54c13dfa411edcfdae209abeeb2232f0663",
+  "main": "9086b14e5f4be1a9451906d341fda60a2876e315",
+  "rc": null,
+  "locked": false,
+  "acceptance": false,
+  "accepted": 0,
+  "autoReply": "OFF",
+  "metaCalls": 0,
+  "realAiCalls": 0,
+  "release": {
+    "id": 492711667,
+    "url": "https://github.com/nigPeter2503/Social_Pilot/releases/tag/untagged-3f850c7e82988bcf8b53",
+    "tag": "qa-72c31abe-20261222",
+    "target": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+    "draft": true,
+    "assets": [
+      {
+        "id": 921257462,
+        "name": "Bien-nhan-QA-72c31abe.md",
+        "size": 1727,
+        "digest": "sha256:14938c489de0fc81191f63b3d892d2d53031ceedfb63bf7411574c18dc7e3ae1"
+      },
+      {
+        "id": 921257172,
+        "name": "SocialPilot-QA-72c31abe-debug.apk",
+        "size": 10718442,
+        "digest": "sha256:6397227d654ca59ad675c1b415da169e6b9ae8a855515b13800a14f78013976d"
+      }
+    ]
+  },
+  "qa": {
+    "source": "72c31abe7c8d9d7faf706b5bdabed58a353a5753",
+    "owner": "PhuocThien06",
+    "ownerReceiptUrl": "https://github.com/nigPeter2503/Social_Pilot/issues/54#issuecomment-7907515097",
+    "deliveryUrl": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-7949116600",
+    "apkSha256": "6397227d654ca59ad675c1b415da169e6b9ae8a855515b13800a14f78013976d",
+    "apkBytes": 10718442,
+    "receiptSha256": "14938c489de0fc81191f63b3d892d2d53031ceedfb63bf7411574c18dc7e3ae1",
+    "certificateSha256": "98534b04852399eca599b142305591b5c15e831196896e77fb7f5db45e11e5e7",
+    "package": "com.socialpilot.app",
+    "version": "0.1.0",
+    "versionCode": 1,
+    "minSdk": 23,
+    "targetSdk": 36,
+    "independent": {
+      "downloaded": true,
+      "apkHashVerified": true,
+      "packageVerified": true,
+      "signatureVerified": true,
+      "signerVerified": true,
+      "installed": false,
+      "migrationRun": false,
+      "oauthRun": false
+    },
+    "ownerReported": {
+      "api": 23,
+      "cleanInstall": "PASS",
+      "room7To8": "PASS",
+      "installedHash": "PASS",
+      "receiverOauth": "BLOCKED"
+    },
+    "associations": [
+      "SP-052",
+      "SP-058",
+      "F1.B1",
+      "F1.B3"
+    ],
+    "associationOnly": true,
+    "acceptance": false
+  },
+  "reviews": [
+    {
+      "pr": 167,
+      "source": "cbf4ae503632e537eed3db5efd5bfc575bff2d5a",
+      "approvals": [
+        {
+          "author": "PhuocThien06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/167#pullrequestreview-6458841884",
+          "commit": "cbf4ae503632e537eed3db5efd5bfc575bff2d5a",
+          "submittedAt": "2026-12-22T11:30:56Z"
+        }
+      ]
+    },
+    {
+      "pr": 153,
+      "source": "51fbd54c13dfa411edcfdae209abeeb2232f0663",
+      "approvals": [
+        {
+          "author": "PhuocThien06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/153#pullrequestreview-6458681023",
+          "commit": "51fbd54c13dfa411edcfdae209abeeb2232f0663",
+          "submittedAt": "2026-12-22T11:22:11Z"
+        }
+      ]
+    },
+    {
+      "pr": 152,
+      "source": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+      "approvals": [
+        {
+          "author": "PhuocThien06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/152#pullrequestreview-6458759607",
+          "commit": "276f78ed79834a0c1961db2a2c1f0b2674aa1577",
+          "submittedAt": "2026-12-22T11:26:24Z"
+        }
+      ]
+    },
+    {
+      "pr": 151,
+      "source": "a75db5f2bce25cf5343d7d69518bc99cef0564a7",
+      "approvals": []
+    },
+    {
+      "pr": 150,
+      "source": "f9b605223de6b973e4efe3443698cd591a5fa051",
+      "approvals": [
+        {
+          "author": "PhuocThien06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/150#pullrequestreview-6458758686",
+          "commit": "f9b605223de6b973e4efe3443698cd591a5fa051",
+          "submittedAt": "2026-12-22T11:26:21Z"
+        }
+      ]
+    },
+    {
+      "pr": 149,
+      "source": "890f8cc92042c255b4d1f76cbf222d8f9a51c53f",
+      "approvals": [
+        {
+          "author": "PhuocThien06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/149#pullrequestreview-6458840716",
+          "commit": "890f8cc92042c255b4d1f76cbf222d8f9a51c53f",
+          "submittedAt": "2026-12-22T11:30:53Z"
+        }
+      ]
+    },
+    {
+      "pr": 127,
+      "source": "f111db1976b065d3925b6b21adff0b860de8fe7d",
+      "approvals": [
+        {
+          "author": "PhuocThien06",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#pullrequestreview-6458811713",
+          "commit": "f111db1976b065d3925b6b21adff0b860de8fe7d",
+          "submittedAt": "2026-12-22T11:29:19Z"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "baseline": "purple/Be Vietnam Pro from main",
+    "verification": "source/theme/resources and historical contact sheet; no new device visual acceptance",
+    "scopeConfirmedByNghi": [
+      "SP-042/043 Inbox/Composer",
+      "SP-044 auto/quota states",
+      "SP-048/049 Goal",
+      "SP-050 Weekly Report"
+    ],
+    "proposedAdditionalScreen": "Inbox/Composer",
+    "finalGroupScopeOwner": "nigPeter2503",
+    "issues": [
+      110,
+      111
+    ]
+  },
+  "limits": [
+    "No common RC or acceptance promotion",
+    "Review approvals apply only to captured source heads",
+    "No reproducible-build claim",
+    "QA72c31abe is not M2 production reply APK"
+  ],
+  "publication": {
+    "pr168": {
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/168#pullrequestreview-6462146061",
+      "state": "COMMENTED",
+      "commit": "a6e88098aac3437cc2f781201f8196c2eddb744b"
+    },
+    "ui110": "https://github.com/nigPeter2503/Social_Pilot/issues/110#issuecomment-7955082262",
+    "ui111": "https://github.com/nigPeter2503/Social_Pilot/issues/111#issuecomment-7955083565"
+  },
+  "pr168Independent": {
+    "source": "a6e88098aac3437cc2f781201f8196c2eddb744b",
+    "baseline": "d5717ad48fded88e82b7c1f9c938e9338c157f4d",
+    "jdk": 21,
+    "build": "PASS",
+    "testApkBuild": "PASS",
+    "junit": {
+      "suites": 73,
+      "tests": 913,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 116
+    },
+    "device": "NOT_RUN: dedicated API37 emulator remained adb offline; stopped after attempt",
+    "ownerApi23NotRerun": true,
+    "sourceChanged": false,
+    "reviewEvent": "COMMENT",
+    "findings": [],
+    "networkRealAiCalls": 0
+  },
+  "files": [
+    {
+      "file": "apk-badging.txt",
+      "sha256": "819075b8e25326a6a11a1c867acdc25c58139f976fac2dd322e66c6c2e4f549d"
+    },
+    {
+      "file": "apk-signature.txt",
+      "sha256": "8d41ff5f863189d5bc9efefe01dcb7c27934896a803d53bacb976ccc643fd640"
+    },
+    {
+      "file": "pr168-gradle.log",
+      "sha256": "11cf9259a93abd81b26530bca5ef20e82c41d9761a2a9201a00eae490c3bd66e"
+    },
+    {
+      "file": "pr168-junit-summary.json",
+      "sha256": "582c6450448833aa2a9611f311064b889fc170cf2722c51374571a3a70a00e65"
+    },
+    {
+      "file": "pr168-review.md",
+      "sha256": "431969c31b2a4df4d9fba57b61cdcde7cc70be369c2f569ce7214d4d139f47ec"
+    },
+    {
+      "file": "qa-owner-receipt.md",
+      "sha256": "14938c489de0fc81191f63b3d892d2d53031ceedfb63bf7411574c18dc7e3ae1"
+    },
+    {
+      "file": "ui-response.md",
+      "sha256": "f52ad8cb285ec099b0faf0e5986635566055e8cbbaee49efab040e1ae8aa8a4b"
+    }
+  ],
+  "hashNormalization": "UTF-8 LF for captured text files; APK hashes are raw bytes"
+}

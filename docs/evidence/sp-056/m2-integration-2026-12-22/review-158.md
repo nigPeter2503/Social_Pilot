@@ -1,0 +1,13 @@
+# Local review #158 · scoped attempt history
+
+Scope: correctness of the SP-034 delta `3d8095f0ba00e214cf505aa9ee512c207ea33a29` relative to `b4111629`, following AgentRunViewModel.forInput → RoomAgentStore → AgentDao steps/content → history view and ledger correlation. Existing SP-033 production migration findings remain open. No GitHub review was submitted.
+
+No new blocking SP-034 defect identified from source and the tests recorded in the session receipt. The content key includes session/channel/step/attempt. A terminal result is recorded once after the RUNNING row advances; later snapshots cannot overwrite the prior attempt. Input capture checks brief fingerprint and channel/revision/platform, omits system instructions, bounds data and applies AgentText filtering. History reads content using the same composite key; usage lookup additionally pins request/session/channel/revision/step. Deleting content/steps does not settle or release the ledger.
+
+Counterarguments checked: a retry uses a different attempt key; repeating a terminal snapshot cannot advance a non-RUNNING row; session deletion leaves a payload-null tombstone that rejects queued writes; channel retirement rejects old revisions and cascades step content, retaining other channels. Source inspection follows these mechanisms across writer and reader rather than inferring isolation from field names alone.
+
+Sources: [RoomAgentStore](https://github.com/nigPeter2503/Social_Pilot/blob/3d8095f0ba00e214cf505aa9ee512c207ea33a29/android/app/src/main/java/com/socialpilot/app/data/ai/pipeline/RoomAgentStore.java), [AgentDao](https://github.com/nigPeter2503/Social_Pilot/blob/3d8095f0ba00e214cf505aa9ee512c207ea33a29/android/app/src/main/java/com/socialpilot/app/data/ai/pipeline/AgentDao.java), [device regressions](https://github.com/nigPeter2503/Social_Pilot/blob/3d8095f0ba00e214cf505aa9ee512c207ea33a29/android/app/src/androidTest/java/com/socialpilot/app/data/ai/pipeline/RoomAgentStoreDeviceTest.java).
+
+Executed: full 913 JVM, zero failures/skips; lint 0 errors/113 warnings. Six Room history/cleanup cases plus verified seed/recover phases passed on API37, PIDs19537→19626. The external init script only changes the applicationId to com.socialpilot.app.qa.tv4rv158. Tracked source stayed at the reviewed head. No automatic provider selection occurred in recovery.
+
+Unresolved release boundary: AgentTestDatabase is not AppDatabase production. The head has not registered agent migration after v9 or the newly agreed agent_retired timestamp/TTL/current-revision checks after prune. Preserve the existing production hold until Đạt lands those contracts and verifies the ordinary APK. This review does not close Minh's SP-033 finding or approve production checkpoint recovery.

@@ -1,0 +1,54 @@
+{
+  "schema": "tv4-cross-pr-owner-inputs/1",
+  "kind": "OWNER_DECISIONS_NOT_RUNTIME_ACCEPTANCE",
+  "sp": "sp044",
+  "pr": 151,
+  "at": "2026-12-18T12:18:41.580Z",
+  "inputs": [
+    {
+      "pr": 152,
+      "sourceSha": "736dd6e5bce7288a70bfb9794a0c5054921d3f10",
+      "file": "docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/736dd6e5bce7288a70bfb9794a0c5054921d3f10/docs/handoffs/sp050-owner-data-consent-2026-12-18/approval.json",
+      "sha256Utf8Lf": "1971a52e6167d96f04e7f78429f4c1da6fcb6c6a52435a6c64fb141fc7b23329",
+      "policyVersion": "demo-fb-ig-report-ai-consent-v1",
+      "policySha256": "32af8ffae309d451e80821a7890e49e32f03109336e101e2c15abeb088741389",
+      "capturedFile": "docs/handoffs/sp044-owner-policy-inputs-2026-12-18/pr152-owner-decision.json"
+    },
+    {
+      "pr": 149,
+      "sourceSha": "edbcf8623a1ff51bf11d6fbd67539da0aad4fece",
+      "file": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/edbcf8623a1ff51bf11d6fbd67539da0aad4fece/docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+      "sha256Utf8Lf": "a1781e33ee1ecf19727ed765cfdca8c39b606729f5cdd5de519213838dba9bbf",
+      "policyVersion": "socialpilot-demo-reply-tone-v1",
+      "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3",
+      "capturedFile": "docs/handoffs/sp044-owner-policy-inputs-2026-12-18/pr149-owner-decision.json"
+    }
+  ],
+  "received": [
+    "DemoFBIG owner report/AI consent",
+    "Delete covered content on channel disconnect",
+    "Polite/concise VI-EN by verified comment language; confirmed facts only; handoff missing"
+  ],
+  "doNotAskAgain": [
+    "Owner permission to use covered demo data for report/AI",
+    "Owner reply tone preference",
+    "Same six FAQ content approval already received separately"
+  ],
+  "stillMissing": [
+    "Actual complete report P1/P2 metadata/cohort/coverage and currentprovider/sourcegrant",
+    "Currentinstallation/parent/continuity/IGauthority/source/contentstamps/commentlanguage binding",
+    "Model/price/budget/gold/evaluation and candidate release/slot"
+  ],
+  "deletionConstraint": "Delete covered demo/report/AI content at disconnect. Previous marker maxTTL30days is not an exception to retain covered content. If retained marker contains covered data, block release until compliant deletion/anti-duplicate treatment; missing history never authorizes auto retry.",
+  "faqContentChanged": false,
+  "toneDoesNotRewriteApprovedExactFaq": true,
+  "liveCalls": 0,
+  "acceptance": false,
+  "canonical": 65,
+  "rows": 46,
+  "accepted": 0,
+  "rc": null,
+  "locked": false
+}

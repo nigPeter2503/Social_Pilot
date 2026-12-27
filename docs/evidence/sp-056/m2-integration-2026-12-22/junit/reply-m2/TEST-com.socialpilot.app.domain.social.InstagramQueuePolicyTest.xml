@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:23.607Z" hostname="BOB35306" time="0.006">
+  <properties/>
+  <testcase name="q06_interruptedOrUnknownDispatchOverridesRetry" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.004"/>
+  <testcase name="q12_manualAndDisconnectEvidenceFenceNewSubmissions" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q10_retiredScopeCannotAcceptLateCallbackOrAffectOtherChannel" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.001"/>
+  <testcase name="q04_createTimeoutOrFailedCheckpointNeverRecreates" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q01_duplicateReadySnapshotsStillNeedOneWinningClaim" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q09_permanentErrorsHaveSpecificActions" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q08_laterDeadlineWinsAndLimitSurvivesRestart" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q05_revalidateBeforeDispatch" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.001"/>
+  <testcase name="q03_restartWithSavedContainerOnlyPolls" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q11_missingMediaOrWrongOwnerNeverCompletes" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q07_knownMediaSurvivesEditAndLinkFailure" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <testcase name="q02_offlineWaitsForConnectivityBeforeCreating" classname="com.socialpilot.app.domain.social.InstagramQueuePolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

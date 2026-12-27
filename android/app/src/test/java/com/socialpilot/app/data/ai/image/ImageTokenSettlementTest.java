@@ -9,6 +9,7 @@ import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
 import com.socialpilot.app.domain.agent.ImageAsset;
 import com.socialpilot.app.domain.agent.ImageSpec;
+import com.socialpilot.app.domain.contract.ai.AiCostEstimate;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
 import com.socialpilot.app.domain.contract.ai.ImageTokenPrice;
@@ -23,6 +24,7 @@ import java.io.File;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.Currency;
 import java.util.EnumMap;
@@ -156,6 +158,29 @@ public final class ImageTokenSettlementTest {
         assertThrows(IllegalArgumentException.class, () -> new ImageTokenPrice(IMAGE.negate(), "low", caps));
         assertThrows(IllegalArgumentException.class, () -> new PriceSheet(Currency.getInstance("USD"), TEXT, TEXT,
                 OUTPUT, BigDecimal.ONE, new ImageTokenPrice(IMAGE, "low", caps), "r", "s", "t"));
+    }
+
+    /** Both presets are priced within the approved 0.05 USD per image, but the model stays blocked. */
+    @Test public void shippedImageCandidatePricesBothPresetsAndStaysBlocked() throws Exception {
+        ModelRegistry asset = ModelRegistryParser.parseOrEmpty(new String(Files.readAllBytes(
+                Paths.get("src/main/assets/ai_model_registry.json")), StandardCharsets.UTF_8));
+        ModelEntry flare = asset.find(AiRequest.Provider.OPENAI, "gpt-image-2.5-flare");
+        assertEquals(ModelEntry.Block.UNVERIFIED, flare.blockFor(AiTaskType.IMAGE, 1));
+        assertEquals("low", flare.price.imageTokens.quality);
+        for (ChannelPlatform platform : ChannelPlatform.values()) {
+            ImageSpec spec = ImageSpec.defaults(platform);
+            String[] size = spec.providerSize.split("x");
+            long width = Long.parseLong(size[0]);
+            long height = Long.parseLong(size[1]);
+            assertEquals("Same ratio, so nothing is cropped", spec.widthPx * height, spec.heightPx * width);
+            assertEquals(0, width % 16 + height % 16);
+            assertTrue(width * height >= 655_360 && width * height <= 8_294_400);
+            AiRequest request = new AiRequest("s", "c", 1L, "image", "r", AiRequest.Provider.OPENAI,
+                    flare.model(), AiRequest.Task.IMAGE, "x".repeat(4_000), 1);
+            AiCostEstimate bound = flare.price.imageUpperBound(request, spec.providerSize);
+            assertEquals(4_000 * 5 + 400 * 30, bound.micros);
+            assertTrue(bound.micros <= 50_000);
+        }
     }
 
     @Test public void registryReadsTokenPricesAndFailsClosedOnAFractionalCap() {

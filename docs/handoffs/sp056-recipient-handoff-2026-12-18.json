@@ -1,0 +1,490 @@
+{
+  "capturedAt": "2026-12-18T05:06:28.653Z",
+  "timezone": "Asia/Saigon",
+  "metaCalls": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "productionRegistration": false,
+  "schema": "sp056-recipient-handoff/1",
+  "sourceSha": "ea44ac0d7f4e6ac703b2949135b34600ef69bb49",
+  "status": "PARTIAL",
+  "historical": {
+    "evidence": 65,
+    "rows": 46,
+    "committed": 44,
+    "optional": 2,
+    "rc": null,
+    "locked": false,
+    "statusCounts": {
+      "MỘT_PHẦN": 19,
+      "CHƯA_KẾT_LUẬN": 20,
+      "BỊ_CHẶN": 5
+    },
+    "evidenceIndex": {
+      "file": "docs/evidence/sp-056/evidence-index.json",
+      "sourceSha": "ea44ac0d7f4e6ac703b2949135b34600ef69bb49",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/ea44ac0d7f4e6ac703b2949135b34600ef69bb49/docs/evidence/sp-056/evidence-index.json",
+      "sha256Utf8Lf": "ce9fdf4d4eccdd98a1a90ad2380150f1a31bbc028f65c23261c380863d519d4c"
+    },
+    "matrix": {
+      "file": "docs/evidence/sp-056/matrix.json",
+      "sourceSha": "ea44ac0d7f4e6ac703b2949135b34600ef69bb49",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/ea44ac0d7f4e6ac703b2949135b34600ef69bb49/docs/evidence/sp-056/matrix.json",
+      "sha256Utf8Lf": "1dfdb6eb5275047b3f98d607d341866409c361b6167ef90797e46f53432db51f"
+    }
+  },
+  "indexDelta": {
+    "ids": [
+      "E066",
+      "E067"
+    ],
+    "kind": "OWNER_REPORTED_QA_NOT_INTEGRATED_ACCEPTANCE",
+    "canonicalHistoricalIndexUnchanged": true,
+    "files": [
+      {
+        "id": "E066",
+        "file": "docs/evidence/sp-056/handoff-2026-12-18/e066-owner-qa.json",
+        "comment": {
+          "id": 7827611873,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873",
+          "author": "nigPeter2503",
+          "createdAt": "2026-12-18T02:01:32Z",
+          "updatedAt": "2026-12-18T02:01:32Z",
+          "originalBodySha256Utf8Lf": "fd3fec41c551590d215f4bd41afc338e7e65241f615340c356dc2a52fb35bc3d"
+        },
+        "androidExecutionSource": null,
+        "apkHash": null,
+        "acceptance": false
+      },
+      {
+        "id": "E067",
+        "file": "docs/evidence/sp-056/handoff-2026-12-18/e067-owner-qa.json",
+        "comment": {
+          "id": 7827612448,
+          "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448",
+          "author": "nigPeter2503",
+          "createdAt": "2026-12-18T02:01:34Z",
+          "updatedAt": "2026-12-18T02:01:34Z",
+          "originalBodySha256Utf8Lf": "4172162347c48bc81a42b7fa29ab13a781d0b6bae94667a55b33d06a2e370477"
+        },
+        "androidExecutionSource": null,
+        "apkHash": null,
+        "acceptance": false
+      }
+    ],
+    "doesNotPromoteRows": true
+  },
+  "handoffManifest": {
+    "file": "docs/evidence/sp-056/updates-2026-12-17/handoff-manifest.json",
+    "sourceSha": "ea44ac0d7f4e6ac703b2949135b34600ef69bb49",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/ea44ac0d7f4e6ac703b2949135b34600ef69bb49/docs/evidence/sp-056/updates-2026-12-17/handoff-manifest.json",
+    "sha256Utf8Lf": "5185363868e31a88b084a435f0249b5640056b55d7d8f6c2e2e5b9ceceb3eb2d"
+  },
+  "products": [
+    {
+      "name": "APK Android",
+      "owner": "Thiện/SP058",
+      "required": "APK hash after extraction + signer + install/smoke",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Mã nguồn Android/backend",
+      "owner": "Thiện/Minh",
+      "required": "same pinned revisions, both Gradle wrappers and locked dependencies",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Proposal/yêu cầu/truy vết",
+      "owner": "Nghị/SP056",
+      "required": "44 results + signoff + two optional separately",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Kiến trúc/model/luồng",
+      "owner": "Đạt/SP057 + owners",
+      "required": "matching schema/migrations/AI/OAuth/approval/sync",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Môi trường/vận hành",
+      "owner": "Minh/Đạt/Thiện",
+      "required": "JDK/SDK/HTTPS/callback/BYOK and receiver-machine reproduction",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Tests/kết quả/hạn chế",
+      "owner": "Minh/SP052 + Nghị",
+      "required": "CI/local/device/live per source, no overlapping totals",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Báo cáo/đóng góp",
+      "owner": "Đạt/SP057",
+      "required": "merged report reused; update new evidence only",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    },
+    {
+      "name": "Slides/demo/video",
+      "owner": "Thiện/SP058 + Minh/SP059 + Nghị/SP056",
+      "required": "same RC; replayed and opened by receiver",
+      "url": null,
+      "status": "WAIT_FINAL_RC_ARTIFACT"
+    }
+  ],
+  "storyboard": {
+    "file": "docs/evidence/sp-056/updates-2026-12-17/storyboard-steps.json",
+    "sourceSha": "ea44ac0d7f4e6ac703b2949135b34600ef69bb49",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/ea44ac0d7f4e6ac703b2949135b34600ef69bb49/docs/evidence/sp-056/updates-2026-12-17/storyboard-steps.json",
+    "sha256Utf8Lf": "faab01fbb1142e46026ad0ef4688fd2520f1a37f7e684abcd3b31dd2ae8fc513",
+    "steps": 44,
+    "video": "NOT_RECORDED"
+  },
+  "recipientActions": [
+    {
+      "owner": "Dat/SP057",
+      "status": "READY documentary delta",
+      "action": "Use E066/E067 with source-comment hash and explicit unknown execution SHA/APK; link delta into existing SP057, do not recreate merged139 or sum candidate branches."
+    },
+    {
+      "owner": "Thien/SP058",
+      "status": "READY preparatory; WAIT final artifacts",
+      "action": "Use8product manifest +44step storyboard and linked artifacts now; keep final RC/endpoint/APK/signer/signoff/video null."
+    },
+    {
+      "owner": "Minh/SP052/SP059",
+      "status": "PARTIAL",
+      "action": "Use requirement/provider gap table and B0; supply exact RC/backend/HTTPS/callback/device/signoff and integrated results."
+    }
+  ],
+  "pendingCases": [
+    {
+      "requirement": "F1.B1",
+      "provider": "Minh",
+      "evidenceToCapture": "rc-evidence/F1-B1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F1.B2",
+      "provider": "Minh",
+      "evidenceToCapture": "rc-evidence/F1-B2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F1.B3",
+      "provider": "Minh",
+      "evidenceToCapture": "rc-evidence/F1-B3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F1.B4",
+      "provider": "Minh",
+      "evidenceToCapture": "rc-evidence/F1-B4.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F2.B1",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F2-B1.json",
+      "missing": "I11/I10: Đạt/Thiện/Minh bàn giao đúng phạm vi và RC",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F2.B2",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F2-B2.json",
+      "missing": "I11/I10: Đạt/Thiện/Minh bàn giao đúng phạm vi và RC",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F2.B3",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F2-B3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F2.B4",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F2-B4.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F2.B5",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F2-B5.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F2.B6",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F2-B6.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F3.B1",
+      "provider": "Thiện",
+      "evidenceToCapture": "rc-evidence/F3-B1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F3.N1",
+      "provider": "SP-037 · Thiện",
+      "evidenceToCapture": "rc-evidence/F3-N1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F3.N3",
+      "provider": "SP-037 · Thiện",
+      "evidenceToCapture": "rc-evidence/F3-N3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F3.N4",
+      "provider": "SP-038 · Thiện",
+      "evidenceToCapture": "rc-evidence/F3-N4.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F4.B1",
+      "provider": "Thiện/Minh",
+      "evidenceToCapture": "rc-evidence/F4-B1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F4.B2",
+      "provider": "Thiện",
+      "evidenceToCapture": "rc-evidence/F4-B2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F4.B3",
+      "provider": "SP-039 · Thiện",
+      "evidenceToCapture": "rc-evidence/F4-B3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F4.N1",
+      "provider": "SP-040 · Thiện",
+      "evidenceToCapture": "rc-evidence/F4-N1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F4.N2",
+      "provider": "SP-039 · Thiện",
+      "evidenceToCapture": "rc-evidence/F4-N2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F4.N3",
+      "provider": "SP-039, SP-025 · Thiện, Minh",
+      "evidenceToCapture": "rc-evidence/F4-N3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F5.B1",
+      "provider": "Minh",
+      "evidenceToCapture": "rc-evidence/F5-B1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F5.B2",
+      "provider": "SP-026 · Minh",
+      "evidenceToCapture": "rc-evidence/F5-B2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F5.B3",
+      "provider": "SP-026 · Minh",
+      "evidenceToCapture": "rc-evidence/F5-B3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F5.B4",
+      "provider": "SP-026 · Minh",
+      "evidenceToCapture": "rc-evidence/F5-B4.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F5.B5",
+      "provider": "Minh",
+      "evidenceToCapture": "rc-evidence/F5-B5.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F6.B1",
+      "provider": "SP-042 · Nghị",
+      "evidenceToCapture": "rc-evidence/F6-B1.json",
+      "missing": "Minh B0 auth/expiry/bootstrap; Nghị real dual-thread acceptance after separately authorized budget.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F6.B2",
+      "provider": "Nghị",
+      "evidenceToCapture": "rc-evidence/F6-B2.json",
+      "missing": "I01/I10: Nghị kiểm consumer trên RC",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F6.B3",
+      "provider": "SP-043 · Nghị",
+      "evidenceToCapture": "rc-evidence/F6-B3.json",
+      "missing": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F6.B4",
+      "provider": "SP-043 · Nghị",
+      "evidenceToCapture": "rc-evidence/F6-B4.json",
+      "missing": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F6.B5",
+      "provider": "SP-044 · Nghị",
+      "evidenceToCapture": "rc-evidence/F6-B5.json",
+      "missing": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F7.B1",
+      "provider": "Nghị/Thiện",
+      "evidenceToCapture": "rc-evidence/F7-B1.json",
+      "missing": "I04/I05/I07; sau đó I10. Theo đúng task F7 trong master plan",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F7.B2",
+      "provider": "Nghị/Thiện",
+      "evidenceToCapture": "rc-evidence/F7-B2.json",
+      "missing": "I04/I05/I07; sau đó I10. Theo đúng task F7 trong master plan",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F7.B3",
+      "provider": "SP-046, SP-047 · Nghị, Thiện",
+      "evidenceToCapture": "rc-evidence/F7-B3.json",
+      "missing": "Đạt/Thiện contract; PR127 producer merge/binding; Minh common RC.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F7.N1",
+      "provider": "SP-046, SP-049 · Nghị, Thiện",
+      "evidenceToCapture": "rc-evidence/F7-N1.json",
+      "missing": "Đạt/Thiện contract; PR127 producer merge/binding; Minh common RC.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F7.N2",
+      "provider": "SP-050 · Nghị",
+      "evidenceToCapture": "rc-evidence/F7-N2.json",
+      "missing": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F7.N3",
+      "provider": "SP-048, SP-049 · Nghị, Thiện",
+      "evidenceToCapture": "rc-evidence/F7-N3.json",
+      "missing": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners.",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F8.B1",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F8-B1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F8.B2",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F8-B2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F8.B3",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F8-B3.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F8.B4",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F8-B4.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F8.N1",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F8-N1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F8.N2",
+      "provider": "Đạt",
+      "evidenceToCapture": "rc-evidence/F8-N2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F9.B1",
+      "provider": "Thiện/Minh",
+      "evidenceToCapture": "rc-evidence/F9-B1.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    },
+    {
+      "requirement": "F9.B2",
+      "provider": "Thiện/Minh",
+      "evidenceToCapture": "rc-evidence/F9-B2.json",
+      "missing": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE"
+    }
+  ],
+  "notSupplied": {
+    "rc": null,
+    "androidSourceSha": null,
+    "backendSourceSha": null,
+    "endpoint": null,
+    "apkHash": null,
+    "signer": null,
+    "ownerSignoff": null,
+    "video": null
+  },
+  "currentImplementationSha": "58d0e139613faefe255ec9f8de793e23813fa556",
+  "currentInputPacket": "docs/handoffs/sp056-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true
+}

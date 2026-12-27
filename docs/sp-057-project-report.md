@@ -2,7 +2,7 @@
 
 Bản dự thảo do Nguyễn Đức Đạt lập ngày 01/12/2026 cho [SP-057](https://github.com/nigPeter2503/Social_Pilot/issues/59). Cập nhật ngày 11/12/2026 theo `main` tại [`6939a62a`](https://github.com/nigPeter2503/Social_Pilot/commit/6939a62afb22adf01c04f87620819b6afd7c9537). Mỗi ca kiểm dưới đây giữ revision của hồ sơ gốc. Số giờ thực tế của từng thành viên đang chờ nguồn xác nhận.
 
-> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi đến ngày 25/12/2026 nằm ở mục Cập nhật ngày 25/12/2026.
+> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi đến ngày 25/12/2026 nằm ở mục Cập nhật ngày 25/12/2026. Mục Cập nhật ngày 26/12/2026 là trạng thái mới nhất.
 
 ## Sản phẩm và cách tái lập
 
@@ -70,6 +70,45 @@ Nghị also reviewed four M2 PRs. [#158](https://github.com/nigPeter2503/Social_
 | TV4 · Nghị | [#154](https://github.com/nigPeter2503/Social_Pilot/pull/154) | [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127), [#149](https://github.com/nigPeter2503/Social_Pilot/pull/149), [#150](https://github.com/nigPeter2503/Social_Pilot/pull/150), [#151](https://github.com/nigPeter2503/Social_Pilot/pull/151), [#152](https://github.com/nigPeter2503/Social_Pilot/pull/152), [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153), [#167](https://github.com/nigPeter2503/Social_Pilot/pull/167) |
 
 Giờ thực tế của cả bốn thành viên vẫn chưa có nguồn. RC chung, video và xác nhận nghiệm thu chưa có. PR đã vào `main` không đồng nghĩa yêu cầu tương ứng đã đạt.
+
+## Cập nhật ngày 26/12/2026
+
+Đối chiếu với `main` [`5937170f`](https://github.com/nigPeter2503/Social_Pilot/commit/5937170f0559de1a9cea0ec925ec21c55da8b301), Room v11. Mười PR dưới đây vào `main` ngày 25 và 26/12. Cột cuối lấy từ review có trạng thái approve trên GitHub.
+
+| PR | Tác giả | Nội dung | Người approve |
+|---|---|---|---|
+| [#127](https://github.com/nigPeter2503/Social_Pilot/pull/127) | Nghị | Công thức tương tác và chặn tỉ lệ chưa xác minh, SP-046 | Thiện, Đạt |
+| [#131](https://github.com/nigPeter2503/Social_Pilot/pull/131) | Thiện | Đề xuất sửa vùng, hook và ảnh theo kênh, SP-039 | Đạt, Minh |
+| [#156](https://github.com/nigPeter2503/Social_Pilot/pull/156) | Đạt | Hồ sơ kiểm offline và đối chiếu SP-056, SP-057 | Nghị, Minh |
+| [#157](https://github.com/nigPeter2503/Social_Pilot/pull/157) | Đạt | Chuyển provider dự phòng khi lượt chính chưa gửi, SP-030 | Nghị, Minh |
+| [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158) | Đạt | Khôi phục checkpoint và nhật ký agent, Room v10, SP-033/034 | Thiện, Minh |
+| [#162](https://github.com/nigPeter2503/Social_Pilot/pull/162) | Minh | Quyền reply Facebook theo cấu hình QA, SP-053 | Nghị, Đạt |
+| [#163](https://github.com/nigPeter2503/Social_Pilot/pull/163) | Đạt | Định danh reply và quota dùng chung, SP-043/044 | Thiện, Minh |
+| [#166](https://github.com/nigPeter2503/Social_Pilot/pull/166) | Minh | Trạng thái chuẩn bị Instagram, Room v9, SP-026 | Thiện, Đạt |
+| [#168](https://github.com/nigPeter2503/Social_Pilot/pull/168) | Thiện | Chặn Agent khi offline, SP-051 | Đạt, Minh |
+| [#169](https://github.com/nigPeter2503/Social_Pilot/pull/169) | Đạt | Mô tả ảnh theo phiên bản, Room v11, SP-039 | Thiện, Minh |
+
+PR còn mở vào thời điểm đối chiếu:
+
+| Thành viên | PR còn mở |
+|---|---|
+| TV1 · Minh | [#173](https://github.com/nigPeter2503/Social_Pilot/pull/173) endpoint giờ UTC, SP-024 |
+| TV2 · Đạt | [#171](https://github.com/nigPeter2503/Social_Pilot/pull/171) model Gemini, SP-028. [#172](https://github.com/nigPeter2503/Social_Pilot/pull/172) chi phí ảnh theo token, SP-032. [#175](https://github.com/nigPeter2503/Social_Pilot/pull/175) đổi cỡ ảnh theo preset, SP-032. [#176](https://github.com/nigPeter2503/Social_Pilot/pull/176) thử lại từng kênh và kiểm rò key, SP-033/034 |
+| TV3 · Thiện | [#170](https://github.com/nigPeter2503/Social_Pilot/pull/170) giao diện mô tả ảnh, SP-039. [#174](https://github.com/nigPeter2503/Social_Pilot/pull/174) hồ sơ QA, SP-058 |
+| TV4 · Nghị | [#149](https://github.com/nigPeter2503/Social_Pilot/pull/149), [#150](https://github.com/nigPeter2503/Social_Pilot/pull/150), [#151](https://github.com/nigPeter2503/Social_Pilot/pull/151), [#152](https://github.com/nigPeter2503/Social_Pilot/pull/152), [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153), [#167](https://github.com/nigPeter2503/Social_Pilot/pull/167) |
+
+Phần khôi phục phiên AI của bảng module phía trên đã thay đổi. Room production và khôi phục qua UI sau khi app bị dừng đã có hồ sơ [Room v10 ngày 25/12](evidence/sp-033-034-room-v10-2026-12-25.md) trên AVD API 37 với provider fixture. Thử lại từng kênh sau khi khôi phục đã đạt trên cùng loại máy ảo, hồ sơ nằm trong [#176](https://github.com/nigPeter2503/Social_Pilot/pull/176). Provider thật và RC chung vẫn chưa kiểm.
+
+Ma trận SP-056 tại [`afc521bc`](https://github.com/nigPeter2503/Social_Pilot/commit/afc521bc) của [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153) giữ số đếm cũ: trong 44 yêu cầu bắt buộc có 0 đạt, 19 một phần, 5 bị chặn, 20 chưa kết luận. Hai mục tùy chọn chưa kết luận. `verify-sp-056.cjs` đạt trên head này, RC null và ma trận chưa khóa.
+
+Còn thiếu để khóa báo cáo:
+
+| Đầu vào | Người giao |
+|---|---|
+| SHA Android và backend của RC, hash JAR, endpoint, kết quả SP-052 | Minh |
+| APK của RC, SHA-256, signer, kết quả cài mới và nâng cấp | Thiện |
+| Ma trận đã khóa, danh sách hạn chế và video | Nghị |
+| Giờ thực tế có nguồn, hoặc xác nhận chưa có số liệu | Cả bốn thành viên |
 
 ## Chốt báo cáo và bàn giao
 

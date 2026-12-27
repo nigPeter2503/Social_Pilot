@@ -1,0 +1,113 @@
+
+$ adb install -r -t D:\CNTT\mobile\tmp\continue-ready-20261218\source\sp044\android\app\build\outputs\apk/debug/app-debug.apk
+Performing Streamed Install
+Success
+
+$ adb install -r -t D:\CNTT\mobile\tmp\continue-ready-20261218\source\sp044\android\app\build\outputs\apk/androidTest/debug/app-debug-androidTest.apk
+Performing Streamed Install
+Success
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.AutoReplyGateProcessDeathTest -e phase recover -e runId sp044-1797586584710-unseeded com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.AutoReplyGateProcessDeathTest:
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Recover needs persisted seed DB
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ProcessDeathDatabaseTest.open(ProcessDeathDatabaseTest.java:24)
+
+INSTRUMENTATION_STATUS: stream=
+Error in seedAndRecoverInNewProcess(com.socialpilot.app.feature.AutoReplyGateProcessDeathTest):
+java.lang.AssertionError: Recover needs persisted seed DB
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ProcessDeathDatabaseTest.open(ProcessDeathDatabaseTest.java:24)
+
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.014
+There was 1 failure:
+1) seedAndRecoverInNewProcess(com.socialpilot.app.feature.AutoReplyGateProcessDeathTest)
+java.lang.AssertionError: Recover needs persisted seed DB
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.socialpilot.app.feature.ProcessDeathDatabaseTest.open(ProcessDeathDatabaseTest.java:24)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.AutoReplyGateProcessDeathTest -e phase seed -e runId sp044-1797586584710 com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.AutoReplyGateProcessDeathTest:
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaPhase=seed
+INSTRUMENTATION_STATUS: qaPid=2704
+INSTRUMENTATION_STATUS: qaSeedPid=2704
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.079
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am force-stop com.socialpilot.app.qa.sp044
+
+$ adb shell pidof com.socialpilot.app.qa.sp044
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.AutoReplyGateProcessDeathTest -e phase recover -e runId sp044-1797586584710 com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.AutoReplyGateProcessDeathTest:
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaPhase=recover
+INSTRUMENTATION_STATUS: qaPid=2749
+INSTRUMENTATION_STATUS: qaSeedPid=2704
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.AutoReplyGateProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.025
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

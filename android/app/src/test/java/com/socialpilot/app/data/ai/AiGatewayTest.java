@@ -927,8 +927,9 @@ public final class AiGatewayTest {
         assertTextModel(asset, AiRequest.Provider.GEMINI, "gemini-3.5-flash-lite", "2.50");
         ModelEntry image = asset.find(AiRequest.Provider.OPENAI, "gpt-image-2.5-flare");
         assertNotNull(image);
-        assertNull(image.price);
-        assertNotEquals(ModelEntry.Block.NONE, image.blockFor(AiTaskType.IMAGE, 1));
+        assertNotNull(image.price);
+        assertNotNull(image.price.imageTokens);
+        assertEquals(ModelEntry.Block.UNVERIFIED, image.blockFor(AiTaskType.IMAGE, 1));
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
     }
 

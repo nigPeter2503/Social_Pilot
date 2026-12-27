@@ -1,0 +1,167 @@
+{
+  "schema": "tv4-ready-runtime-implementation/1",
+  "at": "2026-12-17T16:25:02.882Z",
+  "sp": "sp050",
+  "pr": 152,
+  "sourceBaseSha": "2785ce5399f8c798c0b55291da5ee83051e436d8",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/build.gradle",
+      "sha256Utf8Lf": "67234ac2a54f3b36f8bddf32e91a867cb817030a3e9701d1c2be22c448b4ef36"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/CandidateDatabaseTest.java",
+      "sha256Utf8Lf": "608bf4facffbd156b84b17fdfb6419bc364c1d482a4d7c9924bb500db9da626c"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportStoreDeviceTest.java",
+      "sha256Utf8Lf": "b0a26dcfde1e2a5c300113a9fa941cce3fff603b5a9b2804993025b4271ab7f7"
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ReportUiDeviceTest.java",
+      "sha256Utf8Lf": "91515fc9d5d5e3eae7f95a1fa12049f3a76a7f9036eed181fca6549b3591074a"
+    },
+    {
+      "file": "android/app/src/main/AndroidManifest.xml",
+      "sha256Utf8Lf": "300f9591069ee1a058ae0f440e72763f368cfbe01a08bea0113645c02ce26a4f"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+      "sha256Utf8Lf": "85894da07a629b6f084969e4a6805e54f7e3cf48f17d29f2a1fd1b5377735ae4"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/feature/FeatureSql.java",
+      "sha256Utf8Lf": "da5616d240cea5540330d0a382ba0c0c00123b36464ba39f2541392dd864f8af"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/report/SqlReportStore.java",
+      "sha256Utf8Lf": "b8cb600aeba8d876821887c43e476b949ff51c12272960ab6098bfccfde7ffdf"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/report/PersistedWeeklyReportAccess.java",
+      "sha256Utf8Lf": "4b04099286da4fb67723be22ba339ce11c5373bbdf1a5a34b3256092756e9dfb"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/report/ReportAccessException.java",
+      "sha256Utf8Lf": "73b73fc394dd195886828bde49d9003f45f072e5deae24adbce2338e476a8f9c"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/report/WeeklyReportAccess.java",
+      "sha256Utf8Lf": "0afb1739e844bdfecc79925b024406d9adae9169d951734926426796d63279d0"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/report/WeeklyReportBackend.java",
+      "sha256Utf8Lf": "9d4a1f6f9be9a09cadbfad3593c19348fdf427d5578c2c457c0b90d17b9a10bf"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklyReportController.java",
+      "sha256Utf8Lf": "4637db173881eebbd96a48bb2b41dc9f37b7d88c95cb005ea71bc9bdb0191eed"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklyReportPresentation.java",
+      "sha256Utf8Lf": "f1111e6996a855b932b86c081ab54d093605e2e25573d147a682c161dc96c72e"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySourceManifest.java",
+      "sha256Utf8Lf": "ba26ac6ceb81b07ec9a8eb27a2bbc891c0b03501e8d2a49bdb5521207fd6bfe5"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java",
+      "sha256Utf8Lf": "d65ba51f642d5d26dd8227344c79a5a460aa9a1b1a0fa7c7c636592cbb6778de"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/report/WeeklyReportActivity.java",
+      "sha256Utf8Lf": "42d127bca6d5648455fe8e1e627ee3158caea265fd7b97f7bc6f75973428d7f6"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/report/WeeklyReportViewModel.java",
+      "sha256Utf8Lf": "3cb9d769f6933c2c51c9ebfd02a5ffd6a79cc0e6f3ee2f11954ff0e88ae3c8a2"
+    },
+    {
+      "file": "android/app/src/main/res/values-en/report_strings.xml",
+      "sha256Utf8Lf": "8349fd70db2916a666d82027aa22308b21e04300d39c1f937660ca0597a9bbb2"
+    },
+    {
+      "file": "android/app/src/main/res/values-vi/report_strings.xml",
+      "sha256Utf8Lf": "4f2ac11a6c1cf87e9d8d8907f79abbd7a10893e8206048efdb1cbd7d38bbc0cf"
+    },
+    {
+      "file": "android/app/src/main/res/values/report_ids.xml",
+      "sha256Utf8Lf": "ab665d9449843f997538ab5c533962f21d6f5c8049d6e7fa50cf4dd12d5d4df5"
+    },
+    {
+      "file": "android/app/src/main/res/values/report_strings.xml",
+      "sha256Utf8Lf": "8349fd70db2916a666d82027aa22308b21e04300d39c1f937660ca0597a9bbb2"
+    },
+    {
+      "file": "android/app/src/test/java/com/socialpilot/app/data/report/WeeklyReportBackendTest.java",
+      "sha256Utf8Lf": "4f72eefe67e670ed8c6cfa21bc546a3eaf9e1b701898a0ab7072e23491dc8a98"
+    },
+    {
+      "file": "android/app/src/test/java/com/socialpilot/app/domain/report/WeeklyReportControllerTest.java",
+      "sha256Utf8Lf": "9794cc71df1f2a250f5a1a8cedad8b9e58278b928f674bc44be114811553770d"
+    }
+  ],
+  "workingTreeManifestSha256": "33720e7c1b4e02c76472f1268186b765317c6fe669712a9e87a3b6eddfa0b766",
+  "command": "gradlew.bat --offline --no-daemon --max-workers=2 -PsocialpilotQaSuffix=.qa.sp050 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "java": "21.0.13+9",
+  "jvm": {
+    "tests": 868,
+    "suites": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 75
+  },
+  "devices": [
+    {
+      "api": 23,
+      "serial": "emulator-5582",
+      "tests": 4,
+      "result": "OK (4 tests)",
+      "log": "sp050-emulator-5582-device.log",
+      "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner",
+      "sha256": "3a707a13243c6b10470ad549705144239717490c1c2d35168157c0c2d32d12a0",
+      "rawLogSha256": "6f770ebd509e0383291410ecd73587a90b7176a825af0c62c0bd519ac86b846e",
+      "hashNormalization": "UTF8-LF",
+      "kind": "ISOLATED_CANDIDATE_SQLITE_AND_SYNTHETIC_UI",
+      "processRestart": "Database close/reopen within instrumentation; not process-death or production migration",
+      "artifact": "device-api23.txt"
+    },
+    {
+      "api": 36,
+      "serial": "emulator-5580",
+      "tests": 4,
+      "result": "OK (4 tests)",
+      "log": "sp050-emulator-5580-device.log",
+      "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner",
+      "sha256": "473f097913e50e11a5088b7b5212a30ac93581b385080d7c3ee1dcc3fed50788",
+      "rawLogSha256": "c918bb69d9837855674b40ab870b3ba8e59ce8b8997192149c261bff2498874e",
+      "hashNormalization": "UTF8-LF",
+      "kind": "ISOLATED_CANDIDATE_SQLITE_AND_SYNTHETIC_UI",
+      "processRestart": "Database close/reopen within instrumentation; not process-death or production migration",
+      "artifact": "device-api36.txt"
+    }
+  ],
+  "apk": {
+    "applicationId": "com.socialpilot.app.qa.sp050",
+    "sha256": "77501b287925764e74b8d3b5f7fafdd321bfbc8748c28a4462704fc12a6263be",
+    "packaging": "QA suffix only; default production ID unchanged"
+  },
+  "productionSchemaRegistered": false,
+  "roomMigration": "NOT_RUN_UNRELEASED",
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "sumWithOtherBranches": false,
+  "description": "Màn báo cáo từ MainActivity: chọn channel/week/zone/VI–EN, cancel/invalidation, render claim/citation/hypothesis/action đã validate, xem nguồn và history qua access port. SQLite candidate cho admission/replay/CAS/source-set manifest/claim refs/trace/history/cleanup. Default access vẫn unavailable vì chưa có producer authority/schema release.",
+  "buildLog": "build.txt",
+  "textLogNormalization": "UTF8-LF, trailing line whitespace trimmed; raw original logs retained in local execution folder",
+  "buildLogSha256": "c3e38d493dce4ad784b62016a05989ab4dbc5ec7b0604b641f2fa2fffd2bd05a"
+}

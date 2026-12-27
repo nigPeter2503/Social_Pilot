@@ -1,0 +1,53 @@
+AVD=Tv4QA36 serial=emulator-5584 API=36 checkout=sp048 HEAD=17f7a9c0ef4257d6c31001f18acc518571617d27 package=com.socialpilot.app.qa.tv4sp048
+airplaneMode=1; wifi=0; version=0.1.0/1
+app-debug.apk SHA256=b2e96e5b4d9e54ad26edae9c870949d363dcd1696566eecb5bc234c492c3df6f
+Performing Streamed Install
+Success
+app-debug-androidTest.apk SHA256=8112ecf8ef21517ef9ceb30a8d780094ef15430dc1c0cd96bfb42f79124d3f6e
+Performing Streamed Install
+Success
+Baseline with correlation probe
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.GoalStoreDeviceTest:
+INSTRUMENTATION_STATUS: test=persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: S1 result must be rejected for current S2 request
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.socialpilot.app.feature.GoalStoreDeviceTest.persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection(GoalStoreDeviceTest.java:50)
+
+INSTRUMENTATION_STATUS: stream=
+Error in persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection(com.socialpilot.app.feature.GoalStoreDeviceTest):
+java.lang.AssertionError: S1 result must be rejected for current S2 request
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.socialpilot.app.feature.GoalStoreDeviceTest.persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection(GoalStoreDeviceTest.java:50)
+
+INSTRUMENTATION_STATUS: test=persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.089
+There was 1 failure:
+1) persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection(com.socialpilot.app.feature.GoalStoreDeviceTest)
+java.lang.AssertionError: S1 result must be rejected for current S2 request
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.socialpilot.app.feature.GoalStoreDeviceTest.persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection(GoalStoreDeviceTest.java:50)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

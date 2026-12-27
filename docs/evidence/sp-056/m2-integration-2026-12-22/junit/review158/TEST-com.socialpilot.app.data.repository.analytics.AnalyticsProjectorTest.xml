@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:41.806Z" hostname="BOB35306" time="0.062">
+  <properties/>
+  <testcase name="emptyAndUnavailableAreDistinctSuccessfulReadStates" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.0"/>
+  <testcase name="topSortsExactLargeLongTiesNullsAndNegativeDeltas" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.005"/>
+  <testcase name="computesWeeklyEngagementRateAndProvenanceFromRawCounters" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.002"/>
+  <testcase name="componentNeverCollectedKeepsDefinitionAndNotSyncedReason" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.004"/>
+  <testcase name="periodSamplesAreNotSubtractedByQueryProjection" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.001"/>
+  <testcase name="newestFailedSampleKeepsPriorGoodFollowerAndNoSamplesAfterEnd" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.001"/>
+  <testcase name="aggregateOverflowReturnsNullInsteadOfWrappedCount" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.006"/>
+  <testcase name="groupingUsesWeightedRateAndUnknownMetadata" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.002"/>
+  <testcase name="chartGapsHaveNoSyntheticSnapshotAndEndSampleIsReal" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.006"/>
+  <testcase name="partialTemporalBoundsAreNotRoundedToMidnight" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.002"/>
+  <testcase name="sourceScopeRevisionSubjectAndDefinitionFiltersAreExact" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.002"/>
+  <testcase name="mismatchedPostPairsCannotBeSummedOrRankedTogether" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.001"/>
+  <testcase name="pinnedResourceFlowsThroughRealProjectionAndWeightedCalculation" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.012"/>
+  <testcase name="partialCohortKeepsSubtotalAndIndependentTemporalCoverage" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.003"/>
+  <testcase name="hourAndFormatGroupingUseQueryZoneAndUnknown" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.008"/>
+  <testcase name="incompatibleRegistryAndNamespaceFailRatherThanBecomeEmpty" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.002"/>
+  <testcase name="ownedPostWithoutRawCollectionsCannotPublishVerifiedQueryCountsAsMetrics" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

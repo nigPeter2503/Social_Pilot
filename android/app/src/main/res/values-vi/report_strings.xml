@@ -1,0 +1,37 @@
+<resources>
+    <string name="report_title">Báo cáo tuần</string>
+    <string name="report_channel">Kênh</string>
+    <string name="report_week">Tuần bắt đầu thứ Hai</string>
+    <string name="report_zone">Múi giờ</string>
+    <string name="report_generate">Tạo báo cáo</string>
+    <string name="report_cancel">Hủy</string>
+    <string name="report_no_channel">Kết nối một kênh để tiếp tục.</string>
+    <string name="report_loading">Đang chuẩn bị báo cáo…</string>
+    <string name="report_cancelled">Đã hủy báo cáo.</string>
+    <string name="report_source_unavailable">Chưa có dữ liệu đã xác minh cho tuần này.</string>
+    <string name="report_failed">Chưa thể hoàn tất báo cáo. Hãy thử lại sau.</string>
+    <string name="report_select">Chọn kênh và tuần để bắt đầu.</string>
+    <string name="report_invalid_week">Nhập ngày thứ Hai và múi giờ hợp lệ.</string>
+    <string name="report_missing">Chưa đủ dữ liệu</string>
+    <string name="report_reason">Trạng thái dữ liệu: %1$s</string>
+    <string name="report_sources">Nguồn: %1$s</string>
+    <string name="report_observation">Quan sát — %1$s</string>
+    <string name="report_insufficient">Chưa đủ dữ liệu — %1$s</string>
+    <string name="report_hypothesis">Giả thuyết chưa kiểm chứng: nội dung có thể góp phần — %1$s</string>
+    <string name="report_collect">Tuần tới: thu thập thêm dữ liệu — %1$s</string>
+    <string name="report_review">Tuần tới: xem lại nội dung — %1$s</string>
+<string name="report_history">Báo cáo đã lưu</string>
+<string name="report_history_unavailable">Chưa thể mở báo cáo đã lưu.</string>
+<string name="report_history_empty">Kênh này chưa có báo cáo đã lưu.</string>
+<string name="report_show_sources">Xem nguồn</string>
+<string name="report_period">Tuần: %1$s → %2$s (%3$s)</string>
+<string name="report_verified">Dữ liệu đã xác minh</string>
+<string name="report_source_detail">Snapshot: %1$s\nLần thu thập: %2$s\nChỉ số: %3$s (%4$s), %5$s\nThời điểm đo: %6$s\nThời điểm thu thập: %7$s</string>
+<string name="report_permission">Quyền sử dụng dữ liệu của kênh này chưa được xác minh.</string>
+<string name="report_budget">Đã hết ngân sách AI. Chưa tạo báo cáo mới.</string>
+<string name="report_model">Chọn mô hình và khóa AI khả dụng trước khi tạo báo cáo.</string>
+<string name="report_invalid_output">Kết quả không khớp nguồn đã xác minh. Chưa lưu báo cáo.</string>
+<string name="report_changed">Kênh hoặc dữ liệu đã thay đổi. Hãy chọn lại kênh và tuần hiện tại.</string>
+<string name="report_duplicate">Yêu cầu này đã tồn tại. Hãy kiểm tra báo cáo đã lưu.</string>
+<string name="report_storage_unavailable">Chưa thể lưu hoặc đọc báo cáo.</string>
+</resources>

@@ -1,0 +1,385 @@
+{
+  "pr": 151,
+  "inputHead": "88352bd6cca0b075bcd96652749eac2346ac023d",
+  "integrationMain": "5937170f0559de1a9cea0ec925ec21c55da8b301",
+  "androidTree": "988fda15444a1f9afba2f1d95dff8a73956a9cc4",
+  "unit": {
+    "tests": 967,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 83
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 114
+  },
+  "device": {
+    "api": 37,
+    "tests": 54,
+    "fixture": true,
+    "package": "com.socialpilot.app.qa.l1auto"
+  },
+  "sourceNote": "Final commit must contain exactly androidTree above; these are per-branch executions, never added to another branch or baseline.",
+  "artifacts": [
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "9a9f83a09d6416458bea9d9706c82964dfd1d868b279b2debf02d03072db2792"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "8ca2f45276f3ba6027dca4d0be6fa46a6680152b2fa538a3d4c920ae801889bc"
+    }
+  ],
+  "logs": [
+    {
+      "file": "build.txt",
+      "sha256": "05015b23fd68947a6db7e6ae2792968f50134664071d2710059facf38705da6e"
+    },
+    {
+      "file": "device.txt",
+      "sha256": "5487e4da6f2d7cda066e070d335d49defe759a9376f6a99747f3343b6a050a00"
+    }
+  ],
+  "localRawJUnitDirectory": "D:\\CNTT\\mobile\\tmp\\tv4-next-pr151\\android\\app\\build\\test-results\\testDebugUnitTest",
+  "rawJUnitManifest": [
+    {
+      "file": "TEST-com.socialpilot.app.core.MetricMediaMetadataTest.xml",
+      "sha256": "d88f2e12e0e67ae1b2e13442b3d391fa6c5f07eb4fafb1a735bc457d35e425e8"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.MetricWireBudgetTest.xml",
+      "sha256": "c7c0d2aa973c6e0210d26069a6a9212d8c292fe0bb8679d8d31d67aa2ab4f7b2"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.ObservedStorageOracleFixtureTest.xml",
+      "sha256": "2322387fbb85d0a05c16cf7fa8526e903bf19107dbbc4024337db7133485baf9"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046ConfirmedPlanTest.xml",
+      "sha256": "d9ab9d59b14182eb9857157ecc678419a4fbdbb73313dd7aa30e40ab36df8bc1"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046FacebookPlanTest.xml",
+      "sha256": "f35a037390bb2232e65aa8d0e5d994989ea799b0defb5b303f57ff6375b53a65"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046ObservedConsumerDraftTest.xml",
+      "sha256": "0dd9953638221f61353f14cc8adfae0f4d1243faa295689f10f46db4548c5b13"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046ObservedPolicyProposalTest.xml",
+      "sha256": "3c29b5b0a495c8a778000c58dea857e02d9d6970ab8fc5c4237dd58e2144eb87"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046PublicSharePlanTest.xml",
+      "sha256": "7fe07352540606f06426ed7d175c30da04dc5d8609519dd411975635c844c540"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046ResolvePlanTest.xml",
+      "sha256": "82722e4cb437db40accc7502d77a5af28edbeb9cbc77661a2cc9424db995bb0a"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046ShareFollowupPlanTest.xml",
+      "sha256": "d0dd6c8b8c659365df8e6a7df715ee88206992123daa3579ba754d5264cb0729"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046ShareResponseShapeTest.xml",
+      "sha256": "067a28bcfb7405825a3aa434e2e528ec314a8bee07500c0d1c5d0d21444ca036"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.core.Sp046SharesObjectPlanTest.xml",
+      "sha256": "b5cffec00b9167f59a0444e2e22b876273c368e64deffe5a48fbf9c291630ec1"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.AgentLogScopeFixtureTest.xml",
+      "sha256": "2b699053c192f9b41d9c8bcda495316405d948fae3563990ba0332800bf06173"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.AiGatewayTest.xml",
+      "sha256": "357256b7dab4fac940dbd7510553e5b49e3612dd5a312820479a74552bdc06c2"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.AiKeyRepositoryTest.xml",
+      "sha256": "a37b257734c2f26e7dfe299cf2da69b9628f0cd72c229fb56945ccc8c0178854"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.AiProvidersTest.xml",
+      "sha256": "ac1f4e16785e6c5df780b6eb3c3da4012ec717063e2f4cdab0dffbd099bbfb84"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.ByokKeyVerifierTest.xml",
+      "sha256": "9408716325f749ecce5e3ae74a552ff5be0828d83f4d1644bd1d8dd156e321e9"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.ChannelPipelineHttpTest.xml",
+      "sha256": "268fc43cf27f6759c89b4bc64d22c9a416ebe020f6cf0e2a54bc63450370fbb8"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.DualStreamHttpTest.xml",
+      "sha256": "515637ba91d1859e5a7c6d2c00cf931ae1ffc43f302773c906673f53249f2fad"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.image.ImageServiceTest.xml",
+      "sha256": "f71072b74d2929b3626695e28f9cdf3de8ad420b343f72760cb6f9d35fb363b2"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.image.ImageStoreAndProviderTest.xml",
+      "sha256": "7d4c56493401cb6ed76fa3b2eda212d63d7a9a41fe4516e5b417f9c5ba433171"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.image.ImageTokenUsageTest.xml",
+      "sha256": "ebb579309819d3268b761698941ea6d893f274e7a8a005975cb730e72b5e0bc8"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.ledger.BudgetLedgerTest.xml",
+      "sha256": "ea302026fe20aa22682c4add0a598b397973018a06bca741590804cb762d1657"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.ai.pipeline.ChannelPipelineTest.xml",
+      "sha256": "7e599d9309ac3cba71fc5c38a2fbc61334f296b775d62415741257c94f885d93"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.local.publishedpost.PublishedPostRepositoryTest.xml",
+      "sha256": "bf4bec7d611264b9c4249750ac42fc36ac53e4551272c9704e3708a25da3d439"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.local.reply.ReplyBindingTest.xml",
+      "sha256": "67dabbbb7478a33596c106205f999d1c2d20ce74d2ba1ef92edfe13d719bd641"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.instagram.CommentOwnershipTest.xml",
+      "sha256": "7cac21ee386cbdf906c537b39c18633e1a98e04d14f1fe9a746d95b53cfa9cf8"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.instagram.InstagramGraphClientTest.xml",
+      "sha256": "5508797d04ed679b2c79cc12b607bb9b02c6199332d9847e4902b5f6d16901ab"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.CommentAdapterTest.xml",
+      "sha256": "a6aa20587921fb3a5d0509ec49364d95588417dd6dc0f8ee8ad696f3a0fc9ceb"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.CommentPageWriterTest.xml",
+      "sha256": "7b019c7d4c061b10e414a52e679a174fba6de3155e5f4038bf0bfe93a442882d"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.CommentSyncTest.xml",
+      "sha256": "114186d66d72a2c02d0314e1e101983d37a1fbf56cb6964795c52321b13566e4"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.FollowerMetricAdapterTest.xml",
+      "sha256": "3f612b644774c91b4dfbe078adb4bac7ee0aee1042b152149f121308d5a0e86e"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.MetricCollectionTest.xml",
+      "sha256": "7147b6c11d5380352750d14fbd4337680e64cb69861014d9623136b161653daa"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.PostMetricAdapterTest.xml",
+      "sha256": "e578a4a71d4466e208843c9530dd316e658252462b0624dafc405b4384cc492c"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.remote.social.SnapshotStorageTest.xml",
+      "sha256": "65cecf28b5d8abeda7e04a42cbf3313cb1e6654611bb677ac809d99da86fcfa8"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.AnalyticsDashboardConsumerTest.xml",
+      "sha256": "e8607fe49a2d4f09d95efd760478b5ce3cd2834c4ae2694c832114a065ce78b5"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest.xml",
+      "sha256": "ed9316c4626901446df0a751eeda953f8ec891e4a5a21c4debc3899deff37cb1"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.AnalyticsProjectorTest.xml",
+      "sha256": "154e019794749b6775f4e25a9c273771da84fb23660300691b98a7130edecef0"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.AnalyticsRepositoryRegressionTest.xml",
+      "sha256": "d90da489ca27b3349b066f4024f7e6b9436a8fddbd0bb67026cc3af79221e8d9"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.ConsumerQuerySamplesTest.xml",
+      "sha256": "06a0f1d2308e2e98f9c94d68bbcfb9a407fe6ae6f891f57d280df56fcb608379"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.DefaultAnalyticsRepositoryTest.xml",
+      "sha256": "7676828e62175bd7210d6b158a4af8a5f3b5fd0440a4bc184c0e9ec76bc8babe"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.EngagementDefinitionsTest.xml",
+      "sha256": "9d8e2f72e3464cdc35995ca1845c05012c631aec1ed32860b85c1b8917707f4b"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.ObservedInputReferenceMapperTest.xml",
+      "sha256": "e7ddee24aa989aaa6c5ff550efc856901f49b04d1dc7a0ac5e7c6874dbca63b4"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.analytics.SnapshotProjectionRegistryTest.xml",
+      "sha256": "0ba7e706dd2c0dccc4bf341a3a2135b6136566bb9018c45c2decdc757a340e2c"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.ChannelCapabilityStateTest.xml",
+      "sha256": "893d89d0264c9c597d75dbdeb544540a2824011c9309c211ee0164853921c737"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.ChannelDirectoryTest.xml",
+      "sha256": "1e35a13d25858424230d608eec5b2ba721025947a5fca0c3f2e7c7c3a3e84c34"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.comment.CommentInboxTest.xml",
+      "sha256": "4d28da065a3d86fced46f137e65556169487e6060f6fa38b2018616ba26a52d2"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.comment.InboxRefreshConcurrencyTest.xml",
+      "sha256": "f1933e976db9de33ce13391ff1d13a5dca1cfcc6d219a6ae2f2640d754f5646f"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.comment.InboxRefreshTest.xml",
+      "sha256": "84d972840848089096323beff7036210cc7380a9d8f83035fd60ffaf8c465de0"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.FeedSuggestionRepositoryTest.xml",
+      "sha256": "609aa3e276af264ed6661ccb3676d376cb8bf5cf884e98ee6b1cfca7307da7e9"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.metrics.PostVerificationJournalTest.xml",
+      "sha256": "1105837d42e24add18802fe123b86b67b674261a3154cc0b2c3a6a6503d09e28"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.repository.PublicArticleRepositoryTest.xml",
+      "sha256": "097cb73088c957e6e3f90ebf512edcd5012db027d71e8d4b1eb1344b09909dc1"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.security.BackupExclusionTest.xml",
+      "sha256": "df902cb7a9f3e9458f5d4805309eb463f6a79060a3a855385ad1d5dbe9f1f0eb"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.security.EncryptedOAuthStoreTest.xml",
+      "sha256": "81d317f0a6f84c58d8415419c2eff4b3c8e368d1201172f7755df9c2ea9a1efd"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.data.security.EncryptedSecretStoreTest.xml",
+      "sha256": "82d85560114234e323df955265fef34f1ae4a74032335dd3834653141bead03c"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.agent.CheckpointPolicyTest.xml",
+      "sha256": "adac617199bcee93b19a5c89bf0310fda597399008136ac6a333be40e2b4faed"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.agent.TextStagesTest.xml",
+      "sha256": "8ee384b348093856b0420bb203b1c1b7a7e4c3f4933b367dc3ff73cc3f9e751a"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.ai.BudgetInputTest.xml",
+      "sha256": "7cccb40d73e3e6357a22ca5b19926a27080ef37f5e3860d62c05cf9d31a66db5"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.ai.DualStreamCoordinatorTest.xml",
+      "sha256": "07f9f45d66044ac5542676856deb7e976429fe83bd9f27fffb15e2b5498f990b"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.ai.DualStreamReviewRegressionTest.xml",
+      "sha256": "fc0e1fdbd2dffb6d1641a9feb19bce4920891dd94421133de51b54cacfc1e531"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.ai.UsageSummaryTest.xml",
+      "sha256": "b99874c47fdb7752bf141245809c2ea613f497ff4938601944e9e86207e7f637"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest.xml",
+      "sha256": "419a3cfc59ba91fc923fc9bd6dffdbfda124b569ae129c38e9e5a68a4db7731a"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.analytics.AnalyticsCalculatorTest.xml",
+      "sha256": "ccf72e5ed424e52da8d3559f07960def91a239b48e23da592a4434fb8f726608"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.autoreply.AutoReplyPolicyTest.xml",
+      "sha256": "bfe2bf88b42b0788a7c728516eb2e027dc808d2ec7ff2cd220f379c88d9a1cbd"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.autoreply.PolicyTransitionHandoffTest.xml",
+      "sha256": "2921b88a87fd4190d3c0f0f059621f1249fb8abc575497008ebe5b9b67140697"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.autoreply.QuotaProtocolTest.xml",
+      "sha256": "1585ae62a19c3e6f972e2ef27a5021bab09db71147b4c00b5a93bbd94453ba61"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.ai.BudgetContractTest.xml",
+      "sha256": "140e4df3bf3888f41be44115d9df6adb1e8192fa2faa384d0be2f735b3e6641b"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.ai.ModelPricingTest.xml",
+      "sha256": "ebbc97d51d83227c5596c8cb30f9306d2b87d0d787a33ea80ee3c89543859f6f"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.analytics.AnalyticsConsumerContractTest.xml",
+      "sha256": "4dd3026d2180e5e224499405c94c7f838259b8ecd609cf7a53f92f3617e12c10"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.oauth.OAuthContractTest.xml",
+      "sha256": "063b0c350858757e0f00d9a19d129085edee8d920d2d389cee7ff9fcad75f7a0"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.social.ChannelCapabilityTest.xml",
+      "sha256": "aa89f191f4d56f37588458d68c84bb55ce4b747f0a6cbb5bb58376968dc58955"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.social.ConnectionLifecycleTest.xml",
+      "sha256": "d25600f43f09acedba3ba702e4cc64672b8e6cd76f32566f96088861fb524906"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.contract.social.PublishContractTest.xml",
+      "sha256": "caded48804c84ff8383a3c391aef94c2c2c3bdf4174ea10d1d306e1f2248cc54"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.DraftValidatorTest.xml",
+      "sha256": "f2b0bbf20e644b5d24bf18f88189e9dfe0da792c5844038cc13a06ad94239a38"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.editor.BriefFormValidatorTest.xml",
+      "sha256": "2470ddde4d658f3c469d00510523a1aa98c30933fe5d66b56b2248566e804cb0"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.editor.BriefTest.xml",
+      "sha256": "f7ea21138d0022eb268cc37b4d5c9bf38970e48d55c0b3a15653ad99485cfe07"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.editor.PublicationProfileTest.xml",
+      "sha256": "d30f4e85aa4aa875004055e5db996f829c9c7765925d41aa09a3e65ca6e62af9"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.editor.SharedUrlParserTest.xml",
+      "sha256": "ad70b1378cc155f3aea6b7d398d199a17d87b42ed50fb46ee859e5341f63be52"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.editor.TextRevisionTest.xml",
+      "sha256": "66859d339bec144894ceb83132bcf363dd7966a79fd5750a0f8f3e5458d430ec"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.editor.VersionApprovalStateTest.xml",
+      "sha256": "1f40d831baa659628be423b7d402e9cc78661cb3e97d5ce55f2ef60ef40f43bd"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.domain.social.InstagramQueuePolicyTest.xml",
+      "sha256": "2bd0bbd5aacd0e6ab543dab28c663eddeae0b0dd5198f2bf91e13d8b1f5afa94"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.prototype.DemoStreamCoordinatorTest.xml",
+      "sha256": "e71acbf5ecb575a2831509458c66bce6195d4c0167052918a05fa89554383e3f"
+    },
+    {
+      "file": "TEST-com.socialpilot.app.qa.inbox.InboxRequestGateTest.xml",
+      "sha256": "d9774dfdc6f75d8de2f42f85296155264c9361e576f9c5c0d87c0b7e055a1ab9"
+    }
+  ],
+  "acceptance": false,
+  "productionEnabled": false,
+  "autoEnabled": false,
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "spend": 0
+}
