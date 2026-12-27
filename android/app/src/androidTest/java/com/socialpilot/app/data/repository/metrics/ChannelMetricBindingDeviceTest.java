@@ -18,6 +18,18 @@ import static org.junit.Assert.*;
 
 /** FAKE transport through production binding/AppDatabase v7. No Meta request, no live evidence. */
 public class ChannelMetricBindingDeviceTest {
+    @Test public void collectionEntryAdmissionNeverInfersGrantAndRejectsReconnectedScope() {
+        assertNull(provider.collectionVersion(scope,true,List.of()));
+        assertEquals(0,calls.get());
+        assertTrue(channels.recordCapability(connected.scope,new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                CapabilityAvailability.AVAILABLE,null,"2026-12-27T00:00:00Z")));
+        assertEquals("v27.0",provider.collectionVersion(scope,true,List.of()));
+        assertNull(provider.collectionVersion(scope,false,List.of()));
+        assertEquals(0,calls.get());
+        channels.requireReconnect(connected.scope);
+        assertNull(provider.collectionVersion(scope,true,List.of()));
+        assertEquals(0,calls.get());
+    }
     private AppDatabase database;
     private ChannelRepository channels;
     private ChannelRepository.Snapshot connected;

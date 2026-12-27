@@ -71,6 +71,7 @@ public final class AppContainer {
     public final DraftRepository drafts;
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
+    public final MetricCollectionEntryPoints metricCollection;
     public final AnalyticsProductionFactory.Binding analytics;
     /** Shared production v7 store; provider requests still require current scoped capabilities. */
     public final RoomSnapshotDao snapshots;
@@ -199,6 +200,7 @@ public final class AppContainer {
                     metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
+        metricCollection = new MetricCollectionEntryPoints(channels,metricAccess,metrics);
         AnalyticsProductionFactory.Provider provider = analyticsProvider == null
                 ? new com.socialpilot.app.data.repository.analytics.DefaultAnalyticsProvider() : analyticsProvider;
         analytics = AnalyticsProductionFactory.bind(database, channels,

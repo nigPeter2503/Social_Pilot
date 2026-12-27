@@ -13,6 +13,28 @@ import okhttp3.OkHttpClient;
 
 /** Production bindings. POST wire admission requires independently verified target-specific grants. */
 public final class ChannelMetricProvider implements MetricProvider {
+    /** IO-only pre-enqueue admission. Worker/adapter recheck the same scope/grant before read/write.
+     * This confers no observed/Goal/report reuse authority and produces no source IDs. */
+    public String collectionVersion(com.socialpilot.app.data.local.snapshot.Snapshot.Scope scope,
+            boolean follower,java.util.List<MetricJob.PostTarget> targets) {
+        if(scope==null||targets==null||!follower&&targets.isEmpty()
+                ||targets.size()+(follower?1:0)>MetricJob.MAX_TARGETS)return null;
+        var current=channels.find(scope.channelId());
+        if(current==null||!current.connected()||!scope.matches(current.info))return null;
+        String api=version(current);
+        if(api==null)return null;
+        if(follower&&current.capability(SocialOperation.READ_FOLLOWER_COUNT).availability!=CapabilityAvailability.AVAILABLE)return null;
+        for(var target:targets){
+            if(postBindings==null)return null;
+            // This request only queries existing exact-target admission; it is never fetched or stored.
+            var request=new PostRequest(scope.account(),scope.channelId(),scope.connectionRevision(),scope.externalAccountId(),
+                    target.postId(),api,"admission-only",target.query(),target.period());
+            var binding=postBindings.forRequest(request).current(scope.channelId());
+            if(binding==null||binding.capability.availability!=CapabilityAvailability.AVAILABLE
+                    ||binding.metricGrants.values().stream().noneMatch(c->c.availability==CapabilityAvailability.AVAILABLE))return null;
+        }
+        return api;
+    }
     private final ChannelRepository channels;
     private final FollowerMetricAdapter followers;
     private final PostMetricAdapter unavailablePosts;
