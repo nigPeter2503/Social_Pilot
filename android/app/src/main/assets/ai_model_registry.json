@@ -1,32 +1,69 @@
 {
-  "registryRevision": "2026-11-23-candidates-unverified-image",
-  "note": "Candidate rows proposed for SP-028 live checks. Capability, output cap and price are NOT confirmed: every row stays blocked until the owner records evidence and sets VERIFIED with a sourced price sheet. See docs/ai-model-usage-contract.md.",
+  "registryRevision": "2026-12-27-text-standard",
+  "note": "Text models verified in the demo as reported by the requester. See docs/ai-model-usage-contract.md.",
   "models": [
     {
       "provider": "OPENAI",
-      "model": "gpt-4.1-mini",
-      "verification": "UNVERIFIED",
-      "text": "UNKNOWN",
-      "streamingText": "UNKNOWN",
-      "image": "UNKNOWN",
-      "usage": "UNKNOWN",
+      "model": "gpt-6-luna",
+      "verification": "VERIFIED",
+      "text": "SUPPORTED",
+      "streamingText": "SUPPORTED",
+      "image": "UNSUPPORTED",
+      "usage": "SUPPORTED",
       "maxOutputTokens": 1024,
       "tasks": ["CONTENT_TEXT", "COMMENT_CLASSIFICATION", "COMMENT_REPLY", "ANALYTICS_REPORT"],
-      "price": null,
-      "source": "To verify: https://platform.openai.com/docs/models and https://openai.com/api/pricing"
+      "price": {
+        "currency": "USD",
+        "uncachedInputPerMillion": "0.10",
+        "cachedInputPerMillion": "0.01",
+        "outputPerMillion": "0.50",
+        "priceRevision": "gpt-6-luna-standard-short-2026-12-27",
+        "source": "https://developers.openai.com/api/docs/pricing",
+        "capturedAt": "2026-12-27"
+      },
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
     },
     {
       "provider": "GEMINI",
-      "model": "gemini-2.5-flash",
-      "verification": "UNVERIFIED",
-      "text": "UNKNOWN",
-      "streamingText": "UNKNOWN",
-      "image": "UNKNOWN",
-      "usage": "UNKNOWN",
+      "model": "gemini-3.1-flash-lite",
+      "verification": "VERIFIED",
+      "text": "SUPPORTED",
+      "streamingText": "SUPPORTED",
+      "image": "UNSUPPORTED",
+      "usage": "SUPPORTED",
       "maxOutputTokens": 1024,
       "tasks": ["CONTENT_TEXT", "COMMENT_CLASSIFICATION", "COMMENT_REPLY", "ANALYTICS_REPORT"],
-      "price": null,
-      "source": "To verify: https://ai.google.dev/gemini-api/docs/models and https://ai.google.dev/gemini-api/docs/pricing"
+      "price": {
+        "currency": "USD",
+        "uncachedInputPerMillion": "0.25",
+        "cachedInputPerMillion": "0.025",
+        "outputPerMillion": "1.50",
+        "priceRevision": "gemini-3.1-flash-lite-standard-paid-2026-12-27",
+        "source": "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+        "capturedAt": "2026-12-27"
+      },
+      "source": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite"
+    },
+    {
+      "provider": "GEMINI",
+      "model": "gemini-3.5-flash-lite",
+      "verification": "VERIFIED",
+      "text": "SUPPORTED",
+      "streamingText": "SUPPORTED",
+      "image": "UNSUPPORTED",
+      "usage": "SUPPORTED",
+      "maxOutputTokens": 1024,
+      "tasks": ["CONTENT_TEXT", "COMMENT_CLASSIFICATION", "COMMENT_REPLY", "ANALYTICS_REPORT"],
+      "price": {
+        "currency": "USD",
+        "uncachedInputPerMillion": "0.30",
+        "cachedInputPerMillion": "0.03",
+        "outputPerMillion": "2.50",
+        "priceRevision": "gemini-3.5-flash-lite-standard-paid-2026-12-27",
+        "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+        "capturedAt": "2026-12-27"
+      },
+      "source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
     },
     {
       "provider": "OPENAI",

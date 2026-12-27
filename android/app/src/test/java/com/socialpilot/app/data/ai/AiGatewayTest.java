@@ -800,16 +800,32 @@ public final class AiGatewayTest {
         }
     }
 
-    @Test public void registryAssetParsesAndEveryCandidateIsBlocked() throws Exception {
+    @Test public void registryAssetEnablesPricedTextModelsAndBlocksImageCandidate() throws Exception {
         String json = new String(java.nio.file.Files.readAllBytes(
                 java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8);
         ModelRegistry asset = ModelRegistryParser.parse(json);
-        assertFalse(asset.entries.isEmpty());
-        for (ModelEntry entry : asset.entries) {
-            assertNotEquals(entry.model(), ModelEntry.Block.NONE, entry.blockFor(AiTaskType.CONTENT_TEXT, 1));
-            assertNull("Prices must come from a sourced sheet, not memory", entry.price);
-        }
+        assertEquals(4, asset.entries.size());
+        assertTextModel(asset, AiRequest.Provider.OPENAI, "gpt-6-luna", "0.50");
+        assertTextModel(asset, AiRequest.Provider.GEMINI, "gemini-3.1-flash-lite", "1.50");
+        assertTextModel(asset, AiRequest.Provider.GEMINI, "gemini-3.5-flash-lite", "2.50");
+        ModelEntry image = asset.find(AiRequest.Provider.OPENAI, "gpt-image-2.5-flare");
+        assertNotNull(image);
+        assertNull(image.price);
+        assertNotEquals(ModelEntry.Block.NONE, image.blockFor(AiTaskType.IMAGE, 1));
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
+    }
+
+    private static void assertTextModel(ModelRegistry registry, AiRequest.Provider provider,
+                                        String model, String outputPrice) {
+        ModelEntry entry = registry.find(provider, model);
+        assertNotNull(model, entry);
+        assertNotNull(model, entry.price);
+        assertEquals(new java.math.BigDecimal(outputPrice), entry.price.outputPerMillion);
+        for (AiTaskType task : Arrays.asList(AiTaskType.CONTENT_TEXT, AiTaskType.COMMENT_CLASSIFICATION,
+                AiTaskType.COMMENT_REPLY, AiTaskType.ANALYTICS_REPORT)) {
+            assertEquals(model, ModelEntry.Block.NONE, entry.blockFor(task, 1024));
+        }
+        assertNotEquals(model, ModelEntry.Block.NONE, entry.blockFor(AiTaskType.IMAGE, 1));
     }
 
     /** Fake provider emitting a scripted stream on run(). */
