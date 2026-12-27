@@ -1,0 +1,128 @@
+{
+  "schema": "sp056-continuation/1",
+  "recordedUtc": "2026-12-27T16:55:20.098Z",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "actualHours": "chưa có số liệu",
+  "required": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "statusCounts": {
+    "accepted": 0,
+    "partial": 19,
+    "blocked": 5,
+    "unconcluded": 20
+  },
+  "evidence": [
+    "E200",
+    "E201",
+    "E202"
+  ],
+  "runs": [
+    {
+      "task": 1,
+      "sp": [
+        "SP-043"
+      ],
+      "pr": 185,
+      "executionSource": "da95d37963f178b4016e6e9a7262d480bdcb1fd8",
+      "documentaryHead": "cbac4e3531ecc932934b85ff1b4863d852d86eb7",
+      "ciRun": 52140141206,
+      "ci": "success",
+      "focusedMethods": 14,
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "NOT_RUN_JVM_FIXTURE_ONLY",
+      "dockerReproduced": false,
+      "sumFocusedWithFull": false
+    },
+    {
+      "task": 2,
+      "sp": [
+        "SP-043",
+        "SP-044"
+      ],
+      "pr": 186,
+      "executionSource": "f159a8d0189ebdb5b8efe59e5689a3b922368cf5",
+      "documentaryHead": "2efaa094f2c2777bbfa2b94fca8aabbcc3dc448b",
+      "adoptedPatch": "4f59ca3f7e0084f79a378e7d257096159e3b6087",
+      "ciRun": 52140356590,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deviceMethods": 30,
+      "deviceFailures": 0,
+      "deviceSkipped": 0,
+      "synthetic": true,
+      "initialCommandAndRunnerFailureRetained": true
+    }
+  ],
+  "historicalAvd": {
+    "execution167": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+    "execution175": "3a655c3014f104d1c7ad954dbe72d07bd73cb6ae",
+    "resolve175": "2894fbca934a9ae17606ca73c00e23e01ef9e82e",
+    "documentary": "2dd1d210b220021e7c67e1f27ed9d6db37530bde",
+    "initialInboxSkipAndSeedFailureRetained": true,
+    "cleanQaRequired": true,
+    "sumAcrossSources": false,
+    "seedRecoveryPhasesNotDistinctMethods": true
+  },
+  "gates": [
+    {
+      "scope": "UTC",
+      "owner": "Minh/Đạt",
+      "missing": "URL/deploy SHA; independent ready/restart/cold-start clock measurements; production jump/restore/reconciliation policy",
+      "opens": "trusted runtime clock and prune"
+    },
+    {
+      "scope": "Reply",
+      "owner": "Nghị → Minh → Thiện",
+      "missing": "journal/composition and integrated APK; current installation/account/channel/revision/grants/ROOT/source-content-tone; exact-APK preflight/readback",
+      "opens": "scoped production QA; Auto remains OFF"
+    },
+    {
+      "scope": "SP-046",
+      "owner": "Minh/Đạt/Nghị",
+      "missing": "current authority, reuse rights, exact source linkage and cleanup/retry receipts",
+      "opens": "production producer linkage"
+    },
+    {
+      "scope": "SP-048",
+      "owner": "Nghị producer; Thiện UI",
+      "missing": "valid fresh baseline at/before start plus separate in-period current with metadata/IDs",
+      "opens": "real baseline+1 Goal, 7 days, Asia/Ho_Chi_Minh"
+    },
+    {
+      "scope": "SP-050",
+      "owner": "Minh/Đạt/Nghị",
+      "missing": "P1[2026-11-30,2026-12-07) dataset; P2[2026-12-07,2026-12-14) coverage; rights/linkage and task-specific AI runtime",
+      "opens": "real report"
+    },
+    {
+      "scope": "RC",
+      "owner": "Minh/Thiện; Nghị packet",
+      "missing": "Android/backend SHA, endpoint/callback, JAR/APK hash/signer, SP052 per case, second device/signoff/video same RC",
+      "opens": "recording and acceptance lock"
+    }
+  ],
+  "invariants": {
+    "autoOff": true,
+    "paidAiCalls": 0,
+    "metaCalls": 0,
+    "noLiveGrantInferred": true,
+    "ownerBudgetAlreadyApproved": "0.75 USD / 100 attempts; runtime/task permit still required",
+    "qa72c31abeIsRc": false
+  }
+}

@@ -1,0 +1,2 @@
+Continuation packet: hashes, source links, local links, duplicates and acceptance guards PASS
+Captured-source CRLF portability PASS; original bytes restored in finally.

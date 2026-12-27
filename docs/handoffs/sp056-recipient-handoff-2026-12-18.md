@@ -1,3 +1,5 @@
+> Delta hiện hành 27/12: [working packet E200–E202](../evidence/sp-056/continuation-2026-12-27/README.md) và `continuation20261227` trong JSON. Phần bên dưới giữ nguyên ý nghĩa lịch sử; v11 hiện đã vào main, v12 đang triển khai riêng. RC/null và nghiệm thu không đổi, giờ thực tế chưa có số liệu.
+
 <!-- current-unblock-20261218 -->
 > Packet hiện tại: [SP056 — phiếu đầu vào](./sp056-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
 <!-- /current-unblock-20261218 -->

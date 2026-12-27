@@ -1,3 +1,5 @@
+> [Working packet 27-12 — E200–E202](evidence/sp-056/continuation-2026-12-27/README.md): AVD theo source, TLS/quota regression và gate hiện hành. Không cộng test giữa các source, không đổi acceptance/RC.
+
 > [Đối soát QA72c31abe / review / UI 22-12](evidence/sp-056/qa-reconciliation-2026-12-22/README.md): APK/hash/signer đã kiểm độc lập; cài/nâng cấp API23 vẫn là kết quả owner. Không đổi acceptance/RC.
 
 E104 bổ sung [HTTPS integration/crash UNKNOWN QA](evidence/sp-056/http-crash-2026-12-20/README.md), nguồn 7beeb6de: 23 instrumentation PASS + 1 seed bị dừng có chủ đích; production unchanged, live còn chờ.
