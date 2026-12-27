@@ -1,8 +1,8 @@
 > Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #149.
 > Source nhánh trước ghép: `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
 >
-> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #153.
-> Source nhánh trước ghép: `642011f31c8bb25ac6c7473546838fa549e29fd0`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
+> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #150.
+> Source nhánh trước ghép: `f9b605223de6b973e4efe3443698cd591a5fa051`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
 > Các phần dưới giữ nội dung bàn giao ngày 20/12, không phải bảng trạng thái hiện hành.
 > Các ghi chú còn chờ review/slot hoặc main v7/v8 bên dưới thuộc thời điểm đó.
 > Slot đã chốt: alt text10→11 (#169), reply11→12, Goal12→13, Weekly13→14;
@@ -20,19 +20,19 @@
 
 Host dùng export v7 trên head ứng viên. Việc nối schema production chờ base/slot theo #127. B0 cache thật và reply thật giữ trạng thái chờ.
 
-# SP-056 · Worksheet bàn giao SP-057/058 · 20/12/2026
+# SP-048 · Handoff render Goal chính xác cho SP-049 · 20/12/2026
 
-[Worksheet](worksheet.json) ghim E091–E099, liệt kê nguồn đóng góp TV4 và trường người nhận cần điền. E091–E094 là diễn tập URL/backend/QA. E095–E097 ghi Inbox/Composer offline, hồi quy Goal và diễn tập AI. [E098–E099](../../evidence/sp-056/tv4-qa-2026-12-20/samsung.json) tách kết quả 2/2 callback với trạng thái Inbox bị chặn trên Samsung. Ma trận giữ 44 bắt buộc, 2 optional và 0 đạt chính thức; RC chưa khóa và video nghiệm thu chưa quay.
+[Probe JVM](goal-dashboard-probe.txt) chạy 24 kiểm tra trên `GoalRevisionEditor` và `PersistedGoalReader` ở `9fdf4b50`, với store và write port giả lập. Bao phủ create/edit, CAS conflict giữ input, stale scope, callback nhầm request, rời màn, 0/UNKNOWN/−25%/125%.
+
+[Dashboard main](https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardActivity.java#L154) đang đọc `GoalView.progress()`. Legacy progress của envelope opt-in để null; consumer đọc `progressExact` để hiển thị đủ số chính xác, reason và completion. Giữ cặp request/calculation tới `deliver`, chỉ render phần được chấp nhận, hủy khi đổi scope hoặc rời màn. Với CAS conflict giữ nội dung form; reload sau `SAVED`.
 
 | Người | Đầu vào còn chờ |
 |---|---|
-| Minh | Chốt cùng SHA Android/backend, HTTPS hostname và callback. Giao kết quả SP-052 từng ca gắn bản cài/owner, có link truy lại. |
-| Đạt | Giao báo cáo SP-057, ghi contribution TV4 và dẫn đúng E091–E099 ở phần QA. Sau khi có SHA phát hành, xác nhận báo cáo trùng RC. |
-| Thiện | Giao bộ SP-058 đúng RC gồm APK/link/hash/signer/version, log cài mới/nâng cấp trên máy đích và máy thứ hai, signoff cùng link video đã mở thử. |
+| Minh | Metric LEVEL thật đã xác nhận, scope/revision, baseline/current IDs, version/unit/quality/provenance. DELTA cần interval, cohort, coverage và điều kiện reset nếu muốn dùng. Capture follower cũ chỉ dùng đối chiếu. |
+| Đạt | Review tương quan request/cache và shared-leaf provenance, xác nhận base phát hành + slot Goal theo #127. Head ứng viên còn export v7; export v8 main đã có. |
+| Thiện | Nối form và dashboard qua save/observe, giữ giá trị exact và provenance. Giao log tạo → mở lại, sửa revision, CAS, stale scope A/B/r+1 và 0/UNKNOWN/âm/>100% trên app tích hợp. |
 
-QA có thể dùng cho báo cáo diễn tập ngay. Các trường phát hành/thiết bị/ký/video trong worksheet để trống cho đến khi có biên nhận.
-
-[E100](../../evidence/sp-056/tv4-qa-2026-12-20/emulator.json) bổ sung kết quả đọc thật và đọc lại cache offline cho Facebook và Instagram sau khi cấp lại OAuth. Dùng kết quả này cho phần kiểm thử Inbox trên máy ảo.
+Bản probe kiểm boundary JVM; bằng chứng lưu bền và UI chính thức thuộc lượt Room/SP-049 sau khi có binding.
 
 ---
 
