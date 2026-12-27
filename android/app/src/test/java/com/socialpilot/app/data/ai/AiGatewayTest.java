@@ -843,6 +843,7 @@ public final class AiGatewayTest {
             String body = sent.getBody().readUtf8();
             assertTrue(body.contains("\"max_output_tokens\":100"));
             assertFalse(body.contains("prompt_cache_options"));
+            assertFalse(body.contains("\"reasoning\""));
             UsageRecord record = usage.records.get(submission.requestId);
             assertEquals(AiUsage.State.REPORTED, record.usage.state);
             assertEquals(Long.valueOf(24), record.estimateMicros); // 12 * 1.00 + 3 * 4.00
@@ -911,6 +912,7 @@ public final class AiGatewayTest {
         assertEquals("gpt-6-luna", body.get("model").getAsString());
         assertTrue(body.get("input").isJsonPrimitive());
         assertEquals("explicit", body.getAsJsonObject("prompt_cache_options").get("mode").getAsString());
+        assertEquals("none", body.getAsJsonObject("reasoning").get("effort").getAsString());
         assertEquals("OK", collector.finished.get().text);
         return usage.records.get(submission.requestId);
     }
