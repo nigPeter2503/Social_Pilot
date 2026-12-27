@@ -27,11 +27,10 @@ final class ReplyHttpFixture {
         public void close()throws Exception{server.shutdown();}
     }
     static final String TEXT="MO_PHONG · phản hồi & exact";
-    static CommentContext context(boolean ig){
-        return new CommentContext(ig?"INSTAGRAM":"FACEBOOK",ig?"PROFESSIONAL":"PAGE","12345","e104",1,
-                "local","123","456","query","POST",null,CommentContext.Parent.ROOT,null,
-                "MO_PHONG","fixture-source","fixture-content","fixture-tone","post","comment","friendly","en");
+    static SelectedCommentContext.Stamps stamps(SelectedCommentContext.Facts f){
+        return new SelectedCommentContext.Stamps(f,"fixture-source","fixture-content","fixture-tone","friendly","en");
     }
+    static CommentContext context(boolean ig){return SelectedCommentContext.resolve(selected(ig),ReplyHttpFixture::stamps).context();}
     static ReplyActionIdentity identity(CommentContext c){
         return new ReplyActionIdentity("e104",Platform.valueOf(c.platform),AccountType.valueOf(c.accountType),c.accountId,c.nativePostId,c.thread,c.parent,c.parentId,c.nativeCommentId);
     }

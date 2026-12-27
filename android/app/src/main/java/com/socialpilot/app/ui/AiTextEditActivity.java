@@ -224,9 +224,10 @@ public final class AiTextEditActivity extends AppCompatActivity {
         writing = true; choices.setVisibility(View.GONE); render();
         app.io.execute(() -> {
             try {
-                app.database.editor().saveGeneratedVersion(new ContentVersion(UUID.randomUUID().toString(),
+                new com.socialpilot.app.data.repository.VersionMediaStore(app.database)
+                        .saveGeneratedVersion(new ContentVersion(UUID.randomUUID().toString(),
                         briefId, channelId, base.versionId, selected, imageRef, System.currentTimeMillis()),
-                        base.versionId, briefRevision, connectionRevision);
+                        null, base.versionId, briefRevision, connectionRevision);
                 unclaimedImage = null; // The committed version now owns the reference.
                 main.post(() -> { if (!isDestroyed()) { setResult(RESULT_OK); finish(); } });
             } catch (RuntimeException stale) {
