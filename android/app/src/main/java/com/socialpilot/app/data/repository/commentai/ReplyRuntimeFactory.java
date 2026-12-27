@@ -15,6 +15,14 @@ import java.util.function.Consumer;
 /** One IO-owned factory per released shared DB. Not installed by default AppContainer.
  * All owner inputs are mandatory; this class grants no authority or clock policy. */
 public final class ReplyRuntimeFactory {
+    public static final String KEY_ALIAS="socialpilot.reply.action.v1";
+    public static final String KEY_CONTINUITY_PREFERENCES="reply_key_continuity_v1";
+    /** Lookup only. expectedContinuity includes DB/history/restore evidence from the owner. */
+    public static ReplyKeyLifecycle.Result lookupExistingKey(android.content.Context context,boolean expectedContinuity) {
+        return new ReplyKeyLifecycle(new com.socialpilot.app.data.security.AndroidReplyKeyStore(KEY_ALIAS,
+                context.getApplicationContext().getSharedPreferences(KEY_CONTINUITY_PREFERENCES,android.content.Context.MODE_PRIVATE)))
+                .lookupExisting(expectedContinuity);
+    }
     /** Implementations MUST only read DAOs on the supplied DB; no ChannelRepository calls or IO. */
     public interface DaoAuthority {
         boolean reply(SupportSQLiteDatabase db,CommentContext context);
