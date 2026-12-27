@@ -33,6 +33,11 @@ public final class OpenAiProvider extends HttpTextProvider {
             JsonObject cacheOptions = new JsonObject();
             cacheOptions.addProperty("mode", "explicit");
             body.add("prompt_cache_options", cacheOptions);
+            // Luna defaults to medium effort and max_output_tokens includes reasoning tokens, so the
+            // app's short caps could be billed in full without any visible text.
+            JsonObject reasoning = new JsonObject();
+            reasoning.addProperty("effort", "none");
+            body.add("reasoning", reasoning);
         }
         return new Request.Builder().url(endpoint)
                 .header("Authorization", "Bearer " + key)
