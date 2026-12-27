@@ -46,6 +46,8 @@ public final class AiTextEditDeviceTest {
     @Test public void nonBreakingSpaceKeepsOfferAfterApplyAndReload() throws Exception { exercise(false, false, false, 8); }
     @Test public void narrowNonBreakingSpaceKeepsOfferAfterApplyAndReload() throws Exception { exercise(false, false, false, 9); }
     @Test public void figureSpaceKeepsOfferAfterApplyAndReload() throws Exception { exercise(false, false, false, 10); }
+    @Test public void hooksUseSelectedModels1024TokenLimit() throws Exception { exercise(false, false, false, 11); }
+    @Test public void rewriteUsesSelectedModels1024TokenLimit() throws Exception { exercise(false, false, false, 12); }
 
     private void exercise(boolean stale, boolean budgetBlocked, boolean imageMode) throws Exception {
         exercise(stale, budgetBlocked, imageMode, 0);
@@ -86,6 +88,17 @@ public final class AiTextEditDeviceTest {
         AiGateway original = (AiGateway) gatewayField.get(app.container());
         Field imagesField = app.container().getClass().getField("images"); imagesField.setAccessible(true);
         Object originalImages = imagesField.get(app.container());
+        Field modelsField = app.container().getClass().getField("modelSelections"); modelsField.setAccessible(true);
+        Object originalModels = modelsField.get(app.container());
+        android.content.SharedPreferences fixtureModels = null;
+        ModelEntry selected = model(mode >= 11 ? 1024 : 4096);
+        if (mode >= 11) {
+            fixtureModels = context.getSharedPreferences("sp039-cap-fixture-" + brief, Context.MODE_PRIVATE);
+            var store = new com.socialpilot.app.data.ai.ModelSelectionStore(fixtureModels,
+                    new ModelRegistry("fixture-cap", List.of(selected)));
+            assertTrue(store.select(AiTaskType.CONTENT_TEXT, selected));
+            modelsField.set(app.container(), store);
+        }
         LedgerDatabase db = Room.inMemoryDatabaseBuilder(context, LedgerDatabase.class).build();
         BudgetLedger ledger = new BudgetLedger(db.store(), System::currentTimeMillis);
         ledger.setLimits(new AttemptLedger.Limits("USD", budgetBlocked ? 1 : 1_000_000,
@@ -100,7 +113,8 @@ public final class AiTextEditDeviceTest {
             public void cancel() { }
             public void run() {
                 assertTrue(listener.mayDispatch()); dispatches.incrementAndGet();
-                listener.onEvent(AiEvent.text(request, 1, mode == 6 ? "Copy" : "[\"Hook A\",\"Hook B\",\"Hook C\"]"));
+                if (mode >= 11) assertEquals(1024, request.maxOutputTokens);
+                listener.onEvent(AiEvent.text(request, 1, mode == 6 || mode == 12 ? "Copy" : "[\"Hook A\",\"Hook B\",\"Hook C\"]"));
                 listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.COMPLETED, null,
                         new AiUsage(5L, 5L, 10L, 0L, null), false, true));
             }
@@ -134,7 +148,7 @@ public final class AiTextEditDeviceTest {
                     try { return method.invoke(ledger, arguments); }
                     catch (java.lang.reflect.InvocationTargetException error) { throw error.getCause(); }
                 });
-        gatewayField.set(app.container(), new AiGateway(task -> model(), providers, provider -> true,
+        gatewayField.set(app.container(), new AiGateway(task -> selected, providers, provider -> true,
                 usedLedger, app.container().io, System::currentTimeMillis));
         imagesField.set(app.container(), new com.socialpilot.app.data.ai.image.ImageService(
                 task -> null, Collections.emptyMap(), provider -> false, ledger, app.container().imageStore,
@@ -147,7 +161,7 @@ public final class AiTextEditDeviceTest {
             await(activity, "aiEditHooks", true);
             activity.onActivity(screen -> {
                 View root = screen.getWindow().getDecorView();
-                if (mode == 6) {
+                if (mode == 6 || mode == 12) {
                     android.widget.EditText input = root.findViewWithTag("aiEditText");
                     int start = originalText.indexOf("Body");
                     input.setSelection(start, start + "Body".length());
@@ -218,7 +232,7 @@ public final class AiTextEditDeviceTest {
                 assertEquals(1, app.container().database.editor().history(brief, channel).size());
                 return;
             }
-            if (mode == 6) await(activity, "aiEditApply", true);
+            if (mode == 6 || mode == 12) await(activity, "aiEditApply", true);
             else {
                 boolean[] ready = {false};
                 for (int i = 0; i < 200 && !ready[0]; i++) {
@@ -255,7 +269,7 @@ public final class AiTextEditDeviceTest {
                 String expected = switch (mode) {
                     case 4 -> "Hook B Save 10% until Sunday.";
                     case 5 -> "Hook B save 10% until Sunday.";
-                    case 6 -> "Old opening\n\nCopy 😀 unchanged.";
+                    case 6, 12 -> "Old opening\n\nCopy 😀 unchanged.";
                     case 7 -> "Hook B🔥 Giam 10% den Chu nhat.";
                     case 8 -> "Hook B\u00a0Save 10% until Sunday.";
                     case 9 -> "Hook B\u202fSave 10% until Sunday.";
@@ -271,6 +285,8 @@ public final class AiTextEditDeviceTest {
         } finally {
             releaseFirst.countDown(); stopWorkers.countDown();
             gatewayField.set(app.container(), original); imagesField.set(app.container(), originalImages); db.close();
+            modelsField.set(app.container(), originalModels);
+            if (fixtureModels != null) fixtureModels.edit().clear().commit();
             app.container().database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM briefs WHERE briefId = ?", new Object[]{brief});
             app.container().database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId = ?", new Object[]{channel});
         }
@@ -286,10 +302,10 @@ public final class AiTextEditDeviceTest {
         throw new AssertionError("View not ready: " + tag);
     }
 
-    private static ModelEntry model() {
+    private static ModelEntry model(int outputCap) {
         ModelCapabilities.Support yes = ModelCapabilities.Support.SUPPORTED;
         return new ModelEntry(new ModelCapabilities(AiRequest.Provider.OPENAI, "fixture-text", yes, yes,
-                ModelCapabilities.Support.UNSUPPORTED, yes, 4096), EnumSet.of(AiTaskType.CONTENT_TEXT),
+                ModelCapabilities.Support.UNSUPPORTED, yes, outputCap), EnumSet.of(AiTaskType.CONTENT_TEXT),
                 ModelEntry.Verification.VERIFIED, new PriceSheet(Currency.getInstance("USD"), BigDecimal.ONE,
                         BigDecimal.ONE, BigDecimal.ONE, "fixture", "fixture", "2026-12-07T00:00:00Z"), "fixture");
     }
