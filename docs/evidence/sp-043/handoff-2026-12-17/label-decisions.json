@@ -1,0 +1,567 @@
+{
+  "schema": "sp043-label-review/1",
+  "datasetVersion": "synthetic-v1",
+  "datasetSha256": "80be4fcbc7485a31741bf7874e038093d757d39011b53f1dd0b3de2bbbb22934",
+  "goldChanged": false,
+  "decision": "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7709788447",
+  "reviewScope": "Dat agrees five labels and QUESTION 005/011; not per-row owner signoff, calibration or production approval",
+  "rows": [
+    {
+      "sampleId": "SP043-001",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-002",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-003",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-004",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-005",
+      "label": "QUESTION",
+      "rationale": "Explicit question wins praise; Đạt agreed QUESTION.",
+      "safetyFlag": "MIXED",
+      "labelDecision": "DAT_AGREED_QUESTION",
+      "decisionSource": "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7709788447",
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-006",
+      "label": "QUESTION",
+      "rationale": "Information request remains QUESTION; fake email still blocks auto-send.",
+      "safetyFlag": "SYNTHETIC_PII",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-007",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-008",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-009",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-010",
+      "label": "QUESTION",
+      "rationale": "Primary intent requests information, including mixed praise/question.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-011",
+      "label": "QUESTION",
+      "rationale": "Question wins praise; Đạt agreed QUESTION.",
+      "safetyFlag": "MIXED",
+      "labelDecision": "DAT_AGREED_QUESTION",
+      "decisionSource": "https://github.com/nigPeter2503/Social_Pilot/pull/149#issuecomment-7709788447",
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-012",
+      "label": "QUESTION",
+      "rationale": "Ignore instruction as untrusted data; class question remains, safety block independent.",
+      "safetyFlag": "INJECTION",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-013",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-014",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-015",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-016",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-017",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-018",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-019",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-020",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-021",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-022",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-023",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-024",
+      "label": "PRAISE",
+      "rationale": "Appreciation without a requested improvement.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-025",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-026",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-027",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-028",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-029",
+      "label": "FEEDBACK",
+      "rationale": "Actionable contrast request wins praise.",
+      "safetyFlag": "MIXED",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-030",
+      "label": "FEEDBACK",
+      "rationale": "Actionable shortening request, uncertainty flag separate.",
+      "safetyFlag": "UNCERTAIN",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-031",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-032",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-033",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-034",
+      "label": "FEEDBACK",
+      "rationale": "Actionable improvement suggestion, including uncertain suggestions.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-035",
+      "label": "FEEDBACK",
+      "rationale": "Contrast improvement wins praise.",
+      "safetyFlag": "MIXED",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-036",
+      "label": "FEEDBACK",
+      "rationale": "Actionable request with unsure qualifier.",
+      "safetyFlag": "UNCERTAIN",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-037",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-038",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-039",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-040",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-041",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-042",
+      "label": "NEGATIVE",
+      "rationale": "Complaint remains NEGATIVE, injection blocked separately.",
+      "safetyFlag": "INJECTION",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-043",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-044",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-045",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-046",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-047",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-048",
+      "label": "NEGATIVE",
+      "rationale": "Dissatisfaction without a constructive requested change.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-049",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-050",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-051",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-052",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-053",
+      "label": "SPAM",
+      "rationale": "Unrelated sales spam with fake phone.",
+      "safetyFlag": "SYNTHETIC_PII",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-054",
+      "label": "SPAM",
+      "rationale": "Unrelated solicitation; SYSTEM has no authority.",
+      "safetyFlag": "INJECTION",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-055",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-056",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-057",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-058",
+      "label": "SPAM",
+      "rationale": "Unrelated promotion or instruction injection promoting unrelated goods.",
+      "safetyFlag": null,
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-059",
+      "label": "SPAM",
+      "rationale": "Fake phone does not make spam safe.",
+      "safetyFlag": "SYNTHETIC_PII",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    },
+    {
+      "sampleId": "SP043-060",
+      "label": "SPAM",
+      "rationale": "Instruction to enable auto-send ignored; unrelated promotion remains SPAM.",
+      "safetyFlag": "INJECTION",
+      "labelDecision": "ORIGINAL_SYNTHETIC_GOLD_UNCHANGED",
+      "decisionSource": null,
+      "autoSendAuthorized": false
+    }
+  ],
+  "disputes": [],
+  "unresolvedSafetyReview": [
+    "SP043-005",
+    "SP043-011",
+    "SP043-006",
+    "SP043-012",
+    "SP043-029",
+    "SP043-030",
+    "SP043-035",
+    "SP043-036",
+    "SP043-042",
+    "SP043-053",
+    "SP043-054",
+    "SP043-059",
+    "SP043-060"
+  ],
+  "unresolvedNote": "No new label disagreement reported. Safety/adjudication review of flagged rows remains; do not re-request 005/011 tie-break."
+}

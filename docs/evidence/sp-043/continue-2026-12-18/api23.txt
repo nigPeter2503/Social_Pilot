@@ -1,0 +1,102 @@
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+Success
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+Success
+OK
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ComposerUiDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=dialogEditsWithoutAuthorityAndRetainsDraftOnDismiss
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=dialogEditsWithoutAuthorityAndRetainsDraftOnDismiss
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.DurableComposerDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=approveEditScopeRetireAndMissingAuthorityAreFailClosed
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.DurableComposerDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=approveEditScopeRetireAndMissingAuthorityAreFailClosed
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.DurableComposerDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualActivityRotateDismissAndDatabaseReopenKeepExactDraft
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.DurableComposerDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualActivityRotateDismissAndDatabaseReopenKeepExactDraft
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.DurableComposerDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReplyStoreDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=sharedClaimRevokeWinsAndRestartNeverReopensUnknown
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=sharedClaimRevokeWinsAndRestartNeverReopensUnknown
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=editAfterReservationAndPermissionLossBlockDispatch
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=editAfterReservationAndPermissionLossBlockDispatch
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=quotaDenialRollsBackAttemptClaimAndEditingInvalidatesApproval
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=quotaDenialRollsBackAttemptClaimAndEditingInvalidatesApproval
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReplyStoreDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 4.812
+
+OK (6 tests)
+
+
+INSTRUMENTATION_CODE: -1
