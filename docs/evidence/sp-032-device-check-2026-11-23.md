@@ -69,3 +69,22 @@ Ngày 01/12/2026, trên [candidate #112 tại `0f3f098`](https://github.com/nigP
 | Instagram Professional | 1080 × 1350, ref và SHA-256 riêng. Bản mới trong Room chưa duyệt. | `TEMPLATE`, `NO_MODEL_SELECTED`, `specVerified=false`, requestId ảnh rỗng. |
 
 Ledger ghi tám lượt text fixture và không có lượt ảnh. Ca callback cũ sau đổi brief, version hoặc revision kết nối tạo 0 phiên bản. Còn chờ Thiện xác nhận preset và nối thao tác nhận gói từ UI editor. Ca chia sẻ một ref giữa hai kênh rồi ngắt kênh qua luồng app, gọi provider ảnh thật và đối soát chi phí thật giữ `NOT_RUN`.
+
+### Kiểm chung tham chiếu ảnh khi ngắt kết nối
+
+Ngày 11/12/2026, kiểm trên nhánh từ `6939a62a`, Windows build 26300, JDK 21.0.10, Gradle 8.13, AGP 8.13.2, compile SDK 36, emulator API 37 x86_64. Room thử dùng các DAO production. Cùng một brief có một phiên bản Instagram và một phiên bản Facebook dùng chung một ref PNG. Trước khi cho lượt tạo template Instagram cũ chốt giao tệp, gọi `ChannelRepository.disconnect` và cố ý trì hoãn cleanup hậu kỳ.
+
+| Điểm đối chiếu | Trước khi ngắt | Sau khi trả callback muộn |
+|---|---|---|
+| Số phiên bản dùng ref chung | Instagram 1, Facebook 1 | Instagram 1, Facebook 1. Lượt ghi với revision cũ bị EditorDao từ chối, tạo 0 phiên bản mới. |
+| Tệp trong thư mục thử | 2 gồm PNG chung và PNG mới của lượt cũ | Còn đúng 1. Kết quả lượt cũ là `STALE` và tệp mới được dọn. |
+| Facebook | Phiên bản hiện tại đã duyệt | Đọc lại đúng ref, giải mã PNG 1080 × 1080. Phiên bản đã duyệt vẫn đủ điều kiện vào hàng đợi. |
+
+Chạy tại `android/` với APK app và APK test cùng bản build. Bốn tác vụ Gradle đạt, 782 unit test đạt, lint 0 lỗi và 73 cảnh báo. Instrumentation đạt 6/6 gồm ca ngắt kênh, ba ca template và hai ca bàn giao tới Editor.
+
+```powershell
+.\gradlew.bat --offline :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
+adb -s emulator-5564 shell am instrument -w -e class 'com.socialpilot.app.data.repository.ChannelRepositoryDeviceTest#imageDeliveryRejectsRoomRevisionEvenWhenCleanupIsDeferred,com.socialpilot.app.data.ai.image.TemplateRendererDeviceTest,com.socialpilot.app.data.ai.pipeline.ChannelPackageHandoffDeviceTest' com.socialpilot.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Phép thử 4c xác nhận guard revision tại repository và DAO trong lúc cleanup hậu kỳ đang chờ. Thao tác ngắt qua UI và cleanup production sau khi tác vụ nền chạy lại còn `NOT_RUN`. Hai preset vẫn chờ Thiện xác nhận. API ảnh thật và đối soát giá thật còn `NOT_RUN`.

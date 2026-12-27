@@ -1,0 +1,3 @@
+<resources>
+    <string name="ai_fallback_label">Model dự phòng khi tạo nội dung · Chỉ dùng khi lượt đầu chưa gửi</string>
+</resources>

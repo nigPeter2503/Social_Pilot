@@ -123,12 +123,23 @@
   ],
   "stillNotFacts": [
     "Numeric production engagement/rate for incompatible capture",
-    "Actual production UI subscription in SP047 head",
-    "Personal consumer ACK by Thien",
-    "Human review approval"
+    "Human review approval",
+    "Integrated SP047 UI with API_THAT T1/T2 measurements and final human approvals",
+    "Final opt-in0.2.0 contract decision and live runtime/budget acceptance"
   ],
   "nextDecisionIfNumericEerMandatory": "Product/contract owner and consumer must agree a separately named formula with explicit observation-window and supported denominator semantics, or obtain independent supported compatible data; not a simple value this agent can manufacture",
-  "newGetProposal": "NONE_NO_VERIFIED_USEFUL_URL_THAT_FIXES_CURRENT_CLOCKS_AND_DENOMINATOR",
+  "newGetProposal": "SIX_NEW_GET_PROPOSED_NOT_APPROVED;policy/runtime still locked",
   "minhBlockingCurrentRawOrRoomQa": false,
-  "appModeVisibilityNotAssessedAndNotNeededForOfflineReplay": true
+  "appModeVisibilityNotAssessedAndNotNeededForOfflineReplay": true,
+  "consumerFollowup": {
+    "report": "docs/sp-046-thien-followup-2026-12-12.md",
+    "consumerAckSource": "9dda78f/7949b6b on4ba39fe",
+    "inspectedConsumerHead": "a8de6b59453f05882e18fb06730aef7caf6c75b4",
+    "contract01Compatibility": "STATIC_AUDIT_PASS_NO_SHARED_DELTA",
+    "semanticsAck": "THIEN_ACK_ONLY",
+    "dto02": "DRAFT_TEST_ONLY_PENDING_FINAL_DECISION",
+    "productionEnabled": false,
+    "newGetUsed": 0,
+    "device": "NOT_RERUN_THIS_TURN"
+  }
 }

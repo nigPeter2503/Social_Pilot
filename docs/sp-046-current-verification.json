@@ -10,11 +10,12 @@
   "productionV8Gate": "SATISFIED_AUTHORIZED_AND_IMPLEMENTED",
   "production8Registered": true,
   "jvm": {
-    "tests": 850,
-    "suites": 64,
+    "tests": 856,
+    "suites": 65,
     "failures": 0,
     "errors": 0,
-    "provenance": "RERUN_AT7DECCCB_PLUS_TEST_ONLY_POLICY_OVERLAY"
+    "skipped": 0,
+    "provenance": "RERUN_4BA39FE_PLUS_TEST_ONLY_DTO02_DRAFT;45NODE_PASS"
   },
   "lint": {
     "errors": 0,
@@ -70,7 +71,7 @@
   "ticketComplete": false,
   "sourceOverlaySha256": "32d611a151d75916de200a94f701bd16275cea02893f457fd82a3f67e3c77a54",
   "publicationAssessmentDate": "2026-12-12",
-  "fullUiInstrumentation": "SP046_CONSUMER_BOUNDARY_PASS_PRIVATE_QA_API23_API36; SP047_ACTUAL_SCREEN_PR85_STILL_FIXTURE",
+  "fullUiInstrumentation": "SP047_READ_CACHE_ACK_SOURCE_PINNED; CURRENT_CONSUMER_STATIC_CONTRACT_AUDIT; NO_NEW_UI_EXECUTION",
   "reviewPreparation20261211": {
     "report": "docs/sp-046-engagement-offline-2026-12-11.md",
     "receipt": "docs/evidence/sp-046/engagement-offline-2026-12-11/results.json",
@@ -885,5 +886,16 @@
     "legacyFormulaChanged": false,
     "contractDecision": "PENDING_DAT_THIEN_OWNER",
     "runtimeHarnessReady": false
+  },
+  "consumerFollowup20261212": {
+    "report": "docs/sp-046-thien-followup-2026-12-12.md",
+    "consumerAckSource": "9dda78f/7949b6b on4ba39fe",
+    "inspectedConsumerHead": "a8de6b59453f05882e18fb06730aef7caf6c75b4",
+    "contract01Compatibility": "STATIC_AUDIT_PASS_NO_SHARED_DELTA",
+    "semanticsAck": "THIEN_ACK_ONLY",
+    "dto02": "DRAFT_TEST_ONLY_PENDING_FINAL_DECISION",
+    "productionEnabled": false,
+    "newGetUsed": 0,
+    "device": "NOT_RERUN_THIS_TURN"
   }
 }

@@ -1,0 +1,67 @@
+{
+  "contractVersion": "0.2.0",
+  "status": "DRAFT_CONSUMER_SEMANTICS_ACK_ONLY",
+  "defaultContractVersion": "0.1.0",
+  "productionEnabled": false,
+  "runtimeReady": false,
+  "definitionVersion": 1,
+  "engagementDefinitionId": "proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0",
+  "rateDefinitionId": "proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0",
+  "semantics": {
+    "engagement": "REACTIONS_TOTAL + COMMENTS_TOPLEVEL_TOTAL + SHARES_TOTAL",
+    "rate": "100 * observedEngagement / currentPageFollowers",
+    "windowMaxMillis": 30000,
+    "observedAtBasis": "COLLECTION",
+    "providerAtomicSnapshot": false,
+    "rateMayExceed100": true,
+    "zeroFollower": "null/ZERO_DENOMINATOR",
+    "missingComponent": "null/MISSING_COMPONENT",
+    "weeklySumAllowed": false,
+    "groupOrCrossChannelAllowed": false,
+    "comparison": "same scope/account/revision/grant/source/definitions, ordered non-overlapping windows; net observed counter change only"
+  },
+  "labels": {
+    "engagement": {
+      "vi": "Tổng tương tác quan sát",
+      "en": "Observed engagement total"
+    },
+    "rate": {
+      "vi": "Tỷ lệ tương tác quan sát / follower Page hiện tại",
+      "en": "Observed engagement / current Page followers"
+    }
+  },
+  "dto": {
+    "scope": "channel/account/revision/grant/API/local+native post",
+    "metrics": "each has definition/version/unit/label/value/nullReason/status/window/provenance",
+    "aggregateState": "AVAILABLE if both metrics available; PARTIAL if only engagement available; UNAVAILABLE if neither",
+    "provenance": "retain every original timestamp/snapshot/collection/source reference; never rewrite timestamps"
+  },
+  "decisions": {
+    "thien": {
+      "state": "SEMANTICS_ACK",
+      "reference": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650007611"
+    },
+    "nghi": {
+      "state": "DRAFT_DESIGN_PREPARED_NOT_FINAL_CONTRACT_DECISION"
+    },
+    "dat": {
+      "state": "PENDING_VERSIONED_CONTRACT_DECISION",
+      "reference": null
+    }
+  },
+  "budget": {
+    "newApprovedGet": 0,
+    "newUsedGet": 0,
+    "priorUsedGet": 17,
+    "priorApprovedGet": 23,
+    "oldSixOtherTargetFrozen": true
+  },
+  "consumerReadCacheAck": {
+    "reference": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650609739",
+    "acknowledgedUiSource": "9dda78f",
+    "acknowledgedHead": "7949b6b",
+    "base": "4ba39fe",
+    "currentInspectedHead": "a8de6b59453f05882e18fb06730aef7caf6c75b4",
+    "scope": "0.1.0 read/cache only, not numeric proposal, live acceptance or human approval"
+  }
+}

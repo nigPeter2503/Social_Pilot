@@ -192,6 +192,40 @@ ID, mọi lượt thử tiếp theo chỉ đọc và xác minh permalink. Instag
 editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #125 là
 đầu vào của đường gửi trong bản tích hợp.
 
+### SP-033 và SP-034 · Lượt 9→10 cho phiên agent
+
+Đạt giữ lượt 9→10 trong [#158](https://github.com/nigPeter2503/Social_Pilot/pull/158). Base là v9 của SP-026, đã vào `main` tại [`90e6a57b`](https://github.com/nigPeter2503/Social_Pilot/commit/90e6a57b) qua [#166](https://github.com/nigPeter2503/Social_Pilot/pull/166). `9.json` của nhánh trùng với bản trên `main`.
+
+| Bảng | Vai trò | Khi ngắt kênh A tại revision r |
+|---|---|---|
+| `agent_sessions` | Snapshot của phiên theo brief, kèm revision của brief và version cha. Phiên đã xóa chỉ còn dấu không có nội dung | Bỏ nhánh A có revision từ r trở xuống, giữ nhánh B |
+| `agent_steps` | Metadata của từng attempt, ghép ledger qua `requestId` | Xóa dòng của A có revision từ r trở xuống |
+| `agent_step_content` | Đầu vào của người dùng và kết quả đã lọc cho từng attempt, không có chỉ dẫn hệ thống | Xóa cùng bước tương ứng |
+| `agent_retired` | Dấu kênh đã ngắt, không chứa nội dung | Giữ mốc revision lớn nhất và thời điểm ngắt đầu tiên |
+
+- Trong transaction ghi, store kiểm nhánh còn thuộc revision đang có trong `channels`. Callback của revision cũ bị từ chối cả khi dấu ngắt đã được dọn. `REAUTH_REQUIRED` vẫn giữ phiên đã lưu, `DISCONNECTED` thì không.
+- `firstDisconnectUtcMs` chỉ nhận giờ UTC đáng tin và không đổi khi ngắt hoặc kết nối lại. App chưa có nguồn giờ này nên giá trị là null. Dữ liệu vẫn được xóa ngay, dấu ngắt ở trạng thái chờ và không bị dọn theo giờ máy.
+- `pruneRetired` dọn dấu đủ 30 ngày từ lần ngắt đầu. Chưa có nơi gọi trong production vì còn chờ nguồn UTC backend của Minh.
+- Xóa phiên hoặc ngắt kênh không giải phóng khoản đang giữ trong ledger.
+
+**Thứ tự các lượt sau.** Đạt xác nhận agent 9→10, alt text của SP-039 10→11, reply dùng chung của SP-043/SP-044 11→12, mục tiêu của SP-048 12→13, báo cáo tuần của SP-050 13→14. Mỗi số chỉ có hiệu lực khi lượt liền trước đã vào `main`. Owner lấy SHA và export của lượt đó làm base.
+
+### SP-039 · Lượt 10→11 cho alt text theo phiên bản
+
+Bảng `version_media` có khóa chính và khóa ngoại `versionId`, xóa theo `content_versions`. Mỗi dòng giữ tham chiếu ảnh, SHA-256, MIME, kích thước, số byte và `altText` có thể null. Hai phiên bản dùng chung ảnh vẫn có mô tả riêng. Phiên bản cũ không có dòng nào, app không tự điền hash hay mô tả.
+
+Editor ghi qua `VersionMediaStore`. Mỗi lời gọi là một transaction và dùng lại kiểm tra của `EditorDao`.
+
+| Việc | Hàm | Kết quả |
+|---|---|---|
+| Đọc | `find` | Null khi phiên bản không có ảnh hoặc chưa đo ảnh |
+| Sửa chữ hoặc đổi ảnh | `saveVersion`, `saveGeneratedVersion` | Giữ ảnh thì giữ mô tả. Đổi ảnh thì bỏ mô tả |
+| Người dùng nhập mô tả | `describe` | Tạo phiên bản con chưa duyệt. Để trống là xóa mô tả |
+| Nhận gợi ý của AI | `describeGenerated` | Như trên, kiểm thêm revision kết nối |
+| Khôi phục | `restoreVersion` | Sao chép mô tả, không sao chép approval |
+
+Brief, phiên bản hiện hành hoặc kết nối đã đổi thì không tạo phiên bản nào. `VersionMedia` chỉ được lập từ số đo của ảnh cuối. Chưa gửi alt text tới Meta khi Minh chưa xác nhận payload và khả năng của từng kênh.
+
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|
 | Minh | Mapping danh tính external, publish tuple và revision guard. [SP-024](https://github.com/nigPeter2503/Social_Pilot/issues/26) áp dụng N1 giữ dấu vết tối đa 30 ngày. Bàn giao quy tắc đối soát cho queue production |

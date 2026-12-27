@@ -1,0 +1,24 @@
+Performing Push Install
+	pkg: /data/local/tmp/SocialPilot-Thien-Integration-QA-20261215.apk
+
+Success
+
+Performing Push Install
+	pkg: /data/local/tmp/SocialPilot-main-1ee8e2c-QA.apk
+
+Success
+
+API23 QA file marker retained
+Starting: Intent { cmp=com.socialpilot.app.sp047qa/com.socialpilot.app.ui.MainActivity }
+
+Status: ok
+
+Activity: com.socialpilot.app.sp047qa/com.socialpilot.app.ui.MainActivity
+
+ThisTime: 862
+
+TotalTime: 862
+
+WaitTime: 872
+
+Complete

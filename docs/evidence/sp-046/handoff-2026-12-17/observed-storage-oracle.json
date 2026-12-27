@@ -1,0 +1,542 @@
+{
+  "schema": "sp046-observed-storage-oracle/1",
+  "productionEnabled": false,
+  "storageRuntime": "NOT_RUN",
+  "cases": [
+    {
+      "id": "O01",
+      "input": {
+        "attempt": "n",
+        "injectFailureAfterMetricBeforeOrdinal": 2,
+        "priorGoodAttempt": "u1"
+      },
+      "expected": {
+        "committedAttemptN": false,
+        "orphanInputs": 0,
+        "lastGoodUnchanged": true
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O02",
+      "input": {
+        "attempt": "u2",
+        "order": 2,
+        "state": "PENDING",
+        "killBeforeCompletion": true,
+        "priorGood": "u1"
+      },
+      "expected": {
+        "attempt": "u2",
+        "providerCallDelta": 0,
+        "lastGoodAttempt": "u1",
+        "lastGoodStale": true,
+        "recoveryState": "OWNER_DECISION_REQUIRED"
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O03",
+      "input": {
+        "scopes": [
+          "A/r",
+          "B/r",
+          "A/r+1"
+        ],
+        "operation": "retire A/r then deliver late callback"
+      },
+      "expected": {
+        "resurrectA": false,
+        "keepScopes": [
+          "B/r",
+          "A/r+1"
+        ],
+        "keepBValuesAndErrors": true
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O04",
+      "input": {
+        "admissionOrder": [
+          "u1",
+          "u2"
+        ],
+        "completionOrder": [
+          "u2",
+          "u1"
+        ]
+      },
+      "previews": [
+        {
+          "id": "u1",
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "follower": 2,
+          "times": [
+            0,
+            1000,
+            2000,
+            3000
+          ],
+          "expected": {
+            "engagement": 1,
+            "rate": 50,
+            "status": "AVAILABLE",
+            "rateReason": null
+          }
+        },
+        {
+          "id": "u2",
+          "counts": [
+            2,
+            3,
+            5
+          ],
+          "follower": 20,
+          "times": [
+            4000,
+            5000,
+            6000,
+            7000
+          ],
+          "expected": {
+            "engagement": 10,
+            "rate": 50,
+            "status": "AVAILABLE",
+            "rateReason": null
+          }
+        }
+      ],
+      "expected": {
+        "latest": {
+          "engagement": {
+            "attemptId": "u2",
+            "value": 10
+          },
+          "rate": {
+            "attemptId": "u2",
+            "value": 50
+          }
+        },
+        "lastGood": {
+          "engagement": "u2",
+          "rate": "u2"
+        },
+        "promoteLateU1": false
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O05",
+      "input": {
+        "admissionOrder": [
+          "u1",
+          "u2"
+        ],
+        "completionOrder": [
+          "u1",
+          "u2"
+        ]
+      },
+      "previews": [
+        {
+          "id": "u1",
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "follower": 2,
+          "times": [
+            0,
+            1000,
+            2000,
+            3000
+          ],
+          "expected": {
+            "engagement": 3,
+            "rate": 150,
+            "status": "AVAILABLE",
+            "rateReason": null
+          }
+        },
+        {
+          "id": "u2",
+          "counts": [
+            2,
+            3,
+            5
+          ],
+          "follower": 0,
+          "times": [
+            4000,
+            5000,
+            6000,
+            7000
+          ],
+          "expected": {
+            "engagement": 10,
+            "rate": null,
+            "status": "PARTIAL",
+            "rateReason": "ZERO_DENOMINATOR"
+          }
+        }
+      ],
+      "expected": {
+        "latest": {
+          "attemptId": "u2",
+          "status": "PARTIAL",
+          "engagement": {
+            "value": 10,
+            "attemptId": "u2",
+            "time": 6000
+          },
+          "rate": {
+            "value": null,
+            "reason": "ZERO_DENOMINATOR",
+            "attemptId": "u2",
+            "time": 7000
+          }
+        },
+        "lastGood": {
+          "engagement": {
+            "value": 10,
+            "attemptId": "u2",
+            "time": 6000
+          },
+          "rate": {
+            "value": 150,
+            "attemptId": "u1",
+            "time": 3000
+          }
+        },
+        "aggregateU2Available": false
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O06",
+      "input": {
+        "maxSpanMillis": 30000
+      },
+      "previews": [
+        {
+          "id": "boundary",
+          "counts": [
+            2,
+            3,
+            5
+          ],
+          "follower": 20,
+          "times": [
+            0,
+            10000,
+            30000,
+            30000
+          ],
+          "expected": {
+            "engagement": 10,
+            "rate": 50,
+            "status": "AVAILABLE",
+            "rateReason": null
+          }
+        },
+        {
+          "id": "counters-too-wide",
+          "counts": [
+            2,
+            3,
+            5
+          ],
+          "follower": 20,
+          "times": [
+            0,
+            10000,
+            30001,
+            30001
+          ],
+          "expected": {
+            "engagement": null,
+            "rate": null,
+            "status": "UNAVAILABLE",
+            "rateReason": "OBSERVATION_WINDOW_EXCEEDED"
+          }
+        },
+        {
+          "id": "follower-too-late",
+          "counts": [
+            2,
+            3,
+            5
+          ],
+          "follower": 20,
+          "times": [
+            0,
+            10000,
+            20000,
+            30001
+          ],
+          "expected": {
+            "engagement": 10,
+            "rate": null,
+            "status": "PARTIAL",
+            "rateReason": "OBSERVATION_WINDOW_EXCEEDED"
+          }
+        }
+      ],
+      "expected": {
+        "inclusiveMaxSpan": 30000,
+        "firstRejectedSpan": 30001
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O07",
+      "input": {
+        "missingIsNotZero": true
+      },
+      "previews": [
+        {
+          "id": "zero",
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "follower": 2,
+          "times": [
+            0,
+            1000,
+            2000,
+            3000
+          ],
+          "expected": {
+            "engagement": 0,
+            "rate": 0,
+            "status": "AVAILABLE",
+            "rateReason": null
+          }
+        },
+        {
+          "id": "missing-follower",
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "follower": null,
+          "times": [
+            0,
+            1000,
+            2000,
+            3000
+          ],
+          "expected": {
+            "engagement": 0,
+            "rate": null,
+            "status": "PARTIAL",
+            "rateReason": "MISSING_COMPONENT"
+          }
+        },
+        {
+          "id": "missing-share",
+          "counts": [
+            0,
+            0,
+            null
+          ],
+          "follower": 2,
+          "times": [
+            0,
+            1000,
+            2000,
+            3000
+          ],
+          "expected": {
+            "engagement": null,
+            "rate": null,
+            "status": "UNAVAILABLE",
+            "rateReason": "MISSING_COMPONENT"
+          }
+        }
+      ],
+      "expected": {
+        "zeroAvailable": true,
+        "nullDoesNotBecomeZero": true
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O08",
+      "input": {
+        "sameAccountPost": true,
+        "change": [
+          "connectionRevision",
+          "contractVersion",
+          "definitionVersion"
+        ]
+      },
+      "expected": {
+        "reuseOldLastGood": false,
+        "autoCollect": false
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    },
+    {
+      "id": "O09",
+      "input": {
+        "source": "synthetic-raw-ref",
+        "referencedBy": [
+          "current-input",
+          "last-good-input"
+        ],
+        "operation": "prune"
+      },
+      "expected": {
+        "orphanRefs": 0,
+        "policy": "BLOCK_OR_COORDINATED_DELETE_OWNER_DECISION_REQUIRED",
+        "unreferencedOtherScopeDeleted": false
+      },
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "contractVersion": "0.2.0",
+      "scope": {
+        "platform": "FACEBOOK",
+        "accountType": "PAGE",
+        "channelId": "synthetic-channel",
+        "accountId": "synthetic-account",
+        "connectionRevision": 7,
+        "apiVersion": "v27.0",
+        "grantDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "post": {
+        "localPostId": "synthetic-local",
+        "nativePostId": "synthetic-native"
+      },
+      "durableRuntime": "NOT_RUN"
+    }
+  ]
+}

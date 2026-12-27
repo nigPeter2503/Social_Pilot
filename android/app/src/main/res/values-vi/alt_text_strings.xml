@@ -1,0 +1,13 @@
+<resources>
+    <string name="alt_title">Mô tả ảnh</string>
+    <string name="alt_channel_notice">Mô tả được lưu cùng phiên bản và phải duyệt lại sau khi sửa. Việc gửi mô tả lên kênh chưa được xác nhận. AI chỉ viết lại nội dung mô tả bạn nhập.</string>
+    <string name="alt_suggest">Gợi ý cách diễn đạt</string>
+    <string name="alt_use_suggestion">Dùng gợi ý để chỉnh sửa</string>
+    <string name="alt_description_required">Nhập mô tả ảnh trước khi yêu cầu gợi ý.</string>
+    <string name="alt_unavailable">Không đọc được ảnh hoặc phiên bản hiện tại.</string>
+    <string name="alt_stale">Ảnh, nội dung hoặc kết nối đã thay đổi. Giữ nội dung bạn nhập và mở lại phiên bản hiện tại.</string>
+    <string name="alt_saved">Đã lưu thành phiên bản mới. Cần duyệt lại trước khi đăng.</string>
+    <string name="alt_discard">Bỏ mô tả chưa lưu?</string>
+    <string name="alt_input_limit">Giới hạn mô tả trong ứng dụng: %1$d ký tự.</string>
+    <string name="alt_too_long">Mô tả quá dài. Hãy rút gọn nội dung hoặc yêu cầu gợi ý ngắn hơn.</string>
+</resources>

@@ -1,5 +1,7 @@
 # SP-028 — Provider, lựa chọn model và usage dùng chung
 
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md).
+
 Issue [#30](https://github.com/nigPeter2503/Social_Pilot/issues/30) · F8.B1, F8.B3, F8.B4 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-027 (BYOK) và adapter SP-013. Bên tiêu thụ: Thiện (nội dung), Nghị (phân loại/trả lời comment, báo cáo), SP-031 pipeline, SP-029 ledger.
 
 ## 1. Đường gọi duy nhất
@@ -55,7 +57,7 @@ Giá text Standard chụp ngày 27/12/2026, tính bằng USD trên một triệu
 
 Ba model text được đánh dấu `VERIFIED` theo xác nhận của người yêu cầu rằng đã thử live trong demo. Registry giữ trần của app ở 1.024 output token mỗi request và cho phép viết nội dung, phân loại bình luận, soạn phản hồi và báo cáo. Ứng viên ảnh vẫn là `UNVERIFIED`.
 
-`gpt-6-luna` và `gemini-3.5-flash-lite` thay các ID cũ `gpt-4.1-mini` và `gemini-2.5-flash`. Lựa chọn đã lưu với ID cũ sẽ hiển thị “chưa chọn” để người dùng chọn lại. Usage đã ghi giữ nguyên model và phiên bản giá đã ghim. [Lịch OpenAI](https://developers.openai.com/api/docs/deprecations) · [Lịch Gemini](https://aistudio.google.com/docs/deprecations#gemini-2-5-flash-models)
+`gpt-6-luna` và `gemini-3.5-flash-lite` thay các ID cũ `gpt-4.1-mini` và `gemini-2.5-flash`. Lựa chọn đã lưu với ID cũ sẽ hiển thị “chưa chọn” để người dùng chọn lại. Usage đã ghi giữ nguyên model và phiên bản giá đã ghim. [Quyết định thay model Gemini ở #15](https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7932630805). [Lịch OpenAI](https://developers.openai.com/api/docs/deprecations) · [Lịch Gemini](https://aistudio.google.com/docs/deprecations#gemini-2-5-flash-models)
 
 - Khi có quyền thử: owner xác minh model với nguồn chính thức, ghi bảng giá (link, thời điểm lấy, currency), chạy tối đa số lượt được cấp, rồi mới đổi dòng sang `VERIFIED`/`SUPPORTED` kèm `price` trong PR riêng có evidence.
 

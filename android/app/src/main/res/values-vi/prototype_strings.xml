@@ -1,4 +1,5 @@
 <resources>
+    <string name="agent_offline">Bạn đang offline. Kết nối mạng để bắt đầu hoặc thử lại.</string>
   <string name="sp_back">Quay lại</string>
   <string name="sp_intro_title">Soạn bài cho\nhai kênh từ\nmột brief.</string>
   <string name="sp_intro_subtitle">AI tạo bản nháp cho Facebook và Instagram. Bạn xem, sửa và duyệt từng bản.</string>

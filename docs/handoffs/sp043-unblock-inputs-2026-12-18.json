@@ -1,0 +1,197 @@
+{
+  "schema": "tv4-unblock-inputs/1",
+  "kind": "INPUT_REQUEST_NOT_EXECUTION_EVIDENCE",
+  "sp": "sp043",
+  "pr": 149,
+  "sourceBaseSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+  "createdAt": "2026-12-18T11:42:42.045Z",
+  "description": "Gắn producer facts hiện có với receipt authority/stamps thật; không dựng version từ timestamp/hash cache.",
+  "knownReady": [
+    {
+      "file": "docs/handoffs/sp043-recipient-handoff-2026-12-18.json",
+      "sourceSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "sha256Utf8Lf": "459396d71b441729665d50e6d63515b9b493974241d4f3da732a706fb24d192d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/docs/handoffs/sp043-recipient-handoff-2026-12-18.json"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxViewModel.java",
+      "sourceSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "sha256Utf8Lf": "d085a0653171334702ac021b78dca3f715a487da7dd661602ebc854ad0335a68",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxViewModel.java"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/repository/commentai/SelectedCommentContext.java",
+      "sourceSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "sha256Utf8Lf": "71bb6ae316f069e846c3d063cdf55f6921edbed1edd991cbafd6de09caadb2ca",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/android/app/src/main/java/com/socialpilot/app/data/repository/commentai/SelectedCommentContext.java"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/core/AppContainer.java",
+      "sourceSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "sha256Utf8Lf": "ebc0e2cab906cac979f0fe1f1c91b82b9b5bdaf7646aa400e879f073e728c7f1",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/android/app/src/main/java/com/socialpilot/app/core/AppContainer.java"
+    },
+    {
+      "file": "docs/evidence/sp-043/lifecycle-2026-12-18/execution.json",
+      "sourceSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "sha256Utf8Lf": "6dd7f5e31134c8a9469e60745d254470aeb253d1a6400397411c23bf788313b0",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/docs/evidence/sp-043/lifecycle-2026-12-18/execution.json"
+    }
+  ],
+  "knownMainV8": {
+    "main": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "file": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+    "gitBlob": "151fcc12a2e40618ad5caf681a22358ddd8571f9",
+    "sha256": "f043a3e62fd5cc4e1a8b53baef777c03e0b5bf0d438288e4ec53e801ddbf9eed",
+    "version": 8,
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json"
+  },
+  "completedByNghi": [
+    "Nghị đã xác minh resolver/durable composer được nối; sửa packet cũ nói context luôn null.",
+    "Đã phân biệt observation/local facts với authority; không còn xin READ/REPLY chung cho cả hai nền tảng.",
+    "Field trace và B0 proposal giữ nguyên artifact gốc; không tạo tuple hay schema mới.",
+    "Owner tone approved: polite/concise,VI-EN by verified comment language,confirmed-context only,handoff missing; actual source/content authority remains pending."
+  ],
+  "preparedDetails": {
+    "producerAudit": {
+      "localFacts": "query/scope/localPostId/nativePostId/nativeCommentId/parent/sourceRef/post content/observed message are compared in resolve()",
+      "selectionBinding": "compose -> asynchronous resolver -> contextGeneration/active guard -> durable composer.select; implemented",
+      "defaultAuthority": "replyContextAuthority facts -> null; no authoritative stamps issued",
+      "defaultStorage": "replyDrafts unavailable until production registration",
+      "stampRule": "SelectedCommentContext.Stamps must attest exact Facts; timestamps/sourceRef hashes cannot stand in for source/content/tone version",
+      "requiredStampFields": [
+        "sourceVersion",
+        "contentVersion",
+        "toneVersion",
+        "tone",
+        "language"
+      ],
+      "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions",
+      "ownerTonePolicyReady": {
+        "toneVersion": "socialpilot-demo-reply-tone-v1",
+        "toneByLanguage": {
+          "vi": "Lịch sự, ngắn gọn. Trả lời bằng tiếng Việt. Chỉ dùng thông tin đã xác nhận trong ngữ cảnh; thiếu thông tin hoặc cần xác minh riêng thì chuyển người quản lý.",
+          "en": "Be polite and concise. Reply in English. Use only confirmed information in the context; refer missing information or requests needing individual verification to the channel manager."
+        },
+        "languageRule": {
+          "allowed": [
+            "vi",
+            "en"
+          ],
+          "selectFrom": "CURRENT_VERIFIED_COMMENT_LANGUAGE",
+          "unknownOrAmbiguous": "HUMAN_REVIEW_NO_GUESSED_LANGUAGE"
+        }
+      }
+    }
+  },
+  "requests": [
+    {
+      "id": "R043-B0",
+      "owner": "nigPeter2503",
+      "known": {
+        "existingRights": "READ/REPLY manualqa Samsung18/12 acknowledged; FB r1/IG r2, owner-reported scope only",
+        "proposal": "docs/handoffs/sp043-b0-proposal-2026-12-18.json",
+        "newQa": "Composer dialog/SIGKILL/exactdraft/approval/deny + Inbox/cache API23/36 done"
+      },
+      "requestedFields": [
+        "Chọn installation thực để kiểm: source SHA/artifactURL/APK SHA256/signer/package; có thể tham chiếu installerCI đã bàn giao nếu đó là bản owner chọn, không tự gán OAuth manualqa sang nó",
+        "Current scope/kênh/revision và target post/comment/parent proof/ownership/continuity; ưu tiên tham chiếu receipt đã có thay chép native IDs",
+        "Duyệt hoặc sửa danh sách GET/count/expected/evidence của B0 đã có; pha read và reply quyết định riêng",
+        "Receipt/symbol trả current source/content attestation cho đúng Facts; bằng chứng non-send đủ tin cậy nếu muốn mở lại UNKNOWN"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị bind authoritative stamps/current context, chạy selection→draft→approval trên bản được duyệt",
+        "Read/reply chỉ sau khi owner chốt riêng pha và user cho phép; UNKNOWN tiếp tục chặn retry"
+      ]
+    },
+    {
+      "id": "R043-CONFIG",
+      "owner": "dat532006",
+      "known": {
+        "ownerTonePolicyReceived": "socialpilot-demo-reply-tone-v1",
+        "ownerTonePolicySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+      },
+      "requestedFields": [
+        "Bind owner-approved toneVersion/tone/language policy to current verified comment Facts; do not ask owner to choose tone again. Return reviewed config/source symbol and invalidation mapping only.",
+        "Nếu đề nghị chạy AI thật: chọn model/config/price/budget và receipt cho phép evaluation/dataset; không tự cấp VERIFIED/consent"
+      ],
+      "answer": {
+        "state": "PENDING",
+        "value": null,
+        "artifactUrl": null,
+        "artifactSha256": null,
+        "scope": null,
+        "attestedBy": null,
+        "attestedAt": null,
+        "reason": null
+      },
+      "unlocks": [
+        "Nghị hoàn thiện producer/config bridge, chạy regression với authoritative receipt khi đủ",
+        "Actual AI/evaluation chỉ sau permission/budget/model prerequisites"
+      ]
+    },
+    {
+      "id": "R043-OWNER-TONE",
+      "owner": "bob35306",
+      "known": {
+        "approvalId": "OWNER-DEMO-REPLY-TONE-20261218-01",
+        "policyVersion": "socialpilot-demo-reply-tone-v1",
+        "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+      },
+      "requestedFields": [
+        "CLOSED_OWNER_DECISION_RECEIVED_DO_NOT_REQUEST_AGAIN"
+      ],
+      "answer": {
+        "state": "PROVIDED",
+        "value": {
+          "approvalId": "OWNER-DEMO-REPLY-TONE-20261218-01",
+          "policyVersion": "socialpilot-demo-reply-tone-v1",
+          "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+        },
+        "artifactPath": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+        "artifactSha256": "a1781e33ee1ecf19727ed765cfdca8c39b606729f5cdd5de519213838dba9bbf",
+        "attestedBy": "bob35306",
+        "attestedAt": "2026-12-18T12:16:14.733Z",
+        "timestampMeaning": "recorded on receipt"
+      },
+      "unlocks": [
+        "Owner tone policy/version received; authoritative current Facts/source/content and runtime config remain pending",
+        "Authoritative source/runtime and budget/evaluation/release gates remain separate"
+      ]
+    }
+  ],
+  "sharedInputIds": [
+    "SCHEMA-RELEASE@127",
+    "MARKER-BINDING@151"
+  ],
+  "replyWhere": "https://github.com/nigPeter2503/Social_Pilot/pull/149",
+  "noRepeatRequests": [
+    "M2 PK/FK/CAS/ordinal/order/precision already settled",
+    "mainv8/export already available",
+    "READ/REPLY manualqa18/12 acknowledged; no authorization extended to another package",
+    "max markerTTL30days already settled",
+    "samples/oracles/datasets labeled synthetic are not requested again"
+  ],
+  "state": "PARTIAL_INPUTS_RECEIVED_OWNER_POLICY_READY_RUNTIME_BLOCKED",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "liveCalls": 0,
+  "receivedOwnerPolicy": {
+    "id": "R043-OWNER-TONE",
+    "approvalFile": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+    "policyFile": "docs/handoffs/sp043-owner-tone-2026-12-18/policy.json",
+    "policyVersion": "socialpilot-demo-reply-tone-v1",
+    "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+  }
+}

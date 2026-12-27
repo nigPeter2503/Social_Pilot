@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-12T12:24:07.853Z",
+  "producerBase": "4ba39fe618495bf74923dffafd36a7ca3b880d23",
+  "inspectedConsumerHead": "a8de6b59453f05882e18fb06730aef7caf6c75b4",
+  "inspectedUiSources": [
+    "9dda78f",
+    "2013aea"
+  ],
+  "comments": [
+    {
+      "kind": "issue-comment",
+      "id": 7650609739,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650609739",
+      "created": "2026-12-12T11:18:17Z",
+      "updated": "2026-12-12T11:18:17Z",
+      "body": "Tôi đã làm tiếp consumer thay vì chờ merge mới bắt đầu: PR #147, source UI 9dda78f, head 7949b6b dựa trên #127 4ba39fe. Có XML/ViewModel đọc binding production, card/growth/gap/post/group/GoalView, giữ 0/null và provenance. Build/850 unit/lint đạt; 15 ca UI/default binding đạt, cache 0 qua force-stop khi Wi-Fi/data tắt đạt hai pha 1/1, không thêm collection attempt. Không gọi Meta/refresh và không bật metric proposal. Đây là ACK phần read/cache binding sau khi kiểm consumer; chưa thay human approval #127 hoặc nghiệm thu live T1/T2. Nhờ Nghị đối chiếu contract, Đạt kiểm lifecycle/cache."
+    },
+    {
+      "kind": "issue-comment",
+      "id": 7650007611,
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/127#issuecomment-7650007611",
+      "created": "2026-12-12T10:33:05Z",
+      "updated": "2026-12-12T10:33:05Z",
+      "body": "Tôi đã đọc phương án tại 4ba39fe. Về consumer SP-047, tôi đồng ý tách hai definition đề xuất `proposal-fb-observed-engagement-total-top-level-window30s-v1-v27.0` và `proposal-fb-observed-engagement-per-current-page-follower-window30s-v1-v27.0` khỏi legacy E/ER.\n\nUI sẽ ghi “Tổng tương tác quan sát” và “Tỷ lệ tương tác quan sát / follower Page hiện tại”; giữ giá trị >100%, không clamp, không đổi thành tỷ lệ impression hay tăng trưởng tuần. Mẫu số phải là followers_count Page hiện tại trong cùng envelope tối đa 30 giây. Giữ window, observedAtBasis=COLLECTION, source/provenance và các timestamps đầu vào; không diễn giải envelope thành snapshot đồng thời của Meta.\n\nTôi đề xuất hợp đồng consumer opt-in 0.2.0: metric mang definition ID/version riêng, trạng thái AVAILABLE/PARTIAL/unavailable và null reason từ repository. Follower=0 trả null/ZERO_DENOMINATOR; thiếu thành phần trả null/MISSING_COMPONENT, không hiển thị 0%. Không thay contract 0.1.0 mặc định. DTO cần được Nghị và Đạt chốt trước khi tôi nối UI; đây là đề xuất version, chưa phải DTO đã bàn giao.\n\nSo sánh chỉ nhận hai observation windows có thứ tự, cùng scope/source/definition. UI không cộng lifetime totals thành tương tác tuần, không tự tính group/cross-channel hoặc tính lại công thức. Các policy so sánh đó cần hợp đồng riêng.\n\nĐây là ACK semantics phía consumer cho hai definition đề xuất, không phải approval PR/schema, không bật production và không cấp thêm ngân sách GET. Tôi chưa thực hiện request Meta nào trong lượt này."
+    }
+  ],
+  "contract01SharedChanges": [],
+  "files": [
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardViewModel.java",
+      "sha256": "b4e33455e890e7d52bcb915f2f2c2a6874b7c067e4febac0cd7488e8fd10f749"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardActivity.java",
+      "sha256": "0ccded3879f0a9ebaa79c08aa5b2dfd2cf4d17958f61c31332e6f6d8b093c0b5"
+    },
+    {
+      "path": "android/app/src/main/java/com/socialpilot/app/ui/AnalyticsGrowthView.java",
+      "sha256": "e42e4ffa7a23fdfe33434082d400ec560f3032fb9b26b1df7f26df9c90c1829b"
+    },
+    {
+      "path": "docs/evidence/sp-047-production/2026-12-12/README.md",
+      "sha256": "9eaf9d053fc91601ea6a3bddf21de3c60ab466d03c808da249aad4473e528a37"
+    }
+  ],
+  "audit": {
+    "readCachePath": "observeCachedDashboard only, no refresh/HTTP in consumer VM",
+    "lifecycle": "stop/cancel + generation at main delivery; Dat lifecycle/cache review remains separate",
+    "values": "DTO Number/null, registry percent unit, missing reason, freshness and provenance are rendered; no formula recompute or clamping found in inspected read renderer",
+    "sourceCompatibility": "0.1.0 shared API/binding bytes unchanged between producer4ba39fe and inspected consumer; static audit only, no full consumer approval"
+  },
+  "evidenceReportedByThien": {
+    "source": "9dda78f/7949b6b; later2013aea readback in PR147 body",
+    "uiAndDefaultBinding": "15 executed plus1 phase-only skip in suite; seed/verify1each",
+    "network": "no Meta/refresh, no additional collection attempt",
+    "independentlyRerunThisTurn": false
+  },
+  "decisions": {
+    "consumerReadCache": "ACK_RECORDED_SOURCE_SPECIFIC",
+    "observedMetricSemantics": "THIEN_ACK_RECORDED",
+    "dto02": "TEST_ONLY_DRAFT; Dat decision/final owner+consumer contract acceptance pending",
+    "production02": false,
+    "liveRuntimeReady": false,
+    "newGetApproved": 0,
+    "newGetUsed": 0
+  },
+  "jvm": {
+    "tests": 856,
+    "suites": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "node": {
+    "pass": 45,
+    "fail": 0
+  },
+  "newDeviceRuns": "NOT_RUN; test-only DTO/host protocol changes, production/UI/schema unchanged"
+}

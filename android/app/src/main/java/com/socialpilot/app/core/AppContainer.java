@@ -21,6 +21,7 @@ import com.socialpilot.app.data.ai.ledger.BudgetLedger;
 import com.socialpilot.app.data.ai.ledger.LedgerDatabase;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
+import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
 import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
@@ -61,6 +62,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class AppContainer {
+    public com.socialpilot.app.data.repository.commentai.ReplyDraftAccess replyDrafts = com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.unavailable();
+    public com.socialpilot.app.data.repository.commentai.ReplySendAccess replySender = com.socialpilot.app.data.repository.commentai.ReplySendAccess.unavailable();
+    public com.socialpilot.app.data.repository.commentai.SelectedCommentContext.Authority replyContextAuthority = facts -> null;
+
     public final ExecutorService io = Executors.newFixedThreadPool(4);
     public final AppDatabase database;
     public final DraftRepository drafts;
@@ -94,6 +99,8 @@ public final class AppContainer {
     public final AiGateway ai;
     /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
+    /** Durable agent checkpoints and history in the shared Room database (SP-033/034). */
+    public final RoomAgentStore agentHistory;
     /** Private image files ({@code files/ai_images}, excluded from backup). */
     public final ImageStore imageStore;
     /** Channel images and template fallback (SP-032); same selection, BYOK and ledger as text. */
@@ -139,6 +146,7 @@ public final class AppContainer {
         // Only rows of earlier processes are touched, so this may run while new calls reserve.
         io.execute(budgetLedger::recoverInterrupted);
         ledger = budgetLedger;
+        agentHistory = RoomAgentStore.bind(database, budgetLedger);
         ai = new AiGateway(modelSelections, AiGateway.adapters(aiKeys, modelRegistry),
                 provider -> aiKeys.status(provider).usable(), ledger, io, System::currentTimeMillis,
                 (id, revision) -> database.channels().isConnectedRevision(id, revision, System.currentTimeMillis()));
@@ -164,6 +172,8 @@ public final class AppContainer {
             ai.cancelChannel(scope.channelId, scope.connectionRevision);
             images.cancelChannel(scope.channelId, scope.connectionRevision);
             budgetLedger.forgetChannel(scope.channelId, scope.connectionRevision);
+            // No trusted UTC source yet: retiredAt is device time, so the marker stays pending.
+            if (agentHistory != null) agentHistory.forgetChannel(scope.channelId, scope.connectionRevision);
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
             }

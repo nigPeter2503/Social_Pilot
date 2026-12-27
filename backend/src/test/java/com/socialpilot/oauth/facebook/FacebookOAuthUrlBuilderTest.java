@@ -83,6 +83,30 @@ class FacebookOAuthUrlBuilderTest {
         assertFalse(after.contains("instagram_business_manage_comments"));
     }
 
+    @Test
+    void facebookReplyRequestsReadAndEngagementScopesOnlyForFacebook() {
+        FacebookOAuthProperties properties = properties();
+        String facebook = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(
+                properties, "state-token")).get("scope");
+        String instagram = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(
+                properties, "state-token", true)).get("scope");
+
+        properties.setCommentReplyEnabled(true);
+        assertEquals(facebook + ",pages_read_user_content,pages_manage_engagement",
+                decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(
+                        properties, "state-token")).get("scope"));
+        assertEquals(instagram, decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(
+                properties, "state-token", true)).get("scope"));
+
+        properties.setCommentReadEnabled(true);
+        assertEquals(facebook + ",pages_read_user_content,pages_manage_engagement",
+                decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(
+                        properties, "state-token")).get("scope"));
+        assertEquals(instagram + ",instagram_manage_comments",
+                decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(
+                        properties, "state-token", true)).get("scope"));
+    }
+
     private static Map<String, String> decodedQuery(URI uri) {
         return Arrays.stream(uri.getRawQuery().split("&"))
                 .map(pair -> pair.split("=", 2))

@@ -15,6 +15,7 @@ import com.socialpilot.app.data.local.snapshot.SnapshotRows;
 import com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries;
 import com.socialpilot.app.data.local.snapshot.SnapshotSchema;
 import com.socialpilot.app.data.local.analytics.*;
+import com.socialpilot.app.data.ai.pipeline.AgentDao;
 
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
@@ -22,9 +23,12 @@ import com.socialpilot.app.data.local.analytics.*;
         CommentTables.Post.class, CommentTables.Comment.class, CommentTables.QueryState.class,
         CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
         SnapshotRows.Definition.class, SnapshotRows.Header.class, SnapshotRows.Sample.class,
-        SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class}, version = 8, exportSchema = true)
+        SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class,
+        AgentDao.Session.class, AgentDao.Step.class, AgentDao.Content.class, AgentDao.Retirement.class,
+        VersionMediaEntity.class},
+        version = 11, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
-        RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema {
+        RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema, AgentDao.Schema {
     public static final String FILE_NAME = "socialpilot.db";
 
     public static AppDatabase open(Context context) { return open(context, FILE_NAME); }
@@ -37,7 +41,8 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
     public static RoomDatabase.Builder<AppDatabase> builder(Context context, String name) {
         return Room.databaseBuilder(context, AppDatabase.class, name)
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
-                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8);
+                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10,
+                        MIGRATION_10_11);
     }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -162,6 +167,55 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
             db.execSQL("CREATE INDEX index_analytics_projection_executions_queryKey ON analytics_projection_executions(queryKey)");
         }
     };
+    public static final Migration MIGRATION_8_9 = new Migration(8, 9) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE publish_jobs ADD COLUMN preparedInstagramContainerId TEXT");
+            db.execSQL("ALTER TABLE publish_jobs ADD COLUMN instagramStepAttempts INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE publish_jobs ADD COLUMN instagramRetryAtMillis INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
+    /** SP-033/034: private agent checkpoints and history. Adds tables only, existing rows are untouched. */
+    public static final Migration MIGRATION_9_10 = new Migration(9, 10) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE agent_sessions (sessionId TEXT NOT NULL PRIMARY KEY, briefId TEXT, "
+                    + "payload TEXT, parents TEXT, topic TEXT, owner TEXT, updatedAt INTEGER NOT NULL, "
+                    + "briefRevision INTEGER NOT NULL)");
+            db.execSQL("CREATE INDEX index_agent_sessions_briefId_updatedAt ON agent_sessions(briefId, updatedAt)");
+            db.execSQL("CREATE TABLE agent_steps (sessionId TEXT NOT NULL, channelId TEXT NOT NULL, "
+                    + "connectionRevision INTEGER NOT NULL, stepId TEXT NOT NULL, attempt INTEGER NOT NULL, "
+                    + "requestId TEXT, status TEXT NOT NULL, reason TEXT, startedAt INTEGER NOT NULL, "
+                    + "finishedAt INTEGER NOT NULL, PRIMARY KEY(sessionId, channelId, stepId, attempt))");
+            db.execSQL("CREATE INDEX index_agent_steps_channelId_connectionRevision "
+                    + "ON agent_steps(channelId, connectionRevision)");
+            db.execSQL("CREATE UNIQUE INDEX index_agent_steps_requestId ON agent_steps(requestId)");
+            db.execSQL("CREATE TABLE agent_step_content (sessionId TEXT NOT NULL, channelId TEXT NOT NULL, "
+                    + "stepId TEXT NOT NULL, attempt INTEGER NOT NULL, input TEXT, output TEXT, "
+                    + "PRIMARY KEY(sessionId, channelId, stepId, attempt), "
+                    + "FOREIGN KEY(sessionId, channelId, stepId, attempt) "
+                    + "REFERENCES agent_steps(sessionId, channelId, stepId, attempt) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+            db.execSQL("CREATE TABLE agent_retired (channelId TEXT NOT NULL PRIMARY KEY, "
+                    + "throughRevision INTEGER NOT NULL, firstDisconnectUtcMs INTEGER)");
+        }
+    };
+
+    /** SP-039: image facts and description per version. Older versions stay without a row. */
+    public static final Migration MIGRATION_10_11 = new Migration(10, 11) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE version_media (versionId TEXT NOT NULL PRIMARY KEY, "
+                    + "imageReference TEXT NOT NULL, sha256 TEXT NOT NULL, mimeType TEXT NOT NULL, "
+                    + "width INTEGER NOT NULL, height INTEGER NOT NULL, byteSize INTEGER NOT NULL, altText TEXT, "
+                    + "FOREIGN KEY(versionId) REFERENCES content_versions(versionId) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+        }
+    };
+
+    public abstract VersionMediaDao versionMedia();
+    @Override public abstract AgentDao agentDao();
+    @Override public boolean ownsAgentRevision(String channelId, long revision) {
+        return channels().isActiveRevision(channelId, revision);
+    }
     @Override public abstract ProjectionQueries analyticsProjections();
     @Override public abstract ProjectionExecutionQueries analyticsExecutions();
     @Override public abstract CommentSyncDao commentSync();

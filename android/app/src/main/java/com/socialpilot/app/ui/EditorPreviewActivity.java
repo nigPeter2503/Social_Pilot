@@ -25,6 +25,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import com.socialpilot.app.R;
 import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.AppContainer;
@@ -51,6 +53,10 @@ import java.util.UUID;
 
 /** Local text preview and version approval for one brief/channel target. */
 public final class EditorPreviewActivity extends AppCompatActivity {
+    private final ActivityResultLauncher<Intent> aiEditor = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) load();
+            });
     public static final String BRIEF_ID = "briefId";
     public static final String CHANNEL_ID = "channelId";
     static final String SHOW_PREVIEW = "showPreview";
@@ -136,6 +142,14 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         binding.editorHistory.setOnClickListener(view -> showHistory());
         binding.editorViewImage.setOnClickListener(view -> showImage());
         binding.publishVersion.setOnClickListener(view -> confirmPublish());
+        binding.aiEditVersion.setOnClickListener(view -> {
+            if (binding.aiEditVersion.isEnabled()) aiEditor.launch(new Intent(this, AiTextEditActivity.class)
+                    .putExtra(BRIEF_ID, briefId).putExtra(CHANNEL_ID, channelId));
+        });
+        binding.editAltText.setOnClickListener(view -> {
+            if (binding.editAltText.isEnabled()) aiEditor.launch(new Intent(this, AltTextActivity.class)
+                    .putExtra(BRIEF_ID, briefId).putExtra(CHANNEL_ID, channelId));
+        });
         binding.openPublishedPost.setOnClickListener(view -> openPublishedPost(publishHistory.isEmpty() ? null : publishHistory.get(0)));
         renderMode();
         observePublishJobs();
@@ -315,6 +329,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
                 && !draftConflict && !imageMissing && captionAllowed && imageAllowed
                 && target != null && !current.versionId.equals(target.approvedVersionId));
         binding.editorBusy.setVisibility(busy ? View.VISIBLE : View.GONE);
+        binding.aiEditVersion.setEnabled(loaded && !busy && !enqueueing && current != null
+                && !changed && !draftConflict && !imageMissing && errorStatus == 0);
+        binding.editAltText.setVisibility(current != null && current.imageReference != null ? View.VISIBLE : View.GONE);
+        binding.editAltText.setEnabled(binding.aiEditVersion.isEnabled() && currentImage != null);
         boolean approved = current != null && target != null && current.versionId.equals(target.approvedVersionId);
         boolean problem = changed || draftConflict || errorStatus != 0 || saveFailed || !captionAllowed || !imageAllowed;
         int statusColor = problem ? R.color.sp_warning : approved ? R.color.sp_success : R.color.sp_muted;
@@ -750,9 +768,10 @@ public final class EditorPreviewActivity extends AppCompatActivity {
         renderPreview();
         container.io.execute(() -> {
             try {
-                container.database.editor().saveVersion(new ContentVersion(UUID.randomUUID().toString(),
+                new com.socialpilot.app.data.repository.VersionMediaStore(container.database)
+                        .saveVersion(new ContentVersion(UUID.randomUUID().toString(),
                         briefId, channelId, expectedId, text, image, System.currentTimeMillis()),
-                        expectedId, briefRevision);
+                        null, expectedId, briefRevision);
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     if (leaveAfterSave) finish();
