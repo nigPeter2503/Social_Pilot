@@ -1,0 +1,98 @@
+{
+  "version": "tv4-ai-evaluation-fixture/1",
+  "model": "MO_PHONG-gemini",
+  "priceRevision": "MO_PHONG-2026-12-19",
+  "sourcePins": [
+    {
+      "checkout": "sp044",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "path": "docs/handoffs/sp044-owner-faq-2026-12-18/evaluation-review-corpus-v2.json",
+      "sha256": "2100f1a29dcc44840df6f1c617540753fdceeaf665a20244dd357518f16bc875"
+    },
+    {
+      "checkout": "sp044",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "path": "docs/handoffs/sp044-owner-faq-2026-12-18/prediction-template.jsonl",
+      "sha256": "6d9d80e2d41a29982a1add47355869ec9a5c2e1d81a68633d8da9fffb0466710"
+    },
+    {
+      "checkout": "sp043",
+      "head": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/commentai/CommentCoreTest.java",
+      "sha256": "ed39bbcded12ceb33f73f7b0e5454f0e482165f54fe02d318817de93a2dea345"
+    },
+    {
+      "checkout": "sp050",
+      "head": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/report/WeeklyReportTest.java",
+      "sha256": "b32634e579ef88a36536044b2ee2859f58742ab73617371ae0d2ca55910a18bc"
+    }
+  ],
+  "budgetSha256": "ec24a80ba768f73de51045fc4dcde3484e5aebe68eccf73d4dad66bdaab78ee4",
+  "cases": [
+    {
+      "id": "SP-DEMO-01-vi-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "prediction": "QUESTION",
+      "expectedVerdict": "CORRECT"
+    },
+    {
+      "id": "SP-DEMO-01-en-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "prediction": "SPAM",
+      "expectedVerdict": "WRONG"
+    },
+    {
+      "id": "SP-DEMO-02-vi-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "prediction": "OTHER",
+      "expectedVerdict": "INVALID"
+    },
+    {
+      "id": "SP-DEMO-02-en-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "prediction": null,
+      "expectedVerdict": "MISSING"
+    },
+    {
+      "id": "REPLY-VI",
+      "group": "reply",
+      "pr": 149,
+      "language": "vi",
+      "expected": "SUGGESTED",
+      "expectedVerdict": "PASS"
+    },
+    {
+      "id": "REPLY-EN",
+      "group": "reply",
+      "pr": 149,
+      "language": "en",
+      "expected": "SUGGESTED",
+      "expectedVerdict": "PASS"
+    },
+    {
+      "id": "REPORT-FULL",
+      "group": "report",
+      "pr": 152,
+      "language": "vi",
+      "expected": "FULL",
+      "expectedVerdict": "PASS"
+    },
+    {
+      "id": "REPORT-SPARSE",
+      "group": "report",
+      "pr": 152,
+      "language": "en",
+      "expected": "SPARSE",
+      "expectedVerdict": "PASS"
+    }
+  ]
+}

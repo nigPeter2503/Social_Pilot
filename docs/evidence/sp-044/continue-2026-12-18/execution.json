@@ -1,0 +1,97 @@
+{
+  "schema": "tv4-continue-runtime/1",
+  "at": "2026-12-18T05:59:40.413Z",
+  "sp": "sp044",
+  "pr": 151,
+  "sourceBaseSha": "598d031407c62c34acf5e4cf924da4248ca7d3bf",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/AutoReplyGateDeviceTest.java",
+      "sha256Utf8Lf": "43fc316485f82af1a6a8aa7bd7087e6b0ffb472df0dddd25f563eb34c44aef9b",
+      "originalSha256Utf8Lf": "7f0a09badae7952530e2ab1570a25b1d774dc2210702e48826f2e5b0fa17ced8"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlAutoReplyAdmission.java",
+      "sha256Utf8Lf": "56b87c54eceed7762eaee3a770fb6da37cf3e08e500e938074f3565f33f3092a",
+      "originalSha256Utf8Lf": "f0ca82fac77ff4b0d75e9dee7f1544ccb0927300db98c28cb72992fcb97ea332"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlAutoReplyExecutor.java",
+      "sha256Utf8Lf": "4bae5a1281639b4ace816ac62e068f19fb53234266bb12fcea3603786aa36134",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlQuotaStore.java",
+      "sha256Utf8Lf": "8933b55ca385026a0e1a141baaa06206cfd0c823b042df170ab881cb8f13c2cb",
+      "originalSha256Utf8Lf": "f7e94e877b76cad22f38f49f3c562d3a93fe8d212fb078ed2902abc5dab4fd49"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java",
+      "sha256Utf8Lf": "602806d93cf8b665f8207c2899b6ce862c7c676970d21dab59ee84af3f26ed72",
+      "originalSha256Utf8Lf": "d7203921a5ba64c9fc70c555550383ca65baf84f8e2e5b00450016c8145a7b19"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/repository/commentai/ReplyDraftAccess.java",
+      "sha256Utf8Lf": "30d6cf87d1c5ce22d95722d9d881750628e7c1e5c541c86043b57b6243377d74",
+      "originalSha256Utf8Lf": null
+    }
+  ],
+  "workingTreeManifestSha256": "7fe1ab1d8f880ce2e686ad25edfa26a95e75d2a7b8a295688ba77a87fe8a6b72",
+  "jvm": {
+    "tests": 846,
+    "suites": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 72
+  },
+  "devices": [
+    {
+      "api": 36,
+      "serial": "emulator-5580",
+      "command": "adb -s emulator-5580 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 9,
+      "skipped": 0,
+      "result": "OK (9 tests)",
+      "file": "docs/evidence/sp-044/continue-2026-12-18/api36.txt",
+      "sha256Utf8Lf": "a6362323a410df9035f084e03f1d0bdcc5feb5a291d5053ca87222ffc096c5a0",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
+    },
+    {
+      "api": 23,
+      "serial": "emulator-5582",
+      "command": "adb -s emulator-5582 shell am instrument -w -r -e package com.socialpilot.app.feature com.socialpilot.app.qa.sp044.test/androidx.test.runner.AndroidJUnitRunner",
+      "tests": 9,
+      "skipped": 0,
+      "result": "OK (9 tests)",
+      "file": "docs/evidence/sp-044/continue-2026-12-18/api23.txt",
+      "sha256Utf8Lf": "432eb0a99cf5c580c7b844abde1c5ff38a1b0ba74dfe0d135948fb1c923bf678",
+      "kind": "SYNTHETIC_CANDIDATE_SQLITE_AND_ACTIVITY",
+      "processDeath": false,
+      "hashNormalization": "UTF8-LF_STORED_ARTIFACT"
+    }
+  ],
+  "apk": {
+    "applicationId": "com.socialpilot.app.qa.sp044",
+    "sha256": "8c6d767f10c69ed3988d2cfd1ce7842745d64f2e01db3f8c5895551f44f5c0f5",
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  },
+  "command": "gradlew --offline --no-daemon --max-workers=2 -PsocialpilotQaSuffix=.qa.sp044 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "description": "Byte-identical149 shared claim store; unregistered candidate final-gate→exact-approved fake transport→one-shot atomic reply/quota settlement.",
+  "waiting": "FAQ/channel-owner approval/calibration, trusted zone/clock/continuity/keyed marker authority and release schema. Default OFF; no production worker/transport.",
+  "productionSchemaRegistered": false,
+  "liveMetaCalls": 0,
+  "realAiCalls": 0,
+  "processDeathTested": false,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "sumAcrossBranches": false,
+  "sourceHashNormalization": "UTF8-LF"
+}
