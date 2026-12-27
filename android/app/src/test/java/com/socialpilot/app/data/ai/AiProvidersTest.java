@@ -157,6 +157,23 @@ public final class AiProvidersTest {
         assertFailure(run(open(), request(OPENAI)), PROTOCOL_ERROR, false);
     }
 
+    @Test public void refusedLoopbackConnectionAndLostResponseHaveDifferentDispatchEvidence() throws Exception {
+        int port;
+        try (java.net.ServerSocket socket = new java.net.ServerSocket(0, 1,
+                java.net.InetAddress.getByName("127.0.0.1"))) {
+            port = socket.getLocalPort();
+        }
+        AiProvider refused = new OpenAiProvider(server.url("/v1/responses").newBuilder()
+                .host("127.0.0.1").port(port).build(), () -> KEY, models(OPENAI), 2000);
+        List<AiEvent> unsent = run(refused, request(OPENAI));
+        assertFailure(unsent, CONNECTION_FAILED, false);
+        assertFalse(end(unsent).mayHaveDispatched);
+        server.enqueue(new MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST));
+        assertTrue(end(run(open(), request(OPENAI))).mayHaveDispatched);
+        enqueueError(503, "{}");
+        assertTrue(end(run(open(), request(OPENAI))).mayHaveDispatched);
+    }
+
     @Test public void connectionInterruptedAndMissingTerminalCannotComplete() {
         server.enqueue(sse().setBody(frame(String.format(OPEN_DELTA, "prefix"))));
         assertFailure(run(open(), request(OPENAI)), INCOMPLETE, true);

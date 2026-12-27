@@ -33,8 +33,12 @@ public final class AiModelsViewModel extends AndroidViewModel {
         public final List<ModelEntry> options;
         public final ModelEntry selected;
         public final ModelEntry.Block block;
+        public final boolean fallback;
+        public final ModelEntry primary;
 
-        TaskRow(AiTaskType task, List<ModelEntry> options, ModelEntry selected) {
+        TaskRow(AiTaskType task, List<ModelEntry> options, ModelEntry selected, ModelEntry primary) {
+            this.primary = primary;
+            this.fallback = primary != null;
             this.task = task;
             this.options = options;
             this.selected = selected;
@@ -107,6 +111,10 @@ public final class AiModelsViewModel extends AndroidViewModel {
         });
     }
 
+    void selectFallback(ModelEntry primary, ModelEntry alternate) {
+        io.execute(() -> load(!selections.selectFallback(primary, alternate)));
+    }
+
     /** Caps in USD, evaluated in the device zone at the moment they are saved. */
     public void setLimits(String dailyText, String monthlyText) {
         Long daily = BudgetInput.parseMicros(dailyText);
@@ -147,7 +155,17 @@ public final class AiModelsViewModel extends AndroidViewModel {
     private void load(boolean saveFailed, BudgetNotice notice) {
         List<TaskRow> rows = new ArrayList<>();
         for (AiTaskType task : AiTaskType.values()) {
-            rows.add(new TaskRow(task, registry.forTask(task), selections.selected(task)));
+            ModelEntry primary = selections.selected(task);
+            List<ModelEntry> options = registry.forTask(task);
+            rows.add(new TaskRow(task, options, primary, null));
+            if (task == AiTaskType.CONTENT_TEXT && primary != null) {
+                List<ModelEntry> alternatives = new ArrayList<>();
+                for (ModelEntry option : options) {
+                    if (option.provider() != primary.provider()) alternatives.add(option);
+                }
+                rows.add(new TaskRow(task, alternatives,
+                        selections.fallbackFor(primary.provider(), primary.model()), primary));
+            }
         }
         List<UsageSummary.Row> today = null;
         List<UsageSummary.Row> month = null;

@@ -1,0 +1,206 @@
+
+$ adb install -r -t D:\CNTT\mobile\tmp\execute-next-20261218/artifacts/sp043/lifecycle/app-debug.apk
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+Success
+
+$ adb install -r -t D:\CNTT\mobile\tmp\execute-next-20261218/artifacts/sp043/lifecycle/app-debug-androidTest.apk
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+Success
+
+INSTALLED_BYTES=[{"package":"com.socialpilot.app.qa.sp043","apkPath":"/data/app/com.socialpilot.app.qa.sp043-2/base.apk","sha256":"7f35f4fbc5414abc4826e807ac901573bcb33e8b044e6705863d35109eedab05","bytes":10657721,"verified":true},{"package":"com.socialpilot.app.qa.sp043.test","apkPath":"/data/app/com.socialpilot.app.qa.sp043.test-2/base.apk","sha256":"a78bf135089247eb0632c6042f5edcfdd4c5ccadc07d37a9be84deea02001d2b","bytes":1512226,"verified":true}]
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.ComposerUiKillDeviceTest -e phase seed -e runId sp043-1797591886640 -e deny true com.socialpilot.app.qa.sp043.test/com.socialpilot.app.feature.LifecycleProbeRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ComposerUiKillDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=committedDraftAndApprovalRecoverInActualDialogAfterSigkill
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaSeedPid=6625
+INSTRUMENTATION_STATUS: qaPhase=seed
+INSTRUMENTATION_STATUS: qaPid=6625
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=committedDraftAndApprovalRecoverInActualDialogAfterSigkill
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.028
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am start -W -n com.socialpilot.app.qa.sp043/com.socialpilot.app.qa.ComposerLifecycleQaLauncherActivity
+Starting: Intent { cmp=com.socialpilot.app.qa.sp043/com.socialpilot.app.qa.ComposerLifecycleQaLauncherActivity }
+Status: ok
+Activity: com.socialpilot.app.qa.sp043/com.socialpilot.app.ui.inbox.InboxActivity
+ThisTime: 442
+TotalTime: 1052
+WaitTime: 1060
+Complete
+
+REGULAR_SEED_UI={"pid":6665,"frameworkSavedState":false,"ready":true,"text":" exact 😀 after OS kill ","otherSelectionEmpty":false,"canSuggest":true,"canApprove":true,"selectionReplayedByQaUser":true,"loadCalls":0}
+
+$ adb shell run-as com.socialpilot.app.qa.sp043 sed -i 's/"deny":false/"deny":true/' files/lifecycle-qa.json
+
+QA_RECOVERY_AUTHORITY=DENIED
+
+$ adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.android.launcher3/.Launcher
+ThisTime: 55
+TotalTime: 55
+WaitTime: 106
+Complete
+
+$ adb shell ps
+USER      PID   PPID  VSIZE  RSS   WCHAN              PC  NAME
+root      1     0     4528   1204     ep_poll 00004d558a S /init
+root      2     0     0      0       kthreadd 0000000000 S kthreadd
+root      3     2     0      0     smpboot_th 0000000000 S ksoftirqd/0
+root      4     2     0      0     worker_thr 0000000000 S kworker/0:0
+root      5     2     0      0     worker_thr 0000000000 S kworker/0:0H
+root      6     2     0      0     worker_thr 0000000000 S kworker/u4:0
+root      7     2     0      0     smpboot_th 0000000000 S migration/0
+root      8     2     0      0     rcu_gp_kth 0000000000 S rcu_preempt
+root      9     2     0      0     rcu_gp_kth 0000000000 S rcu_bh
+root      10    2     0      0     rcu_gp_kth 0000000000 S rcu_sched
+root      11    2     0      0     smpboot_th 0000000000 S migration/1
+root      12    2     0      0     smpboot_th 0000000000 S ksoftirqd/1
+root      13    2     0      0     worker_thr 0000000000 S kworker/1:0
+root      14    2     0      0     worker_thr 0000000000 S kworker/1:0H
+root      15    2     0      0     rescuer_th 0000000000 S khelper
+root      16    2     0      0     worker_thr 0000000000 S kworker/u4:1
+root      317   2     0      0     rescuer_th 0000000000 S writeback
+root      319   2     0      0     rescuer_th 0000000000 S bioset
+root      321   2     0      0     rescuer_th 0000000000 S kblockd
+root      415   2     0      0     rescuer_th 0000000000 S ata_sff
+root      426   2     0      0     hub_thread 0000000000 S khubd
+root      435   2     0      0     rescuer_th 0000000000 S md
+root      445   2     0      0     rescuer_th 0000000000 S cfg80211
+root      554   2     0      0         kswapd 0000000000 S kswapd0
+root      617   2     0      0     fsnotify_m 0000000000 S fsnotify_mark
+root      637   2     0      0     rescuer_th 0000000000 S crypto
+root      657   2     0      0     worker_thr 0000000000 S kworker/1:1
+root      758   2     0      0     rescuer_th 0000000000 S iscsi_eh
+root      772   2     0      0     scsi_error 0000000000 S scsi_eh_0
+root      775   2     0      0     scsi_error 0000000000 S scsi_eh_1
+root      810   2     0      0     rescuer_th 0000000000 S uether
+root      831   2     0      0     rescuer_th 0000000000 S dm_bufio_cache
+root      864   2     0      0     rescuer_th 0000000000 S binder
+root      867   2     0      0     rescuer_th 0000000000 S hd-audio0
+root      889   2     0      0     rescuer_th 0000000000 S deferwq
+root      895   1     4268   748   poll_sched 00004bf3fa S /sbin/ueventd
+root      1199  2     0      0     worker_thr 0000000000 S kworker/0:1H
+root      1200  2     0      0     kjournald2 0000000000 S jbd2/vda-8
+root      1201  2     0      0     rescuer_th 0000000000 S ext4-dio-unwrit
+root      1202  2     0      0     kjournald2 0000000000 S jbd2/vdb-8
+root      1203  2     0      0     rescuer_th 0000000000 S ext4-dio-unwrit
+root      1207  2     0      0     kjournald2 0000000000 S jbd2/vdc-8
+root      1208  2     0      0     rescuer_th 0000000000 S ext4-dio-unwrit
+logd      1209  1     16248  4008  sigsuspend 7f2dd157abc7 S /system/bin/logd
+root      1210  1     14164  3020  hrtimer_na 7fb4a2052727 S /system/bin/vold
+root      1212  2     0      0     worker_thr 0000000000 S kworker/1:1H
+root      1217  2     0      0     kauditd_th 0000000000 S kauditd
+root      1219  1     4360   532      ep_poll 000044dfda S /sbin/healthd
+root      1220  1     5968   1384     ep_poll 7f385f4b5aea S /system/bin/lmkd
+system    1221  1     5916   1528  binder_thr 7fd941e999e7 S /system/bin/servicemanager
+system    1222  1     60132  5220  goldfish_p 7f6b140ae787 S /system/bin/surfaceflinger
+shell     1231  1     6104   1612  n_tty_read 7f8172173787 S /system/bin/sh
+root      1232  1     19156  2528  hrtimer_na 7f101e5f0727 S /system/bin/netd
+root      1233  1     4168   1096  __skb_recv 00f7537d33 S /system/bin/debuggerd
+root      1234  1     6060   1348  __skb_recv 7f4b797f284a S /system/bin/debuggerd64
+radio     1235  1     11208  1936  hrtimer_na 7f586a29f727 S /system/bin/rild
+drm       1237  1     16484  3972  binder_thr 00f73a3ff6 S /system/bin/drmserver
+media     1238  1     142840 10752 binder_thr 00f6f8dff6 S /system/bin/mediaserver
+root      1250  1     6528   1872  unix_strea 7ffebfd70787 S /system/bin/installd
+keystore  1265  1     9820   2912  binder_thr 7f4d9169d9e7 S /system/bin/keystore
+root      1266  1     1264948 63856 poll_sched 7f786274174a S zygote64
+root      1267  1     1252996 53040 poll_sched 00f7344420 S zygote
+system    1268  1     9236   2352  binder_thr 7f61435879e7 S /system/bin/gatekeeperd
+root      1271  1     5776   1348  hrtimer_na 7f1fa085a727 S /system/xbin/perfprofd
+system    1272  1     10244  2548  binder_thr 7f6a1c6599e7 S /system/bin/fingerprintd
+root      1273  1     9808   812   poll_sched 0000445eaa S /sbin/adbd
+logd      1275  1     5704   1500  __skb_recv 7f9191d5404a S /system/bin/logcat
+system    1565  1266  1450324 99892    ep_poll 7f7862741aea S system_server
+media_rw  1642  1210  9432   2152  inotify_re 7ff27ff3e787 S /system/bin/sdcard
+u0_a6     1650  1266  1277412 39724    ep_poll 7f7862741aea S android.process.media
+u0_a14    1687  1266  1328992 70900    ep_poll 7f7862741aea S com.android.systemui
+u0_a33    1863  1266  1304520 52404    ep_poll 7f7862741aea S com.android.inputmethod.latin
+radio     1892  1266  1299976 52004    ep_poll 7f7862741aea S com.android.phone
+u0_a8     1902  1266  1313924 66428    ep_poll 7f7862741aea S com.android.launcher3
+u0_a2     1964  1266  1280732 42936    ep_poll 7f7862741aea S android.process.acore
+u0_a24    2020  1266  1278828 35724    ep_poll 7f7862741aea S com.android.deskclock
+u0_a43    2070  1266  1272568 31156    ep_poll 7f7862741aea S com.android.quicksearchbox
+root      2182  2     0      0     worker_thr 0000000000 S kworker/0:2
+system    2186  1266  1273088 33524    ep_poll 7f7862741aea S com.android.keychain
+u0_a28    2248  1266  1290120 39496    ep_poll 7f7862741aea S com.android.email
+u0_a46    2283  1266  1287208 47936    ep_poll 7f7862741aea S com.android.messaging
+u0_a4     2339  1266  1272272 32012    ep_poll 7f7862741aea S com.android.defcontainer
+u0_a40    2361  1266  1270192 28652    ep_poll 7f7862741aea S com.svox.pico
+u0_a27    5559  1266  1275472 34996    ep_poll 7f7862741aea S com.android.documentsui
+u0_a7     5574  1266  1270220 29964    ep_poll 7f7862741aea S com.android.externalstorage
+u0_a77    6665  1266  1334592 84848    ep_poll 7f7862741aea S com.socialpilot.app.qa.sp043
+root      6725  1273  5776   1300           0 7f55d36f1787 R ps
+
+HOST_READY seedPid=6665 STOPPED=true
+
+$ adb shell run-as com.socialpilot.app.qa.sp043 kill -9 6665
+
+UNINSTRUMENTED_APP_SIGKILL=true
+
+$ adb shell am start -W -n com.socialpilot.app.qa.sp043/com.socialpilot.app.qa.ComposerLifecycleQaLauncherActivity
+Starting: Intent { cmp=com.socialpilot.app.qa.sp043/com.socialpilot.app.qa.ComposerLifecycleQaLauncherActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+Activity: com.socialpilot.app.qa.sp043/com.socialpilot.app.ui.inbox.InboxActivity
+ThisTime: 1003
+TotalTime: 1003
+WaitTime: 1006
+Complete
+
+REGULAR_RELAUNCH_UI={"pid":6738,"frameworkSavedState":true,"ready":true,"text":"","otherSelectionEmpty":false,"canSuggest":false,"canApprove":false,"selectionReplayedByQaUser":true,"loadCalls":0}
+
+$ adb shell uiautomator dump /sdcard/qa-ui-sp043-1797591886640.xml
+UI hierchary dumped to: /sdcard/qa-ui-sp043-1797591886640.xml
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.ComposerUiKillDeviceTest -e phase recover -e runId sp043-1797591886640 -e deny true com.socialpilot.app.qa.sp043.test/com.socialpilot.app.feature.LifecycleProbeRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ComposerUiKillDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=committedDraftAndApprovalRecoverInActualDialogAfterSigkill
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaSeedPid=6625
+INSTRUMENTATION_STATUS: qaPhase=recover
+INSTRUMENTATION_STATUS: qaPid=6804
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=committedDraftAndApprovalRecoverInActualDialogAfterSigkill
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ComposerUiKillDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.006
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

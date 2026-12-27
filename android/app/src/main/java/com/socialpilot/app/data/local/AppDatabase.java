@@ -24,8 +24,9 @@ import com.socialpilot.app.data.ai.pipeline.AgentDao;
         CommentTables.Membership.class, PublishJobEntity.class, PublishRequestKeyEntity.class,
         SnapshotRows.Definition.class, SnapshotRows.Header.class, SnapshotRows.Sample.class,
         SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class,
-        AgentDao.Session.class, AgentDao.Step.class, AgentDao.Content.class, AgentDao.Retirement.class},
-        version = 10, exportSchema = true)
+        AgentDao.Session.class, AgentDao.Step.class, AgentDao.Content.class, AgentDao.Retirement.class,
+        VersionMediaEntity.class},
+        version = 11, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
         RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema, AgentDao.Schema {
     public static final String FILE_NAME = "socialpilot.db";
@@ -40,7 +41,8 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
     public static RoomDatabase.Builder<AppDatabase> builder(Context context, String name) {
         return Room.databaseBuilder(context, AppDatabase.class, name)
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
-                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10);
+                        MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10,
+                        MIGRATION_10_11);
     }
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -198,6 +200,18 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
         }
     };
 
+    /** SP-039: image facts and description per version. Older versions stay without a row. */
+    public static final Migration MIGRATION_10_11 = new Migration(10, 11) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE version_media (versionId TEXT NOT NULL PRIMARY KEY, "
+                    + "imageReference TEXT NOT NULL, sha256 TEXT NOT NULL, mimeType TEXT NOT NULL, "
+                    + "width INTEGER NOT NULL, height INTEGER NOT NULL, byteSize INTEGER NOT NULL, altText TEXT, "
+                    + "FOREIGN KEY(versionId) REFERENCES content_versions(versionId) "
+                    + "ON UPDATE NO ACTION ON DELETE CASCADE)");
+        }
+    };
+
+    public abstract VersionMediaDao versionMedia();
     @Override public abstract AgentDao agentDao();
     @Override public boolean ownsAgentRevision(String channelId, long revision) {
         return channels().isActiveRevision(channelId, revision);

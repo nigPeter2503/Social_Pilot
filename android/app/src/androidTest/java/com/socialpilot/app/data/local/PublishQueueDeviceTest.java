@@ -62,7 +62,7 @@ public final class PublishQueueDeviceTest {
                 assertEquals(0, job.instagramStepAttempts);
                 assertEquals(0, job.instagramRetryAtMillis);
                 SupportSQLiteDatabase sql = upgraded.getOpenHelper().getReadableDatabase();
-                assertEquals(10, sql.getVersion());
+                assertEquals(11, sql.getVersion());
                 try (var rows = sql.query("SELECT topic, payload, "
                         + "(SELECT payload FROM analytics_projection_executions WHERE commitId='commit'), "
                         + "(SELECT jobId FROM publish_request_keys WHERE requestId='request') "

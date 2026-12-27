@@ -177,7 +177,7 @@ public class RoomAnalyticsSourceDeviceTest {
     @Test public void productionBuilderUsesV8AndFactoryHasNoMemoryFallback() {
         AppDatabase production = AppDatabase.open(context);
         try {
-            assertEquals(10, production.getOpenHelper().getReadableDatabase().getVersion());
+            assertEquals(11, production.getOpenHelper().getReadableDatabase().getVersion());
             assertEquals(AnalyticsProductionFactory.Status.DEPENDENCIES_UNAVAILABLE,
                     AnalyticsProductionFactory.bind(production, new ChannelRepository(production, null), null, 1000,
                             Runnable::run, Runnable::run).status());
@@ -270,7 +270,7 @@ public class RoomAnalyticsSourceDeviceTest {
                 "title", null, 120L, null, 140, PublishedPostInput.Source.MO_PHONG, "fixture")).entries.get(0).post.id;
         v5.close();
         db = AppDatabase.open(context, FILE);
-        assertEquals(10, db.getOpenHelper().getReadableDatabase().getVersion());
+        assertEquals(11, db.getOpenHelper().getReadableDatabase().getVersion());
         assertEquals(1, db.channels().find("A").connectionRevision);
         assertEquals(localId, PublishedPostRepository.forSimulation(new CommentRoomStore(db).posts).lookupByLocalId(scope, localId).post.id);
         try (android.database.Cursor rows = db.getOpenHelper().getReadableDatabase().query("SELECT topic, createdAt FROM drafts WHERE id=42")) {

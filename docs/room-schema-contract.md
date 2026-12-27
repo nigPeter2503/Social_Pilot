@@ -210,6 +210,22 @@ editor còn cần cung cấp URL HTTPS của đúng JPEG đã duyệt. Adapter #
 
 **Thứ tự các lượt sau.** Đạt xác nhận agent 9→10, alt text của SP-039 10→11, reply dùng chung của SP-043/SP-044 11→12, mục tiêu của SP-048 12→13, báo cáo tuần của SP-050 13→14. Mỗi số chỉ có hiệu lực khi lượt liền trước đã vào `main`. Owner lấy SHA và export của lượt đó làm base.
 
+### SP-039 · Lượt 10→11 cho alt text theo phiên bản
+
+Bảng `version_media` có khóa chính và khóa ngoại `versionId`, xóa theo `content_versions`. Mỗi dòng giữ tham chiếu ảnh, SHA-256, MIME, kích thước, số byte và `altText` có thể null. Hai phiên bản dùng chung ảnh vẫn có mô tả riêng. Phiên bản cũ không có dòng nào, app không tự điền hash hay mô tả.
+
+Editor ghi qua `VersionMediaStore`. Mỗi lời gọi là một transaction và dùng lại kiểm tra của `EditorDao`.
+
+| Việc | Hàm | Kết quả |
+|---|---|---|
+| Đọc | `find` | Null khi phiên bản không có ảnh hoặc chưa đo ảnh |
+| Sửa chữ hoặc đổi ảnh | `saveVersion`, `saveGeneratedVersion` | Giữ ảnh thì giữ mô tả. Đổi ảnh thì bỏ mô tả |
+| Người dùng nhập mô tả | `describe` | Tạo phiên bản con chưa duyệt. Để trống là xóa mô tả |
+| Nhận gợi ý của AI | `describeGenerated` | Như trên, kiểm thêm revision kết nối |
+| Khôi phục | `restoreVersion` | Sao chép mô tả, không sao chép approval |
+
+Brief, phiên bản hiện hành hoặc kết nối đã đổi thì không tạo phiên bản nào. `VersionMedia` chỉ được lập từ số đo của ảnh cuối. Chưa gửi alt text tới Meta khi Minh chưa xác nhận payload và khả năng của từng kênh.
+
 | Người nhận | Phần cần xác nhận trước khi triển khai |
 |---|---|
 | Minh | Mapping danh tính external, publish tuple và revision guard. [SP-024](https://github.com/nigPeter2503/Social_Pilot/issues/26) áp dụng N1 giữ dấu vết tối đa 30 ngày. Bàn giao quy tắc đối soát cho queue production |

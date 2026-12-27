@@ -1,0 +1,4 @@
+12-19 14:59:06.776  2544  2560 I TestRunner: started: processRestartRetainsFiltersWithNewPid(com.socialpilot.app.ui.inbox.InboxUiDeviceTest)
+12-19 14:59:07.968  2544  2560 I TestRunner: started: cacheAndTimestampsSurviveNewProcessOffline(com.socialpilot.app.core.InboxCacheDeviceTest)
+12-19 14:59:08.986  2610  2625 I TestRunner: started: processRestartRetainsFiltersWithNewPid(com.socialpilot.app.ui.inbox.InboxUiDeviceTest)
+12-19 14:59:10.225  2610  2625 I TestRunner: started: cacheAndTimestampsSurviveNewProcessOffline(com.socialpilot.app.core.InboxCacheDeviceTest)

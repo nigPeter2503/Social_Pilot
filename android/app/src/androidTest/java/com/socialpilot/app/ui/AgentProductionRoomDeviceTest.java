@@ -13,6 +13,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Process;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.lifecycle.ViewModelProvider;
@@ -26,6 +27,7 @@ import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.AppContainer;
 import com.socialpilot.app.data.ai.AiGateway;
 import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
+import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.data.local.AppDatabase;
 import com.socialpilot.app.data.local.BriefEntity;
@@ -43,6 +45,7 @@ import com.socialpilot.app.domain.contract.AiProvider;
 import com.socialpilot.app.domain.contract.ai.AiEvent;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
+import com.socialpilot.app.domain.contract.ai.AiUsage;
 import com.socialpilot.app.domain.contract.ai.AttemptLedger;
 import com.socialpilot.app.domain.contract.ai.ModelCapabilities;
 import com.socialpilot.app.domain.contract.ai.ModelEntry;
@@ -52,6 +55,7 @@ import com.socialpilot.app.domain.contract.secret.SecretNamespace;
 import com.socialpilot.app.domain.contract.secret.SecretRef;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Currency;
@@ -96,7 +100,7 @@ public final class AgentProductionRoomDeviceTest {
             AppDatabase db = AppDatabase.open(context, name);
             try {
                 SupportSQLiteDatabase sql = db.getOpenHelper().getWritableDatabase();
-                assertEquals(10, sql.getVersion());
+                assertEquals(11, sql.getVersion());
                 assertEquals("123456", db.publishJobs().job("job").preparedInstagramContainerId);
                 assertEquals(3, db.publishJobs().job("job").instagramStepAttempts);
                 assertEquals(99, db.publishJobs().job("job").instagramRetryAtMillis);
@@ -177,15 +181,20 @@ public final class AgentProductionRoomDeviceTest {
         }
     }
 
-    /** Phase "stream" keeps both provider streams open until the host force-stops the app. */
+    /**
+     * Phase "stream" keeps both provider streams open until the host force-stops the app. Then use
+     * "recover" or "retry", each after its own "stream" on a fresh install: leaving the restored
+     * screen ends that run.
+     */
     @Test public void forceStoppedStreamIsRestoredByTheOrdinaryScreen() throws Exception {
         Bundle args = InstrumentationRegistry.getArguments();
         String phase = args.getString("agentPhase");
         Assume.assumeTrue("Explicit two-process phase required", phase != null);
         AppContainer app = ((SocialPilotApplication) context.getApplicationContext()).container();
-        assertEquals(10, app.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(11, app.database.getOpenHelper().getWritableDatabase().getVersion());
         assertNotNull(app.agentHistory);
         if ("stream".equals(phase)) stream(app);
+        else if ("retry".equals(phase)) retry(app, Integer.parseInt(args.getString("streamPid")));
         else recover(app, Integer.parseInt(args.getString("streamPid")));
     }
 
@@ -198,10 +207,7 @@ public final class AgentProductionRoomDeviceTest {
                 UPDATED_AT, UPDATED_AT), Collections.emptyList(), Arrays.asList(
                 new BriefTargetEntity(BRIEF, "fb", "FACEBOOK"), new BriefTargetEntity(BRIEF, "ig", "INSTAGRAM")));
         app.ledger.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 1_000_000, "UTC"));
-        ModelEntry model = new ModelEntry(new ModelCapabilities(AiRequest.Provider.OPENAI, "fixture",
-                SUPPORTED, SUPPORTED, UNSUPPORTED, SUPPORTED, 4096), EnumSet.of(AiTaskType.CONTENT_TEXT),
-                ModelEntry.Verification.VERIFIED, new PriceSheet(Currency.getInstance("USD"), BigDecimal.ONE,
-                BigDecimal.ONE, BigDecimal.ONE, "fixture", "fixture", "2026-12-01T00:00:00Z"), "fixture");
+        ModelEntry model = fixtureModel();
         CountDownLatch never = new CountDownLatch(1);
         Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
         providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
@@ -224,7 +230,7 @@ public final class AgentProductionRoomDeviceTest {
         PipelineInput input = PipelineInput.from(BriefRepository.validated(
                 app.database.briefs().snapshot(BRIEF)), revisions).input;
         ChannelPipeline.Session session = new ChannelPipeline(gateway, workers, System::currentTimeMillis,
-                app.agentHistory.forInput(UPDATED_AT, parents, input)).start(input, snapshot -> { });
+                app.agentHistory.forInput(UPDATED_AT, parents, input), app.images).start(input, snapshot -> { });
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
         while (!partialStored(app, session.sessionId) && System.nanoTime() < deadline) Thread.sleep(50);
         assertTrue("Both partial texts must be on disk before the kill", partialStored(app, session.sessionId));
@@ -287,6 +293,171 @@ public final class AgentProductionRoomDeviceTest {
         }
     }
 
+    /** Uses the real retry buttons, store, ledger, editor and template images. Only the text provider is a fixture. */
+    private void retry(AppContainer app, int streamPid) throws Exception {
+        assertNotEquals(streamPid, Process.myPid());
+        List<String> sessions = app.agentHistory.sessions(BRIEF);
+        assertEquals(1, sessions.size());
+        String sessionId = sessions.get(0);
+        // The ledger marks calls of the dead process on the shared executor at startup.
+        long limit = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
+        while (!uncertain(app.agentHistory.history(sessionId)) && System.nanoTime() < limit) {
+            Thread.sleep(50);
+        }
+        assertTrue(uncertain(app.agentHistory.history(sessionId)));
+        List<String> sent = Collections.synchronizedList(new ArrayList<>());
+        Map<AiRequest.Provider, AiProvider> providers = new EnumMap<>(AiRequest.Provider.class);
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            @Override public void run() {
+                if (!listener.mayDispatch()) return;
+                sent.add(request.channelId);
+                listener.onEvent(AiEvent.text(request, 1, "rule-check".equals(request.stepId)
+                        ? "VERDICT: PASS" : "Bản mới " + request.stepId + " " + request.channelId));
+                listener.onEvent(AiEvent.terminal(request, 2, AiEvent.Type.COMPLETED, null,
+                        new AiUsage(12L, 3L, 15L, 0L, null), false, true));
+            }
+            @Override public void cancel() { }
+        });
+        ModelEntry model = fixtureModel();
+        ChannelPipeline pipeline = new ChannelPipeline(new AiGateway(task -> model, providers, provider -> true,
+                app.ledger, app.io, System::currentTimeMillis), app.io, System::currentTimeMillis,
+                CheckpointStore.NONE, app.images, app.channels::wasRetired);
+        Intent intent = new Intent(context, AgentRunActivity.class).putExtra(AgentRunActivity.BRIEF_ID, BRIEF);
+        try (ActivityScenario<AgentRunActivity> screen = ActivityScenario.launch(intent)) {
+            screen.onActivity(activity -> new ViewModelProvider(activity).get(AgentRunViewModel.class)
+                    .startForBrief(app, BRIEF, pipeline));
+            await(screen, view -> view.snapshots().getValue() != null);
+            screen.onActivity(activity -> {
+                PipelineSnapshot shown = new ViewModelProvider(activity).get(AgentRunViewModel.class).snapshots().getValue();
+                assertEquals(sessionId, shown.sessionId);
+                for (String id : Arrays.asList("fb", "ig")) {
+                    assertEquals(ChannelBranch.Status.INTERRUPTED, shown.branch(id).status);
+                    assertEquals(PARTIAL, shown.branch(id).stage(PipelineStage.OUTLINE).text);
+                }
+            });
+            assertEquals("Reopening must not send anything", Collections.emptyList(), sent);
+            flush(app.database);
+            RoomAgentStore.History before = app.agentHistory.history(sessionId);
+            assertEquals(2, before.steps.size());
+
+            pressRetry(screen, R.string.agent_facebook);
+            await(screen, view -> view.packageState("fb") == AgentRunViewModel.PackageState.SAVED);
+            assertEquals(Arrays.asList("fb", "fb", "fb", "fb"), new ArrayList<>(sent));
+            flush(app.database);
+            RoomAgentStore.History one = app.agentHistory.history(sessionId);
+            assertUntouched(before, one, "ig");
+            assertNull(app.database.editor().link(BRIEF, "ig").currentVersionId);
+
+            pressRetry(screen, R.string.agent_instagram);
+            await(screen, view -> view.packageState("ig") == AgentRunViewModel.PackageState.SAVED);
+            assertEquals(Arrays.asList("fb", "fb", "fb", "fb", "ig", "ig", "ig", "ig"), new ArrayList<>(sent));
+            flush(app.database);
+            RoomAgentStore.History two = app.agentHistory.history(sessionId);
+            assertEquals("Retrying Instagram must not add a Facebook attempt", steps(one, "fb"), steps(two, "fb"));
+            screen.onActivity(activity -> assertNull("Nothing is left to retry",
+                    retryButton(activity, R.string.agent_facebook)));
+
+            for (String id : Arrays.asList("fb", "ig")) {
+                assertEquals(ChannelBranch.Status.COMPLETE, two.snapshot.branch(id).status);
+                var link = app.database.editor().link(BRIEF, id);
+                assertNotNull(link.currentVersionId);
+                assertNull("A generated version is never approved", link.approvedVersionId);
+                assertEquals("Bản mới draft " + id, app.database.editor().version(link.currentVersionId).text);
+                // The interrupted call keeps its uncertain charge next to the settled retry.
+                String interrupted = requestOf(before, id);
+                assertEquals(UsageRecord.Settlement.UNCERTAIN, two.charges.get(interrupted).settlement);
+                int settled = 0;
+                for (var step : two.steps) {
+                    if (!id.equals(step.channelId) || step.requestId == null || step.requestId.equals(interrupted)) continue;
+                    assertEquals(UsageRecord.Settlement.SETTLED, two.charges.get(step.requestId).settlement);
+                    settled++;
+                }
+                assertEquals(4, settled);
+            }
+        }
+        Bundle result = new Bundle();
+        result.putString("retryRequests", sent.toString());
+        InstrumentationRegistry.getInstrumentation().sendStatus(2, result);
+    }
+
+    private static boolean uncertain(RoomAgentStore.History history) {
+        if (history.charges.size() != 2) return false;
+        for (UsageRecord charge : history.charges.values()) {
+            if (charge.settlement != UsageRecord.Settlement.UNCERTAIN) return false;
+        }
+        return true;
+    }
+
+    private static void assertUntouched(RoomAgentStore.History before, RoomAgentStore.History after, String id) {
+        assertEquals(ChannelBranch.Status.INTERRUPTED, after.snapshot.branch(id).status);
+        assertEquals(PARTIAL, after.snapshot.branch(id).stage(PipelineStage.OUTLINE).text);
+        assertEquals(steps(before, id), steps(after, id));
+        String request = requestOf(before, id);
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, after.charges.get(request).settlement);
+        assertEquals(before.charges.get(request).estimateMicros, after.charges.get(request).estimateMicros);
+    }
+
+    private static List<String> steps(RoomAgentStore.History history, String channelId) {
+        List<String> rows = new ArrayList<>();
+        for (var step : history.steps) {
+            if (channelId.equals(step.channelId)) {
+                rows.add(step.stepId + "#" + step.attempt + " " + step.status + " " + step.requestId);
+            }
+        }
+        return rows;
+    }
+
+    private static String requestOf(RoomAgentStore.History history, String channelId) {
+        for (var step : history.steps) if (channelId.equals(step.channelId)) return step.requestId;
+        throw new AssertionError("No attempt for " + channelId);
+    }
+
+    private static void await(ActivityScenario<AgentRunActivity> screen,
+                              java.util.function.Predicate<AgentRunViewModel> ready) throws Exception {
+        boolean[] done = new boolean[1];
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
+        while (!done[0] && System.nanoTime() < deadline) {
+            screen.onActivity(activity -> done[0] = ready.test(
+                    new ViewModelProvider(activity).get(AgentRunViewModel.class)));
+            if (!done[0]) Thread.sleep(50);
+        }
+        screen.onActivity(activity -> assertTrue("Timed out: "
+                + describe(activity.findViewById(R.id.agentBranches)), done[0]));
+    }
+
+    private static void pressRetry(ActivityScenario<AgentRunActivity> screen, int channel) {
+        screen.onActivity(activity -> {
+            View button = retryButton(activity, channel);
+            assertNotNull(describe(activity.findViewById(R.id.agentBranches)), button);
+            assertTrue(button.isEnabled());
+            assertTrue(button.performClick());
+        });
+    }
+
+    private static String describe(View view) {
+        if (view instanceof ViewGroup) {
+            StringBuilder rows = new StringBuilder();
+            for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) rows.append(describe(((ViewGroup) view).getChildAt(i)));
+            return rows.toString();
+        }
+        return view instanceof TextView ? "[" + ((TextView) view).getText() + (view.isShown() ? "" : ", hidden") + "]" : "";
+    }
+
+    private static View retryButton(AgentRunActivity activity, int channel) {
+        ArrayList<View> found = new ArrayList<>();
+        activity.findViewById(R.id.agentBranches).findViewsWithText(found,
+                activity.getString(R.string.agent_retry_named, activity.getString(channel)), View.FIND_VIEWS_WITH_TEXT);
+        for (View view : found) if (view.isShown()) return view;
+        return null;
+    }
+
+    private static ModelEntry fixtureModel() {
+        return new ModelEntry(new ModelCapabilities(AiRequest.Provider.OPENAI, "fixture",
+                SUPPORTED, SUPPORTED, UNSUPPORTED, SUPPORTED, 4096), EnumSet.of(AiTaskType.CONTENT_TEXT),
+                ModelEntry.Verification.VERIFIED, new PriceSheet(Currency.getInstance("USD"), BigDecimal.ONE,
+                BigDecimal.ONE, BigDecimal.ONE, "fixture", "fixture", "2026-12-01T00:00:00Z"), "fixture");
+    }
+
     private RoomAgentStore store(AppDatabase db) {
         return RoomAgentStore.bind(db, null).forBrief(1, Collections.singletonMap("fb", null), "topic");
     }
@@ -297,6 +468,11 @@ public final class AgentProductionRoomDeviceTest {
                 .finished(StageResult.Status.COMPLETED, id, "outline", null, null, false, 2);
         store.save(new PipelineSnapshot(id, "brief", "digest", 1,
                 Collections.singletonList(branch.withStage(outline))));
+        flush(db);
+    }
+
+    /** Checkpoints are written in order on this executor, after the screen may already show them. */
+    private static void flush(AppDatabase db) throws Exception {
         CountDownLatch written = new CountDownLatch(1);
         db.getTransactionExecutor().execute(written::countDown);
         assertTrue(written.await(10, TimeUnit.SECONDS));

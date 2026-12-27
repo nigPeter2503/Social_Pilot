@@ -1,0 +1,3 @@
+<resources>
+    <string name="ai_fallback_label">Optional backup for content generation · Only if the first request was not sent</string>
+</resources>

@@ -13,7 +13,9 @@ import com.socialpilot.app.domain.contract.ai.AiUsage;
 import com.socialpilot.app.domain.contract.ai.ModelCapabilities;
 import java.io.IOException;
 import java.io.InterruptedIOException;
+import java.net.ConnectException;
 import java.net.ProtocolException;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -80,6 +82,7 @@ abstract class HttpTextProvider implements AiProvider {
         private volatile boolean cancelled;
         private boolean terminal;
         private boolean dispatched;
+        private volatile boolean reachedExchange;
         private Call call;
 
         HttpAttempt(AiRequest request, Listener listener) {
@@ -112,6 +115,20 @@ abstract class HttpTextProvider implements AiProvider {
             return true;
         }
 
+        /**
+         * DNS, TCP and TLS can take seconds after {@link #attach}. The connection is open here but no
+         * request byte has been written, so a revoked dispatch still ends CANCELLED and not dispatched.
+         */
+        private synchronized boolean claimExchange() {
+            if (cancelled || !listener.mayDispatch()) {
+                cancelled = true;
+                dispatched = false;
+                return false;
+            }
+            reachedExchange = true;
+            return true;
+        }
+
         @Override
         public void run() {
             synchronized (this) {
@@ -134,6 +151,12 @@ abstract class HttpTextProvider implements AiProvider {
             } catch (InterruptedIOException failure) {
                 error = new AiError(Code.TIMEOUT, null);
             } catch (IOException failure) {
+                // Only a failed DNS lookup or TCP connection before any HTTP exchange proves
+                // there was no provider request. A dropped response, HTTP error or timeout cannot.
+                if (!cancelled && !reachedExchange
+                        && (failure instanceof UnknownHostException || failure instanceof ConnectException)) {
+                    dispatched = false;
+                }
                 error = new AiError(Code.CONNECTION_FAILED, null);
             }
             AiEvent result;
@@ -162,7 +185,10 @@ abstract class HttpTextProvider implements AiProvider {
                 char character = key.charAt(i);
                 if (character <= ' ' || character > '~') throw failure(Code.INVALID_CREDENTIAL);
             }
-            Call candidate = client.newCall(request(request, key));
+            Call candidate = client.newBuilder().addNetworkInterceptor(chain -> {
+                if (!claimExchange()) throw new IOException("Dispatch revoked before the request was sent");
+                return chain.proceed(chain.request());
+            }).build().newCall(request(request, key));
             if (!attach(candidate)) {
                 candidate.cancel();
                 return;
