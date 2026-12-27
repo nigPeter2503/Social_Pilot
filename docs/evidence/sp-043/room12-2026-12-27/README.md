@@ -22,7 +22,7 @@ this schema PR does not duplicate it. Journal/recovery and composition follow se
 |---|---|
 | Wrapper 8.13 / JBR21 / SDK36, assembleDebug + assembleDebugAndroidTest + testDebugUnitTest + lintDebug, `.qa.nghireplyroom`, offline | [BUILD SUCCESSFUL](gradle.txt); 1131 JVM methods/113 suites, 0 failure/error/skip; lint 0 errors/120 warnings |
 | Fresh/upgrade/export/builder/rollback/reopen and comment/media regression | [17 methods passed](migration-device.txt), no failure/skip |
-| Metric wiring, publish queue, projection, Room analytics, snapshots, public share replay, agent production Room | [53 methods passed](production-regression.txt), no failure/skip |
+| Metric wiring, publish queue, projection, Room analytics, snapshots, public share replay, agent production Room | [51 passed / 2 skipped / 0 failed](production-regression.txt); 53 selected methods |
 | Source diff | `git diff --check` passed |
 
 The new migration class has three methods; its supported-version method exercises
@@ -32,6 +32,11 @@ also preserve their full legacy fixtures. Tests cover FK/unique indexes, invalid
 states/counters, journal FK, draft cascade with retained non-content linkage, reopen,
 and rollback leaving v11 data/version intact. Current-version assertions were updated
 in affected tests; data assertions and explicit rollback-v11 assertions remain unchanged.
+
+The two skipped methods require the public-share exact QA package and an explicit
+agent two-process phase. They are not passed or rerun here. The initial PR description
+misread the runner's selected total as passes; this correction follows the original
+receipt, which already recorded 51 passed and 2 skipped. The migration group remains 17/17.
 
 Pixel_9 read-only API37/Android17/x86_64/16KB, emulator-5560 created by this session;
 new QA package only. [APK/testAPK hashes and group counts](receipt.json).
