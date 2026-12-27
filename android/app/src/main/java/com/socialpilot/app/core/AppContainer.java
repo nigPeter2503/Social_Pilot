@@ -258,6 +258,24 @@ public final class AppContainer {
     }
 
     /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */
+    public void bootstrapCommentQueries() {
+        record Root(String channel,long revision,String post) {}
+        var existing=new java.util.HashSet<Root>();
+        for(var query:commentStore.inboxQueries()) if(query.target==com.socialpilot.app.data.remote.social.CommentPageRequest.Target.POST)
+            existing.add(new Root(query.channelId,query.connectionRevision,query.postId));
+        var json=new com.google.gson.Gson();
+        for(String payload:database.commentSync().inboxPostPayloads()) {
+            var post=json.fromJson(payload,com.socialpilot.app.data.local.publishedpost.PublishedPost.class);
+            if(post==null||post.scope==null||existing.contains(new Root(post.scope.channelId,post.scope.connectionRevision,post.externalPostId)))continue;
+            try { commentAccess.bootstrapPostQuery(post,comments()); }
+            catch(com.socialpilot.app.data.local.comment.CommentPageWriter.Rejected stale) {
+                if(stale.reason==com.socialpilot.app.data.local.comment.CommentPageWriter.Failure.STORAGE)throw stale;
+                // Lifecycle/ownership changed since discovery. The persisted guard rejects this root.
+            }
+        }
+    }
+
+    /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */
     public synchronized CommentRepository comments() {
         if (comments == null)
             comments = commentAccess.repository(commentStore.comments, KeystoreRecordCipher.commentCursors(),

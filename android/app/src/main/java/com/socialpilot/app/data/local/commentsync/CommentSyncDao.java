@@ -6,6 +6,9 @@ import com.socialpilot.app.data.local.commentsync.CommentTables.*;
 
 @Dao
 public interface CommentSyncDao {
+    @Query("SELECT p.payload FROM published_posts p JOIN channels c ON c.channelId=p.channelId "
+            + "WHERE c.status='CONNECTED' AND c.platform IN ('FACEBOOK','INSTAGRAM') ORDER BY p.id")
+    List<String> inboxPostPayloads();
     // Read-only discovery: no schema/version change. Retired connections never enter the inbox.
     @Query("SELECT q.fingerprint FROM comment_queries q JOIN channels c ON c.channelId=q.channelId"
             + " WHERE c.connectionRevision=q.revision AND c.status!='DISCONNECTED'"

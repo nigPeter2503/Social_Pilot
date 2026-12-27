@@ -66,7 +66,7 @@ public final class InboxViewModel extends AndroidViewModel {
         super(app);
         this.saved = saved;
         container = ((SocialPilotApplication) app).container();
-        inbox = new InboxRepository(container.database, container::comments);
+        inbox = new InboxRepository(container.database, container::comments, container::bootstrapCommentQueries);
         var ai = new com.socialpilot.app.data.commentai.CommentAiService(container.ai, context -> context == verifiedComposerContext && container.replyDrafts.current(context));
         composer = new com.socialpilot.app.data.repository.commentai.DurableReplyComposer(container.replyDrafts,new com.socialpilot.app.domain.commentai.ReplyComposer.Suggestions() {
             public void start(com.socialpilot.app.domain.commentai.CommentContext context, com.socialpilot.app.domain.commentai.ReplyComposer.Callback callback) {

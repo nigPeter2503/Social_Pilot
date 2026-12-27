@@ -65,6 +65,29 @@ public final class ChannelCommentAccess {
                 || channel.info.platform == Platform.FACEBOOK && channel.graphApiVersion == null;
     }
 
+    /** IO-only discovery, no provider request. Persist the first query through the existing
+     * current-revision/ownership/source guard so an empty Inbox can later refresh it. */
+    public CommentPageRequest bootstrapPostQuery(PublishedPost post, CommentRepository repository) {
+        if (post==null||post.source!=PublishedPostInput.Source.API_THAT||post.ownershipEvidenceRef==null
+                ||post.ownershipEvidenceRef.isBlank()) return null;
+        var channel=channels.find(post.scope.channelId);
+        if (channel==null||!channel.connected()||!PublishedPostScope.from(channel.info).same(post.scope)
+                ||!verifiedVersion(channel)||channel.capability(SocialOperation.READ_COMMENTS).availability
+                !=CapabilityAvailability.AVAILABLE) return null;
+        CommentPageRequest.Account account;
+        CommentPageRequest.Query kind;
+        if(post.scope.platform==Platform.FACEBOOK&&post.scope.accountType==AccountType.PAGE) {
+            account=CommentPageRequest.Account.FACEBOOK_PAGE;kind=CommentPageRequest.Query.FB_TOPLEVEL;
+        } else if(post.scope.platform==Platform.INSTAGRAM&&post.scope.accountType==AccountType.PROFESSIONAL) {
+            account=CommentPageRequest.Account.INSTAGRAM_PROFESSIONAL;kind=CommentPageRequest.Query.IG_COMMENTS;
+        } else return null;
+        var query=new CommentPageRequest(account,post.scope.channelId,post.scope.connectionRevision,
+                post.scope.externalAccountId,post.externalPostId,CommentPageRequest.Target.POST,post.externalPostId,
+                null,kind,25,null,VERIFIED_VERSION,null);
+        repository.prepareWork(query);
+        return query;
+    }
+
     public CommentRepository repository(CommentStore store, CommentCursorCodec codec,
             CommentSyncCoordinator.Network network, Executor io, long freshForMillis) {
         CommentPageWriter writer = CommentPageWriter.forProduction(store, codec);
