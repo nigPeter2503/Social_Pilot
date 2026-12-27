@@ -55,6 +55,8 @@ Giá text Standard chụp ngày 27/12/2026, tính bằng USD trên một triệu
 | `gemini-3.1-flash-lite` | 0,25 | 0,025 | 1,50 | [Gemini API Pricing](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) |
 | `gemini-3.5-flash-lite` | 0,30 | 0,03 | 2,50 | [Gemini API Pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) |
 
+Adapter gửi Luna với `prompt_cache_options.mode = explicit` và không đặt breakpoint. Theo OpenAI, request này không đọc hoặc ghi prompt cache. Giá cached input được lưu theo bảng niêm yết. Nếu response báo cache-write hoặc số liệu cache-write không hợp lệ, adapter giữ số token đã nhận và đánh dấu usage `PARTIAL` để ledger quyết toán `UNCERTAIN`. [OpenAI Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+
 Ba model text được đánh dấu `VERIFIED` theo xác nhận của người yêu cầu rằng đã thử live trong demo. Registry giữ trần của app ở 1.024 output token mỗi request và cho phép viết nội dung, phân loại bình luận, soạn phản hồi và báo cáo. Ứng viên ảnh vẫn là `UNVERIFIED`.
 
 `gpt-6-luna` và `gemini-3.5-flash-lite` thay các ID cũ `gpt-4.1-mini` và `gemini-2.5-flash`. Lựa chọn đã lưu với ID cũ sẽ hiển thị “chưa chọn” để người dùng chọn lại. Usage đã ghi giữ nguyên model và phiên bản giá đã ghim. [Quyết định thay model Gemini ở #15](https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7932630805). [Lịch OpenAI](https://developers.openai.com/api/docs/deprecations) · [Lịch Gemini](https://aistudio.google.com/docs/deprecations#gemini-2-5-flash-models)

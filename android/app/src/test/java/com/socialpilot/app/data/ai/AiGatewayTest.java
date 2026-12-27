@@ -840,7 +840,9 @@ public final class AiGatewayTest {
             assertTrue(collector.done.await(5, TimeUnit.SECONDS));
             RecordedRequest sent = server.takeRequest();
             assertEquals("Bearer fake-openai-key-for-fixture", sent.getHeader("Authorization"));
-            assertTrue(sent.getBody().readUtf8().contains("\"max_output_tokens\":100"));
+            String body = sent.getBody().readUtf8();
+            assertTrue(body.contains("\"max_output_tokens\":100"));
+            assertFalse(body.contains("prompt_cache_options"));
             UsageRecord record = usage.records.get(submission.requestId);
             assertEquals(AiUsage.State.REPORTED, record.usage.state);
             assertEquals(Long.valueOf(24), record.estimateMicros); // 12 * 1.00 + 3 * 4.00
@@ -848,6 +850,69 @@ public final class AiGatewayTest {
         } finally {
             worker.shutdownNow();
         }
+    }
+
+    @Test public void lunaDisablesCacheWritesAndOnlySettlesSupportedUsage() throws Exception {
+        ModelEntry luna = entry(AiRequest.Provider.OPENAI, "gpt-6-luna", ModelEntry.Verification.VERIFIED, PRICE);
+        registry = new ModelRegistry("fixture", Arrays.asList(luna));
+        selections = new ModelSelectionStore(selectionFile, registry);
+        selections.select(AiTaskType.CONTENT_TEXT, luna);
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses"),
+                () -> "fake-openai-key-for-fixture", registry.capabilities(AiRequest.Provider.OPENAI), 5_000));
+
+        BudgetLedger tightBudget = new BudgetLedger(new MemoryLedgerStore(), () -> now);
+        tightBudget.setLimits(new AttemptLedger.Limits("USD", 2447, 10000, BANGKOK));
+        AiGateway.Call overBudget = new AiGateway.Call("session-1", "channel-a", 3L, "over-budget",
+                AiTaskType.CONTENT_TEXT, "x".repeat(2048), 100);
+        assertEquals(AiGateway.Rejection.BUDGET_LIMIT_REACHED,
+                gateway(tightBudget, manual).submit(overBudget, new Collector()).rejection);
+        assertTrue(queued.isEmpty());
+        assertEquals(0, server.getRequestCount());
+
+        UsageRecord ordinary = runLunaWithInputDetails("ordinary", "{\"cached_tokens\":0,\"cache_write_tokens\":0}");
+        assertEquals(UsageRecord.Settlement.SETTLED, ordinary.settlement);
+        assertEquals(Long.valueOf(2088), ordinary.estimateMicros);
+
+        // Positive writes cannot be settled even when the provider supplies a breakdown.
+        UsageRecord write = runLunaWithInputDetails("write", "{\"cached_tokens\":0,\"cache_write_tokens\":2048,"
+                + "\"cache_write_tokens_details\":{\"ttl_30m_tokens\":2048,\"ttl_12h_tokens\":0}}");
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, write.settlement);
+        assertEquals(AiUsage.State.PARTIAL, write.usage.state);
+        assertEquals(Long.valueOf(2048), write.usage.inputTokens);
+        assertNull(write.estimateMicros);
+
+        UsageRecord missingBreakdown = runLunaWithInputDetails("missing-breakdown",
+                "{\"cached_tokens\":0,\"cache_write_tokens\":2048}");
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, missingBreakdown.settlement);
+        assertNull(missingBreakdown.estimateMicros);
+
+        UsageRecord warmRead = runLunaWithInputDetails("read", "{\"cached_tokens\":1024,\"cache_write_tokens\":0}");
+        assertEquals(UsageRecord.Settlement.SETTLED, warmRead.settlement);
+        assertEquals(Long.valueOf(1320), warmRead.estimateMicros);
+    }
+
+    private UsageRecord runLunaWithInputDetails(String step, String details) throws Exception {
+        server.enqueue(new MockResponse().setHeader("Content-Type", "text/event-stream").setBody(
+                "data: {\"type\":\"response.output_text.delta\",\"item_id\":\"m\",\"content_index\":0,\"delta\":\"OK\"}\n\n"
+                + "data: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"usage\":"
+                + "{\"input_tokens\":2048,\"output_tokens\":10,\"total_tokens\":2058,"
+                + "\"input_tokens_details\":" + details + "}}}\n\n"));
+        AiGateway.Call call = new AiGateway.Call("session-1", "channel-a", 3L, step,
+                AiTaskType.CONTENT_TEXT, "x".repeat(2048), 100);
+        Collector collector = new Collector();
+        AiGateway.Submission submission = gateway(budget, manual).submit(call, collector);
+        assertTrue(submission.accepted());
+        assertEquals(2448, budget.lastReservedMicros); // 2048 uncached input + 100 output at fixture rates
+        queued.remove(0).run();
+        RecordedRequest sent = server.takeRequest(5, TimeUnit.SECONDS);
+        assertNotNull(sent);
+        com.google.gson.JsonObject body = com.google.gson.JsonParser.parseString(sent.getBody().readUtf8())
+                .getAsJsonObject();
+        assertEquals("gpt-6-luna", body.get("model").getAsString());
+        assertTrue(body.get("input").isJsonPrimitive());
+        assertEquals("explicit", body.getAsJsonObject("prompt_cache_options").get("mode").getAsString());
+        assertEquals("OK", collector.finished.get().text);
+        return usage.records.get(submission.requestId);
     }
 
     @Test public void registryAssetEnablesPricedTextModelsAndBlocksImageCandidate() throws Exception {

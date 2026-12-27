@@ -28,6 +28,12 @@ public final class OpenAiProvider extends HttpTextProvider {
         body.addProperty("max_output_tokens", request.maxOutputTokens);
         body.addProperty("store", false);
         body.addProperty("stream", true);
+        if ("gpt-6-luna".equals(request.model)) {
+            // Explicit mode with no breakpoints avoids billable writes outside our price sheet.
+            JsonObject cacheOptions = new JsonObject();
+            cacheOptions.addProperty("mode", "explicit");
+            body.add("prompt_cache_options", cacheOptions);
+        }
         return new Request.Builder().url(endpoint)
                 .header("Authorization", "Bearer " + key)
                 .header("Accept", "text/event-stream")
@@ -89,9 +95,20 @@ public final class OpenAiProvider extends HttpTextProvider {
 
     private static AiUsage usage(JsonObject response) {
         JsonObject usage = child(response, "usage");
-        return new AiUsage(count(usage, "input_tokens"), count(usage, "output_tokens"),
-                count(usage, "total_tokens"), count(child(usage, "input_tokens_details"), "cached_tokens"),
+        JsonObject inputDetails = child(usage, "input_tokens_details");
+        AiUsage reported = new AiUsage(count(usage, "input_tokens"), count(usage, "output_tokens"),
+                count(usage, "total_tokens"), count(inputDetails, "cached_tokens"),
                 count(child(usage, "output_tokens_details"), "reasoning_tokens"));
+        JsonObject writeDetails = child(inputDetails, "cache_write_tokens_details");
+        if ((inputDetails != null && inputDetails.has("cache_write_tokens")
+                && !Long.valueOf(0).equals(count(inputDetails, "cache_write_tokens")))
+                || (inputDetails != null && inputDetails.has("cache_write_tokens_details")
+                && (!Long.valueOf(0).equals(count(writeDetails, "ttl_30m_tokens"))
+                || !Long.valueOf(0).equals(count(writeDetails, "ttl_12h_tokens"))))) {
+            // Preserve the known token counts without settling an unsupported charge.
+            return reported.asPartial();
+        }
+        return reported;
     }
 
     @Override
