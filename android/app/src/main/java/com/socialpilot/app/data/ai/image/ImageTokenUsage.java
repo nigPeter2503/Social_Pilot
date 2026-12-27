@@ -4,9 +4,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.socialpilot.app.domain.contract.ai.AiUsage;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-
 /** Image-only output. An incomplete breakdown must never be treated as a free generation. */
 final class ImageTokenUsage {
     final long textIn;
@@ -42,19 +39,5 @@ final class ImageTokenUsage {
             } else if (fields.size() != 1) return null;
         }
         return new ImageTokenUsage(text, images, summary.outputTokens);
-    }
-
-    /** Offline reconciliation only. Rates in currency units per million tokens, rounded once. */
-    Long estimateMicros(BigDecimal textRate, BigDecimal imageRate, BigDecimal outputRate) {
-        if (textRate == null || imageRate == null || outputRate == null
-                || textRate.signum() < 0 || imageRate.signum() < 0 || outputRate.signum() < 0) return null;
-        try {
-            return textRate.multiply(BigDecimal.valueOf(textIn))
-                    .add(imageRate.multiply(BigDecimal.valueOf(imageIn)))
-                    .add(outputRate.multiply(BigDecimal.valueOf(imageOut)))
-                    .setScale(0, RoundingMode.CEILING).longValueExact();
-        } catch (ArithmeticException overflow) {
-            return null;
-        }
     }
 }
