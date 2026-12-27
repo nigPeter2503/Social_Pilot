@@ -29,6 +29,7 @@ public final class ReplyRuntimeFactoryDeviceTest {
     private final AtomicLong elapsed=new AtomicLong();
     private final AtomicInteger sends=new AtomicInteger();
     private final AtomicBoolean continuity=new AtomicBoolean(true),authority=new AtomicBoolean(true);
+    private final AtomicBoolean history=new AtomicBoolean(true); // explicit synthetic provider-history fixture
     private final AtomicReference<ReplyRuntimeFactory.Access> bound=new AtomicReference<>();
     private DurableUtcHighWater water;
     private ReplyRuntimeFactory factory;
@@ -66,7 +67,7 @@ public final class ReplyRuntimeFactoryDeviceTest {
                 },(same,c,t)->{assertSame(db,same);assertTrue(db.inTransaction());return new ReplyRuntimeFactory.QuotaAdmission(bucket(),10);},transport,
                 new ReplyReadbackVerifier((approved,id)->{assertFalse(Thread.holdsLock(bound.get().binding().stores.binding.scopeLock));
                     return new ReplyReadbackVerifier.Observation(approved.context().key(),id,approved.context().nativeCommentId,approved.exactText());}),
-                (same,scope)->null,scope->{});
+                (same,scope)->null,scope->{},(same,c)->{assertSame(db,same);return history.get();});
     }
     private ReplyRuntimeFactory.Inputs inputs(CandidateReplyDispatcher.Transport transport){return inputs(transport,
             new ReplyKeyLifecycle.Result(ReplyKeyLifecycle.Status.AVAILABLE,new SecretKeySpec(new byte[32],"HmacSHA256")));}
@@ -134,9 +135,25 @@ public final class ReplyRuntimeFactoryDeviceTest {
         var in=inputs(p->callback->{sends.incrementAndGet();callback.complete("unexpected");});
         var delayed=new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.utc(),in.highWater(),in.clockPolicy(),in.authority(),
                 (same,c,t)->{elapsed.set(1_000_000_000L);return new ReplyRuntimeFactory.QuotaAdmission(bucket(),10);},
-                in.transport(),in.readback(),in.disconnectTime(),in.cancelQueued());
+                in.transport(),in.readback(),in.disconnectTime(),in.cancelQueued(),in.history());
         var a=factory.bind(delayed);bound.set(a);approve(a);
         assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,a.sender().send(context(),2,1,"exact"));
         assertEquals(0,sends.get());assertEquals(0,a.binding().stores.quota.held(bucket()));
+    }
+    @Test public void missingHistoryAfterUnknownPurgeAndReconnectCannotReopenSend(){
+        var a=bind(p->completion->{sends.incrementAndGet();completion.complete(null);});approve(a);
+        assertEquals(CandidateReplyDispatcher.Outcome.UNKNOWN,a.sender().send(context(),2,1,"exact"));
+        var first=NOW.minusSeconds(30L*86400);
+        a.binding().cleanup.retire("a",1,first);
+        assertEquals(1,a.binding().cleanup.purge(NOW,first));
+        assertFalse(a.binding().cleanup.hasPending("a"));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_claims"));
+        history.set(false);
+        selected=new CommentContext("FACEBOOK","PAGE","owner","a",2,"local","native","comment","query","POST",null,
+                CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");
+        approve(a);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,a.sender().send(context(),2,1,"exact"));
+        assertEquals(1,sends.get());assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_claims"));
+        assertEquals(1,a.binding().stores.quota.held(bucket()));
     }
 }

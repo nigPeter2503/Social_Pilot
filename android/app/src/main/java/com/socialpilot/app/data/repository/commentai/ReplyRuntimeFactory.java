@@ -33,10 +33,13 @@ public final class ReplyRuntimeFactory {
     public interface Quotas { QuotaAdmission admit(SupportSQLiteDatabase db,CommentContext context,Instant utc); }
     /** Original event attestation via local DAO only. Null stays unknown; never use retiredAtMillis. */
     public interface DisconnectTime { Instant original(SupportSQLiteDatabase db,Scope scope); }
+    /** DAO-only strong provider-history/reconciliation proof for this exact action/revision.
+     * No marker/journal row, timeout, reconnect or elapsed TTL can supply this proof. */
+    public interface HistoryAuthority { boolean permits(SupportSQLiteDatabase db,CommentContext context); }
     public record Inputs(String namespace,ReplyKeyLifecycle.Result key,BackendUtcTransport utc,
             BackendReplyClock.HighWater highWater,BackendReplyClock.AcceptancePolicy clockPolicy,
             DaoAuthority authority,Quotas quotas,CandidateReplyDispatcher.Transport transport,
-            ReplyReadbackVerifier readback,DisconnectTime disconnectTime,Consumer<Scope> cancelQueued) {}
+            ReplyReadbackVerifier readback,DisconnectTime disconnectTime,Consumer<Scope> cancelQueued,HistoryAuthority history) {}
     public record Access(Binding binding,ReplyDraftAccess drafts,ReplySendAccess sender,String unavailable) {
         public boolean available(){return binding!=null;}
     }
@@ -51,7 +54,7 @@ public final class ReplyRuntimeFactory {
         if(access!=null){if(in!=installed)throw new IllegalStateException("Runtime already bound; update authority through its DAO");return access;}
         if(in==null||in.namespace()==null||in.namespace().isBlank()||in.utc()==null||in.highWater()==null
                 ||in.clockPolicy()==null||in.authority()==null||in.quotas()==null||in.transport()==null
-                ||in.readback()==null||in.disconnectTime()==null||in.cancelQueued()==null)return closed("REQUIRED_OWNER_INPUT");
+                ||in.readback()==null||in.disconnectTime()==null||in.cancelQueued()==null||in.history()==null)return closed("REQUIRED_OWNER_INPUT");
         if(in.key()==null||in.key().status()!=ReplyKeyLifecycle.Status.AVAILABLE||in.key().key()==null)return closed("KEY_CONTINUITY");
         if(db.getVersion()!=12)return closed("RELEASED_REPLY_SCHEMA");
         try { in.highWater().load(); }
@@ -71,7 +74,8 @@ public final class ReplyRuntimeFactory {
             if(reading.utc()==null)return null;
             sample.set(new Admission(payload.context(),reading));
             return completion->{
-                if(reading.utc()==null)throw new IllegalStateException("UTC expired before handoff");
+                if(reading.utc()==null||!in.history().permits(db,payload.context()))
+                    throw new IllegalStateException("UTC/history unavailable before handoff");
                 prepared.start(completion);
             };
         },in.readback());
@@ -80,7 +84,7 @@ public final class ReplyRuntimeFactory {
             if(connection!=db||!db.inTransaction())throw new IllegalStateException("Shared transaction required");
             var admission=sample.get();
             Instant utc=admission==null?null:admission.reading().utc();
-            if(utc==null)return false;
+            if(utc==null||!in.history().permits(db,admission.context()))return false;
             var quota=in.quotas().admit(db,admission.context(),utc);
             return quota!=null&&quota.bucket()!=null&&admission.reading().utc()!=null
                     &&stores.quota.reservation(quota.bucket(),quota.limit()).reserve(db,attempt);
