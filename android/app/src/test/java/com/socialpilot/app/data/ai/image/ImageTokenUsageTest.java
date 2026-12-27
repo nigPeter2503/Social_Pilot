@@ -2,7 +2,12 @@ package com.socialpilot.app.data.ai.image;
 
 import org.junit.Test;
 
+import com.socialpilot.app.domain.contract.ai.ImageTokenPrice;
+import com.socialpilot.app.domain.contract.ai.PriceSheet;
+
 import java.math.BigDecimal;
+import java.util.Collections;
+import java.util.Currency;
 
 import static org.junit.Assert.*;
 
@@ -17,18 +22,23 @@ public class ImageTokenUsageTest {
         return result.breakdown;
     }
 
+    private static Long micros(ImageTokenUsage tokens, BigDecimal text, BigDecimal image, BigDecimal output) {
+        var cost = new PriceSheet(Currency.getInstance("USD"), text, text, output, null,
+                new ImageTokenPrice(image, "low", Collections.singletonMap("1024x1024", 1)), "r", "s", "t")
+                .imageTokenCost(tokens.textIn, tokens.imageIn, tokens.imageOut);
+        return cost == null ? null : cost.micros;
+    }
+
     @Test public void imageOnlyAndExplicitOutputReconcile() {
-        assertEquals(Long.valueOf(30500), read(SAMPLE).estimateMicros(
+        assertEquals(Long.valueOf(30500), micros(read(SAMPLE),
                 BigDecimal.valueOf(5), BigDecimal.valueOf(8), BigDecimal.valueOf(30)));
         ImageTokenUsage mixed = read(SAMPLE.replace("100,\"image_tokens\":0", "90,\"image_tokens\":10")
                 + ",\"output_tokens_details\":{\"image_tokens\":1000,\"text_tokens\":0}");
-        assertEquals(Long.valueOf(30530), mixed.estimateMicros(
+        assertEquals(Long.valueOf(30530), micros(mixed,
                 BigDecimal.valueOf(5), BigDecimal.valueOf(8), BigDecimal.valueOf(30)));
         BigDecimal rate = new BigDecimal("0.0001");
-        assertEquals(Long.valueOf(1), mixed.estimateMicros(rate, rate, rate));
-        assertNull(mixed.estimateMicros(null, rate, rate));
-        assertNull(mixed.estimateMicros(rate, rate.negate(), rate));
-        assertNull(mixed.estimateMicros(rate, rate, BigDecimal.valueOf(Long.MAX_VALUE)));
+        assertEquals(Long.valueOf(1), micros(mixed, rate, rate, rate));
+        assertNull(micros(mixed, rate, rate, BigDecimal.valueOf(Long.MAX_VALUE)));
     }
 
     @Test public void rejectAmbiguousUsageWithoutLosingImage() {

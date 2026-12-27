@@ -1,0 +1,21 @@
+{
+  "schema": "sp043-owner-tone-contract-proof/1",
+  "sourceBaseSha": "b02bcac508536bd7c6fe75bcd4dce82dbd0d3059",
+  "policyVersion": "socialpilot-demo-reply-tone-v1",
+  "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3",
+  "at": "2026-12-18T12:17:39.230Z",
+  "result": {
+    "status": "PASS_EXISTING_PROMPT_CONTEXT_PARSE_CONTRACT",
+    "checks": 17,
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "modelCalls": 0,
+    "dispatches": 0,
+    "scope": "approved tone in synthetic context; prompt/parsing/invalidation only, no model behavior or live authority claim"
+  },
+  "runner": "docs/handoffs/sp043-owner-tone-2026-12-18/ApprovedTonePromptCheck.java",
+  "runnerSha256Utf8Lf": "081a7ee676c7f673b0c0f4bbe8c2134f67c7fc062c6a0ba8a36d6819cdc38537",
+  "limits": "Uses existing CommentContext/CommentResponse with synthetic source/content Facts. Checks prompt transport/parse/key invalidation, not model tone compliance or production authority."
+}

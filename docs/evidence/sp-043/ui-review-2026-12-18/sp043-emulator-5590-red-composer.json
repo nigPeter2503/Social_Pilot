@@ -1,0 +1,30 @@
+{
+  "sp": "sp043",
+  "serial": "emulator-5590",
+  "mode": "red-composer",
+  "classes": "com.socialpilot.app.feature.DurableComposerDeviceTest#verifiedEditableDraftDoesNotDisplayUnavailableWarning",
+  "actual": "FAIL",
+  "expected": "FAIL",
+  "installed": [
+    {
+      "package": "com.socialpilot.app.qa.sp043",
+      "apkPath": "/data/app/~~O0i1IWmRym-Dofz3Zu4r_Q==/com.socialpilot.app.qa.sp043-r5TqDu2mRpyZE9A7R9MaGQ==/base.apk",
+      "sha256": "b51aaf66038c21158d5a7eda05506aaa6e31d928c9cb98c15119032f04fc830c",
+      "bytes": 10650935,
+      "verified": true
+    },
+    {
+      "package": "com.socialpilot.app.qa.sp043.test",
+      "apkPath": "/data/app/~~yNzGIwX95qVKChzkSrnNmw==/com.socialpilot.app.qa.sp043.test-oaXX3_coZ5OAoyvoz_ReNw==/base.apk",
+      "sha256": "6ceba7c335b0b08d44eadfddf4a6b4b657cbdba4bee798098eda6e858592ba1a",
+      "bytes": 1492437,
+      "verified": true
+    }
+  ],
+  "passed": 0,
+  "skipped": 0,
+  "failed": 1,
+  "log": "sp043-emulator-5590-red-composer.txt",
+  "logSha256": "7cee838a94a2399a64aa18918e8a97c417a3605b54c82e4c077302fd00a7f93a",
+  "at": "2026-12-18T12:41:01.431Z"
+}
