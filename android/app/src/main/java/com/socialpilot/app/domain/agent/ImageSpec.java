@@ -13,7 +13,10 @@ public final class ImageSpec {
     public final ChannelPlatform platform;
     public final int widthPx;
     public final int heightPx;
-    /** Size string sent to the image API; null when no supported size is confirmed for the model. */
+    /**
+     * Size string sent to the image API; null when no supported size is confirmed for the model. The
+     * defaults have the preset's aspect ratio and satisfy the documented GPT-Image-2.5 size rules.
+     */
     public final String providerSize;
     /** Style direction appended to generation prompts. */
     public final String style;
@@ -49,11 +52,11 @@ public final class ImageSpec {
         String source = "Provisional SP-032 default, not verified against Meta docs; confirm with SP-025 before publish";
         switch (platform) {
             case INSTAGRAM:
-                return new ImageSpec(platform, 1080, 1350, null,
+                return new ImageSpec(platform, 1080, 1350, "1024x1280",
                         "bright, vertical feed photo, bold subject, no text in the image",
                         0xFF833AB4, 0xFFF77737, 0xFFFFFFFF, 0xFFFFFFFF, Verification.PROVISIONAL, source);
             default:
-                return new ImageSpec(platform, 1080, 1080, null,
+                return new ImageSpec(platform, 1080, 1080, "1024x1024",
                         "clean square photo for a Facebook Page post, no text in the image",
                         0xFF1E3A8A, 0xFF2563EB, 0xFFFACC15, 0xFFFFFFFF, Verification.PROVISIONAL, source);
         }

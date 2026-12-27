@@ -279,7 +279,7 @@ public final class ImageServiceTest {
         ImageService.Result limited = run(service(Runnable::run), true, request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)));
         assertEquals("BUDGET_LIMIT_REACHED", limited.asset.fallbackReason);
         ImageService.Result noSize = run(service(Runnable::run), true,
-                request(FACEBOOK, ImageSpec.defaults(ChannelPlatform.FACEBOOK)));
+                request(FACEBOOK, sized(ChannelPlatform.FACEBOOK).withProviderSize(null)));
         assertEquals("IMAGE_SIZE_UNVERIFIED", noSize.asset.fallbackReason);
         budget.limits = null;
         budget.next = BudgetManager.Admission.RESERVED;

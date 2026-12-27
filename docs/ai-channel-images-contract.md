@@ -4,7 +4,7 @@ Issue [#34](https://github.com/nigPeter2503/Social_Pilot/issues/34) · F2.B3, F8
 
 ## 1. Cấu hình theo kênh
 
-`ImageSpec.defaults(platform)` đặt `PROVISIONAL`, truyền `specVerified=false` vào asset và giữ `providerSize=null` cho đến khi ứng viên API và cách tính chi phí được kiểm chứng trên app. Khi model vượt qua các gate còn lại nhưng thiếu `providerSize`, service trả template với lý do `IMAGE_SIZE_UNVERIFIED`.
+`ImageSpec.defaults(platform)` đặt `PROVISIONAL`, truyền `specVerified=false` vào asset và ghim `providerSize` là `1024x1024` cho Facebook, `1024x1280` cho Instagram. Model ảnh vẫn `UNVERIFIED` nên app tiếp tục dùng template. Khi model vượt qua các gate còn lại nhưng thiếu `providerSize`, service trả template với lý do `IMAGE_SIZE_UNVERIFIED`.
 
 ### Cấu hình đề xuất để Thiện đối chiếu với editor
 
@@ -48,7 +48,7 @@ generate(request) → model IMAGE đã chọn → blockFor(IMAGE): capability im
 ## 4. Adapter và registry
 
 - `OpenAiImageProvider`: `POST /v1/images/generations` với `model`, `prompt`, `size`, `n = 1`; đọc `data[0].b64_json`. Định dạng wire chỉ mới kiểm bằng MockWebServer. Giới hạn body 40 MB, không theo redirect, không retry.
-- Registry có ứng viên `gpt-image-2.5-flare` (`IMAGE`), `UNVERIFIED`, capability `UNKNOWN`, `price=null`. Tài liệu công khai đã xác nhận model và endpoint. App dùng template trong khi chờ kiểm chứng phản hồi thật và xử lý giá theo token.
+- Registry có ứng viên `gpt-image-2.5-flare` (`IMAGE`) với capability và giá theo tài liệu công khai, `quality=low`. Dòng này vẫn `UNVERIFIED` nên không gửi request nào. App dùng template cho đến khi có một lượt gọi thật đạt trên project của nhóm.
 - Màn hình AI hiện có thêm dòng chọn model cho "Ảnh theo kênh".
 
 ### Nguồn giá cho GPT-Image-2.5 Flare
@@ -63,7 +63,21 @@ Bảng dùng giá **Standard**, USD trên một triệu token, tra ngày **01/12
 
 Với `T` token text vào, `I` token ảnh vào và `O` token ảnh ra, ước tính là `(5*T + 8*I + 30*O) / 1_000_000` USD. Ví dụ số học với 100 token text, 0 token ảnh vào và 1.000 token ảnh ra cho **0,03050 USD**. Đó là số minh họa, chưa phải dữ liệu đo cho hai preset. Phần ảnh đầu ra thay đổi theo kích thước và chất lượng. Usage chưa đủ để tính giữ trạng thái chưa rõ. [Schema usage](https://developers.openai.com/api/reference/resources/images/methods/generate) · [Đơn giá và giới hạn theo tier](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare)
 
-`ImageService` reserve và settle được theo bảng giá này qua `PriceSheet.imageTokens`. Registry vẫn `UNVERIFIED`, `price=null` và `providerSize=null` ở các preset mặc định, nên app tiếp tục dùng template. Trước khi bật cần nguồn cho trần token ảnh ra của `1024x1024` và `1024x1280` ở `quality=low`, xác nhận quyền thử, tier/quota của project, số lượt cho phép và trần chi. Giới hạn được công bố theo tier không xác nhận quyền dùng của project thử. API thật vẫn `NOT_RUN`.
+### Số token ảnh ra theo kích thước
+
+Lấy từ [bộ tính của OpenAI](https://developers.openai.com/api/docs/guides/image-generation#calculating-costs) ngày **27/12/2026**, chọn GPT-Image-2.5 (Sunburst và Flare). Đây là số ước tính của OpenAI, chưa đối chiếu với usage thật.
+
+| Quality | `1024x1024` (Facebook) | `1024x1280` (Instagram) |
+|---|---:|---:|
+| `low` | 196 token, 0,00588 USD | 173 token, 0,00519 USD |
+| `medium` | 439 token, 0,01317 USD | 378 token, 0,01134 USD |
+| `high` | 1.756 token, 0,05268 USD | 1.510 token, 0,04530 USD |
+
+Registry ghim `quality=low` và giữ trước **400 token** cho mỗi ảnh, khoảng gấp đôi số ước tính, tức 0,012 USD. Cộng prompt 4.000 byte, khoản giữ là 0,032 USD, nằm trong trần 0,05 USD mỗi lượt [Minh duyệt ở #34](https://github.com/nigPeter2503/Social_Pilot/issues/34). Prompt trên 7.600 byte sẽ vượt trần đó. Nếu chọn `medium`, cần nâng số token giữ trước. `high` vượt 0,05 USD ở ảnh vuông nên không dùng được với trần hiện tại.
+
+Hai kích thước thỏa quy tắc công bố cho GPT-Image-2.5: mỗi cạnh chia hết cho 16 và không quá 3.840 px, tỉ lệ từ 1:3 đến 3:1, tổng từ 655.360 đến 8.294.400 pixel. Chúng cùng tỉ lệ với preset 1080 × 1080 và 1080 × 1350.
+
+`ImageService` reserve và settle theo bảng giá này qua `PriceSheet.imageTokens`. Trước khi bật còn cần xác nhận quyền dùng model và quota còn lại của project, rồi đối chiếu usage của lượt gọi đầu. Giới hạn được công bố theo tier không xác nhận quyền dùng của project thử. API thật vẫn `NOT_RUN`.
 
 ## 5. Kiểm thử
 

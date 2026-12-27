@@ -857,7 +857,11 @@ public final class AiGatewayTest {
         assertFalse(asset.entries.isEmpty());
         for (ModelEntry entry : asset.entries) {
             assertNotEquals(entry.model(), ModelEntry.Block.NONE, entry.blockFor(AiTaskType.CONTENT_TEXT, 1));
-            assertNull("Prices must come from a sourced sheet, not memory", entry.price);
+            if (entry.tasks.contains(AiTaskType.IMAGE)) {
+                assertNotEquals(entry.model(), ModelEntry.Block.NONE, entry.blockFor(AiTaskType.IMAGE, 1));
+            } else {
+                assertNull("Prices must come from a sourced sheet, not memory", entry.price);
+            }
         }
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
     }
