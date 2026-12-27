@@ -1,0 +1,353 @@
+{
+  "capturedAt": "2026-12-18T05:06:28.653Z",
+  "timezone": "Asia/Saigon",
+  "metaCalls": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "productionRegistration": false,
+  "schema": "sp043-recipient-handoff/1",
+  "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+  "status": "PARTIAL",
+  "newOwnerQa": [
+    {
+      "evidence": "E066",
+      "comment": {
+        "id": 7827611873,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873",
+        "author": "nigPeter2503",
+        "createdAt": "2026-12-18T02:01:32Z",
+        "updatedAt": "2026-12-18T02:01:32Z",
+        "originalBodySha256Utf8Lf": "fd3fec41c551590d215f4bd41afc338e7e65241f615340c356dc2a52fb35bc3d"
+      },
+      "package": "com.socialpilot.app.manualqa",
+      "connections": [
+        {
+          "platform": "FACEBOOK",
+          "revision": 1,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873 (Facebook row; IDs retained only at source)",
+          "at": "08:48",
+          "status": "AVAILABLE",
+          "count": 4
+        },
+        {
+          "platform": "INSTAGRAM",
+          "revision": 2,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7827611873 (Instagram row; IDs retained only at source)",
+          "at": "08:59",
+          "status": "AVAILABLE",
+          "count": 4
+        }
+      ],
+      "sourceSha": null,
+      "apkHash": null,
+      "independentlyRun": false
+    },
+    {
+      "evidence": "E067",
+      "comment": {
+        "id": 7827612448,
+        "url": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448",
+        "author": "nigPeter2503",
+        "createdAt": "2026-12-18T02:01:34Z",
+        "updatedAt": "2026-12-18T02:01:34Z",
+        "originalBodySha256Utf8Lf": "4172162347c48bc81a42b7fa29ab13a781d0b6bae94667a55b33d06a2e370477"
+      },
+      "package": "com.socialpilot.app.manualqa",
+      "connections": [
+        {
+          "platform": "FACEBOOK",
+          "revision": 1,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448 (Facebook row; IDs retained only at source)",
+          "at": "08:52",
+          "status": "AVAILABLE",
+          "count": 1
+        },
+        {
+          "platform": "INSTAGRAM",
+          "revision": 2,
+          "targetRef": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448 (Instagram row; IDs retained only at source)",
+          "at": "09:00",
+          "status": "AVAILABLE",
+          "count": 1
+        }
+      ],
+      "sourceSha": null,
+      "apkHash": null,
+      "independentlyRun": false
+    }
+  ],
+  "fieldMap": [
+    {
+      "field": "platform",
+      "symbol": "InboxRepository.select → SelectedComment.selection.query + postContext.scope; current channels row",
+      "status": "PRESENT_LOCAL_REVALIDATED_NOT_DISPATCH_AUTHORITY",
+      "provider": "Nghi local producer; Minh current authority",
+      "failClosed": "reject absent/mismatch/disconnect"
+    },
+    {
+      "field": "accountType",
+      "symbol": "InboxRepository.select → SelectedComment.selection.query + postContext.scope; current channels row",
+      "status": "PRESENT_LOCAL_REVALIDATED_NOT_DISPATCH_AUTHORITY",
+      "provider": "Nghi local producer; Minh current authority",
+      "failClosed": "reject absent/mismatch/disconnect"
+    },
+    {
+      "field": "accountId",
+      "symbol": "InboxRepository.select → SelectedComment.selection.query + postContext.scope; current channels row",
+      "status": "PRESENT_LOCAL_REVALIDATED_NOT_DISPATCH_AUTHORITY",
+      "provider": "Nghi local producer; Minh current authority",
+      "failClosed": "reject absent/mismatch/disconnect"
+    },
+    {
+      "field": "channelId",
+      "symbol": "InboxRepository.select → SelectedComment.selection.query + postContext.scope; current channels row",
+      "status": "PRESENT_LOCAL_REVALIDATED_NOT_DISPATCH_AUTHORITY",
+      "provider": "Nghi local producer; Minh current authority",
+      "failClosed": "reject absent/mismatch/disconnect"
+    },
+    {
+      "field": "connectionRevision",
+      "symbol": "InboxRepository.select → SelectedComment.selection.query + postContext.scope; current channels row",
+      "status": "PRESENT_LOCAL_REVALIDATED_NOT_DISPATCH_AUTHORITY",
+      "provider": "Nghi local producer; Minh current authority",
+      "failClosed": "reject absent/mismatch/disconnect"
+    },
+    {
+      "field": "localPostId",
+      "symbol": "SelectedComment.postContext / CommentInbox.Selection.comment.localPostId + query.postId",
+      "status": "PRESENT_IF_PUBLISHED_POST_RESOLVES",
+      "provider": "Nghi/SP041/SP045",
+      "failClosed": "block missing post, no fallback to another post"
+    },
+    {
+      "field": "nativePostId",
+      "symbol": "SelectedComment.postContext / CommentInbox.Selection.comment.localPostId + query.postId",
+      "status": "PRESENT_IF_PUBLISHED_POST_RESOLVES",
+      "provider": "Nghi/SP041/SP045",
+      "failClosed": "block missing post, no fallback to another post"
+    },
+    {
+      "field": "nativeCommentId",
+      "symbol": "SelectedComment.selection.comment.observation",
+      "status": "PRESENT_LOCAL_OBSERVATION",
+      "provider": "Nghi comment repository",
+      "failClosed": "reject missing text/identity"
+    },
+    {
+      "field": "commentText",
+      "symbol": "SelectedComment.selection.comment.observation",
+      "status": "PRESENT_LOCAL_OBSERVATION",
+      "provider": "Nghi comment repository",
+      "failClosed": "reject missing text/identity"
+    },
+    {
+      "field": "query",
+      "symbol": "SelectedComment.selection.query (CommentPageRequest)",
+      "status": "PRESENT_QUERY_CONTEXT",
+      "provider": "Nghi",
+      "failClosed": "reject query/post/selection mismatch"
+    },
+    {
+      "field": "target",
+      "symbol": "SelectedComment.selection.query (CommentPageRequest)",
+      "status": "PRESENT_QUERY_CONTEXT",
+      "provider": "Nghi",
+      "failClosed": "reject query/post/selection mismatch"
+    },
+    {
+      "field": "thread",
+      "symbol": "SelectedComment.selection.query (CommentPageRequest)",
+      "status": "PRESENT_QUERY_CONTEXT",
+      "provider": "Nghi",
+      "failClosed": "reject query/post/selection mismatch"
+    },
+    {
+      "field": "parent",
+      "symbol": "comment observation.parentState/parentCommentId → CommentContext.Parent",
+      "status": "OBSERVED_STATE_PRESENT_AUTHORITY_STILL_REQUIRED",
+      "provider": "Minh parent proof + Nghi mapping",
+      "failClosed": "UNKNOWN blocks send; ROOT null, REPLY requires verified parent"
+    },
+    {
+      "field": "parentId",
+      "symbol": "comment observation.parentState/parentCommentId → CommentContext.Parent",
+      "status": "OBSERVED_STATE_PRESENT_AUTHORITY_STILL_REQUIRED",
+      "provider": "Minh parent proof + Nghi mapping",
+      "failClosed": "UNKNOWN blocks send; ROOT null, REPLY requires verified parent"
+    },
+    {
+      "field": "source",
+      "symbol": "comment observation/source provenance → CommentContext.source",
+      "status": "OBSERVATION_PRESENT_BINDING_MISSING",
+      "provider": "Nghi",
+      "failClosed": "do not label synthetic as API_THAT"
+    },
+    {
+      "field": "sourceVersion",
+      "symbol": "InboxViewModel.compose -> SelectedCommentContext.resolve(selected,replyContextAuthority) -> contextGeneration/active guarded result -> DurableReplyComposer.select; default authority returns null without real stamps",
+      "status": "MISSING_AUTHORITATIVE_PRODUCER_STAMP",
+      "provider": "Nghi source/content producer",
+      "failClosed": "suggest/approve remain unavailable; no version1 or locally invented source hash"
+    },
+    {
+      "field": "contentVersion",
+      "symbol": "InboxViewModel.compose -> SelectedCommentContext.resolve(selected,replyContextAuthority) -> contextGeneration/active guarded result -> DurableReplyComposer.select; default authority returns null without real stamps",
+      "status": "MISSING_AUTHORITATIVE_PRODUCER_STAMP",
+      "provider": "Nghi source/content producer",
+      "failClosed": "suggest/approve remain unavailable; no version1 or locally invented source hash"
+    },
+    {
+      "field": "tone",
+      "symbol": "Approved tone policy socialpilot-demo-reply-tone-v1; SelectedCommentContext.Stamps still requires exact current Facts/sourceVersion/contentVersion",
+      "status": "OWNER_POLICY_READY_CURRENT_FACTS_LANGUAGE_BINDING_PENDING",
+      "provider": "bob35306 owner decision received; Nghi adapter/currentlanguage binding with Minh/Dat receipts",
+      "failClosed": "do not invent toneVersion"
+    },
+    {
+      "field": "toneVersion",
+      "symbol": "Approved tone policy socialpilot-demo-reply-tone-v1; SelectedCommentContext.Stamps still requires exact current Facts/sourceVersion/contentVersion",
+      "status": "OWNER_POLICY_READY_CURRENT_FACTS_LANGUAGE_BINDING_PENDING",
+      "provider": "bob35306 owner decision received; Nghi adapter/currentlanguage binding with Minh/Dat receipts",
+      "failClosed": "do not invent toneVersion"
+    },
+    {
+      "field": "language",
+      "symbol": "CommentContext.language, selected reply language vi/en",
+      "status": "UI_CHOICE_BINDING_REQUIRED",
+      "provider": "Nghi composer",
+      "failClosed": "do not change brief language from app locale"
+    },
+    {
+      "field": "currentReplyCapability",
+      "symbol": "SelectedComment.currentReplyCapability",
+      "status": "PRESENT_SNAPSHOT_NOT_WRITE_GRANT",
+      "provider": "Minh dispatch gate",
+      "failClosed": "recheck grant/ownership/continuity on exact package/scope before dispatch"
+    },
+    {
+      "field": "exactApproval",
+      "symbol": "ReplyComposer.Approval.save; current InboxViewModel approval lambda returns false",
+      "status": "CANDIDATE_PORT_NOT_PRODUCTION_BOUND",
+      "provider": "Nghi + Dat storage",
+      "failClosed": "exact text/stamps must be durably rechecked; no network at approve"
+    },
+    {
+      "field": "attempt",
+      "symbol": "SqlReplyStore.reserve + shared Reservation → SqlQuotaStore.reservation in151",
+      "status": "CANDIDATE_SQLITE_AVAILABLE",
+      "provider": "Dat release; Nghi binding",
+      "failClosed": "single connection/transaction, commit before dispatch, UNKNOWN holds"
+    },
+    {
+      "field": "claim",
+      "symbol": "SqlReplyStore.reserve + shared Reservation → SqlQuotaStore.reservation in151",
+      "status": "CANDIDATE_SQLITE_AVAILABLE",
+      "provider": "Dat release; Nghi binding",
+      "failClosed": "single connection/transaction, commit before dispatch, UNKNOWN holds"
+    },
+    {
+      "field": "quota",
+      "symbol": "SqlReplyStore.reserve + shared Reservation → SqlQuotaStore.reservation in151",
+      "status": "CANDIDATE_SQLITE_AVAILABLE",
+      "provider": "Dat release; Nghi binding",
+      "failClosed": "single connection/transaction, commit before dispatch, UNKNOWN holds"
+    }
+  ],
+  "b0": "docs/handoffs/sp043-b0-proposal-2026-12-18.json",
+  "symbols": [
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxViewModel.java",
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/android/app/src/main/java/com/socialpilot/app/ui/inbox/InboxViewModel.java",
+      "sha256Utf8Lf": "f9ee14b25bdd0811daadeca775c1d48bfe9d765c1d870ed70df32b1a76293b64"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/repository/comment/InboxRepository.java",
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/android/app/src/main/java/com/socialpilot/app/data/repository/comment/InboxRepository.java",
+      "sha256Utf8Lf": "d428f020b0252d7da51096aed449c2039cbeb2504f67d6262ab4bd0246ef1047"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/commentai/CommentContext.java",
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/android/app/src/main/java/com/socialpilot/app/domain/commentai/CommentContext.java",
+      "sha256Utf8Lf": "cb65d04c65a981fdfe4612fca0b02e8d8a79d95fb2f58a5d228e370d9270b03c"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/domain/commentai/ReplyComposer.java",
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/android/app/src/main/java/com/socialpilot/app/domain/commentai/ReplyComposer.java",
+      "sha256Utf8Lf": "3f058af1806b41de110deb774813f8ed1c285c4d84d5c99a33566fbcee06df59"
+    },
+    {
+      "file": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java",
+      "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java",
+      "sha256Utf8Lf": "d7203921a5ba64c9fc70c555550383ca65baf84f8e2e5b00450016c8145a7b19"
+    }
+  ],
+  "runtime": {
+    "file": "docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+    "sourceSha": "360ef34a8ea2a748d284e74ddee183613c4ba6b2",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/blob/360ef34a8ea2a748d284e74ddee183613c4ba6b2/docs/evidence/sp-043/implementation-2026-12-17/execution.json",
+    "sha256Utf8Lf": "1facff3df6f0457ec1842d57622264aae541aa2b21a81d399f0b3838032e6623"
+  },
+  "ownerRequests": [
+    {
+      "owner": "Minh",
+      "field": "exact manualqa Android source/APK hash/signer/model/API and safe channel identity binding",
+      "reason": "not supplied in QA comment; cannot inherit rights to qa.sp043"
+    },
+    {
+      "owner": "Minh + Nghi",
+      "field": "current authority stamps, parent/continuity proof and permitted UNKNOWN reconciliation receipt",
+      "reason": "current composer intentionally has null verified context"
+    },
+    {
+      "owner": "Dat",
+      "field": "released schema and minimal keyed marker lifecycle implementation",
+      "reason": "shared claim design already decided; no new namespace"
+    }
+  ],
+  "currentImplementationSha": "a8763ff314a41e43d6de469af912c24e991e5273",
+  "currentInputPacket": "docs/handoffs/sp043-unblock-inputs-2026-12-18.json",
+  "historicalArtifactReferencesRetained": true,
+  "currentProducerAudit": {
+    "localFacts": "query/scope/localPostId/nativePostId/nativeCommentId/parent/sourceRef/post content/observed message are compared in resolve()",
+    "selectionBinding": "compose -> asynchronous resolver -> contextGeneration/active guard -> durable composer.select; implemented",
+    "defaultAuthority": "replyContextAuthority facts -> null; no authoritative stamps issued",
+    "defaultStorage": "replyDrafts unavailable until production registration",
+    "stampRule": "SelectedCommentContext.Stamps must attest exact Facts; timestamps/sourceRef hashes cannot stand in for source/content/tone version",
+    "requiredStampFields": [
+      "sourceVersion",
+      "contentVersion",
+      "toneVersion",
+      "tone",
+      "language"
+    ],
+    "ownership": "Nghị implements producer adapter after source/config attestations; Minh attests current source/parent/continuity; Đạt supplies reviewed config/marker bindings, not invented content versions",
+    "ownerTonePolicyReady": {
+      "toneVersion": "socialpilot-demo-reply-tone-v1",
+      "toneByLanguage": {
+        "vi": "Lịch sự, ngắn gọn. Trả lời bằng tiếng Việt. Chỉ dùng thông tin đã xác nhận trong ngữ cảnh; thiếu thông tin hoặc cần xác minh riêng thì chuyển người quản lý.",
+        "en": "Be polite and concise. Reply in English. Use only confirmed information in the context; refer missing information or requests needing individual verification to the channel manager."
+      },
+      "languageRule": {
+        "allowed": [
+          "vi",
+          "en"
+        ],
+        "selectFrom": "CURRENT_VERIFIED_COMMENT_LANGUAGE",
+        "unknownOrAmbiguous": "HUMAN_REVIEW_NO_GUESSED_LANGUAGE"
+      }
+    }
+  },
+  "currentOwnerPolicy": {
+    "id": "R043-OWNER-TONE",
+    "approvalFile": "docs/handoffs/sp043-owner-tone-2026-12-18/approval.json",
+    "policyFile": "docs/handoffs/sp043-owner-tone-2026-12-18/policy.json",
+    "policyVersion": "socialpilot-demo-reply-tone-v1",
+    "policySha256": "e6c44a63476675aa4c32a304a51cb12070d6b64aa43a4f4ba05621a7aee381b3"
+  }
+}
