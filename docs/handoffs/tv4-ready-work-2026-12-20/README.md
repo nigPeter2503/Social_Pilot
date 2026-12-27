@@ -1,8 +1,8 @@
 > Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #149.
 > Source nhánh trước ghép: `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
 >
-> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #151.
-> Source nhánh trước ghép: `a75db5f2bce25cf5343d7d69518bc99cef0564a7`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
+> Hòa giải hồ sơ khi ghép main ngày 26/12/2026 cho PR #150.
+> Source nhánh trước ghép: `f9b605223de6b973e4efe3443698cd591a5fa051`; main: `ab27307c2b65b3cedf175da9365cfa282b36b4b0` (AppDatabase v10).
 > Các phần dưới giữ nội dung bàn giao ngày 20/12, không phải bảng trạng thái hiện hành.
 > Các ghi chú còn chờ review/slot hoặc main v7/v8 bên dưới thuộc thời điểm đó.
 > Slot đã chốt: alt text10→11 (#169), reply11→12, Goal12→13, Weekly13→14;
@@ -20,17 +20,19 @@
 
 Host dùng export v7 trên head ứng viên. Việc nối schema production chờ base/slot theo #127. B0 cache thật và reply thật giữ trạng thái chờ.
 
-# SP-044 · Đề xuất bộ ca smoke và nhãn corpus · 20/12/2026
+# SP-048 · Handoff render Goal chính xác cho SP-049 · 20/12/2026
 
-[Phiếu rà nhãn và smoke](ai-review-proposal.json) ghi 10 ca cần phân xử: 6 có đề xuất nhãn, 4 chờ chốt rubric. Bộ smoke đề xuất gồm 4 ca phân loại ở 4 family calibration, 2 reply nháp VI/EN và 2 báo cáo đủ/thưa. Dự toán tham chiếu 0,02496 USD. Trần đã duyệt: 0,01 USD/yêu cầu, 0,30 USD/đợt, 0,50 USD/ngày, 0,75 USD/tổng và tối đa 100 lượt. [Kết quả diễn tập gốc](../../evidence/sp-044/ai-dry-run-2026-12-19/results.json)
+[Probe JVM](goal-dashboard-probe.txt) chạy 24 kiểm tra trên `GoalRevisionEditor` và `PersistedGoalReader` ở `9fdf4b50`, với store và write port giả lập. Bao phủ create/edit, CAS conflict giữ input, stale scope, callback nhầm request, rời màn, 0/UNKNOWN/−25%/125%.
+
+[Dashboard main](https://github.com/nigPeter2503/Social_Pilot/blob/1ee8e2c1069f48751aed99be3ca8c063121c17c9/android/app/src/main/java/com/socialpilot/app/ui/AnalyticsDashboardActivity.java#L154) đang đọc `GoalView.progress()`. Legacy progress của envelope opt-in để null; consumer đọc `progressExact` để hiển thị đủ số chính xác, reason và completion. Giữ cặp request/calculation tới `deliver`, chỉ render phần được chấp nhận, hủy khi đổi scope hoặc rời màn. Với CAS conflict giữ nội dung form; reload sau `SAVED`.
 
 | Người | Đầu vào còn chờ |
 |---|---|
-| Minh | Authority cho đúng kênh/parent, clock tin cậy và IANA zone, ownership/continuity, quyền giữ marker và receipt cleanup khi disconnect. |
-| Đạt | Chốt nhãn chuẩn và 4 ca cần rubric, xác nhận tám ID smoke cùng protocol calibration/holdout. Giao model ID, adapter SHA, project/tier, priceRevision, usage/thinking/retry và slot shared claim/quota theo #127. |
-| Thiện | Khi consumer QA có binding, kiểm trạng thái mặc định OFF, opt-out và UI phù hợp đợt nghiệm thu. Đầu vào model, gold và quota do Đạt chốt. |
+| Minh | Metric LEVEL thật đã xác nhận, scope/revision, baseline/current IDs, version/unit/quality/provenance. DELTA cần interval, cohort, coverage và điều kiện reset nếu muốn dùng. Capture follower cũ chỉ dùng đối chiếu. |
+| Đạt | Review tương quan request/cache và shared-leaf provenance, xác nhận base phát hành + slot Goal theo #127. Head ứng viên còn export v7; export v8 main đã có. |
+| Thiện | Nối form và dashboard qua save/observe, giữ giá trị exact và provenance. Giao log tạo → mở lại, sửa revision, CAS, stale scope A/B/r+1 và 0/UNKNOWN/âm/>100% trên app tích hợp. |
 
-Auto-reply OFF. Lượt này có 0 call bên ngoài, 0 USD phát sinh và 0 reply gửi. Giữ khoản UNCERTAIN khi thiếu usage hoặc outcome chưa rõ; các ca reply thuộc phạm vi bản nháp.
+Bản probe kiểm boundary JVM; bằng chứng lưu bền và UI chính thức thuộc lượt Room/SP-049 sau khi có binding.
 
 ---
 

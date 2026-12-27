@@ -1,0 +1,85 @@
+{
+  "schema": "tv4-process-death/1",
+  "at": "2026-12-18T09:41:55.671Z",
+  "sp": "sp048",
+  "pr": 150,
+  "sourceBaseSha": "45b09963f895e03c363ec6eed95cacecbdd26728",
+  "actual": "PASS",
+  "workingTreeManifest": [
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/GoalStoreProcessDeathTest.java",
+      "sha256Utf8Lf": "63724f0d2b79b3fb8d7c637d0d4f76e0608a1f60aad56543565863a323c64cd3",
+      "originalSha256Utf8Lf": null
+    },
+    {
+      "file": "android/app/src/androidTest/java/com/socialpilot/app/feature/ProcessDeathDatabaseTest.java",
+      "sha256Utf8Lf": "9e42570ff95bad614ea15b9b9fa288d735759306996549077f07b2722edeece5",
+      "originalSha256Utf8Lf": null
+    }
+  ],
+  "workingTreeManifestSha256": "4c0da168d44382f1cb42e7e58bc30678b62202016cddd2f16548a8996bf739a5",
+  "jvm": {
+    "tests": 868,
+    "suites": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 72
+  },
+  "devices": [
+    {
+      "sp": "sp048",
+      "serial": "emulator-5580",
+      "package": "com.socialpilot.app.qa.sp048",
+      "runId": "sp048-1797587101796",
+      "actual": "PASS",
+      "negativeControl": "unseeded recover rejected",
+      "seedPid": 3160,
+      "recoverPid": 3206,
+      "persistedSeedPid": 3160,
+      "forceStopped": true,
+      "log": "docs/evidence/sp-048/process-death-2026-12-18/api36.txt",
+      "logSha256": "74c77fc57e1e041db1da7a5ff0120e93beff80f2062f41539b9f4c7b7e45c47d",
+      "apkSha256": "b1fd5d79f3b5191b59f18946d39c457233f35f90d0b283f465428dc61add441d",
+      "testApkSha256": "0ef4d2abee53aedbb3c83786b6351b46985e57025def270a93c24febf87bb0a7",
+      "at": "2026-12-18T09:45:10.778Z",
+      "api": 36
+    },
+    {
+      "sp": "sp048",
+      "serial": "emulator-5582",
+      "package": "com.socialpilot.app.qa.sp048",
+      "runId": "sp048-1797587116653",
+      "actual": "PASS",
+      "negativeControl": "unseeded recover rejected",
+      "seedPid": 3708,
+      "recoverPid": 3759,
+      "persistedSeedPid": 3708,
+      "forceStopped": true,
+      "log": "docs/evidence/sp-048/process-death-2026-12-18/api23.txt",
+      "logSha256": "ea0b4cf5e79cd64a11085321a20379f52eded92e2f0ab7bc677f26ae6741c54f",
+      "apkSha256": "b1fd5d79f3b5191b59f18946d39c457233f35f90d0b283f465428dc61add441d",
+      "testApkSha256": "0ef4d2abee53aedbb3c83786b6351b46985e57025def270a93c24febf87bb0a7",
+      "at": "2026-12-18T09:45:25.465Z",
+      "api": 23
+    }
+  ],
+  "description": "Exact 50% cache restored with original calculatedAt as-of; missing authority hides cache; cleanup keeps B and A/r+1.",
+  "productionCodeChanged": false,
+  "productionSchemaRegistered": false,
+  "realAiCalls": 0,
+  "liveMetaCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "limitations": [
+    "Synthetic candidate SQLite adapters; fake authority, no production binding.",
+    "Seed instrumentation commits and exits, then package force-stop and distinct-PID recover. Not an abrupt kill during an open SQLite transaction.",
+    "Composer covers durable store approval/authority; report covers stored envelope/admission. Live AI/send, Activity restore across OS kill and RC acceptance are not claimed.",
+    "Process tests require explicit phase/runId; ordinary feature suite skips them. Run seed/recover commands separately."
+  ],
+  "logNormalization": "UTF8 LF; trailing horizontal whitespace removed before artifact hashing"
+}
