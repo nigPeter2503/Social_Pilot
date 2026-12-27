@@ -98,6 +98,42 @@ public final class AiGatewayTest {
         return new AiGateway.Call("session-1", "channel-a", 3L, step, AiTaskType.CONTENT_TEXT, "Viết bài", 100);
     }
 
+    @Test public void consumerCancelledWhileQueuedReleasesWithoutRunningProvider() {
+        var provider = new Scripted();
+        providers.put(AiRequest.Provider.OPENAI, provider);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        budget.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        var active = new java.util.concurrent.atomic.AtomicBoolean(true);
+        var collector = new Collector();
+        var submission = gateway(budget, manual).submit(call("consumer-queued"), collector, active::get);
+        assertTrue(submission.accepted());
+        active.set(false);
+        queued.remove(0).run();
+        assertEquals(0, provider.runs);
+        assertEquals(UsageRecord.Settlement.RELEASED, collector.finished.get().usage.settlement);
+    }
+
+    @Test public void adapterChecksConsumerAgainAtItsFinalDispatchBoundary() {
+        var active = new java.util.concurrent.atomic.AtomicBoolean(true);
+        var sends = new AtomicInteger();
+        providers.put(AiRequest.Provider.OPENAI, (request, listener) -> new AiProvider.Attempt() {
+            public void cancel() { }
+            public void run() {
+                active.set(false); // Consumer cancelled after the gateway worker's initial checks.
+                if (listener.mayDispatch()) sends.incrementAndGet();
+                listener.onEvent(AiEvent.terminal(request, 1, AiEvent.Type.CANCELLED,
+                        null, AiUsage.MISSING, false, false));
+            }
+        });
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        budget.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        var collector = new Collector();
+        assertTrue(gateway(budget, manual).submit(call("consumer-final-gate"), collector, active::get).accepted());
+        queued.remove(0).run();
+        assertEquals(0, sends.get());
+        assertEquals(UsageRecord.Settlement.RELEASED, collector.finished.get().usage.settlement);
+    }
+
     @Test public void withoutProductionLedgerNothingIsPreparedOrSent() {
         selections.select(AiTaskType.CONTENT_TEXT, openAi);
         Scripted provider = new Scripted();
@@ -824,6 +860,22 @@ public final class AiGatewayTest {
             assertNull("Prices must come from a sourced sheet, not memory", entry.price);
         }
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
+    }
+
+    /** The replacement has another price, so an old choice must never move to it on its own. */
+    @Test public void retiredGeminiSelectionReadsAsNoneAndSendsNothing() throws Exception {
+        ModelRegistry asset = ModelRegistryParser.parse(new String(java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8));
+        assertNull(asset.find(AiRequest.Provider.GEMINI, "gemini-2.5-flash"));
+        ModelEntry replacement = asset.find(AiRequest.Provider.GEMINI, "gemini-3.5-flash-lite");
+        assertNotNull(replacement);
+        MemoryPreferences saved = new MemoryPreferences();
+        assertTrue(saved.edit().putString("task.CONTENT_TEXT", "GEMINI|gemini-2.5-flash").commit());
+        ModelSelectionStore store = new ModelSelectionStore(saved, asset);
+        assertNull(store.selected(AiTaskType.CONTENT_TEXT));
+        assertTrue(store.select(AiTaskType.CONTENT_TEXT, replacement));
+        assertSame(replacement, store.selected(AiTaskType.CONTENT_TEXT));
+        assertNotEquals(ModelEntry.Block.NONE, replacement.blockFor(AiTaskType.CONTENT_TEXT, 1));
     }
 
     /** Fake provider emitting a scripted stream on run(). */
