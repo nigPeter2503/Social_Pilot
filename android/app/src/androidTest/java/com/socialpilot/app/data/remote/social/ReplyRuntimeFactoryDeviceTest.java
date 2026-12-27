@@ -33,6 +33,7 @@ public final class ReplyRuntimeFactoryDeviceTest {
     private DurableUtcHighWater water;
     private ReplyRuntimeFactory factory;
     private androidx.sqlite.db.SupportSQLiteDatabase db;
+    private CommentContext selected;
 
     @Before public void open() throws Exception {
         name="reply-runtime-"+UUID.randomUUID();
@@ -53,8 +54,8 @@ public final class ReplyRuntimeFactoryDeviceTest {
         server.close();room.close();var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         context.deleteDatabase(name+".db");context.getSharedPreferences(name,0).edit().clear().commit();
     }
-    private CommentContext context(){return new CommentContext("FACEBOOK","PAGE","owner","a",1,"local","native",
-            "comment","query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");}
+    private CommentContext context(){if(selected==null)selected=new CommentContext("FACEBOOK","PAGE","owner","a",1,"local","native",
+            "comment","query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");return selected;}
     private QuotaProtocol.Bucket bucket(){return new QuotaProtocol.Bucket(new QuotaProtocol.Owner("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner",ReplyBinding.ZONE),"2026-12-27");}
     private ReplyRuntimeFactory.Inputs inputs(CandidateReplyDispatcher.Transport transport,ReplyKeyLifecycle.Result key){
         return new ReplyRuntimeFactory.Inputs("MO_PHONG",key,
