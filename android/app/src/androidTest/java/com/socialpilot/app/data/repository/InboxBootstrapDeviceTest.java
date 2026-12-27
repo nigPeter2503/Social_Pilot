@@ -62,10 +62,10 @@ public final class InboxBootstrapDeviceTest {
         assertEquals(post.id,loaded.labels().localPosts().values().iterator().next());
         assertEquals(1,inbox.refreshQueries(filter).size());assertEquals(1,store.inboxQueries().size());
         var q=store.inboxQueries().get(0);
-        assertEquals(CommentRepository.State.OFFLINE_NO_CACHE,comments.loadCached(q).state());
+        assertEquals(CommentRepository.State.OFFLINE_NO_CACHE,comments.loadCached(q,CommentStore.Handled.ALL).state());
         db.close();connect();
         assertEquals(q.queryFingerprint,store.inboxQueries().get(0).queryFingerprint);
-        assertEquals(CommentRepository.State.OFFLINE_NO_CACHE,comments.loadCached(store.inboxQueries().get(0)).state());
+        assertEquals(CommentRepository.State.OFFLINE_NO_CACHE,comments.loadCached(store.inboxQueries().get(0),CommentStore.Handled.ALL).state());
     }
     @Test public void missingPermissionAndRetiredPostCannotBootstrapNewRevision(){
         var channel=page("one");var post=post(channel,"post");
