@@ -83,7 +83,8 @@ public final class InboxBootstrapDeviceTest {
         assertNull(access.bootstrapPostQuery(revalidated,comments));assertTrue(store.inboxQueries().isEmpty());
     }
     @Test public void channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates(){
-        var a=page("one");permit(a,CapabilityAvailability.AVAILABLE);var p1=post(a,"post-one"),p2=post(a,"post-two");
+        var a=page("one");permit(a,CapabilityAvailability.AVAILABLE);
+        var p1=post(a,"post-one");var p2=post(a,"post-two");
         var q1=access.bootstrapPostQuery(p1,comments);var q2=access.bootstrapPostQuery(p2,comments);
         assertNotNull(q1);assertNotNull(q2);assertNotEquals(q1.queryFingerprint,q2.queryFingerprint);
         var inbox=new InboxRepository(db,()->comments);
