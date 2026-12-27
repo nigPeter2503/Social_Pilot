@@ -930,6 +930,62 @@ public final class AiGatewayTest {
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
     }
 
+    @Test public void lunaLongPromptDoesNotReachHttpOrSpend() throws Exception {
+        prepareLunaTierFixture();
+        for (String prompt : Arrays.asList("x".repeat(256001), "ệ".repeat(85334))) {
+            enqueueLunaTierUsage(100);
+            var collector = new Collector();
+            var submission = gateway(budget, manual).submit(new AiGateway.Call("tier", "channel-a", 3L,
+                    "large", AiTaskType.CONTENT_TEXT, prompt, 100), collector);
+            assertTrue(submission.accepted());
+            queued.remove(0).run();
+            assertEquals(0, server.getRequestCount());
+            assertEquals(UsageRecord.Settlement.RELEASED, collector.finished.get().usage.settlement);
+        }
+    }
+
+    @Test public void lunaUnexpectedLongContextUsageCannotSettleAtShortRate() throws Exception {
+        prepareLunaTierFixture();
+        enqueueLunaTierUsage(272001);
+        var collector = new Collector();
+        var submission = gateway(budget, manual).submit(call("unexpected-tier"), collector);
+        assertTrue(submission.accepted());
+        queued.remove(0).run();
+        assertEquals(1, server.getRequestCount());
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, collector.finished.get().usage.settlement);
+        assertNull(collector.finished.get().usage.estimateMicros);
+    }
+
+    @Test public void lunaShortContextByteBoundaryStillWorks() throws Exception {
+        prepareLunaTierFixture();
+        enqueueLunaTierUsage(256000);
+        var collector = new Collector();
+        assertTrue(gateway(budget, manual).submit(new AiGateway.Call("tier", "channel-a", 3L,
+                "boundary", AiTaskType.CONTENT_TEXT, "x".repeat(256000), 100), collector).accepted());
+        queued.remove(0).run();
+        assertEquals(1, server.getRequestCount());
+        assertEquals(UsageRecord.Settlement.SETTLED, collector.finished.get().usage.settlement);
+        assertEquals(Long.valueOf(25605), collector.finished.get().usage.estimateMicros);
+    }
+
+    private void prepareLunaTierFixture() throws Exception {
+        ModelRegistry asset = ModelRegistryParser.parse(new String(java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8));
+        selections = new ModelSelectionStore(selectionFile, asset);
+        selections.select(AiTaskType.CONTENT_TEXT, asset.find(AiRequest.Provider.OPENAI, "gpt-6-luna"));
+        budget.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses"),
+                () -> "fake-tier-key", asset.capabilities(AiRequest.Provider.OPENAI), 5000));
+    }
+
+    private void enqueueLunaTierUsage(long input) {
+        server.enqueue(new MockResponse().setHeader("Content-Type", "text/event-stream").setBody(
+                "data: {\"type\":\"response.output_text.delta\",\"item_id\":\"m\",\"content_index\":0,\"delta\":\"OK\"}\n\n"
+                + "data: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"usage\":"
+                + "{\"input_tokens\":" + input + ",\"output_tokens\":10,\"total_tokens\":" + (input + 10)
+                + ",\"input_tokens_details\":{\"cached_tokens\":0}}}}\n\n"));
+    }
+
     private static void assertTextModel(ModelRegistry registry, AiRequest.Provider provider,
                                         String model, String outputPrice) {
         ModelEntry entry = registry.find(provider, model);

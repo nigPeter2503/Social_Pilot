@@ -11,6 +11,13 @@ import okhttp3.HttpUrl;
 import okhttp3.Request;
 
 public final class OpenAiProvider extends HttpTextProvider {
+    // App policy keeps Luna below the 272K-token pricing tier; this is not the provider context limit.
+    static final int LUNA_SHORT_PROMPT_BYTES = 256_000;
+
+    @Override boolean supportsInput(AiRequest request) {
+        return !"gpt-6-luna".equals(request.model)
+                || request.prompt.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= LUNA_SHORT_PROMPT_BYTES;
+    }
     public OpenAiProvider(AiCredentialSource credentials, List<ModelCapabilities> models) {
         this(HttpUrl.get("https://api.openai.com/v1/responses"), credentials, models, 30_000);
     }
@@ -72,17 +79,17 @@ public final class OpenAiProvider extends HttpTextProvider {
                     break;
                 case "response.completed":
                     if (!"completed".equals(string(response, "status"))) throw failure(Code.PROTOCOL_ERROR);
-                    stream.usage = usage(response);
+                    stream.usage = usage(response, stream.model());
                     if (refused) throw failure(Code.CONTENT_BLOCKED);
                     return;
                 case "response.incomplete":
-                    stream.usage = usage(response);
+                    stream.usage = usage(response, stream.model());
                     String reason = string(child(response, "incomplete_details"), "reason");
                     throw failure("content_filter".equals(reason) || refused
                             ? Code.CONTENT_BLOCKED : Code.INCOMPLETE);
                 case "response.failed":
                 case "error":
-                    stream.usage = usage(response);
+                    stream.usage = usage(response, stream.model());
                     Code code = providerError("error".equals(type) ? event : child(response, "error"));
                     throw failure(code == null ? Code.PROVIDER_UNAVAILABLE : code);
                 default:
@@ -93,12 +100,15 @@ public final class OpenAiProvider extends HttpTextProvider {
         if (stream.active()) throw failure(Code.INCOMPLETE);
     }
 
-    private static AiUsage usage(JsonObject response) {
+    private static AiUsage usage(JsonObject response, String model) {
         JsonObject usage = child(response, "usage");
         JsonObject inputDetails = child(usage, "input_tokens_details");
         AiUsage reported = new AiUsage(count(usage, "input_tokens"), count(usage, "output_tokens"),
                 count(usage, "total_tokens"), count(inputDetails, "cached_tokens"),
                 count(child(usage, "output_tokens_details"), "reasoning_tokens"));
+        if ("gpt-6-luna".equals(model) && reported.inputTokens != null && reported.inputTokens > 272_000) {
+            return reported.asPartial(); // No covered long-context price: retain the hold as uncertain.
+        }
         JsonObject writeDetails = child(inputDetails, "cache_write_tokens_details");
         if ((inputDetails != null && inputDetails.has("cache_write_tokens")
                 && !Long.valueOf(0).equals(count(inputDetails, "cache_write_tokens")))
