@@ -15,6 +15,7 @@ import com.socialpilot.app.data.ai.ModelSelectionStore;
 import com.socialpilot.app.data.ai.image.BitmapTemplateRenderer;
 import com.socialpilot.app.data.ai.image.ImageProvider;
 import com.socialpilot.app.data.ai.image.ImageService;
+import com.socialpilot.app.data.ai.image.ImageCleanup;
 import com.socialpilot.app.data.ai.image.ImageStore;
 import com.socialpilot.app.data.ai.image.OpenAiImageProvider;
 import com.socialpilot.app.data.ai.ledger.BudgetLedger;
@@ -223,6 +224,14 @@ public final class AppContainer {
         instagram = new InstagramPublishRepository(app, oauthStore, graph, database.editor());
         metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
+        io.execute(() -> {
+            try {
+                ImageCleanup.run(database, imageStore);
+            } catch (RuntimeException unreadable) {
+                // Nothing is deleted without a complete list of used images. The next start tries again.
+                android.util.Log.w("SP032", "Image cleanup postponed");
+            }
+        });
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
     }

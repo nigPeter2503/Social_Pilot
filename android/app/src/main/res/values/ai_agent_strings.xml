@@ -16,10 +16,10 @@
     <string name="agent_log_missing">Chưa có số liệu</string>
     <string name="agent_log_cost">Ước tính %1$s %2$s</string>
     <string name="agent_log_uncertain">Chờ đối soát</string>
-    <string name="agent_log_released">Chưa gửi · đã hoàn khoản giữ trước</string>
-    <string name="agent_log_local">Bước cục bộ</string>
-    <string name="agent_log_topic">Yêu cầu · %1$s</string>
-    <string name="agent_log_tokens">Token vào %1$s · ra %2$s · tổng %3$s</string>
-    <string name="agent_log_attempt">%1$s · lượt %2$d · %3$s</string>
-    <string name="agent_log_input">Đầu vào của người dùng · %1$s</string>
+    <string name="agent_log_released">Chưa gửi, đã hoàn khoản giữ trước</string>
+    <string name="agent_log_local">Làm trên máy, không gọi AI</string>
+    <string name="agent_log_topic">Chủ đề: %1$s</string>
+    <string name="agent_log_tokens">Token vào %1$s, ra %2$s, tổng %3$s</string>
+    <string name="agent_log_attempt">%1$s, lượt %2$d: %3$s</string>
+    <string name="agent_log_input">Nội dung bạn nhập: %1$s</string>
 </resources>

@@ -5,7 +5,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import com.socialpilot.app.R;
@@ -21,6 +21,7 @@ public final class AltTextActivity extends AppCompatActivity {
         binding = ActivityAltTextBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.header.headerTitle.setText(R.string.alt_title);
         String briefId = getIntent().getStringExtra(EditorPreviewActivity.BRIEF_ID);
         String channelId = getIntent().getStringExtra(EditorPreviewActivity.CHANNEL_ID);
         if (briefId == null || channelId == null) {
@@ -44,7 +45,7 @@ public final class AltTextActivity extends AppCompatActivity {
         binding.altSuggest.setOnClickListener(view -> model.suggest());
         binding.altUseSuggestion.setOnClickListener(view -> model.useSuggestion());
         binding.altCancel.setOnClickListener(view -> model.cancelSuggestion());
-        binding.altBack.setOnClickListener(view -> requestBack());
+        binding.header.headerBack.setOnClickListener(view -> requestBack());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { requestBack(); }
         });
@@ -58,11 +59,12 @@ public final class AltTextActivity extends AppCompatActivity {
             binding.altSave.setEnabled(!state.busy() && state.dirty());
             binding.altSuggest.setEnabled(state.image() != null && !state.busy());
             binding.altCancel.setVisibility(state.generating() ? View.VISIBLE : View.GONE);
-            binding.altSuggestion.setVisibility(state.suggestion() == null ? View.GONE : View.VISIBLE);
+            binding.altSuggestionCard.setVisibility(state.suggestion() == null ? View.GONE : View.VISIBLE);
             binding.altSuggestion.setText(state.suggestion());
             binding.altUseSuggestion.setVisibility(state.suggestion() == null ? View.GONE : View.VISIBLE);
             binding.altUseSuggestion.setEnabled(!state.busy());
             binding.altStatus.setText(state.message() == 0 ? "" : getString(state.message()));
+            binding.altStatus.setVisibility(state.message() == 0 ? View.GONE : View.VISIBLE);
             if (state.message() == R.string.alt_saved) setResult(RESULT_OK);
             binding.altBusy.setVisibility(state.busy() ? View.VISIBLE : View.GONE);
             if (state.image() != null) binding.altImage.setImageBitmap(state.image().preview());
@@ -77,7 +79,7 @@ public final class AltTextActivity extends AppCompatActivity {
             finish();
             return;
         }
-        new AlertDialog.Builder(this).setMessage(R.string.alt_discard)
+        new MaterialAlertDialogBuilder(this).setMessage(R.string.alt_discard)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.editor_discard_draft, (dialog, which) -> finish()).show();
     }

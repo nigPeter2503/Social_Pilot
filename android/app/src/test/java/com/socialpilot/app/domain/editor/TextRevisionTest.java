@@ -4,6 +4,19 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 public final class TextRevisionTest {
+    @Test public void acceptsOnlyACompleteJsonFenceAroundThreeValidHooks() {
+        for (String newline : new String[]{"\n", "\r\n"}) {
+            assertEquals(java.util.Arrays.asList("A", "B", "C"),
+                    TextRevision.hooks(" ```json" + newline + "[\"A\",\"B\",\"C\"]"
+                            + newline + "``` "));
+        }
+        for (String invalid : new String[]{"Intro\n```json\n[\"A\",\"B\",\"C\"]\n```",
+                "```json\n[\"A\",\"B\",\"C\"]", "```json\n[\"A\",\"A\",\"C\"]\n```",
+                "```json\n[\"A\",\"B\",\"C\"]\n```\nExtra"}) {
+            assertThrows(RuntimeException.class, () -> TextRevision.hooks(invalid));
+        }
+    }
+
     @Test public void hookKeepsNonBreakingUnicodeSeparatorsAndBody() {
         for (String separator : new String[]{"\u00a0", "\u202f", "\u2007"}) {
             String caption = "New coffee." + separator + "Save 10% until Sunday.";

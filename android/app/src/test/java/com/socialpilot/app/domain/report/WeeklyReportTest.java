@@ -8,6 +8,22 @@ import java.nio.charset.StandardCharsets;
 import org.junit.Test;
 
 public class WeeklyReportTest {
+    @Test public void compactModelOutputReceivesAllFrozenClaimsWithoutEchoingThem() {
+        WeeklySource source=fixture("vi",false);
+        JsonObject complete=JsonParser.parseString(output(source)).getAsJsonObject();
+        JsonElement expected=complete.remove("claims");
+        for(String section:List.of("interpretations","actions")) {
+            JsonArray one=new JsonArray();one.add(complete.getAsJsonArray(section).get(0));complete.add(section,one);
+        }
+        String compact=complete.toString();
+        String normalized=WeeklyReportValidator.completeModelReport(compact,source);
+        WeeklyReportValidator.validate(normalized,source);
+        assertEquals(expected,JsonParser.parseString(normalized).getAsJsonObject().get("claims"));
+        assertFalse(WeeklyReportValidator.prompt(source).contains("Every frozen row must occur once"));
+        complete.addProperty("sourceKey","wrong");
+        assertThrows(IllegalArgumentException.class,()->WeeklyReportValidator.completeModelReport(complete.toString(),source));
+        assertThrows(IllegalArgumentException.class,()->WeeklyReportValidator.completeModelReport(compact.replace("\"language\":", "\"language\":\"en\",\"language\":"),source));
+    }
     public static final long MONDAY=1796576400000L; // 2026-12-07T00:00:00+07:00
     public static WeeklySource.Query query(String language,String request){return new WeeklySource.Query("report",request,"scope-a","a",1,language,MONDAY,"Asia/Ho_Chi_Minh");}
     public static WeeklySource.Metric delta(String id){return new WeeklySource.Metric(id,id+"-definition","v1","COUNT",WeeklySource.Kind.DELTA,null,null);}

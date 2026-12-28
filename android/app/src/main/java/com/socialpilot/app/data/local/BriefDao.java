@@ -73,11 +73,11 @@ public abstract class BriefDao {
         }
     }
 
-    @Query("SELECT * FROM briefs ORDER BY createdAt DESC, briefId DESC LIMIT 20")
+    @Query("SELECT * FROM briefs ORDER BY createdAt DESC, briefId DESC")
     public abstract LiveData<List<BriefEntity>> observeRecent();
 
     @Transaction
-    @Query("SELECT * FROM briefs ORDER BY createdAt DESC, briefId DESC LIMIT 20")
+    @Query("SELECT * FROM briefs ORDER BY createdAt DESC, briefId DESC")
     public abstract LiveData<List<BriefListItem>> observeRecentDetails();
 
     @Query("SELECT * FROM briefs WHERE briefId = :briefId LIMIT 1")

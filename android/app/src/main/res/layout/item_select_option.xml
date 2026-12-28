@@ -1,0 +1,5 @@
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="48dp" android:gravity="center_vertical" android:paddingHorizontal="15dp" android:paddingVertical="8dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:textAppearance="@style/TextAppearance.SocialPilot.Body" />

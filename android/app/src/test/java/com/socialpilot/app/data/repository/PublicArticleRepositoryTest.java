@@ -12,6 +12,39 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class PublicArticleRepositoryTest {
+    @Test public void largeHtmlUsesBoundedMetadataWithKnownOrChunkedLength() throws Exception {
+        String html = "<html><head><meta charset='utf-8'><title>Bài báo lớn</title>"
+                + "<meta name='description' content='Mô tả công khai'></head><body>"
+                + "x".repeat(350_000) + "</body></html>";
+        try (MockWebServer server = new MockWebServer()) {
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html").setBody(html));
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html")
+                    .setChunkedBody(html, 4096));
+            server.start();
+            String input = server.url("/large").newBuilder().host("example.com").build().toString();
+            for (int i = 0; i < 2; i++) {
+                PublicArticleRepository.Result result = repository().inspect(input);
+                assertTrue(result.isSuccess());
+                assertEquals("Bài báo lớn", result.title);
+                assertEquals("Mô tả công khai", result.description);
+            }
+        }
+    }
+
+    @Test public void metadataBeyondPrefixIsNotReadWithEitherTransferMode() throws Exception {
+        String html = "<html><head>" + " ".repeat(150_000)
+                + "<title>Outside the preview</title></head></html>";
+        try (MockWebServer server = new MockWebServer()) {
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html").setBody(html));
+            server.enqueue(new MockResponse().setHeader("Content-Type", "text/html")
+                    .setChunkedBody(html, 4096));
+            server.start();
+            String input = server.url("/late").newBuilder().host("example.com").build().toString();
+            for (int i = 0; i < 2; i++) assertEquals(PublicArticleRepository.Failure.TOO_LARGE,
+                    repository().inspect(input).failure);
+        }
+    }
+
     @Test public void readsHtmlCharsetHttpCharsetAndUtf8WithoutLosingAccents() throws Exception {
         String html = "<html><head><meta charset='windows-1252'><title>Café</title>"
                 + "<meta name='description' content='Crème brûlée'></head></html>";

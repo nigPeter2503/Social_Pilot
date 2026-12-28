@@ -1,46 +1,49 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="@dimen/sp_page_gutter">
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <ImageView android:id="@+id/altImage" android:layout_width="match_parent" android:layout_height="200dp"
+          android:scaleType="centerCrop" android:background="@drawable/sp_bubble" android:clipToOutline="true"
+          android:contentDescription="@string/editor_image_preview" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/altDescription" android:text="@string/alt_label"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/altDescription" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textMultiLine|textCapSentences" android:minLines="4" android:gravity="top" android:importantForAutofill="no" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/altLengthHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+      </LinearLayout>
+      <TextView android:id="@+id/altStatus" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" android:visibility="gone" />
+      <ProgressBar android:id="@+id/altBusy" android:layout_width="32dp" android:layout_height="32dp" android:visibility="gone" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/altSuggest" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alt_suggest" app:icon="@drawable/sp_spark" app:iconGravity="textStart" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/altCancel" style="@style/Widget.SocialPilot.TextButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@android:string/cancel" android:visibility="gone" />
+      <LinearLayout android:id="@+id/altSuggestionCard" style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/alt_title" android:accessibilityHeading="true"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Title" />
-        <ImageView android:id="@+id/altImage" android:layout_width="match_parent"
-            android:layout_height="200dp" android:adjustViewBounds="true"
-            android:scaleType="fitCenter" android:contentDescription="@string/editor_image_preview" />
-        <TextView android:id="@+id/altChannelNotice" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/alt_channel_notice"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
-        <EditText android:id="@+id/altDescription" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:minHeight="96dp" android:gravity="top"
-            android:inputType="textMultiLine|textCapSentences" android:hint="@string/alt_title"
-            android:importantForAutofill="no" android:saveEnabled="false" />
-        <TextView android:id="@+id/altLengthHint" android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
-        <TextView android:id="@+id/altStatus" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
-        <ProgressBar android:id="@+id/altBusy" android:layout_width="48dp"
-            android:layout_height="48dp" android:visibility="gone" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/altSuggest"
-            style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@string/alt_suggest" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/altCancel"
-            style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@android:string/cancel"
-            android:visibility="gone" />
-        <TextView android:id="@+id/altSuggestion" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:visibility="gone" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/altUseSuggestion"
-            style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@string/alt_use_suggestion"
-            android:visibility="gone" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/altSave"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/editor_save_version" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/altBack"
-            style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@string/editor_title" />
+          android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:text="@string/ai_edit_suggestion" android:accessibilityHeading="true" />
+        <TextView android:id="@+id/altSuggestion" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Body" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/altUseSuggestion" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/alt_use_suggestion" android:visibility="gone" />
+      </LinearLayout>
+      <TextView android:id="@+id/altChannelNotice" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" android:text="@string/alt_channel_notice" />
     </LinearLayout>
-</ScrollView>
+  </ScrollView>
+  <View android:id="@+id/altFooterDivider" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
+  <LinearLayout android:id="@+id/altFooter" style="@style/Widget.SocialPilot.BottomBar" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.button.MaterialButton android:id="@+id/altSave"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/editor_save_version" />
+  </LinearLayout>
+</LinearLayout>
