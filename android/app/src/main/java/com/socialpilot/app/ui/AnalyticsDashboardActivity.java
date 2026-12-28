@@ -29,7 +29,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         selector = findViewById(R.id.analyticsSelector);
         status = findViewById(R.id.analyticsStatus); details = findViewById(R.id.analyticsDetails);
         findViewById(R.id.analyticsBack).setOnClickListener(v -> finish());
-        findViewById(R.id.analyticsReload).setOnClickListener(v -> model.reloadChoices());
+        findViewById(R.id.analyticsReload).setOnClickListener(v -> model.refreshSelected());
         model.choices().observe(this, options -> {
             List<String> labels = new ArrayList<>();
             for (var option : options) labels.add(choiceLabel(option));

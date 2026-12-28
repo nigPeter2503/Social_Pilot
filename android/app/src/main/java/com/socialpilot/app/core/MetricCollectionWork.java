@@ -46,14 +46,18 @@ public final class MetricCollectionWork {
         return WorkManager.getInstance(context).cancelAllWorkByTag(tag(channelId, revision));
     }
 
+    public Operation cancelDailyFollower(String channelId,long revision) {
+        return WorkManager.getInstance(context).cancelUniqueWork("daily/"+tag(channelId,revision));
+    }
+
     /** Explicit daily subscription. WorkManager is inexact; delayed/missed days never create backfill samples.
      * Call only after Channel/grant admission and the production schema are available. */
     public Operation scheduleDailyFollower(Snapshot.Scope scope, String version) {
         if (coordinator == null) throw new IllegalStateException("metric dependencies unavailable");
         MetricJob template = MetricJob.fresh(clock.now(), scope, version, true, java.util.Collections.emptyList());
         PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(MetricDailyWorker.class, 1, TimeUnit.DAYS)
-                .setInitialDelay(1, TimeUnit.DAYS).setInputData(new Data.Builder().putAll(encode(template))
-                        .putLong("dailyAnchor", clock.now() + TimeUnit.DAYS.toMillis(1)).build())
+                .setInputData(new Data.Builder().putAll(encode(template))
+                        .putLong("dailyAnchor", clock.now()).build())
                 .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .addTag(tag(scope.channelId(), scope.connectionRevision())).build();
         return WorkManager.getInstance(context).enqueueUniquePeriodicWork("daily/" + tag(scope.channelId(), scope.connectionRevision()),

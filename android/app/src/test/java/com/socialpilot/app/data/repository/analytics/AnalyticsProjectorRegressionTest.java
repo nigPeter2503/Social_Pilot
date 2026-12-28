@@ -153,4 +153,26 @@ public final class AnalyticsProjectorRegressionTest {
         assertThrows(IllegalArgumentException.class, () -> new AnalyticsProjector(STALE_POLICY)
                 .project(query(FOLLOWER.id()), disguised, EvidenceSource.API_THAT, END));
     }
+    @Test public void sharedCollectionDoesNotMakeMillisecondSkewACommonMeasurementWindow() {
+        List<Sample> raw=new ArrayList<>(pair("a",20,0,0,100));
+        for(Sample s:pair("b",10,0,0,100)) {
+            var p=s.provenance();long at=p.observedAt()==START?START+1:END-1;
+            var moved=new MetricSource(p.snapshotId(),p.collectionId(),p.scope(),p.entityId(),p.definitionId(),
+                    p.source(),p.sourceRef(),at,p.observedAtBasis(),p.collectedAt(),p.providerPeriodStart(),p.providerPeriodEnd(),p.providerApiVersion());
+            raw.add(new Sample(s.definition(),s.subject(),s.value(),s.missingReason(),moved,s.alignmentId()));
+        }
+        // Even assigning the same collection ID does not attest that two provider instants coincide.
+        List<Sample> sameCollections=new ArrayList<>();
+        for(Sample s:raw){var p=s.provenance();boolean start=p.observedAt()<=START+1;
+            var common=new MetricSource(p.snapshotId(),start?"same-start-collection":"same-end-collection",p.scope(),p.entityId(),
+                    p.definitionId(),p.source(),p.sourceRef(),p.observedAt(),p.observedAtBasis(),p.collectedAt(),
+                    p.providerPeriodStart(),p.providerPeriodEnd(),p.providerApiVersion());
+            sameCollections.add(new Sample(s.definition(),s.subject(),s.value(),s.missingReason(),common,s.alignmentId()));}
+        var d=project(query(ENGAGEMENT.id(),"a","b"),batch(List.of(post("a",START,null,null),post("b",START,null,null)),sameCollections));
+        assertTrue(d.topPosts().isEmpty());
+        assertTrue(d.topPostExclusions().stream().allMatch(p->p.reason()==CalculationReason.INCOMPATIBLE_PERIOD));
+        assertEquals(2,d.topPostExclusions().size());
+        assertTrue(d.postMetrics().stream().flatMap(p->p.readings().stream()).flatMap(v->v.provenance().stream())
+                .anyMatch(p->p.observedAt()==END-1));
+    }
 }

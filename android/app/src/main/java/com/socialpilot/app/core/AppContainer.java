@@ -72,6 +72,7 @@ public final class AppContainer {
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
     public final MetricCollectionEntryPoints metricCollection;
+    public final MetricScheduleLifecycle metricSchedules;
     public final AnalyticsProductionFactory.Binding analytics;
     /** Shared production v7 store; provider requests still require current scoped capabilities. */
     public final RoomSnapshotDao snapshots;
@@ -201,6 +202,7 @@ public final class AppContainer {
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
         metricCollection = new MetricCollectionEntryPoints(channels,metricAccess,metrics);
+        metricSchedules = new MetricScheduleLifecycle(database,channels,metricCollection,metrics,io);
         AnalyticsProductionFactory.Provider provider = analyticsProvider == null
                 ? new com.socialpilot.app.data.repository.analytics.DefaultAnalyticsProvider() : analyticsProvider;
         analytics = AnalyticsProductionFactory.bind(database, channels,
@@ -227,6 +229,7 @@ public final class AppContainer {
         io.execute(instagram::purgeExpiredEvidence);
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
+        metricSchedules.start();
     }
 
     private void retireMetrics(com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope scope) {

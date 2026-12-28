@@ -23,11 +23,40 @@ public final class MetricCollectionEntryPoints {
             return version==null?null:work.manualRefresh(scope,version,follower,targets);
         }
     }
-    /** Explicit opt-in only, after admission. No subscription is enabled by AppContainer startup. */
+    /** Current channel permission must admit this operation before unique daily work is scheduled. */
     public androidx.work.Operation scheduleDailyFollower(Snapshot.Scope scope){
         synchronized(channels){
             String version=provider.collectionVersion(scope,true,List.of());
             return version==null?null:work.scheduleDailyFollower(scope,version);
         }
+    }
+
+    public static Snapshot.Scope scopeOf(ChannelRepository.Snapshot channel) {
+        if(channel.info.platform != com.socialpilot.app.domain.contract.social.Platform.FACEBOOK
+                && channel.info.platform != com.socialpilot.app.domain.contract.social.Platform.INSTAGRAM)
+            throw new IllegalArgumentException("Unsupported metric platform");
+        var account = channel.info.platform == com.socialpilot.app.domain.contract.social.Platform.FACEBOOK
+                ? com.socialpilot.app.data.remote.social.FollowerRequest.Account.FACEBOOK_PAGE
+                : com.socialpilot.app.data.remote.social.FollowerRequest.Account.INSTAGRAM_PROFESSIONAL;
+        return new Snapshot.Scope(channel.info.platform,account,channel.scope.channelId,
+                channel.info.externalAccountId,channel.scope.connectionRevision);
+    }
+
+    /** IO, exact current revision. Caller supplies persisted owned post IDs, never network-discovered targets. */
+    public int refreshChannel(Snapshot.Scope scope,List<String> nativePosts) {
+        int queued=0;
+        synchronized(channels) {
+            if(manualRefresh(scope,true,List.of())!=null)queued++;
+            var targets=new java.util.ArrayList<MetricJob.PostTarget>();
+            for(String post:List.copyOf(nativePosts)) for(var query:com.socialpilot.app.data.remote.social.PostRequest.Query.values()) {
+                var target=new MetricJob.PostTarget(post,query,null);
+                try {
+                    if(provider.collectionVersion(scope,false,List.of(target))!=null)targets.add(target);
+                } catch(IllegalArgumentException unsupported){ /* This operation needs another platform or explicit period. */ }
+            }
+            for(int start=0;start<targets.size();start+=MetricJob.MAX_TARGETS)
+                if(manualRefresh(scope,false,targets.subList(start,Math.min(start+MetricJob.MAX_TARGETS,targets.size())))!=null)queued++;
+        }
+        return queued;
     }
 }

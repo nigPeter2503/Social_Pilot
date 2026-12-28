@@ -110,6 +110,36 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
             } catch (RuntimeException unavailable) { main.post(() -> { if (!cleared && catalogTicket == choicesGeneration && epoch == scopeEpoch.get()) failed.setValue(true); }); }
         });
     }
+    public void refreshSelected() {
+        var values=choices.getValue();
+        if(values==null||selection<0||selection>=values.size()) {reloadChoices();return;}
+        var selected=values.get(selection).query();
+        long epoch=scopeEpoch.get();
+        app.io.execute(()->{
+            try {
+                int queued=0;
+                for(var queryScope:selected.scopes()){
+                    var channel=app.channels.find(queryScope.channelId());
+                    if(channel==null||channel.scope.connectionRevision!=queryScope.connectionRevision())continue;
+                    var scope=com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(channel);
+                    var posts=new ArrayList<String>();
+                    try(Cursor rows=app.database.getOpenHelper().getReadableDatabase().query(
+                            "SELECT payload FROM published_posts WHERE channelId=?",
+                            new Object[]{scope.channelId()})){
+                        var gson=new com.google.gson.Gson();
+                        while(rows.moveToNext()){
+                            var post=gson.fromJson(rows.getString(0),com.socialpilot.app.data.local.publishedpost.PublishedPost.class);
+                            if(post.scope.connectionRevision==scope.connectionRevision())posts.add(post.externalPostId);
+                        }
+                    }
+                    queued+=app.metricCollection.refreshChannel(scope,posts);
+                }
+                final boolean unavailable=queued==0;
+                main.post(()->{if(!cleared&&epoch==scopeEpoch.get()){reloadChoices();failed.setValue(unavailable);}});
+            } catch(RuntimeException unavailable){main.post(()->{if(!cleared&&epoch==scopeEpoch.get())failed.setValue(true);});}
+        });
+    }
+
     public void select(int position) {
         stop(); selection = position; failed.setValue(false); data.setValue(null);
         List<Selection> current = choices.getValue();
