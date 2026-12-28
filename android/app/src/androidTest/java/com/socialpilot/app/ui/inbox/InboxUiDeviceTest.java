@@ -176,11 +176,43 @@ public class InboxUiDeviceTest {
         }
     }
     @Test public void mainNavigationOpensInbox() {
+        var instrumentation=InstrumentationRegistry.getInstrumentation();
+        var monitor=instrumentation.addMonitor(InboxActivity.class.getName(),null,false);
+        android.app.Activity opened=null;
         try(var screen=ActivityScenario.launch(com.socialpilot.app.ui.MainActivity.class)) {
-            androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.openInbox))
-                    .perform(androidx.test.espresso.action.ViewActions.scrollTo(),androidx.test.espresso.action.ViewActions.click());
-            androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.inboxRoot))
-                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(androidx.test.espresso.matcher.ViewMatchers.isDisplayed()));
+            screen.onActivity(a->{
+                var button=a.findViewById(R.id.openInbox);
+                button.requestRectangleOnScreen(new android.graphics.Rect(0,0,button.getWidth(),button.getHeight()),true);
+            });
+            instrumentation.waitForIdleSync();
+            var visible=new android.graphics.Rect();
+            var center=new float[2];
+            screen.onActivity(a->{
+                var button=a.findViewById(R.id.openInbox);
+                assertTrue("Navigation button must be visible",button.isShown()&&button.getGlobalVisibleRect(visible));
+                assertTrue(button.isEnabled());
+                int[] location=new int[2];button.getLocationOnScreen(location);
+                center[0]=location[0]+button.getWidth()/2f;center[1]=location[1]+button.getHeight()/2f;
+            });
+            // Public input injection keeps an actual touch/navigation check on API37,
+            // where Espresso3.6.1 reflects a removed InputManager hidden API.
+            long down=android.os.SystemClock.uptimeMillis();
+            for(int action:new int[]{android.view.MotionEvent.ACTION_DOWN,android.view.MotionEvent.ACTION_UP}) {
+                var event=android.view.MotionEvent.obtain(down,android.os.SystemClock.uptimeMillis(),action,
+                        center[0],center[1],0);
+                event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+                try {assertTrue("Touch injection rejected",instrumentation.getUiAutomation().injectInputEvent(event,true));}
+                finally {event.recycle();}
+            }
+            opened=instrumentation.waitForMonitorWithTimeout(monitor,5000);
+            assertNotNull("Touch must open InboxActivity",opened);
+            assertEquals(InboxActivity.class,opened.getClass());
+            instrumentation.waitForIdleSync();
+            var inbox=opened;
+            instrumentation.runOnMainSync(()->assertTrue(inbox.findViewById(R.id.inboxRoot).isShown()));
+        } finally {
+            if(opened!=null){var inbox=opened;instrumentation.runOnMainSync(inbox::finish);}
+            instrumentation.removeMonitor(monitor);
         }
     }
 }
