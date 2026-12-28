@@ -99,6 +99,9 @@ public final class MainActivity extends AppCompatActivity {
     private String instagramPublishVersion;
     private OnBackPressedCallback workspaceBack;
     private final Map<String, LinearLayout> draftCards = new HashMap<>();
+    private static final int BRIEF_PAGE_SIZE = 20;
+    private int briefPage;
+    private List<BriefListItem> displayedBriefs = Collections.emptyList();
     private boolean observingNetwork;
     private final ConnectivityManager.NetworkCallback networkCallback =
             new ConnectivityManager.NetworkCallback() {
@@ -162,6 +165,7 @@ public final class MainActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        briefPage = savedInstanceState == null ? 0 : Math.max(0, savedInstanceState.getInt("briefPage", 0));
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         PrototypeChrome.applyInsets(getWindow(), binding.getRoot(), this::updateBriefPrimaryAction);
@@ -614,6 +618,9 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private void renderBriefs(List<BriefListItem> briefs) {
+        displayedBriefs = List.copyOf(briefs);
+        briefPage = Math.min(briefPage, Math.max(0, (briefs.size() - 1) / BRIEF_PAGE_SIZE));
+        int start = briefPage * BRIEF_PAGE_SIZE;
         binding.homeBriefs.removeAllViews();
         binding.briefEditorList.removeAllViews();
         draftCards.clear();
@@ -626,6 +633,8 @@ public final class MainActivity extends AppCompatActivity {
                 LinearLayout recent = addHomeRow(binding.homeBriefs, PrototypeChrome.tile(this,
                         R.drawable.sp_nav_drafts, R.color.sp_inset_surface, R.color.sp_accent, 39), view -> {
                     showPanel(Panel.DRAFTS, true);
+                    briefPage = 0;
+                    renderBriefs(displayedBriefs);
                     LinearLayout card = draftCards.get(item.brief.briefId);
                     if (card != null) reveal(card.getChildAt(0));
                 });
@@ -645,7 +654,9 @@ public final class MainActivity extends AppCompatActivity {
                     }
                 }
             }
+            if (i < start || i >= start + BRIEF_PAGE_SIZE) continue;
             LinearLayout card = addCard(binding.briefEditorList);
+            card.setTag("briefCard:" + item.brief.briefId);
             draftCards.put(item.brief.briefId, card);
             addLabel(card, item.brief.topic, true);
             addLabel(card, briefChannels(item), false);
@@ -676,6 +687,19 @@ public final class MainActivity extends AppCompatActivity {
                 details.setVisibility(show ? View.VISIBLE : View.GONE);
                 toggle.setText(show ? R.string.sp_brief_hide_details : R.string.sp_brief_show_details);
             });
+        }
+        if (briefs.size() > BRIEF_PAGE_SIZE) {
+            LinearLayout paging = new LinearLayout(this);
+            paging.setOrientation(LinearLayout.VERTICAL);
+            binding.briefEditorList.addView(paging);
+            addLabel(paging, getString(R.string.brief_page_status, briefPage + 1,
+                    (briefs.size() + BRIEF_PAGE_SIZE - 1) / BRIEF_PAGE_SIZE), false);
+            MaterialButton previous = addTextAction(paging, getString(R.string.brief_previous_page));
+            previous.setTag("briefPreviousPage"); previous.setEnabled(briefPage > 0);
+            previous.setOnClickListener(view -> { briefPage--; renderBriefs(displayedBriefs); reveal(binding.briefEditorList.getChildAt(0)); });
+            MaterialButton next = addTextAction(paging, getString(R.string.brief_next_page));
+            next.setTag("briefNextPage"); next.setEnabled(start + BRIEF_PAGE_SIZE < briefs.size());
+            next.setOnClickListener(view -> { briefPage++; renderBriefs(displayedBriefs); reveal(binding.briefEditorList.getChildAt(0)); });
         }
     }
 
@@ -849,6 +873,7 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle outState) {
+        outState.putInt("briefPage", briefPage);
         outState.putString(OPEN_PANEL, panel.name());
         outState.putBoolean(START_AFTER_SAVE, startAfterSave);
         outState.putBoolean(RETURN_TO_WELCOME, returnToWelcome);
