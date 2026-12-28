@@ -1,0 +1,181 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.PublishedCommentHandoffDeviceTest:
+INSTRUMENTATION_STATUS: test=instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=missingReadPermissionKeepsPublishedPostWithoutCreatingQuery
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=missingReadPermissionKeepsPublishedPostWithoutCreatingQuery
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxCacheDeviceTest:
+INSTRUMENTATION_STATUS: test=explicitHandlingSurvivesReopenAndRejectsRetiredSelection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=explicitHandlingSurvivesReopenAndRejectsRetiredSelection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxBootstrapDeviceTest:
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: Failed loading specified test class 'com.socialpilot.app.core.InboxBootstrapDeviceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: com.socialpilot.app.core.InboxBootstrapDeviceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.core.InboxBootstrapDeviceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~Pt9DheiZOiFSE3vsq_H8Sw==/com.socialpilot.app.qa.datn1.test-udO6ewNNKHVUZpkpqmXA6w==/base.apk", zip file "/data/app/~~a-Sw-Vq70JIztK-f3ge6Jg==/com.socialpilot.app.qa.datn1-EEK8chiJHFHJ2wBUIOx3dg==/base.apk"],nativeLibraryDirectories=[/data/app/~~Pt9DheiZOiFSE3vsq_H8Sw==/com.socialpilot.app.qa.datn1.test-udO6ewNNKHVUZpkpqmXA6w==/lib/x86_64, /data/app/~~a-Sw-Vq70JIztK-f3ge6Jg==/com.socialpilot.app.qa.datn1-EEK8chiJHFHJ2wBUIOx3dg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 8 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in initializationError(com.socialpilot.app.core.InboxBootstrapDeviceTest):
+java.lang.RuntimeException: Failed loading specified test class 'com.socialpilot.app.core.InboxBootstrapDeviceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: com.socialpilot.app.core.InboxBootstrapDeviceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.core.InboxBootstrapDeviceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~Pt9DheiZOiFSE3vsq_H8Sw==/com.socialpilot.app.qa.datn1.test-udO6ewNNKHVUZpkpqmXA6w==/base.apk", zip file "/data/app/~~a-Sw-Vq70JIztK-f3ge6Jg==/com.socialpilot.app.qa.datn1-EEK8chiJHFHJ2wBUIOx3dg==/base.apk"],nativeLibraryDirectories=[/data/app/~~Pt9DheiZOiFSE3vsq_H8Sw==/com.socialpilot.app.qa.datn1.test-udO6ewNNKHVUZpkpqmXA6w==/lib/x86_64, /data/app/~~a-Sw-Vq70JIztK-f3ge6Jg==/com.socialpilot.app.qa.datn1-EEK8chiJHFHJ2wBUIOx3dg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 8 more
+
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest:
+INSTRUMENTATION_STATUS: test=unrecognizedBytesRejectedBeforeAnyGraphCall
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unrecognizedBytesRejectedBeforeAnyGraphCall
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=jpegMultipartMatchesApproval
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=jpegMultipartMatchesApproval
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pngMultipartMatchesApproval
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pngMultipartMatchesApproval
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.665
+There was 1 failure:
+1) initializationError(com.socialpilot.app.core.InboxBootstrapDeviceTest)
+java.lang.RuntimeException: Failed loading specified test class 'com.socialpilot.app.core.InboxBootstrapDeviceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: com.socialpilot.app.core.InboxBootstrapDeviceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.core.InboxBootstrapDeviceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~Pt9DheiZOiFSE3vsq_H8Sw==/com.socialpilot.app.qa.datn1.test-udO6ewNNKHVUZpkpqmXA6w==/base.apk", zip file "/data/app/~~a-Sw-Vq70JIztK-f3ge6Jg==/com.socialpilot.app.qa.datn1-EEK8chiJHFHJ2wBUIOx3dg==/base.apk"],nativeLibraryDirectories=[/data/app/~~Pt9DheiZOiFSE3vsq_H8Sw==/com.socialpilot.app.qa.datn1.test-udO6ewNNKHVUZpkpqmXA6w==/lib/x86_64, /data/app/~~a-Sw-Vq70JIztK-f3ge6Jg==/com.socialpilot.app.qa.datn1-EEK8chiJHFHJ2wBUIOx3dg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 8 more
+
+FAILURES!!!
+Tests run: 8,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
