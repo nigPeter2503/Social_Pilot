@@ -269,12 +269,17 @@ public abstract class CommentAdapter {
         Binding current = connections.current(r.channelId);
         CommentPageResult denied = admission(r, current);
         if (denied != null) return denied;
+        // ConnectionSource still validates the complete pinned grant and owned target.
+        // A sibling first-page request can promote only the read capability during this GET.
+        boolean promoted = sent.firstReadProbe && !current.firstReadProbe
+                && sent.readCapability.availability == CapabilityAvailability.UNVERIFIED
+                && current.readCapability.availability == CapabilityAvailability.AVAILABLE;
         if (!Objects.equals(sent.channel.tokenReference, current.channel.tokenReference)
                 || !sent.bindingId.equals(current.bindingId)
                 || !Objects.equals(sent.postThreadEvidenceRef, current.postThreadEvidenceRef)
                 || sent.maxPageSize != current.maxPageSize
-                || sent.firstReadProbe != current.firstReadProbe
-                || !sameCapability(sent.readCapability, current.readCapability)
+                || !promoted && (sent.firstReadProbe != current.firstReadProbe
+                    || !sameCapability(sent.readCapability, current.readCapability))
                 || !sameCapability(sent.replyCapability, current.replyCapability)
                 || sent.permissionEvidence != current.permissionEvidence
                 || !sent.itemEvidence.equals(current.itemEvidence)) return fail(Failure.SCOPE_MISMATCH);

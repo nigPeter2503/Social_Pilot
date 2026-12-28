@@ -130,8 +130,15 @@ public final class ChannelCommentAccess {
                         if (capability.operation == SocialOperation.READ_COMMENTS) previous = capability;
                     if (!channels.recordVerifiedCapability(pinned.get(), previous, new ChannelCapability(
                             SocialOperation.READ_COMMENTS, CapabilityAvailability.AVAILABLE,
-                            sent.firstReadProbe ? "SP041_FIRST_PAGE_VERIFIED" : sent.readCapability.reasonCode, verifiedAt)))
-                        throw new IllegalStateException("Comment grant changed before verification commit");
+                            sent.firstReadProbe ? "SP041_FIRST_PAGE_VERIFIED" : sent.readCapability.reasonCode, verifiedAt))) {
+                        // Another post may have verified this exact grant while our GET was in flight.
+                        // A failed CAS alone does not distinguish that promotion from revocation.
+                        var current = channels.find(sent.channel.channelId);
+                        if (current == null || !current.connected() || !pinned.get().sameGrant(current)
+                                || current.capability(SocialOperation.READ_COMMENTS).availability
+                                    != CapabilityAvailability.AVAILABLE)
+                            throw new IllegalStateException("Comment grant changed before verification commit");
+                    }
                 }
             }
         };

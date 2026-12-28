@@ -154,6 +154,23 @@ public final class CommentBootstrapFlowDeviceTest {
         assertEquals(1,calls.get());assertEquals(CapabilityAvailability.UNVERIFIED,channels.find(q.channelId).capability(SocialOperation.READ_COMMENTS).availability);
         assertTrue(store.inboxQueries().isEmpty());
     }
+    @Test public void permissionDenialDuringReadIsNotASiblingPromotion() throws Exception {
+        var channel=grant(false,"deny-in-flight",true);var q=access.bootstrapPostQuery(post(channel),comments);
+        onRead=()->channels.recordCapability(channel.scope,new ChannelCapability(SocialOperation.READ_COMMENTS,
+                CapabilityAvailability.PERMISSION_REQUIRED,"QA_DENIED","2026-12-28T00:00:00Z"));
+        assertNotEquals(CommentSyncCoordinator.State.COMPLETE,refresh(q).state());
+        assertEquals(CapabilityAvailability.PERMISSION_REQUIRED,
+                channels.find(q.channelId).capability(SocialOperation.READ_COMMENTS).availability);
+        assertTrue(comments.loadCached(q,CommentStore.Handled.ALL).rows().isEmpty());
+    }
+    @Test public void ownershipEvidenceChangeDuringReadRejectsLatePage() throws Exception {
+        var channel=grant(false,"ownership",true);var target=post(channel);
+        var q=access.bootstrapPostQuery(target,comments);
+        onRead=()->assertEquals(PublishedPostRepository.Status.COMMITTED,posts.revalidateOwnership(
+                new PublishedPostInput.Ownership(target.scope,target.externalPostId,"qa-owner-replaced"),2000).status);
+        assertNotEquals(CommentSyncCoordinator.State.COMPLETE,refresh(q).state());
+        assertTrue(comments.loadCached(q,CommentStore.Handled.ALL).rows().isEmpty());
+    }
     @Test public void cancelBeforeResponseDoesNotVerifyOrDeliver() throws Exception {
         var channel=grant(false,"cancel",true);var q=access.bootstrapPostQuery(post(channel),comments);
         var entered=new CountDownLatch(1);var release=new CountDownLatch(1);var callbacks=new AtomicInteger();
