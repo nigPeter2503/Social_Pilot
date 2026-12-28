@@ -64,8 +64,8 @@ public final class CommentBootstrapFlowDeviceTest {
     private ChannelRepository.Snapshot grant(boolean ig,String session,boolean scoped){
         List<String> scopes=scoped?ig?List.of("pages_read_engagement","instagram_basic","instagram_manage_comments")
                 :List.of("pages_read_engagement","pages_read_user_content"):List.of();
-        return channels.save(new OAuthExchangeResponse(session,ig?"INSTAGRAM":"FACEBOOK",ig?"qa-ig":"qa-page",ig?"PROFESSIONAL":"PAGE","QA",
-                "synthetic-not-a-token",null,"Bearer",null,ig?"qa-linked-page":null,scopes,"v27.0"));
+        return channels.save(new OAuthExchangeResponse(session,ig?"INSTAGRAM":"FACEBOOK",ig?"111111":"qa-page",ig?"PROFESSIONAL":"PAGE","QA",
+                "synthetic-not-a-token",null,"Bearer",null,ig?"222222":null,scopes,"v27.0"));
     }
     private PublishedPost post(ChannelRepository.Snapshot channel){
         var scope=PublishedPostScope.from(channel.info);
