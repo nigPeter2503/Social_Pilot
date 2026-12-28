@@ -1,0 +1,26 @@
+{
+  "base": "4ba39fe618495bf74923dffafd36a7ca3b880d23",
+  "files": [
+    {
+      "path": "android/app/src/metricTest/java/com/socialpilot/app/core/Sp046ObservedConsumerDraft.java",
+      "sha256": "5747894f3c9a938256be5b84c03ccde52594660f45ff78af63dc8f6055a6a957"
+    },
+    {
+      "path": "android/app/src/test/java/com/socialpilot/app/core/Sp046ObservedConsumerDraftTest.java",
+      "sha256": "5ae329f91089e2a9daff6d93c995397049669f9c9ada87861cb76b77f2a1e79a"
+    },
+    {
+      "path": "scripts/sp046-observed-follower-protocol.cjs",
+      "sha256": "23a8a36be22d40e98b9c4913ef7991e54c3dcef1e9cf5445bbb31427677f6013"
+    },
+    {
+      "path": "scripts/sp046-observed-follower-protocol.test.cjs",
+      "sha256": "f6f368c499c78fa559229490ab9071a2923b694b76a88119b478526cd4c04514"
+    },
+    {
+      "path": "docs/contracts/sp046-observed-consumer-0.2.0-draft.json",
+      "sha256": "ed1b2926b05ba47f7051fc0386163b57774389a7def70ad9f223727966eab9ab"
+    }
+  ],
+  "sourceScope": "test-only DTO draft + offline host protocol; production/schema/UI source unchanged"
+}

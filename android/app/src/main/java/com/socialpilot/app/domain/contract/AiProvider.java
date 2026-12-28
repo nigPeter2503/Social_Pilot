@@ -8,9 +8,11 @@ public interface AiProvider {
         void onEvent(AiEvent event);
 
         /**
-         * Asked by the attempt right before it attaches a provider call, under its own lock. False
-         * means the owner already revoked dispatch (for example a session cancel): the attempt
-         * must not send and ends CANCELLED without dispatch. Must be fast and must not block.
+         * Asked by the attempt under its own lock, right before it attaches a provider call and again
+         * once the connection is open but before any request byte is written. False means the owner
+         * already revoked dispatch (for example a session cancel or withdrawn fallback consent): the
+         * attempt must not send and ends CANCELLED without dispatch. Must be fast, must not block and
+         * may be asked more than once.
          */
         default boolean mayDispatch() {
             return true;

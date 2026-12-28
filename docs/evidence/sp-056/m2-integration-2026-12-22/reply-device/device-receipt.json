@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-22T13:06:02.3241793+07:00",
+  "package": "com.socialpilot.app.qa.tv4m2",
+  "serial": "emulator-5554",
+  "api": "37",
+  "sharedCases": 14,
+  "regressionCases": 17,
+  "httpsCases": 6,
+  "seedCases": 1,
+  "recoverCases": 1,
+  "seedPid": "20569",
+  "restorePid": "20637",
+  "forceStopBetweenPhases": true,
+  "seedMayAlreadyHaveExitedAfterInstrumentation": true,
+  "appSha256": "209926847b31471d835968b8c22ad3a5fd1aeb595be98b3e1c7cc4c89aa8a5db",
+  "testApkSha256": "229107a854a8df19b17872cdc7eadd7ef03323cb15aa65158e09c11dc1ed5914",
+  "realMetaCalls": 0,
+  "realAiCalls": 0,
+  "productionBinding": false
+}

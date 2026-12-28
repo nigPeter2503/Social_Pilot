@@ -1,0 +1,18 @@
+{
+  "kind": "REAL_SQLITE_CANDIDATE_DDL_CONTRACT_ONLY",
+  "checks": [
+    "raw-attempt-FK-full-six-fields",
+    "raw-sample-FK-full-three-fields",
+    "missing-raw-attempt-or-half-sample-is-rejected",
+    "referenced-raw-prune-is-blocked",
+    "ordinal-two-failure-rolls-back-metrics-and-inputs",
+    "scope-admission-order-unique",
+    "foreign-key-index-column-order",
+    "coordinated-ref-delete-before-raw-preserves-B"
+  ],
+  "passed": 8,
+  "productionSchemaVersionChanged": false,
+  "roomRuntime": "NOT_RUN",
+  "collectorRuntime": "NOT_RUN",
+  "promotionAndLastGoodRuntime": "NOT_RUN"
+}

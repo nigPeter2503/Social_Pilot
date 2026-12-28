@@ -1,0 +1,107 @@
+{
+  "schema": "tv4-b0-preflight/1",
+  "id": "E088",
+  "state": "QA_INPUT_READY_LIVE_B0_WAIT_OWNER",
+  "at": "2026-12-18T11:13:29.186Z",
+  "source": {
+    "kind": "UNMERGED_COMPOSITION_NOT_RELEASED_SHA",
+    "main": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "parents": [
+      {
+        "pr": 152,
+        "head": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5"
+      },
+      {
+        "pr": 149,
+        "head": "a8763ff314a41e43d6de469af912c24e991e5273"
+      },
+      {
+        "pr": 150,
+        "head": "29735d7961d08185a495308933fc8158a08e76f6"
+      },
+      {
+        "pr": 127,
+        "head": "1865e71913220e36aa01d2e35b732a37a2f09404"
+      },
+      {
+        "pr": 151,
+        "head": "3310439c0da304d515bbb28a33a22420060cca92"
+      }
+    ],
+    "manifestFile": "docs/evidence/sp-056/lifecycle-2026-12-18/source-manifest.json",
+    "manifestSha256": "51c4a90169245a7cc07e642bbede341e076024bfd5d1075f2c2d1b840199344d"
+  },
+  "package": "com.socialpilot.app.qa.composition",
+  "testPackage": "com.socialpilot.app.qa.composition.test",
+  "artifacts": [
+    {
+      "fileName": "app-debug.apk",
+      "localPath": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/composition/app-debug.apk",
+      "sha256": "9ae867270631a0b7c868a91d0466b519d3a6b500e22abfa02a7c0e2d47bbca7f",
+      "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+      "bytes": 12242561
+    },
+    {
+      "fileName": "app-debug-androidTest.apk",
+      "localPath": "D:\\CNTT\\mobile\\tmp\\execute-next-20261218/artifacts/composition/app-debug-androidTest.apk",
+      "sha256": "4804ff58453b581a8616d0ce30686a5a88944a72626b3c3e8d0326709463b91c",
+      "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+      "bytes": 1989060
+    }
+  ],
+  "api": [
+    23,
+    36
+  ],
+  "scope": "Synthetic candidate/offline fixture only. No live target or GET request.",
+  "targets": {
+    "composer": {
+      "account": "qa-owner-a",
+      "channel": "a",
+      "revision": 1,
+      "post": "qa-post",
+      "comment": "qa-comment",
+      "context": "MO_PHONG/test-source/test-content/test-tone"
+    },
+    "report": {
+      "channel": "zz-report-<runId>",
+      "revision": 1,
+      "reportPeriod": "2026-12-07..2026-12-14",
+      "reportZone": "Asia/Ho_Chi_Minh",
+      "reportLanguage": "vi",
+      "formWeek": "2026-11-30",
+      "formZone": "UTC",
+      "formLanguage": "en",
+      "snapshot": "s1",
+      "note": "These two form/history periods are synthetic, not a complete real two-week report dataset."
+    }
+  },
+  "phases": [
+    {
+      "name": "OFFLINE_FEATURE_INBOX",
+      "state": "PASS_API23_36",
+      "getRequests": []
+    },
+    {
+      "name": "REAL_READ_B0",
+      "state": "WAIT_OWNER",
+      "getRequests": null
+    },
+    {
+      "name": "REAL_REPLY_AUTO_AI",
+      "state": "NOT_AUTHORIZED",
+      "getRequests": []
+    }
+  ],
+  "ownerFieldsStillRequired": [
+    "Minh: actual approved installation/source SHA + APK/hash/signer/package binding for live B0, current channel/revision and authorized post/comment/parent/continuity scope.",
+    "Minh: approve exact per-phase GET list and grant/source/retention/deletion boundaries. Existing READ/REPLY manualqa18/12 is acknowledged, not extended to a new installation.",
+    "Minh/Thiện: current common Android/backend RC, external HTTPS endpoint, Meta callback, devices/model/API and install/upgrade/second-device results.",
+    "Đạt: producer source/content/tone version and grant/parent/continuity + trustedclock/key-marker binding; report P1/P2 complete coverage and AI rights as applicable."
+  ],
+  "remoteDownload": "These composite QA APKs are local artifacts; no remote-download or recipient-install claim. Rebuild from pinned parents/manifest or use an independently verified CI artifact with its own source/hash/signer.",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "liveCalls": 0
+}

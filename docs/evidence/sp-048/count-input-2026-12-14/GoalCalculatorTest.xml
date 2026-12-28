@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.goal.GoalCalculatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-13T17:33:00.438Z" hostname="BOB35306" time="0.003">
+  <properties/>
+  <testcase name="engagementOracleAndCoverageRemainSeparate" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.002"/>
+  <testcase name="followerHandComputedOracleIsUnclamped" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.0"/>
+  <testcase name="newRevisionSecondScopeCancelAndReconnectDropOldCallbacks" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.001"/>
+  <testcase name="incompatibleDefinitionUnitCohortAndOverlappingDeltaAreRejected" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.0"/>
+  <testcase name="invalidInputsSaveZeroGoalsInFakeRepository" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.0"/>
+  <testcase name="missingStaleResetAndScopeNeverBecomeReached" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.0"/>
+  <testcase name="halfOpenWindowExcludesExactEndAndLaterSamplesAndSortsSources" classname="com.socialpilot.app.domain.goal.GoalCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

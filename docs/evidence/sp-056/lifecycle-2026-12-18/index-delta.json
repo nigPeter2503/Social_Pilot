@@ -1,0 +1,67 @@
+{
+  "previous": "E001–E081 preserved",
+  "evidence": [
+    {
+      "id": "E082",
+      "pr": 152,
+      "head": "0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/0eba2a4137ef044d24ecb8bcf8601d84f91d1dd5/docs/evidence/sp-050/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp050-execution.json",
+      "sha256": "b2aded21d81ce577bf2a417443df6fb2983161d87a85581bd7e60fc7689424ce",
+      "scope": "Sửa mất channel/form và báo cáo lịch sử sau ordinary-app SIGKILL. Bundle chỉ chứa định danh; nạp lại lịch sử từ SQLite qua current authority. Lịch sử khác kỳ/zone/ngôn ngữ với form vẫn khôi phục đúng; không generate/AI lại.",
+      "acceptance": false
+    },
+    {
+      "id": "E083",
+      "pr": 149,
+      "head": "a8763ff314a41e43d6de469af912c24e991e5273",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a8763ff314a41e43d6de469af912c24e991e5273/docs/evidence/sp-043/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp043-execution.json",
+      "sha256": "6dd7f5e31134c8a9469e60745d254470aeb253d1a6400397411c23bf788313b0",
+      "scope": "Chứng minh dialog composer thực sau ordinary-app SIGKILL: chọn lại comment synthetic, exact draft/approval, đổi B không lộ draft A; authority bị từ chối thì rỗng và không cho suggest/approve. Inbox filter/cache và offline cache qua PID mới đã chạy riêng.",
+      "acceptance": false
+    },
+    {
+      "id": "E084",
+      "pr": 150,
+      "head": "29735d7961d08185a495308933fc8158a08e76f6",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/29735d7961d08185a495308933fc8158a08e76f6/docs/evidence/sp-048/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp048-execution.json",
+      "sha256": "715c7f115301d18110c43a39861292265f4446ff15c2f9f56f733362e8f42b05",
+      "scope": "SIGKILL khi outer SQLite transaction đang mở: rollback goal revision và delete B chưa commit; baseline A/r1, A/r2 và B còn nguyên, cleanup có scope.",
+      "acceptance": false
+    },
+    {
+      "id": "E085",
+      "pr": 127,
+      "head": "1865e71913220e36aa01d2e35b732a37a2f09404",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/1865e71913220e36aa01d2e35b732a37a2f09404/docs/evidence/sp-046/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp046-execution.json",
+      "sha256": "2909ae91097e599eb2b931b2925f8d75bc05d5f011355cf53ea16438433a93d4",
+      "scope": "SIGKILL khi outer SQLite transaction đang mở: rollback completion và delete B chưa commit; pending được INTERRUPTED đúng một lần, last-good/raw/as-of giữ nguyên, B/r+1 còn nguyên.",
+      "acceptance": false
+    },
+    {
+      "id": "E086",
+      "pr": 151,
+      "head": "3310439c0da304d515bbb28a33a22420060cca92",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/3310439c0da304d515bbb28a33a22420060cca92/docs/evidence/sp-044/lifecycle-2026-12-18/execution.json",
+      "capturedFile": "docs/evidence/sp-056/lifecycle-2026-12-18/sp044-execution.json",
+      "sha256": "379c0591a5e4ac25cb5c9616f229378ed0cf40786fc11382dce131286375704c",
+      "scope": "Manual/auto cùng comment tranh shared SQLite claim trên hai connection: đúng một reservation/attempt/dispatch, exact payload, lost result giữ UNKNOWN/quota và chặn retry. SIGKILL transaction settlement chưa commit rollback về DISPATCHING/RESERVED rồi recover UNKNOWN, config OFF.",
+      "acceptance": false
+    }
+  ],
+  "composition": {
+    "id": "E087",
+    "file": "docs/evidence/sp-056/lifecycle-2026-12-18/execution.json"
+  },
+  "b0": {
+    "id": "E088",
+    "file": "docs/evidence/sp-056/lifecycle-2026-12-18/b0-preflight.json",
+    "acceptance": false
+  },
+  "canonical": 65,
+  "rows": 46,
+  "accepted": 0
+}

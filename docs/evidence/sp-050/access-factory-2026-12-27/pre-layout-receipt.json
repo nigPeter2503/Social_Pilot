@@ -1,0 +1,248 @@
+{
+  "schema": "tv4-execution/1",
+  "task": "task7",
+  "receiptWrittenUtc": "2026-12-28T03:48:34.110Z",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "executionSource": "9dff15179b52bb750e6d5b26260a46e30c95fee4",
+  "currentHeadAtCapture": "9dff15179b52bb750e6d5b26260a46e30c95fee4",
+  "artifacts": [
+    {
+      "role": "app",
+      "workspacePath": "tmp/tv4-task7-report/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "d2f65d093a9eb187b161eaa8cf03dce007b72dd4f3d36ee6dd6feacbc80278fe",
+      "committed": false
+    },
+    {
+      "role": "testApk",
+      "workspacePath": "tmp/tv4-task7-report/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "026ce9e158324edc1c0ef2016606c1707f0c0813dee436c26cd790651c288530",
+      "committed": false
+    }
+  ],
+  "packages": [
+    "com.socialpilot.app.qa.nghireport"
+  ],
+  "environment": {
+    "serial": "emulator-5560",
+    "avd": "Pixel_9",
+    "api": 37,
+    "readOnly": true,
+    "createdByThisSession": true
+  },
+  "jvm": {
+    "tests": 1131,
+    "suites": 113,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "0 errors, 120 warnings",
+  "logs": [
+    {
+      "file": "tv4-task7-checks.txt",
+      "sha256": "9df2b8c57be7dd536bd67c932715e974df3ddccfb8d97f766a4706950f2b5ff8",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task7-device.txt",
+      "sha256": "4f62824d56f65388c15313d8959c2c47b7f733cf9744b9056cb71aac6dc82d2c",
+      "gradle": null,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 1,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "conditionalFactoryPreservesTypedFrozenSourceAndHistoryWithWithdrawnAuthority",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "atomicReportReplayCancelAndRestartHistory",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "sourceFailureRollsBackAndDeleteKeepsOtherScope",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues",
+          "status": -2
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "openingScreenDoesNotClaimAUserCancellation",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportUiDeviceTest",
+          "test": "actualScreenRendersValidatedReportAndUnavailableState",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest",
+          "test": "lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks",
+          "status": -4
+        }
+      ]
+    },
+    {
+      "file": "tv4-task7-final-checks.txt",
+      "sha256": "f60fd0819c6115396b3c4a893bc7a2e4eca596183799b613d72a24dd52d1b0cc",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task7-final-device.txt",
+      "sha256": "ec9460831cefdb9c8ae7f1d2510c411c0ffd3902b6b0b857e0645c08520af0f8",
+      "gradle": null,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 1,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "conditionalFactoryPreservesTypedFrozenSourceAndHistoryWithWithdrawnAuthority",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "atomicReportReplayCancelAndRestartHistory",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "sourceFailureRollsBackAndDeleteKeepsOtherScope",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+          "test": "conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "openingScreenDoesNotClaimAUserCancellation",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+          "test": "screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportUiDeviceTest",
+          "test": "actualScreenRendersValidatedReportAndUnavailableState",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest",
+          "test": "lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks",
+          "status": -4
+        }
+      ]
+    },
+    {
+      "file": "tv4-task7-ordinary.txt",
+      "sha256": "39bcab3c533c113922b884c97b24938e37696d2bad2644187ef814f169c32b7f",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest",
+          "test": "lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task7-seed.txt",
+      "sha256": "88e7a246cccf97bb389edc609bbdf0c15fc5bdc014eda91af1884973d74d149e",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreProcessDeathTest",
+          "test": "seedAndRecoverInNewProcess",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task7-recover.txt",
+      "sha256": "056f19ba028e93d05cd300b6d4f19fe5720b67788998268ab1b9c1df314ce2ad",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.ReportStoreProcessDeathTest",
+          "test": "seedAndRecoverInNewProcess",
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "counting": "Candidate schema/version fixture only; no Room14 release. Mock gateway/common ledger, no paid inference. Seed/recover phases never summed as independent methods.",
+  "remainingGates": [
+    "GOAL_V13_MERGED",
+    "REPORT_ENTITIES_EXPORT_AND_PRODUCTION_MIGRATION_VALIDATION",
+    "P1_DATASET",
+    "P2_WEEKLY_COVERAGE",
+    "RIGHTS_SOURCE_LINKAGE_TASK_AI_RUNTIME"
+  ],
+  "metaCalls": 0,
+  "paidAiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false
+}

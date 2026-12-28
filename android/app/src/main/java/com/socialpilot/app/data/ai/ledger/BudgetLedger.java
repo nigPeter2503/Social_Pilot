@@ -259,6 +259,19 @@ public final class BudgetLedger implements AttemptLedger {
         return result;
     }
 
+    /** Read-only lookup for a checkpoint. Never resolve a reused ID outside the original scope. */
+    public UsageRecord usageForStep(String requestId, String sessionId, String channelId,
+                                    long connectionRevision, String stepId) {
+        if (requestId == null) return null;
+        return store.inTransaction(() -> {
+            AttemptEntity row = store.find(requestId);
+            if (row == null || !requestId.equals(row.requestId) || !sessionId.equals(row.sessionId)
+                    || !channelId.equals(row.channelId) || !stepId.equals(row.stepId)
+                    || !Long.valueOf(connectionRevision).equals(row.connectionRevision)) return null;
+            return toRecord(row);
+        });
+    }
+
     /** Attempts with scope metadata; in-flight and interrupted ones read as UNCERTAIN. */
     @Override
     public List<UsageRecord> forMonth(String monthKey) {

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.ByokKeyVerifierTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:09.956Z" hostname="BOB35306" time="2.137">
+  <properties/>
+  <testcase name="retryAfterZeroOn503StillUsesOnlyOneRequest" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.058"/>
+  <testcase name="wrongOrRevokedKeyIsInvalid" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.054"/>
+  <testcase name="productionEndpointsAreFixedHttpsProviderHosts" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.018"/>
+  <testcase name="transientProviderStatesDoNotDescribeTheKey" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.046"/>
+  <testcase name="successPageThatIsNotProviderJsonIsNotProof" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.043"/>
+  <testcase name="geminiBadRequestWithoutKeyReasonIsNotReportedAsWrongKey" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.026"/>
+  <testcase name="missingPermissionIsSeparateFromWrongKey" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.025"/>
+  <testcase name="cancelInterruptsInFlightCheck" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.05"/>
+  <testcase name="geminiKeyTravelsOnlyInApiKeyHeader" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.035"/>
+  <testcase name="onlyDefiniteOutcomesDescribeTheKey" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.011"/>
+  <testcase name="statusBasedOutcomesDoNotDependOnTheBodyArriving" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="1.507"/>
+  <testcase name="redirectIsNotFollowedAndKeyIsNotForwarded" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.013"/>
+  <testcase name="networkFailuresAreNotInvalidKeys" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.233"/>
+  <testcase name="openAiKeyTravelsOnlyInBearerHeader" classname="com.socialpilot.app.data.ai.ByokKeyVerifierTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 12:57:10 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[54547] connection from /127.0.0.1 didn't make a request
+Dec 22, 2026 12:57:12 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[54562] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

@@ -1,0 +1,30 @@
+{
+  "sp": "sp050",
+  "serial": "emulator-5590",
+  "mode": "green-report",
+  "classes": "com.socialpilot.app.feature.ReportFlowDeviceTest,com.socialpilot.app.feature.ReportStoreDeviceTest,com.socialpilot.app.feature.ReportUiDeviceTest",
+  "actual": "PASS",
+  "expected": "PASS",
+  "installed": [
+    {
+      "package": "com.socialpilot.app.qa.sp050",
+      "apkPath": "/data/app/~~WcBkV3ePw_ullseb-mqPGg==/com.socialpilot.app.qa.sp050-cMeiXV8EqoY-3t_gexCxeQ==/base.apk",
+      "sha256": "a250fd1e8b193e7c5e450d9e557fe34af25e32b35d9bdbde1477193c11ee7a0f",
+      "bytes": 10852433,
+      "verified": true
+    },
+    {
+      "package": "com.socialpilot.app.qa.sp050.test",
+      "apkPath": "/data/app/~~Bb2kVHnqs_u6UHV4gtK3NQ==/com.socialpilot.app.qa.sp050.test-rGjthENCE3X410Lk24L0BA==/base.apk",
+      "sha256": "5f35f4201b707b5f332f21346c83f9555ffe37b521900fe86e6e1c91cc3b5864",
+      "bytes": 1865623,
+      "verified": true
+    }
+  ],
+  "passed": 8,
+  "skipped": 0,
+  "failed": 0,
+  "log": "sp050-emulator-5590-green-report.txt",
+  "logSha256": "858ce6499a6b769f2c40acbc4cf64e81727153f05cbdda4771b21dec22aca557",
+  "at": "2026-12-18T12:44:51.204Z"
+}

@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-15",
+  "zone": "Asia/Saigon",
+  "main": "5937fa642b7597f98fb462dd4e1828729f395e7a",
+  "baseHead": "414b3dfa1b4e3f68d34bc0639bfb3477ddfdcc99",
+  "sourceKind": "Working tree content manifest; publication commit recorded by external execution receipt",
+  "sp": "sp050",
+  "counts": {
+    "failures": 0,
+    "skipped": 0,
+    "errors": 0,
+    "tests": 833
+  },
+  "lintErrors": 0,
+  "lintWarnings": 73,
+  "fullCommand": "--offline --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest",
+  "suites": [
+    {
+      "failures": 0,
+      "name": "com.socialpilot.app.data.report.WeeklyReportServiceTest",
+      "skipped": 0,
+      "errors": 0,
+      "tests": 12
+    },
+    {
+      "failures": 0,
+      "name": "com.socialpilot.app.domain.report.WeeklyLeafIdentityTest",
+      "skipped": 0,
+      "errors": 0,
+      "tests": 3
+    },
+    {
+      "failures": 0,
+      "name": "com.socialpilot.app.domain.report.WeeklyReportTest",
+      "skipped": 0,
+      "errors": 0,
+      "tests": 11
+    }
+  ],
+  "apkSha256": "EFB56BA037B2C2058C33ABCF815D4998096E9CF92A713F7EDCE4547FF0083050",
+  "deviceRun": false,
+  "metaCalls": 0,
+  "realAi": 0,
+  "log": "sp050-final-checks.log",
+  "sourceManifest": [
+    {
+      "sp": "sp050",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklyLeafIdentity.java",
+      "sha256": "0352aacb82ad68719df0809bb4692d168b803bc67594f02d395eac07bdcdd5d5"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklyReportEnvelope.java",
+      "sha256": "b31470e3d6190d03de1d166414c08b81abb1b835615c0e9189d7c6285c7b8c07"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklyReportValidator.java",
+      "sha256": "35a9e05335827ac1197e0c47c311e91c8988bc0bf4c3e8e41633977fe0131f44"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/main/java/com/socialpilot/app/domain/report/WeeklySource.java",
+      "sha256": "e6080738b1a4596342819df7f6816c14c216a1384bf649d4175c2864948fabd3"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/report/WeeklyLeafIdentityTest.java",
+      "sha256": "fa4e0167acbc4c05bb640115be4d8ab9d3c7ffbc1b95c5bfb43063a21fc9e151"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/report/WeeklyReportTest.java",
+      "sha256": "b32634e579ef88a36536044b2ee2859f58742ab73617371ae0d2ca55910a18bc"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/main/java/com/socialpilot/app/data/report/WeeklyReportService.java",
+      "sha256": "c1b6bd513b7fb6b17bb35ce25427593d9d9ca824faf5754564f5b5f7fd971cde"
+    },
+    {
+      "sp": "sp050",
+      "path": "android/app/src/test/java/com/socialpilot/app/data/report/WeeklyReportServiceTest.java",
+      "sha256": "879ae331c7163ce0d8072c1fbe92c67aade875aba3c6f11b953b3e3e3e3ce03b"
+    }
+  ],
+  "priorFailure": "Full regression detected excluded evidence ordering change; fixed deterministic payload tie-break and reran all four tasks. Previous failure retained externally.",
+  "roomRestart": "NOT_RUN",
+  "ui": "NOT_RUN",
+  "sharedSchemaChanged": false
+}

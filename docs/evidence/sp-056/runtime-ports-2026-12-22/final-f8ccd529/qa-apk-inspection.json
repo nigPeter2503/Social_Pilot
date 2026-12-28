@@ -1,0 +1,37 @@
+{
+  "inspectedAt": "2026-12-22T15:28:57.6714210+00:00",
+  "artifactKind": "instrumentation-fixture",
+  "artifact": {
+    "path": "D:\\CNTT\\mobile\\tmp\\tv4-reply-m2-20261222\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+    "url": "",
+    "sha256": "7d6354cc80c7c99d962324a3e4fb9d5c0e9f01d47e04bb752d7151aa040ef5fb",
+    "bytes": 10824204
+  },
+  "applicationId": "com.socialpilot.app.qa.replyports",
+  "versionName": "0.1.0",
+  "versionCode": "1",
+  "buildVariant": "debug",
+  "variantEvidence": "adjacent Gradle output-metadata.json; not embedded in APK",
+  "signerSha256": [
+    "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  ],
+  "signatureVerified": true,
+  "inspectedSourceHead": "f8ccd529a4048d566d0613ff3816e9a05072d096",
+  "sourceDirty": false,
+  "androidSourceSha": null,
+  "sourceArtifactBinding": "UNVERIFIED: inspection is not a build receipt",
+  "preflightReady": false,
+  "status": "BLOCKED",
+  "bindingsPresent": [
+    "candidate Inbox/composer/dispatcher/transport/Reader/SQLite implementation; E104 fixture evidence"
+  ],
+  "bindingsMissing": [
+    "AppContainer authority/drafts/sender",
+    "release schema/migration/slot",
+    "key/shared claim/quota",
+    "scope lock/identity/clock",
+    "lifecycle recovery/settlement"
+  ],
+  "testScope": "APK metadata/signature inspection only; no install, Meta or AI call",
+  "upgradeAssessment": "Compare all signer SHA256 values with installed APK; no upgrade compatibility claim"
+}

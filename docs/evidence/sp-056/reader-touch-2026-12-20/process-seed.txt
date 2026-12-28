@@ -1,0 +1,6 @@
+
+com.socialpilot.app.ui.inbox.InboxTouchRestoreFixtureTest:.
+
+Time: 4.076
+
+OK (1 test)

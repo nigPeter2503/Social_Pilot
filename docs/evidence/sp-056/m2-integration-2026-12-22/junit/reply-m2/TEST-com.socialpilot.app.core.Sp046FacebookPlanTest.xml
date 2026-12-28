@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.core.Sp046FacebookPlanTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:03:49.418Z" hostname="BOB35306" time="0.008">
+  <properties/>
+  <testcase name="numericOrMalformedIdentityIsNotAnOwnerAttestation" classname="com.socialpilot.app.core.Sp046FacebookPlanTest" time="0.002"/>
+  <testcase name="unknownPhasesAndUnapprovedEndpointsCannotBeSelected" classname="com.socialpilot.app.core.Sp046FacebookPlanTest" time="0.002"/>
+  <testcase name="errorOrNonSuccessResponseNeverAuthorizesImport" classname="com.socialpilot.app.core.Sp046FacebookPlanTest" time="0.001"/>
+  <testcase name="missingOrWrongOwnerNeverAuthorizesImport" classname="com.socialpilot.app.core.Sp046FacebookPlanTest" time="0.0"/>
+  <testcase name="exactOrderHasOneOwnerAndThreeRequestsPerMetric" classname="com.socialpilot.app.core.Sp046FacebookPlanTest" time="0.0"/>
+  <testcase name="exactProviderOwnerCanAdmitOnlyThePinnedPost" classname="com.socialpilot.app.core.Sp046FacebookPlanTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,229 @@
+{
+  "schema": "sp046-existing-replay-manifest/1",
+  "newExternalCalls": 0,
+  "reuseScope": "Read/link existing committed redacted evidence only; report/AI reuse not granted by repository visibility",
+  "artifacts": [
+    {
+      "file": "docs/evidence/sp-045/seven-get-resume-2026-12-11/follower-reconciliation.json",
+      "sourceSha": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+      "contentSha256Utf8Lf": "bf3bd3df378c1f0743989152480a2402c6310671e6eeca3771dae3d9b5202dc8",
+      "gitBlob": "326096413b4d981f1e5fe917f31daf17cec0a22d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c935b84e2ffcd65c2f45df53af28779eda1ffeca/docs/evidence/sp-045/seven-get-resume-2026-12-11/follower-reconciliation.json",
+      "topLevel": "array/2",
+      "timestampMin": "2026-12-10T19:30:04.568Z",
+      "timestampMax": "2026-12-10T19:31:46.705Z",
+      "definitions": [
+        "follower-FACEBOOK_PAGE-v27.0-v1",
+        "GAUGE",
+        "COLLECTION",
+        "follower-INSTAGRAM_PROFESSIONAL-v27.0-v1"
+      ],
+      "sources": [
+        "API_THAT"
+      ],
+      "fieldPresence": {
+        "snapshotId": true,
+        "collectionId": true,
+        "accountId": true,
+        "definitionVersion": false,
+        "localPostId": false,
+        "nativePostId": false,
+        "periodEvidenceRef": false
+      },
+      "id": "I01",
+      "ids": "REDACTED_IN_THIS_MANIFEST; retain original at pinned source",
+      "reportAiReusePermission": null,
+      "cleanupDecision": null,
+      "expected": "POINT_OBSERVATIONS_NOT_FULL_WEEK",
+      "sourceAttemptRule": "preserve original source, snapshot, collection, attempt IDs and timestamps; replay is not a second measurement"
+    },
+    {
+      "file": "docs/evidence/sp-046/numeric-proposal-2026-12-12/proposal-replay.json",
+      "sourceSha": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+      "contentSha256Utf8Lf": "988b9d13f5accfca1fcadde38829a852c650c3e8abd74571f68cf40ace811fb7",
+      "gitBlob": "81a6a289495dee3e2243d1538e159bf9b9de960d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c935b84e2ffcd65c2f45df53af28779eda1ffeca/docs/evidence/sp-046/numeric-proposal-2026-12-12/proposal-replay.json",
+      "topLevel": [
+        "status",
+        "newMetaGet",
+        "productionEnabled",
+        "policyAccepted",
+        "realCurrentFollowerSampleAvailable",
+        "realNumericRateAccepted",
+        "legacyStrictProductionFormulaChanged",
+        "oldRawTimesRewritten",
+        "netObservedEngagementChange",
+        "realCounterProposalCandidates",
+        "labelledSyntheticFollowerRateFixture"
+      ],
+      "timestampMin": "2026-12-12T08:47:17.682Z",
+      "timestampMax": "2026-12-12T08:49:02.709Z",
+      "definitions": [
+        "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+        "COLLECTION",
+        "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+        "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+        "follower-FACEBOOK_PAGE-v27.0-v1"
+      ],
+      "sources": [
+        "API_THAT",
+        "MO_PHONG"
+      ],
+      "fieldPresence": {
+        "snapshotId": true,
+        "collectionId": true,
+        "accountId": false,
+        "definitionVersion": false,
+        "localPostId": true,
+        "nativePostId": false,
+        "periodEvidenceRef": false
+      },
+      "id": "I02",
+      "ids": "REDACTED_IN_THIS_MANIFEST; retain original at pinned source",
+      "reportAiReusePermission": null,
+      "cleanupDecision": null,
+      "expected": "POINT_OBSERVATIONS_NOT_FULL_WEEK",
+      "sourceAttemptRule": "preserve original source, snapshot, collection, attempt IDs and timestamps; replay is not a second measurement"
+    },
+    {
+      "file": "docs/evidence/sp-046/public-share-live-2026-12-12/projection-replay.json",
+      "sourceSha": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+      "contentSha256Utf8Lf": "21c37fb9206f4094ae5f51364d8950904bebb113464bf2fba41fa2fac8c80ce8",
+      "gitBlob": "bca1e5aece4c7f13a14a905030bbad47c641d0ac",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c935b84e2ffcd65c2f45df53af28779eda1ffeca/docs/evidence/sp-046/public-share-live-2026-12-12/projection-replay.json",
+      "topLevel": [
+        "status",
+        "kind",
+        "inputSource",
+        "room8InstalledOrMigrated",
+        "durableProjectionCommitCreated",
+        "networkRequests",
+        "realSamples",
+        "alignmentEvidence",
+        "repeatReplayExact",
+        "wrongCohortAndNamespaceRejected",
+        "cases"
+      ],
+      "timestampMin": "2026-12-12T08:47:17.682Z",
+      "timestampMax": "2026-12-12T08:49:02.709Z",
+      "definitions": [
+        "post-FACEBOOK_PAGE-FB_COMMENTS_TOPLEVEL-COMMENT_COUNT-v27.0-CUMULATIVE-v1",
+        "COLLECTION",
+        "post-FACEBOOK_PAGE-FB_REACTIONS-REACTION_COUNT-v27.0-CUMULATIVE-v1",
+        "post-FACEBOOK_PAGE-FB_SHARES-SHARE_COUNT-v27.0-CUMULATIVE-v1",
+        "analytics-facebook-engagement-v1-0388bf5f8789c45d0feaa83b7fae9f1a8dd8eb71eb2eb83801ae2288f44c19db",
+        "analytics-facebook-engagement-v1-6449fcd1c222b553aaa54611cddc31eaecdc95c3fd6401c670d5d737f9b25da5",
+        "analytics-facebook-engagement_rate-v1-a485244c0872409aa0f8959dd37ba85243fe9edfc92fab9497afc41b5cecc36b",
+        "analytics-facebook-engagement_rate-v1-c0bb282879707dd48765eff7029525555a0aaeacfa3fc15a7ab0780f65c069c4"
+      ],
+      "sources": [
+        "API_THAT"
+      ],
+      "fieldPresence": {
+        "snapshotId": true,
+        "collectionId": true,
+        "accountId": false,
+        "definitionVersion": false,
+        "localPostId": false,
+        "nativePostId": false,
+        "periodEvidenceRef": false
+      },
+      "id": "I03",
+      "ids": "REDACTED_IN_THIS_MANIFEST; retain original at pinned source",
+      "reportAiReusePermission": null,
+      "cleanupDecision": null,
+      "expected": "POINT_OBSERVATIONS_NOT_FULL_WEEK",
+      "sourceAttemptRule": "preserve original source, snapshot, collection, attempt IDs and timestamps; replay is not a second measurement"
+    },
+    {
+      "file": "docs/evidence/sp-045/continuation-2026-12-01-results.json",
+      "sourceSha": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+      "contentSha256Utf8Lf": "95ea99c358b6ab078f6bcc7968105629c376d2768333feb6b8b3ae94918e6399",
+      "gitBlob": "420c4740d3978494040124a48b047f14cbdaf6db",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c935b84e2ffcd65c2f45df53af28779eda1ffeca/docs/evidence/sp-045/continuation-2026-12-01-results.json",
+      "topLevel": [
+        "ticket",
+        "assessmentDate",
+        "timezone",
+        "codeRevision",
+        "codeState",
+        "candidateAncestor",
+        "reusedRuntime",
+        "baseRevision",
+        "branch",
+        "source",
+        "appDatabaseVersion",
+        "schemaRegistered",
+        "productionRoom",
+        "productionLive",
+        "jvm",
+        "lint",
+        "androidGates",
+        "candidateRoom",
+        "postOwnership",
+        "api23And36",
+        "fullDeviceSuite",
+        "validators",
+        "evidence",
+        "previousEvidence",
+        "realHours",
+        "deviceVerification",
+        "evidenceFiles"
+      ],
+      "timestampMin": null,
+      "timestampMax": null,
+      "definitions": [],
+      "sources": [
+        "MO_PHONG/FAKE"
+      ],
+      "fieldPresence": {
+        "snapshotId": false,
+        "collectionId": false,
+        "accountId": false,
+        "definitionVersion": false,
+        "localPostId": false,
+        "nativePostId": false,
+        "periodEvidenceRef": false
+      },
+      "id": "I04",
+      "ids": "REDACTED_IN_THIS_MANIFEST; retain original at pinned source",
+      "reportAiReusePermission": null,
+      "cleanupDecision": null,
+      "expected": "FAKE_SUMMARY_NOT_REAL_DATASET",
+      "sourceAttemptRule": "preserve original source, snapshot, collection, attempt IDs and timestamps; replay is not a second measurement"
+    },
+    {
+      "file": "docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json",
+      "sourceSha": "c935b84e2ffcd65c2f45df53af28779eda1ffeca",
+      "contentSha256Utf8Lf": "0ad54379cda92516597457b1d4ab36cfa77ebe171548561fb267bfbd07494097",
+      "gitBlob": "fc147c23fc3e14bcfc12717e5dd2982876f3106d",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/c935b84e2ffcd65c2f45df53af28779eda1ffeca/docs/evidence/sp-045/recheck-2026-12-08/live/reconciliation.json",
+      "topLevel": [
+        "status",
+        "metaGetRequests",
+        "provider",
+        "environment",
+        "compared"
+      ],
+      "timestampMin": "2026-12-08T14:14:46.419Z",
+      "timestampMax": "2026-12-08T14:18:02.218Z",
+      "definitions": [],
+      "sources": [],
+      "fieldPresence": {
+        "snapshotId": true,
+        "collectionId": true,
+        "accountId": false,
+        "definitionVersion": false,
+        "localPostId": false,
+        "nativePostId": false,
+        "periodEvidenceRef": false
+      },
+      "id": "I05",
+      "ids": "REDACTED_IN_THIS_MANIFEST; retain original at pinned source",
+      "reportAiReusePermission": null,
+      "cleanupDecision": null,
+      "expected": "POINT_OBSERVATIONS_NOT_FULL_WEEK",
+      "sourceAttemptRule": "preserve original source, snapshot, collection, attempt IDs and timestamps; replay is not a second measurement"
+    }
+  ]
+}

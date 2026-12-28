@@ -28,6 +28,11 @@ public interface ChannelDao {
             + " AND status = 'CONNECTED' AND (effectiveExpiresAtMillis IS NULL OR effectiveExpiresAtMillis > :now))")
     boolean isConnectedRevision(String id, long revision, long now);
 
+    /** Not yet disconnected. An expired or revoked grant must not discard work already saved. */
+    @Query("SELECT EXISTS(SELECT 1 FROM channels WHERE channelId = :id AND connectionRevision = :revision"
+            + " AND status != 'DISCONNECTED')")
+    boolean isActiveRevision(String id, long revision);
+
     @Query("SELECT EXISTS(SELECT 1 FROM channels WHERE platform = :platform AND externalAccountId = :account"
             + " AND sessionId = :session AND status = 'CONNECTED'"
             + " AND (effectiveExpiresAtMillis IS NULL OR effectiveExpiresAtMillis > :now))")

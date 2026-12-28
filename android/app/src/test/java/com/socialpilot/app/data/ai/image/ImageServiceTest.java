@@ -105,11 +105,13 @@ public final class ImageServiceTest {
     }
 
     private final TemplateRenderer renderer = (spec, headline, footer) -> png(spec.widthPx, spec.heightPx);
+    /** JVM stand-in for the Android bitmap work; TemplateRendererDeviceTest checks real pixels. */
+    static final ImageResizer RESIZER = (image, spec) -> png(spec.widthPx, spec.heightPx);
 
     private ImageService service(java.util.concurrent.Executor workers) {
         Map<AiRequest.Provider, ImageProvider> providers = new EnumMap<>(AiRequest.Provider.class);
         providers.put(AiRequest.Provider.OPENAI, provider);
-        return new ImageService(selections, providers, p -> true, budget, store, renderer,
+        return new ImageService(selections, providers, p -> true, budget, store, renderer, RESIZER,
                 (channel, revision) -> revisionCurrent, workers, () -> 1795451400000L);
     }
 
@@ -166,7 +168,9 @@ public final class ImageServiceTest {
         assertEquals(ImageAsset.Kind.GENERATED, asset.kind);
         assertEquals("ig-1", asset.channelId);
         assertEquals(5, asset.connectionRevision);
-        assertEquals(1024, asset.widthPx);
+        // The provider returned 1024 x 1024; the editor gets the channel preset.
+        assertEquals(1080, asset.widthPx);
+        assertEquals(1350, asset.heightPx);
         assertFalse(asset.specVerified); // Provisional spec travels with the asset.
         assertTrue(asset.ref.matches("img_[0-9a-f-]{36}\\.png"));
         assertNotNull(store.file(asset.ref));
@@ -180,6 +184,58 @@ public final class ImageServiceTest {
         assertEquals(AiRequest.Task.IMAGE, sent.task);
         assertTrue(sent.prompt.contains("vertical feed photo")); // Instagram style, not Facebook's.
         assertEquals("1024x1024", provider.sizes.get(0));
+    }
+
+    @Test public void imageAlreadyAtThePresetSizeIsStoredByteForByte() throws Exception {
+        selections.select(AiTaskType.IMAGE, verified);
+        provider.image = Arrays.copyOf(png(1080, 1080), 40);
+        ImageService.Result result = run(resizing((image, spec) -> { throw new AssertionError("No resize needed"); }),
+                true, request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)));
+        assertEquals(ImageService.Result.Status.READY, result.status);
+        org.junit.Assert.assertArrayEquals(provider.image,
+                Files.readAllBytes(store.file(result.asset.ref).toPath()));
+    }
+
+    @Test public void failedResizeStoresNothingAndKeepsTheSettledCharge() {
+        selections.select(AiTaskType.IMAGE, verified);
+        List<ImageResizer> broken = Arrays.asList(
+                (image, spec) -> { throw new IllegalArgumentException("fixture"); },
+                (image, spec) -> { throw new OutOfMemoryError("fixture"); },
+                (image, spec) -> null,
+                (image, spec) -> png(spec.widthPx, spec.heightPx - 1));
+        for (ImageResizer resizer : broken) {
+            ImageService.Result result = run(resizing(resizer), true,
+                    request(INSTAGRAM, sized(ChannelPlatform.INSTAGRAM)));
+            assertEquals(ImageService.Result.Status.FAILED, result.status);
+            assertEquals("IMAGE_RESIZE_FAILED", result.reason);
+            assertNull(result.asset);
+            assertEquals(UsageRecord.Settlement.SETTLED, result.settlement);
+            assertEquals(Long.valueOf(40_000), result.estimateMicros);
+        }
+        assertEquals(broken.size(), budget.count("settle:"));
+        assertEquals(0, dir.listFiles().length);
+    }
+
+    @Test public void cancellingWhileResizingLeavesNoFile() {
+        selections.select(AiTaskType.IMAGE, verified);
+        AtomicReference<ImageService.Job> job = new AtomicReference<>();
+        ImageService service = resizing((image, spec) -> {
+            job.get().cancel();
+            return png(spec.widthPx, spec.heightPx);
+        });
+        AtomicReference<ImageService.Result> result = new AtomicReference<>();
+        job.set(service.prepareGeneration(request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)), result::set));
+        job.get().enqueue();
+        assertEquals(ImageService.Result.Status.CANCELLED, result.get().status);
+        assertEquals(UsageRecord.Settlement.SETTLED, result.get().settlement);
+        assertEquals(0, dir.listFiles().length);
+    }
+
+    private ImageService resizing(ImageResizer resizer) {
+        Map<AiRequest.Provider, ImageProvider> adapters = new EnumMap<>(AiRequest.Provider.class);
+        adapters.put(AiRequest.Provider.OPENAI, provider);
+        return new ImageService(selections, adapters, p -> true, budget, store, renderer, resizer,
+                (channel, revision) -> true, Runnable::run, () -> 1_000L);
     }
 
     @Test public void providerFailureAfterDispatchIsHeldUncertainAndDoesNotFallBackOnItsOwn() {
@@ -218,7 +274,7 @@ public final class ImageServiceTest {
             adapters.put(AiRequest.Provider.OPENAI, new OpenAiImageProvider(server.url("/v1/images/generations"),
                     () -> { throw new IllegalStateException("credential no longer readable"); }, 1_000));
             ImageService service = new ImageService(selections, adapters, p -> true, budget, store,
-                    (spec, headline, footer) -> png(spec.widthPx, spec.heightPx),
+                    (spec, headline, footer) -> png(spec.widthPx, spec.heightPx), RESIZER,
                     (channel, revision) -> true, Runnable::run, () -> 1_000L);
             ImageService.Result result = run(service, true, request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)));
             assertEquals(ImageService.Result.Status.READY, result.status);
@@ -239,7 +295,7 @@ public final class ImageServiceTest {
         adapters.put(AiRequest.Provider.OPENAI, (request, size) -> {
             throw new IllegalStateException("prepare failed");
         });
-        ImageService before = new ImageService(selections, adapters, p -> true, budget, store, renderer,
+        ImageService before = new ImageService(selections, adapters, p -> true, budget, store, renderer, RESIZER,
                 (channel, revision) -> true, Runnable::run, () -> 1_000L);
         ImageService.Request request = request(FACEBOOK, sized(ChannelPlatform.FACEBOOK));
         ImageService.Result fallback = run(before, true, request);
@@ -251,7 +307,7 @@ public final class ImageServiceTest {
             @Override public void cancel() {}
             @Override public ImageProvider.Response run() { throw new IllegalStateException("run failed"); }
         });
-        ImageService during = new ImageService(selections, adapters, p -> true, budget, store, renderer,
+        ImageService during = new ImageService(selections, adapters, p -> true, budget, store, renderer, RESIZER,
                 (channel, revision) -> true, Runnable::run, () -> 1_000L);
         ImageService.Result failed = run(during, true, request);
         assertEquals(ImageService.Result.Status.FAILED, failed.status);
@@ -279,7 +335,7 @@ public final class ImageServiceTest {
         ImageService.Result limited = run(service(Runnable::run), true, request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)));
         assertEquals("BUDGET_LIMIT_REACHED", limited.asset.fallbackReason);
         ImageService.Result noSize = run(service(Runnable::run), true,
-                request(FACEBOOK, ImageSpec.defaults(ChannelPlatform.FACEBOOK)));
+                request(FACEBOOK, sized(ChannelPlatform.FACEBOOK).withProviderSize(null)));
         assertEquals("IMAGE_SIZE_UNVERIFIED", noSize.asset.fallbackReason);
         budget.limits = null;
         budget.next = BudgetManager.Admission.RESERVED;
@@ -328,7 +384,7 @@ public final class ImageServiceTest {
         AtomicInteger revisionChecks = new AtomicInteger();
         Queue<Runnable> work = new ArrayDeque<>();
         List<ImageService.Result> results = new ArrayList<>();
-        ImageService service = new ImageService(selections, adapters, p -> true, budget, store, renderer,
+        ImageService service = new ImageService(selections, adapters, p -> true, budget, store, renderer, RESIZER,
                 (channel, revision) -> {
                     if (revisionChecks.incrementAndGet() == failingRead) {
                         throw new IllegalStateException("fixture: Room revision lookup failed");
@@ -379,7 +435,7 @@ public final class ImageServiceTest {
         };
         ExecutorService pool = Executors.newSingleThreadExecutor();
         pools.add(pool);
-        ImageService service = new ImageService(selections, adapters, p -> true, budget, store, renderer,
+        ImageService service = new ImageService(selections, adapters, p -> true, budget, store, renderer, RESIZER,
                 revisions, pool, () -> 1_000L);
         var result = new java.util.concurrent.CompletableFuture<ImageService.Result>();
         ImageService.Job job = service.generate(request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)), result::complete);
@@ -420,7 +476,7 @@ public final class ImageServiceTest {
         pools.add(worker);
         ImageService service = new ImageService(selections,
                 Collections.singletonMap(AiRequest.Provider.OPENAI, provider), p -> true, budget, store,
-                renderer, (channel, revision) -> {
+                renderer, RESIZER, (channel, revision) -> {
                     if (!FACEBOOK.channelId.equals(channel)) return true;
                     boolean current = currentRevision.get() == revision;
                     if (revision == FACEBOOK.connectionRevision && checks.incrementAndGet() == 3) {
@@ -530,7 +586,7 @@ public final class ImageServiceTest {
                 @Override public void cancel() {}
             };
         });
-        ImageService service = new ImageService(selections, adapters, p -> true, workerLedger, store, renderer,
+        ImageService service = new ImageService(selections, adapters, p -> true, workerLedger, store, renderer, RESIZER,
                 (channel, revision) -> true, Runnable::run, () -> 1795451400000L);
 
         ImageService.Result result = run(service, true, request(FACEBOOK, sized(ChannelPlatform.FACEBOOK)));

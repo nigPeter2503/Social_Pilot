@@ -1,0 +1,9 @@
+
+com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest:.
+com.socialpilot.app.feature.ReplyStoreDeviceTest:......
+
+Time: 3.599
+
+OK (7 tests)
+
+

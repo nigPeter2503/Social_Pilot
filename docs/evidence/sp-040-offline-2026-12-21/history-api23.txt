@@ -1,0 +1,11 @@
+com.socialpilot.app.ui.EditorHistoryInstrumentedTest:......
+
+com.socialpilot.app.data.local.EditorPersistenceInstrumentedTest:.......
+
+
+
+Time: 15.533
+
+
+
+OK (13 tests)

@@ -6,6 +6,7 @@
       android:dataExtractionRules="@xml/data_extraction_rules"
       android:theme="@style/Theme.SocialPilot" android:allowBackup="false"
       android:supportsRtl="true" android:usesCleartextTraffic="false">
+    <activity android:name=".ui.report.WeeklyReportActivity" android:exported="false" />
     <activity android:name=".ui.inbox.InboxActivity" android:exported="false" />
     <activity android:name=".ui.channels.MyChannelsActivity" android:exported="false"
         android:theme="@style/Theme.SocialPilot.Channels" />
@@ -20,6 +21,12 @@
         android:label="@string/dashboard_title" />
     <activity android:name=".ui.AgentRunActivity" android:exported="false"
         android:label="@string/agent_title" />
+    <activity android:name=".ui.AiTextEditActivity" android:exported="false"
+        android:label="@string/ai_edit_open" />
+    <activity android:name=".ui.AltTextActivity" android:exported="false"
+        android:label="@string/alt_title" android:windowSoftInputMode="adjustResize" />
+    <activity android:name=".ui.EditorHistoryActivity" android:exported="false"
+        android:label="@string/history_title" />
     <activity android:name=".ui.EditorPreviewActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
         android:label="@string/editor_title" />
     <activity android:name=".ui.WelcomeActivity" android:exported="true">

@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-22T13:07:54.5229201+07:00",
+  "androidSourceCommit": "cbf4ae503632e537eed3db5efd5bfc575bff2d5a",
+  "androidTree": "c42a3589f6f391be8ab176fe58a7e09016727c5e",
+  "sourceFrozenBeforeFinalBuild": true,
+  "sourceUnchangedAfterFinalQa": true,
+  "buildTool": "Gradle 9.3.0",
+  "java": "Oracle JDK25",
+  "wrapper": "8.13 unchanged; requires a compatible JDK when used",
+  "sdk": "compile/target 36; device API37",
+  "buildCommand": "gradle -p android --offline --max-workers=2 '-PsocialpilotQaSuffix=.qa.tv4m2' :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug",
+  "buildLog": "logs/tv4-m2-build-rechecked.log",
+  "testSummary": "test-summary.json",
+  "additionalReview165TestLog": "logs/tv4-review-165-image-tests.log",
+  "instrumentation": "reply-device/device-receipt.json",
+  "review158Instrumentation": "review158-device/receipt.json",
+  "appSha256": "209926847b31471d835968b8c22ad3a5fd1aeb595be98b3e1c7cc4c89aa8a5db",
+  "testApkSha256": "229107a854a8df19b17872cdc7eadd7ef03323cb15aa65158e09c11dc1ed5914",
+  "signerSha256": [
+    "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d"
+  ],
+  "artifactKind": "instrumentation-fixture",
+  "replyIntegratedProductionReady": false,
+  "standaloneInspectorSourceBinding": "UNVERIFIED as designed; this separate receipt records the fresh source build",
+  "corpusValidator": "PASS 60 safety / 56 classifier; split40/20 and text unchanged",
+  "realMetaCalls": 0,
+  "realAiCalls": 0,
+  "spendMicros": 0,
+  "acceptanceChanged": false,
+  "rc": null,
+  "locked": false,
+  "ciNewCommits": "NOT_RUN_NOT_PUSHED"
+}

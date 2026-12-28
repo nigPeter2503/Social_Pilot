@@ -1,0 +1,103 @@
+{
+  "base": {
+    "head": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+    "schema": "android/app/schemas/com.socialpilot.app.data.local.AppDatabase/8.json",
+    "exportSha256": "f043a3e62fd5cc4e1a8b53baef777c03e0b5bf0d438288e4ec53e801ddbf9eed",
+    "exportGitBlob": "151fcc12a2e40618ad5caf681a22358ddd8571f9",
+    "v8Added": [
+      "analytics_projection_commits",
+      "analytics_projection_executions"
+    ],
+    "reservedNext": "IG queue 8→9"
+  },
+  "candidates": [
+    {
+      "pr": 127,
+      "head": "23d79cad32db7377a69cefac8a6aa9a3daf84335",
+      "ddl": "docs/contracts/sp046-observed-storage-m2-2026-12-17.sql",
+      "appDatabaseExportAtHead": 8,
+      "includesExactV8Export": true,
+      "candidateTables": [
+        "observed_attempts",
+        "observed_metrics",
+        "observed_inputs"
+      ],
+      "releasedSlot": null
+    },
+    {
+      "pr": 149,
+      "head": "2c5fc052e6999f4203e96c1a00eb554379ad4339",
+      "ddl": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java",
+      "appDatabaseExportAtHead": 7,
+      "includesExactV8Export": false,
+      "candidateTables": [
+        "reply_drafts",
+        "reply_approvals",
+        "reply_attempts",
+        "reply_attempt_payload",
+        "reply_claims"
+      ],
+      "releasedSlot": null
+    },
+    {
+      "pr": 151,
+      "head": "8197c55f4e6d1980d24130d0d96e73f1d9010db2",
+      "ddl": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlQuotaStore.java",
+      "appDatabaseExportAtHead": 7,
+      "includesExactV8Export": false,
+      "candidateTables": [
+        "quota_buckets",
+        "quota_reservations"
+      ],
+      "releasedSlot": null
+    },
+    {
+      "pr": 150,
+      "head": "9fdf4b50b9c11824a3e0e3bc76dab03588f8f96a",
+      "ddl": "android/app/src/main/java/com/socialpilot/app/data/local/goal/SqlGoalStore.java",
+      "appDatabaseExportAtHead": 7,
+      "includesExactV8Export": false,
+      "candidateTables": [
+        "goal_revisions",
+        "goal_heads",
+        "goal_baseline_refs",
+        "goal_cache",
+        "goal_cache_refs"
+      ],
+      "releasedSlot": null
+    },
+    {
+      "pr": 152,
+      "head": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+      "ddl": "android/app/src/main/java/com/socialpilot/app/data/local/report/SqlReportStore.java",
+      "appDatabaseExportAtHead": 8,
+      "includesExactV8Export": true,
+      "candidateTables": [
+        "report_revisions",
+        "report_sources",
+        "report_claims",
+        "report_claim_sources"
+      ],
+      "releasedSlot": null
+    }
+  ],
+  "historicalCapture": {
+    "path": "docs/evidence/sp-045/seven-get-resume-2026-12-11/follower-reconciliation.json",
+    "sha256": "bf3bd3df378c1f0743989152480a2402c6310671e6eeca3771dae3d9b5202dc8"
+  },
+  "reportPeriods": [
+    {
+      "id": "P1",
+      "startUtc": "2026-11-29T17:00:00Z",
+      "endUtc": "2026-12-06T17:00:00Z",
+      "datasetStatus": "WAIT_REAL_PERIOD_1"
+    },
+    {
+      "id": "P2",
+      "startUtc": "2026-12-06T17:00:00Z",
+      "endUtc": "2026-12-13T17:00:00Z",
+      "datasetStatus": "WAIT_METADATA_COVERAGE_PERIOD_2"
+    }
+  ],
+  "status": "PROPOSAL_NOT_SCHEMA_RELEASE_OR_SOURCE_ATTESTATION"
+}

@@ -1,0 +1,11 @@
+// Add the fixture only to this invocation's JVM test source set.
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        project.pluginManager.withPlugin('com.android.application') {
+            def fixtureRoot = new File(System.getenv('TV4_AI_QA_SOURCE'))
+            def suite = System.getenv('TV4_AI_QA_SUITE')
+            project.extensions.getByName('android').sourceSets.getByName('test').java.srcDirs(
+                new File(fixtureRoot, 'common'), new File(fixtureRoot, suite + '-tests'))
+        }
+    }
+}

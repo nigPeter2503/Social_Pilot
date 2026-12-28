@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-22T12:26:39.1934503+07:00",
+  "testRepository": "D:\\CNTT\\mobile\\tmp\\tv4-receive-test-fdb87e248dd04c6fba097171c8e54779\\recipient",
+  "positiveChecks": 5,
+  "negativeCases": 6,
+  "status": "PASS",
+  "checks": [
+    "verify without ref changes",
+    "apply exact target",
+    "current HEAD unchanged",
+    "worktree unchanged",
+    "existing uncommitted recipient file preserved"
+  ],
+  "scope": "Local Git receiver only; no GitHub, production build or provider calls"
+}

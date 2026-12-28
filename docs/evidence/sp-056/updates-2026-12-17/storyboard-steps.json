@@ -1,0 +1,1389 @@
+{
+  "schema": "sp056-step-storyboard/1",
+  "video": "NOT_RECORDED",
+  "rc": null,
+  "locked": false,
+  "steps": [
+    {
+      "step": 1,
+      "requirement": "F1.B1",
+      "clickSteps": [
+        "Kết nối",
+        "chọn Facebook Page, rồi Instagram Professional",
+        "quay về Kênh"
+      ],
+      "input": "Owner-approved OAuth targets; RC endpoint/callback thật",
+      "expected": "OAuth thật với Facebook Page và Instagram Professional. Nhận đúng Page ID và Instagram user ID liên kết, hiển thị hai đích đăng riêng. Hai tài khoản cùng nền tảng không thay hai nền tảng đã chọn.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F1-B1.json",
+        "existingEvidenceIds": [
+          "E001"
+        ],
+        "actual": null
+      },
+      "provider": "Minh",
+      "sourceKind": "LIVE_GATE_REQUIRED",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 2,
+      "requirement": "F1.B2",
+      "clickSteps": [
+        "Kênh",
+        "mở chi tiết từng tài khoản",
+        "xem từng capability"
+      ],
+      "input": "READ/REPLY/METRICS capability cùng account/revision/time",
+      "expected": "Hiển thị trạng thái, tài khoản/Page và khả năng đăng, đọc/trả lời comment, mention, số liệu. Đối chiếu quyền thực tế cho từng kênh.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F1-B2.json",
+        "existingEvidenceIds": [
+          "E002"
+        ],
+        "actual": null
+      },
+      "provider": "Minh",
+      "sourceKind": "LIVE_GATE_REQUIRED",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 3,
+      "requirement": "F1.B3",
+      "clickSteps": [
+        "Kênh",
+        "mở browser hệ thống",
+        "cancel/expired/revoked case rồi mở lại"
+      ],
+      "input": "Test grant lifecycle do Minh cung cấp; không reconnect trong lượt chuẩn bị",
+      "expected": "Mở trình duyệt hệ thống. Thử refresh, hết hạn và thu hồi token. Refresh thành công khi được cấp quyền. Thiếu cơ chế refresh phải ghi bị chặn/đạt một phần.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F1-B3.json",
+        "existingEvidenceIds": [
+          "E001"
+        ],
+        "actual": null
+      },
+      "provider": "Minh",
+      "sourceKind": "LIVE_GATE_REQUIRED",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 4,
+      "requirement": "F1.B4",
+      "clickSteps": [
+        "Chạy tác vụ A và B",
+        "ngắt A",
+        "restart",
+        "mở B và draft chung"
+      ],
+      "input": "A/r,B/r, late callback và cleanup refs đã seed trên QA",
+      "expected": "Ngắt một kênh rồi mở lại app. Token, dữ liệu và job liên quan không còn. Kênh khác và bản nháp dùng chung vẫn đúng. Kết quả về muộn không khôi phục dữ liệu.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F1-B4.json",
+        "existingEvidenceIds": [
+          "E002"
+        ],
+        "actual": null
+      },
+      "provider": "Minh",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 5,
+      "requirement": "F2.B1",
+      "clickSteps": [
+        "Tạo brief",
+        "chọn hai kênh",
+        "bấm chạy",
+        "mở log từng nhánh"
+      ],
+      "input": "20 brief fixture index; timeline branch start/end",
+      "expected": "Một topic tạo brief chung và khởi chạy song song hai nhánh riêng. Log chứng minh thời gian thực thi chồng lấp.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F2-B1.json",
+        "existingEvidenceIds": [
+          "E003",
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I11/I10: Đạt/Thiện/Minh bàn giao đúng phạm vi và RC"
+    },
+    {
+      "step": 6,
+      "requirement": "F2.B2",
+      "clickSteps": [
+        "Mở session",
+        "lần lượt dàn ý/bản nháp/tự rà/mô tả ảnh/ảnh/gói"
+      ],
+      "input": "SP031 sampleId + per-step expected và failure case",
+      "expected": "Mỗi kênh có dàn ý, bản nháp, kết quả tự rà, mô tả ảnh, ảnh và gói kết quả. Lỗi ghi đúng bước.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F2-B2.json",
+        "existingEvidenceIds": [
+          "E003",
+          "E030",
+          "E031",
+          "E032",
+          "E033"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I11/I10: Đạt/Thiện/Minh bàn giao đúng phạm vi và RC"
+    },
+    {
+      "step": 7,
+      "requirement": "F2.B3",
+      "clickSteps": [
+        "Cấu hình ảnh từng kênh",
+        "tạo với API",
+        "chạy ca template riêng"
+      ],
+      "input": "Image capability/model/key/budget thật chỉ sau gate; template fixture tách",
+      "expected": "Mỗi kênh có cấu hình kích thước/phong cách. Thử cả API sinh ảnh và trường hợp không có API để xác nhận template hoạt động.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F2-B3.json",
+        "existingEvidenceIds": [
+          "E004",
+          "E030",
+          "E031",
+          "E032",
+          "E033"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 8,
+      "requirement": "F2.B4",
+      "clickSteps": [
+        "Chạy session",
+        "xem stream",
+        "xoay",
+        "đóng process",
+        "mở lại session"
+      ],
+      "input": "Checkpoint seed/recover hai tiến trình; requestId trước/sau",
+      "expected": "Stream xuất hiện trước khi hoàn tất. Tích lũy đủ nội dung đúng thứ tự. Xoay màn hình/đổi Fragment không tạo lệnh mới. Process bị kết thúc khôi phục checkpoint và báo gián đoạn.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F2-B4.json",
+        "existingEvidenceIds": [
+          "E005",
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 9,
+      "requirement": "F2.B5",
+      "clickSteps": [
+        "Chạy hai nhánh",
+        "hủy A",
+        "đợi callback",
+        "chỉ thử lại A khi đủ điều kiện"
+      ],
+      "input": "Future/HTTP cancel evidence; B immutable source refs",
+      "expected": "Hủy giữa chừng phải hủy Future và HTTP Call, bỏ qua callback muộn. Chạy lại riêng nhánh lỗi. Nhánh còn lại và kết quả đã lưu không mất. Không ghi đè sau hủy.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F2-B5.json",
+        "existingEvidenceIds": [
+          "E006",
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 10,
+      "requirement": "F2.B6",
+      "clickSteps": [
+        "Nhật ký",
+        "chọn session/kênh/bước",
+        "xem prompt/result/usage"
+      ],
+      "input": "Redacted trace; null usage khác0, không key/context PII",
+      "expected": "Xem prompt, kết quả, token và chi phí theo từng bước/kênh. Phân biệt số liệu thiếu với 0. Không xuất hiện key hoặc token bí mật.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F2-B6.json",
+        "existingEvidenceIds": [
+          "E007",
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 11,
+      "requirement": "F3.B1",
+      "clickSteps": [
+        "Tạo topic/brief",
+        "nhập goal/audience/tone/VI–EN/targets",
+        "lưu",
+        "mở lại"
+      ],
+      "input": "Brief valid/invalid payload và version/target IDs",
+      "expected": "Nhập và lưu topic, mục tiêu, đối tượng, giọng văn, VI/EN và kênh đích. Dữ liệu đúng được chuyển vào brief chung.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F3-B1.json",
+        "existingEvidenceIds": [
+          "E008"
+        ],
+        "actual": null
+      },
+      "provider": "Thiện",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 12,
+      "requirement": "F3.N1",
+      "clickSteps": [
+        "Tạo từ URL",
+        "nhập public URL",
+        "xem nguồn",
+        "thử URL lỗi",
+        "nhập tay"
+      ],
+      "input": "URL allowlist và source attribution; no new fetch in preparation",
+      "expected": "URL công khai tạo bài chia sẻ kèm nguồn. URL lỗi/bị chặn có thông báo và nhập tay, không bịa nội dung nguồn.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F3-N1.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-037 · Thiện",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 13,
+      "requirement": "F3.N3",
+      "clickSteps": [
+        "Từ app khác",
+        "Share link",
+        "chọn SocialPilot",
+        "hủy",
+        "mở lại form"
+      ],
+      "input": "ACTION_SEND text/plain fixture URL, cancel creates0post",
+      "expected": "Chia sẻ link từ app khác qua ACTION_SEND mở đúng form với URL. Luồng hủy không tạo bài hoặc tự đăng.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F3-N3.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-037 · Thiện",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 14,
+      "requirement": "F3.N4",
+      "clickSteps": [
+        "Tạo nội dung",
+        "mở gợi ý bài hiệu quả/RSS",
+        "chọn một nguồn"
+      ],
+      "input": "SP046 query payload + approved RSS fixture; thiếu dữ liệu state",
+      "expected": "Có gợi ý từ bài hiệu quả và từ nguồn xu hướng RSS/Atom đã chọn, kèm nguồn/lý do. Thiếu dữ liệu có trạng thái rõ.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F3-N4.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-038 · Thiện",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 15,
+      "requirement": "F4.B1",
+      "clickSteps": [
+        "Preview",
+        "thử xếp hàng khi chưa duyệt",
+        "duyệt",
+        "sửa text/ảnh",
+        "thử lại"
+      ],
+      "input": "Version approval immutable, online/offline cases",
+      "expected": "Bài chưa duyệt không vào hàng đợi. Sửa nội dung/ảnh sau duyệt làm mất hiệu lực duyệt. Kiểm tra cả luồng online và offline.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F4-B1.json",
+        "existingEvidenceIds": [
+          "E009"
+        ],
+        "actual": null
+      },
+      "provider": "Thiện/Minh",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 16,
+      "requirement": "F4.B2",
+      "clickSteps": [
+        "Preview hai kênh",
+        "sửa text tại dưới/đúng/vượt giới hạn"
+      ],
+      "input": "Owner-verified capability limits; no invented character limit",
+      "expected": "Preview riêng hai kênh, sửa tay, đếm ký tự. Thử dưới/đúng/vượt giới hạn đã kiểm chứng. Vượt giới hạn không được gửi.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F4-B2.json",
+        "existingEvidenceIds": [
+          "E009"
+        ],
+        "actual": null
+      },
+      "provider": "Thiện",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 17,
+      "requirement": "F4.B3",
+      "clickSteps": [
+        "Editor",
+        "bôi chọn đoạn",
+        "viết lại",
+        "đổi ảnh đúng kênh",
+        "xem approval"
+      ],
+      "input": "Frozen selected range and source version; fake AI response",
+      "expected": "Chọn một đoạn để viết lại, giữ phần còn lại. Sinh lại ảnh theo đúng kênh và yêu cầu duyệt lại bản thay đổi.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F4-B3.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-039 · Thiện",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 18,
+      "requirement": "F4.N1",
+      "clickSteps": [
+        "Editor",
+        "Lịch sử",
+        "chọn bản cũ",
+        "khôi phục",
+        "kiểm current/approval"
+      ],
+      "input": "SP040 history source versions and parent relation",
+      "expected": "Xem và khôi phục phiên bản. Không mất phiên bản cũ và không kế thừa nhầm trạng thái duyệt.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F4-N1.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-040 · Thiện",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 19,
+      "requirement": "F4.N2",
+      "clickSteps": [
+        "Editor",
+        "Tạo3hook",
+        "chọn hook2",
+        "đối chiếu phần thân"
+      ],
+      "input": "Hook selection oracle with single-line and multiline caption",
+      "expected": "Sinh đủ 3 hook. Chọn một hook chỉ thay phần mở đầu và giữ phần thân.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F4-N2.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-039 · Thiện",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 20,
+      "requirement": "F4.N3",
+      "clickSteps": [
+        "Ảnh",
+        "alt text",
+        "sửa/lưu",
+        "preview",
+        "owner-approved publish case"
+      ],
+      "input": "Per-channel support/unsupported evidence; edit invalidates approval",
+      "expected": "Tạo, sửa và lưu alt text. Gửi cùng ảnh nếu API hỗ trợ, báo rõ nếu không thể truyền lên kênh.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F4-N3.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-039, SP-025 · Thiện, Minh",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 21,
+      "requirement": "F5.B1",
+      "clickSteps": [
+        "Preview đã duyệt",
+        "chọn từng kênh",
+        "đăng",
+        "xem trạng thái riêng"
+      ],
+      "input": "Owner-approved exact content/account/version; one channel failure",
+      "expected": "Đăng lên hai kênh với trạng thái độc lập: nháp, chờ, đang đăng, đã đăng/lỗi/đã bàn giao. Một kênh lỗi không đổi kết quả kênh kia.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F5-B1.json",
+        "existingEvidenceIds": [
+          "E010"
+        ],
+        "actual": null
+      },
+      "provider": "Minh",
+      "sourceKind": "LIVE_GATE_REQUIRED",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 22,
+      "requirement": "F5.B2",
+      "clickSteps": [
+        "Tắt mạng",
+        "xếp hàng bản đã duyệt",
+        "restart",
+        "bật mạng theo gate"
+      ],
+      "input": "Durable queue UUID/current approved revision, OS constraints",
+      "expected": "Mất mạng vẫn xếp hàng bài đã duyệt. Đóng/mở app không mất job. Có mạng và đủ điều kiện hệ điều hành thì tiếp tục.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F5-B2.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-026 · Minh",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 23,
+      "requirement": "F5.B3",
+      "clickSteps": [
+        "Bấm enqueue hai lần",
+        "timeout sau dispatch",
+        "restart",
+        "mở đối soát"
+      ],
+      "input": "Stable action identity; UNKNOWN không auto POST; count provider thật",
+      "expected": "Thử bấm hai lần, retry, khởi động lại và mất phản hồi sau khi server nhận. Kiểm tra bài thực tế. Kết quả chưa rõ phải dừng đối soát, không đăng lại mù quáng.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F5-B3.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-026 · Minh",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 24,
+      "requirement": "F5.B4",
+      "clickSteps": [
+        "Mở job network/429/permission failure",
+        "xem retry/backoff/reason"
+      ],
+      "input": "RetryAfter and bounded retry fixture; UNKNOWN nonretry",
+      "expected": "Lỗi mạng/429 có backoff và giới hạn thử. Lỗi quyền/nội dung hiện lý do và bước xử lý. Không retry tự động khi chưa rõ kết quả đăng.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F5-B4.json",
+        "existingEvidenceIds": [],
+        "actual": null
+      },
+      "provider": "SP-026 · Minh",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 25,
+      "requirement": "F5.B5",
+      "clickSteps": [
+        "Job thành công",
+        "bấm permalink",
+        "đối chiếu native post trên từng kênh"
+      ],
+      "input": "Provider reply/post ID + URL; no fake handoff-success URL",
+      "expected": "Sau API thành công lưu mã bài và URL đúng từng kênh. Mở đúng bài gốc. Đã bàn giao không được tự gán link/thành công giả.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F5-B5.json",
+        "existingEvidenceIds": [
+          "E010"
+        ],
+        "actual": null
+      },
+      "provider": "Minh",
+      "sourceKind": "LIVE_GATE_REQUIRED",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 26,
+      "requirement": "F6.B1",
+      "clickSteps": [
+        "Inbox",
+        "chọn kênh/bài/handled",
+        "mở một thread mỗi kênh"
+      ],
+      "input": "SP041/042 scoped cached IDs; B0 target refs khi có RC",
+      "expected": "Comment thật của hai kênh hiển thị cùng hộp thư. Lọc đúng theo kênh, bài và trạng thái xử lý.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F6-B1.json",
+        "existingEvidenceIds": [
+          "E011",
+          "E034"
+        ],
+        "actual": null
+      },
+      "provider": "SP-042 · Nghị",
+      "sourceKind": "REPLAY_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "Minh B0 auth/expiry/bootstrap; Nghị real dual-thread acceptance after separately authorized budget."
+    },
+    {
+      "step": 27,
+      "requirement": "F6.B2",
+      "clickSteps": [
+        "Inbox",
+        "kéo refresh hai lần",
+        "mở các trang",
+        "xem last sync"
+      ],
+      "input": "B0 approved GET list; dedup/paging/cache attempts theo scope",
+      "expected": "Kéo làm mới và job nền cập nhật comment, xử lý phân trang. Đồng bộ lặp không nhân bản. Hiển thị lần cập nhật gần nhất.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F6-B2.json",
+        "existingEvidenceIds": [
+          "E012"
+        ],
+        "actual": null
+      },
+      "provider": "Nghị",
+      "sourceKind": "REPLAY_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I01/I10: Nghị kiểm consumer trên RC"
+    },
+    {
+      "step": 28,
+      "requirement": "F6.B3",
+      "clickSteps": [
+        "Mở composer đã nối trên RC",
+        "phân loại sample",
+        "mở evaluator60"
+      ],
+      "input": "dataset60/hash + PredictionImportTest runner; hiện app binding chưa có",
+      "expected": "Bộ kiểm thử có đủ câu hỏi, khen, góp ý, tiêu cực và spam. Lưu nhãn từng mẫu, số sai và ma trận nhầm lẫn để đánh giá.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F6-B3.json",
+        "existingEvidenceIds": [
+          "E026",
+          "E035"
+        ],
+        "actual": null
+      },
+      "provider": "SP-043 · Nghị",
+      "sourceKind": "FIXTURE_THEN_OWNER_MODEL",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json."
+    },
+    {
+      "step": 29,
+      "requirement": "F6.B4",
+      "clickSteps": [
+        "Chọn ROOT/KNOWN",
+        "xem post/tone",
+        "tạo gợi ý",
+        "sửa exact text",
+        "duyệt",
+        "owner send/readback"
+      ],
+      "input": "context-traces.json + R01–R08; UNKNOWN/sparse khóa send; UI/transport còn chờ",
+      "expected": "AI dựa trên bài và giọng văn. Người dùng sửa rồi gửi. Câu gửi xuất hiện đúng comment trên nền tảng. Thử lại không gửi lặp.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F6-B4.json",
+        "existingEvidenceIds": [
+          "E026",
+          "E035"
+        ],
+        "actual": null
+      },
+      "provider": "SP-043 · Nghị",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "Nghị model evaluation and true two-channel replies after Đạt label/budget, Minh send contract, Thiện mapping. See dataset-index.json."
+    },
+    {
+      "step": 30,
+      "requirement": "F6.B5",
+      "clickSteps": [
+        "Cấu hình auto-reply",
+        "xem OFF",
+        "trình bày deny/near-FAQ",
+        "mô phỏng OFF/ON/OFF"
+      ],
+      "input": "faq-policy-oracle/runtime-cases; giữ production OFF; no toggle live",
+      "expected": "Mặc định tắt. Chỉ khen/FAQ đã xác nhận được gửi. Toàn bộ ca tiêu cực, thông tin cá nhân, không chắc chắn và quá hạn mức trong bộ thử đều phải bị chặn.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F6-B5.json",
+        "existingEvidenceIds": [
+          "E027"
+        ],
+        "actual": null
+      },
+      "provider": "SP-044 · Nghị",
+      "sourceKind": "FIXTURE_ONLY_NO_ENABLE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners."
+    },
+    {
+      "step": 31,
+      "requirement": "F7.B1",
+      "clickSteps": [
+        "Dashboard",
+        "mở post",
+        "mở nguồn từng metric",
+        "đọc0/null/rate"
+      ],
+      "input": "query complete/zero/zero-denominator/above100; post/group reason riêng",
+      "expected": "Đối chiếu thích/reaction, comment, chia sẻ, impression nếu có và công thức tương tác. Thiếu quyền/dữ liệu hoặc mẫu số 0 không hiển thị thành 0%.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F7-B1.json",
+        "existingEvidenceIds": [
+          "E013"
+        ],
+        "actual": null
+      },
+      "provider": "Nghị/Thiện",
+      "sourceKind": "REPLAY_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I04/I05/I07; sau đó I10. Theo đúng task F7 trong master plan"
+    },
+    {
+      "step": 32,
+      "requirement": "F7.B2",
+      "clickSteps": [
+        "Dashboard",
+        "tăng trưởng",
+        "chọn kỳ",
+        "mở point/gap/source details"
+      ],
+      "input": "chart-gap + two historical scoped observations, not full week",
+      "expected": "Lưu ít nhất hai thời điểm thực tế cho bài/kênh. Biểu đồ đúng thời điểm và giá trị, giữ khoảng trống khi bỏ lỡ lịch.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F7-B2.json",
+        "existingEvidenceIds": [
+          "E014"
+        ],
+        "actual": null
+      },
+      "provider": "Nghị/Thiện",
+      "sourceKind": "REPLAY_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I04/I05/I07; sau đó I10. Theo đúng task F7 trong master plan"
+    },
+    {
+      "step": 33,
+      "requirement": "F7.B3",
+      "clickSteps": [
+        "Dashboard",
+        "follower/tuần/top",
+        "chuyển scope cùng definition"
+      ],
+      "input": "query-responses.json; E20/rate5; không trộn observed0.2/legacy",
+      "expected": "Có follower theo thời gian, tương tác theo tuần, top bài và so sánh kênh. Đối chiếu bằng dữ liệu có cùng định nghĩa. Đối chiếu tổng follower với nguồn của từng kênh.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F7-B3.json",
+        "existingEvidenceIds": [
+          "E015"
+        ],
+        "actual": null
+      },
+      "provider": "SP-046, SP-047 · Nghị, Thiện",
+      "sourceKind": "REPLAY_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "Đạt/Thiện contract; PR127 producer merge/binding; Minh common RC."
+    },
+    {
+      "step": 34,
+      "requirement": "F7.N1",
+      "clickSteps": [
+        "Phân tích nhóm",
+        "topic",
+        "format",
+        "giờ đăng",
+        "đổi zone"
+      ],
+      "input": "topic-weighted6%, FORMAT UNKNOWN/image; hour local0 vs UTC17",
+      "expected": "Phân nhóm theo chủ đề, định dạng và giờ đăng. Số liệu tổng hợp khớp dữ liệu gốc và múi giờ cấu hình.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F7-N1.json",
+        "existingEvidenceIds": [
+          "E015"
+        ],
+        "actual": null
+      },
+      "provider": "SP-046, SP-049 · Nghị, Thiện",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "Đạt/Thiện contract; PR127 producer merge/binding; Minh common RC."
+    },
+    {
+      "step": 35,
+      "requirement": "F7.N2",
+      "clickSteps": [
+        "Báo cáo",
+        "chọn nguồn/kỳ/zone/VI–EN",
+        "tạo",
+        "xem citation/partial/hypothesis",
+        "lịch sử"
+      ],
+      "input": "typed full/sparse/stale/conflict; UI/history/model gate chưa có; P1/P2 real WAIT",
+      "expected": "Nêu biến động và đề xuất dựa trên snapshot. Số liệu khớp nguồn, nguyên nhân chưa chứng minh được ghi là giả thuyết. Thiếu dữ liệu không bịa kết luận.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F7-N2.json",
+        "existingEvidenceIds": [
+          "E029",
+          "E037",
+          "E040",
+          "E041"
+        ],
+        "actual": null
+      },
+      "provider": "SP-050 · Nghị",
+      "sourceKind": "FIXTURE_THEN_OWNER_MODEL",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners."
+    },
+    {
+      "step": 36,
+      "requirement": "F7.N3",
+      "clickSteps": [
+        "Mục tiêu",
+        "nhập100/120/hạn",
+        "lưu",
+        "xem110/95/125 rồi sửa goal"
+      ],
+      "input": "goal requests/responses; INVALID/CAS conflicts; Room/form/restart chờ",
+      "expected": "Lưu chỉ số, mức đích và hạn đạt. Tiến độ tính từ dữ liệu thực, cập nhật sau đồng bộ và xử lý trường hợp chưa có số liệu.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F7-N3.json",
+        "existingEvidenceIds": [
+          "E028",
+          "E036",
+          "E038",
+          "E039"
+        ],
+        "actual": null
+      },
+      "provider": "SP-048, SP-049 · Nghị, Thiện",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "SP044 FAQ/threshold/send; SP050 source/AI/persistence; SP048 slot/producer/write-contract, respective owners."
+    },
+    {
+      "step": 37,
+      "requirement": "F8.B1",
+      "clickSteps": [
+        "Cài đặt AI",
+        "chọn provider/model/key",
+        "owner-approved text task mỗi provider"
+      ],
+      "input": "Keys not captured; VERIFIED/prices/budget needed; no real AI in preparation",
+      "expected": "Key hợp lệ của OpenAI và Gemini đều thực hiện được một tác vụ văn bản. Đổi provider không mất bản nháp hoặc usage đã ghi.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F8-B1.json",
+        "existingEvidenceIds": [
+          "E016"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "LIVE_GATE_REQUIRED",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 38,
+      "requirement": "F8.B2",
+      "clickSteps": [
+        "Cài đặt key",
+        "xem mask",
+        "thử invalid/revoked/network",
+        "xóa",
+        "kiểm backup/log"
+      ],
+      "input": "Controlled fixtures/owner-approved network capture, no secret in evidence",
+      "expected": "Thử key đúng/sai, bị thu hồi và lỗi mạng. Key được che, mã hóa, xóa được và không nằm trong backup/log. Kiểm tra network: chỉ gửi tới provider tương ứng, không qua backend nhóm.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F8-B2.json",
+        "existingEvidenceIds": [
+          "E017"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 39,
+      "requirement": "F8.B3",
+      "clickSteps": [
+        "Chọn model theo task",
+        "thử model thiếu capability",
+        "ảnh template"
+      ],
+      "input": "Registry source + exact capability status, not synthetic VERIFIED",
+      "expected": "Chọn và lưu model cho viết bài, phân loại comment, sinh ảnh. Model không có khả năng phù hợp bị chặn. Thiếu API ảnh dùng template.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F8-B3.json",
+        "existingEvidenceIds": [
+          "E018"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 40,
+      "requirement": "F8.B4",
+      "clickSteps": [
+        "Usage",
+        "ngày/tháng/provider",
+        "mở request chi tiết"
+      ],
+      "input": "Gateway IDs/usage actual, image-cost separate, null vs0",
+      "expected": "Usage từng lệnh tổng hợp đúng theo ngày/tháng và provider. Ảnh ghi chi phí riêng nếu không có token. Số ước tính có nhãn và không biến usage thiếu thành 0.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F8-B4.json",
+        "existingEvidenceIds": [
+          "E019",
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 41,
+      "requirement": "F8.N1",
+      "clickSteps": [
+        "Đặt fixture caps",
+        "chạy hai nhánh/retry",
+        "chạm trần",
+        "xem partial/cancel"
+      ],
+      "input": "Atomic budget reserve/settle; no new spending in preparation",
+      "expected": "Thử trần ngày/tháng với hai nhánh song song và retry: giữ trước ngân sách, không mở lệnh mới khi hết. Dừng nhánh, lưu kết quả một phần và thử hủy lệnh đang chạy nếu hỗ trợ.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F8-N1.json",
+        "existingEvidenceIds": [
+          "E019",
+          "E030",
+          "E031",
+          "E032"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 42,
+      "requirement": "F8.N2",
+      "clickSteps": [
+        "Fixture provider chính fail availability",
+        "xem fallback",
+        "kiểm dedup/usage"
+      ],
+      "input": "Stable request/attempt IDs; no fallback on unknown charged outcome",
+      "expected": "Gây lỗi khả dụng ở provider chính: dùng provider phụ có key/model phù hợp và còn ngân sách. Ghi log, cộng chi phí chung, không tạo kết quả/ảnh trùng.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F8-N2.json",
+        "existingEvidenceIds": [
+          "E020"
+        ],
+        "actual": null
+      },
+      "provider": "Đạt",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 43,
+      "requirement": "F9.B1",
+      "clickSteps": [
+        "Cài đặt ngôn ngữ",
+        "VI rồi EN",
+        "đi lại các màn/error/offline"
+      ],
+      "input": "UI locale does not translate existing generated content or call AI",
+      "expected": "Đổi ngôn ngữ trên toàn bộ luồng chính, trạng thái lỗi và thông báo. Kiểm tra chuỗi thiếu và bố cục.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F9-B1.json",
+        "existingEvidenceIds": [
+          "E021",
+          "E034"
+        ],
+        "actual": null
+      },
+      "provider": "Thiện/Minh",
+      "sourceKind": "FIXTURE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    },
+    {
+      "step": 44,
+      "requirement": "F9.B2",
+      "clickSteps": [
+        "Đồng bộ theo gate",
+        "airplane mode",
+        "restart",
+        "mở drafts/Inbox/analytics"
+      ],
+      "input": "Same RC/source refs/timestamp; permissions/old data clearly shown",
+      "expected": "Sau đồng bộ, bật chế độ máy bay và khởi động lại: vẫn xem bản nháp, comment, số liệu đã lưu. Nhận biết dữ liệu cũ và chức năng cần mạng.",
+      "evidenceToCapture": {
+        "videoSegment": null,
+        "screenshotOrLog": "rc-evidence/F9-B2.json",
+        "existingEvidenceIds": [
+          "E021"
+        ],
+        "actual": null
+      },
+      "provider": "Thiện/Minh",
+      "sourceKind": "REPLAY_THEN_OWNER_LIVE",
+      "status": "PREPARED_NOT_RECORDED_WAIT_RC_OR_GATE",
+      "uiLabels": "PLANNED_NOT_VERIFIED_ON_RC",
+      "rc": null,
+      "ownerSignoff": null,
+      "rerecordOn": [
+        "Android/backend RC change",
+        "module logic/schema/endpoint/grant change affecting this path"
+      ],
+      "limitation": "I10: đã có bộ QA main5937fa6 (E042); chờ Minh/Thiện RC/HTTPS/callback/APK endpoint mới/kết quả liên thông và owner signoff/video"
+    }
+  ],
+  "optional": [
+    {
+      "requirement": "F3.N2",
+      "status": "OPTIONAL_SEPARATE_NOT_COMMITTED"
+    },
+    {
+      "requirement": "F6.N1",
+      "status": "OPTIONAL_SEPARATE_NOT_COMMITTED"
+    }
+  ]
+}

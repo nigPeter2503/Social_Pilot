@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.AiGatewayTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:03:49.727Z" hostname="BOB35306" time="0.329">
+  <properties/>
+  <testcase name="fullWorkerReleasesReservationWithoutCallback" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.055"/>
+  <testcase name="fallbackFixtureRespectsAlternateKeyModelCapAndBudget" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.012"/>
+  <testcase name="loweringDailyCapToExactlyCommittedStopsQueuedCall" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.028"/>
+  <testcase name="replayedDeltaDoesNotDuplicateStreamOrFinalText" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.007"/>
+  <testcase name="loweringMonthlyCapToExactlyCommittedStopsQueuedCall" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.007"/>
+  <testcase name="cancelBeforeWorkerRunsReleasesExactlyOnce" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="capChangeRevokesQueuedDispatchBeforeAllListenersRun" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="missingDeltaCannotProduceAnApparentlyCompleteDraft" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="capLoweredBetweenReserveAndDispatchNeverSendsAndReleasesOnce" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.008"/>
+  <testcase name="callbackUsesThePeriodTheLedgerPinnedAcrossMidnight" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.011"/>
+  <testcase name="selectionStoreRejectsForeignEntriesAndForgetsRemovedModels" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.004"/>
+  <testcase name="ledgerWriteFailureStillEndsTheCallClearlyAndStaysHeld" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.008"/>
+  <testcase name="registryAssetParsesAndEveryCandidateIsBlocked" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="fallbackFixtureUsesFreshReservationAndOneDeliveredResult" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.007"/>
+  <testcase name="cancelClosesInFlightHttpCallAndKeepsOneUnknownCharge" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.062"/>
+  <testcase name="exhaustionCancelsPendingAndRunningCallsKeepingTheirResults" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.01"/>
+  <testcase name="budgetLimitAndDuplicateAdmissionNeverDispatch" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="listenerFailureCannotTurnCommittedUsageIntoAWriteFailure" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.012"/>
+  <testcase name="unpriceableUsageStillDeliversTheTerminalAndKeepsTheHold" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="fallbackFixtureReportsSecondaryQuotaWithoutResultOrThirdAttempt" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.005"/>
+  <testcase name="switchingProviderKeepsRecordedUsageAndUsesNewProvider" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="dispatchedCallWithMissingOrPartialUsageStaysUncertain" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="withoutCapsNothingIsReservedOrPrepared" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="cancelFromTheUiThreadBeforeStartFinalizesOnTheWorkerExactlyOnce" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.005"/>
+  <testcase name="withoutProductionLedgerNothingIsPreparedOrSent" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.005"/>
+  <testcase name="blockedSelectionsAreRejectedBeforeReserve" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.004"/>
+  <testcase name="cancelFreezesTextButLateProviderOutputStillHoldsBudget" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.007"/>
+  <testcase name="realOpenAiAdapterThroughGatewayUsesHeaderAndRecordsReportedUsage" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.015"/>
+  <testcase name="completedCallReservesFreshIdSettlesOnceAndPinsReservePeriod" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.005"/>
+  <testcase name="fallbackFixtureStopsAfterPossibleDispatchOrCancellation" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 1:03:49 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[64119] connection from /127.0.0.1 didn't make a request
+Dec 22, 2026 1:03:49 PM com.socialpilot.app.data.ai.ledger.BudgetLedger notifyExhaustion
+WARNING: AI budget exhaustion listener failed
+]]></system-err>
+</testsuite>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:23.607Z" hostname="BOB35306" time="0.139">
+  <properties/>
+  <testcase name="overrunOrLoweredCapNotifiesListenersButFullBudgetDoesNot" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.005"/>
+  <testcase name="usageReportListsAttemptsAcrossChannelsAndProviders" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.004"/>
+  <testcase name="settleAndReleaseApplyOnce" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.007"/>
+  <testcase name="recoveryAndRetirementConvergeInEitherOrder" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.023"/>
+  <testcase name="failedCompleteStoresNothingAndRestartHoldsItAsUncertain" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.005"/>
+  <testcase name="twoBranchesRacingForTheLastBudgetAdmitOnlyOne" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.012"/>
+  <testcase name="lateTerminalAfterMidnightOrZoneChangeSettlesIntoPinnedPeriod" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.009"/>
+  <testcase name="restartKeepsInterruptedReservationsHeldAndVisible" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.004"/>
+  <testcase name="dispatchedWithoutUsageStaysHeldAsUncertain" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.003"/>
+  <testcase name="disconnectClosesAdmissionAndDispatchForTheRetiredRevisionOnly" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.015"/>
+  <testcase name="overflowingReservationIsRejected" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.003"/>
+  <testcase name="limitsSurviveAndRejectInvalidValues" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.008"/>
+  <testcase name="completeSettlesAndStoresUsageTogetherOnceInThePinnedPeriod" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.004"/>
+  <testcase name="withoutLimitsNothingIsAdmitted" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.001"/>
+  <testcase name="manyConcurrentReservesNeverExceedTheCap" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.016"/>
+  <testcase name="completeReleasesUndispatchedAndKeepsUnpricedOrMismatchedHeld" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.001"/>
+  <testcase name="forgettingAChannelKeepsItsSpendButNotItsIdentity" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.004"/>
+  <testcase name="monthlyCapBlocksEvenWhenTheDayHasRoom" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.003"/>
+  <testcase name="priceRevisionOrCurrencyMismatchKeepsTheReservationHeld" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.002"/>
+  <testcase name="dailyAndMonthlyCapsBothBlock" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.002"/>
+  <testcase name="retryNeedsANewIdAndAnOldIdStaysRejectedAfterSettle" classname="com.socialpilot.app.data.ai.ledger.BudgetLedgerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

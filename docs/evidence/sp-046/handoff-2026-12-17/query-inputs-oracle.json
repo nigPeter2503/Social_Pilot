@@ -1,0 +1,449 @@
+{
+  "schema": "sp046-query-examples/1",
+  "source": "MO_PHONG",
+  "bounds": {
+    "start": "2026-11-01T17:00:00Z",
+    "end": "2026-11-08T17:00:00Z"
+  },
+  "cases": [
+    {
+      "id": "complete",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "topic": "topic",
+          "format": "image",
+          "publishedOffset": 0,
+          "after": [
+            12,
+            3,
+            5,
+            400
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 20,
+        "groupValues": [
+          5
+        ],
+        "top": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "zero",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "after": [
+            0,
+            0,
+            0,
+            400
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 0,
+        "groupValues": [
+          0
+        ],
+        "top": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "zero-denominator",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "after": [
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 3,
+        "groupValues": [
+          null
+        ],
+        "groupReason": "MISSING_COMPONENT",
+        "top": [],
+        "postReason": "ZERO_DENOMINATOR"
+      }
+    },
+    {
+      "id": "above100",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "after": [
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 3,
+        "groupValues": [
+          150
+        ],
+        "top": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "missing-cohort",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "new"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "after": [
+            12,
+            3,
+            5,
+            400
+          ]
+        },
+        {
+          "id": "new",
+          "omitBefore": true,
+          "after": [
+            9,
+            2,
+            1,
+            100
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 20,
+        "weeklyReason": "PARTIAL_COVERAGE"
+      }
+    },
+    {
+      "id": "topic-weighted",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "rate-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "topic": "t",
+          "after": [
+            12,
+            3,
+            5,
+            400
+          ]
+        },
+        {
+          "id": "b",
+          "topic": "t",
+          "after": [
+            10,
+            0,
+            0,
+            100
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 30,
+        "groupKeys": [
+          "t"
+        ],
+        "groupValues": [
+          6
+        ],
+        "top": [
+          "b",
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "format",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "FORMAT",
+        "zone": "UTC",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "format": "image",
+          "after": [
+            12,
+            3,
+            5,
+            400
+          ]
+        },
+        {
+          "id": "b",
+          "after": [
+            1,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 21,
+        "groupKeys": [
+          "UNKNOWN",
+          "image"
+        ],
+        "groupValues": [
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "id": "hour-local",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "PUBLISH_HOUR",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "publishedOffset": 0,
+          "after": [
+            12,
+            3,
+            5,
+            400
+          ]
+        },
+        {
+          "id": "b",
+          "after": [
+            1,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 21,
+        "groupKeys": [
+          "0",
+          "UNKNOWN"
+        ],
+        "groupValues": [
+          20,
+          1
+        ]
+      }
+    },
+    {
+      "id": "hour-utc",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "PUBLISH_HOUR",
+        "zone": "UTC",
+        "definition": "engagement-v1",
+        "cohort": [
+          "a",
+          "b"
+        ]
+      },
+      "posts": [
+        {
+          "id": "a",
+          "publishedOffset": 0,
+          "after": [
+            12,
+            3,
+            5,
+            400
+          ]
+        },
+        {
+          "id": "b",
+          "after": [
+            1,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 21,
+        "groupKeys": [
+          "17",
+          "UNKNOWN"
+        ],
+        "groupValues": [
+          20,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tie",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": [
+          "z",
+          "a"
+        ]
+      },
+      "posts": [
+        {
+          "id": "z",
+          "publishedOffset": 1,
+          "after": [
+            20,
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "id": "a",
+          "publishedOffset": 1,
+          "after": [
+            20,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "expected": {
+        "weekly": 40,
+        "top": [
+          "a",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "engagement-v1",
+        "cohort": []
+      },
+      "posts": [],
+      "expected": {
+        "contentState": "EMPTY"
+      }
+    },
+    {
+      "id": "permission",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "follower-v1",
+        "cohort": []
+      },
+      "posts": [],
+      "expected": {
+        "follower": null,
+        "followerReason": "PERMISSION_REQUIRED"
+      }
+    },
+    {
+      "id": "chart-gap",
+      "evidence": "SYNTHETIC_MO_PHONG",
+      "query": {
+        "grouping": "TOPIC",
+        "zone": "Asia/Ho_Chi_Minh",
+        "definition": "follower-v1",
+        "cohort": []
+      },
+      "posts": [],
+      "expected": {
+        "follower": 95,
+        "growthCount": 8,
+        "gapHasNoSnapshot": true
+      }
+    }
+  ]
+}

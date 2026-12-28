@@ -1,0 +1,59 @@
+{
+  "schema": "sp044-owner-faq-approval/1",
+  "approvalId": "OWNER-FAQ-20261218-01",
+  "state": "OWNER_CONTENT_APPROVED",
+  "approvedBy": "bob35306",
+  "recordedAt": "2026-12-18T12:01:46.162Z",
+  "source": {
+    "kind": "EXPLICIT_USER_MESSAGE_IN_CURRENT_CHAT",
+    "quote": "Duyệt 6 câu FAQ, dùng cho nội dung demo SocialPilot trên FB và IG hiện có đến khi tôi sửa hoặc thu hồi. Cập nhật #151 rồi tiếp tục các việc đủ đầu vào, ưu tiên #152 rồi #149.",
+    "exactUserSubmissionTimestamp": null,
+    "timestampMeaning": "recordedAt is assistant receipt-recording time, not a claimed exact user submission timestamp",
+    "candidateSourceSha": "0d97e77da73c0a4599a56517b8eb43c83365593f",
+    "candidateFile": "docs/handoffs/sp044-owner-faq-2026-12-18/owner-faq-draft.json",
+    "sourceCandidateContentSha256": "539c40093d10342e8a58e74e046f1d775ffda5ec4f2a5c17607680f9e98f8ffe"
+  },
+  "faqVersion": "socialpilot-demo-owner-approved-v1",
+  "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+  "scope": {
+    "platforms": [
+      "FACEBOOK",
+      "INSTAGRAM"
+    ],
+    "targetIdentityReferences": [
+      {
+        "platform": "FACEBOOK",
+        "displayName": "Demo Page MD 24-31",
+        "accountId": "1427548503779474",
+        "historicalRevision": 1,
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      },
+      {
+        "platform": "INSTAGRAM",
+        "displayName": null,
+        "accountId": "17841459976957663",
+        "historicalRevision": 2,
+        "receipt": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-7827612448"
+      }
+    ],
+    "topic": "DEMO_SOCIALPILOT_ONLY",
+    "appliesTo": "Existing Facebook Page and Instagram account referenced by the reviewed candidate; only demo SocialPilot content",
+    "effectiveFrom": "OWNER_APPROVAL_IN_CURRENT_CHAT",
+    "validUntil": null,
+    "expiresWhen": "OWNER_EDITS_OR_REVOKES",
+    "currentRuntimeAuthorityVerified": false
+  },
+  "appliesTo": [
+    "Six unchanged FAQ answers VI/EN and the reviewed question variants for demo SocialPilot",
+    "Owner adopts proposed channel/demo/handoff statements04–06 in that limited scope"
+  ],
+  "doesNotGrant": [
+    "Current installation/channel/revision/parent/continuity or Meta/OAuth authority",
+    "Safety/classifier gold labels, calibration/model evaluation approval or model/budget selection",
+    "Auto-reply enabled, worker/send/retry authorization, production schema/slot release",
+    "Common RC, SP acceptance, merge or Done"
+  ],
+  "acceptance": false,
+  "rc": null,
+  "liveCalls": 0
+}

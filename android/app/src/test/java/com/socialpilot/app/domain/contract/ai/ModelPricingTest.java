@@ -75,6 +75,21 @@ public final class ModelPricingTest {
         assertEquals(2400, FIXTURE_PRICE.fromUsage(AiRequest.Provider.GEMINI, usage).micros);
     }
 
+    @Test public void incompleteOrContradictoryUsageCannotBePriced() {
+        assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.OPENAI,
+                new AiUsage(10L, 5L, 15L, 0L, null).asPartial()));
+        assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.OPENAI,
+                new AiUsage(10L, 5L, 15L, 0L, 6L)));
+        assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.GEMINI,
+                new AiUsage(10L, 5L, 18L, 0L, null)));
+        assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.GEMINI,
+                new AiUsage(10L, 5L, 15L, 0L, 3L)));
+        assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.GEMINI,
+                new AiUsage(10L, Long.MAX_VALUE, 1L, 0L, 1L)));
+        assertEquals(42, FIXTURE_PRICE.fromUsage(AiRequest.Provider.GEMINI,
+                new AiUsage(10L, 5L, 18L, 0L, 3L)).micros);
+    }
+
     @Test public void missingUsageIsNotPricedAsZeroButReportedZeroIs() {
         assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.OPENAI, AiUsage.MISSING));
         assertNull(FIXTURE_PRICE.fromUsage(AiRequest.Provider.OPENAI, new AiUsage(10L, null, null, null, null)));

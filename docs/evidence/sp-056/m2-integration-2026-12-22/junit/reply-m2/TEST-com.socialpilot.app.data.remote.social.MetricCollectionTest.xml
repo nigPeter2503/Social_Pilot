@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.remote.social.MetricCollectionTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-22T06:04:18.454Z" hostname="BOB35306" time="0.437">
+  <properties/>
+  <testcase name="http503RetryAfterZeroRespectsMaxExecutionsAndBackoff" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.042"/>
+  <testcase name="providerOmissionIsPartialAndKeepsOlderGoodMetric" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.035"/>
+  <testcase name="http503RetryAfterZeroFollowerEnforcesCoordinatorBackoffBeforeQueued200" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.012"/>
+  <testcase name="http503RetryAfterZeroPostMetricsKeepsGoodFollowerAndRetriesOnlyMissingTarget" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.016"/>
+  <testcase name="retryAfterSurvivesRecreatedCoordinatorNoEarlyCall" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.012"/>
+  <testcase name="permissionAndUnsupportedAreTerminalWithoutHttp" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.004"/>
+  <testcase name="cancelStopsOnlyTheMatchingInFlightHttpCall" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.009"/>
+  <testcase name="instagramFollowerAndMediaReachPersistAsSeparateSubjectsOnReplay" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.012"/>
+  <testcase name="http503BodyTimeoutPreservesDeadlineAndCompletesOnRetry" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.018"/>
+  <testcase name="overlappingScopeAndLateAfterCancellation" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.006"/>
+  <testcase name="missingPostOwnerAndOversizeJobsAreRejectedBeforeHttp" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.004"/>
+  <testcase name="throttleWithoutHeaderAndTransientBudgetAreFinite" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.014"/>
+  <testcase name="frozenBridgePreservesDistinctBusinessPeriodsWithinOneHistoricalQuery" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.009"/>
+  <testcase name="newManualCollectionsEvenAtSameInstantAndReplayUsesNoHttp" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.013"/>
+  <testcase name="http503PostMetricsPartialPreservesGoodFollower" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.014"/>
+  <testcase name="frozenBridgeRejectsChangedDefinitionAndNamespaceBeforeCollection" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.004"/>
+  <testcase name="secondManualCannotBypassProviderRetryAfterOnSameRevision" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.011"/>
+  <testcase name="sp066PayloadCollectionsRetainHistoryAcrossReplayAndOfflineRefresh" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.021"/>
+  <testcase name="crossedCallbackIsRejectedAndRedeliveryKeepsAttemptIdentity" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.006"/>
+  <testcase name="groupsEndpointsBySubjectKeepsGoodAcrossPartialRetry" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.018"/>
+  <testcase name="frozenBridgeReplayReusesCollectionAndAttemptWithoutProviderCall" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.015"/>
+  <testcase name="revisionChangeBetweenDispatchAndWriteFailsTransaction" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.005"/>
+  <testcase name="unownedPostDoesNotBlockIndependentFollower" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.009"/>
+  <testcase name="http503FollowerWithRetryAfterRetriesAndCompletes" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.011"/>
+  <testcase name="authAndWrongOperationDoNotRetry" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.009"/>
+  <testcase name="frozenBridgeMultiScopeOfflineRetainsGoodAndSubjectAttemptReferences" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.01"/>
+  <testcase name="http503SlowAndIoErrorBodiesPreserveDeadlineAndBackoffForBothAdapters" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.077"/>
+  <testcase name="offlineFailurePreservesGoodTimestampSourceAndDailyGap" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.009"/>
+  <testcase name="frozenBridgeRejectsRetiredScopeBeforeAnyProviderCall" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.003"/>
+  <testcase name="frozenBridgeKeepsFreshAttemptOutsideHistoricalWindowWithoutWideningSamples" classname="com.socialpilot.app.data.remote.social.MetricCollectionTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 1:04:18 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[53471] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

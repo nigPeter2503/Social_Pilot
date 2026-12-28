@@ -1,0 +1,241 @@
+{
+  "schema": "sp056-sync-checks/1",
+  "executor": "Nghị / bob35306",
+  "at": "2026-12-16T12:46:42.559Z",
+  "main": "6e84da91945ee21a90299cda7a44044a604747b1",
+  "kind": "SOURCE_PINNED_BRANCH_INTEGRATION_NOT_RC",
+  "acceptance": false,
+  "locked": false,
+  "rc": null,
+  "realAiCalls": 0,
+  "metaCalls": 0,
+  "checks": [
+    {
+      "source": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+      "sourceAfter": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+      "jvm": {
+        "failures": 0,
+        "suites": 72,
+        "tests": 906,
+        "errors": 0,
+        "skipped": 0
+      },
+      "log": "pr127/checks.log",
+      "pr": 127,
+      "completedAt": "2026-12-16T12:40:50.3427114Z",
+      "exit": 0,
+      "androidTree": "486057950f67c32ec985396cba9dc13a769b4484",
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "sumAcrossBranches": false
+    },
+    {
+      "source": "50e6fab3982e2d19e8285c8f3de35213d2c625c7",
+      "sourceAfter": "50e6fab3982e2d19e8285c8f3de35213d2c625c7",
+      "jvm": {
+        "failures": 0,
+        "suites": 64,
+        "tests": 851,
+        "errors": 0,
+        "skipped": 0
+      },
+      "log": "pr149/checks.log",
+      "pr": 149,
+      "completedAt": "2026-12-16T12:43:47.6253303Z",
+      "exit": 0,
+      "androidTree": "2b71277727f46c4d06f45e19a9395e3442e538f6",
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "sumAcrossBranches": false
+    },
+    {
+      "source": "f13257fe8a711014e0af31898cc39bbc96ffdace",
+      "sourceAfter": "f13257fe8a711014e0af31898cc39bbc96ffdace",
+      "jvm": {
+        "failures": 0,
+        "suites": 64,
+        "tests": 861,
+        "errors": 0,
+        "skipped": 0
+      },
+      "log": "pr150/checks.log",
+      "pr": 150,
+      "completedAt": "2026-12-16T12:46:26.8656186Z",
+      "exit": 0,
+      "androidTree": "d16a03edd1d8e7fea517ccb2f71899f23023a1c4",
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "sumAcrossBranches": false
+    },
+    {
+      "androidTree": "2f1c11c117538ed80344aaf04593977d363aed78",
+      "source": "ef9ee9b9c9bf1f236f532c11874f69c9efcbac06",
+      "exit": 0,
+      "jvm": {
+        "skipped": 0,
+        "suites": 62,
+        "tests": 838,
+        "failures": 0,
+        "errors": 0
+      },
+      "sourceAfter": "ef9ee9b9c9bf1f236f532c11874f69c9efcbac06",
+      "completedAt": "2026-12-16T12:40:44.0582564Z",
+      "log": "pr151/checks.log",
+      "pr": 151,
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "sumAcrossBranches": false
+    },
+    {
+      "androidTree": "b79acdb952f9351dc5f301322d782abe5e4bf488",
+      "source": "c6e39ead8cfef9e52d34de4f3676bead9e34296f",
+      "exit": 0,
+      "jvm": {
+        "skipped": 0,
+        "suites": 64,
+        "tests": 858,
+        "failures": 0,
+        "errors": 0
+      },
+      "sourceAfter": "c6e39ead8cfef9e52d34de4f3676bead9e34296f",
+      "completedAt": "2026-12-16T12:43:46.2015460Z",
+      "log": "pr152/checks.log",
+      "pr": 152,
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "sumAcrossBranches": false
+    },
+    {
+      "androidTree": "78464d3d69460b7b14fdbde458aabe29c4bac174",
+      "source": "0a650dc654ce2f4e48093dbe6f03abcb2b366215",
+      "exit": 0,
+      "jvm": {
+        "skipped": 0,
+        "suites": 61,
+        "tests": 832,
+        "failures": 0,
+        "errors": 0
+      },
+      "sourceAfter": "0a650dc654ce2f4e48093dbe6f03abcb2b366215",
+      "completedAt": "2026-12-16T12:46:26.3792668Z",
+      "log": "pr153/checks.log",
+      "pr": 153,
+      "lint": {
+        "errors": 0,
+        "warnings": 74
+      },
+      "sumAcrossBranches": false
+    }
+  ],
+  "device": {
+    "source": "00ac446b07c47f0d39376b646c0610600a8c3a2e",
+    "androidTree": "486057950f67c32ec985396cba9dc13a769b4484",
+    "apis": [
+      23,
+      36
+    ],
+    "ordinaryCasesPerApi": 46,
+    "phaseInvocationsPerApi": 6,
+    "phasePairsPerApi": 3,
+    "sumPhasesWithOrdinary": false,
+    "description": "Default binding/preparation/migration/replay plus Room checkpoint and AI lifecycle; three restart pairs assert PID changed and cached/frozen identity survives without new collection.",
+    "logs": [
+      {
+        "file": "device-emulator-5584.log",
+        "sha256": "5a01c6f782fd0a9b3a04bcf516c67781c296a0bb2f09aafb4e5f6b81643da446",
+        "bytes": 456,
+        "result": "OK (46 tests)"
+      },
+      {
+        "file": "device-emulator-5588.log",
+        "sha256": "45f8eff32a14ab904cda4c4f5fe0f0f1bca64a70676a4107a2a96a0657fc9cea",
+        "bytes": 432,
+        "result": "OK (46 tests)"
+      },
+      {
+        "file": "offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume-emulator-5584.log",
+        "sha256": "8fa26c614380483ba9e4b34aa8a847ffaa1d65491b5ebb4ba34d0a9396165bb8",
+        "bytes": 128,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-resume-emulator-5588.log",
+        "sha256": "d0d0303a2cb491c8e8b11fddb19dfecebce46b900c4714b7c8434354d9124163",
+        "bytes": 112,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-seed-emulator-5584.log",
+        "sha256": "13367869c83a0eb04491db527b23add455726845a7173ed56935af7dc3e731e0",
+        "bytes": 128,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "offlineProcessDeathKeepsFrozenRequestUuidAndExactInputIds-seed-emulator-5588.log",
+        "sha256": "050cfa6b6b632142a11955a136b865aaae0251d002152ec2acedb259a0758585",
+        "bytes": 112,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume-emulator-5584.log",
+        "sha256": "208bf94ed889876d5a2d56054bc2619d53110ac0bde21a9f606a790b680385bb",
+        "bytes": 128,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-resume-emulator-5588.log",
+        "sha256": "0fa4dec64c0aae402f4c99b2500ad117a3a0a1d2be1118c12b3b77b103d2fa84",
+        "bytes": 112,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-seed-emulator-5584.log",
+        "sha256": "6a8ab95556b6c9392374f8b2c5f409ad48e3d117a24a938f9f016af64baa2945",
+        "bytes": 128,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "pendingFrozenPlanSurvivesProcessDeathBeforeFirstExecution-seed-emulator-5588.log",
+        "sha256": "8472adae86372b47e18bca7aeac0d1643eb22360ad3e1e94f3a745bf3d0ed01f",
+        "bytes": 112,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "projection-read-emulator-5584.log",
+        "sha256": "19909c1246a8a78f24228189a87e607cb6a16a023cb0f3e0edb7b01589dbe590",
+        "bytes": 129,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "projection-read-emulator-5588.log",
+        "sha256": "1c8eef2dee32beeb572cfe80d5f05ab8ca953fd46cc65aa2859c3347cbc4ebda",
+        "bytes": 113,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "projection-seed-emulator-5584.log",
+        "sha256": "43c38b32936fca5e40e8507558cb9a2ac7ddb96e01739810e83e341cc20c2c6a",
+        "bytes": 129,
+        "result": "OK (1 test)"
+      },
+      {
+        "file": "projection-seed-emulator-5588.log",
+        "sha256": "15434aa1284dd05099626e9ab573f8a27c6fcf5eb4fd90a1655a068930d81a22",
+        "bytes": 113,
+        "result": "OK (1 test)"
+      }
+    ],
+    "scope": "QA appId sp046v8qa; synthetic providers and filtered historical API replay only; no fresh HTTP. Device evidence applies to PR127 source, not all six APKs."
+  },
+  "ci": "Recorded separately after final publication; local checks are not CI or common RC acceptance."
+}

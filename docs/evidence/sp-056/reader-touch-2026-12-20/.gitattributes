@@ -1,0 +1,4 @@
+*.txt -text
+process.json -text
+review162.md -text
+review162.json -text

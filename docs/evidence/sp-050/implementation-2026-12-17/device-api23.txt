@@ -1,0 +1,143 @@
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp050\android\app\build\outputs\apk\debug\app-debug.apk: 1 file pushed, 0 skipped. 265.1 MB/s (11981442 bytes in 0.043s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+
+Success
+
+D:\CNTT\mobile\tmp\implement-now-20261217\source\sp050\android\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk: 1 file pushed, 0 skipped. 131.6 MB/s (1499088 bytes in 0.011s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+
+Success
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.feature.ReportStoreDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=atomicReportReplayCancelAndRestartHistory
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=atomicReportReplayCancelAndRestartHistory
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sourceFailureRollsBackAndDeleteKeepsOtherScope
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=sourceFailureRollsBackAndDeleteKeepsOtherScope
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=
+
+com.socialpilot.app.feature.ReportUiDeviceTest:
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=actualScreenRendersValidatedReportAndUnavailableState
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: numtests=4
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: test=actualScreenRendersValidatedReportAndUnavailableState
+
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 1.008
+
+
+
+OK (4 tests)
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

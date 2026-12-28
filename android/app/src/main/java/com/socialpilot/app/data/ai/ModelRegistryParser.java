@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
 import com.socialpilot.app.domain.contract.ai.AiTaskType;
+import com.socialpilot.app.domain.contract.ai.ImageTokenPrice;
 import com.socialpilot.app.domain.contract.ai.ModelCapabilities;
 import com.socialpilot.app.domain.contract.ai.ModelEntry;
 import com.socialpilot.app.domain.contract.ai.ModelRegistry;
@@ -14,7 +15,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Currency;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -71,8 +74,20 @@ public final class ModelRegistryParser {
                 new BigDecimal(price.get("outputPerMillion").getAsString()),
                 price.has("perImage") && !price.get("perImage").isJsonNull()
                         ? new BigDecimal(price.get("perImage").getAsString()) : null,
+                imageTokens(price.get("imageTokens")),
                 price.get("priceRevision").getAsString(), price.get("source").getAsString(),
                 price.get("capturedAt").getAsString());
+    }
+
+    private static ImageTokenPrice imageTokens(JsonElement element) {
+        if (element == null || element.isJsonNull()) return null;
+        JsonObject tokens = element.getAsJsonObject();
+        Map<String, Integer> caps = new HashMap<>();
+        for (Map.Entry<String, JsonElement> cap : tokens.getAsJsonObject("maxOutputTokensBySize").entrySet()) {
+            caps.put(cap.getKey(), cap.getValue().getAsBigDecimal().intValueExact());
+        }
+        return new ImageTokenPrice(new BigDecimal(tokens.get("imageInputPerMillion").getAsString()),
+                tokens.get("quality").getAsString(), caps);
     }
 
     private static String string(JsonObject row, String name) {

@@ -381,6 +381,10 @@ public final class MainActivity extends AppCompatActivity {
         });
         binding.saveButton.setOnClickListener(view -> saveBrief(false));
         binding.createAiDraft.setOnClickListener(view -> saveBrief(true));
+        android.widget.Button weeklyReport = new android.widget.Button(this);
+        weeklyReport.setText(R.string.report_title);
+        ((android.view.ViewGroup) binding.openDashboardButton.getParent()).addView(weeklyReport);
+        weeklyReport.setOnClickListener(view -> startActivity(new Intent(this, com.socialpilot.app.ui.report.WeeklyReportActivity.class)));
         binding.openSuggestionsButton.setOnClickListener(view -> suggestions.launch(new Intent(this, TopicSuggestionsActivity.class)));
         binding.openDashboardButton.setOnClickListener(view ->
                 startActivity(new Intent(this, AnalyticsDashboardActivity.class)));
@@ -659,6 +663,10 @@ public final class MainActivity extends AppCompatActivity {
                                 .putExtra(EditorPreviewActivity.BRIEF_ID, item.brief.briefId)
                                 .putExtra(EditorPreviewActivity.CHANNEL_ID, target.channelId)
                                 .putExtra(EditorPreviewActivity.SHOW_PREVIEW, true)));
+                addTextAction(card, getString(R.string.history_open, item.brief.topic, channelName(target.platform)))
+                        .setOnClickListener(view -> startActivity(new Intent(this, EditorHistoryActivity.class)
+                                .putExtra(EditorHistoryActivity.BRIEF_ID, item.brief.briefId)
+                                .putExtra(EditorHistoryActivity.CHANNEL_ID, target.channelId)));
             }
             MaterialButton toggle = addTextAction(card, getString(R.string.sp_brief_show_details));
             TextView details = addLabel(card, briefDetails(item), false);

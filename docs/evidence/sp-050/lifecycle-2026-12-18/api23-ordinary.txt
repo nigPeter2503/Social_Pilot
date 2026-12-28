@@ -1,0 +1,134 @@
+
+$ adb install -r -t D:\CNTT\mobile\tmp\execute-next-20261218/source/sp050/android/app/build/outputs/apk/debug/app-debug.apk
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+Success
+
+$ adb install -r -t D:\CNTT\mobile\tmp\execute-next-20261218/source/sp050/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+Performing Push Install
+	pkg: /data/local/tmp/app-debug-androidTest.apk
+Success
+
+INSTALLED_BYTES [{"package":"com.socialpilot.app.qa.sp050","apkPath":"/data/app/com.socialpilot.app.qa.sp050-1/base.apk","sha256":"ac1ff78eafab60f571a5a26b88ed7c402cc218f5d37093857fdadefef74c6712","bytes":10876043,"verified":true},{"package":"com.socialpilot.app.qa.sp050.test","apkPath":"/data/app/com.socialpilot.app.qa.sp050.test-1/base.apk","sha256":"7692a150cc9a8c079655ab73c296cfe725cfa33fcbcd38a9c58ad3c87b7d5293","bytes":1899488,"verified":true}]
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest -e ordinary true com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.004
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+$ adb shell am instrument -w -r -e class com.socialpilot.app.feature.ReportFlowDeviceTest,com.socialpilot.app.feature.ReportStoreDeviceTest,com.socialpilot.app.feature.ReportUiDeviceTest com.socialpilot.app.qa.sp050.test/androidx.test.runner.AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportFlowDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportStoreDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=atomicReportReplayCancelAndRestartHistory
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=atomicReportReplayCancelAndRestartHistory
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=sourceFailureRollsBackAndDeleteKeepsOtherScope
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=sourceFailureRollsBackAndDeleteKeepsOtherScope
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportUiDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualScreenRendersValidatedReportAndUnavailableState
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualScreenRendersValidatedReportAndUnavailableState
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.826
+
+OK (6 tests)
+
+
+INSTRUMENTATION_CODE: -1

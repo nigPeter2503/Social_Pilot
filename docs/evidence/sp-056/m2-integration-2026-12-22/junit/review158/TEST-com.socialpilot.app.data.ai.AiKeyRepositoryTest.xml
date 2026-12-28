@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.AiKeyRepositoryTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:56:57.432Z" hostname="BOB35306" time="4.405">
+  <properties/>
+  <testcase name="checkWithoutKeyOrWithUnreadableKeyMakesNoRequest" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.505"/>
+  <testcase name="deleteRemovesOnlyThisProviderAndNoSocialToken" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.42"/>
+  <testcase name="networkErrorsKeepThePreviousDefiniteStateAndAreNotWrongKey" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.175"/>
+  <testcase name="repositoryRefusesSocialNamespace" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.121"/>
+  <testcase name="failedUnauthorizedStatusCommitCannotRestoreValidOnRestart" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.226"/>
+  <testcase name="rejectsMalformedKeysBeforeStoring" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.111"/>
+  <testcase name="resultOfAnOldKeyRevisionIsIgnoredAfterReplacement" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.101"/>
+  <testcase name="wrongRevokedAndPermissionOutcomesAreDistinctStates" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.081"/>
+  <testcase name="damagedStatusRecordFallsBackToUnverified" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.05"/>
+  <testcase name="failedPreflightDoesNotSendAndTheNextCheckCanRetry" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.083"/>
+  <testcase name="saveStoresUnverifiedMaskedKeyWithoutNetwork" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.193"/>
+  <testcase name="validCheckIsPersistedAndSurvivesRestart" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.141"/>
+  <testcase name="unconfirmedValidCannotBeFlushedByAnotherProvidersWrite" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.054"/>
+  <testcase name="maskNeverRevealsShortKeys" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.011"/>
+  <testcase name="staleCheckCannotMarkAReplacementKeyValid" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.616"/>
+  <testcase name="cancelledCheckDoesNotChangeState" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.138"/>
+  <testcase name="olderCheckCannotRestoreValidAfterANewerCheckRejectsTheSameRevision" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.089"/>
+  <testcase name="storageFailureKeepsPreviousKey" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.062"/>
+  <testcase name="recheckingAValidKeyWithSlowUnauthorizedBodyRevokesUsability" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.982"/>
+  <testcase name="cancellingARecheckAfterDispatchDoesNotRestoreThePreviousValid" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.202"/>
+  <testcase name="offlineCheckMakesNoRequestAndKeepsKey" classname="com.socialpilot.app.data.ai.AiKeyRepositoryTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 22, 2026 12:57:00 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[58435] connection from /127.0.0.1 didn't make a request
+]]></system-err>
+</testsuite>

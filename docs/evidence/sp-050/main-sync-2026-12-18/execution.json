@@ -1,0 +1,84 @@
+{
+  "schema": "tv4-main-sync/1",
+  "actual": "PASS",
+  "at": "2026-12-18T09:57:55.911Z",
+  "sp": "sp050",
+  "pr": 152,
+  "sourceParentSha": "8351a7e251b20d0c95416ed1be772947743b34ed",
+  "mainSha": "1ee8e2c1069f48751aed99be3ca8c063121c17c9",
+  "testedSourceTreeSha": "b81049ce45ac2b6f69da74fb67aeb24326e007ca",
+  "testedAndroidTreeSha": "dca4deeb1c2e69b2a0ad7f87bdd5c7834e5ee0d4",
+  "conflicts": [
+    "android/app/src/main/java/com/socialpilot/app/ui/MainActivity.java"
+  ],
+  "resolution": "Keep both RSS/topic suggestion click and weekly report navigation",
+  "jvm": {
+    "tests": 950,
+    "suites": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 116
+  },
+  "devices": [
+    {
+      "sp": "sp050",
+      "serial": "emulator-5580",
+      "package": "com.socialpilot.app.qa.sp050",
+      "runId": "sp050-1797587801055",
+      "actual": "PASS",
+      "negativeControl": "unseeded recover rejected",
+      "seedPid": 3316,
+      "recoverPid": 3361,
+      "persistedSeedPid": 3316,
+      "forceStopped": true,
+      "log": "sp050-emulator-5580-main-merge-process.txt",
+      "logSha256": "af7b04d1c46b9e2f1a2ad50e4eae8b47299ce1d5e4ee4304bfe482d782adf25a",
+      "apkSha256": "07ea6f95534e80041c5a7770336746a970c6ea846827c6bf430adbdf664cc234",
+      "testApkSha256": "8edea98ace73e94146d06694aa70d117efc3f31dfcb0751776d79314527f6a11",
+      "at": "2026-12-18T09:56:50.105Z",
+      "api": 36,
+      "processLog": "docs/evidence/sp-050/main-sync-2026-12-18/api36-process.txt",
+      "featureTests": 6,
+      "featureLog": "docs/evidence/sp-050/main-sync-2026-12-18/api36-feature.txt",
+      "featureSha256": "8958bb79a1f4b2a403fea3106bc2151709d684ae6f444882a535aad477cc58db"
+    },
+    {
+      "sp": "sp050",
+      "serial": "emulator-5582",
+      "package": "com.socialpilot.app.qa.sp050",
+      "runId": "sp050-1797587801493",
+      "actual": "PASS",
+      "negativeControl": "unseeded recover rejected",
+      "seedPid": 3887,
+      "recoverPid": 3939,
+      "persistedSeedPid": 3887,
+      "forceStopped": true,
+      "log": "sp050-emulator-5582-main-merge-process.txt",
+      "logSha256": "3c6e7b6e308f76b101d6d2d93210f2d1b45d68332b8273f710aba91cf16c59e2",
+      "apkSha256": "07ea6f95534e80041c5a7770336746a970c6ea846827c6bf430adbdf664cc234",
+      "testApkSha256": "8edea98ace73e94146d06694aa70d117efc3f31dfcb0751776d79314527f6a11",
+      "at": "2026-12-18T09:56:55.960Z",
+      "api": 23,
+      "processLog": "docs/evidence/sp-050/main-sync-2026-12-18/api23-process.txt",
+      "featureTests": 6,
+      "featureLog": "docs/evidence/sp-050/main-sync-2026-12-18/api23-feature.txt",
+      "featureSha256": "d9642cda4fe64ed40199d8712280417b0f0ec8260f193952b7ef2fa72b7d69df"
+    }
+  ],
+  "productionVersion": 8,
+  "newMigration": false,
+  "defaultGatesChanged": false,
+  "realAiCalls": 0,
+  "liveMetaCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "notes": [
+    "Main has v8 export/migration7to8 through115; no new candidate slot or live permission inferred.",
+    "Seed exits before force-stop; no abrupt mid-transaction kill/Activity restore claim.",
+    "Whitespace in imported historical main evidence preserved; diff-check applies to resolved files and added packet only."
+  ]
+}

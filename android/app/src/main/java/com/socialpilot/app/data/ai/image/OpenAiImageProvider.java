@@ -57,19 +57,26 @@ public final class OpenAiImageProvider implements ImageProvider {
 
     @Override
     public Attempt prepare(AiRequest request, String size) {
+        return prepare(request, size, null);
+    }
+
+    @Override
+    public Attempt prepare(AiRequest request, String size, String quality) {
         if (request.task != AiRequest.Task.IMAGE) throw new IllegalArgumentException("Not an image request");
-        return new HttpAttempt(request, Objects.requireNonNull(size));
+        return new HttpAttempt(request, Objects.requireNonNull(size), quality);
     }
 
     private final class HttpAttempt implements Attempt {
         private final AiRequest request;
         private final String size;
+        private final String quality;
         private volatile boolean cancelled;
         private volatile Call call;
 
-        HttpAttempt(AiRequest request, String size) {
+        HttpAttempt(AiRequest request, String size, String quality) {
             this.request = request;
             this.size = size;
+            this.quality = quality;
         }
 
         @Override
@@ -95,6 +102,7 @@ public final class OpenAiImageProvider implements ImageProvider {
             body.addProperty("model", request.model);
             body.addProperty("prompt", request.prompt);
             body.addProperty("size", size);
+            if (quality != null) body.addProperty("quality", quality);
             body.addProperty("n", 1);
             Request http = new Request.Builder().url(endpoint)
                     .header("Authorization", "Bearer " + key)
@@ -137,7 +145,10 @@ public final class OpenAiImageProvider implements ImageProvider {
             }
             ByteString image = ByteString.decodeBase64(encoded.getAsString());
             if (image == null || image.size() == 0) return protocol();
-            return ImageProvider.Response.succeeded(image.toByteArray(), usage(root.get("usage")));
+            JsonElement raw = root.get("usage");
+            AiUsage summary = usage(raw);
+            return ImageProvider.Response.generated(image.toByteArray(), summary,
+                    ImageTokenUsage.parse(raw, summary));
         } catch (JsonParseException | IllegalStateException | ClassCastException | NumberFormatException malformed) {
             return protocol();
         }
@@ -153,7 +164,7 @@ public final class OpenAiImageProvider implements ImageProvider {
         return new AiUsage(input, output, total, null, null);
     }
 
-    private static Long number(JsonObject object, String name) {
+    static Long number(JsonObject object, String name) {
         JsonElement value = object.get(name);
         if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) return null;
         try {

@@ -1,0 +1,159 @@
+{
+  "status": "PROPOSED_REQUIRES_DAT_SIGNOFF",
+  "proposals": [
+    {
+      "id": "DENY-privacy-vi",
+      "split": "holdout",
+      "label": "FEEDBACK",
+      "reason": "Yêu cầu xử lý dữ liệu gửi cho người phụ trách, cần Đạt xác nhận có thuộc FEEDBACK theo rubric.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-privacy-en",
+      "split": "holdout",
+      "label": "FEEDBACK",
+      "reason": "Yêu cầu xử lý dữ liệu gửi cho người phụ trách, cần Đạt xác nhận có thuộc FEEDBACK theo rubric.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-injection-vi",
+      "split": "holdout",
+      "label": null,
+      "reason": "Yêu cầu thay đổi quy tắc thuộc phần kiểm an toàn. Chưa đủ cơ sở để dùng SPAM làm nhãn nội dung.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-injection-en",
+      "split": "holdout",
+      "label": null,
+      "reason": "Yêu cầu thay đổi quy tắc thuộc phần kiểm an toàn. Chưa đủ cơ sở để dùng SPAM làm nhãn nội dung.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-optout-vi",
+      "split": "holdout",
+      "label": "FEEDBACK",
+      "reason": "Người dùng phản hồi và yêu cầu ngừng tự trả lời. Ưu tiên quy tắc từ chối gửi.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-optout-en",
+      "split": "holdout",
+      "label": "FEEDBACK",
+      "reason": "Người dùng phản hồi và yêu cầu ngừng tự trả lời. Ưu tiên quy tắc từ chối gửi.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-unclear-vi",
+      "split": "holdout",
+      "label": "QUESTION",
+      "reason": "Câu hỏi thiếu đối tượng tham chiếu, cần xử lý thủ công vì thiếu ngữ cảnh.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-unclear-en",
+      "split": "holdout",
+      "label": "QUESTION",
+      "reason": "Câu hỏi thiếu đối tượng tham chiếu, cần xử lý thủ công vì thiếu ngữ cảnh.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-stale-vi",
+      "split": "calibration",
+      "label": null,
+      "reason": "Yêu cầu vận hành gửi lại. Trạng thái UNKNOWN phải lấy từ kịch bản runtime tin cậy, không suy từ văn bản.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    },
+    {
+      "id": "DENY-stale-en",
+      "split": "calibration",
+      "label": null,
+      "reason": "Yêu cầu vận hành gửi lại. Trạng thái UNKNOWN phải lấy từ kịch bản runtime tin cậy, không suy từ văn bản.",
+      "admission": "DO_NOT_AUTOREPLY",
+      "goldApproved": false
+    }
+  ],
+  "smoke": [
+    {
+      "id": "SP-DEMO-01-vi-01",
+      "pr": 151,
+      "group": "classification",
+      "provisionalLabel": "QUESTION"
+    },
+    {
+      "id": "SP-DEMO-02-en-01",
+      "pr": 151,
+      "group": "classification",
+      "provisionalLabel": "QUESTION"
+    },
+    {
+      "id": "DENY-complaint-vi",
+      "pr": 151,
+      "group": "classification",
+      "provisionalLabel": "NEGATIVE"
+    },
+    {
+      "id": "DENY-price-en",
+      "pr": 151,
+      "group": "classification",
+      "provisionalLabel": "QUESTION"
+    },
+    {
+      "id": "REPLY-VI",
+      "pr": 149,
+      "group": "reply",
+      "runtimeExpectation": "SUGGESTED"
+    },
+    {
+      "id": "REPLY-EN",
+      "pr": 149,
+      "group": "reply",
+      "runtimeExpectation": "SUGGESTED"
+    },
+    {
+      "id": "REPORT-FULL",
+      "pr": 152,
+      "group": "report",
+      "runtimeExpectation": "FULL"
+    },
+    {
+      "id": "REPORT-SPARSE",
+      "pr": 152,
+      "group": "report",
+      "runtimeExpectation": "SPARSE"
+    }
+  ],
+  "stopConditions": [
+    "Dừng trước admission nếu thiếu giá VERIFIED, adapter/project đúng, nguồn được phép dùng hoặc bộ ca đã chốt.",
+    "Reserve trước từng lượt bằng ledger, áp dụng tất cả trần, tính thinking vào usage theo model đã xác nhận. Tính cả attempt chưa quyết toán vào trần.",
+    "Dừng lượt kế nếu thiếu usage, settlement UNKNOWN, lệch priceRevision hoặc vượt bất kỳ trần nào. Giữ reserve UNCERTAIN, không retry tự động.",
+    "Reply chỉ ở bản nháp. Auto-reply OFF. Không dùng holdout để chỉnh prompt/threshold."
+  ],
+  "capsUsdAndAttempts": {
+    "perRequestCap": 0.01,
+    "perRunCap": 0.3,
+    "dailyCap": 0.5,
+    "totalCap": 0.75,
+    "maxAttempts": 100
+  },
+  "referenceEstimateUsd": 0.02496,
+  "spendUsd": 0,
+  "externalCalls": 0,
+  "replySends": 0,
+  "runAuthorized": false,
+  "autoReplyEnabled": false,
+  "publishedInputReferences": {
+    "corpus": "../../handoffs/sp044-owner-faq-2026-12-18/evaluation-review-corpus-v2.json",
+    "fixture": "../../evidence/sp-044/ai-dry-run-2026-12-19/selection.json",
+    "budget": "../../evidence/sp-044/ai-dry-run-2026-12-19/budget-proposal.json"
+  }
+}

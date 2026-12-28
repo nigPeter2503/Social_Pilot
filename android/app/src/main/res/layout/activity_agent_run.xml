@@ -18,6 +18,10 @@
           android:drawableStart="@drawable/sp_spark" android:drawablePadding="8dp"
           android:drawableTint="@color/sp_accent" android:textAppearance="@style/TextAppearance.SocialPilot.Support"
           android:accessibilityLiveRegion="polite" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/agentHistory"
+          style="@style/Widget.SocialPilot.Outline" android:layout_width="wrap_content"
+          android:layout_height="wrap_content" android:text="@string/agent_history"
+          android:visibility="gone" android:layout_marginTop="12dp" />
       <TextView android:id="@+id/agentEmpty" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone"
           android:text="@string/agent_no_active_channels" />

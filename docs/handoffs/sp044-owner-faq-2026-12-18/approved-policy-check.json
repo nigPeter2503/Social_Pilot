@@ -1,0 +1,20 @@
+{
+  "schema": "sp044-approved-content-policy-check/1",
+  "kind": "SYNTHETIC_RUNTIME_FLAGS_OWNER_CONTENT_REAL",
+  "sourceBaseSha": "0d97e77da73c0a4599a56517b8eb43c83365593f",
+  "faqVersion": "socialpilot-demo-owner-approved-v1",
+  "approvedPayloadSha256": "76a680e571517111f69760054001705eb23659bb228cb28ecc29ef6746e8cda9",
+  "at": "2026-12-18T12:02:59.509Z",
+  "result": {
+    "status": "PASS_SYNTHETIC_POLICY_ONLY",
+    "checks": 132,
+    "faqAnswers": 12,
+    "runtimeRegisteredFaq": 0,
+    "dispatches": 0,
+    "modelCalls": 0,
+    "warning": "trusted test flags, not NLP or model evaluation; owner content is approved; synthetic runtime gates are not production evaluation or dispatch authority"
+  },
+  "runner": "docs/handoffs/sp044-owner-faq-2026-12-18/ApprovedFaqPolicyCheck.java",
+  "runnerSha256Utf8Lf": "dc96655a9a2354149f55c238285c989c945e3abe378c1845ea3eced124d56d6d",
+  "limits": "Content approval real from user; current scope/grant/evaluation flags in tests are synthetic. No actual model evaluation/transport/current authority verified."
+}

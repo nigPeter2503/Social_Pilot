@@ -1,0 +1,74 @@
+{
+  "id": "E103",
+  "sourceHead": "b09e8621e8d20580cabaeee6f78d858d568d3094",
+  "unit": {
+    "tests": 967,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "backend": {
+    "tests": 54,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "instrumentation": {
+    "fixture": true,
+    "tests": 16,
+    "processRestart": true,
+    "touchInjection": true
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 114
+  },
+  "review": {
+    "head": "75dd4833d2d3dc6e5892f7aebbaa32fc0610fe9f",
+    "state": "APPROVED",
+    "url": "https://github.com/nigPeter2503/Social_Pilot/pull/162#pullrequestreview-6431218332"
+  },
+  "apkSha256": "1f4b6abf5762c8a943ce7a88ba6ac2c41ae74cc8c0902c511a96051f4f7b9303",
+  "liveReplies": 0,
+  "liveReadbacks": 0,
+  "aiCalls": 0,
+  "acceptance": false,
+  "artifacts": [
+    {
+      "sha256": "fe52f3cdc5655ce59f1af78ffa8c758a786a3087a0a60b2b4e6250f39d7eeb58",
+      "path": "backend.txt"
+    },
+    {
+      "sha256": "e4fda47661984a25114a5067f34c35d7a8cd7a3e3567d0f1081b9e31442d5006",
+      "path": "build.txt"
+    },
+    {
+      "sha256": "d1a7cb7e150c053672fa9234161f6c60d1f8ebd8d9d60da1092f3a4517a9adc7",
+      "path": "device.txt"
+    },
+    {
+      "sha256": "e6dce831f0141c0bf792582076b806aae3b48593c7a9baa0119b264dc2aa4726",
+      "path": "process-restore.txt"
+    },
+    {
+      "sha256": "b270d9905178941ebee0478f8347ccfe47e055f32c4f7cb4c16e894403fcf28c",
+      "path": "process-seed.txt"
+    },
+    {
+      "sha256": "b6ec17f2d4235951304ab563c3ce283ea5a812d7b78d50f9d5726899bd033b86",
+      "path": "process.json"
+    },
+    {
+      "sha256": "4e96f1d92786b3717ead93610cc744e8ac723fa42d6d6ff3ae26afe00bbdb4e0",
+      "path": "review162.json"
+    },
+    {
+      "sha256": "435e1b4a19bb297353bff7845e89a6139ff654cfe2b1a0890757b9c96e762e17",
+      "path": "review162.md"
+    },
+    {
+      "sha256": "f4d23bfabc894a888b951678a1a942042e63c4580f91bdb1819d0cb5c1a6ae93",
+      "path": "test-apk-build.txt"
+    }
+  ]
+}

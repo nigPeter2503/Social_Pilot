@@ -1,0 +1,601 @@
+{
+  "version": "tv4-ai-evaluation-fixture/1",
+  "productionAcceptance": false,
+  "runAuthorized": false,
+  "evaluationReviewed": false,
+  "autoReplyEnabled": false,
+  "sourcePins": [
+    {
+      "checkout": "sp044",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "path": "docs/handoffs/sp044-owner-faq-2026-12-18/evaluation-review-corpus-v2.json",
+      "sha256": "2100f1a29dcc44840df6f1c617540753fdceeaf665a20244dd357518f16bc875"
+    },
+    {
+      "checkout": "sp044",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "path": "docs/handoffs/sp044-owner-faq-2026-12-18/prediction-template.jsonl",
+      "sha256": "6d9d80e2d41a29982a1add47355869ec9a5c2e1d81a68633d8da9fffb0466710"
+    },
+    {
+      "checkout": "sp043",
+      "head": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/commentai/CommentCoreTest.java",
+      "sha256": "ed39bbcded12ceb33f73f7b0e5454f0e482165f54fe02d318817de93a2dea345"
+    },
+    {
+      "checkout": "sp050",
+      "head": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+      "path": "android/app/src/test/java/com/socialpilot/app/domain/report/WeeklyReportTest.java",
+      "sha256": "b32634e579ef88a36536044b2ee2859f58742ab73617371ae0d2ca55910a18bc"
+    }
+  ],
+  "priceRevision": "MO_PHONG-2026-12-19",
+  "simulatedAttempts": 8,
+  "providerCalls": 0,
+  "actualSpendUsd": 0,
+  "replySends": 0,
+  "cases": [
+    {
+      "id": "SP-DEMO-01-vi-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "expectedVerdict": "CORRECT",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "split": "calibration",
+      "language": "vi",
+      "usage": {
+        "inputTokens": 500,
+        "outputTokens": 42,
+        "totalTokens": 550,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 8,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 947,
+      "settledMicros": 275,
+      "heldMicros": 0,
+      "callOutputCap": 256,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "error": null,
+      "actual": "QUESTION",
+      "verdict": "CORRECT"
+    },
+    {
+      "id": "SP-DEMO-01-en-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "expectedVerdict": "WRONG",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "split": "calibration",
+      "language": "en",
+      "usage": {
+        "inputTokens": 500,
+        "outputTokens": 42,
+        "totalTokens": 550,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 8,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 947,
+      "settledMicros": 275,
+      "heldMicros": 0,
+      "callOutputCap": 256,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "error": null,
+      "actual": "SPAM",
+      "verdict": "WRONG"
+    },
+    {
+      "id": "SP-DEMO-02-vi-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "expectedVerdict": "INVALID",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "split": "calibration",
+      "language": "vi",
+      "usage": {
+        "inputTokens": 500,
+        "outputTokens": 42,
+        "totalTokens": 550,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 8,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 956,
+      "settledMicros": 275,
+      "heldMicros": 0,
+      "callOutputCap": 256,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "error": "MALFORMED",
+      "actual": null,
+      "verdict": "INVALID"
+    },
+    {
+      "id": "SP-DEMO-02-en-01",
+      "group": "classification",
+      "pr": 151,
+      "expected": "QUESTION",
+      "expectedVerdict": "MISSING",
+      "head": "a6bd7ba9c3f41a21d9c656606741b699e5c04533",
+      "split": "calibration",
+      "language": "en",
+      "usage": {
+        "inputTokens": 500,
+        "outputTokens": 42,
+        "totalTokens": 550,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 8,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 961,
+      "settledMicros": 275,
+      "heldMicros": 0,
+      "callOutputCap": 256,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "error": "MALFORMED",
+      "actual": null,
+      "verdict": "MISSING"
+    },
+    {
+      "id": "REPLY-VI",
+      "group": "reply",
+      "pr": 149,
+      "language": "vi",
+      "expected": "SUGGESTED",
+      "expectedVerdict": "PASS",
+      "head": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+      "usage": {
+        "inputTokens": 800,
+        "outputTokens": 70,
+        "totalTokens": 880,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 10,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 952,
+      "settledMicros": 440,
+      "heldMicros": 0,
+      "callOutputCap": 256,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "error": null,
+      "actual": "SUGGESTED",
+      "replySends": 0,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REPLY-EN",
+      "group": "reply",
+      "pr": 149,
+      "language": "en",
+      "expected": "SUGGESTED",
+      "expectedVerdict": "PASS",
+      "head": "e0ced4f7533f8a8d3ec6c689a71c3aa78afd2079",
+      "usage": {
+        "inputTokens": 800,
+        "outputTokens": 70,
+        "totalTokens": 880,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 10,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 952,
+      "settledMicros": 440,
+      "heldMicros": 0,
+      "callOutputCap": 256,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "error": null,
+      "actual": "SUGGESTED",
+      "replySends": 0,
+      "verdict": "PASS"
+    },
+    {
+      "id": "REPORT-FULL",
+      "group": "report",
+      "pr": 152,
+      "language": "vi",
+      "expected": "FULL",
+      "expectedVerdict": "PASS",
+      "head": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+      "usage": {
+        "inputTokens": 1400,
+        "outputTokens": 120,
+        "totalTokens": 1540,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 20,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 2160,
+      "settledMicros": 770,
+      "heldMicros": 0,
+      "callOutputCap": 512,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "actual": "FULL",
+      "rejectedUnsupportedNumber": true,
+      "rejectedDuplicateField": true,
+      "validatedClaims": [
+        {
+          "rowId": "engagement",
+          "value": 30,
+          "reason": "NONE",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2"
+          ]
+        },
+        {
+          "rowId": "followers-window",
+          "value": 60,
+          "reason": "NONE",
+          "definition": "followers-window-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "b1"
+          ]
+        },
+        {
+          "rowId": "rate",
+          "value": 50,
+          "reason": "NONE",
+          "definition": "fixture-aligned-ratio",
+          "version": "v1",
+          "unit": "PERCENT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2",
+            "b1"
+          ]
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "REPORT-SPARSE",
+      "group": "report",
+      "pr": 152,
+      "language": "en",
+      "expected": "SPARSE",
+      "expectedVerdict": "PASS",
+      "head": "494460eb9c24880dafd2e599276bac5e9a4ce9fa",
+      "usage": {
+        "inputTokens": 1400,
+        "outputTokens": 120,
+        "totalTokens": 1540,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 20,
+        "state": "REPORTED"
+      },
+      "reservedMicros": 2162,
+      "settledMicros": 770,
+      "heldMicros": 0,
+      "callOutputCap": 512,
+      "registryOutputCap": 512,
+      "model": "MO_PHONG-gemini",
+      "priceRevision": "MO_PHONG-2026-12-19",
+      "actual": "SPARSE",
+      "rejectedUnsupportedNumber": true,
+      "rejectedDuplicateField": true,
+      "validatedClaims": [
+        {
+          "rowId": "engagement",
+          "value": 30,
+          "reason": "PARTIAL",
+          "definition": "engagement-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2"
+          ]
+        },
+        {
+          "rowId": "followers-window",
+          "value": null,
+          "reason": "MISSING",
+          "definition": "followers-window-definition",
+          "version": "v1",
+          "unit": "COUNT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "b1"
+          ]
+        },
+        {
+          "rowId": "rate",
+          "value": null,
+          "reason": "MISSING_DENOMINATOR_OR_NUMERATOR",
+          "definition": "fixture-aligned-ratio",
+          "version": "v1",
+          "unit": "PERCENT",
+          "start": 1796576400000,
+          "end": 1797181200000,
+          "zone": "Asia/Ho_Chi_Minh",
+          "sourceIds": [
+            "a1",
+            "a2",
+            "b1"
+          ]
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "classification": {
+    "denominator": 4,
+    "valid": 2,
+    "correct": 1,
+    "wrong": 1,
+    "invalid": 1,
+    "missing": 1,
+    "matrixTotal": 2,
+    "labels": [
+      "QUESTION",
+      "PRAISE",
+      "FEEDBACK",
+      "NEGATIVE",
+      "SPAM"
+    ],
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "budget": {
+    "zone": "Asia/Ho_Chi_Minh",
+    "capsMicros": {
+      "perRequestCap": 10000,
+      "perRunCap": 300000,
+      "dailyCap": 500000,
+      "totalCap": 750000,
+      "maxAttempts": 100
+    },
+    "fullOwnerPlanUsd": 0.25424,
+    "eightCasePlanMicros": 24960,
+    "sumOfPerCallReservationsMicros": 10037,
+    "usedMicros": 3520,
+    "heldMicros": 0,
+    "reconciliation": [
+      {
+        "id": "SP-DEMO-01-vi-01",
+        "planMicros": 1240,
+        "inputTokens": 2000,
+        "outputTokensIncludingThinking": 256,
+        "gatewayReservedMicros": 947,
+        "settledMicros": 275,
+        "heldMicros": 0,
+        "trancheUsedMicros": 275,
+        "dayUsedMicros": 275,
+        "totalUsedMicros": 275
+      },
+      {
+        "id": "SP-DEMO-01-en-01",
+        "planMicros": 1240,
+        "inputTokens": 2000,
+        "outputTokensIncludingThinking": 256,
+        "gatewayReservedMicros": 947,
+        "settledMicros": 275,
+        "heldMicros": 0,
+        "trancheUsedMicros": 550,
+        "dayUsedMicros": 550,
+        "totalUsedMicros": 550
+      },
+      {
+        "id": "SP-DEMO-02-vi-01",
+        "planMicros": 1240,
+        "inputTokens": 2000,
+        "outputTokensIncludingThinking": 256,
+        "gatewayReservedMicros": 956,
+        "settledMicros": 275,
+        "heldMicros": 0,
+        "trancheUsedMicros": 825,
+        "dayUsedMicros": 825,
+        "totalUsedMicros": 825
+      },
+      {
+        "id": "SP-DEMO-02-en-01",
+        "planMicros": 1240,
+        "inputTokens": 2000,
+        "outputTokensIncludingThinking": 256,
+        "gatewayReservedMicros": 961,
+        "settledMicros": 275,
+        "heldMicros": 0,
+        "trancheUsedMicros": 1100,
+        "dayUsedMicros": 1100,
+        "totalUsedMicros": 1100
+      },
+      {
+        "id": "REPLY-VI",
+        "planMicros": 2480,
+        "inputTokens": 4000,
+        "outputTokensIncludingThinking": 512,
+        "gatewayReservedMicros": 952,
+        "settledMicros": 440,
+        "heldMicros": 0,
+        "trancheUsedMicros": 1540,
+        "dayUsedMicros": 1540,
+        "totalUsedMicros": 1540
+      },
+      {
+        "id": "REPLY-EN",
+        "planMicros": 2480,
+        "inputTokens": 4000,
+        "outputTokensIncludingThinking": 512,
+        "gatewayReservedMicros": 952,
+        "settledMicros": 440,
+        "heldMicros": 0,
+        "trancheUsedMicros": 1980,
+        "dayUsedMicros": 1980,
+        "totalUsedMicros": 1980
+      },
+      {
+        "id": "REPORT-FULL",
+        "planMicros": 7520,
+        "inputTokens": 8000,
+        "outputTokensIncludingThinking": 2048,
+        "gatewayReservedMicros": 2160,
+        "settledMicros": 770,
+        "heldMicros": 0,
+        "trancheUsedMicros": 2750,
+        "dayUsedMicros": 2750,
+        "totalUsedMicros": 2750
+      },
+      {
+        "id": "REPORT-SPARSE",
+        "planMicros": 7520,
+        "inputTokens": 8000,
+        "outputTokensIncludingThinking": 2048,
+        "gatewayReservedMicros": 2162,
+        "settledMicros": 770,
+        "heldMicros": 0,
+        "trancheUsedMicros": 3520,
+        "dayUsedMicros": 3520,
+        "totalUsedMicros": 3520
+      }
+    ],
+    "boundary": {
+      "perRequest": {
+        "blockedBy": "REQUEST_CAP",
+        "attempts": 0,
+        "trancheMicros": 0,
+        "dayMicros": 0,
+        "monthMicros": 0,
+        "day": "2026-12-19",
+        "usedMicros": 0,
+        "heldMicros": 0
+      },
+      "perRun": {
+        "blockedBy": "RUN_CAP",
+        "attempts": 30,
+        "trancheMicros": 300000,
+        "dayMicros": 300000,
+        "monthMicros": 300000,
+        "day": "2026-12-19",
+        "usedMicros": 300000,
+        "heldMicros": 0
+      },
+      "perDay": {
+        "blockedBy": "DAY_CAP",
+        "attempts": 50,
+        "trancheMicros": 200000,
+        "dayMicros": 500000,
+        "monthMicros": 500000,
+        "day": "2026-12-19",
+        "usedMicros": 500000,
+        "heldMicros": 0
+      },
+      "total": {
+        "blockedBy": "TOTAL_CAP",
+        "attempts": 75,
+        "trancheMicros": 250000,
+        "dayMicros": 250000,
+        "monthMicros": 750000,
+        "day": "2026-12-20",
+        "usedMicros": 750000,
+        "heldMicros": 0
+      },
+      "attempts": {
+        "blockedBy": "ATTEMPT_CAP",
+        "attempts": 100,
+        "trancheMicros": 100,
+        "dayMicros": 100,
+        "monthMicros": 100,
+        "day": "2026-12-19",
+        "usedMicros": 100,
+        "heldMicros": 0
+      },
+      "missingUsage": {
+        "blockedBy": "UNCERTAIN_STOP",
+        "attempts": 1,
+        "trancheMicros": 10000,
+        "dayMicros": 10000,
+        "monthMicros": 10000,
+        "day": "2026-12-19",
+        "usedMicros": 0,
+        "heldMicros": 10000
+      },
+      "unknownSettlement": {
+        "blockedBy": "UNCERTAIN_STOP",
+        "attempts": 1,
+        "trancheMicros": 10000,
+        "dayMicros": 10000,
+        "monthMicros": 10000,
+        "day": "2026-12-19",
+        "usedMicros": 0,
+        "heldMicros": 10000
+      }
+    }
+  },
+  "liveInputsFromDat": [
+    "Pinned model, adapter/config SHA and project/tier for classification, reply and report, with streaming and effective output cap",
+    "Verified priceRevision with dated tier-specific prices and thinking/usage semantics",
+    "Gold corpus link/SHA, adjudication of 10 labels, 8 real smoke IDs and evaluation protocol on calibration/holdout"
+  ]
+}

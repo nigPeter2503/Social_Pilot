@@ -1,0 +1,5 @@
+
+com.socialpilot.app.data.repository.commentai.ReplyHttpCrashFixtureTest:INSTRUMENTATION_STATUS: qaBarrier=HTTP_RETURNED_ID_BEFORE_DISPATCHER_CONFIRM
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

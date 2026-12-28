@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-22T05:57:44.273Z" hostname="BOB35306" time="0.012">
+  <properties/>
+  <testcase name="sequentialEndpointClocksCannotBeAlignedByCollectionNameOrApprovalAlone" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.004"/>
+  <testcase name="unitMismatchWithSameDefinitionIdIsNotCompatible" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.0"/>
+  <testcase name="alignedPeriodComponentsStillRequireValidProviderBounds" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <testcase name="missingCurrentRetainsItsReasonAndBaselineProvenance" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <testcase name="apiVersionMismatchRejectsPairAndComponents" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <testcase name="exactEngagementCountAboveDoubleIntegerRange" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <testcase name="freshnessArithmeticDoesNotOverflowAcrossLongBounds" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <testcase name="periodEndMismatchIsRejectedEvenWithMatchingAlignment" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <testcase name="rateRetainsEveryMissingComponentIncludingDenominator" classname="com.socialpilot.app.domain.analytics.AnalyticsCalculatorRegressionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
