@@ -74,6 +74,7 @@ public final class ImageTokenSettlementTest {
         providers.put(AiRequest.Provider.OPENAI, provider);
         ImageService service = new ImageService(selections, providers, p -> true, budget, new ImageStore(dir),
                 (spec, headline, footer) -> ImageServiceTest.png(spec.widthPx, spec.heightPx),
+                ImageServiceTest.RESIZER,
                 (channel, revision) -> true, Runnable::run, () -> 1_000L);
         AtomicReference<ImageService.Result> result = new AtomicReference<>();
         service.generate(new ImageService.Request("s", new ChannelTarget("page-1", ChannelPlatform.FACEBOOK, 3),
