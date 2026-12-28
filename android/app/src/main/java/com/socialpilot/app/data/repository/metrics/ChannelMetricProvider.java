@@ -19,21 +19,54 @@ public final class ChannelMetricProvider implements MetricProvider {
             boolean follower,java.util.List<MetricJob.PostTarget> targets) {
         if(scope==null||targets==null||!follower&&targets.isEmpty()
                 ||targets.size()+(follower?1:0)>MetricJob.MAX_TARGETS)return null;
+        var plan=prepare(scope,targets);
+        return plan==null||follower&&!plan.follower()||plan.posts().size()!=targets.size()?null:plan.version();
+    }
+
+    public record Admission(ChannelRepository.Snapshot grant,String version,boolean follower,
+                            java.util.List<MetricJob.PostTarget> posts) {}
+    /** IO outside the Channel monitor. No HTTP, no synthetic grant and no new measurement. */
+    public Admission prepare(com.socialpilot.app.data.local.snapshot.Snapshot.Scope scope,
+                             java.util.List<MetricJob.PostTarget> targets) {
+        if(scope==null||targets==null)return null;
         var current=channels.find(scope.channelId());
-        if(current==null||!current.connected()||!scope.matches(current.info))return null;
-        String api=version(current);
-        if(api==null)return null;
-        if(follower&&current.capability(SocialOperation.READ_FOLLOWER_COUNT).availability!=CapabilityAvailability.AVAILABLE)return null;
-        for(var target:targets){
-            if(postBindings==null)return null;
-            // This request only queries existing exact-target admission; it is never fetched or stored.
-            var request=new PostRequest(scope.account(),scope.channelId(),scope.connectionRevision(),scope.externalAccountId(),
-                    target.postId(),api,"admission-only",target.query(),target.period());
-            var binding=postBindings.forRequest(request).current(scope.channelId());
-            if(binding==null||binding.capability.availability!=CapabilityAvailability.AVAILABLE
-                    ||binding.metricGrants.values().stream().noneMatch(c->c.availability==CapabilityAvailability.AVAILABLE))return null;
-        }
-        return api;
+        if(current==null||!current.connected()||!scope.matches(current.info)||version(current)==null)return null;
+        var admitted=postBindings==null||targets.isEmpty()?java.util.List.<MetricJob.PostTarget>of()
+                :postBindings.admitted(current,version(current),targets);
+        return new Admission(current,version(current),
+                current.capability(SocialOperation.READ_FOLLOWER_COUNT).availability==CapabilityAvailability.AVAILABLE,admitted);
+    }
+    /** Called under the shared Channel monitor immediately before local enqueue. */
+    public boolean isCurrent(Admission plan) {
+        var now=channels.find(plan.grant().info.channelId);
+        return now!=null&&now.connected()&&plan.grant().sameGrant(now)
+                &&plan.grant().verificationIdentity().equals(now.verificationIdentity())
+                &&sameCapability(storedFollower(plan.grant()),storedFollower(now));
+    }
+
+    /** One automatic follower verification per grant. Durable UNVERIFIED marker is written BEFORE
+     * dispatch; failure/cancel/crash never becomes AVAILABLE or an endless startup retry. */
+    public Cancelable verifyInitialFollower(com.socialpilot.app.data.local.snapshot.Snapshot.Scope scope,
+                                           VerificationCallback callback) {
+        var expected=channels.find(scope.channelId());
+        if(expected==null||!expected.connected()||!scope.matches(expected.info)||version(expected)==null
+                ||!probeScopes(expected))return null;
+        var previous=storedFollower(expected);
+        if(previous!=null&&(previous.availability!=CapabilityAvailability.UNVERIFIED
+                ||!"NOT_CHECKED".equals(previous.reasonCode)))return null;
+        var pending=new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                CapabilityAvailability.UNVERIFIED,"SP046_INITIAL_PROBE_PENDING",null);
+        if(!channels.recordVerifiedCapability(expected,previous,pending))return null;
+        var pinned=channels.find(scope.channelId());
+        if(pinned==null||!expected.sameGrant(pinned)||!sameCapability(pending,storedFollower(pinned)))return null;
+        var request=new FollowerRequest(scope.account(),scope.channelId(),scope.connectionRevision(),
+                scope.externalAccountId(),version(expected),java.util.UUID.randomUUID().toString());
+        return verifyFollower(request,pinned,result->{
+            if(!result.verified())try{channels.recordVerifiedCapability(expected,pending,new ChannelCapability(
+                    SocialOperation.READ_FOLLOWER_COUNT,CapabilityAvailability.UNVERIFIED,"SP046_INITIAL_PROBE_FAILED",null));}
+            catch(RuntimeException storageUnavailable){/* Durable PENDING remains closed; no automatic replay. */}
+            callback.complete(result);
+        });
     }
     private final ChannelRepository channels;
     private final FollowerMetricAdapter followers;
@@ -105,6 +138,10 @@ public final class ChannelMetricProvider implements MetricProvider {
     public interface VerificationCallback { void complete(FollowerVerification result); }
 
     public Cancelable verifyFollower(FollowerRequest request, VerificationCallback callback) {
+        return verifyFollower(request,null,callback);
+    }
+    private Cancelable verifyFollower(FollowerRequest request,ChannelRepository.Snapshot requiredGrant,
+                                      VerificationCallback callback) {
         Objects.requireNonNull(request);
         Objects.requireNonNull(callback);
         // All lookup/credential/storage work runs on the adapter executor, including the first lookup.
@@ -114,7 +151,7 @@ public final class ChannelMetricProvider implements MetricProvider {
         FollowerMetricAdapter probe = new FollowerMetricAdapter(client,
                 id -> {
                     if (!initialized.get()) {
-                        pinned.set(channels.find(request.channelId));
+                        pinned.set(requiredGrant==null?channels.find(request.channelId):requiredGrant);
                         initialized.set(true);
                     }
                     return probeBinding(request, pinned.get(), storedFollower(pinned.get()));

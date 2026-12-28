@@ -23,6 +23,9 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     private final MutableLiveData<List<Selection>> choices = new MutableLiveData<>(Collections.emptyList());
     private final MutableLiveData<DashboardData> data = new MutableLiveData<>();
     private final MutableLiveData<Boolean> failed = new MutableLiveData<>(false);
+    public enum RefreshState { IDLE, CHECKING, VERIFICATION_REQUESTED, QUEUED, UNAVAILABLE, OFFLINE }
+    private final MutableLiveData<RefreshState> refresh = new MutableLiveData<>(RefreshState.IDLE);
+    private long refreshGeneration;
     private Cancelable observer;
     private long generation;
     private int selection;
@@ -48,6 +51,7 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     public LiveData<List<Selection>> choices() { return choices; }
     public LiveData<DashboardData> data() { return data; }
     public LiveData<Boolean> failed() { return failed; }
+    public LiveData<RefreshState> refresh() { return refresh; }
     public int selection() { return selection; }
     /** Invalidates an in-flight selection even before its UI clear runnable executes. */
     public long scopeVersion() { return scopeEpoch.get(); }
@@ -99,6 +103,9 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
                 main.post(() -> {
                     if (cleared || catalogTicket != choicesGeneration || epoch != scopeEpoch.get()) return;
                     selection = 0;
+                    if(preferred!=null&&result.stream().noneMatch(c->c.query().scopes().equals(preferred.query().scopes()))){
+                        refreshGeneration++;refresh.setValue(RefreshState.UNAVAILABLE);
+                    }
                     if (preferred != null) for (int i = 0; i < result.size(); i++) {
                         var candidate = result.get(i).query();
                         if (candidate.scopes().equals(preferred.query().scopes())
@@ -112,12 +119,20 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     }
     public void refreshSelected() {
         var values=choices.getValue();
-        if(values==null||selection<0||selection>=values.size()) {reloadChoices();return;}
+        if(values==null||selection<0||selection>=values.size()) {refresh.setValue(RefreshState.UNAVAILABLE);return;}
         var selected=values.get(selection).query();
         long epoch=scopeEpoch.get();
+        long refreshTicket=++refreshGeneration;
+        refresh.setValue(RefreshState.CHECKING);
         app.io.execute(()->{
             try {
+                var network=(android.net.ConnectivityManager)getApplication().getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+                var capabilities=network.getNetworkCapabilities(network.getActiveNetwork());
+                if(capabilities==null||!capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)){
+                    main.post(()->{if(!cleared&&refreshTicket==refreshGeneration)refresh.setValue(RefreshState.OFFLINE);});return;
+                }
                 int queued=0;
+                boolean verifying=false;
                 for(var queryScope:selected.scopes()){
                     var channel=app.channels.find(queryScope.channelId());
                     if(channel==null||channel.scope.connectionRevision!=queryScope.connectionRevision())continue;
@@ -132,15 +147,26 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
                             if(post.scope.connectionRevision==scope.connectionRevision())posts.add(post.externalPostId);
                         }
                     }
-                    queued+=app.metricCollection.refreshChannel(scope,posts);
+                    var dispatch=app.metricCollection.refreshChannel(scope,posts, count->main.post(()->{
+                        if(!cleared&&refreshTicket==refreshGeneration)
+                            refresh.setValue(count>0?RefreshState.QUEUED:RefreshState.UNAVAILABLE);
+                    }));
+                    queued+=dispatch.queued();verifying|=dispatch.verifying();
                 }
-                final boolean unavailable=queued==0;
-                main.post(()->{if(!cleared&&epoch==scopeEpoch.get()){reloadChoices();failed.setValue(unavailable);}});
-            } catch(RuntimeException unavailable){main.post(()->{if(!cleared&&epoch==scopeEpoch.get())failed.setValue(true);});}
+                final RefreshState result=queued>0?RefreshState.QUEUED:verifying?RefreshState.VERIFICATION_REQUESTED:RefreshState.UNAVAILABLE;
+                main.post(()->{if(!cleared&&refreshTicket==refreshGeneration){
+                    reloadChoices();if(refresh.getValue()==RefreshState.CHECKING)refresh.setValue(result);
+                }});
+            } catch(RuntimeException unavailable){main.post(()->{if(!cleared&&refreshTicket==refreshGeneration)refresh.setValue(RefreshState.UNAVAILABLE);});}
         });
     }
 
     public void select(int position) {
+        var before=choices.getValue();
+        if(before!=null&&position>=0&&position<before.size()&&preferredSelection!=null
+                &&!before.get(position).query().scopes().equals(preferredSelection.query().scopes())){
+            refreshGeneration++;refresh.setValue(RefreshState.IDLE);
+        }
         stop(); selection = position; failed.setValue(false); data.setValue(null);
         List<Selection> current = choices.getValue();
         if (current == null || position < 0 || position >= current.size()) return;
@@ -177,7 +203,7 @@ public final class AnalyticsDashboardViewModel extends AndroidViewModel {
     }
     public void stop() { generation++; if (observer != null) observer.cancel(); observer = null; }
     @Override protected void onCleared() {
-        cleared = true; scopeEpoch.incrementAndGet();
+        cleared = true; refreshGeneration++;scopeEpoch.incrementAndGet();
         app.database.getInvalidationTracker().removeObserver(channelChanges);
         stop(); main.removeCallbacksAndMessages(null);
     }

@@ -18,6 +18,60 @@ import static org.junit.Assert.*;
 
 /** FAKE transport through production binding/AppDatabase v7. No Meta request, no live evidence. */
 public class ChannelMetricBindingDeviceTest {
+    @Test public void initialProbeOpensOnlyAfterResponseAndDoesNotCollectSample() throws Exception {
+        var done=new CountDownLatch(1);var result=new java.util.concurrent.atomic.AtomicBoolean();
+        assertNotNull(provider.verifyInitialFollower(scope,value->{result.set(value.verified());done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertTrue(result.get());assertEquals(1,calls.get());
+        assertEquals("v27.0",provider.collectionVersion(scope,true,List.of()));
+        assertTrue(store.read(scope,FollowerResult.Source.API_THAT,0,Long.MAX_VALUE).lastGood().isEmpty());
+        assertNull(provider.verifyInitialFollower(scope,value->fail("no repeated startup probe")));
+    }
+    @Test public void initialFailureSurvivesDatabaseReopenAndDoesNotRepeat() throws Exception {
+        responseCode=403;body="{\"error\":{\"code\":10}}";
+        var done=new CountDownLatch(1);
+        assertNotNull(provider.verifyInitialFollower(scope,value->{assertFalse(value.verified());done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertEquals(1,calls.get());
+        database.close();database=AppDatabase.open(InstrumentationRegistry.getInstrumentation().getTargetContext(),"sp045-binding-production.db");
+        channels=new ChannelRepository(database,secrets);
+        var reopened=new ChannelMetricProvider(channels);
+        assertEquals("SP046_INITIAL_PROBE_FAILED",channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).reasonCode);
+        assertNull(reopened.verifyInitialFollower(scope,value->fail("durable failure must not auto retry")));
+        assertNull(reopened.collectionVersion(scope,true,List.of()));assertEquals(1,calls.get());
+    }
+    @Test public void missingInsightsScopeCannotStartInitialProbe() {
+        var row=database.channels().find(scope.channelId());row.scopesJson="[\"instagram_basic\"]";database.channels().save(row);
+        assertNull(provider.verifyInitialFollower(scope,value->fail("missing scope")));assertEquals(0,calls.get());
+    }
+    @Test public void grantReplacementRejectsInitialProbeLateCompletion() throws Exception {
+        initialProbeRace(false);
+    }
+    @Test public void cancelLeavesDurablePendingWithoutCallbackOrRetry() throws Exception {
+        initialProbeRace(true);
+    }
+    private void initialProbeRace(boolean cancel) throws Exception {
+        var entered=new CountDownLatch(1);var release=new CountDownLatch(1);var done=new CountDownLatch(1);
+        var executor=Executors.newSingleThreadExecutor();var deliveries=new AtomicInteger();
+        var client=new OkHttpClient.Builder().dispatcher(new Dispatcher(executor)).addInterceptor(chain->{
+            entered.countDown();try{if(!release.await(10,TimeUnit.SECONDS))throw new java.io.IOException("fixture timeout");}
+            catch(InterruptedException e){Thread.currentThread().interrupt();throw new java.io.IOException("fixture interrupted");}
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("MO_PHONG")
+                    .body(ResponseBody.create("{\"followers_count\":0}",MediaType.get("application/json"))).build();
+        }).build();
+        var guarded=new ChannelMetricProvider(channels,client);
+        try {
+            var handle=guarded.verifyInitialFollower(scope,value->{assertFalse(value.verified());deliveries.incrementAndGet();done.countDown();});
+            assertNotNull(handle);assertTrue(entered.await(10,TimeUnit.SECONDS));
+            if(cancel)handle.cancel();else {
+                var row=database.channels().find(scope.channelId());row.scopesJson="[\"instagram_basic\"]";database.channels().save(row);
+            }
+            release.countDown();executor.submit(()->{}).get(10,TimeUnit.SECONDS);
+            if(cancel){assertEquals(0,deliveries.get());assertEquals("SP046_INITIAL_PROBE_PENDING",
+                    channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).reasonCode);}
+            else{assertTrue(done.await(10,TimeUnit.SECONDS));assertEquals(1,deliveries.get());}
+            assertEquals(CapabilityAvailability.UNVERIFIED,channels.find(scope.channelId()).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
+            assertNull(guarded.verifyInitialFollower(scope,value->fail("no implicit retry")));
+        } finally {release.countDown();executor.shutdownNow();assertTrue(executor.awaitTermination(10,TimeUnit.SECONDS));}
+    }
     @Test public void collectionEntryAdmissionNeverInfersGrantAndRejectsReconnectedScope() {
         assertNull(provider.collectionVersion(scope,true,List.of()));
         assertEquals(0,calls.get());

@@ -403,7 +403,7 @@
   <string name="analytics_title">Saved analytics dashboard</string>
   <string name="analytics_selector">Select channel and metric</string>
   <string name="analytics_cache_hint">The last 28 days from app storage. Opening or reloading does not call the API. Times use Vietnam time.</string>
-  <string name="analytics_reload">Reload saved data</string>
+  <string name="analytics_reload">Refresh from provider</string>
   <string name="analytics_no_channels">No eligible channel. Check its connection and permissions.</string>
   <string name="analytics_loading">Reading saved data…</string>
   <string name="analytics_unavailable">Cannot read saved analytics. Try reloading or check the channel status.</string>
@@ -462,4 +462,9 @@
   <string name="editor_image_details">%1$s · %2$d bytes · %3$d × %4$d px</string>
   <string name="editor_image_profile_invalid">Image outside publishing limits: %1$s · %2$d bytes · %3$d × %4$d px</string>
   <string name="editor_image_profile_help">Local draft: JPEG/PNG up to 10 MB. Instagram separately requires approval of the public JPEG URL (up to 8 MB, width 320–1,440 px, ratio 4:5–1.91:1).</string>
+  <string name="analytics_refresh_checking">Checking refresh permission…</string>
+  <string name="analytics_refresh_verification">Verification requested; values are not collected yet.</string>
+  <string name="analytics_refresh_queued">Collection queued; cached values remain until a successful read.</string>
+  <string name="analytics_refresh_unavailable">Refresh unavailable: check current permission and source metadata.</string>
+  <string name="analytics_refresh_offline">Offline: showing saved data; no refresh queued.</string>
 </resources>

@@ -54,6 +54,15 @@ public final class MetricCollectionWork {
      * Call only after Channel/grant admission and the production schema are available. */
     public Operation scheduleDailyFollower(Snapshot.Scope scope, String version) {
         if (coordinator == null) throw new IllegalStateException("metric dependencies unavailable");
+        // Callers serialize current admission with Channel rotation. Retire the previously remembered
+        // revision before remembering this one; replay after partial cleanup is idempotent.
+        var revisions=context.getSharedPreferences("sp046_daily_revisions",Context.MODE_PRIVATE);
+        long previous=revisions.getLong(scope.channelId(),-1);
+        if(previous>=0&&previous!=scope.connectionRevision()){
+            cancel(scope.channelId(),previous);forgetDaily(scope.channelId(),previous);
+        }
+        if(!revisions.edit().putLong(scope.channelId(),scope.connectionRevision()).commit())
+            throw new IllegalStateException("daily revision cleanup pending");
         MetricJob template = MetricJob.fresh(clock.now(), scope, version, true, java.util.Collections.emptyList());
         PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(MetricDailyWorker.class, 1, TimeUnit.DAYS)
                 .setInputData(new Data.Builder().putAll(encode(template))

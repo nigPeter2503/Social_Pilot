@@ -31,6 +31,7 @@ public class PublishedPostMetricBindingDeviceTest {
     private PublishedPost post;
     private OkHttpClient client;
     private final AtomicInteger requests = new AtomicInteger();
+    private final AtomicInteger credentialReads = new AtomicInteger();
     private final AtomicReference<PublishedPostMetricBindings.Evidence> proof = new AtomicReference<>();
     private Runnable duringGet = () -> {};
     private int responseCode = 200;
@@ -47,6 +48,7 @@ public class PublishedPostMetricBindingDeviceTest {
                 values.put(ref, SecretRead.success(value, revision)); return revision;
             }
             @Override public SecretRead read(SecretRef ref) {
+                credentialReads.incrementAndGet();
                 SecretRead value = values.get(ref); return value == null ? SecretRead.missing() : value;
             }
             @Override public void delete(SecretRef ref) { values.remove(ref); }
@@ -69,6 +71,32 @@ public class PublishedPostMetricBindingDeviceTest {
                             : "{\"data\":[{\"id\":\"FAKE-media/insights/reach/lifetime\",\"period\":\"lifetime\","
                             + "\"name\":\"reach\",\"values\":[{\"value\":0}]}]}", MediaType.get("application/json"))).build();
         }).build();
+    }
+
+    @Test public void fortyPostRefreshReadsCredentialOncePerPlanAndOnceAtEnqueue() throws Exception {
+        var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(context,
+                new androidx.work.Configuration.Builder().setExecutor(new androidx.work.testing.SynchronousExecutor()).build());
+        var fixture=new DeviceMetricFixture(System::currentTimeMillis);
+        var work=new com.socialpilot.app.core.MetricCollectionWork(context,fixture.coordinator,System::currentTimeMillis);
+        try {
+            var ids=new ArrayList<String>();
+            for(int i=0;i<40;i++)ids.add(importPost("batch-"+i).externalPostId);
+            assertTrue(channels.recordCapability(connected.scope,new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                    CapabilityAvailability.AVAILABLE,"MO_PHONG","2026-12-28T00:00:00Z")));
+            var queries=new AtomicInteger();
+            var provider=new ChannelMetricProvider(channels,posts,(request,owned)->{
+                assertFalse("planning must not hold Channel monitor",Thread.holdsLock(channels));
+                assertEquals(Platform.INSTAGRAM,request.platform);queries.incrementAndGet();return null;
+            },client);
+            var entries=new com.socialpilot.app.core.MetricCollectionEntryPoints(channels,provider,work);
+            credentialReads.set(0);
+            assertEquals(1,entries.refreshChannel(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),ids));
+            assertEquals(200,queries.get()); // 40 * the five IG query definitions; no FB/LinkedIn planning.
+            assertEquals("constant credential reads, independent of 40*19 old loop",2,credentialReads.get());
+            assertEquals(0,requests.get());
+        } finally {work.cancel(connected.info.channelId,connected.info.connectionRevision).getResult().get(10,TimeUnit.SECONDS);
+            androidx.work.testing.WorkManagerTestInitHelper.closeWorkDatabase();}
     }
 
     @After public void close() {

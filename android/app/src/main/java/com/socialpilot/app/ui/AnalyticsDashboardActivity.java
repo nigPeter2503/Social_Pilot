@@ -57,6 +57,18 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) { }
         });
         model.failed().observe(this, failed -> { if (Boolean.TRUE.equals(failed)) status.setText(R.string.analytics_unavailable); });
+        model.refresh().observe(this,value->{
+            TextView message=findViewById(R.id.analyticsRefreshStatus);
+            int text=switch(value){
+                case CHECKING -> R.string.analytics_refresh_checking;
+                case VERIFICATION_REQUESTED -> R.string.analytics_refresh_verification;
+                case QUEUED -> R.string.analytics_refresh_queued;
+                case UNAVAILABLE -> R.string.analytics_refresh_unavailable;
+                case OFFLINE -> R.string.analytics_refresh_offline;
+                default -> 0;
+            };
+            message.setText(text==0?"":getString(text));
+        });
         model.data().observe(this, this::render);
     }
     @Override protected void onStart() { super.onStart(); active = true; model.select(model.selection()); }

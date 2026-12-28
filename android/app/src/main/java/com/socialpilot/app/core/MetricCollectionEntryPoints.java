@@ -18,17 +18,33 @@ public final class MetricCollectionEntryPoints {
     /** Null means unavailable; caller shows permission/scope state rather than empty data. */
     public MetricCollectionWork.Ticket manualRefresh(Snapshot.Scope scope,boolean follower,List<MetricJob.PostTarget> posts){
         var targets=List.copyOf(posts);
+        var plan=provider.prepare(scope,targets);
+        if(plan==null||follower&&!plan.follower()||plan.posts().size()!=targets.size()
+                ||!follower&&targets.isEmpty()||targets.size()+(follower?1:0)>MetricJob.MAX_TARGETS)return null;
         synchronized(channels){
-            String version=provider.collectionVersion(scope,follower,targets);
-            return version==null?null:work.manualRefresh(scope,version,follower,targets);
+            return provider.isCurrent(plan)?work.manualRefresh(scope,plan.version(),follower,targets):null;
         }
     }
     /** Current channel permission must admit this operation before unique daily work is scheduled. */
     public androidx.work.Operation scheduleDailyFollower(Snapshot.Scope scope){
+        var plan=provider.prepare(scope,List.of());
+        if(plan==null||!plan.follower())return null;
         synchronized(channels){
-            String version=provider.collectionVersion(scope,true,List.of());
-            return version==null?null:work.scheduleDailyFollower(scope,version);
+            return provider.isCurrent(plan)?work.scheduleDailyFollower(scope,plan.version()):null;
         }
+    }
+
+    public com.socialpilot.app.domain.contract.Cancelable verifyInitialFollower(Snapshot.Scope scope,Runnable verified){
+        return provider.verifyInitialFollower(scope,result->{if(result.verified())verified.run();});
+    }
+
+    /** Explicit consumer seam. Media is mandatory caller metadata, never inferred from PublishedPost.
+     * Verification produces no sample or observed-source reuse authority. */
+    public com.socialpilot.app.domain.contract.Cancelable verifyPost(
+            com.socialpilot.app.data.remote.social.PostRequest request,
+            com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindings.MediaType media,
+            ChannelMetricProvider.PostVerificationCallback callback){
+        return provider.verifyPost(request,Objects.requireNonNull(media),callback);
     }
 
     public static Snapshot.Scope scopeOf(ChannelRepository.Snapshot channel) {
@@ -44,19 +60,32 @@ public final class MetricCollectionEntryPoints {
 
     /** IO, exact current revision. Caller supplies persisted owned post IDs, never network-discovered targets. */
     public int refreshChannel(Snapshot.Scope scope,List<String> nativePosts) {
+        return refreshChannel(scope,nativePosts,ignored->{}).queued();
+    }
+    public record Dispatch(int queued,boolean verifying) {}
+    public Dispatch refreshChannel(Snapshot.Scope scope,List<String> nativePosts,java.util.function.IntConsumer completed) {
         int queued=0;
-        synchronized(channels) {
-            if(manualRefresh(scope,true,List.of())!=null)queued++;
-            var targets=new java.util.ArrayList<MetricJob.PostTarget>();
-            for(String post:List.copyOf(nativePosts)) for(var query:com.socialpilot.app.data.remote.social.PostRequest.Query.values()) {
-                var target=new MetricJob.PostTarget(post,query,null);
-                try {
-                    if(provider.collectionVersion(scope,false,List.of(target))!=null)targets.add(target);
-                } catch(IllegalArgumentException unsupported){ /* This operation needs another platform or explicit period. */ }
-            }
-            for(int start=0;start<targets.size();start+=MetricJob.MAX_TARGETS)
-                if(manualRefresh(scope,false,targets.subList(start,Math.min(start+MetricJob.MAX_TARGETS,targets.size())))!=null)queued++;
+        var targets=new java.util.ArrayList<MetricJob.PostTarget>();
+        for(String post:List.copyOf(nativePosts)) for(var query:com.socialpilot.app.data.remote.social.PostRequest.Query.values()) {
+            // Filter before ownership/journal/channel access, not by throwing across all platforms.
+            if(scope.platform()==com.socialpilot.app.domain.contract.social.Platform.FACEBOOK&&!query.name().startsWith("FB_")
+                    ||scope.platform()==com.socialpilot.app.domain.contract.social.Platform.INSTAGRAM&&!query.name().startsWith("IG_"))continue;
+            targets.add(new MetricJob.PostTarget(post,query,null));
         }
-        return queued;
+        var plan=provider.prepare(scope,targets);
+        if(plan==null)return new Dispatch(0,false);
+        synchronized(channels) {
+            if(!provider.isCurrent(plan))return new Dispatch(0,false);
+            if(plan.follower()){work.manualRefresh(scope,plan.version(),true,List.of());queued++;}
+            for(int start=0;start<plan.posts().size();start+=MetricJob.MAX_TARGETS){
+                work.manualRefresh(scope,plan.version(),false,plan.posts().subList(start,Math.min(start+MetricJob.MAX_TARGETS,plan.posts().size())));queued++;
+            }
+        }
+        boolean verifying=false;
+        if(!plan.follower())verifying=provider.verifyInitialFollower(scope,result->{
+            int count=result.verified()&&manualRefresh(scope,true,List.of())!=null?1:0;
+            completed.accept(count);
+        })!=null;
+        return new Dispatch(queued,verifying);
     }
 }
