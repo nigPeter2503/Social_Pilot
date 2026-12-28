@@ -117,6 +117,7 @@ public final class InboxActivity extends AppCompatActivity {
                 model.compose(selection);
                 showComposer(details);
             }));
+            commentRow.setOnClickListener(v -> item.performClick());
             commentRow.addView(item);
             Button mark = new Button(this);
             mark.setText(R.string.inbox_mark);
