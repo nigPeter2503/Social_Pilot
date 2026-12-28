@@ -13,7 +13,8 @@ BackendReplyClock clock = store.clock(); // một instance cho reply, quota và 
 ```
 
 Dùng `store.clock()` thay cho `transport.clock(...)`, vì phép so cần mốc monotonic và RTT của đúng mẫu vừa đọc.
-`keyHistory` trả `true` khi đã có khóa reply hoặc journal của khóa.
+`keyHistory` trả `true` khi đã có khóa reply hoặc journal khác `EMPTY`. Lỗi đọc phải ném exception để cổng đóng.
+Không tạo hoặc provision khóa trong callback này.
 
 ## Quy tắc
 
