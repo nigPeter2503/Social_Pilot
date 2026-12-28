@@ -45,6 +45,8 @@ ChannelPackage output = ChannelPackage.of(session.snapshot(), channelId);
 - Không nêu giới hạn ký tự nào vì chưa có số đã xác minh. `RuleCheck` luôn có `LENGTH_LIMIT_UNVERIFIED`.
 - `RuleCheck` = verdict của model (`PASS`/`REVISE`/`UNPARSED`, danh sách issue) cộng kiểm tra cục bộ: `EMPTY_DRAFT`, `LINK_NOT_IN_SOURCES` (link trong nháp không có trong nguồn).
 - `RuleCheck` so URL đầy đủ trước, rồi thử bỏ dấu câu ở cuối từ trong nháp khi phần còn lại khớp một URL nguồn. Host và scheme không phân biệt hoa thường, còn path, query và fragment giữ nguyên hoa thường. Nguồn được đánh dấu URL có thể dùng host/path thiếu scheme để khớp cả HTTP và HTTPS. Nguồn ghi scheme tường minh chỉ khớp scheme đó. Bản tự rà có issue đã trích xuất luôn cần xem lại, kể cả khi verdict là `PASS`.
+- Màn chạy AI hiện link ngoài nguồn và đề nghị xem lại ngay trên thẻ kênh. Chi tiết và nhật ký phiên dùng câu VI/EN thay cho dòng `VERDICT`. `UNPARSED` được báo là chưa đọc được kết quả và giữ nguyên câu trả lời của model. `LENGTH_LIMIT_UNVERIFIED` không hiện vì lúc nào cũng có.
+- Tự lưu bản nháp lỗi do bộ nhớ hoặc database thì người dùng bấm lưu lại được, không gọi AI và không tạo version trùng. Nếu brief, version hoặc kết nối đã đổi thì không có nút này, vì lưu lại chắc chắn bị từ chối.
 - Output cap theo bước: outline 400, draft 1000, rule check 300, mô tả ảnh 300 token. Registry kiểm cap trước khi dispatch.
 
 ## 5. Bàn giao cho Thiện (SP-036)

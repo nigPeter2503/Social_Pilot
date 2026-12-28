@@ -59,7 +59,8 @@ public final class AgentRunViewModel extends AndroidViewModel {
     private final NetworkStatus network;
     private ChannelPipeline.Session session;
     private RunInput runInput;
-    enum PackageState { SAVING, SAVED, FAILED }
+    /** OUTDATED: the brief, version or connection has moved on, so saving the same package again cannot work. */
+    enum PackageState { SAVING, SAVED, FAILED, OUTDATED }
     private final Map<String, PackageState> packageStates = new HashMap<>();
     private final MutableLiveData<Integer> packageChanges = new MutableLiveData<>(0);
     private AppContainer persistence;
@@ -249,16 +250,19 @@ public final class AgentRunViewModel extends AndroidViewModel {
             AppContainer app = persistence;
             try {
                 app.io.execute(() -> {
-                    boolean saved;
+                    PackageState outcome;
                     try {
-                        saved = saveDraft(app, original, draft);
+                        outcome = saveDraft(app, original, draft) ? PackageState.SAVED : PackageState.OUTDATED;
+                    } catch (IllegalStateException | IllegalArgumentException refused) {
+                        // The editor's own checks: another version, brief or connection is current now.
+                        outcome = PackageState.OUTDATED;
                     } catch (RuntimeException failure) {
-                        saved = false;
+                        outcome = PackageState.FAILED;
                     }
-                    PackageState outcome = saved ? PackageState.SAVED : PackageState.FAILED;
+                    PackageState settled = outcome;
                     main.post(() -> {
                         if (cleared) return;
-                        packageStates.put(channelId, outcome);
+                        packageStates.put(channelId, settled);
                         packageChanges.setValue(packageChanges.getValue() + 1);
                     });
                 });
@@ -266,6 +270,15 @@ public final class AgentRunViewModel extends AndroidViewModel {
                 packageStates.put(channelId, PackageState.FAILED);
             }
         }
+    }
+
+    /** Saves the finished package again. It never calls AI, and the version ID stays the same. */
+    @MainThread
+    void retrySave(String channelId) {
+        if (cleared || session == null || packageStates.get(channelId) != PackageState.FAILED) return;
+        packageStates.remove(channelId);
+        persistCompleted(session.snapshot());
+        packageChanges.setValue(packageChanges.getValue() + 1);
     }
 
     private static boolean saveDraft(AppContainer app, RunInput original, ChannelPackage draft) {

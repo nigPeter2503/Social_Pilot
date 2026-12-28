@@ -2,6 +2,13 @@
     <string name="agent_history">Session history</string>
     <string name="agent_no_history">No saved sessions yet.</string>
     <string name="agent_log_unavailable">History unavailable. Try again.</string>
+    <string name="agent_save_failed">The %1$s draft was not saved. Its content is still in this run, so save it again.</string>
+    <string name="agent_save_again">Save the %1$s draft again</string>
+    <string name="agent_check_links">The post has links that are not in the brief sources. Check them before you approve:\n%1$s</string>
+    <string name="agent_check_open">AI suggests reviewing this post. Open the details to read why.</string>
+    <string name="agent_check_revise">Rule check: AI suggests reviewing this post.</string>
+    <string name="agent_check_ok">Rule check: no suggestions.</string>
+    <string name="agent_check_unread">Rule check: the result could not be read. Check the post yourself before you approve.</string>
     <string name="agent_log_deleted">Session log and checkpoint deleted.</string>
     <string name="agent_log_delete">Delete session</string>
     <string name="agent_log_confirm">Delete this log and checkpoint? Drafts and budget records will be kept.</string>

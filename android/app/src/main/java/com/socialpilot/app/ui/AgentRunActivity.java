@@ -240,6 +240,8 @@ public final class AgentRunActivity extends AppCompatActivity {
         private final TextView account = new TextView(AgentRunActivity.this);
         private final View[] progress = new View[3];
         private final TextView recovery = new TextView(AgentRunActivity.this);
+        private final TextView review = new TextView(AgentRunActivity.this);
+        private final MaterialButton save = branchAction(R.layout.item_workspace_outline_action);
         private final MaterialButton open = new MaterialButton(AgentRunActivity.this);
         private final MaterialButton cancel = branchAction(R.layout.item_workspace_text_action);
         private final MaterialButton retry = branchAction(R.layout.item_workspace_outline_action);
@@ -320,6 +322,15 @@ public final class AgentRunActivity extends AppCompatActivity {
             row.addView(status);
             recovery.setTextAppearance(R.style.TextAppearance_SocialPilot_Support);
             row.addView(recovery);
+            review.setTextAppearance(R.style.TextAppearance_SocialPilot_Body);
+            review.setId(R.id.agentBranchReview);
+            LinearLayout.LayoutParams reviewParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            reviewParams.topMargin = PrototypeChrome.dp(AgentRunActivity.this, 6);
+            row.addView(review, reviewParams);
+            save.setText(getString(R.string.agent_save_again, name));
+            save.setOnClickListener(view -> model.retrySave(channelId));
+            addAction(save);
             addAction(open);
             addAction(cancel);
             addAction(retry);
@@ -360,18 +371,27 @@ public final class AgentRunActivity extends AppCompatActivity {
             if (!Objects.equals(status.getText().toString(), state)) status.setText(state);
             int help = branch.status == ChannelBranch.Status.FAILED && current != null
                     ? recoveryFor(branch.stage(current)) : 0;
-            if (stored == AgentRunViewModel.PackageState.FAILED) help = R.string.agent_autosave_failed;
+            boolean unsaved = stored == AgentRunViewModel.PackageState.FAILED;
+            boolean outdated = stored == AgentRunViewModel.PackageState.OUTDATED;
+            if (unsaved) help = R.string.agent_save_failed;
+            else if (outdated) help = R.string.agent_autosave_failed;
             else if (stored == AgentRunViewModel.PackageState.SAVING) help = R.string.agent_autosaving;
             recovery.setVisibility(help == 0 ? View.GONE : View.VISIBLE);
             if (help != 0) {
                 String message = getString(help, name);
                 if (!message.contentEquals(recovery.getText())) recovery.setText(message);
             }
+            save.setVisibility(unsaved ? View.VISIBLE : View.GONE);
+            String notice = branch.ruleCheck == null ? null
+                    : RuleCheckText.notice(AgentRunActivity.this, branch.ruleCheck);
+            review.setVisibility(notice == null ? View.GONE : View.VISIBLE);
+            if (notice != null && !notice.contentEquals(review.getText())) review.setText(notice);
             StringBuilder text = new StringBuilder();
             for (StageResult stage : branch.stages) {
                 if (stage.text.isEmpty()) continue;
                 if (text.length() != 0) text.append("\n\n");
-                text.append(stage.text);
+                text.append(stage.stage == PipelineStage.RULE_CHECK && branch.ruleCheck != null
+                        ? RuleCheckText.result(AgentRunActivity.this, branch.ruleCheck, stage.text) : stage.text);
             }
             content.setText(text);
             String accountName = model.account(channelId);
@@ -384,8 +404,7 @@ public final class AgentRunActivity extends AppCompatActivity {
             boolean canRetry = branch.resumeStage() != null;
             retry.setVisibility(canRetry ? View.VISIBLE : View.GONE);
             retry.setEnabled(canRetry);
-            boolean failed = branch.status == ChannelBranch.Status.FAILED
-                    || stored == AgentRunViewModel.PackageState.FAILED;
+            boolean failed = branch.status == ChannelBranch.Status.FAILED || unsaved || outdated;
             int color = saved ? R.color.sp_success : failed ? R.color.sp_warning
                     : running ? R.color.sp_accent : R.color.sp_muted;
             status.setTextColor(ContextCompat.getColor(AgentRunActivity.this, color));
