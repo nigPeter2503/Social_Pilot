@@ -1,7 +1,9 @@
 # Thiện — consumer delta for API192/193
 
-Source for this consumer delivery: **523268486a0504717470b60e4199f52979473654**.
-Base main **adb0bf69**, including merged reply12, API192 and API193.
+Current consumer review-fix source: **dd8ad2e9de359055c4749069c2036df983b7c438**,
+including main **740a877c** and the shared UI #189. The original delivery source
+523268486a0504717470b60e4199f52979473654/base adb0bf69 remains historical.
+Latest [review-fix receipt](../evidence/sp-049/review-fixes-2026-12-28/README.md).
 This supersedes only the old “no Goal form/callsite” gap, not the ACK/mapping
 already received on 26 December.
 
@@ -12,6 +14,7 @@ All paths below are under android/app/src/main/java/com/socialpilot/app/.
 | Step | Concrete callsite |
 | --- | --- |
 | Enter form | ui/AnalyticsDashboardActivity.java → analyticsGoalForm; one selected channel, create or select an existing Goal |
+| List/reopen saved Goal | GoalFormAccess.list → SqlGoalStore.currentInScope → guarded goal_heads/revisions, then producer metadata validates channelId/revision; dashboard summary and picker use this list |
 | Load input | ui/goal/GoalFormViewModel.java → start → GoalFormAccess.prepare |
 | Save | ui/goal/GoalFormActivity.java → save click → GoalFormViewModel.save |
 | API192 adapter | data/repository/goal/GoalFormAccess.java → bind/save → access.editor().saveRevision |
@@ -28,6 +31,20 @@ Each saved revision disables a second save from that stale form. Edited text sur
 Activity recreation. Channel invalidation fences delivery immediately and clears
 the form; IO observer registration/removal is serialized against clearing.
 The UI preserves actualDecimal/rawProgressDecimal, reason and completion.
+
+Listing deliberately does not use AnalyticsProjector/DashboardData.goals, which
+the current projector leaves empty. The store reads persisted heads under current
+scope/revision authority; existing typed producer metadata validates the channel.
+Current observations are not used to compute the list. Missing identity/authority
+is unavailable, not an empty zero-goal list. No extra create/prepare call is made
+just to discover persisted goals. Summary refresh cannot cancel a pending picker.
+
+TextWatcher owns input persistence; onStop does not write blank not-yet-loaded
+fields. Table invalidation fences old delivery and reloads the selected Goal, even
+when another channel changed; missing authority still keeps the form unavailable.
+Consecutive invalidations preserve reload intent while stopped screens stay stopped.
+Known INVALID/STALE_SCOPE removes the uncommitted submittedGoalId; unknown outcomes
+retain it for reconciliation. GoalFormActivity uses shared system/IME insets.
 
 Needed from Nghị/Đạt for **production**, not for the implemented UI:
 
