@@ -1,13 +1,14 @@
 # Working packet delta — 27/12/2026
 
-SP-056 → SP-057/SP-058, refs #58/#59/#60. Main snapshot: `4e08a835` (Room 11).
+SP-056 → SP-057/SP-058, refs #58/#59/#60. Initial snapshot `4e08a835`;
+main rechecked28/12: `4e3f6642` (still Room11).
 This packet supplements the existing #174 packet/storyboard. It does not replace
 historical receipts, accept requirements or identify a common RC.
 
 Machine-readable [packet](packet.json); [evidence index](../evidence-index.json).
 Captured bytes are hashed Git objects, not new executions or independently verified
 remote downloads. Source links below are pinned to the documentary commit; execution
-source stays separate. E200–E202 are documentary index IDs, not provider source IDs.
+source stays separate. E200–E209 are documentary index IDs, not provider source IDs.
 
 | Evidence | Execution source | Documentary source and scope |
 |---|---|---|
@@ -20,7 +21,8 @@ code with `2894fbca`; it is not a new AVD execution on `4855693e`.
 Reviews already completed: [#175](https://github.com/nigPeter2503/Social_Pilot/pull/175#pullrequestreview-6522405033),
 [#179](https://github.com/nigPeter2503/Social_Pilot/pull/179#pullrequestreview-6522413888),
 [#184](https://github.com/nigPeter2503/Social_Pilot/pull/184#pullrequestreview-6522415023).
-At this snapshot these three PRs remain open. Main already includes #127/#149/#150/
+These three PRs are now merged: #175 at d6882052, #179 at a75672e3,
+#184 at4e3f6642. Main already includes #127/#149/#150/
 #151/#152/#153/#163/#166/#158/#169/#173/#174/#167; merge does not establish runtime acceptance.
 
 44 required = 33 B + 11 N: 0 accepted, 19 partial, 5 blocked, 20 unconcluded;
@@ -39,5 +41,5 @@ VERIFIED or the SP-013 smoke permit is not a TV4 inference permit.
 
 No Meta/paid AI, deployment, Auto enablement, app-data replacement or video recording.
 Re-use [existing storyboard](../../../sp-056-storyboard.md) after common RC; QA72c31abe
-remains run 1. Subsequent implementation results must be added with their own source
-and checks; schema/journal work in progress is not included as a passed result here.
+remains run1. [Task3–7 delta](followup.md) captures final code/documentary sources,
+per-run outcomes and remaining gates without adding overlapping executions.

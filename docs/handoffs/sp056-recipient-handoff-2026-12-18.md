@@ -1,4 +1,4 @@
-> Delta hiện hành 27/12: [working packet E200–E202](../evidence/sp-056/continuation-2026-12-27/README.md) và `continuation20261227` trong JSON. Phần bên dưới giữ nguyên ý nghĩa lịch sử; v11 hiện đã vào main, v12 đang triển khai riêng. RC/null và nghiệm thu không đổi, giờ thực tế chưa có số liệu.
+> Delta hiện hành 27/12: [working packet E200–E209](../evidence/sp-056/continuation-2026-12-27/README.md) và `continuation20261227` trong JSON. Phần bên dưới giữ nguyên ý nghĩa lịch sử; v11 hiện đã vào main, v12 có PR187; Task3–7 offline có receipt/PR trong packet. RC/null và nghiệm thu không đổi, giờ thực tế chưa có số liệu.
 
 <!-- current-unblock-20261218 -->
 > Packet hiện tại: [SP056 — phiếu đầu vào](./sp056-unblock-inputs-2026-12-18.md). Mainv8/export đã có tại `1ee8e2c1069f48751aed99be3ca8c063121c17c9`; còn chờ candidate slot/authority đúng scope.
@@ -15,3 +15,5 @@ Giữ nguyên **65 evidence lịch sử,46rows (44+2)**; 0ĐẠT/19MỘT_PHẦN/
 Capture/checksum/link/count là kiểm documentary; không có lượt live/device mới trong Prompt2. RC/HTTPS/callback/APK/hash/signer/owner signoff/video mở thử còn WAIT.
 
 [Manifest máy đọc được](sp056-recipient-handoff-2026-12-18.json). Bằng chứng runtime dẫn trong manifest thuộc lượt 17/12, không phải kiểm thử mới ngày 18/12.
+
+Delta28/12: [Task3–7/source/CI/gate](../evidence/sp-056/continuation-2026-12-27/followup.md). Main4e3f6642/Room11; #175/#179/#184 đã merge, #190 Draft; không đổi trạng thái nghiệm thu.

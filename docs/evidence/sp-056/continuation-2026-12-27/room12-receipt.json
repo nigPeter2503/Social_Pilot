@@ -1,0 +1,25 @@
+{
+  "executionSource": "3dd5ea13263e029bccddf686014e9d8471933a28",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "package": "com.socialpilot.app.qa.nghireplyroom",
+  "recordedUtc": "2026-12-27T16:58:18.8869778Z",
+  "apkSha256": "0b0c645e94733bb3f0325e527f8e37087329037a10528022f2696b5d5a52ec8d",
+  "testApkSha256": "a3d0a04ecf194fbc5d38ed5901ff29ecdce078c462898192a78d775f41df3f5a",
+  "serial": "emulator-5560",
+  "api": 37,
+  "readOnly": true,
+  "groups": [
+    {
+      "skipped": 0,
+      "passed": 17,
+      "failed": 0,
+      "log": "migration-device.txt"
+    },
+    {
+      "skipped": 2,
+      "passed": 51,
+      "failed": 0,
+      "log": "production-regression.txt"
+    }
+  ]
+}

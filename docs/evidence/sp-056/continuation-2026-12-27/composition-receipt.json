@@ -1,0 +1,15 @@
+{
+  "executionSource": "b146b604612e4478a988348c6d82310b13e89bbb",
+  "package": "com.socialpilot.app.qa.nghireplyruntime",
+  "apkSha256": "8d0d261f75acbc036705e235d04d9e04ef0f70ecdeaa17e3176be6a0a5caf1ce",
+  "testApkSha256": "978a4efa101e4b7ecb97872ebecd49c1d7adbb4396e1cb459c4a2ff2a8dadd37",
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "api": 37,
+  "serial": "emulator-5560",
+  "syntheticHistoryAuthority": true,
+  "productionBound": false,
+  "autoEnabled": false,
+  "commonRc": false
+}
