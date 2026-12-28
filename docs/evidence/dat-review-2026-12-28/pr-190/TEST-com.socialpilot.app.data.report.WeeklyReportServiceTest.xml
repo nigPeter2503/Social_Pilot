@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.report.WeeklyReportServiceTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-28T04:47:49.975Z" hostname="BOB35306" time="0.663">
+  <properties/>
+  <testcase name="noModelBudgetDeniedAndAdmissionExceptionDispatchZero" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.086"/>
+  <testcase name="cancelledAttemptKeepsItsReceiptWithoutOverwritingNewLanguage" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.064"/>
+  <testcase name="missingTypedSourceNeverAdmitsAndAbsentGatewayIdStaysNull" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.028"/>
+  <testcase name="gatewayPinsTaskUsageAndFrozenSourceWithNoDirectProviderCalls" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.091"/>
+  <testcase name="invalidPartialLedgerWriteAndBudgetStopNeverCompleteReport" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.099"/>
+  <testcase name="inlineCompletionCanStartAnotherAttemptBeforeSubmitReturns" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.06"/>
+  <testcase name="newReportAndConnectionRevisionKeepTheirOwnTrace" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.033"/>
+  <testcase name="envelopedReadUsesValidatedFrozenSourceAndCancelsLateCallbacks" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.071"/>
+  <testcase name="duplicateLanguageNeverPublishesRawAmbiguousReport" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.018"/>
+  <testcase name="reversedLanguageQueriesCancelStaleRevisionAndCloseDropLateCompletion" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.054"/>
+  <testcase name="staleInputNeverReservesOrPrepares" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.004"/>
+  <testcase name="rejectionOnlyExposesAnIdWhenGatewayReturnsOne" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.019"/>
+  <testcase name="responseFromWrongFrozenRequestIsRejected" classname="com.socialpilot.app.data.report.WeeklyReportServiceTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
