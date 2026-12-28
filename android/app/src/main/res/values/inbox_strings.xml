@@ -1,37 +1,37 @@
 <resources>
- <string name="inbox_title">Hộp thư bình luận</string>
- <string name="inbox_channel">Tất cả kênh</string><string name="inbox_post">Tất cả bài</string>
- <string name="inbox_handled">Trạng thái xử lý</string><string name="inbox_all">Tất cả trạng thái</string>
+ <string name="inbox_title">Bình luận</string>
+ <string name="inbox_channel">Mọi kênh</string><string name="inbox_post">Mọi bài</string>
+ <string name="inbox_handled">Trạng thái xử lý</string><string name="inbox_all">Mọi trạng thái</string>
  <string name="inbox_done">Đã xử lý</string><string name="inbox_pending">Chưa xử lý</string>
- <string name="inbox_reload">Đọc lại bình luận đã lưu</string><string name="inbox_loading">Đang đọc bình luận đã lưu…</string>
  <string name="inbox_error">Không đọc được bình luận đã lưu. Hãy thử lại.</string>
- <string name="inbox_permission_error">Lần đồng bộ gần nhất cần kiểm tra. Bình luận đã lưu có thể vẫn đọc được.</string>
- <string name="inbox_offline">Ngoại tuyến · bình luận đã lưu</string><string name="inbox_sync">Đồng bộ đầy đủ gần nhất</string>
- <string name="inbox_never">Chưa hoàn tất</string><string name="inbox_content_missing">Nội dung không có hoặc đã bị xóa</string>
- <string name="inbox_no_matches">Không có bình luận đã lưu khớp bộ lọc. Điều này chưa xác nhận hộp thư trên nền tảng đang rỗng.</string>
-<string name="inbox_fresh">Vừa đồng bộ</string><string name="inbox_stale">Dữ liệu cũ hoặc chưa đầy đủ</string>
- <string name="inbox_cache_notice">Bình luận đã lưu theo từng truy vấn. Làm mới từ nền tảng dùng mạng; trả lời thuộc bước tiếp theo.</string>
+ <string name="inbox_permission_error">Kênh thiếu quyền đọc bình luận. Bình luận đã lưu vẫn xem được.</string>
+ <string name="inbox_offline">Đang ngoại tuyến. Đây là bình luận đã lưu.</string> <string name="inbox_no_matches">Không có bình luận khớp bộ lọc</string>
  <string name="inbox_refresh">Làm mới từ nền tảng</string>
  <string name="inbox_cancel">Hủy làm mới</string>
- <string name="inbox_unknown_channel">Kênh chưa có tên · %1$s</string>
- <string name="inbox_unknown_post">Bài chưa có nội dung · %1$s</string>
- <string name="inbox_reauth">Cần kết nối lại · giữ dữ liệu đã lưu</string>
+ <string name="inbox_unknown_channel">Kênh chưa có tên (%1$s)</string>
+ <string name="inbox_unknown_post">Bài chưa có nội dung (%1$s)</string>
+ <string name="inbox_reauth">Cần kết nối lại. Bình luận đã lưu vẫn xem được.</string>
  <string name="inbox_disconnected">Kênh đã ngắt</string>
- <string name="inbox_sync_error">Đồng bộ gặp lỗi · dữ liệu đã lưu có thể chưa đầy đủ</string>
- <string name="inbox_refreshing">Đang làm mới · giữ dữ liệu đã lưu</string>
- <string name="inbox_offline_empty">Ngoại tuyến · chưa có dữ liệu đã lưu</string>
- <string name="inbox_no_cache">Chưa có dữ liệu đồng bộ cho truy vấn này</string>
- <string name="inbox_partial">Mới thu một phần của truy vấn</string>
+ <string name="inbox_sync_error">Lần đồng bộ gần nhất gặp lỗi. Danh sách có thể chưa đủ.</string>
+ <string name="inbox_refreshing">Đang làm mới từ nền tảng…</string>
+ <string name="inbox_offline_empty">Đang ngoại tuyến và chưa có bình luận nào được lưu.</string>
+ <string name="inbox_no_cache">Chưa tải bình luận nào. Bấm làm mới để tải.</string>
+ <string name="inbox_partial">Mới tải được một phần bình luận.</string>
  <string name="inbox_empty">Truy vấn đã hoàn tất, không có kết quả khớp</string>
  <string name="inbox_cached">Đọc dữ liệu đã lưu</string>
- <string name="inbox_attempt">Lần thử đồng bộ gần nhất</string>
- <string name="inbox_top_level">Phạm vi: bình luận gốc đã thu; không gồm toàn bộ trả lời</string>
- <string name="inbox_replies_scope">Phạm vi: truy vấn trả lời đã thu</string>
- <string name="inbox_source_live">Nguồn API đã lưu</string>
- <string name="inbox_select">Chọn để xem ngữ cảnh</string>
- <string name="inbox_selection_expired">Ngữ cảnh đã thay đổi. Đọc lại dữ liệu trước khi chọn.</string>
- <string name="inbox_selected">Ngữ cảnh bình luận đã chọn</string>
- <string name="inbox_context">Bài đã lưu trên thiết bị</string>
- <string name="inbox_parent">Quan hệ cha</string>
- <string name="inbox_reply_handoff">Chưa có trình soạn trả lời. Quyền đọc không cấp quyền trả lời.</string>
+ <string name="inbox_selection_expired">Bình luận đã thay đổi. Hãy làm mới rồi chọn lại.</string>
+  <string name="inbox_pick_channel">Chọn kênh</string>
+  <string name="inbox_pick_post">Chọn bài</string>
+  <string name="inbox_count">%1$d bình luận, đồng bộ lúc %2$s</string>
+  <string name="inbox_count_never">%1$d bình luận, chưa đồng bộ xong lần nào</string>
+  <string name="inbox_scope_note">Chỉ gồm bình luận gốc đã tải về, chưa gồm mọi câu trả lời.</string>
+  <string name="inbox_offline_since">Đang ngoại tuyến. Đây là bình luận đã lưu lúc %1$s.</string>
+  <string name="inbox_no_matches_hint">Danh sách chỉ gồm bình luận đã tải về. Trên nền tảng có thể có bình luận mới hơn.</string>
+  <string name="inbox_clear_filters">Bỏ bộ lọc</string>
+  <string name="inbox_refresh_short">Làm mới</string>
+  <string name="inbox_notice">%1$s: %2$s</string>
+  <string name="inbox_post_of">%1$s, bài %2$s</string>
+  <string name="inbox_loading">Đang đọc bình luận đã lưu…</string>
+  <string name="inbox_content_missing">Nội dung không có hoặc đã bị xóa</string>
+  <string name="inbox_empty_title">Chưa có bình luận nào</string>
 </resources>

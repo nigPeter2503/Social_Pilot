@@ -1,19 +1,72 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="16dp">
-    <Button android:id="@+id/analyticsBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sp_back" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_title" android:textAppearance="@style/TextAppearance.SocialPilot.Title" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_cache_hint" />
-    <Spinner android:id="@+id/analyticsSelector" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/analytics_selector" />
-    <Spinner android:id="@+id/analyticsGrouping" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/analytics_groups" />
-    <Button android:id="@+id/analyticsReload" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_reload" />
-    <Button android:id="@+id/analyticsGoalForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_form_title" />
-    <TextView android:id="@+id/analyticsGoalSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
-    <TextView android:id="@+id/analyticsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
-    <com.socialpilot.app.ui.AnalyticsGrowthView android:id="@+id/analyticsChart" android:layout_width="match_parent" android:layout_height="180dp" android:contentDescription="@string/analytics_growth" />
-    <LinearLayout android:id="@+id/analyticsTopChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" />
-    <TextView android:id="@+id/analyticsDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:layout_marginTop="16dp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <LinearLayout android:id="@+id/analyticsHero" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+      android:background="@color/sp_hero_instagram">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:gravity="center_vertical" android:paddingHorizontal="8dp">
+      <ImageButton android:id="@+id/analyticsBack" android:layout_width="48dp" android:layout_height="48dp"
+          android:src="@drawable/sp_back" app:tint="@color/sp_on_hero_bold"
+          android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/sp_back" />
+      <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+          android:layout_marginStart="4dp" android:text="@string/analytics_title" android:accessibilityHeading="true"
+          android:textAppearance="@style/TextAppearance.SocialPilot.HeroLabel" />
+      <ImageButton android:id="@+id/analyticsReload" android:layout_width="48dp" android:layout_height="48dp"
+          android:src="@drawable/sp_refresh" app:tint="@color/sp_on_hero_bold"
+          android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/analytics_reload" />
+    </LinearLayout>
   </LinearLayout>
-</ScrollView>
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+      <LinearLayout android:id="@+id/analyticsSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:background="@color/sp_hero_instagram" android:paddingHorizontal="@dimen/sp_page_gutter"
+          android:paddingTop="4dp" android:paddingBottom="20dp" android:visibility="gone">
+        <LinearLayout android:id="@+id/analyticsPickers" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/sp_gap_8" android:showDividers="middle">
+          <Spinner android:id="@+id/analyticsSelector" android:layout_width="0dp" android:layout_height="wrap_content"
+          android:layout_weight="5" android:minHeight="48dp" android:background="@drawable/sp_select_hero"
+          android:popupBackground="@drawable/sp_card" android:contentDescription="@string/analytics_selector" />
+          <Spinner android:id="@+id/analyticsGrouping" android:layout_width="0dp" android:layout_height="wrap_content"
+          android:layout_weight="3" android:minHeight="48dp" android:background="@drawable/sp_select_hero"
+          android:popupBackground="@drawable/sp_card" android:contentDescription="@string/analytics_groups" />
+        </LinearLayout>
+        <TextView android:id="@+id/analyticsFollowers" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:includeFontPadding="false"
+            android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="28sp" app:autoSizeMaxTextSize="68sp"
+            android:textAppearance="@style/TextAppearance.SocialPilot.HeroNumber" />
+        <TextView android:id="@+id/analyticsFollowersLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_followers_label"
+            android:textAppearance="@style/TextAppearance.SocialPilot.HeroLabel" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
+          android:paddingVertical="20dp" android:divider="@drawable/sp_gap_12" android:showDividers="middle">
+        <LinearLayout android:id="@+id/analyticsEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:divider="@drawable/sp_gap_12" android:showDividers="middle" android:visibility="gone">
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Headline" android:text="@string/analytics_empty_title" android:accessibilityHeading="true" />
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Lead" android:text="@string/analytics_no_channels" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/analyticsOpenChannels" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/analytics_open_channels" />
+        </LinearLayout>
+        <LinearLayout style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+          <com.google.android.material.button.MaterialButton android:id="@+id/analyticsGoalForm" style="@style/Widget.SocialPilot.Outline"
+              android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_form_title" />
+          <TextView android:id="@+id/analyticsGoalSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/analyticsTopChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:divider="@drawable/sp_gap_8" android:showDividers="middle" android:visibility="gone" />
+        <LinearLayout android:id="@+id/analyticsChartCard" style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
+          <TextView android:id="@+id/analyticsChartTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:accessibilityHeading="true" />
+          <com.socialpilot.app.ui.AnalyticsGrowthView android:id="@+id/analyticsChart"
+              android:layout_width="match_parent" android:layout_height="190dp" />
+          <TextView android:id="@+id/analyticsGaps" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/analyticsDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:divider="@drawable/sp_gap_12" android:showDividers="middle" />
+        <TextView android:id="@+id/analyticsStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:accessibilityLiveRegion="polite" />
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

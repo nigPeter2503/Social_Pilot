@@ -79,6 +79,7 @@ public interface AgentDao {
     @Query("SELECT * FROM agent_sessions WHERE sessionId=:id") Session session(String id);
     @Query("SELECT * FROM agent_sessions WHERE payload IS NOT NULL ORDER BY updatedAt DESC, rowid DESC")
     List<Session> active();
+    @Query("SELECT payload FROM agent_sessions WHERE payload IS NOT NULL") List<String> payloads();
     @Query("SELECT sessionId FROM agent_sessions WHERE briefId=:brief AND payload IS NOT NULL "
             + "ORDER BY updatedAt DESC, rowid DESC")
     List<String> ids(String brief);

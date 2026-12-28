@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -71,6 +72,14 @@ public final class ImageStore {
         if (ref == null || !REF.matcher(ref).matches()) return null;
         File file = new File(root, ref);
         return file.isFile() ? file : null;
+    }
+
+    /** Every reference written inside a larger text, such as a saved checkpoint. */
+    public static Set<String> references(String text) {
+        Set<String> found = new HashSet<>();
+        Matcher matcher = REF.matcher(text);
+        while (matcher.find()) found.add(matcher.group());
+        return found;
     }
 
     public boolean delete(String ref) {
