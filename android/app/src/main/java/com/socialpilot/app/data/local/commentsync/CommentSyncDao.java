@@ -25,6 +25,15 @@ public interface CommentSyncDao {
     Comment comment(String platform, String channel, String id);
     @Upsert void save(Comment comment);
 
+    @Query("UPDATE comments SET handled=:handled WHERE platform=:platform AND channelId=:channel "
+            + "AND revision=:revision AND commentId=:id AND localPostId=:post "
+            + "AND EXISTS(SELECT 1 FROM channels c WHERE c.channelId=:channel AND c.platform=:platform "
+            + "AND c.connectionRevision=:revision AND c.status='CONNECTED') "
+            + "AND EXISTS(SELECT 1 FROM comment_membership m JOIN comment_queries q ON q.fingerprint=m.fingerprint "
+            + "WHERE m.commentId=:id AND q.fingerprint=:query AND q.channelId=:channel "
+            + "AND q.revision=:revision AND q.localPostId=:post)")
+    int markHandled(String platform,String channel,long revision,String id,String post,String query,boolean handled);
+
     @Insert(onConflict = OnConflictStrategy.IGNORE) void remember(QueryState query);
     @Query("SELECT definition FROM comment_queries WHERE fingerprint=:fingerprint")
     String definition(String fingerprint);

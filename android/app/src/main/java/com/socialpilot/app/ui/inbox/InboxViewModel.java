@@ -151,6 +151,14 @@ public final class InboxViewModel extends AndroidViewModel {
         });
     }
     public interface SelectionCallback { void accept(InboxRepository.SelectedComment selection); }
+    public void markHandled(CommentInbox.Row row,boolean handled,java.util.function.Consumer<Boolean> callback) {
+        container.io.execute(()->{
+            boolean saved;
+            try{saved=container.markCommentHandled(row,handled);}catch(RuntimeException stale){saved=false;}
+            boolean result=saved;
+            main.post(()->{if(active){callback.accept(result);reload();}});
+        });
+    }
     public void selectComment(CommentInbox.Row target, SelectionCallback callback) {
         long request = generation;
         var selectedFilter = filter();

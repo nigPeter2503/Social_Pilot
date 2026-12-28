@@ -116,6 +116,14 @@ public final class InboxActivity extends AppCompatActivity {
                 showComposer(details);
             }));
             rows.addView(item);
+            Button mark = new Button(this);
+            mark.setText(R.string.inbox_mark);
+            mark.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(R.string.inbox_mark)
+                    .setItems(new String[]{getString(R.string.inbox_mark_handled),getString(R.string.inbox_mark_unhandled)},
+                            (dialog,choice)->model.markHandled(row,choice==0,saved->{
+                                if(!saved)Toast.makeText(this,R.string.inbox_selection_expired,Toast.LENGTH_LONG).show();
+                            })).show());
+            rows.addView(mark);
         }
         if (state.snapshot().rows().isEmpty()) text.append(getString(R.string.inbox_no_matches));
         content.setText(text);

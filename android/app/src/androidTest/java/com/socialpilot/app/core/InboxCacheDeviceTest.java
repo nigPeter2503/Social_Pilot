@@ -82,6 +82,30 @@ public class InboxCacheDeviceTest {
                     new CommentInbox.Filter(null,null,CommentStore.Handled.ALL),repository::loadCached)));
         } finally {db.close();context.deleteDatabase(name);}
     }
+    @Test public void explicitHandlingSurvivesReopenAndRejectsRetiredSelection() {
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String name="handled-"+UUID.randomUUID()+".db";
+        AppDatabase db=AppDatabase.open(context,name);
+        try {
+            var q=query(false);seed(db,q);
+            db.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET status='CONNECTED' WHERE channelId=?",new Object[]{q.channelId});
+            var filter=new CommentInbox.Filter(q.channelId,null,CommentStore.Handled.ALL);
+            var row=CommentInbox.load(List.of(q),filter,repo(db)::loadCached).rows().stream()
+                    .filter(r->r.comment().observation.commentId.equals("other")).findFirst().orElseThrow();
+            var store=new CommentRoomStore(db);
+            assertTrue(store.markHandled(row,true));
+            assertEquals(2,repo(db).loadCached(q,CommentStore.Handled.HANDLED).rows().size());
+            store.comments.transaction(tx->{tx.putComment(row.comment());return null;});
+            assertEquals(2,repo(db).loadCached(q,CommentStore.Handled.HANDLED).rows().size());
+            db.close();db=AppDatabase.open(context,name);
+            assertEquals(2,repo(db).loadCached(q,CommentStore.Handled.HANDLED).rows().size());
+            assertTrue(new CommentRoomStore(db).markHandled(row,false));
+            assertEquals(1,repo(db).loadCached(q,CommentStore.Handled.UNHANDLED).rows().size());
+            db.getOpenHelper().getWritableDatabase().execSQL("UPDATE channels SET connectionRevision=2 WHERE channelId=?",new Object[]{q.channelId});
+            assertFalse(new CommentRoomStore(db).markHandled(row,true));
+        } finally {db.close();context.deleteDatabase(name);}
+    }
+
     @Test public void cacheAndTimestampsSurviveNewProcessOffline() {
         String phase=InstrumentationRegistry.getArguments().getString("inboxPhase");if(phase==null)return;
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();AppDatabase db=AppDatabase.open(context,NAME);
