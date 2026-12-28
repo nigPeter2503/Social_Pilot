@@ -1,37 +1,37 @@
 <resources>
- <string name="inbox_title">Comment inbox</string>
+ <string name="inbox_title">Comments</string>
  <string name="inbox_channel">All channels</string><string name="inbox_post">All posts</string>
- <string name="inbox_handled">Processing status</string><string name="inbox_all">All statuses</string>
+ <string name="inbox_handled">Processing status</string><string name="inbox_all">Any status</string>
  <string name="inbox_done">Handled</string><string name="inbox_pending">Unhandled</string>
- <string name="inbox_reload">Reload saved comments</string><string name="inbox_loading">Loading saved comments…</string>
  <string name="inbox_error">Unable to read saved comments. Try again.</string>
- <string name="inbox_permission_error">The last sync needs attention. Saved comments may still be available.</string>
- <string name="inbox_offline">Offline · saved comments</string><string name="inbox_sync">Last complete sync</string>
- <string name="inbox_never">Not completed</string><string name="inbox_content_missing">Content unavailable or deleted</string>
- <string name="inbox_no_matches">No saved comments match these filters. This does not confirm an empty inbox on the platform.</string>
-<string name="inbox_fresh">Recently synced</string><string name="inbox_stale">Old or incomplete cache</string>
- <string name="inbox_cache_notice">Comments cached per query. Refresh from platform uses the network; replying is a separate step.</string>
+ <string name="inbox_permission_error">The channel lacks permission to read comments. Saved comments are still available.</string>
+ <string name="inbox_offline">You are offline. These are saved comments.</string> <string name="inbox_no_matches">No comments match the filters</string>
  <string name="inbox_refresh">Refresh from platform</string>
  <string name="inbox_cancel">Cancel refresh</string>
- <string name="inbox_unknown_channel">Unnamed channel · %1$s</string>
- <string name="inbox_unknown_post">Post without cached text · %1$s</string>
- <string name="inbox_reauth">Reconnect required · cached data retained</string>
+ <string name="inbox_unknown_channel">Unnamed channel (%1$s)</string>
+ <string name="inbox_unknown_post">Post without text (%1$s)</string>
+ <string name="inbox_reauth">Reconnect needed. Saved comments are still available.</string>
  <string name="inbox_disconnected">Channel disconnected</string>
- <string name="inbox_sync_error">Sync failed · cached data may be incomplete</string>
- <string name="inbox_refreshing">Refreshing · cached data retained</string>
- <string name="inbox_offline_empty">Offline · no cached data</string>
- <string name="inbox_no_cache">No sync data for this query</string>
- <string name="inbox_partial">Query partially collected</string>
+ <string name="inbox_sync_error">The last sync failed. The list may be incomplete.</string>
+ <string name="inbox_refreshing">Refreshing from the platform…</string>
+ <string name="inbox_offline_empty">You are offline and no comments are saved yet.</string>
+ <string name="inbox_no_cache">No comments downloaded yet. Refresh to load them.</string>
+ <string name="inbox_partial">Only some comments were downloaded.</string>
  <string name="inbox_empty">Completed query with no matching results</string>
  <string name="inbox_cached">Reading cached data</string>
- <string name="inbox_attempt">Last sync attempt</string>
- <string name="inbox_top_level">Coverage: collected top-level comments; excludes uncollected replies</string>
- <string name="inbox_replies_scope">Coverage: collected replies query</string>
- <string name="inbox_source_live">Cached API source</string>
- <string name="inbox_select">Select to view context</string>
- <string name="inbox_selection_expired">Context changed. Reload before selecting.</string>
- <string name="inbox_selected">Selected comment context</string>
- <string name="inbox_context">Post cached on device</string>
- <string name="inbox_parent">Parent relationship</string>
- <string name="inbox_reply_handoff">Reply composer is not available here. Read access does not grant reply access.</string>
+ <string name="inbox_selection_expired">This comment changed. Refresh and choose it again.</string>
+  <string name="inbox_pick_channel">Choose a channel</string>
+  <string name="inbox_pick_post">Choose a post</string>
+  <string name="inbox_count">%1$d comments, synced at %2$s</string>
+  <string name="inbox_count_never">%1$d comments, never fully synced</string>
+  <string name="inbox_scope_note">Shows downloaded top-level comments only, not every reply.</string>
+  <string name="inbox_offline_since">You are offline. These comments were saved at %1$s.</string>
+  <string name="inbox_no_matches_hint">The list only covers downloaded comments. The platform may have newer ones.</string>
+  <string name="inbox_clear_filters">Clear filters</string>
+  <string name="inbox_refresh_short">Refresh</string>
+  <string name="inbox_notice">%1$s: %2$s</string>
+  <string name="inbox_post_of">%1$s, post %2$s</string>
+  <string name="inbox_loading">Reading saved comments…</string>
+  <string name="inbox_content_missing">Content is missing or was deleted</string>
+  <string name="inbox_empty_title">No comments yet</string>
 </resources>

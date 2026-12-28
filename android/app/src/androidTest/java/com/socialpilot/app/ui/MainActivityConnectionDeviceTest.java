@@ -190,7 +190,7 @@ public final class MainActivityConnectionDeviceTest {
             String marker = "needs-check:" + original.scope.channelId;
             assertTrue(attempts.edit().putString(marker, "fixture-check").commit());
             try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.workspaceIntent(
-                    InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.Panel.SETTINGS))) {
+                    InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.Panel.PUBLISH))) {
                 scenario.onActivity(activity -> viewModel.get().reconcileInstagram());
                 worker.submit(() -> {}).get(5, TimeUnit.SECONDS);
                 scenario.onActivity(activity -> {
@@ -378,7 +378,7 @@ public final class MainActivityConnectionDeviceTest {
     private static void assertPermissionAfterApproval(ExecutorService worker, String approved, String denied,
             String reconnectPage) throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.workspaceIntent(
-                InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.Panel.SETTINGS))) {
+                InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.Panel.PUBLISH))) {
             scenario.onActivity(activity -> {
                 ((TextView) activity.findViewById(R.id.instagramCaption)).setText("Fixture caption");
                 ((TextView) activity.findViewById(R.id.instagramImageUrl)).setText("https://example.test/photo.jpg");

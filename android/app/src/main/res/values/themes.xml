@@ -15,6 +15,7 @@
     <item name="android:textColorPrimary">@color/sp_ink</item>
     <item name="android:textColorSecondary">@color/sp_muted</item>
     <item name="materialButtonStyle">@style/Widget.SocialPilot.Button</item>
+    <item name="materialAlertDialogTheme">@style/ThemeOverlay.SocialPilot.Dialog</item>
     <item name="textInputStyle">@style/Widget.SocialPilot.Field</item>
   </style>
 </resources>

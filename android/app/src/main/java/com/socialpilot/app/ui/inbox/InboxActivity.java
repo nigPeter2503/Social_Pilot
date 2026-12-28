@@ -6,43 +6,58 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.core.view.*;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.socialpilot.app.R;
 import com.socialpilot.app.data.local.comment.CommentStore;
 import com.socialpilot.app.data.repository.comment.*;
-import java.text.DateFormat;
+import com.socialpilot.app.databinding.ActivityInboxBinding;
+import com.socialpilot.app.databinding.DialogReplyComposerBinding;
+import com.socialpilot.app.ui.MainActivity;
+import com.socialpilot.app.ui.PrototypeChrome;
+import com.socialpilot.app.ui.UiKit;
 import java.util.*;
 
 public final class InboxActivity extends AppCompatActivity {
     private InboxViewModel model;
     private AlertDialog composerDialog;
     private InboxRepository.Labels labels;
-    private final List<String> channels = new ArrayList<>(), posts = new ArrayList<>();
+    private ActivityInboxBinding binding;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        setContentView(R.layout.activity_inbox);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.inboxRoot), (view, insets) -> {
-            var bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            int padding = (int) (16 * getResources().getDisplayMetrics().density);
-            view.setPadding(bars.left + padding, bars.top + padding, bars.right + padding, bars.bottom + padding);
-            return insets;
-        });
+        binding = ActivityInboxBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.header.headerTitle.setText(R.string.inbox_title);
+        PrototypeChrome.showBack(binding.header, false);
+        binding.header.headerIcon.setVisibility(View.VISIBLE);
+        binding.header.headerIcon.setImageResource(R.drawable.sp_refresh);
+        binding.header.headerIcon.setContentDescription(getString(R.string.inbox_refresh));
+        binding.workspaceNav.openInbox.setSelected(true);
+        for (View tab : new View[] {binding.workspaceNav.navHome, binding.workspaceNav.navDrafts,
+                binding.workspaceNav.myChannelsButton}) {
+            tab.setOnClickListener(view -> {
+                MainActivity.openTab(this, view.getId());
+                overridePendingTransition(0, 0);
+            });
+        }
         model = new ViewModelProvider(this).get(InboxViewModel.class);
-        findViewById(R.id.inboxReload).setOnClickListener(v -> model.reload());
-        findViewById(R.id.inboxRefresh).setOnClickListener(v -> model.refreshProvider());
-        findViewById(R.id.inboxCancel).setOnClickListener(v -> { model.cancelRefresh(); model.reload(); });
+        binding.header.headerIcon.setOnClickListener(v -> model.refreshProvider());
+        binding.inboxRefresh.setOnClickListener(v -> model.refreshProvider());
+        binding.inboxCancel.setOnClickListener(v -> { model.cancelRefresh(); model.reload(); });
+        binding.inboxClearFilters.setOnClickListener(v -> model.select(null, null, CommentStore.Handled.ALL));
         model.state.observe(this, this::render);
     }
-    private String date(Long value) {
-        return value == null ? getString(R.string.inbox_never) : DateFormat.getDateTimeInstance().format(new Date(value));
+    private String date(long value) {
+        return UiKit.time(this, value);
     }
     private String channel(String id) {
         String name = labels == null ? null : labels.channels().get(id);
         if (name == null || name.trim().isEmpty()) return getString(R.string.inbox_unknown_channel, shortId(id));
         int matches = 0;
         for (String candidate : labels.channels().values()) if (name.equals(candidate)) matches++;
-        return matches > 1 ? name + " · " + shortId(id) : name;
+        return matches > 1 ? name + " (" + shortId(id) + ")" : name;
     }
     private String post(String id) {
         String text = labels == null ? null : labels.posts().get(id);
@@ -74,68 +89,100 @@ public final class InboxActivity extends AppCompatActivity {
         }
     }
     private void render(InboxViewModel.State state) {
-        TextView content = findViewById(R.id.inboxContent);
-        LinearLayout rows = findViewById(R.id.inboxRows);
-        rows.removeAllViews();
+        binding.inboxRows.removeAllViews();
+        binding.inboxNotices.removeAllViews();
         if (state.labels() != null) labels = state.labels();
-        if (state.options() != null) bindFilters(state.options());
-        StringBuilder text = new StringBuilder();
-        if (state.loading()) text.append(getString(R.string.inbox_loading)).append('\n');
-        if (state.failed()) text.append(getString(R.string.inbox_error)).append('\n');
-        if (state.snapshot() == null) { content.setText(text); return; }
-        for (var thread : state.snapshot().threads()) {
-            var q = thread.query(); var view = thread.view();
-            String local = labels == null ? null : labels.localPosts().get(q.queryFingerprint);
+        bindFilters(state.options());
+        var snapshot = state.snapshot();
+        boolean ready = snapshot != null;
+        binding.inboxContent.setText(state.loading() ? getString(R.string.inbox_loading)
+                : state.failed() ? getString(R.string.inbox_error) : "");
+        binding.inboxCancel.setVisibility(View.GONE);
+        binding.inboxEmpty.setVisibility(ready && snapshot.rows().isEmpty() ? View.VISIBLE : View.GONE);
+        binding.inboxScopeNote.setVisibility(ready && !snapshot.rows().isEmpty() ? View.VISIBLE : View.GONE);
+        if (!ready) {
+            binding.inboxNotices.setVisibility(View.GONE);
+            return;
+        }
+        renderStatus(snapshot);
+        for (var row : snapshot.rows()) addComment(row);
+    }
+    /** One line for the list, plus one notice for each channel that needs attention. */
+    private void renderStatus(CommentInbox.Snapshot snapshot) {
+        Long synced = null;
+        boolean complete = !snapshot.threads().isEmpty(), refreshing = false;
+        Map<String, UiKit.Tone> notices = new LinkedHashMap<>();
+        for (var thread : snapshot.threads()) {
+            var query = thread.query(); var view = thread.view();
+            String local = labels == null ? null : labels.localPosts().get(query.queryFingerprint);
             if (model.saved.get("post") != null && !Objects.equals(model.saved.get("post"), local)) continue;
-            text.append(q.platform).append(" · ").append(channel(q.channelId)).append(" · ").append(post(local)).append('\n');
-            text.append(getString(status(view))).append(" · ").append(getString(
-                    view.freshness() == CommentRepository.Freshness.FRESH ? R.string.inbox_fresh : R.string.inbox_stale)).append('\n');
-            text.append(getString(R.string.inbox_attempt)).append(": ").append(date(view.lastAttemptAt())).append('\n');
-            text.append(getString(R.string.inbox_sync)).append(": ").append(date(view.lastCompleteSyncAt())).append('\n');
-            text.append(getString(q.target == com.socialpilot.app.data.remote.social.CommentPageRequest.Target.COMMENT
-                    ? R.string.inbox_replies_scope : R.string.inbox_top_level)).append("\n\n");
+            Long at = view.lastCompleteSyncAt();
+            if (at == null) complete = false;
+            else if (synced == null || at < synced) synced = at;
+            refreshing |= view.state() == CommentRepository.State.LOADING;
+            int message = status(view);
+            if (message == R.string.inbox_offline) {
+                notices.put(at == null ? getString(message) : getString(R.string.inbox_offline_since, date(at)),
+                        UiKit.Tone.WARN);
+            } else if (message != R.string.inbox_cached && message != R.string.inbox_empty
+                    && message != R.string.inbox_offline_empty) {
+                boolean waiting = message == R.string.inbox_refreshing || message == R.string.inbox_no_cache
+                        || message == R.string.inbox_partial;
+                notices.put(getString(R.string.inbox_notice, channel(query.channelId), getString(message)),
+                        waiting ? UiKit.Tone.INFO : UiKit.Tone.WARN);
+            } else if (message == R.string.inbox_offline_empty) notices.put(getString(message), UiKit.Tone.WARN);
         }
-        for (var row : state.snapshot().rows()) {
-            var c = row.comment();
-            TextView item = new TextView(this);
-            item.setTextSize(16); item.setPadding(0,16,0,24); item.setMinHeight(48);
-            String source = c.observation.source == com.socialpilot.app.data.remote.social.CommentRecord.Source.API_THAT
-                    ? getString(R.string.inbox_source_live) : "MO_PHONG · " + c.observation.source;
-            item.setText(row.query().platform + " · " + channel(row.query().channelId) + " · " + post(c.localPostId)
-                    + "\n" + source + " · " + date(c.createdAt) + "\n"
-                    + (c.message == null ? getString(R.string.inbox_content_missing) : c.message)
-                    + "\n" + getString(R.string.inbox_select));
-            item.setFocusable(true); item.setOnClickListener(v -> model.selectComment(row, selection -> {
-                if (selection == null) { Toast.makeText(this, R.string.inbox_selection_expired, Toast.LENGTH_LONG).show(); return; }
-                var selected = selection.selection().comment(); var q = selection.selection().query();
-                String details = q.platform + " · " + channel(q.channelId) + "\n"
-                        + getString(R.string.inbox_context) + "\n" + post(selected.localPostId)
-                        + "\n" + getString(R.string.inbox_parent) + ": " + selected.parentState
-                        + "\n" + getString(R.string.inbox_reply_handoff);
-                model.compose(selection);
-                showComposer(details);
-            }));
-            rows.addView(item);
+        binding.inboxContent.setText(complete && synced != null
+                ? getString(R.string.inbox_count, snapshot.rows().size(), date(synced))
+                : getString(R.string.inbox_count_never, snapshot.rows().size()));
+        binding.inboxNotices.setVisibility(notices.isEmpty() ? View.GONE : View.VISIBLE);
+        for (var notice : notices.entrySet()) UiKit.message(binding.inboxNotices, notice.getValue(), notice.getKey());
+        binding.inboxCancel.setVisibility(refreshing ? View.VISIBLE : View.GONE);
+    }
+    private void addComment(CommentInbox.Row row) {
+        var comment = row.comment();
+        LinearLayout card = UiKit.card(binding.inboxRows);
+        TextView body = UiKit.text(card, R.style.TextAppearance_SocialPilot_Body,
+                comment.message == null ? getString(R.string.inbox_content_missing) : comment.message);
+        body.setTextSize(17);
+        LinearLayout from = UiKit.row(card, 8);
+        from.addView(UiKit.channelTile(this, row.query().platform
+                == com.socialpilot.app.domain.contract.social.Platform.INSTAGRAM, 24));
+        String origin = channel(row.query().channelId) + "\n" + post(comment.localPostId);
+        if (comment.createdAt != null) origin += "\n" + date(comment.createdAt);
+        if (comment.observation.source != com.socialpilot.app.data.remote.social.CommentRecord.Source.API_THAT) {
+            origin += "\n" + getString(R.string.dashboard_fixture);
         }
-        if (state.snapshot().rows().isEmpty()) text.append(getString(R.string.inbox_no_matches));
-        content.setText(text);
+        UiKit.grow(UiKit.text(from, R.style.TextAppearance_SocialPilot_Support, origin));
+        View.OnClickListener reply = view -> model.selectComment(row, selection -> {
+            if (selection == null) {
+                Toast.makeText(this, R.string.inbox_selection_expired, Toast.LENGTH_LONG).show();
+                return;
+            }
+            var selected = selection.selection().comment(); var query = selection.selection().query();
+            model.compose(selection);
+            showComposer((selected.message == null ? getString(R.string.inbox_content_missing) : selected.message)
+                    + "\n\n" + getString(R.string.inbox_post_of, channel(query.channelId), post(selected.localPostId)));
+        });
+        card.setOnClickListener(reply);
+        UiKit.textButton(UiKit.cardActions(card), getString(R.string.reply_title), R.drawable.sp_pencil, reply);
     }
     private void showComposer(String details) {
         if(composerDialog!=null)composerDialog.dismiss();
-        LinearLayout panel=new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
-        int padding=(int)(16*getResources().getDisplayMetrics().density); panel.setPadding(padding,padding,padding,padding);
-        TextView context=new TextView(this); context.setText(details); panel.addView(context);
-        EditText text=new EditText(this); text.setHint(R.string.reply_text); text.setMinLines(3);
-        text.setText(model.composer.state().text()); panel.addView(text);
-        TextView status=new TextView(this); panel.addView(status);
-        Button suggest=new Button(this); suggest.setText(R.string.reply_suggest); panel.addView(suggest);
-        Button approve=new Button(this); approve.setText(R.string.reply_approve); panel.addView(approve);
-        Button send=new Button(this);send.setText(R.string.reply_send);panel.addView(send);
-        TextView sendState=new TextView(this);panel.addView(sendState);
+        DialogReplyComposerBinding panel=DialogReplyComposerBinding.inflate(getLayoutInflater());
+        panel.header.headerTitle.setText(R.string.reply_title);
+        panel.replyContext.setText(details);
+        EditText text=panel.replyText;text.setText(model.composer.state().text());
+        TextView status=panel.replyStatus,sendState=panel.replySendState;
+        Button suggest=panel.replySuggest,approve=panel.replyApprove,send=panel.replySend;
         Runnable updateSend=()->{
             String outcome=model.sendStatus.getValue();
-            send.setEnabled(model.sendAvailable()&&model.composer.state().status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.APPROVED
-                    &&!("SENDING".equals(outcome)||"SUCCESS".equals(outcome)||"UNKNOWN".equals(outcome)));
+            boolean approved=model.composer.state().status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.APPROVED;
+            boolean settled="SENDING".equals(outcome)||"SUCCESS".equals(outcome)||"UNKNOWN".equals(outcome);
+            send.setEnabled(model.sendAvailable()&&approved&&!settled);
+            // Only the step the user is on is offered: approve first, then send.
+            send.setVisibility(approved||settled?View.VISIBLE:View.GONE);
+            approve.setVisibility(approved||settled?View.GONE:View.VISIBLE);
         };
         text.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
@@ -145,13 +192,13 @@ public final class InboxActivity extends AppCompatActivity {
             public void afterTextChanged(android.text.Editable s) {}
         });
         suggest.setOnClickListener(v -> model.composer.suggest());
-        send.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(R.string.reply_send_confirm)
+        send.setOnClickListener(v->new MaterialAlertDialogBuilder(this).setTitle(R.string.reply_send_confirm)
                 .setMessage(model.composer.state().text())
                 .setPositiveButton(R.string.reply_send,(dialog,which)->model.sendApproved())
                 .setNegativeButton(android.R.string.cancel,null).show());
         approve.setOnClickListener(v -> {
             String exact=text.getText().toString();
-            new AlertDialog.Builder(this).setTitle(R.string.reply_confirm).setMessage(exact)
+            new MaterialAlertDialogBuilder(this).setTitle(R.string.reply_confirm).setMessage(exact)
                 .setPositiveButton(R.string.reply_approve,(dialog,which)->model.composer.approve(exact))
                 .setNegativeButton(android.R.string.cancel,null).show();
         });
@@ -165,7 +212,7 @@ public final class InboxActivity extends AppCompatActivity {
             else if(state.status()==com.socialpilot.app.domain.commentai.ReplyComposer.Status.BLOCKED)message=R.string.reply_failed;
             else if(state.canSuggest()||state.canApprove())message=R.string.reply_ready;
             else message=R.string.reply_unavailable;
-            status.setText(message);
+            UiKit.setMessage(status,message==R.string.reply_failed||message==R.string.reply_unavailable?UiKit.Tone.WARN:UiKit.Tone.INFO,getString(message));
             updateSend.run();
         };
         androidx.lifecycle.Observer<String> sendObserver=outcome->{
@@ -174,51 +221,57 @@ public final class InboxActivity extends AppCompatActivity {
             String message=label==0?"":getString(label);
             var result=model.sendResult.getValue();
             if(result!=null&&result.replyId()!=null)message += "\n"+getString(R.string.reply_receipt,result.replyId())+"\n"+getString(switch(result.verification()){case VERIFIED->R.string.reply_readback_verified;case MISMATCH->R.string.reply_readback_mismatch;default->R.string.reply_readback_pending;});
-            sendState.setText(message);updateSend.run();
+            sendState.setVisibility(message.isEmpty()?View.GONE:View.VISIBLE);
+            UiKit.setMessage(sendState,"UNKNOWN".equals(outcome)||"BLOCKED".equals(outcome)?UiKit.Tone.WARN:UiKit.Tone.INFO,message);updateSend.run();
         };
         model.composerState.observe(this,observer);
         model.sendStatus.observe(this,sendObserver);
-        composerDialog=new AlertDialog.Builder(this).setTitle(R.string.reply_title).setView(panel)
-            .setNegativeButton(android.R.string.cancel,null).create();
+        composerDialog=new AlertDialog.Builder(this,R.style.ThemeOverlay_SocialPilot_FullScreen).setView(panel.getRoot()).create();
+        panel.header.headerBack.setOnClickListener(view->composerDialog.dismiss());
         composerDialog.setOnDismissListener(dialog -> { model.composerState.removeObserver(observer);model.sendStatus.removeObserver(sendObserver); model.composer.cancel(); });
         composerDialog.show();
+        // The dialog wraps its content by default; the footer has to sit at the bottom of the screen.
+        for(View part=panel.getRoot();part!=null&&part.getId()!=android.R.id.content;
+                part=part.getParent() instanceof View parent?parent:null)
+            part.getLayoutParams().height=android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+        var window=composerDialog.getWindow();
+        if(window!=null){
+            window.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,android.view.ViewGroup.LayoutParams.MATCH_PARENT);
+            PrototypeChrome.applyInsets(window,panel.getRoot());
+        }
     }
     private void bindFilters(CommentInbox.Snapshot snapshot) {
-        ((Spinner) findViewById(R.id.inboxChannel)).setOnItemSelectedListener(null);
-        ((Spinner) findViewById(R.id.inboxPost)).setOnItemSelectedListener(null);
-        ((Spinner) findViewById(R.id.inboxHandled)).setOnItemSelectedListener(null);
-        channels.clear(); posts.clear(); channels.add(null); posts.add(null);
-        for (var t : snapshot.threads()) if (!channels.contains(t.query().channelId)) channels.add(t.query().channelId);
+        String channel = model.saved.get("channel"), post = model.saved.get("post");
+        CommentStore.Handled handled = model.handled();
+        List<String> channels = new ArrayList<>(), posts = new ArrayList<>();
+        channels.add(null); posts.add(null);
+        if (snapshot != null) for (var thread : snapshot.threads()) {
+            if (!channels.contains(thread.query().channelId)) channels.add(thread.query().channelId);
+        }
         if (labels != null) posts.addAll(labels.posts().keySet());
-        bind(R.id.inboxChannel, channels, model.saved.get("channel"), R.string.inbox_channel);
-        bind(R.id.inboxPost, posts, model.saved.get("post"), R.string.inbox_post);
-        Spinner handled = findViewById(R.id.inboxHandled);
-        handled.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
-                new String[]{getString(R.string.inbox_all), getString(R.string.inbox_done), getString(R.string.inbox_pending)}));
-        handled.setSelection(model.handled().ordinal());
-        AdapterView.OnItemSelectedListener listener = new AdapterView.OnItemSelectedListener() {
-            public void onNothingSelected(AdapterView<?> parent) {}
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                Spinner channel = findViewById(R.id.inboxChannel), post = findViewById(R.id.inboxPost);
-                int ci=channel.getSelectedItemPosition(), pi=post.getSelectedItemPosition(), hi=handled.getSelectedItemPosition();
-                if (ci < 0 || ci >= channels.size() || pi < 0 || pi >= posts.size() || hi < 0) return;
-                String c = channels.get(ci), p = posts.get(pi);
-                var h = CommentStore.Handled.values()[hi];
-                if (!Objects.equals(c, model.saved.get("channel")) || !Objects.equals(p, model.saved.get("post")) || h != model.handled())
-                    model.select(c, p, h);
-            }
-        };
-        ((Spinner) findViewById(R.id.inboxChannel)).setOnItemSelectedListener(listener);
-        ((Spinner) findViewById(R.id.inboxPost)).setOnItemSelectedListener(listener);
-        handled.setOnItemSelectedListener(listener);
+        if (!channels.contains(channel)) channels.add(channel);
+        if (!posts.contains(post)) posts.add(post);
+        List<String> names = new ArrayList<>(), titles = new ArrayList<>(), states = new ArrayList<>();
+        for (String id : channels) names.add(id == null ? getString(R.string.inbox_channel) : channel(id));
+        for (String id : posts) titles.add(id == null ? getString(R.string.inbox_post) : post(id));
+        var values = CommentStore.Handled.values();
+        for (var value : values) states.add(getString(value == CommentStore.Handled.ALL ? R.string.inbox_all
+                : value == CommentStore.Handled.HANDLED ? R.string.inbox_done : R.string.inbox_pending));
+        bind(binding.inboxHandled, R.string.inbox_handled, states, handled.ordinal(), handled != CommentStore.Handled.ALL,
+                index -> model.select(channel, post, values[index]));
+        bind(binding.inboxChannel, R.string.inbox_pick_channel, names, channels.indexOf(channel), channel != null,
+                index -> model.select(channels.get(index), post, handled));
+        bind(binding.inboxPost, R.string.inbox_pick_post, titles, posts.indexOf(post), post != null,
+                index -> model.select(channel, posts.get(index), handled));
+        boolean filtered = channel != null || post != null || handled != CommentStore.Handled.ALL;
+        binding.inboxClearFilters.setVisibility(filtered ? View.VISIBLE : View.GONE);
+        binding.inboxEmptyTitle.setText(filtered ? R.string.inbox_no_matches : R.string.inbox_empty_title);
     }
-    private void bind(int id, List<String> values, String selected, int title) {
-        if (selected != null && !values.contains(selected)) values.add(selected);
-        List<String> display = new ArrayList<>(); display.add(getString(title));
-        for (int i=1;i<values.size();i++) display.add(id == R.id.inboxChannel ? channel(values.get(i)) : post(values.get(i)));
-        Spinner spinner = findViewById(id);
-        spinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, display));
-        spinner.setSelection(Math.max(0, values.indexOf(selected)));
+    private void bind(MaterialButton chip, int title, List<String> options, int selected, boolean active,
+            java.util.function.IntConsumer picked) {
+        chip.setText(options.get(selected));
+        chip.setSelected(active);
+        chip.setOnClickListener(view -> UiKit.choose(this, getString(title), options, selected, picked));
     }
     @Override protected void onStart() { super.onStart(); model.attach(); }
     @Override protected void onStop() { if(composerDialog!=null)composerDialog.dismiss(); model.detach(); super.onStop(); }

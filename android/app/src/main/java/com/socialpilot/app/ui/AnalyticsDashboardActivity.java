@@ -6,9 +6,11 @@ import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import com.socialpilot.app.R;
+import com.socialpilot.app.databinding.ActivityAnalyticsDashboardBinding;
 import com.socialpilot.app.domain.contract.analytics.*;
 import com.socialpilot.app.domain.contract.analytics.AnalyticsTypes.*;
 import java.text.DateFormat;
+import java.text.NumberFormat;
 import java.util.*;
 
 /** SP-047/SP-049 read-side UI: displays repository values without recomputing metrics. */
@@ -16,30 +18,38 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
     public static final String PICK_TOPIC = "pickEffectiveTopic";
     private AnalyticsDashboardViewModel model;
     private Spinner selector;
-    private TextView status, details;
+    private TextView status;
+    private LinearLayout details;
+    private ActivityAnalyticsDashboardBinding binding;
     private boolean active;
     private long sourceGeneration;
     private boolean picking;
     private DashboardQuery displayedQuery;
     private List<DashboardData.TopPost> displayedTopPosts = Collections.emptyList();
     @Override protected void onCreate(Bundle state) {
-        super.onCreate(state); setContentView(R.layout.activity_analytics_dashboard);
-        PrototypeChrome.applyInsets(getWindow(), findViewById(android.R.id.content));
+        super.onCreate(state);
+        binding = ActivityAnalyticsDashboardBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        PrototypeChrome.applyHeroInsets(getWindow(), binding.getRoot(), binding.analyticsHero);
+        PrototypeChrome.stackAtLargeText(binding.analyticsPickers);
         model = new ViewModelProvider(this).get(AnalyticsDashboardViewModel.class);
-        selector = findViewById(R.id.analyticsSelector);
-        status = findViewById(R.id.analyticsStatus); details = findViewById(R.id.analyticsDetails);
-        findViewById(R.id.analyticsBack).setOnClickListener(v -> finish());
-        findViewById(R.id.analyticsReload).setOnClickListener(v -> model.reloadChoices());
+        selector = binding.analyticsSelector;
+        status = binding.analyticsStatus; details = binding.analyticsDetails;
+        binding.analyticsBack.setOnClickListener(v -> finish());
+        binding.analyticsReload.setOnClickListener(v -> model.reloadChoices());
+        binding.analyticsOpenChannels.setOnClickListener(v -> startActivity(
+                new android.content.Intent(this, com.socialpilot.app.ui.channels.MyChannelsActivity.class)));
         model.choices().observe(this, options -> {
             List<String> labels = new ArrayList<>();
             for (var option : options) labels.add(choiceLabel(option));
             ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                    android.R.layout.simple_spinner_item, labels);
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                    R.layout.item_select_hero, labels);
+            adapter.setDropDownViewResource(R.layout.item_select_option);
             selector.setAdapter(adapter);
             selector.setSelection(Math.min(model.selection(), Math.max(0, options.size() - 1)));
-            status.setText(options.isEmpty() ? R.string.analytics_no_channels : R.string.analytics_loading);
-            findViewById(R.id.analyticsReload).setEnabled(!options.isEmpty());
+            binding.analyticsEmpty.setVisibility(options.isEmpty() ? View.VISIBLE : View.GONE);
+            binding.analyticsSummary.setVisibility(options.isEmpty() ? View.GONE : View.VISIBLE);
+            status.setText(options.isEmpty() ? "" : getString(R.string.analytics_loading));
         });
         selector.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -47,10 +57,10 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
             }
             public void onNothingSelected(AdapterView<?> parent) { }
         });
-        Spinner grouping = findViewById(R.id.analyticsGrouping);
+        Spinner grouping = binding.analyticsGrouping;
         ArrayAdapter<CharSequence> groups = ArrayAdapter.createFromResource(this, R.array.analytics_groups,
-                android.R.layout.simple_spinner_item);
-        groups.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                R.layout.item_select_hero);
+        groups.setDropDownViewResource(R.layout.item_select_option);
         grouping.setAdapter(groups); grouping.setSelection(model.grouping());
         grouping.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { model.group(position); }
@@ -77,54 +87,121 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         if (selection == null) return getString(R.string.analytics_selector);
         int id = getResources().getIdentifier("analytics_metric_" + selection.metricKey().toLowerCase(Locale.ROOT),
                 "string", getPackageName());
-        return selection.label() + " · " + getString(id == 0 ? R.string.analytics_selector : id);
+        return getString(R.string.analytics_choice, selection.label(), getString(id == 0 ? R.string.analytics_selector : id));
     }
     private String metricLabel(String definitionId) { return choiceLabel(model.choice(definitionId)); }
     private String reading(MetricReading reading) {
         if (reading == null) return "—";
-        return value(reading.value(), reading.missingReason(), reading.freshness(), reading.provenance(), model.unit(reading.definitionId()));
+        return value(reading.value(), reading.missingReason(), reading.freshness(), model.unit(reading.definitionId()));
     }
     private String calculated(CalculatedValue value) {
         if (value == null) return "—";
-        return value(value.value(), value.reason(), value.freshness(), value.provenance(), model.unit(value.definitionId()));
+        return value(value.value(), value.reason(), value.freshness(), model.unit(value.definitionId()));
     }
-    private String value(Number number, Object reason, Freshness freshness, List<MetricSource> sources, String unit) {
-        String result = number == null ? "— · " + missing(reason) : number.toString() + ("PERCENT".equals(unit) ? "%" : "");
-        if (number != null && reason != null) result += " · " + missing(reason);
-        if (freshness != null && Boolean.TRUE.equals(freshness.isStale())) result += " · " + getString(R.string.analytics_stale);
-        if (!sources.isEmpty()) {
-            MetricSource source = sources.get(0);
-            result += "\n" + getString(R.string.analytics_observed, time(source.observedAt()), time(source.collectedAt()));
+    private String value(Number number, Object reason, Freshness freshness, String unit) {
+        List<String> parts = new ArrayList<>();
+        parts.add(number == null ? "—" : number(number) + ("PERCENT".equals(unit) ? "%" : ""));
+        if (number == null || reason != null) parts.add(missing(reason).toLowerCase(getResources().getConfiguration().locale));
+        if (freshness != null && Boolean.TRUE.equals(freshness.isStale())) {
+            parts.add(getString(R.string.analytics_stale).toLowerCase(getResources().getConfiguration().locale));
         }
-        return result;
+        return String.join(", ", parts);
     }
+    private String number(Number number) {
+        NumberFormat format = NumberFormat.getInstance(getResources().getConfiguration().locale);
+        format.setMaximumFractionDigits(2);
+        return format.format(number);
+    }
+    private String day(long value) {
+        java.text.SimpleDateFormat format = new java.text.SimpleDateFormat("dd/MM", Locale.ROOT);
+        format.setTimeZone(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+        return format.format(new Date(value));
+    }
+    private void renderFollowers(DashboardData data) {
+        MetricReading follower = data == null || data.channelCards().isEmpty() ? null : data.channelCards().get(0).follower();
+        binding.analyticsFollowers.setText(follower == null || follower.value() == null ? "—" : number(follower.value()));
+        boolean shown = data != null && !data.channelCards().isEmpty();
+        binding.analyticsFollowers.setVisibility(shown ? View.VISIBLE : View.GONE);
+        binding.analyticsFollowersLabel.setVisibility(shown ? View.VISIBLE : View.GONE);
+    }
+    private void renderChart(List<DashboardData.GrowthPoint> points) {
+        List<DashboardData.GrowthPoint> known = new ArrayList<>();
+        MetricReading gap = null;
+        for (var point : points) {
+            if (point.isGap() || point.reading().value() == null) gap = gap == null ? point.reading() : gap;
+            else known.add(point);
+        }
+        known.sort((a, b) -> Long.compare(a.observedAt(), b.observedAt()));
+        binding.analyticsChartCard.setVisibility(points.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.analyticsChart.setPoints(points);
+        binding.analyticsChart.setVisibility(known.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.analyticsChartTitle.setText(getString(R.string.analytics_points, known.size()));
+        int gaps = points.size() - known.size();
+        binding.analyticsGaps.setVisibility(gaps == 0 ? View.GONE : View.VISIBLE);
+        if (gaps != 0) binding.analyticsGaps.setText(getString(R.string.analytics_gaps, gaps,
+                missing(gap.missingReason()).toLowerCase(getResources().getConfiguration().locale)));
+        if (known.isEmpty()) return;
+        var first = known.get(0); var last = known.get(known.size() - 1);
+        binding.analyticsChart.setContentDescription(getString(R.string.analytics_chart_summary,
+                number(first.reading().value()), day(first.observedAt()),
+                number(last.reading().value()), day(last.observedAt())));
+        LinearLayout table = section(R.string.analytics_growth);
+        List<View> older = new ArrayList<>();
+        for (int i = known.size() - 1; i >= 0; i--) {
+            View row = pair(table, day(known.get(i).observedAt()), number(known.get(i).reading().value()));
+            if (known.size() - i > 7) { row.setVisibility(View.GONE); older.add(row); }
+        }
+        if (!older.isEmpty()) {
+            var more = UiKit.textButton(table, getString(R.string.analytics_show_all, known.size()), 0, null);
+            more.setOnClickListener(view -> {
+                for (View row : older) row.setVisibility(View.VISIBLE);
+                more.setVisibility(View.GONE);
+            });
+        }
+    }
+    private LinearLayout section(int title) {
+        LinearLayout card = UiKit.card(details);
+        UiKit.gap(card, 8);
+        UiKit.text(card, R.style.TextAppearance_SocialPilot_Section, getString(title));
+        return card;
+    }
+    private View pair(LinearLayout parent, CharSequence label, CharSequence value) {
+        LinearLayout row = UiKit.row(parent, 12);
+        UiKit.grow(UiKit.text(row, R.style.TextAppearance_SocialPilot_Body, label));
+        TextView end = UiKit.text(row, R.style.TextAppearance_SocialPilot_Label, value);
+        end.setTextSize(15);
+        end.setFontFeatureSettings("tnum");
+        end.setGravity(android.view.Gravity.END);
+        end.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        end.setMaxWidth(UiKit.dp(this, 190));
+        androidx.core.view.ViewCompat.setScreenReaderFocusable(row, true);
+        return row;
+    }
+    private static String title(DashboardData.PostMetadata post) { return post.title() == null ? post.postId() : post.title(); }
     private void render(DashboardData data) {
         if (data == null || !Objects.equals(displayedQuery, data.query()) || !displayedTopPosts.equals(data.topPosts())) {
             sourceGeneration++; picking = false;
         }
         displayedQuery = data == null ? null : data.query();
         displayedTopPosts = data == null ? Collections.emptyList() : data.topPosts();
-        LinearLayout topChoices = findViewById(R.id.analyticsTopChoices);
+        LinearLayout topChoices = binding.analyticsTopChoices;
         topChoices.removeAllViews();
         boolean picker = getIntent().getBooleanExtra(PICK_TOPIC, false);
         topChoices.setVisibility(picker ? View.VISIBLE : View.GONE);
-        details.setText("");
-        ((AnalyticsGrowthView) findViewById(R.id.analyticsChart)).setPoints(
-                data == null ? Collections.emptyList() : data.growthPoints());
-        findViewById(R.id.analyticsChart).setVisibility(data == null || data.growthPoints().isEmpty() ? View.GONE : View.VISIBLE);
+        details.removeAllViews();
+        renderFollowers(data);
+        renderChart(data == null ? Collections.emptyList() : data.growthPoints());
         if (data == null) return;
         if (picker && data.source() == EvidenceSource.API_THAT) {
             for (var post : data.topPosts()) {
                 if (post.selectedMetric() == null || post.selectedMetric().value() == null) continue;
-                Button use = new Button(this);
-                use.setText(getString(R.string.suggestions_effective_use,
-                        post.post().title() == null ? getString(R.string.analytics_posts) : post.post().title()));
-                use.setOnClickListener(view -> chooseTopic(data.query(), post));
-                topChoices.addView(use);
+                UiKit.linkRow(topChoices, R.drawable.sp_nav_drafts,
+                        post.post().title() == null ? getString(R.string.analytics_posts) : post.post().title(),
+                        calculated(post.selectedMetric()), view -> chooseTopic(data.query(), post));
             }
             if (topChoices.getChildCount() == 0) {
-                TextView empty = new TextView(this); empty.setText(R.string.suggestions_effective_empty);
-                topChoices.addView(empty);
+                UiKit.text(topChoices, R.style.TextAppearance_SocialPilot_Lead, getString(R.string.suggestions_effective_empty));
             }
         }
         if (data.contentState() == DashboardData.ContentState.UNAVAILABLE) {
@@ -132,31 +209,51 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         } else status.setText(getString(R.string.analytics_cache_status,
                 getString(data.source() == EvidenceSource.API_THAT ? R.string.analytics_source_api : R.string.dashboard_fixture), time(data.lastSuccessAt()),
                 data.coverage().includedCount(), data.coverage().totalCount()));
-        StringBuilder text = new StringBuilder();
-        for (var card : data.channelCards()) text.append(card.displayName()).append("\n")
-                .append(getString(R.string.dashboard_followers)).append(": ").append(reading(card.follower())).append("\n\n");
-        text.append(getString(R.string.analytics_posts)).append("\n");
-        for (var post : data.postMetrics()) {
-            text.append(post.post().title() == null ? post.post().postId() : post.post().title()).append("\n");
-            for (var metric : post.readings()) text.append(metricLabel(metric.definitionId())).append(": ").append(reading(metric)).append("\n");
-            for (var metric : post.calculated()) text.append(metricLabel(metric.definitionId())).append(": ").append(calculated(metric)).append("\n");
+        for (var card : data.channelCards()) {
+            LinearLayout latest = section(R.string.analytics_latest);
+            pair(latest, card.displayName(), reading(card.follower()));
+            if (card.follower() != null && !card.follower().provenance().isEmpty()) {
+                MetricSource source = card.follower().provenance().get(0);
+                UiKit.text(latest, R.style.TextAppearance_SocialPilot_Support, getString(R.string.analytics_observed,
+                        time(source.observedAt()), time(source.collectedAt())));
+            }
         }
-        text.append("\n").append(getString(R.string.analytics_growth)).append("\n");
-        for (var point : data.growthPoints()) text.append(time(point.observedAt())).append(": ")
-                .append(reading(point.reading())).append("\n");
-        text.append("\n").append(getString(R.string.analytics_weekly)).append("\n");
-        for (var metric : data.weeklyEngagement()) text.append(calculated(metric.metric())).append("\n");
-        text.append("\n").append(getString(R.string.analytics_top)).append("\n");
-        for (var post : data.topPosts()) text.append(post.rank()).append(". ")
-                .append(post.post().title() == null ? post.post().postId() : post.post().title()).append(": ").append(calculated(post.selectedMetric())).append("\n");
-        text.append("\n").append(getString(R.string.analytics_groups)).append("\n");
-        for (var group : data.groupedMetrics()) text.append(group.label()).append(": ").append(calculated(group.metric())).append("\n");
-        text.append("\n").append(getString(R.string.analytics_goals)).append("\n");
-        for (var goal : data.goals()) text.append(getString(goal.kind() == DashboardData.GoalKind.FOLLOWER_LEVEL ? R.string.analytics_goal_followers : R.string.analytics_goal_engagement)).append(": ").append(goal.targetValue()).append("\n")
-                .append(goal.progress() == null ? "—" : calculated(goal.progress().rawProgress())).append("\n");
-        if (data.goals().isEmpty()) text.append(getString(R.string.analytics_no_goals));
-        if (!data.errors().isEmpty()) text.append("\n\n").append(getString(R.string.analytics_cached_error));
-        details.setText(text.toString());
+        if (!data.weeklyEngagement().isEmpty()) {
+            LinearLayout weekly = section(R.string.analytics_weekly);
+            for (var metric : data.weeklyEngagement()) UiKit.text(weekly, R.style.TextAppearance_SocialPilot_Headline,
+                    calculated(metric.metric()));
+        }
+        if (!data.topPosts().isEmpty()) {
+            LinearLayout top = section(R.string.analytics_top);
+            for (var post : data.topPosts()) pair(top, post.rank() + ". " + title(post.post()), calculated(post.selectedMetric()));
+        }
+        if (!data.postMetrics().isEmpty()) {
+            LinearLayout posts = section(R.string.analytics_posts);
+            for (var post : data.postMetrics()) {
+                LinearLayout one = UiKit.column(posts, 4);
+                UiKit.text(one, R.style.TextAppearance_SocialPilot_Label, title(post.post())).setTextSize(15);
+                for (var metric : post.readings()) pair(one, metricLabel(metric.definitionId()), reading(metric));
+                for (var metric : post.calculated()) pair(one, metricLabel(metric.definitionId()), calculated(metric));
+            }
+        }
+        if (!data.groupedMetrics().isEmpty()) {
+            LinearLayout groups = section(R.string.analytics_groups);
+            for (var group : data.groupedMetrics()) pair(groups, group.label(), calculated(group.metric()));
+        }
+        if (!data.goals().isEmpty()) {
+            LinearLayout goals = section(R.string.analytics_goals);
+            for (var goal : data.goals()) {
+                pair(goals, getString(goal.kind() == DashboardData.GoalKind.FOLLOWER_LEVEL
+                        ? R.string.analytics_goal_followers : R.string.analytics_goal_engagement), number(goal.targetValue()));
+                UiKit.text(goals, R.style.TextAppearance_SocialPilot_Support,
+                        goal.progress() == null ? "—" : calculated(goal.progress().rawProgress()));
+            }
+        }
+        if (!data.errors().isEmpty()) UiKit.message(details, UiKit.Tone.WARN, getString(R.string.analytics_cached_error));
+        List<String> absent = new ArrayList<>();
+        if (data.postMetrics().isEmpty()) absent.add(getString(R.string.analytics_no_posts));
+        if (data.goals().isEmpty()) absent.add(getString(R.string.analytics_no_goals));
+        if (!absent.isEmpty()) UiKit.message(details, UiKit.Tone.INFO, String.join(" ", absent));
     }
 
     private void chooseTopic(DashboardQuery query, DashboardData.TopPost top) {
