@@ -39,12 +39,12 @@ public final class MetricCollectionEntryPoints {
     }
 
     /** Explicit consumer seam. Media is mandatory caller metadata, never inferred from PublishedPost.
-     * Verification produces no sample or observed-source reuse authority. */
+     * Null means unavailable/already attempted. Verification produces no sample or reuse authority. */
     public com.socialpilot.app.domain.contract.Cancelable verifyPost(
             com.socialpilot.app.data.remote.social.PostRequest request,
             com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindings.MediaType media,
             ChannelMetricProvider.PostVerificationCallback callback){
-        return provider.verifyPost(request,Objects.requireNonNull(media),callback);
+        return provider.verifyInitialPost(request,Objects.requireNonNull(media),callback);
     }
 
     public static Snapshot.Scope scopeOf(ChannelRepository.Snapshot channel) {

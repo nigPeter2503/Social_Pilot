@@ -21,13 +21,14 @@ public final class AnalyticsRefreshDeviceTest {
                 var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
                 try {
                     var field=AnalyticsDashboardViewModel.class.getDeclaredField("choices");field.setAccessible(true);
+                    ((MutableLiveData<List<AnalyticsDashboardViewModel.Selection>>)field.get(model)).setValue(List.of());
+                    model.refreshSelected();
+                    assertEquals(AnalyticsDashboardViewModel.RefreshState.UNAVAILABLE,model.refresh().getValue());
                     long now=System.currentTimeMillis();
                     var query=new DashboardQuery(List.of(new DashboardQuery.ChannelScope(Platform.FACEBOOK,"qa-refresh",1)),
                             "synthetic-definition",now-1000,now,"Asia/Ho_Chi_Minh",new DashboardQuery.Cohort(List.of()),DashboardQuery.Grouping.TOPIC,10);
                     ((MutableLiveData<List<AnalyticsDashboardViewModel.Selection>>)field.get(model)).setValue(List.of(
                             new AnalyticsDashboardViewModel.Selection("MO_PHONG",query,"COUNT","FOLLOWER_COUNT")));
-                    var refresh=AnalyticsDashboardViewModel.class.getDeclaredField("refresh");refresh.setAccessible(true);
-                    ((MutableLiveData<AnalyticsDashboardViewModel.RefreshState>)refresh.get(model)).setValue(AnalyticsDashboardViewModel.RefreshState.UNAVAILABLE);
                     model.select(0);model.group(1);
                     assertEquals(AnalyticsDashboardViewModel.RefreshState.UNAVAILABLE,model.refresh().getValue());
                     assertEquals(activity.getString(R.string.analytics_refresh_unavailable),

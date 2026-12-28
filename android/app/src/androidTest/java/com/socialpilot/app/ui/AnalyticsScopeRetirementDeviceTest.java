@@ -23,7 +23,7 @@ public final class AnalyticsScopeRetirementDeviceTest {
 
     private void exercise(boolean picker) throws Exception {
         var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
-        org.junit.Assume.assumeTrue("QA only",context.getPackageName().equals("com.socialpilot.app.sp047qa"));
+        org.junit.Assume.assumeTrue("QA only",(context.getPackageName().equals("com.socialpilot.app.sp047qa") || context.getPackageName().equals("com.socialpilot.app.qa.nghiblock191")));
         var app=((SocialPilotApplication)context.getApplicationContext()).container();
         ChannelEntity a=channel(app,"QA retire A"), b=channel(app,"QA keep B");
         seed(app,a,17);seed(app,b,83);

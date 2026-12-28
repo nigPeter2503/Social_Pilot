@@ -60,7 +60,7 @@ public final class AnalyticsDashboardDeviceTest {
     }
     @Test public void vietnameseMetricLabelsFollowActivityLocaleAfterRecreation() throws Exception {
         var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        org.junit.Assume.assumeTrue("Private QA only", context.getPackageName().equals("com.socialpilot.app.sp047qa"));
+        org.junit.Assume.assumeTrue("Private QA only", (context.getPackageName().equals("com.socialpilot.app.sp047qa") || context.getPackageName().equals("com.socialpilot.app.qa.nghiblock191")));
         var app = ((SocialPilotApplication) context.getApplicationContext()).container();
         var connection = app.channels.save(new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
                 UUID.randomUUID().toString(), "FACEBOOK", "QA-" + UUID.randomUUID(), "PAGE", "MO_PHONG locale",
@@ -113,7 +113,7 @@ public final class AnalyticsDashboardDeviceTest {
 
     @Test public void cachedZeroSurvivesRecreationAndReloadWithoutCollection() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        org.junit.Assume.assumeTrue("Private QA package required", context.getPackageName().equals("com.socialpilot.app.sp047qa"));
+        org.junit.Assume.assumeTrue("Private QA package required", (context.getPackageName().equals("com.socialpilot.app.sp047qa") || context.getPackageName().equals("com.socialpilot.app.qa.nghiblock191")));
         var app = ((SocialPilotApplication) context.getApplicationContext()).container();
         var connection = app.channels.save(new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
                 UUID.randomUUID().toString(), "FACEBOOK", "QA-" + UUID.randomUUID(), "PAGE", "MO_PHONG SP047",

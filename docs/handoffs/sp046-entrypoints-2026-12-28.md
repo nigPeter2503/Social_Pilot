@@ -39,6 +39,10 @@ it never creates a generic metric grant. PublishedPost currently has no media de
 so Dashboard refresh does not guess one or auto-probe posts without it. This metadata
 handoff remains required before first post verification; existing admitted journal targets
 collect normally. Null media is rejected. Probe failure confers no source/sample evidence.
+This first-probe entrypoint returns null when unavailable/already attempted. It records
+UNVERIFIED pending before GET and failed on unsuccessful completion in the same existing
+exact-target journal. Cancel/crash keeps pending; provider recreation cannot silently
+repeat it. A new explicit recovery decision is separate from automatic startup/refresh.
 
 Planning snapshots the channel and journal, filters platform queries, and reads ownership
 once per post outside the Channel monitor. Only current-grant recheck and enqueue remain

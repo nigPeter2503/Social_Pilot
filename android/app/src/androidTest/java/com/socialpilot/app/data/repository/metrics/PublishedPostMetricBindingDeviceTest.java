@@ -121,6 +121,45 @@ public class PublishedPostMetricBindingDeviceTest {
     }
 
     private PostRequest request() { return request(post.externalPostId, PostRequest.Query.IG_REACH, "v27.0"); }
+    @Test public void initialPostEntryPointPersistsExactProofOnceWithRequiredMedia() throws Exception {
+        var provider=new ChannelMetricProvider(channels,posts,client);
+        var entries=new com.socialpilot.app.core.MetricCollectionEntryPoints(channels,provider,
+                new com.socialpilot.app.core.MetricCollectionWork(InstrumentationRegistry.getInstrumentation().getTargetContext(),null,System::currentTimeMillis));
+        var done=new CountDownLatch(1);var result=new AtomicReference<ChannelMetricProvider.PostVerification>();
+        var request=request();
+        assertNotNull(entries.verifyPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->{result.set(value);done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertTrue(result.get().verified());assertEquals(1,requests.get());
+        assertNull(entries.verifyPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->fail("one first probe")));
+        assertEquals("v27.0",provider.collectionVersion(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),false,
+                List.of(new MetricJob.PostTarget(request.postId,request.query,null))));
+        assertEquals(CapabilityAvailability.UNVERIFIED,channels.find(connected.info.channelId).capability(SocialOperation.READ_POST_METRICS).availability);
+    }
+    @Test public void failedInitialPostJournalDoesNotRepeatAfterProviderRecreation() throws Exception {
+        responseCode=401;var provider=new ChannelMetricProvider(channels,posts,client);var request=request();
+        var done=new CountDownLatch(1);
+        assertNotNull(provider.verifyInitialPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->{assertFalse(value.verified());done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertEquals(1,requests.get());
+        assertTrue(channels.postMetricEvidence(request.channelId).contains("SP046_INITIAL_POST_FAILED"));
+        var restored=new ChannelMetricProvider(channels,posts,client);
+        assertNull(restored.verifyInitialPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->fail("durable failure")));
+        assertNull(restored.collectionVersion(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),false,
+                List.of(new MetricJob.PostTarget(request.postId,request.query,null))));assertEquals(1,requests.get());
+    }
+    @Test public void missingPostMediaAndUnownedTargetCannotDispatchInitialProbe() {
+        var provider=new ChannelMetricProvider(channels,posts,client);
+        assertThrows(NullPointerException.class,()->provider.verifyInitialPost(request(),null,value->fail()));
+        assertNull(provider.verifyInitialPost(request("missing",PostRequest.Query.IG_REACH,"v27.0"),
+                PublishedPostMetricBindings.MediaType.IMAGE,value->fail()));assertEquals(0,requests.get());
+    }
+    @Test public void changedGrantDuringInitialPostProbeCannotPublishPermission() throws Exception {
+        var provider=new ChannelMetricProvider(channels,posts,client);var request=request();
+        duringGet=()->{var row=db.channels().find(request.channelId);row.credentialRevision="changed-synthetic-revision";db.channels().save(row);};
+        var done=new CountDownLatch(1);
+        assertNotNull(provider.verifyInitialPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->{assertFalse(value.verified());done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertEquals(1,requests.get());
+        assertNull(provider.collectionVersion(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),false,
+                List.of(new MetricJob.PostTarget(request.postId,request.query,null))));
+    }
     private ChannelCapability capability(CapabilityAvailability status) {
         return new ChannelCapability(SocialOperation.READ_POST_METRICS, status, "MO_PHONG-decision", "2026-12-09T00:00:00Z");
     }

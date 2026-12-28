@@ -216,11 +216,15 @@ public final class ChannelMetricProvider implements MetricProvider {
      * Cancel and the entire local CAS commit linearize at PostMetricAdapter.Pending.deliver. */
     public Cancelable verifyPost(PostRequest request, PublishedPostMetricBindings.MediaType media,
             PostVerificationCallback callback) {
+        return verifyPost(request,media,null,callback);
+    }
+    private Cancelable verifyPost(PostRequest request, PublishedPostMetricBindings.MediaType media,
+            ChannelRepository.Snapshot requiredGrant,PostVerificationCallback callback) {
         Objects.requireNonNull(request); Objects.requireNonNull(callback);
         if (posts == null) return unavailablePosts.read(request,
                 result -> callback.complete(new PostVerification(PostVerificationStatus.NOT_VERIFIED, result)));
         PostVerificationSession session = new PostVerificationSession(channels, posts, postJournal, request, media,
-                beforePostJournalWrite);
+                beforePostJournalWrite,requiredGrant);
         return new PostMetricAdapter(client, session, this::credential, System::currentTimeMillis,
                 "SP-045:app-post-capability-probe").read(request, result -> {
             PostVerificationStatus status;
@@ -228,6 +232,45 @@ public final class ChannelMetricProvider implements MetricProvider {
                     : session.commit(result) ? PostVerificationStatus.VERIFIED : PostVerificationStatus.NOT_VERIFIED; }
             catch (RuntimeException storageFailure) { status = PostVerificationStatus.LOCAL_ERROR; }
             callback.complete(new PostVerification(status, result));
+        });
+    }
+
+    /** Conditional one-time first probe. Caller supplies actual media metadata; ownership alone
+     * is insufficient. Pending/failed descriptors in the EXISTING journal grant no read authority. */
+    public Cancelable verifyInitialPost(PostRequest request,PublishedPostMetricBindings.MediaType media,
+                                        PostVerificationCallback callback){
+        Objects.requireNonNull(request);Objects.requireNonNull(media);Objects.requireNonNull(callback);
+        if(posts==null)return null;
+        var expected=channels.find(request.channelId);
+        if(expected==null||!expected.connected()||!request.matches(expected.info)
+                ||!request.apiVersion.equals(version(expected))||!PostVerificationSession.scopes(request,expected))return null;
+        var decision=ChannelRepository.storedPostDecision(expected);
+        if(decision!=null&&decision.availability!=CapabilityAvailability.UNVERIFIED
+                &&decision.availability!=CapabilityAvailability.AVAILABLE)return null;
+        if(PostMetricAdapter.definitions(request).stream().noneMatch(d->d.providerMetricName!=null))return null;
+        var lookup=posts.lookupByExternalId(com.socialpilot.app.data.local.publishedpost.PublishedPostScope.from(expected.info),request.postId);
+        if(lookup.status!=PublishedPostRepository.Status.FOUND)return null;
+        String prior=channels.postMetricEvidence(request.channelId);
+        var existing=postJournal.find(prior,request);
+        if(existing!=null&&existing.grantIdentity.equals(expected.verificationIdentity())
+                &&existing.localPostId.equals(lookup.post.id)&&existing.ownershipEvidenceRef.equals(lookup.post.ownershipEvidenceRef))return null;
+        var pending=new PublishedPostMetricBindings.Evidence(request,lookup.post.id,lookup.post.ownershipEvidenceRef,
+                media,java.util.UUID.randomUUID().toString(),expected,new ChannelCapability(SocialOperation.READ_POST_METRICS,
+                CapabilityAvailability.UNVERIFIED,"SP046_INITIAL_POST_PENDING",null),java.util.Map.of());
+        String marked=postJournal.append(prior,pending);
+        if(!channels.recordPostMetricEvidence(expected,prior,marked,()->{
+            var now=posts.lookupByExternalId(com.socialpilot.app.data.local.publishedpost.PublishedPostScope.from(expected.info),request.postId);
+            return now.status==PublishedPostRepository.Status.FOUND&&now.post.id.equals(lookup.post.id)
+                    &&now.post.ownershipEvidenceRef.equals(lookup.post.ownershipEvidenceRef);
+        }))return null;
+        return verifyPost(request,media,expected,result->{
+            if(!result.verified())try{
+                var failed=new PublishedPostMetricBindings.Evidence(request,lookup.post.id,lookup.post.ownershipEvidenceRef,
+                        media,java.util.UUID.randomUUID().toString(),expected,new ChannelCapability(SocialOperation.READ_POST_METRICS,
+                        CapabilityAvailability.UNVERIFIED,"SP046_INITIAL_POST_FAILED",null),java.util.Map.of());
+                channels.recordPostMetricEvidence(expected,marked,postJournal.append(marked,failed),()->true);
+            }catch(RuntimeException storageUnavailable){/* Pending remains unavailable across restart. */}
+            callback.complete(result);
         });
     }
 
