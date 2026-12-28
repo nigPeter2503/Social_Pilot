@@ -1,0 +1,242 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportStoreDeviceTest:
+INSTRUMENTATION_STATUS: test=conditionalFactoryPreservesTypedFrozenSourceAndHistoryWithWithdrawnAuthority
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=conditionalFactoryPreservesTypedFrozenSourceAndHistoryWithWithdrawnAuthority
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=atomicReportReplayCancelAndRestartHistory
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=atomicReportReplayCancelAndRestartHistory
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sourceFailureRollsBackAndDeleteKeepsOtherScope
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sourceFailureRollsBackAndDeleteKeepsOtherScope
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Invalid weekly report
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.validate(WeeklyReportValidator.java:36)
+	at com.socialpilot.app.domain.report.WeeklyReportEnvelope.map(WeeklyReportEnvelope.java:23)
+	at com.socialpilot.app.feature.ReportStoreDeviceTest.envelope(ReportStoreDeviceTest.java:80)
+	at com.socialpilot.app.feature.ReportStoreDeviceTest.conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues(ReportStoreDeviceTest.java:57)
+	... 34 trimmed
+Caused by: java.lang.IllegalArgumentException: shape/source mismatch
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.invalid(WeeklyReportValidator.java:73)
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.sections(WeeklyReportValidator.java:67)
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.validate(WeeklyReportValidator.java:33)
+	... 38 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues(com.socialpilot.app.feature.ReportStoreDeviceTest):
+java.lang.IllegalArgumentException: Invalid weekly report
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.validate(WeeklyReportValidator.java:36)
+	at com.socialpilot.app.domain.report.WeeklyReportEnvelope.map(WeeklyReportEnvelope.java:23)
+	at com.socialpilot.app.feature.ReportStoreDeviceTest.envelope(ReportStoreDeviceTest.java:80)
+	at com.socialpilot.app.feature.ReportStoreDeviceTest.conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues(ReportStoreDeviceTest.java:57)
+	... 34 trimmed
+Caused by: java.lang.IllegalArgumentException: shape/source mismatch
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.invalid(WeeklyReportValidator.java:73)
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.sections(WeeklyReportValidator.java:67)
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.validate(WeeklyReportValidator.java:33)
+	... 38 more
+
+INSTRUMENTATION_STATUS: test=conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportFlowDeviceTest:
+INSTRUMENTATION_STATUS: test=backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=openingScreenDoesNotClaimAUserCancellation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=openingScreenDoesNotClaimAUserCancellation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportFlowDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportUiDeviceTest:
+INSTRUMENTATION_STATUS: test=actualScreenRendersValidatedReportAndUnavailableState
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportUiDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualScreenRendersValidatedReportAndUnavailableState
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest:
+INSTRUMENTATION_STATUS: test=lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: ordinary build invocation only
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest.lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks(ReportOrdinaryBuildGateDeviceTest.java:5)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest:
+INSTRUMENTATION_STATUS: test=lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_RESULT: stream=
+
+Time: 13.553
+There was 1 failure:
+1) conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues(com.socialpilot.app.feature.ReportStoreDeviceTest)
+java.lang.IllegalArgumentException: Invalid weekly report
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.validate(WeeklyReportValidator.java:36)
+	at com.socialpilot.app.domain.report.WeeklyReportEnvelope.map(WeeklyReportEnvelope.java:23)
+	at com.socialpilot.app.feature.ReportStoreDeviceTest.envelope(ReportStoreDeviceTest.java:80)
+	at com.socialpilot.app.feature.ReportStoreDeviceTest.conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues(ReportStoreDeviceTest.java:57)
+	... 34 trimmed
+Caused by: java.lang.IllegalArgumentException: shape/source mismatch
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.invalid(WeeklyReportValidator.java:73)
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.sections(WeeklyReportValidator.java:67)
+	at com.socialpilot.app.domain.report.WeeklyReportValidator.validate(WeeklyReportValidator.java:33)
+	... 38 more
+
+FAILURES!!!
+Tests run: 11,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

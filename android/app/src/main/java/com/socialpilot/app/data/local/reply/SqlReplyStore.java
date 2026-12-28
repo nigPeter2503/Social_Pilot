@@ -132,6 +132,13 @@ public final class SqlReplyStore {
         });}catch(Conflict conflict){return false;}
     }
     public Ticket reserve(String draftId,long approvedVersion,String attemptId,ReplyActionIdentity identity,Reservation quota) {
+        return reserve(draftId,approvedVersion,attemptId,identity,quota,false);
+    }
+    /** Manual consumer only: a new durable user approval may replace a proven unsent cancellation. */
+    public Ticket reserveAfterUserApproval(String draftId,long approvedVersion,String attemptId,ReplyActionIdentity identity,Reservation quota) {
+        return reserve(draftId,approvedVersion,attemptId,identity,quota,true);
+    }
+    private Ticket reserve(String draftId,long approvedVersion,String attemptId,ReplyActionIdentity identity,Reservation quota,boolean manualApproval) {
         required(attemptId);Objects.requireNonNull(identity);Objects.requireNonNull(quota);
         try{return transaction(db,()-> {
             String contextJson;String approvedHash;long generation;
@@ -141,13 +148,31 @@ public final class SqlReplyStore {
             CommentContext context=gson.fromJson(contextJson,CommentContext.class);
             if(!authority.permits(context)||!sameTarget(identity,context))throw new Conflict();
             ProtectedIdentity protectedId=protector.protect(identity);if(protectedId==null)throw new Conflict();
-            if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? OR targetKey=?",protectedId.actionKey(),protectedId.targetKey())>0
-                    ||number(db,"SELECT COUNT(*) FROM reply_attempts WHERE draftId=? AND approvedVersion=?",draftId,approvedVersion)>0)throw new Conflict();
+            if(number(db,"SELECT COUNT(*) FROM reply_attempts WHERE draftId=? AND approvedVersion=?",draftId,approvedVersion)>0)throw new Conflict();
+            String priorAction=null,priorAttempt=null;long priorCas=0;
+            if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE actionKey=? OR targetKey=?",protectedId.actionKey(),protectedId.targetKey())>0) {
+                if(!manualApproval)throw new Conflict();
+                if(number(db,"SELECT COUNT(*) FROM reply_claims WHERE targetKey=? AND state='REVOKED'",protectedId.targetKey())!=1
+                        ||number(db,"SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('quota_reservations','retired_reply_markers')")!=2)throw new Conflict();
+                try(Cursor prior=db.query(new SimpleSQLiteQuery("SELECT c.actionKey,c.currentAttemptId,c.casVersion FROM reply_claims c "
+                        + "JOIN reply_attempts a ON a.attemptId=c.currentAttemptId AND a.actionKey=c.actionKey "
+                        + "JOIN quota_reservations q ON q.attemptId=a.attemptId WHERE c.targetKey=? "
+                        + "AND c.state='REVOKED' AND a.state='REVOKED' AND q.state='RELEASED' "
+                        + "AND a.connectionRevision=? AND (a.draftId<>? OR a.approvedVersion<>?) "
+                        + "AND NOT EXISTS(SELECT 1 FROM retired_reply_markers m WHERE m.actionKey=c.actionKey)",
+                        new Object[]{protectedId.targetKey(),context.connectionRevision,draftId,approvedVersion}))) {
+                    if(!prior.moveToFirst())throw new Conflict();priorAction=prior.getString(0);priorAttempt=prior.getString(1);priorCas=prior.getLong(2);
+                    if(priorCas==Long.MAX_VALUE||prior.moveToNext())throw new Conflict();
+                }
+            }
             db.execSQL("INSERT INTO reply_attempts VALUES(?,?,?,?,?,?,?,?,'RESERVED')",new Object[]{attemptId,protectedId.actionKey(),protectedId.targetKey(),draftId,approvedVersion,generation,context.connectionRevision,approvedHash});
             db.execSQL("INSERT INTO reply_attempt_payload VALUES(?,?,?)",new Object[]{attemptId,draftId,approvedVersion});
-            db.execSQL("INSERT INTO reply_claims VALUES(?,?,?,1,'RESERVED')",new Object[]{protectedId.actionKey(),protectedId.targetKey(),attemptId});
+            if(priorAction==null)db.execSQL("INSERT INTO reply_claims VALUES(?,?,?,1,'RESERVED')",new Object[]{protectedId.actionKey(),protectedId.targetKey(),attemptId});
+            else if(update(db,"UPDATE reply_claims SET actionKey=?,currentAttemptId=?,casVersion=casVersion+1,state='RESERVED' "
+                    + "WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state='REVOKED'",
+                    protectedId.actionKey(),attemptId,priorAction,priorAttempt,priorCas)!=1)throw new Conflict();
             if(!quota.reserve(db,attemptId))throw new Conflict();
-            return new Ticket(protectedId.actionKey(),attemptId,generation,context.connectionRevision,approvedHash,1);
+            return new Ticket(protectedId.actionKey(),attemptId,generation,context.connectionRevision,approvedHash,priorCas+1);
         });}catch(Conflict conflict){return null;}
     }
     private static boolean sameTarget(ReplyActionIdentity identity,CommentContext context) {

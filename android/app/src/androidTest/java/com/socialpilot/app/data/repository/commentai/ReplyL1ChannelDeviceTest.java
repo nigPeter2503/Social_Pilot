@@ -44,7 +44,7 @@ public class ReplyL1ChannelDeviceTest {
         try(var loop=new ReplyHttpFixture.Loopback()){
             var channel=channels.save(new OAuthExchangeResponse("fixture-session","FACEBOOK","1234567890",
                     "PAGE","Fixture","fixture-token",null,"bearer",null));
-            var db=room.getOpenHelper().getWritableDatabase();SqlReplyStore.createCandidateSchema(db);
+            var db=room.getOpenHelper().getWritableDatabase();
             var c=new CommentContext("FACEBOOK","PAGE",channel.info.externalAccountId,channel.scope.channelId,
                     channel.scope.connectionRevision,"local","123","456","query","POST",null,
                     CommentContext.Parent.ROOT,null,"MO_PHONG","source","content","tone","post","comment","friendly","en");
