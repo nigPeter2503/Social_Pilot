@@ -89,15 +89,18 @@ public final class PublicArticleRepository {
                         || !"html".equals(body.contentType().subtype())) {
                     return failed(input, Failure.NON_HTML);
                 }
-                if (body.contentLength() > MAX_BYTES) return failed(input, Failure.TOO_LARGE);
                 ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                boolean truncated = false;
                 try (InputStream stream = body.byteStream()) {
                     byte[] buffer = new byte[4096];
                     int read;
-                    while ((read = stream.read(buffer)) != -1) {
-                        if (bytes.size() + read > MAX_BYTES) return failed(input, Failure.TOO_LARGE);
+                    // The cap bounds the metadata preview, not the size of the whole article.
+                    while (bytes.size() < MAX_BYTES
+                            && (read = stream.read(buffer, 0, Math.min(buffer.length,
+                                    MAX_BYTES - bytes.size()))) != -1) {
                         bytes.write(buffer, 0, read);
                     }
+                    if (bytes.size() == MAX_BYTES) truncated = stream.read() != -1;
                 }
                 Charset charset = body.contentType().charset();
                 Document document = Jsoup.parse(new ByteArrayInputStream(bytes.toByteArray()),
@@ -111,7 +114,7 @@ public final class PublicArticleRepository {
                 String description = descriptionMeta == null ? ""
                         : descriptionMeta.attr("content").trim();
                 if (title.isEmpty() && description.isEmpty()) {
-                    return failed(input, Failure.EMPTY_METADATA);
+                    return failed(input, truncated ? Failure.TOO_LARGE : Failure.EMPTY_METADATA);
                 }
                 return new Result(input, url.toString(), limit(title, 300),
                         limit(description, 1000), null);
