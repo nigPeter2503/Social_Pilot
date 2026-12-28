@@ -17,6 +17,10 @@ public abstract class EditorDao {
     @Query("SELECT * FROM content_versions WHERE versionId = :versionId LIMIT 1")
     public abstract ContentVersionEntity version(String versionId);
 
+    /** Images of every version of every channel, including old versions that can still be restored. */
+    @Query("SELECT DISTINCT imageReference FROM content_versions WHERE imageReference IS NOT NULL")
+    public abstract List<String> imageReferences();
+
     @Query("SELECT updatedAt FROM briefs WHERE briefId = :briefId LIMIT 1")
     public abstract Long briefUpdatedAt(String briefId);
 

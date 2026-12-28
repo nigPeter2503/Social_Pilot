@@ -1,0 +1,38 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <TextView android:id="@+id/replyContext" android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:background="@drawable/sp_bubble" android:paddingHorizontal="15dp" android:paddingVertical="12dp"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Body" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/replyText" android:text="@string/reply_text"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/replyText" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textMultiLine|textCapSentences" android:minLines="4" android:gravity="top" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+      <com.google.android.material.button.MaterialButton android:id="@+id/replySuggest" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reply_suggest" app:icon="@drawable/sp_spark" app:iconGravity="textStart" />
+      <TextView android:id="@+id/replyStatus" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" />
+      <TextView android:id="@+id/replySendState" style="@style/Widget.SocialPilot.Message" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite" android:visibility="gone" />
+    </LinearLayout>
+  </ScrollView>
+  <View android:id="@+id/replyFooterDivider" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
+  <LinearLayout android:id="@+id/replyFooter" style="@style/Widget.SocialPilot.BottomBar" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.button.MaterialButton android:id="@+id/replyApprove"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reply_approve" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/replySend"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reply_send" android:visibility="gone" />
+  </LinearLayout>
+</LinearLayout>

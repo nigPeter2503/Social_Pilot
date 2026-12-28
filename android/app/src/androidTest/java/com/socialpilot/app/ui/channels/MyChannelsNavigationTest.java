@@ -31,7 +31,7 @@ public class MyChannelsNavigationTest {
     @Test public void selectsChannelsTabAndOpensAccountManagement() {
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
             onView(withId(R.id.my_channels_button)).perform(click());
-            onView(withId(R.id.connectHeading)).check(matches(withText(R.string.sp_nav_channels)));
+            onView(withId(R.id.headerTitle)).check(matches(withText(R.string.sp_nav_channels)));
             onView(withId(R.id.my_channels_button)).check(matches(androidx.test.espresso.matcher.ViewMatchers.isSelected()));
             onView(withId(R.id.headerAction)).perform(click());
             onView(withId(R.id.channels_title)).check(matches(withText(R.string.my_channels)));

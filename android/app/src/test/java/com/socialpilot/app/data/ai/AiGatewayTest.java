@@ -231,6 +231,23 @@ public final class AiGatewayTest {
         assertSame(openAi, selections.selected(AiTaskType.CONTENT_TEXT));
     }
 
+    @Test public void failedHandshakeReleasesTheHoldAndMayUseTheAlternate() {
+        Scripted secondary = new Scripted();
+        // The fixture server speaks plain HTTP, so a TLS handshake with it can never complete.
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses").newBuilder()
+                .scheme("https").build(), () -> "mock-credential",
+                Arrays.asList(openAi.capabilities), 300));
+        providers.put(AiRequest.Provider.GEMINI, secondary);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AiGateway.Call draft = call("draft");
+        Collector primary = new Collector();
+        AiGateway.Submission first = gateway(budget, manual).submit(draft, primary);
+        queued.remove(0).run();
+        assertEquals(UsageRecord.Settlement.RELEASED, usage.records.get(first.requestId).settlement);
+        assertEquals(Arrays.asList("reserve:" + first.requestId, "release:" + first.requestId), budget.calls);
+        assertTrue(fixtureFallback(draft, primary.finished.get(), false, gemini, new Collector()).accepted());
+    }
+
     @Test public void fallbackFixtureStopsAfterPossibleDispatchOrCancellation() {
         Scripted secondary = new Scripted();
         providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.PROVIDER_UNAVAILABLE, true));

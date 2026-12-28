@@ -29,9 +29,11 @@ public class BackendUtcTransportTest {
         trust = new HandshakeCertificates.Builder().addTrustedCertificate(certificate.certificate()).build();
         server.useHttps(serverTls.sslSocketFactory(), false);
         server.start();
-        transport = new BackendUtcTransport(server.url("/").toString(), trust.sslSocketFactory(), trust.trustManager(), elapsed::get);
+        transport = new BackendUtcTransport(fixtureOrigin(), trust.sslSocketFactory(), trust.trustManager(), elapsed::get);
     }
     @After public void close() throws Exception { server.close(); }
+    // MockWebServer's inferred hostname can depend on Docker Desktop's hosts entries.
+    private String fixtureOrigin() { return "https://localhost:" + server.getPort() + "/"; }
     private String json() { return "{\"contract\":\"reply-utc/1-proposal\",\"requestId\":\"" + ID + "\",\"utc\":\"" + NOW + "\"}"; }
     private MockResponse ok(String json) { return new MockResponse().setHeader("Content-Type", "application/json")
             .setHeader("Cache-Control", "no-store").setBody(json); }
@@ -49,7 +51,7 @@ public class BackendUtcTransportTest {
     }
     @Test public void redirectAndRetryableStatusesNeverSendSecondRequest() throws Exception {
         for (int status : new int[]{301, 302, 307, 401, 408, 421, 503}) {
-            server.enqueue(ok(json()).setResponseCode(status).setHeader("Location", server.url("/elsewhere"))
+            server.enqueue(ok(json()).setResponseCode(status).setHeader("Location", fixtureOrigin() + "elsewhere")
                     .setHeader("Retry-After", "0"));
             rejected();
         }
@@ -73,7 +75,7 @@ public class BackendUtcTransportTest {
             try { new BackendUtcTransport(origin); fail(origin); } catch (IllegalArgumentException expected) { }
         }
         server.enqueue(ok(json()));
-        try { new BackendUtcTransport(server.url("/").toString(), null, null, elapsed::get).read(ID); fail(); }
+        try { new BackendUtcTransport(fixtureOrigin(), null, null, elapsed::get).read(ID); fail(); }
         catch (java.io.IOException expected) { }
         assertEquals(0, server.getRequestCount());
     }

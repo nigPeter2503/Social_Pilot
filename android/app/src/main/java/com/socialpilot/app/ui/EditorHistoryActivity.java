@@ -1,17 +1,22 @@
 package com.socialpilot.app.ui;
 
 import android.os.Bundle;
-import android.widget.Button;
+import android.text.TextUtils;
+import android.text.format.DateUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.view.View;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.socialpilot.app.R;
 import com.socialpilot.app.data.repository.EditorHistoryRepository.History;
+import com.socialpilot.app.databinding.ActivityEditorHistoryBinding;
 
 /** Local per-channel version history. Restoring never transfers the old approval. */
 public final class EditorHistoryActivity extends AppCompatActivity {
@@ -20,21 +25,21 @@ public final class EditorHistoryActivity extends AppCompatActivity {
 
     private String briefId;
     private String channelId;
-    private TextView status;
-    private LinearLayout entries;
+    private ActivityEditorHistoryBinding binding;
     private EditorHistoryViewModel model;
     private AlertDialog imageDialog;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_editor_history);
-        PrototypeChrome.applyInsets(getWindow(), findViewById(android.R.id.content));
-        status = findViewById(R.id.historyStatus);
-        entries = findViewById(R.id.historyEntries);
+        binding = ActivityEditorHistoryBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        binding.header.headerTitle.setText(R.string.history_title);
+        binding.header.headerBack.setOnClickListener(view -> finish());
         briefId = getIntent().getStringExtra(BRIEF_ID);
         channelId = getIntent().getStringExtra(CHANNEL_ID);
         if (briefId == null || channelId == null) {
-            status.setText(R.string.history_invalid);
+            show(R.string.history_invalid);
             return;
         }
         model = new ViewModelProvider(this).get(EditorHistoryViewModel.class);
@@ -66,8 +71,8 @@ public final class EditorHistoryActivity extends AppCompatActivity {
             image.setImageBitmap(preview.bitmap());
             image.setAdjustViewBounds(true);
             if (imageDialog != null) imageDialog.dismiss();
-            imageDialog = new AlertDialog.Builder(this).setView(image)
-                    .setPositiveButton(android.R.string.ok, null).show();
+            imageDialog = new MaterialAlertDialogBuilder(this).setView(image)
+                    .setPositiveButton(R.string.sp_close, null).show();
         });
     }
 
@@ -85,18 +90,18 @@ public final class EditorHistoryActivity extends AppCompatActivity {
         super.onPause();
     }
 
+    private void show(int message) {
+        binding.historyStatus.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
+        if (message != 0) UiKit.setMessage(binding.historyStatus, UiKit.Tone.INFO, getString(message));
+    }
+
     private void render(EditorHistoryViewModel.State state) {
-        entries.removeAllViews();
+        binding.historyEntries.removeAllViews();
         History history = state.history();
-        if (state.loading()) {
-            status.setText(R.string.history_loading);
-        } else if (history == null) {
-            status.setText(R.string.history_invalid);
-        } else if (history.entries().isEmpty()) {
-            status.setText(R.string.history_empty);
-        } else {
-            status.setText(R.string.history_title);
-        }
+        boolean empty = history == null || history.entries().isEmpty();
+        show(state.loading() && empty ? R.string.history_loading : history == null ? R.string.history_invalid
+                : empty ? R.string.history_empty : 0);
+        binding.historyNote.setVisibility(empty || history.entries().size() < 2 ? View.GONE : View.VISIBLE);
         if (history == null) return;
         boolean busy = state.loading() || state.restoring();
         for (int index = history.entries().size() - 1; index >= 0; index--) {
@@ -104,40 +109,56 @@ public final class EditorHistoryActivity extends AppCompatActivity {
             var version = entry.version();
             boolean current = version.versionId.equals(history.currentVersionId());
             boolean approved = version.versionId.equals(history.approvedVersionId());
-            TextView detail = new TextView(this);
-            String label = getString(current ? R.string.history_current : R.string.history_old);
-            if (approved) label += " · " + getString(R.string.history_approved);
-            String image = version.imageReference == null ? "" : "\n"
-                    + getString(entry.imageAvailable()
-                    ? R.string.history_image_available : R.string.history_image_missing);
-            String description = entry.description() == null ? "" : "\n"
-                    + getString(R.string.alt_title) + "\n" + entry.description();
-            detail.setText(label + " · " + version.versionId + "\n" + version.text + image + description);
-            detail.setTextSize(16);
-            detail.setPadding(0, 16, 0, 8);
-            entries.addView(detail);
+            String name = "v" + (index + 1);
+            LinearLayout card = UiKit.card(binding.historyEntries);
+            LinearLayout top = UiKit.row(card, 8);
+            LinearLayout labels = UiKit.grow(UiKit.column(top, 4));
+            UiKit.text(labels, R.style.TextAppearance_SocialPilot_Section,
+                    current ? getString(R.string.history_current, name) : name);
+            UiKit.text(labels, R.style.TextAppearance_SocialPilot_Support, DateUtils.formatDateTime(this,
+                    version.createdAt, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME
+                            | DateUtils.FORMAT_NUMERIC_DATE));
+            if (approved || current) {
+                UiKit.setBadge(UiKit.badge(top), approved ? UiKit.Tone.OK : UiKit.Tone.INFO,
+                        approved ? R.drawable.sp_check : R.drawable.sp_clock,
+                        getString(approved ? R.string.history_approved : R.string.sp_editor_draft));
+            }
+            // Blank lines would use up the three lines of the excerpt; the full text keeps them.
+            String excerpt = version.text.trim().replaceAll("\\s*\\n\\s*", " ");
+            TextView body = UiKit.text(card, R.style.TextAppearance_SocialPilot_Body, excerpt);
+            body.setMaxLines(3);
+            body.setEllipsize(TextUtils.TruncateAt.END);
+            body.setOnClickListener(view -> {
+                boolean expand = body.getMaxLines() == 3;
+                body.setMaxLines(expand ? Integer.MAX_VALUE : 3);
+                body.setText(expand ? version.text : excerpt);
+            });
+            if (entry.description() != null) UiKit.text(card, R.style.TextAppearance_SocialPilot_Support,
+                    getString(R.string.agent_stage_status, getString(R.string.alt_title), entry.description()));
+            if (version.imageReference != null && !entry.imageAvailable()) {
+                UiKit.message(card, UiKit.Tone.WARN, getString(R.string.history_image_missing));
+            }
+            if (!entry.imageAvailable() && current) continue;
+            LinearLayout actions = UiKit.cardActions(card);
             if (entry.imageAvailable()) {
-                Button viewImage = new Button(this);
-                viewImage.setText(R.string.history_view_image);
-                viewImage.setContentDescription(getString(R.string.history_view_image) + " "
-                        + version.versionId);
+                MaterialButton viewImage = UiKit.textButton(actions, getString(R.string.history_view_image), 0,
+                        view -> model.showImage(version.imageReference));
+                viewImage.setContentDescription(getString(R.string.history_view_image) + " " + name);
+                viewImage.setTag("image-" + version.versionId);
                 viewImage.setEnabled(!busy);
-                viewImage.setOnClickListener(view -> model.showImage(version.imageReference));
-                entries.addView(viewImage);
             }
-            if (!current) {
-                Button restore = new Button(this);
-                restore.setText(R.string.history_restore);
-                restore.setContentDescription(getString(R.string.history_restore) + " "
-                        + version.versionId);
-                restore.setEnabled(!busy && (version.imageReference == null || entry.imageAvailable()));
-                restore.setOnClickListener(view -> new AlertDialog.Builder(this)
-                        .setMessage(R.string.history_restore_confirm)
-                        .setPositiveButton(R.string.history_restore, (dialog, which) ->
-                                model.restore(briefId, channelId, version.versionId, history))
-                        .setNegativeButton(android.R.string.cancel, null).show());
-                entries.addView(restore);
-            }
+            UiKit.spacer(actions);
+            if (current) continue;
+            MaterialButton restore = UiKit.textButton(actions, getString(R.string.history_restore_named, name), 0,
+                    view -> new MaterialAlertDialogBuilder(this)
+                            .setTitle(getString(R.string.history_restore_title, name))
+                            .setMessage(R.string.history_restore_confirm)
+                            .setPositiveButton(R.string.history_restore, (dialog, which) ->
+                                    model.restore(briefId, channelId, version.versionId, history))
+                            .setNegativeButton(android.R.string.cancel, null).show());
+            // The version id stays off screen; the tag keeps each action addressable.
+            restore.setTag("restore-" + version.versionId);
+            restore.setEnabled(!busy && (version.imageReference == null || entry.imageAvailable()));
         }
     }
 }

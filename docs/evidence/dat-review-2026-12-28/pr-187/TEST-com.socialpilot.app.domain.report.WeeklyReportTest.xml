@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.report.WeeklyReportTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-28T04:58:26.100Z" hostname="BOB35306" time="0.264">
+  <properties/>
+  <testcase name="sourcePermutationPreservesKeyExclusionsAndCitations" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.032"/>
+  <testcase name="weekUsesPinnedIanaZoneAndLanguageFrozenSourceIsImmutable" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.017"/>
+  <testcase name="springForwardWeekEndsAtLocalMondayMidnight" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.013"/>
+  <testcase name="zeroDenominatorConflictsOverlapsAndLifetimeLevelsNeverBecomeWeeklyTotals" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.041"/>
+  <testcase name="sourceSelectorDropsWrongScopeRevisionDefinitionAndOutsideWindow" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.001"/>
+  <testcase name="collisionsAreExcludedFromBothSidesAndCannotBeCited" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.037"/>
+  <testcase name="validatorRejectsInventedNumbersRefsDefinitionUnitPeriodZoneAndCausality" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.05"/>
+  <testcase name="levelFirstDoesNotWin" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.0"/>
+  <testcase name="repeatedValueOrMetadataInvalidatesDependentRates" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.033"/>
+  <testcase name="deltaFirstDoesNotWin" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.001"/>
+  <testcase name="completeSparseAndEmptyHaveIndependentArithmeticAndNullOracle" classname="com.socialpilot.app.domain.report.WeeklyReportTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
