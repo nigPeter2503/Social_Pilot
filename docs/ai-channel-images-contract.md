@@ -43,7 +43,7 @@ generate(request) → model IMAGE đã chọn → blockFor(IMAGE): capability im
 - `ImageStore` trong `files/ai_images` (thư mục riêng của app, đã loại khỏi backup). Ghi file tạm `.tmp`, `fsync`, rồi rename; crash không để lại ảnh dở dưới một reference hợp lệ.
 - Reference là tên mờ `img_<uuid>.png`; `file(ref)` từ chối mọi chuỗi khác (không path traversal, không absolute path).
 - `ImageAsset` chỉ có: channel + revision, loại (`GENERATED`/`TEMPLATE`), `ref`, MIME, kích thước, số byte, SHA-256, `specVerified`, `requestId` (chỉ ảnh sinh), `templateId`, `fallbackReason`. Không URL ký tạm, không credential. Adapter OpenAI từ chối phản hồi chỉ có URL.
-- **Xóa theo reference:** dùng một `ImageStore` cho mỗi thư mục trong suốt vòng đời process. `cleanup(referenced)` chỉ xét file đã có lúc mở store, nên file đang ghi hoặc vừa trả cho editor được giữ đến lượt dọn sau khi mở lại app. Khi nối SP-036, lấy tập ref của mọi version/kênh và phối hợp việc đổi ref cũ với lượt dọn. Lượt bị hủy hoặc stale xóa file do chính lượt đó tạo.
+- **Xóa theo reference:** dùng một `ImageStore` cho mỗi thư mục trong suốt vòng đời process. `cleanup(referenced)` chỉ xét file đã có lúc mở store, nên file đang ghi hoặc vừa trả cho editor được giữ đến lượt dọn sau khi mở lại app. `ImageCleanup` chạy một lần khi mở app: trong một transaction, lấy ref của mọi version (kể cả bản cũ còn khôi phục được) và mọi phiên AI chưa xóa, rồi xóa phần còn lại. Không đọc đủ danh sách thì không xóa gì. Lượt bị hủy hoặc stale xóa file do chính lượt đó tạo.
 - Gắn ảnh vào version tạo version mới chưa duyệt theo contract SP-036 (approval cũ mất hiệu lực); việc này thuộc Thiện.
 
 ## 4. Adapter và registry
