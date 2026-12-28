@@ -22,6 +22,7 @@ check(packet.runs.length===9&&packet.runs.every(r=>['success','in_progress','que
 check(packet.currentRoomVersion===11&&packet.runs.find(r=>r.task==='4').status==='DRAFT_NAVIGATION_GATE','release gates');
 check(packet.runs.filter(r=>r.pr).every(r=>r.ci==='success'),'exact-head CI must be verified');
 check(packet.actualHours==='chưa có số liệu'&&packet.runs.every(r=>r.sumAcrossSources!==true),'no inferred hours or totals');
+check(packet.runs.every(r=>r.sp.every(sp=>/^SP-\d{3}$/.test(sp))),'canonical SP identifiers');
 const schema=JSON.parse(read(dir+'/room12-receipt.json'));
 check(schema.groups.some(g=>g.passed===51&&g.skipped===2)&&schema.groups.some(g=>g.passed===17&&g.skipped===0),'preserve actual Room12 method counts');
 check(packet.historicalAvd.initialInboxSkipAndSeedFailureRetained&&packet.historicalAvd.cleanQaRequired&&!packet.historicalAvd.sumAcrossSources,'historical QA preconditions');
