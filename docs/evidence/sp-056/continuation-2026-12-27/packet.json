@@ -27,7 +27,8 @@
     "E206",
     "E207",
     "E208",
-    "E209"
+    "E209",
+    "E210"
   ],
   "runs": [
     {
@@ -305,8 +306,8 @@
     },
     {
       "scope": "Inbox",
-      "owner": "Nghị harness; Minh target/current grant; Thiện QA",
-      "missing": "API37 Espresso navigation harness regression; exact APK/install/channel/revision/native post/comment expected IDs/current read grant",
+      "owner": "Nghị build/source; Minh target/current grant; Thiện QA",
+      "missing": "exact APK/install/channel/revision/native post/comment expected IDs/current read grant; thread-real UI/refresh/offline receipts",
       "opens": "target Inbox receipts without repeating E100"
     }
   ],
@@ -318,7 +319,7 @@
     "ownerBudgetAlreadyApproved": "0.75 USD / 100 attempts; runtime/task permit still required",
     "qa72c31abeIsRc": false
   },
-  "updatedUtc": "2026-12-28T04:01:51.725Z",
+  "updatedUtc": "2026-12-28T04:24:34.263Z",
   "currentMain": "4e3f66420cb06d847aebfffc37b0e9f7280eb797",
   "currentRoomVersion": 11,
   "mergedSinceSnapshot": [
@@ -340,7 +341,41 @@
     "state": "OPEN_OTHER_AUTHOR_BRANCH",
     "integration": "reconcile consumer UI after review; no writes to author branch"
   },
-  "counting": "No sum across runs/suites/branches; initial failures/skips retained; seed/recover/queue/resume phases count one identity. Logs retain execution-era sources; receipt.executionSource denotes final code only.",
+  "counting": "No sum across runs/suites/branches; initial failures/skips retained; seed/recover/queue/resume phases count one identity. Logs retain execution-era sources; receipt.executionSource denotes final code only. Followup4b13 selected methods supersedes the harness gate; navigation-only overlaps, no count sum with older12. LOW_MEMORY before methods is not a test pass/fail.",
   "hashPolicy": "Captured receipts use UTF8-LF Git object hashes. Nested log sha256 values record raw capture bytes, possibly CRLF; normalize only where explicitly stated. Missing initial testAPK hashes remain unknown.",
-  "ciCheckedUtc": "2026-12-28T04:03:15.025Z"
+  "ciCheckedUtc": "2026-12-28T04:03:15.025Z",
+  "followups": [
+    {
+      "task": "4b",
+      "sp": [
+        "SP-041",
+        "SP-042"
+      ],
+      "pr": 190,
+      "executionSource": "10499c6e5624fae08b6acfa48855f0bd116db23e",
+      "documentaryHead": "65247569a5c2215f66d7a0a553645548179f1c12",
+      "evidence": "E210",
+      "ciRun": 52223778608,
+      "ci": "success",
+      "status": "OFFLINE_REVIEW_READY",
+      "supersedesGate": "ESPRESSO_NAVIGATION_API37_INPUTMANAGER_FAILURE",
+      "deviceFinal": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "restart": "one additional identity,two phases seed/recover,new PID asserted",
+      "initialCrashesRetained": true,
+      "acceptance": false,
+      "ciCheckedUtc": "2026-12-28T04:27:16.968Z"
+    }
+  ],
+  "latestTaskStates": {
+    "4": {
+      "status": "OFFLINE_REVIEW_READY",
+      "followup": "4b",
+      "historicalRunRetained": true,
+      "prDraft": false
+    }
+  }
 }

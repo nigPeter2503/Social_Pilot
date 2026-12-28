@@ -1368,6 +1368,24 @@
       "sumWithOtherBranches": false,
       "verification": "FETCHED_GIT_OBJECT_AND_CAPTURE_HASH",
       "remoteBytesVerified": false
+    },
+    {
+      "id": "E210",
+      "sourcePr": 190,
+      "sourceSha": "65247569a5c2215f66d7a0a553645548179f1c12",
+      "file": "docs/evidence/sp-041/navigation-2026-12-28/receipt.json",
+      "capturedFile": "docs/evidence/sp-056/continuation-2026-12-27/inbox-navigation-receipt.json",
+      "executionSource": "10499c6e5624fae08b6acfa48855f0bd116db23e",
+      "hashNormalization": "UTF8-LF",
+      "contentSha256": "e58cea8f9ede17e0b8ab305c3f4d52e01f980ceccb04f0f934266672dc00adda",
+      "gitBlob": "0f4aa3122a8d47ff15560a58294f557a83c1844f",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/65247569a5c2215f66d7a0a553645548179f1c12/docs/evidence/sp-041/navigation-2026-12-28/receipt.json",
+      "kind": "QA_PUBLIC_TOUCH_NOT_LIVE",
+      "acceptance": false,
+      "rc": null,
+      "sumWithOtherBranches": false,
+      "verification": "FETCHED_GIT_OBJECT_AND_CAPTURE_HASH",
+      "remoteBytesVerified": false
     }
   ],
   "latestUpdate": {

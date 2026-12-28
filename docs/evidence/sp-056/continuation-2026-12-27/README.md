@@ -1,5 +1,9 @@
 # Working packet delta — 27/12/2026
 
+Latest28/12: [Inbox public-touch followup E210](inbox-followup.md) resolves the
+API37 harness failure; original E206 remains historical. Packet followups carries
+the latest exact-head CI/review state; target-live and RC gates remain closed.
+
 SP-056 → SP-057/SP-058, refs #58/#59/#60. Initial snapshot `4e08a835`;
 main rechecked28/12: `4e3f6642` (still Room11).
 This packet supplements the existing #174 packet/storyboard. It does not replace
@@ -8,7 +12,7 @@ historical receipts, accept requirements or identify a common RC.
 Machine-readable [packet](packet.json); [evidence index](../evidence-index.json).
 Captured bytes are hashed Git objects, not new executions or independently verified
 remote downloads. Source links below are pinned to the documentary commit; execution
-source stays separate. E200–E209 are documentary index IDs, not provider source IDs.
+source stays separate. E200–E210 are documentary index IDs, not provider source IDs.
 
 | Evidence | Execution source | Documentary source and scope |
 |---|---|---|

@@ -8,7 +8,7 @@ const index=JSON.parse(read('docs/evidence/sp-056/evidence-index.json')).evidenc
 check(packet.acceptance===false&&packet.rc===null&&packet.locked===false&&packet.video==='NOT_RECORDED','acceptance boundary');
 check(packet.required===44&&packet.B===33&&packet.N===11&&packet.optional===2,'requirement totals');
 check(new Set(index.map(e=>e.id)).size===index.length,'duplicate evidence');
-check(index.length===75&&packet.evidence.length===10,'historical plus continuation counts');
+check(index.length===76&&packet.evidence.length===11,'historical plus continuation counts');
 for(const id of packet.evidence){
  const e=index.find(e=>e.id===id);check(e,'missing evidence '+id);
  check(e.hashNormalization==='UTF8-LF','normalization '+id);
@@ -20,6 +20,13 @@ for(const id of packet.evidence){
 check(packet.runs.every(r=>r.executionSource!==r.documentaryHead),'execution/documentary source');
 check(packet.runs.length===9&&packet.runs.every(r=>['success','in_progress','queued','NOT_RUN_NO_PR'].includes(r.ci)),'explicit CI status');
 check(packet.currentRoomVersion===11&&packet.runs.find(r=>r.task==='4').status==='DRAFT_NAVIGATION_GATE','release gates');
+const followup=packet.followups.find(r=>r.task==='4b');
+check(followup.executionSource!==followup.documentaryHead&&followup.ci==='success'&&followup.status==='OFFLINE_REVIEW_READY','latest Inbox CI/review gate');
+check(packet.latestTaskStates['4'].status==='OFFLINE_REVIEW_READY'&&followup.initialCrashesRetained,'latest Inbox status');
+const nav=JSON.parse(read(dir+'/inbox-navigation-receipt.json'));
+const final=nav.logs.find(l=>l.file==='final-device.txt');
+check(final.passed===13&&final.failed===0&&final.skipped===0&&nav.acceptance===false,'navigation final results');
+check(['device.txt','nav-only.txt'].every(f=>nav.logs.some(l=>l.file===f&&l.processCrashed&&l.methods.length===0)),'pre-method crashes retained');
 check(packet.runs.filter(r=>r.pr).every(r=>r.ci==='success'),'exact-head CI must be verified');
 check(packet.actualHours==='chưa có số liệu'&&packet.runs.every(r=>r.sumAcrossSources!==true),'no inferred hours or totals');
 check(packet.runs.every(r=>r.sp.every(sp=>/^SP-\d{3}$/.test(sp))),'canonical SP identifiers');

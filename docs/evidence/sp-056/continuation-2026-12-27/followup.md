@@ -1,5 +1,9 @@
 # Working delta — 28/12/2026
 
+Later28/12: [E210 Inbox followup](inbox-followup.md) resolves the navigation
+harness gate mentioned in the historical Task4 row below. Use packet.followups
+for latest review/CI; keep the row as a record of its original source.
+
 Main4e3f6642, Room11. [Packet](packet.json) and [index](../evidence-index.json)
 pin each documentary receipt and its separate execution SHA. E203–E209 supplement
 E200–E202; historical65 entries and all46 matrix rows stay unchanged. No hours source:
