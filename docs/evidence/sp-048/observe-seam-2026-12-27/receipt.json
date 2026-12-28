@@ -1,0 +1,143 @@
+{
+  "schema": "tv4-execution/1",
+  "task": "task6",
+  "receiptWrittenUtc": "2026-12-27T17:41:37.533Z",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "executionSource": "73080d657070f7655987dc9ed7ef1f93d20738d7",
+  "currentHeadAtCapture": "73080d657070f7655987dc9ed7ef1f93d20738d7",
+  "artifacts": [
+    {
+      "role": "app",
+      "workspacePath": "tmp/tv4-task6-goal/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "fa4ea6fc0c70e94299a358e93eee1fd50bd07a6d6e99d8de436ec2da9a78fb28",
+      "committed": false
+    },
+    {
+      "role": "testApk",
+      "workspacePath": "tmp/tv4-task6-goal/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "692c47bc5b91d78bf6f695879fcaade8c981ee8dd165df222f5eebea56e1ebeb",
+      "committed": false
+    }
+  ],
+  "packages": [
+    "com.socialpilot.app.qa.nghigoal"
+  ],
+  "environment": {
+    "serial": "emulator-5560",
+    "avd": "Pixel_9",
+    "api": 37,
+    "readOnly": true,
+    "createdByThisSession": true
+  },
+  "jvm": {
+    "tests": 1131,
+    "suites": 113,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "0 errors, 120 warnings",
+  "logs": [
+    {
+      "file": "tv4-task6-checks.txt",
+      "sha256": "8a6a4d7170705278bf925820094994be7ccf1e621d3047f6e043b530933d7f90",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task6-device.txt",
+      "sha256": "495e7153aa61b56c105cda5632527723ebb1b2a763fc1cc1a58450d91b76a532",
+      "gradle": null,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "casRollbackRestartAndRawProtection",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "lostAuthorityWritesNothingAndHidesCurrentGoal",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "referenceFailureAndCacheOrdinalFailureRollbackEverything",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "goalSwitchRejectsAlreadyCalculatedQueuedUiAndUnreleasedFactoryStaysClosed",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "cleanupPreservesOtherAccountAndReconnectedRevision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "subscriptionCancelAndCommitGenerationRejectQueuedCallbacks",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreDeviceTest",
+          "test": "independentWritersHaveOneWinnerAndZeroRowHeadCasRollsBack",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task6-seed.txt",
+      "sha256": "f209f30ef8419e5f39fc0f428b85129529b6eff4af13c2c61c7c57513e2230a1",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreProcessDeathTest",
+          "test": "seedAndRecoverInNewProcess",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task6-recover.txt",
+      "sha256": "9812c577363463710c830178bfdf93ac2ba348c4311cb863ef83b1fbf0b6c32c",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.feature.GoalStoreProcessDeathTest",
+          "test": "seedAndRecoverInNewProcess",
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "counting": "8 candidate store/subscription methods, including2 new. One separate process-death identity executes seed/recover phases; not two independent methods. No production Room13 pass.",
+  "remainingGates": [
+    "REPLY_V12_MERGED",
+    "GOAL_ENTITIES_EXPORT_AND_PRODUCTION_MIGRATION_VALIDATION",
+    "VALID_REAL_BASELINE_AND_SEPARATE_CURRENT",
+    "THIEN_FORM_OBSERVE_INTEGRATION"
+  ],
+  "metaCalls": 0,
+  "paidAiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false
+}
