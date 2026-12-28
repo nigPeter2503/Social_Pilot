@@ -37,6 +37,14 @@ public class ReportFlowDeviceTest extends CandidateDatabaseTest {
   try{
    try(var screen=ActivityScenario.launch(WeeklyReportActivity.class)){
     select(screen,source);screen.onActivity(a->button(a.getWindow().getDecorView(),R.string.report_generate).performClick());await(screen,a->controller(a).state().status()==WeeklyReportController.Status.READY);assertEquals(1,sends.get());
+    InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+    screen.onActivity(a->{
+     var decor=a.getWindow().getDecorView();
+     var bitmap=android.graphics.Bitmap.createBitmap(decor.getWidth(),decor.getHeight(),android.graphics.Bitmap.Config.ARGB_8888);
+     try(var out=new java.io.FileOutputStream(new java.io.File(a.getFilesDir(),"sp050-report-flow-ready.png"))){
+      decor.draw(new android.graphics.Canvas(bitmap));bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);
+     }catch(java.io.IOException failure){throw new AssertionError(failure);}finally{bitmap.recycle();}
+    });
     assertEquals(1,store().history(source.query.scope,1).size());assertNotNull(store().history(source.query.scope,1).get(0).trace.gatewayRequestId());
     screen.onActivity(a->button(a.getWindow().getDecorView(),R.string.report_history).performClick());await(screen,a->field(a,"activeDialog") instanceof androidx.appcompat.app.AlertDialog d&&d.isShowing());
     screen.onActivity(a->{var dialog=(androidx.appcompat.app.AlertDialog)field(a,"activeDialog");var list=dialog.getListView();var queued=list.getOnItemClickListener();((EditText)field(a,"week")).setText("2026-12-14");queued.onItemClick(list,null,0,0);assertNotEquals("stale history callback must not render after cancel",WeeklyReportController.Status.READY,controller(a).state().status());assertNull("stale dialog must not restore visibleReport",field(a,"visibleReport"));});

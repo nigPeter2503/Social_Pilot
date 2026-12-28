@@ -37,6 +37,21 @@ public class WeeklyReportServiceTest {
                 ()->1797123600000L,(channel,rev)->current),source->current);
     }
     private void start(WeeklyReportService service,WeeklySource source){service.start(source,(result,error)->received.add(error==null?source.query.requestId:error));}
+    @Test public void compactResponseThroughGatewayReturnsEveryFrozenClaim() {
+        var full=com.google.gson.JsonParser.parseString(output(vi)).getAsJsonObject();
+        var expected=full.remove("claims");
+        for(String section:List.of("interpretations","actions")) {
+            var one=new com.google.gson.JsonArray();one.add(full.getAsJsonArray(section).get(0));full.add(section,one);
+        }
+        json=full.toString();
+        var results=new ArrayList<String>();
+        service().start(vi,(result,error)->{assertNull(error);results.add(result);});
+        queue.remove(0).run();
+        assertEquals(1,results.size());
+        assertEquals(expected,com.google.gson.JsonParser.parseString(results.get(0)).getAsJsonObject().get("claims"));
+        WeeklyReportValidator.validate(results.get(0),vi);
+        assertEquals(1,requests.size());assertEquals(1,ledger.usage.records.size());
+    }
     @Test public void gatewayPinsTaskUsageAndFrozenSourceWithNoDirectProviderCalls(){
         WeeklyReportService s=service();json=output(vi);start(s,vi);queue.remove(0).run();json=output(en);start(s,en);queue.remove(0).run();
         assertEquals(Arrays.asList(vi.query.requestId,en.query.requestId),received);assertEquals(2,ledger.seen.size());assertEquals(2,ledger.usage.records.size());
