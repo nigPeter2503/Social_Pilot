@@ -82,6 +82,32 @@ public class SharedReplyBindingDeviceTest extends CandidateDatabaseTest {
         }
     }
 
+    @Test public void manualFreshApprovalCanReplaceOnlyProvenUnsentCancellation() {
+        var f=new Fixture("manual-cancel");
+        f.stores.cancelBeforeDispatch(f.ticket);
+        assertNull(f.stores.replies.reserveAfterUserApproval("manual-cancel",1,"same-approval",identity("manual-cancel"),f.stores.quota.reservation(bucket(),10)));
+        assertTrue(f.stores.replies.saveDraft("fresh",f.context,0,20,"fresh text"));
+        assertTrue(f.stores.replies.approve("fresh",1,20,"fresh text"));
+        assertNull(f.stores.replies.reserve("fresh",1,"auto-retry",identity("manual-cancel"),f.stores.quota.reservation(bucket(),10)));
+        var next=f.stores.replies.reserveAfterUserApproval("fresh",1,"manual-new",identity("manual-cancel"),f.stores.quota.reservation(bucket(),10));
+        assertNotNull(next);assertTrue(next.casVersion()>f.ticket.casVersion());
+        assertNull(f.stores.replies.transition(f.ticket,ReplyDispatchFence.Event.DISPATCH));
+        assertNull(f.stores.replies.transition(f.ticket,ReplyDispatchFence.Event.LOST_RESULT));
+        assertEquals(1,number(db,"SELECT reserved FROM quota_buckets"));
+    }
+    @Test public void manualReapprovalCannotReplaceUnknown() { reapprovalBlocked(false); }
+    @Test public void manualReapprovalCannotReplaceRetirementMarker() { reapprovalBlocked(true); }
+    private void reapprovalBlocked(boolean retired) {
+            String id=retired?"retired-block":"unknown-block";
+            var f=new Fixture(id);
+            if(retired)f.stores.retire("a",1,DISCONNECT,f.gate);
+            else {var sent=f.gate.beginDispatch(f.ticket);assertNotNull(sent);f.stores.settleDispatched(sent,null);}
+            String draft=id+"-fresh";
+            assertTrue(f.stores.replies.saveDraft(draft,f.context,0,30,"new confirmation"));
+            assertTrue(f.stores.replies.approve(draft,1,30,"new confirmation"));
+            assertNull(f.stores.replies.reserveAfterUserApproval(draft,1,id+"-retry",identity(id),f.stores.quota.reservation(bucket(),10)));
+    }
+
     @Test public void exactReceiptAndQuotaCommitOnceAndSurviveReopen() {
         var f = new Fixture("success");
         var results = new ArrayList<SqlAutoReplyExecutor.Result>();
