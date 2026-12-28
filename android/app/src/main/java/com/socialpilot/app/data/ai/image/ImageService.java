@@ -126,6 +126,7 @@ public final class ImageService {
     private final AttemptLedger ledger;
     private final ImageStore store;
     private final TemplateRenderer renderer;
+    private final ImageResizer resizer;
     private final RevisionCheck revisions;
     private final Executor workers;
     private final AiGateway.Clock clock;
@@ -135,12 +136,19 @@ public final class ImageService {
     public ImageService(AiGateway.Selections selections, Map<AiRequest.Provider, ImageProvider> providers,
                         AiGateway.KeyGate keys, AttemptLedger ledger, ImageStore store, TemplateRenderer renderer,
                         RevisionCheck revisions, Executor workers, AiGateway.Clock clock) {
+        this(selections, providers, keys, ledger, store, renderer, new BitmapImageResizer(), revisions, workers, clock);
+    }
+
+    ImageService(AiGateway.Selections selections, Map<AiRequest.Provider, ImageProvider> providers,
+                 AiGateway.KeyGate keys, AttemptLedger ledger, ImageStore store, TemplateRenderer renderer,
+                 ImageResizer resizer, RevisionCheck revisions, Executor workers, AiGateway.Clock clock) {
         this.selections = Objects.requireNonNull(selections);
         this.providers = providers.isEmpty() ? new EnumMap<>(AiRequest.Provider.class) : new EnumMap<>(providers);
         this.keys = Objects.requireNonNull(keys);
         this.ledger = ledger;
         this.store = Objects.requireNonNull(store);
         this.renderer = Objects.requireNonNull(renderer);
+        this.resizer = Objects.requireNonNull(resizer);
         this.revisions = Objects.requireNonNull(revisions);
         this.workers = Objects.requireNonNull(workers);
         this.clock = Objects.requireNonNull(clock);
@@ -334,7 +342,30 @@ public final class ImageService {
                         "INVALID_IMAGE", settlement, micros, false));
                 return;
             }
-            commit(response.image, info, ImageAsset.Kind.GENERATED, ai.requestId, null, null, settlement, micros);
+            byte[] png = response.image;
+            if (!matchesSpec(info)) {
+                png = fitToSpec(png);
+                info = PngInfo.read(png);
+                if (info == null || !matchesSpec(info)) {
+                    finish(new Result(Result.Status.FAILED, null, ai.requestId, null,
+                            "IMAGE_RESIZE_FAILED", settlement, micros, false));
+                    return;
+                }
+            }
+            commit(png, info, ImageAsset.Kind.GENERATED, ai.requestId, null, null, settlement, micros);
+        }
+
+        private boolean matchesSpec(PngInfo info) {
+            return info.width == request.spec.widthPx && info.height == request.spec.heightPx;
+        }
+
+        /** The provider already charged for this image, so a local failure must not change the settlement. */
+        private byte[] fitToSpec(byte[] png) {
+            try {
+                return resizer.fit(png, request.spec);
+            } catch (RuntimeException | OutOfMemoryError failed) {
+                return null;
+            }
         }
 
         /** Token-priced images without a complete breakdown keep the reservation as UNCERTAIN. */
