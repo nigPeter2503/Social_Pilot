@@ -67,8 +67,11 @@ abstract class HttpTextProvider implements AiProvider {
 
     abstract Code providerError(JsonObject error);
 
+    /** Provider-specific input bounds for the configured price/capability policy. */
+    boolean supportsInput(AiRequest request) { return true; }
+
     private boolean supports(AiRequest request) {
-        if (request.provider != provider) return false;
+        if (request.provider != provider || !supportsInput(request)) return false;
         for (ModelCapabilities model : models) {
             if (model.allowsTextStream(request)) return true;
         }
@@ -214,6 +217,8 @@ abstract class HttpTextProvider implements AiProvider {
         private Stream(HttpAttempt attempt) {
             this.attempt = attempt;
         }
+
+        String model() { return attempt.request.model; }
 
         boolean active() {
             return !attempt.cancelled;
