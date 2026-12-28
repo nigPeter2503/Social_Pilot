@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.socialpilot.app.R;
+import com.socialpilot.app.databinding.PrototypeHeaderBinding;
 
 /** Shared insets for the prototype shell, including the keyboard when it is visible. */
 public final class PrototypeChrome {
@@ -27,7 +28,7 @@ public final class PrototypeChrome {
         applyInsets(window, root, null);
     }
 
-    static void applyInsets(Window window, View root, Runnable afterInsets) {
+    public static void applyInsets(Window window, View root, Runnable afterInsets) {
         WindowCompat.getInsetsController(window, root).setAppearanceLightStatusBars(
                 root.getResources().getBoolean(R.bool.sp_light_bars));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -48,12 +49,36 @@ public final class PrototypeChrome {
         ViewCompat.requestApplyInsets(root);
     }
 
+    /** The bold block runs under the status bar, so the block takes the top inset instead of the root. */
+    public static void applyHeroInsets(Window window, View root, View hero) {
+        applyInsets(window, root);
+        WindowCompat.getInsetsController(window, root).setAppearanceLightStatusBars(false);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            window.setStatusBarColor(ContextCompat.getColor(root.getContext(), R.color.sp_hero_instagram));
+        }
+        int heroTop = hero.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(safe.left, 0, safe.right, safe.bottom);
+            hero.setPadding(hero.getPaddingLeft(), heroTop + safe.top, hero.getPaddingRight(), hero.getPaddingBottom());
+            return insets;
+        });
+    }
+
+    /** Screens on the bottom bar have no back arrow; their title then starts at the page gutter. */
+    public static void showBack(PrototypeHeaderBinding header, boolean shown) {
+        header.headerBack.setVisibility(shown ? View.VISIBLE : View.GONE);
+        header.headerTitle.setPaddingRelative(shown || header.headerLogo.getVisibility() == View.VISIBLE
+                ? 0 : dp(header.getRoot().getContext(), 4), 0, 0, 0);
+    }
+
     static boolean canPinAction(View root) {
         WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(root);
         int usableHeight = root.getHeight() - root.getPaddingTop() - root.getPaddingBottom();
         return insets != null && !insets.isVisible(WindowInsetsCompat.Type.ime())
                 && usableHeight >= dp(root.getContext(), 590)
-                && root.getResources().getConfiguration().fontScale < 1.6f;
+                && !largeText(root);
     }
 
     static void placePrimaryAction(LinearLayout inline, LinearLayout footer, View primary) {
@@ -69,8 +94,12 @@ public final class PrototypeChrome {
         footer.setVisibility(primary == null ? View.GONE : View.VISIBLE);
     }
 
-    static void stackAtLargeText(LinearLayout group) {
-        if (group.getResources().getConfiguration().fontScale < 1.6f) return;
+    static boolean largeText(View view) {
+        return view.getResources().getConfiguration().fontScale >= 1.6f;
+    }
+
+    public static void stackAtLargeText(LinearLayout group) {
+        if (!largeText(group)) return;
         group.setOrientation(LinearLayout.VERTICAL);
         for (int i = 0; i < group.getChildCount(); i++) {
             View child = group.getChildAt(i);
@@ -88,8 +117,8 @@ public final class PrototypeChrome {
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         view.setImageResource(icon);
         view.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, ink)));
-        view.setBackground(rounded(context, fill, 0, size == 39 ? 11 : 5));
-        int padding = dp(context, size == 39 ? 8 : 5);
+        view.setBackground(rounded(context, fill, 0, size >= 36 ? 10 : 6));
+        int padding = dp(context, size >= 36 ? 8 : 5);
         view.setPadding(padding, padding, padding, padding);
         view.setLayoutParams(new LinearLayout.LayoutParams(dp(context, size), dp(context, size)));
         return view;

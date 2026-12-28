@@ -1,19 +1,47 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/inboxRoot" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/inbox_title" android:textSize="24sp" android:accessibilityHeading="true" />
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inbox_cache_notice" />
-        <Spinner android:id="@+id/inboxChannel" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/inbox_channel" />
-        <Spinner android:id="@+id/inboxPost" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/inbox_post" />
-        <Spinner android:id="@+id/inboxHandled" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/inbox_handled" />
-        <Button android:id="@+id/inboxReload" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inbox_reload" />
-        <Button android:id="@+id/inboxRefresh" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inbox_refresh" />
-        <Button android:id="@+id/inboxCancel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inbox_cancel" />
-        <TextView android:id="@+id/inboxContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:accessibilityLiveRegion="polite" />
-        <LinearLayout android:id="@+id/inboxRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
+        android:paddingTop="8dp" android:paddingBottom="20dp" android:divider="@drawable/sp_gap_12" android:showDividers="middle">
+      <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:divider="@drawable/sp_gap_8" android:showDividers="middle">
+          <com.google.android.material.button.MaterialButton android:id="@+id/inboxHandled" style="@style/Widget.SocialPilot.Chip"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_all" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/inboxChannel" style="@style/Widget.SocialPilot.Chip"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_channel" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/inboxPost" style="@style/Widget.SocialPilot.Chip"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_post" />
+        </LinearLayout>
+      </HorizontalScrollView>
+      <TextView android:id="@+id/inboxContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:accessibilityLiveRegion="polite" />
+      <LinearLayout android:id="@+id/inboxNotices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_8" android:showDividers="middle" android:visibility="gone" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/inboxCancel" style="@style/Widget.SocialPilot.TextButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_cancel" android:visibility="gone" />
+      <LinearLayout android:id="@+id/inboxRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+          android:divider="@drawable/sp_gap_12" android:showDividers="middle" />
+      <LinearLayout android:id="@+id/inboxEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="20dp"
+          android:divider="@drawable/sp_gap_12" android:showDividers="middle" android:visibility="gone">
+        <TextView android:id="@+id/inboxEmptyTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Headline" android:text="@string/inbox_no_matches" android:accessibilityHeading="true" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Lead" android:text="@string/inbox_no_matches_hint" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/sp_gap_8" android:showDividers="middle">
+          <com.google.android.material.button.MaterialButton android:id="@+id/inboxClearFilters" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_clear_filters" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/inboxRefresh" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_refresh_short" />
+        </LinearLayout>
       </LinearLayout>
-    </ScrollView>
+      <TextView android:id="@+id/inboxScopeNote" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:text="@string/inbox_scope_note" android:visibility="gone" />
+    </LinearLayout>
+  </ScrollView>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
+  <include android:id="@+id/workspaceNav" layout="@layout/workspace_nav" />
 </LinearLayout>

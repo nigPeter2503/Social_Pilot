@@ -1,26 +1,38 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:padding="24dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/suggestions_title" android:textSize="24sp" android:textStyle="bold" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:text="@string/suggestions_explain" />
-    <Button android:id="@+id/effectiveSuggestions" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/suggestions_effective_open" />
-    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="16dp"
-        android:hint="@string/suggestions_feed_hint">
-      <com.google.android.material.textfield.TextInputEditText android:id="@+id/feedUrlInput"
-          android:layout_width="match_parent" android:layout_height="wrap_content"
-          android:inputType="textUri" />
-    </com.google.android.material.textfield.TextInputLayout>
-    <com.google.android.material.button.MaterialButton android:id="@+id/feedRefreshButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/suggestions_refresh" />
-    <TextView android:id="@+id/suggestionStatus" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="12dp"
-        android:accessibilityLiveRegion="polite" android:text="@string/suggestions_empty" />
-    <LinearLayout android:id="@+id/suggestionList" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:orientation="vertical" />
-  </LinearLayout>
-</ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <LinearLayout android:id="@+id/suggestionTabs" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:padding="4dp" android:background="@drawable/sp_segment">
+        <com.google.android.material.button.MaterialButton android:id="@+id/feedSuggestions"
+            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="4dp"
+            android:text="@string/suggestions_tab_feed" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/effectiveSuggestions"
+            style="@style/Widget.SocialPilot.Segment" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/suggestions_tab_effective" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/feedUrlInput" android:text="@string/suggestions_feed_hint"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" app:helperText="@string/suggestions_explain">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/feedUrlInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textUri" android:hint="@string/sp_https_hint" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+      <com.google.android.material.button.MaterialButton android:id="@+id/feedRefreshButton"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/suggestions_refresh" />
+      <TextView android:id="@+id/suggestionStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Lead" android:text="@string/suggestions_empty" android:accessibilityLiveRegion="polite" />
+      <LinearLayout android:id="@+id/suggestionList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

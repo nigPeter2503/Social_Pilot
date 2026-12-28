@@ -1,0 +1,21 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:padding="6dp" android:background="@color/sp_paper">
+  <com.google.android.material.button.MaterialButton android:id="@+id/navHome"
+      style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+      android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_home"
+      app:icon="@drawable/sp_nav_home" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/navDrafts"
+      style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+      android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_nav_drafts"
+      app:icon="@drawable/sp_nav_drafts" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/openInbox"
+      style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+      android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/inbox_title"
+      app:icon="@drawable/sp_nav_comments" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
+  <com.google.android.material.button.MaterialButton android:id="@+id/my_channels_button"
+      style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
+      android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_nav_channels"
+      app:icon="@drawable/sp_nav_channels" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
+</LinearLayout>
