@@ -44,6 +44,13 @@ public final class TrustedUtcStoreDeviceTest {
         }, device, () -> key, limits).clock();
     }
     private Status refresh() { return clock(LIMITS).refresh().status(); }
+    private void assertRefusedWithoutChange(String reason) {
+        String saved = row();
+        var used = new int[1];
+        assertEquals(reason, Status.RECONCILIATION_REQUIRED, clock(LIMITS).withTrustedTime(utc -> used[0]++));
+        assertEquals("No consumer may run: " + reason, 0, used[0]);
+        assertEquals("The high-water must stay: " + reason, saved, row());
+    }
     private void pass(long ms) { elapsedMs += ms; wallMs += ms; backendMs += ms; }
     private String row() {
         try (var c = db.query("SELECT utcMs-" + T0 + ",elapsedRealtimeMs,rttMs,bootCount FROM trusted_utc")) {
@@ -115,25 +122,34 @@ public final class TrustedUtcStoreDeviceTest {
         assertEquals(saved, row());
     }
 
-    @Test public void rebootUsesDeviceTimeOnlyToRefuse() {
+    @Test public void rebootAlwaysNeedsReconciliation() {
         assertEquals(Status.VERIFIED, refresh());
-        String saved = row();
-        boot = 8; elapsedMs = 90_000; wallMs += 48 * HOUR; backendMs = wallMs + 24 * HOUR + 1;
-        assertEquals(Status.RECONCILIATION_REQUIRED, refresh());
-        assertEquals(saved, row());
-        backendMs = wallMs + 24 * HOUR;
-        assertEquals(Status.VERIFIED, refresh());
+        boot = 8; elapsedMs = 90_000; wallMs += 48 * HOUR; backendMs = wallMs + 24 * HOUR;
+        assertRefusedWithoutChange("device and backend time jumped ahead together");
+        backendMs = wallMs;
+        assertRefusedWithoutChange("device time equal to backend time is not independent proof");
+        elapsedMs = 50_100; wallMs = backendMs = T0 + RTT;
+        assertRefusedWithoutChange("deltas match by chance but the boot differs");
     }
 
-    @Test public void withoutBootCountOnlyADetectableRebootIsAccepted() {
+    @Test public void unknownBootAlwaysNeedsReconciliation() {
         boot = null;
         assertEquals(Status.VERIFIED, refresh());
         assertEquals("0/50100/100/null", row());
-        elapsedMs = 10_000; wallMs += HOUR; backendMs += HOUR;
+        elapsedMs = 51_000; wallMs = T0 + 48 * HOUR; backendMs = T0 + 1_000;
+        assertRefusedWithoutChange("uptime passed the stored mark and the drift is zero");
+        elapsedMs = 10_000; wallMs = backendMs = T0 + HOUR;
+        assertRefusedWithoutChange("uptime went back");
+        boot = 7; elapsedMs = 51_000; wallMs = backendMs = T0 + 1_000;
+        assertRefusedWithoutChange("the stored sample has no boot count");
+    }
+
+    @Test public void aBootCountThatDisappearsNeedsReconciliation() {
         assertEquals(Status.VERIFIED, refresh());
-        elapsedMs = 20_000; wallMs += HOUR; backendMs += HOUR;
-        assertEquals("Uptime already passed the stored mark: indistinguishable, so closed",
-                Status.RECONCILIATION_REQUIRED, refresh());
+        boot = null; pass(1_000);
+        assertRefusedWithoutChange("the new sample has no boot count");
+        boot = 7;
+        assertEquals("The same boot is still provable", Status.VERIFIED, refresh());
     }
 
     @Test public void implausibleFirstSampleIsNotStored() {

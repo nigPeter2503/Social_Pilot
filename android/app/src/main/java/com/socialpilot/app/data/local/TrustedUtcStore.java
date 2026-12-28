@@ -93,15 +93,18 @@ public final class TrustedUtcStore implements BackendReplyClock.Transport, Backe
         if (limits == null || now == null || next.toEpochMilli() != now.utcMs) return false;
         Sample old = stored();
         if ((old == null) != (previous == null)) return false;
-        if (old == null || rebooted(old, now)) return Math.abs(now.utcMs - device.wallMs()) <= limits.wallToleranceMs;
+        if (old == null) return Math.abs(now.utcMs - device.wallMs()) <= limits.wallToleranceMs;
+        if (!sameBoot(old, now)) return false;
         long drift = (now.utcMs - old.utcMs) - (now.elapsedMs - old.elapsedMs);
         return Math.abs(drift) <= limits.jumpToleranceMs + old.rttMs + now.rttMs;
     }
 
-    /** Without boot counts an unnoticed reboot fails the drift comparison, so the gate stays closed. */
-    private static boolean rebooted(Sample old, Sample now) {
-        if (old.boot != null && now.boot != null) return !old.boot.equals(now.boot);
-        return now.elapsedMs < old.elapsedMs;
+    /**
+     * Monotonic time proves continuity only inside one boot, and only a reported boot count identifies it.
+     * After a reboot, or when the count is missing (API 23), device time is no independent proof: reconcile.
+     */
+    private static boolean sameBoot(Sample old, Sample now) {
+        return old.boot != null && old.boot.equals(now.boot) && now.elapsedMs >= old.elapsedMs;
     }
 
     @Override public void save(Instant utc) {

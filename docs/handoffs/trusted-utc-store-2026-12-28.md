@@ -23,13 +23,17 @@ Dùng `store.clock()` thay cho `transport.clock(...)`, vì phép so cần mốc 
 | Bảng trống nhưng còn attempt, claim, receipt, quota, marker, lần ngắt đã có giờ hoặc khóa reply | `STORAGE_UNAVAILABLE`, không gửi yêu cầu, chờ đối soát |
 | Chỉ có bản nháp hoặc lần ngắt chưa có giờ | Vẫn là cài mới |
 | Cùng lần boot, UTC lệch monotonic quá ngưỡng cộng RTT hai mẫu | `RECONCILIATION_REQUIRED`, không lưu |
-| Sau reboot, UTC lệch giờ máy quá ngưỡng | `RECONCILIATION_REQUIRED`, không lưu |
-| API 23, không phân biệt được reboot | `RECONCILIATION_REQUIRED` |
+| Đã có mốc và máy đã reboot | `RECONCILIATION_REQUIRED`, không lưu, kể cả khi UTC khớp giờ máy |
+| Đã có mốc, thiếu bootCount ở một trong hai mẫu (API 23) | `RECONCILIATION_REQUIRED`, không lưu, kể cả khi UTC khớp monotonic |
 | Giờ lùi so với mốc đã lưu | `ROLLBACK` |
 | `limits` là `null` (chưa có ngưỡng production) | Từ chối mọi mẫu |
 
 Giờ máy chỉ dùng để từ chối, không bao giờ dùng để chấp nhận một bước nhảy.
 Không có hàm đặt lại mốc: đặt lại là thao tác đối soát có người xác nhận.
+
+**Hệ quả cần biết trước khi nối:** mỗi lần máy khởi động lại, cổng đóng cho tới khi có bước đối soát.
+Trên API 23, chỉ mẫu đầu tiên được nhận. Bước đối soát chưa có trong app. Cần chốt căn cứ độc lập và ai xác nhận
+trước khi mở reply, quota live hoặc dọn marker.
 
 ## Thứ tự bắt buộc khi nối
 
@@ -37,7 +41,9 @@ Lấy và lưu mẫu UTC đầu tiên trước, sau đó mới gọi `provisionF
 
 ## Còn chờ
 
-- Ngưỡng production do Minh chốt sau khi đo QA (#173). Mức đề xuất trong review là 2 giây và 24 giờ; test dùng hai số này làm fixture.
+- Ngưỡng production do Minh chốt sau khi đo QA (#173). Mức dùng cho QA là 2 giây cộng RTT hai mẫu trong cùng lần boot, và 24 giờ so với giờ máy cho mẫu đầu tiên.
+  Khi đo, ghi riêng độ lệch UTC, RTT và kết quả nhận mẫu. Production giữ `limits = null` cho tới khi chốt.
+- Căn cứ đối soát sau reboot và khi thiếu bootCount.
 - Origin HTTPS đã duyệt và kết quả đo QA.
 
 Chưa nối vào `AppContainer`. Gate reply, quota live và dọn marker vẫn đóng.
