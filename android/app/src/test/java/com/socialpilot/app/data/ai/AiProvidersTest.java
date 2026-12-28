@@ -174,6 +174,33 @@ public final class AiProvidersTest {
         assertTrue(end(run(open(), request(OPENAI))).mayHaveDispatched);
     }
 
+    @Test public void handshakeThatFailsOrNeverAnswersIsAFailedConnectionWithoutDispatch() throws Exception {
+        for (boolean answers : new boolean[] {true, false}) {
+            try (HandshakePeer peer = new HandshakePeer(answers)) {
+                List<AiEvent> events = run(peer.provider(300), request(OPENAI));
+                assertFailure(events, CONNECTION_FAILED, false);
+                assertFalse("answers=" + answers, end(events).mayHaveDispatched);
+                assertTrue(peer.reached.await(1, TimeUnit.SECONDS));
+            }
+        }
+    }
+
+    @Test public void cancelDuringTheHandshakeIsNotDispatched() throws Exception {
+        List<AiEvent> events = new ArrayList<>();
+        ExecutorService worker = Executors.newSingleThreadExecutor();
+        try (HandshakePeer peer = new HandshakePeer(false)) {
+            AiProvider.Attempt attempt = peer.provider(30_000).prepare(request(OPENAI), events::add);
+            Future<?> running = worker.submit(attempt);
+            assertTrue(peer.reached.await(5, TimeUnit.SECONDS));
+            attempt.cancel();
+            running.get(2, TimeUnit.SECONDS);
+            assertEquals(CANCELLED, end(events).type);
+            assertFalse(end(events).mayHaveDispatched);
+        } finally {
+            worker.shutdownNow();
+        }
+    }
+
     @Test public void connectionInterruptedAndMissingTerminalCannotComplete() {
         server.enqueue(sse().setBody(frame(String.format(OPEN_DELTA, "prefix"))));
         assertFailure(run(open(), request(OPENAI)), INCOMPLETE, true);
@@ -307,6 +334,40 @@ public final class AiProvidersTest {
     @Test public void readTimeoutIsDistinctFromCancellation() {
         server.enqueue(sse().setBody(frame(OPEN_DONE)).setBodyDelay(3, TimeUnit.SECONDS));
         assertFailure(run(open(100), request(OPENAI)), TIMEOUT, false);
+    }
+
+    /** Accepts TCP and reads the TLS hello, then answers in plain text or stays silent. No HTTP request can arrive. */
+    private static final class HandshakePeer implements AutoCloseable {
+        final CountDownLatch reached = new CountDownLatch(1);
+        private final CountDownLatch closed = new CountDownLatch(1);
+        private final java.net.ServerSocket socket = new java.net.ServerSocket(0, 1,
+                java.net.InetAddress.getByName("127.0.0.1"));
+
+        HandshakePeer(boolean answers) throws java.io.IOException {
+            Thread peer = new Thread(() -> {
+                try (java.net.Socket client = socket.accept()) {
+                    if (client.getInputStream().read() < 0) return;
+                    reached.countDown();
+                    if (answers) client.getOutputStream().write("HTTP/1.1 400 Bad\r\n\r\n".getBytes(
+                            java.nio.charset.StandardCharsets.US_ASCII));
+                    closed.await(10, TimeUnit.SECONDS);
+                } catch (java.io.IOException | InterruptedException ended) {
+                    // The attempt closed the connection first.
+                }
+            }, "handshake-peer");
+            peer.setDaemon(true);
+            peer.start();
+        }
+
+        AiProvider provider(long timeoutMillis) {
+            return new OpenAiProvider(okhttp3.HttpUrl.get("https://127.0.0.1:" + socket.getLocalPort()
+                    + "/v1/responses"), () -> KEY, models(OPENAI), timeoutMillis);
+        }
+
+        @Override public void close() throws java.io.IOException {
+            closed.countDown();
+            socket.close();
+        }
     }
 
     private void enqueueError(int status, String body) {

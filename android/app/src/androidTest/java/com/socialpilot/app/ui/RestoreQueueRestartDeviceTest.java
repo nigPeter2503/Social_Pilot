@@ -52,19 +52,14 @@ public final class RestoreQueueRestartDeviceTest {
             for (int i = 0; i < 200 && restore[0] == null; i++) {
                 screen.onActivity(activity -> {
                     LinearLayout entries = activity.findViewById(R.id.historyEntries);
-                    for (int index = 0; index < entries.getChildCount(); index++) {
-                        var view = entries.getChildAt(index);
-                        if (view instanceof Button && view.getContentDescription() != null
-                                && view.getContentDescription().toString().contains(first)
-                                && activity.getString(R.string.history_restore).contentEquals(((Button) view).getText())) restore[0] = (Button) view;
-                    }
+                    restore[0] = entries.findViewWithTag("restore-" + first);
                 });
                 if (restore[0] == null) Thread.sleep(20);
             }
             assertNotNull(restore[0]);
-            onView(androidx.test.espresso.matcher.ViewMatchers.withContentDescription(
-                    context.getString(R.string.history_view_image) + " " + first)).perform(click());
-            onView(withText(android.R.string.ok)).inRoot(isDialog()).perform(click());
+            onView(androidx.test.espresso.matcher.ViewMatchers.withTagValue(
+                    org.hamcrest.Matchers.is((Object) ("image-" + first)))).perform(click());
+            onView(withText(R.string.sp_close)).inRoot(isDialog()).perform(click());
             screen.onActivity(activity -> restore[0].performClick());
             if ("true".equals(InstrumentationRegistry.getArguments().getString("sp040Capture"))) {
                 var instrumentation = InstrumentationRegistry.getInstrumentation();

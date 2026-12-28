@@ -15,11 +15,11 @@ public class ReportUiDeviceTest {
                 var source=ReportStoreDeviceTest.source("a",1,"ui-qa");var envelope=ReportStoreDeviceTest.envelope(source);
                 var selection=new WeeklyReportController.Selection("a",1,source.query.start,source.query.zone,"vi");
                 method.invoke(activity,new WeeklyReportController.State(WeeklyReportController.Status.READY,selection,envelope,null));
-                String text=allText(activity.getWindow().getDecorView());assertTrue(text.contains("30 COUNT"));assertTrue(text.contains(source.included.get(0).id));
+                String text=allText(activity.getWindow().getDecorView());assertTrue(text.contains("30 definition"));assertFalse("Raw source ids belong in the sources dialog",text.contains(source.included.get(0).id));
                 var decor=activity.getWindow().getDecorView();decor.findViewById(android.R.id.content).requestLayout();var bitmap=android.graphics.Bitmap.createBitmap(decor.getWidth(),decor.getHeight(),android.graphics.Bitmap.Config.ARGB_8888);decor.draw(new android.graphics.Canvas(bitmap));
                 try(var out=new java.io.FileOutputStream(new java.io.File(activity.getFilesDir(),"sp050-report-synthetic.png"))){bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}finally{bitmap.recycle();}
                 method.invoke(activity,new WeeklyReportController.State(WeeklyReportController.Status.UNAVAILABLE,selection,null,"SOURCE_UNAVAILABLE"));
-                assertFalse(allText(activity.getWindow().getDecorView()).contains("30 COUNT"));
+                assertFalse(allText(activity.getWindow().getDecorView()).contains("30 definition"));
             }catch(Exception failure){throw new AssertionError(failure);}});
         }
     }

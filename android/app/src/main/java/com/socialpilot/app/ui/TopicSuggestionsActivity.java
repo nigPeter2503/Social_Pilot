@@ -14,6 +14,7 @@ import com.socialpilot.app.SocialPilotApplication;
 import com.socialpilot.app.core.NetworkStatus;
 import com.socialpilot.app.data.repository.FeedSuggestionCache;
 import com.socialpilot.app.data.repository.FeedSuggestionRepository;
+import com.socialpilot.app.databinding.ActivityTopicSuggestionsBinding;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
@@ -39,13 +40,19 @@ public final class TopicSuggestionsActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_topic_suggestions);
-        feedInput = findViewById(R.id.feedUrlInput);
-        refresh = findViewById(R.id.feedRefreshButton);
-        status = findViewById(R.id.suggestionStatus);
-        list = findViewById(R.id.suggestionList);
+        var binding = ActivityTopicSuggestionsBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
+        PrototypeChrome.stackAtLargeText(binding.suggestionTabs);
+        binding.header.headerTitle.setText(R.string.suggestions_title);
+        binding.header.headerBack.setOnClickListener(view -> finish());
+        binding.feedSuggestions.setSelected(true);
+        feedInput = binding.feedUrlInput;
+        refresh = binding.feedRefreshButton;
+        status = binding.suggestionStatus;
+        list = binding.suggestionList;
         cache = new FeedSuggestionCache(this);
-        findViewById(R.id.effectiveSuggestions).setOnClickListener(view -> effective.launch(
+        binding.effectiveSuggestions.setOnClickListener(view -> effective.launch(
                 new Intent(this, AnalyticsDashboardActivity.class).putExtra(AnalyticsDashboardActivity.PICK_TOPIC, true)));
         if (savedInstanceState == null) feedInput.setText(cache.lastFeedUrl());
         showCache();
@@ -126,19 +133,18 @@ public final class TopicSuggestionsActivity extends AppCompatActivity {
             return;
         }
         for (FeedSuggestionRepository.Item item : items) {
-            Button option = new Button(this);
-            String when = item.publishedAtMillis > 0 ? " · " + DateFormat.getDateTimeInstance()
-                    .format(new Date(item.publishedAtMillis)) : "";
-            option.setText(item.title + when + "\n"
-                    + getString(R.string.suggestions_source, item.url));
-            option.setContentDescription(getString(R.string.suggestions_use) + " " + item.title);
-            option.setOnClickListener(view -> {
+            String when = item.publishedAtMillis > 0 ? DateFormat.getDateInstance(DateFormat.SHORT)
+                    .format(new Date(item.publishedAtMillis)) : null;
+            String host = android.net.Uri.parse(item.url).getHost();
+            String source = getString(R.string.suggestions_source, host == null ? item.url : host);
+            var option = UiKit.linkRow(list, R.drawable.sp_nav_drafts, item.title,
+                    when == null ? source : source + ", " + when, view -> {
                 if (!item.feedUrl.equals(String.valueOf(feedInput.getText()).trim())) return;
                 setResult(RESULT_OK, new Intent().putExtra(TOPIC, item.title)
                         .putExtra(SOURCE_URL, item.url));
                 finish();
             });
-            list.addView(option);
+            option.getRoot().setContentDescription(getString(R.string.suggestions_use) + " " + item.title);
         }
     }
 }

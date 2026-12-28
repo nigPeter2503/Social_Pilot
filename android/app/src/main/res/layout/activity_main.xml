@@ -9,37 +9,33 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
         android:focusableInTouchMode="true">
-      <Button android:id="@+id/openInbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_title" />
       <LinearLayout android:id="@+id/homePanel" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_home" android:textAppearance="@style/TextAppearance.SocialPilot.Title"
-            android:accessibilityHeading="true" />
         <LinearLayout android:id="@+id/homeIntro" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="20dp"
-            android:orientation="vertical" android:padding="18dp" android:background="@drawable/sp_hero">
-          <LinearLayout android:id="@+id/homeMarks" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:orientation="horizontal"
-              android:importantForAccessibility="noHideDescendants" />
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp" android:background="@drawable/sp_hero">
           <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:text="@string/sp_home_pitch"
-              android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:layout_marginTop="10dp"
-              android:textColor="@color/sp_hero_ink" />
-          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:text="@string/sp_home_hint" android:textAppearance="@style/TextAppearance.SocialPilot.Lead"
-              android:id="@+id/homeIntroHint" android:layout_marginTop="8dp"
-              android:textColor="@color/sp_hero_muted" />
-          <com.google.android.material.button.MaterialButton android:id="@+id/homeCreateBrief"
-              android:layout_width="wrap_content" android:layout_height="wrap_content"
-              android:text="@string/sp_brief_create" android:layout_marginTop="12dp" app:icon="@drawable/sp_plus"
-              app:iconGravity="textStart" />
+              android:text="@string/sp_home_pitch" android:accessibilityHeading="true"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Headline" android:textColor="@color/sp_hero_ink" />
+          <TextView android:id="@+id/homeIntroHint" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/sp_home_hint"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Lead" android:textColor="@color/sp_hero_muted" />
+          <com.google.android.material.chip.ChipGroup android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:layout_marginTop="12dp"
+              app:chipSpacingHorizontal="8dp" app:chipSpacingVertical="0dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/homeCreateBrief"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/sp_brief_create" app:icon="@drawable/sp_plus" app:iconGravity="textStart" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/homeSuggestions"
+                style="@style/Widget.SocialPilot.TextButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/suggestions_title" />
+          </com.google.android.material.chip.ChipGroup>
         </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/offline_draft_ready"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:id="@+id/networkStatus"
-            android:layout_marginTop="10dp" android:visibility="gone" />
+        <TextView android:id="@+id/networkStatus" style="@style/Widget.SocialPilot.Message"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:text="@string/offline_draft_ready" android:visibility="gone" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="22dp" android:gravity="center_vertical">
+            android:layout_marginTop="12dp" android:gravity="center_vertical" android:minHeight="48dp">
           <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
               android:text="@string/sp_home_drafts" android:textAppearance="@style/TextAppearance.SocialPilot.Section"
               android:accessibilityHeading="true" />
@@ -50,7 +46,7 @@
         <LinearLayout android:id="@+id/homeBriefs" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="vertical" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="22dp" android:gravity="center_vertical">
+            android:layout_marginTop="12dp" android:gravity="center_vertical" android:minHeight="48dp">
           <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
               android:text="@string/sp_home_channels" android:textAppearance="@style/TextAppearance.SocialPilot.Section"
               android:accessibilityHeading="true" />
@@ -60,119 +56,98 @@
         </LinearLayout>
         <LinearLayout android:id="@+id/homeConnections" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="vertical" />
+        <include android:id="@+id/homeMetrics" layout="@layout/item_link_row" />
       </LinearLayout>
 
       <LinearLayout android:id="@+id/connectPanel" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_connect_heading"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Title" android:id="@+id/connectHeading"
-            android:accessibilityHeading="true" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_connect_min" android:textAppearance="@style/TextAppearance.SocialPilot.Lead"
-            android:id="@+id/connectLead" android:layout_marginTop="8dp" />
-        <TextView android:id="@+id/connectSummary" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="16dp"
-            android:background="@drawable/sp_inset" android:padding="12dp" android:gravity="top"
-            android:drawableStart="@drawable/sp_info" android:drawableTint="@color/sp_ink" android:drawablePadding="8dp"
-            android:textSize="13sp" android:textAppearance="@style/TextAppearance.SocialPilot.Body"
-            android:accessibilityLiveRegion="polite" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:orientation="vertical"
-            android:background="@drawable/sp_card" android:padding="16dp">
+        <TextView android:id="@+id/connectLead" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/sp_connect_min" android:textAppearance="@style/TextAppearance.SocialPilot.Lead" />
+        <LinearLayout style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp">
           <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top">
-            <ImageView android:layout_width="39dp" android:layout_height="39dp"
-                android:layout_marginEnd="10dp" android:padding="8dp" android:contentDescription="@null"
+            <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                android:layout_marginEnd="12dp" android:padding="8dp" android:contentDescription="@null"
                 android:background="@drawable/sp_tile_facebook" android:src="@drawable/sp_facebook"
                 app:tint="@color/sp_facebook_mark" />
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:orientation="vertical">
               <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:text="@string/agent_facebook"
-                  android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:textSize="16sp"
-                  android:accessibilityHeading="true" />
-              <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:text="@string/sp_connect_facebook"
-                  android:textAppearance="@style/TextAppearance.SocialPilot.Support"
-                  android:id="@+id/facebookConnectAccount" android:layout_marginTop="2dp" />
-              <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:text="@string/facebook_not_connected"
-                  android:textAppearance="@style/TextAppearance.SocialPilot.Label"
-                  android:id="@+id/facebookPageStatus" android:layout_marginTop="4dp" android:textSize="13sp" />
+                  android:text="@string/agent_facebook" android:accessibilityHeading="true"
+                  android:textAppearance="@style/TextAppearance.SocialPilot.Section" />
+              <TextView android:id="@+id/facebookConnectAccount" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                  android:text="@string/sp_connect_facebook" android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+              <TextView android:id="@+id/facebookPageStatus" style="@style/Widget.SocialPilot.Badge"
+                  android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                  android:text="@string/facebook_not_connected" />
             </LinearLayout>
           </LinearLayout>
-          <TextView android:id="@+id/facebookConnectMessage" android:layout_width="match_parent"
-              android:layout_height="wrap_content" android:layout_marginTop="12dp"
-              android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:textColor="@color/sp_warning"
-              android:background="@drawable/sp_flag" android:padding="10dp"
+          <TextView android:id="@+id/facebookConnectMessage" style="@style/Widget.SocialPilot.Message"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textColor="@color/sp_warning" android:background="@drawable/sp_flag"
+              android:drawableStart="@drawable/sp_warn" android:drawableTint="@color/sp_warning"
               android:accessibilityLiveRegion="polite" android:visibility="gone" />
           <com.google.android.material.button.MaterialButton android:id="@+id/connectFacebookButton"
-              style="@style/Widget.SocialPilot.Outline" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:text="@string/sp_connect_facebook_action"
-              android:layout_marginTop="8dp" />
+              style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:text="@string/sp_connect_facebook_action" />
           <com.google.android.material.button.MaterialButton android:id="@+id/facebookConnectionDetails"
               style="@style/Widget.SocialPilot.TextButton" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:text="@string/channel_connection_details"
-              android:layout_marginTop="8dp" android:visibility="gone" />
+              android:layout_height="wrap_content" android:layout_marginStart="-8dp" android:layout_marginBottom="-8dp"
+              android:text="@string/channel_connection_details" android:visibility="gone" />
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:orientation="vertical"
-            android:background="@drawable/sp_card" android:padding="16dp">
+        <LinearLayout style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp">
           <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top">
-            <ImageView android:layout_width="39dp" android:layout_height="39dp"
-                android:layout_marginEnd="10dp" android:padding="8dp" android:contentDescription="@null"
+            <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                android:layout_marginEnd="12dp" android:padding="8dp" android:contentDescription="@null"
                 android:background="@drawable/sp_tile_instagram" android:src="@drawable/sp_instagram"
                 app:tint="@color/sp_instagram_mark" />
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:orientation="vertical">
               <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:text="@string/agent_instagram"
-                  android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:textSize="16sp"
-                  android:accessibilityHeading="true" />
-              <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:text="@string/sp_connect_instagram"
-                  android:textAppearance="@style/TextAppearance.SocialPilot.Support"
-                  android:id="@+id/instagramConnectAccount" android:layout_marginTop="2dp" />
-              <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:text="@string/instagram_not_connected"
-                  android:textAppearance="@style/TextAppearance.SocialPilot.Label"
-                  android:id="@+id/instagramAccountStatus" android:layout_marginTop="4dp" android:textSize="13sp" />
+                  android:text="@string/agent_instagram" android:accessibilityHeading="true"
+                  android:textAppearance="@style/TextAppearance.SocialPilot.Section" />
+              <TextView android:id="@+id/instagramConnectAccount" android:layout_width="match_parent"
+                  android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                  android:text="@string/sp_connect_instagram" android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+              <TextView android:id="@+id/instagramAccountStatus" style="@style/Widget.SocialPilot.Badge"
+                  android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                  android:text="@string/instagram_not_connected" />
             </LinearLayout>
           </LinearLayout>
-          <TextView android:id="@+id/instagramConnectMessage" android:layout_width="match_parent"
-              android:layout_height="wrap_content" android:layout_marginTop="12dp"
-              android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:textColor="@color/sp_warning"
-              android:background="@drawable/sp_flag" android:padding="10dp"
+          <TextView android:id="@+id/instagramConnectMessage" style="@style/Widget.SocialPilot.Message"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textColor="@color/sp_warning" android:background="@drawable/sp_flag"
+              android:drawableStart="@drawable/sp_warn" android:drawableTint="@color/sp_warning"
               android:accessibilityLiveRegion="polite" android:visibility="gone" />
           <com.google.android.material.button.MaterialButton android:id="@+id/connectInstagramButton"
-              style="@style/Widget.SocialPilot.Outline" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:text="@string/connect_instagram"
-              android:layout_marginTop="8dp" />
+              style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:text="@string/connect_instagram" />
           <com.google.android.material.button.MaterialButton android:id="@+id/instagramConnectionDetails"
               style="@style/Widget.SocialPilot.TextButton" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:text="@string/channel_connection_details"
-              android:layout_marginTop="8dp" android:visibility="gone" />
+              android:layout_height="wrap_content" android:layout_marginStart="-8dp" android:layout_marginBottom="-8dp"
+              android:text="@string/channel_connection_details" android:visibility="gone" />
         </LinearLayout>
       </LinearLayout>
 
       <LinearLayout android:id="@+id/briefPanel" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <TextView android:id="@+id/briefLead" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/sp_brief_hint" android:textAppearance="@style/TextAppearance.SocialPilot.Lead" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_brief_title"
-            android:textAppearance="@style/TextAppearance.SocialPilot.Title" android:id="@+id/briefHeading"
-            android:accessibilityHeading="true" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_brief_hint" android:textAppearance="@style/TextAppearance.SocialPilot.Lead"
-            android:id="@+id/briefLead" android:layout_marginTop="8dp" />
-        <com.google.android.material.textfield.TextInputLayout android:id="@+id/topicLayout" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="18dp" android:hint="@string/sp_brief_subject"
+            android:layout_marginTop="16dp" android:labelFor="@+id/topicInput" android:text="@string/sp_brief_subject"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/topicLayout"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
             app:helperText="@string/brief_topic_help">
           <com.google.android.material.textfield.TextInputEditText android:id="@+id/topicInput"
               android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:inputType="textMultiLine|textCapSentences" android:minLines="3" android:gravity="top" />
+              android:inputType="textMultiLine|textCapSentences" android:minLines="2" android:gravity="top" />
         </com.google.android.material.textfield.TextInputLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="@string/sp_brief_channels" android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:layout_marginTop="16dp" android:accessibilityHeading="true" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="@string/sp_brief_channels" android:textAppearance="@style/TextAppearance.SocialPilot.Label"
+            android:accessibilityHeading="true" />
         <TextView android:id="@+id/targetStatus" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="8dp"
             android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:text="@string/no_target_available" />
@@ -180,68 +155,77 @@
             android:layout_width="match_parent" android:layout_height="wrap_content" />
         <com.google.android.material.button.MaterialButton android:id="@+id/briefConnect"
             style="@style/Widget.SocialPilot.TextButton" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="@string/sp_intro_start"
+            android:layout_height="wrap_content" android:layout_marginStart="-8dp" android:text="@string/sp_intro_start"
             app:icon="@drawable/sp_nav_channels" app:iconTint="@color/sp_accent" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="@string/sp_brief_details" android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:layout_marginTop="16dp" android:accessibilityHeading="true" />
+            android:layout_marginTop="16dp" android:labelFor="@+id/goalInput" android:text="@string/goal_hint"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/goalLayout"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:hint="@string/goal_hint">
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
           <com.google.android.material.textfield.TextInputEditText android:id="@+id/goalInput"
               android:layout_width="match_parent" android:layout_height="wrap_content"
               android:inputType="textCapSentences" />
         </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:labelFor="@+id/audienceInput" android:text="@string/audience_hint"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/audienceLayout"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:hint="@string/audience_hint">
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
           <com.google.android.material.textfield.TextInputEditText android:id="@+id/audienceInput"
               android:layout_width="match_parent" android:layout_height="wrap_content"
               android:inputType="textCapSentences" />
         </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:labelFor="@+id/toneInput" android:text="@string/tone_hint"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/toneLayout"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:hint="@string/tone_hint">
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
           <com.google.android.material.textfield.TextInputEditText android:id="@+id/toneInput"
               android:layout_width="match_parent" android:layout_height="wrap_content"
               android:inputType="textCapSentences" />
         </com.google.android.material.textfield.TextInputLayout>
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp"
-            android:background="@color/sp_border" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/briefLanguageToggle"
-            style="@style/Widget.SocialPilot.TextButton" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@string/sp_brief_language_source"
-            android:gravity="start|center_vertical" app:icon="@drawable/sp_next" app:iconTint="@color/sp_accent" />
+        <include android:id="@+id/briefLanguageToggle" layout="@layout/item_link_row"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" />
         <LinearLayout android:id="@+id/briefLanguageFields" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:layout_marginTop="16dp" android:text="@string/content_language" />
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+              android:text="@string/content_language" android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
           <RadioGroup android:id="@+id/contentLanguageGroup" android:layout_width="match_parent"
-              android:layout_height="wrap_content" android:orientation="vertical">
-            <RadioButton android:id="@+id/contentLanguageVi" android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/language_vi" android:checked="true" />
-            <RadioButton android:id="@+id/contentLanguageEn" android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/language_en" />
-          </RadioGroup>
-          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:text="@string/sp_brief_sources" android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:layout_marginTop="16dp" android:accessibilityHeading="true" />
-          <com.google.android.material.textfield.TextInputLayout android:id="@+id/sourceLayout"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal"
+            android:padding="4dp" android:background="@drawable/sp_segment">
+          <RadioButton android:id="@+id/contentLanguageVi" style="@style/Widget.SocialPilot.RadioSegment"
+              android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+              android:text="@string/language_vi" android:checked="true" />
+          <RadioButton android:id="@+id/contentLanguageEn" style="@style/Widget.SocialPilot.RadioSegment"
+              android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+              android:text="@string/language_en" />
+        </RadioGroup>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:labelFor="@+id/sourceInput" android:text="@string/sp_brief_sources"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/sourceLayout"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            app:helperText="@string/sp_brief_source_help">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/sourceInput"
               android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:layout_marginTop="12dp" android:hint="@string/sp_brief_source_label" app:helperText="@string/sp_brief_source_help">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/sourceInput"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:inputType="textMultiLine" />
-          </com.google.android.material.textfield.TextInputLayout>
+              android:inputType="textMultiLine" />
+        </com.google.android.material.textfield.TextInputLayout>
           <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/sourceUrlSwitch"
               android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:minHeight="48dp" android:text="@string/source_is_url" />
-          <com.google.android.material.button.MaterialButton android:id="@+id/inspectSourceButton"
-              style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-              android:layout_height="wrap_content" android:text="@string/source_inspect" />
-          <com.google.android.material.button.MaterialButton android:id="@+id/openSuggestionsButton"
-              style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
-              android:layout_height="wrap_content" android:text="@string/suggestions_open" />
-          <TextView android:id="@+id/sourceImportStatus" android:layout_width="match_parent"
-              android:layout_height="wrap_content" />
+              android:minHeight="48dp" android:text="@string/source_is_url"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Body" />
+          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:orientation="vertical" android:divider="@drawable/sp_gap_8" android:showDividers="middle">
+            <com.google.android.material.button.MaterialButton android:id="@+id/inspectSourceButton"
+                style="@style/Widget.SocialPilot.Outline" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/source_inspect" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/openSuggestionsButton"
+                style="@style/Widget.SocialPilot.TextButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/suggestions_open" />
+            <TextView android:id="@+id/sourceImportStatus" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+          </LinearLayout>
         </LinearLayout>
         <TextView android:id="@+id/briefSelection" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="12dp"
@@ -250,140 +234,149 @@
             android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
           <LinearLayout android:id="@+id/briefActionGroup" android:layout_width="match_parent"
               android:layout_height="wrap_content" android:orientation="vertical">
-          <com.google.android.material.button.MaterialButton android:id="@+id/createAiDraft"
-              android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:text="@string/sp_brief_run" app:icon="@drawable/sp_spark" app:iconGravity="textStart" />
-          <com.google.android.material.button.MaterialButton android:id="@+id/saveButton"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content" android:text="@string/sp_brief_save" app:icon="@drawable/sp_archive" app:iconGravity="textStart" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/createAiDraft"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/sp_brief_run" app:icon="@drawable/sp_spark" app:iconGravity="textStart" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/saveButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/sp_brief_save" />
           </LinearLayout>
         </LinearLayout>
       </LinearLayout>
 
       <LinearLayout android:id="@+id/draftsPanel" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="@string/sp_nav_drafts" android:textAppearance="@style/TextAppearance.SocialPilot.Title" android:accessibilityHeading="true" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/sp_drafts_hint" android:textAppearance="@style/TextAppearance.SocialPilot.Lead"
-            android:layout_marginTop="8dp" android:layout_marginBottom="16dp" />
-        <TextView android:id="@+id/draftList" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="12dp"
-            android:text="@string/empty" android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+        <LinearLayout android:id="@+id/draftList" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/sp_drafts_empty" android:accessibilityHeading="true"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Headline" />
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:layout_marginTop="8dp" android:text="@string/sp_drafts_hint"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Lead" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/draftsCreateBrief"
+              style="@style/Widget.SocialPilot.Outline" android:layout_width="wrap_content"
+              android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/sp_brief_create"
+              app:icon="@drawable/sp_plus" />
+        </LinearLayout>
         <LinearLayout android:id="@+id/briefEditorList" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="vertical" />
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:divider="@drawable/sp_gap_12" android:showDividers="middle" />
+        <LinearLayout android:id="@+id/legacyDrafts" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:text="@string/legacy_drafts" android:textAppearance="@style/TextAppearance.SocialPilot.Section"
+            android:accessibilityHeading="true" />
+          <TextView android:id="@+id/legacyDraftList" android:layout_width="match_parent"
+              android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/empty"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Body" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <LinearLayout android:id="@+id/publishPanel" android:layout_width="match_parent"
+          android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <TextView android:id="@+id/instagramPublishTarget" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Section" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="@string/legacy_drafts" android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:layout_marginTop="16dp" android:accessibilityHeading="true" />
-        <TextView android:id="@+id/legacyDraftList" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@string/empty" />
+            android:layout_marginTop="0dp" android:labelFor="@+id/instagramImageUrl" android:text="@string/instagram_image_url"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/instagramImageLayout"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            app:helperText="@string/sp_publish_image_help">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/instagramImageUrl"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:hint="@string/sp_https_hint"
+              android:inputType="textUri" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:labelFor="@+id/instagramCaption" android:text="@string/instagram_caption"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/instagramCaptionLayout"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/instagramCaption"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textMultiLine|textCapSentences" android:minLines="3" android:gravity="top" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/instagramPublishStatus" style="@style/Widget.SocialPilot.Message"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:accessibilityLiveRegion="polite" android:text="@string/instagram_publish_hint" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="vertical"
+            android:divider="@drawable/sp_gap_8" android:showDividers="middle">
+          <com.google.android.material.button.MaterialButton android:id="@+id/instagramConfirmPrior"
+              style="@style/Widget.SocialPilot.Outline"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/instagram_confirm_prior" android:visibility="gone" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/instagramOpen"
+              style="@style/Widget.SocialPilot.Outline"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/instagram_open" android:visibility="gone" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/instagramReconcile"
+              style="@style/Widget.SocialPilot.TextButton"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:text="@string/instagram_reconcile" />
+        </LinearLayout>
       </LinearLayout>
 
       <LinearLayout android:id="@+id/settingsPanel" android:layout_width="match_parent"
           android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:text="@string/sp_settings" android:textAppearance="@style/TextAppearance.SocialPilot.Title" android:accessibilityHeading="true" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:text="@string/app_language" />
+            android:text="@string/app_language" android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
         <!-- LocaleManager/AppCompat owns this selection. Restoring old radio state can undo a locale change. -->
         <RadioGroup android:id="@+id/appLanguageGroup" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="horizontal" android:saveEnabled="false">
-          <RadioButton android:id="@+id/appLanguageVi" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:text="@string/language_vi" android:saveEnabled="false" />
-          <RadioButton android:id="@+id/appLanguageEn" android:layout_width="wrap_content"
-              android:layout_height="wrap_content" android:text="@string/language_en" android:saveEnabled="false" />
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal"
+            android:padding="4dp" android:background="@drawable/sp_segment" android:saveEnabled="false">
+          <RadioButton android:id="@+id/appLanguageVi" style="@style/Widget.SocialPilot.RadioSegment"
+              android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+              android:text="@string/language_vi" android:saveEnabled="false" />
+          <RadioButton android:id="@+id/appLanguageEn" style="@style/Widget.SocialPilot.RadioSegment"
+              android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+              android:text="@string/language_en" android:saveEnabled="false" />
         </RadioGroup>
-        <com.google.android.material.button.MaterialButton android:id="@+id/openDashboardButton"
-            style="@style/Widget.SocialPilot.Outline"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/analytics_title" android:layout_marginTop="16dp" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/openAiKeysButton"
-            style="@style/Widget.SocialPilot.Outline"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:text="@string/open_ai_keys" />
-        <TextView android:id="@+id/instagramPublishTitle"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:text="@string/instagram_publish_title"
-            android:textSize="20sp" android:textStyle="bold" />
-        <TextView android:id="@+id/instagramPublishTarget"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:visibility="gone" />
-        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="12dp"
-            android:hint="@string/instagram_image_url">
-          <com.google.android.material.textfield.TextInputEditText android:id="@+id/instagramImageUrl"
-              android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:inputType="textUri" />
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="8dp"
-            android:hint="@string/instagram_caption">
-          <com.google.android.material.textfield.TextInputEditText android:id="@+id/instagramCaption"
-              android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:inputType="textMultiLine|textCapSentences" android:minLines="2" />
-        </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.button.MaterialButton android:id="@+id/instagramApprove"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:text="@string/instagram_approve" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/instagramPublish"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/instagram_publish" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/instagramReconcile"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/instagram_reconcile" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/instagramConfirmPrior"
-            style="@style/Widget.SocialPilot.Outline"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/instagram_confirm_prior" android:visibility="gone" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/instagramOpen"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/instagram_open" />
-        <TextView android:id="@+id/instagramPublishStatus" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="8dp"
-            android:accessibilityLiveRegion="polite" android:text="@string/instagram_publish_hint" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/openPrototype"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:text="@string/open_prototype" />
+        <Space android:layout_width="match_parent" android:layout_height="20dp" />
+        <include android:id="@+id/openAiKeysButton" layout="@layout/item_link_row" />
+        <include android:id="@+id/openDashboardButton" layout="@layout/item_link_row" />
+        <include android:id="@+id/openWeeklyReport" layout="@layout/item_link_row" />
+        <include android:id="@+id/openChannelAccounts" layout="@layout/item_link_row" />
       </LinearLayout>
+
     </LinearLayout>
   </ScrollView>
 
   <View android:id="@+id/workspaceDivider" android:layout_width="match_parent" android:layout_height="1dp"
       android:background="@color/sp_border" />
-  <LinearLayout android:id="@+id/workspaceNav" android:layout_width="match_parent"
-      android:layout_height="wrap_content" android:orientation="horizontal"
-      android:padding="6dp" android:background="@color/sp_paper">
-    <com.google.android.material.button.MaterialButton android:id="@+id/navHome"
-        style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
-        android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_home"
-        app:icon="@drawable/sp_nav_home" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/navDrafts"
-        style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
-        android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_nav_drafts"
-        app:icon="@drawable/sp_nav_drafts" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/my_channels_button"
-        style="@style/Widget.SocialPilot.Nav" android:layout_width="0dp"
-        android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sp_nav_channels"
-        app:icon="@drawable/sp_nav_channels" app:iconGravity="top" app:iconPadding="3dp" app:iconTint="@color/sp_tab_text" />
-  </LinearLayout>
+  <include android:id="@+id/workspaceNav" layout="@layout/workspace_nav" />
 
-  <LinearLayout android:id="@+id/connectFooter" android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
-      android:paddingTop="10dp" android:paddingBottom="4dp" android:visibility="gone">
+  <LinearLayout android:id="@+id/connectFooter" style="@style/Widget.SocialPilot.BottomBar"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
+    <TextView android:id="@+id/connectFooterNote" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp" android:text="@string/sp_home_with_channels"
+        android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
     <com.google.android.material.button.MaterialButton android:id="@+id/continueConnection"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/sp_connect_continue" android:enabled="false" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/sp_home_with_channels"
-        android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:id="@+id/connectFooterNote"
-        android:gravity="center" android:layout_marginTop="8dp" />
     <com.google.android.material.button.MaterialButton android:id="@+id/connectOffline"
-        style="@style/Widget.SocialPilot.TextButton" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:text="@string/sp_intro_offline" />
+        style="@style/Widget.SocialPilot.TextButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/sp_intro_offline" />
+  </LinearLayout>
+
+  <View android:id="@+id/publishFooterDivider" android:layout_width="match_parent" android:layout_height="1dp"
+      android:background="@color/sp_border" android:visibility="gone" />
+  <LinearLayout android:id="@+id/publishFooter" style="@style/Widget.SocialPilot.BottomBar" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:visibility="gone">
+    <com.google.android.material.button.MaterialButton android:id="@+id/instagramApprove"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/instagram_approve" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/instagramPublish"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/instagram_publish" android:visibility="gone" />
   </LinearLayout>
 
   <View android:id="@+id/briefFooterDivider" android:layout_width="match_parent" android:layout_height="1dp"
       android:background="@color/sp_border" android:visibility="gone" />
-  <LinearLayout android:id="@+id/briefFooter" android:layout_width="match_parent" android:layout_height="wrap_content"
-      android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter"
-      android:paddingTop="10dp" android:paddingBottom="4dp" android:visibility="gone" />
+  <LinearLayout android:id="@+id/briefFooter" style="@style/Widget.SocialPilot.BottomBar" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:visibility="gone">
+  </LinearLayout>
 </LinearLayout>

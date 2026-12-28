@@ -28,10 +28,11 @@ public final class CommentBootstrapFlowDeviceTest {
     private ChannelCommentAccess access;
     private CommentRepository comments;
     private OkHttpClient client;
-    private final ExecutorService io=Executors.newSingleThreadExecutor();
+    private final ExecutorService io=Executors.newFixedThreadPool(2);
     private final AtomicInteger calls=new AtomicInteger();
     private volatile int status=200;
     private volatile Runnable onRead=()->{};
+    private volatile java.util.function.Consumer<String> onPostRead=postId->{};
     private volatile String limit;
     private final Map<SecretRef,SecretRead> secrets=new HashMap<>();
     private final SecretStore secretStore=new SecretStore(){
@@ -48,7 +49,9 @@ public final class CommentBootstrapFlowDeviceTest {
             assertEquals("graph.facebook.com",chain.request().url().host());
             assertEquals("GET",chain.request().method());calls.incrementAndGet();limit=chain.request().url().queryParameter("limit");
             onRead.run();
-            String body=status==200?"{\"data\":[{\"id\":\"qa-comment\",\"message\":\"MO_PHONG\",\"text\":\"MO_PHONG\"}],\"paging\":{}}"
+            String postId=chain.request().url().pathSegments().get(1);
+            onPostRead.accept(postId);
+            String body=status==200?"{\"data\":[{\"id\":\"qa-comment-"+postId+"\",\"message\":\"MO_PHONG\",\"text\":\"MO_PHONG\"}],\"paging\":{}}"
                     :"{\"error\":{\"code\":10,\"message\":\"synthetic denial\"}}";
             return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(status).message("QA synthetic")
                     .header("Retry-After","60").body(ResponseBody.create(body,MediaType.get("application/json"))).build();
@@ -68,13 +71,48 @@ public final class CommentBootstrapFlowDeviceTest {
                 "synthetic-not-a-token",null,"Bearer",null,ig?"222222":null,scopes,"v27.0"));
     }
     private PublishedPost post(ChannelRepository.Snapshot channel){
+        return post(channel,"qa-post");
+    }
+    private PublishedPost post(ChannelRepository.Snapshot channel,String postId){
         var scope=PublishedPostScope.from(channel.info);
-        return posts.upsert(new PublishedPostInput(scope,"qa-post",new PublishedPostInput.Ownership(scope,"qa-post","qa-owner"),
+        return posts.upsert(new PublishedPostInput(scope,postId,new PublishedPostInput.Ownership(scope,postId,"qa-owner"),
                 "MO_PHONG",null,null,null,1000,PublishedPostInput.Source.API_THAT,"qa-metadata")).entries.get(0).post;
     }
     private CommentSyncCoordinator.Result refresh(CommentPageRequest q) throws Exception {
         var done=new CountDownLatch(1);var result=new AtomicReference<CommentSyncCoordinator.Result>();
         comments.refresh(q,r->{result.set(r);done.countDown();});assertTrue(done.await(10,TimeUnit.SECONDS));return result.get();
+    }
+    @Test public void concurrentFirstReadsAcceptSameGrantPromotion() throws Exception {
+        concurrentPosts(false);
+    }
+    @Test public void concurrentAvailableReadsAcceptSameGrantVerification() throws Exception {
+        concurrentPosts(true);
+    }
+    private void concurrentPosts(boolean available) throws Exception {
+        var channel=grant(false,"concurrent",true);
+        if(available) channels.recordCapability(channel.scope,new ChannelCapability(SocialOperation.READ_COMMENTS,
+                CapabilityAvailability.AVAILABLE,"QA_VERIFIED","2026-01-01T00:00:00Z"));
+        var first=access.bootstrapPostQuery(post(channel,"qa-first"),comments);
+        var second=access.bootstrapPostQuery(post(channel,"qa-second"),comments);
+        var barrier=new CyclicBarrier(2);var firstDone=new CountDownLatch(1);var bothDone=new CountDownLatch(2);
+        var results=new ConcurrentHashMap<String,CommentSyncCoordinator.Result>();
+        onPostRead=postId->{
+            try {
+                barrier.await(10,TimeUnit.SECONDS);
+                // Both bindings are pinned before the first request promotes the capability.
+                if(postId.equals("qa-second")) assertTrue(firstDone.await(10,TimeUnit.SECONDS));
+            } catch(Exception e){throw new AssertionError(e);}
+        };
+        comments.refresh(first,r->{results.put(first.postId,r);firstDone.countDown();bothDone.countDown();});
+        comments.refresh(second,r->{results.put(second.postId,r);bothDone.countDown();});
+        assertTrue(bothDone.await(20,TimeUnit.SECONDS));assertEquals(2,calls.get());
+        for(var query:List.of(first,second)) {
+            assertEquals(query.postId,CommentSyncCoordinator.State.COMPLETE,results.get(query.postId).state());
+            var cached=comments.loadCached(query,CommentStore.Handled.ALL);
+            assertEquals(1,cached.rows().size());
+            assertEquals("qa-comment-"+query.postId,cached.rows().get(0).observation.commentId);
+            assertNotNull(cached.lastCompleteSyncAt());
+        }
     }
     @Test public void firstReadVerifiesBothPlatformsAndCommitsRoomWithoutPretendingAvailable() throws Exception {
         for(boolean ig:new boolean[]{false,true}){

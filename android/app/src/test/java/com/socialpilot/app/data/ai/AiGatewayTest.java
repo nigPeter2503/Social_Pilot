@@ -231,6 +231,23 @@ public final class AiGatewayTest {
         assertSame(openAi, selections.selected(AiTaskType.CONTENT_TEXT));
     }
 
+    @Test public void failedHandshakeReleasesTheHoldAndMayUseTheAlternate() {
+        Scripted secondary = new Scripted();
+        // The fixture server speaks plain HTTP, so a TLS handshake with it can never complete.
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses").newBuilder()
+                .scheme("https").build(), () -> "mock-credential",
+                Arrays.asList(openAi.capabilities), 300));
+        providers.put(AiRequest.Provider.GEMINI, secondary);
+        selections.select(AiTaskType.CONTENT_TEXT, openAi);
+        AiGateway.Call draft = call("draft");
+        Collector primary = new Collector();
+        AiGateway.Submission first = gateway(budget, manual).submit(draft, primary);
+        queued.remove(0).run();
+        assertEquals(UsageRecord.Settlement.RELEASED, usage.records.get(first.requestId).settlement);
+        assertEquals(Arrays.asList("reserve:" + first.requestId, "release:" + first.requestId), budget.calls);
+        assertTrue(fixtureFallback(draft, primary.finished.get(), false, gemini, new Collector()).accepted());
+    }
+
     @Test public void fallbackFixtureStopsAfterPossibleDispatchOrCancellation() {
         Scripted secondary = new Scripted();
         providers.put(AiRequest.Provider.OPENAI, failedAttempt(AiError.Code.PROVIDER_UNAVAILABLE, true));
@@ -840,7 +857,10 @@ public final class AiGatewayTest {
             assertTrue(collector.done.await(5, TimeUnit.SECONDS));
             RecordedRequest sent = server.takeRequest();
             assertEquals("Bearer fake-openai-key-for-fixture", sent.getHeader("Authorization"));
-            assertTrue(sent.getBody().readUtf8().contains("\"max_output_tokens\":100"));
+            String body = sent.getBody().readUtf8();
+            assertTrue(body.contains("\"max_output_tokens\":100"));
+            assertFalse(body.contains("prompt_cache_options"));
+            assertFalse(body.contains("\"reasoning\""));
             UsageRecord record = usage.records.get(submission.requestId);
             assertEquals(AiUsage.State.REPORTED, record.usage.state);
             assertEquals(Long.valueOf(24), record.estimateMicros); // 12 * 1.00 + 3 * 4.00
@@ -850,24 +870,157 @@ public final class AiGatewayTest {
         }
     }
 
-    @Test public void registryAssetParsesAndEveryCandidateIsBlocked() throws Exception {
+    @Test public void lunaDisablesCacheWritesAndOnlySettlesSupportedUsage() throws Exception {
+        ModelEntry luna = entry(AiRequest.Provider.OPENAI, "gpt-6-luna", ModelEntry.Verification.VERIFIED, PRICE);
+        registry = new ModelRegistry("fixture", Arrays.asList(luna));
+        selections = new ModelSelectionStore(selectionFile, registry);
+        selections.select(AiTaskType.CONTENT_TEXT, luna);
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses"),
+                () -> "fake-openai-key-for-fixture", registry.capabilities(AiRequest.Provider.OPENAI), 5_000));
+
+        BudgetLedger tightBudget = new BudgetLedger(new MemoryLedgerStore(), () -> now);
+        tightBudget.setLimits(new AttemptLedger.Limits("USD", 2447, 10000, BANGKOK));
+        AiGateway.Call overBudget = new AiGateway.Call("session-1", "channel-a", 3L, "over-budget",
+                AiTaskType.CONTENT_TEXT, "x".repeat(2048), 100);
+        assertEquals(AiGateway.Rejection.BUDGET_LIMIT_REACHED,
+                gateway(tightBudget, manual).submit(overBudget, new Collector()).rejection);
+        assertTrue(queued.isEmpty());
+        assertEquals(0, server.getRequestCount());
+
+        UsageRecord ordinary = runLunaWithInputDetails("ordinary", "{\"cached_tokens\":0,\"cache_write_tokens\":0}");
+        assertEquals(UsageRecord.Settlement.SETTLED, ordinary.settlement);
+        assertEquals(Long.valueOf(2088), ordinary.estimateMicros);
+
+        // Positive writes cannot be settled even when the provider supplies a breakdown.
+        UsageRecord write = runLunaWithInputDetails("write", "{\"cached_tokens\":0,\"cache_write_tokens\":2048,"
+                + "\"cache_write_tokens_details\":{\"ttl_30m_tokens\":2048,\"ttl_12h_tokens\":0}}");
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, write.settlement);
+        assertEquals(AiUsage.State.PARTIAL, write.usage.state);
+        assertEquals(Long.valueOf(2048), write.usage.inputTokens);
+        assertNull(write.estimateMicros);
+
+        UsageRecord missingBreakdown = runLunaWithInputDetails("missing-breakdown",
+                "{\"cached_tokens\":0,\"cache_write_tokens\":2048}");
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, missingBreakdown.settlement);
+        assertNull(missingBreakdown.estimateMicros);
+
+        UsageRecord warmRead = runLunaWithInputDetails("read", "{\"cached_tokens\":1024,\"cache_write_tokens\":0}");
+        assertEquals(UsageRecord.Settlement.SETTLED, warmRead.settlement);
+        assertEquals(Long.valueOf(1320), warmRead.estimateMicros);
+    }
+
+    private UsageRecord runLunaWithInputDetails(String step, String details) throws Exception {
+        server.enqueue(new MockResponse().setHeader("Content-Type", "text/event-stream").setBody(
+                "data: {\"type\":\"response.output_text.delta\",\"item_id\":\"m\",\"content_index\":0,\"delta\":\"OK\"}\n\n"
+                + "data: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"usage\":"
+                + "{\"input_tokens\":2048,\"output_tokens\":10,\"total_tokens\":2058,"
+                + "\"input_tokens_details\":" + details + "}}}\n\n"));
+        AiGateway.Call call = new AiGateway.Call("session-1", "channel-a", 3L, step,
+                AiTaskType.CONTENT_TEXT, "x".repeat(2048), 100);
+        Collector collector = new Collector();
+        AiGateway.Submission submission = gateway(budget, manual).submit(call, collector);
+        assertTrue(submission.accepted());
+        assertEquals(2448, budget.lastReservedMicros); // 2048 uncached input + 100 output at fixture rates
+        queued.remove(0).run();
+        RecordedRequest sent = server.takeRequest(5, TimeUnit.SECONDS);
+        assertNotNull(sent);
+        com.google.gson.JsonObject body = com.google.gson.JsonParser.parseString(sent.getBody().readUtf8())
+                .getAsJsonObject();
+        assertEquals("gpt-6-luna", body.get("model").getAsString());
+        assertTrue(body.get("input").isJsonPrimitive());
+        assertEquals("explicit", body.getAsJsonObject("prompt_cache_options").get("mode").getAsString());
+        assertEquals("none", body.getAsJsonObject("reasoning").get("effort").getAsString());
+        assertEquals("OK", collector.finished.get().text);
+        return usage.records.get(submission.requestId);
+    }
+
+    @Test public void registryAssetEnablesPricedTextModelsAndBlocksImageCandidate() throws Exception {
         String json = new String(java.nio.file.Files.readAllBytes(
                 java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8);
         ModelRegistry asset = ModelRegistryParser.parse(json);
-        assertFalse(asset.entries.isEmpty());
-        for (ModelEntry entry : asset.entries) {
-            assertNotEquals(entry.model(), ModelEntry.Block.NONE, entry.blockFor(AiTaskType.CONTENT_TEXT, 1));
-            if (entry.tasks.contains(AiTaskType.IMAGE)) {
-                assertNotEquals(entry.model(), ModelEntry.Block.NONE, entry.blockFor(AiTaskType.IMAGE, 1));
-            } else {
-                assertNull("Prices must come from a sourced sheet, not memory", entry.price);
-            }
-        }
+        assertEquals(4, asset.entries.size());
+        assertTextModel(asset, AiRequest.Provider.OPENAI, "gpt-6-luna", "0.50");
+        assertTextModel(asset, AiRequest.Provider.GEMINI, "gemini-3.1-flash-lite", "1.50");
+        assertTextModel(asset, AiRequest.Provider.GEMINI, "gemini-3.5-flash-lite", "2.50");
+        ModelEntry image = asset.find(AiRequest.Provider.OPENAI, "gpt-image-2.5-flare");
+        assertNotNull(image);
+        assertNotNull(image.price);
+        assertNotNull(image.price.imageTokens);
+        assertEquals(ModelEntry.Block.UNVERIFIED, image.blockFor(AiTaskType.IMAGE, 1));
         assertTrue(ModelRegistryParser.parseOrEmpty("{broken").entries.isEmpty());
     }
 
+    @Test public void lunaLongPromptDoesNotReachHttpOrSpend() throws Exception {
+        prepareLunaTierFixture();
+        for (String prompt : Arrays.asList("x".repeat(256001), "ệ".repeat(85334))) {
+            enqueueLunaTierUsage(100);
+            var collector = new Collector();
+            var submission = gateway(budget, manual).submit(new AiGateway.Call("tier", "channel-a", 3L,
+                    "large", AiTaskType.CONTENT_TEXT, prompt, 100), collector);
+            assertTrue(submission.accepted());
+            queued.remove(0).run();
+            assertEquals(0, server.getRequestCount());
+            assertEquals(UsageRecord.Settlement.RELEASED, collector.finished.get().usage.settlement);
+        }
+    }
+
+    @Test public void lunaUnexpectedLongContextUsageCannotSettleAtShortRate() throws Exception {
+        prepareLunaTierFixture();
+        enqueueLunaTierUsage(272001);
+        var collector = new Collector();
+        var submission = gateway(budget, manual).submit(call("unexpected-tier"), collector);
+        assertTrue(submission.accepted());
+        queued.remove(0).run();
+        assertEquals(1, server.getRequestCount());
+        assertEquals(UsageRecord.Settlement.UNCERTAIN, collector.finished.get().usage.settlement);
+        assertNull(collector.finished.get().usage.estimateMicros);
+    }
+
+    @Test public void lunaShortContextByteBoundaryStillWorks() throws Exception {
+        prepareLunaTierFixture();
+        enqueueLunaTierUsage(256000);
+        var collector = new Collector();
+        assertTrue(gateway(budget, manual).submit(new AiGateway.Call("tier", "channel-a", 3L,
+                "boundary", AiTaskType.CONTENT_TEXT, "x".repeat(256000), 100), collector).accepted());
+        queued.remove(0).run();
+        assertEquals(1, server.getRequestCount());
+        assertEquals(UsageRecord.Settlement.SETTLED, collector.finished.get().usage.settlement);
+        assertEquals(Long.valueOf(25605), collector.finished.get().usage.estimateMicros);
+    }
+
+    private void prepareLunaTierFixture() throws Exception {
+        ModelRegistry asset = ModelRegistryParser.parse(new String(java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8));
+        selections = new ModelSelectionStore(selectionFile, asset);
+        selections.select(AiTaskType.CONTENT_TEXT, asset.find(AiRequest.Provider.OPENAI, "gpt-6-luna"));
+        budget.setLimits(new AttemptLedger.Limits("USD", 1_000_000, 2_000_000, "UTC"));
+        providers.put(AiRequest.Provider.OPENAI, new OpenAiProvider(server.url("/v1/responses"),
+                () -> "fake-tier-key", asset.capabilities(AiRequest.Provider.OPENAI), 5000));
+    }
+
+    private void enqueueLunaTierUsage(long input) {
+        server.enqueue(new MockResponse().setHeader("Content-Type", "text/event-stream").setBody(
+                "data: {\"type\":\"response.output_text.delta\",\"item_id\":\"m\",\"content_index\":0,\"delta\":\"OK\"}\n\n"
+                + "data: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"usage\":"
+                + "{\"input_tokens\":" + input + ",\"output_tokens\":10,\"total_tokens\":" + (input + 10)
+                + ",\"input_tokens_details\":{\"cached_tokens\":0}}}}\n\n"));
+    }
+
+    private static void assertTextModel(ModelRegistry registry, AiRequest.Provider provider,
+                                        String model, String outputPrice) {
+        ModelEntry entry = registry.find(provider, model);
+        assertNotNull(model, entry);
+        assertNotNull(model, entry.price);
+        assertEquals(new java.math.BigDecimal(outputPrice), entry.price.outputPerMillion);
+        for (AiTaskType task : Arrays.asList(AiTaskType.CONTENT_TEXT, AiTaskType.COMMENT_CLASSIFICATION,
+                AiTaskType.COMMENT_REPLY, AiTaskType.ANALYTICS_REPORT)) {
+            assertEquals(model, ModelEntry.Block.NONE, entry.blockFor(task, 1024));
+        }
+        assertNotEquals(model, ModelEntry.Block.NONE, entry.blockFor(AiTaskType.IMAGE, 1));
+    }
+
     /** The replacement has another price, so an old choice must never move to it on its own. */
-    @Test public void retiredGeminiSelectionReadsAsNoneAndSendsNothing() throws Exception {
+    @Test public void retiredGeminiSelectionRequiresExplicitReselection() throws Exception {
         ModelRegistry asset = ModelRegistryParser.parse(new String(java.nio.file.Files.readAllBytes(
                 java.nio.file.Paths.get("src/main/assets/ai_model_registry.json")), java.nio.charset.StandardCharsets.UTF_8));
         assertNull(asset.find(AiRequest.Provider.GEMINI, "gemini-2.5-flash"));
@@ -879,7 +1032,7 @@ public final class AiGatewayTest {
         assertNull(store.selected(AiTaskType.CONTENT_TEXT));
         assertTrue(store.select(AiTaskType.CONTENT_TEXT, replacement));
         assertSame(replacement, store.selected(AiTaskType.CONTENT_TEXT));
-        assertNotEquals(ModelEntry.Block.NONE, replacement.blockFor(AiTaskType.CONTENT_TEXT, 1));
+        assertEquals(ModelEntry.Block.NONE, replacement.blockFor(AiTaskType.CONTENT_TEXT, 1));
     }
 
     /** Fake provider emitting a scripted stream on run(). */

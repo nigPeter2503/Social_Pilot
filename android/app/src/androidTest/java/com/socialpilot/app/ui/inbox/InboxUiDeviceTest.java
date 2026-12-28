@@ -62,7 +62,7 @@ public class InboxUiDeviceTest {
                                     (q,h)->view(state,null,row(q,"same")));
                             render.invoke(a,new InboxViewModel.State(false,false,snapshot,snapshot,labels));
                             LinearLayout rows=a.findViewById(R.id.inboxRows);assertEquals(2,rows.getChildCount());
-                            assertTrue(((TextView)((LinearLayout)rows.getChildAt(0)).getChildAt(0)).getText().toString().contains("MO_PHONG"));
+                            assertTrue(text(rows.getChildAt(0)).contains("MO_PHONG"));
                             assertTrue(((TextView)a.findViewById(R.id.inboxContent)).getText().toString().contains("1970"));
                         }
                         for(var code:new SocialError.Code[]{SocialError.Code.AUTH_REQUIRED,SocialError.Code.PERMISSION_REQUIRED,SocialError.Code.NETWORK_ERROR}) {
@@ -74,9 +74,9 @@ public class InboxUiDeviceTest {
                             assertEquals(2,((LinearLayout)a.findViewById(R.id.inboxRows)).getChildCount());
                         }
                         render.invoke(a,new InboxViewModel.State(true,false,null,null,null));
-                        assertEquals(a.getString(R.string.inbox_loading)+"\n",((TextView)a.findViewById(R.id.inboxContent)).getText().toString());
+                        assertEquals(a.getString(R.string.inbox_loading),((TextView)a.findViewById(R.id.inboxContent)).getText().toString());
                         render.invoke(a,new InboxViewModel.State(false,true,null,null,null));
-                        assertEquals(a.getString(R.string.inbox_error)+"\n",((TextView)a.findViewById(R.id.inboxContent)).getText().toString());
+                        assertEquals(a.getString(R.string.inbox_error),((TextView)a.findViewById(R.id.inboxContent)).getText().toString());
                         var finalSnapshot=CommentInbox.load(Arrays.asList(fb,ig),new CommentInbox.Filter(null,null,CommentStore.Handled.ALL),
                                 (q,h)->view(CommentRepository.State.OFFLINE_CACHED,null,row(q,"same")));
                         render.invoke(a,new InboxViewModel.State(false,false,finalSnapshot,finalSnapshot,labels));
@@ -86,6 +86,12 @@ public class InboxUiDeviceTest {
                 screen.onActivity(a->capture(a,language));
             } finally {screen.onActivity(a->AppCompatDelegate.setApplicationLocales(previous));}
         }
+    }
+    private static String text(android.view.View view) {
+        if(view instanceof TextView label)return label.getText()+"\n";
+        var all=new StringBuilder();
+        if(view instanceof android.view.ViewGroup group)for(int i=0;i<group.getChildCount();i++)all.append(text(group.getChildAt(i)));
+        return all.toString();
     }
     private static void capture(InboxActivity a,String language) {
         var root=(LinearLayout)a.findViewById(R.id.inboxRoot);
