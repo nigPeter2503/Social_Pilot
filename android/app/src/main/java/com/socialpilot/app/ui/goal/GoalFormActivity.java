@@ -17,7 +17,7 @@ public final class GoalFormActivity extends AppCompatActivity {
         super.onCreate(state);
         LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         int pad = (int) (20 * getResources().getDisplayMetrics().density); root.setPadding(pad,pad,pad,pad);
-        TextView title = new TextView(this); title.setText(R.string.goal_form_title); root.addView(title);
+        TextView title = new TextView(this); title.setTag("goalTitle"); title.setText(R.string.goal_form_title); root.addView(title);
         baseline = field(root, R.string.goal_form_baseline, "goalBaseline");
         target = field(root, R.string.goal_form_target, "goalTarget");
         save = new Button(this); save.setText(R.string.goal_form_save); save.setTag("goalSave"); root.addView(save);
@@ -25,6 +25,7 @@ public final class GoalFormActivity extends AppCompatActivity {
         status = new TextView(this); status.setTag("goalStatus"); root.addView(status);
         progress = new TextView(this); progress.setTag("goalProgress"); root.addView(progress);
         ScrollView scroll = new ScrollView(this); scroll.addView(root); setContentView(scroll);
+        com.socialpilot.app.ui.PrototypeChrome.applyInsets(getWindow(), scroll);
         model = new ViewModelProvider(this).get(GoalFormViewModel.class);
         model.form.observe(this, value -> {
             if (value != null) {
@@ -95,7 +96,6 @@ public final class GoalFormActivity extends AppCompatActivity {
                 getIntent().getLongExtra("connectionRevision", 0), id));
     }
     @Override protected void onStop() {
-        model.state.set("baseline", baseline.getText().toString()); model.state.set("target", target.getText().toString());
         model.stop(); super.onStop();
     }
 }

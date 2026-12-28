@@ -10,6 +10,7 @@
     <Spinner android:id="@+id/analyticsGrouping" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/analytics_groups" />
     <Button android:id="@+id/analyticsReload" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_reload" />
     <Button android:id="@+id/analyticsGoalForm" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_form_title" />
+    <TextView android:id="@+id/analyticsGoalSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
     <TextView android:id="@+id/analyticsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
     <com.socialpilot.app.ui.AnalyticsGrowthView android:id="@+id/analyticsChart" android:layout_width="match_parent" android:layout_height="180dp" android:contentDescription="@string/analytics_growth" />
     <LinearLayout android:id="@+id/analyticsTopChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" />

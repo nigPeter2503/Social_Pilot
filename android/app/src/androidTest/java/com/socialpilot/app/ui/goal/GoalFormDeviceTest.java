@@ -25,6 +25,71 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
     private final com.socialpilot.app.core.AppContainer app = ((SocialPilotApplication)context.getApplicationContext()).container();
     private Intent intent() { return new Intent(context,GoalFormActivity.class)
             .putExtra("channelId","fixture-channel").putExtra("connectionRevision",2L); }
+    @Test public void rotateBeforePrepareReturnsDoesNotPersistEmptyCounts() throws Exception {
+        var started=new java.util.concurrent.CountDownLatch(1);
+        var release=new java.util.concurrent.CountDownLatch(1);
+        var fake=new Fake(){
+            @Override public Prepared prepare(Selection selection){
+                started.countDown();
+                try{assertTrue(release.await(10,java.util.concurrent.TimeUnit.SECONDS));}
+                catch(InterruptedException e){throw new AssertionError(e);}
+                return super.prepare(selection);
+            }
+        };
+        var previous=app.goalForms;app.goalForms=fake;
+        try(var screen=ActivityScenario.<GoalFormActivity>launch(intent().putExtra("goalId","fixture-goal"))){
+            assertTrue(started.await(5,java.util.concurrent.TimeUnit.SECONDS));
+            screen.recreate();release.countDown();ready(screen);
+            screen.onActivity(a->{
+                assertEquals("100",((EditText)a.findViewById(android.R.id.content).findViewWithTag("goalBaseline")).getText().toString());
+                assertEquals("101",((EditText)a.findViewById(android.R.id.content).findViewWithTag("goalTarget")).getText().toString());
+            });
+        }finally{release.countDown();app.goalForms=previous;}
+    }
+    @Test public void anotherChannelChangeReloadsWithoutDiscardingUserText() throws Exception {
+        var fake=new Fake();var previous=app.goalForms;app.goalForms=fake;
+        String other="goal-other-"+java.util.UUID.randomUUID();
+        try(var screen=ActivityScenario.<GoalFormActivity>launch(intent())){
+            ready(screen);screen.onActivity(a->((EditText)a.findViewById(android.R.id.content).findViewWithTag("goalTarget")).setText("123"));
+            int before=fake.prepares.get();insertChannel(other,other);
+            waitUntil(screen,a->fake.prepares.get()>before&&!Boolean.TRUE.equals(
+                    new androidx.lifecycle.ViewModelProvider(a).get(GoalFormViewModel.class).busy.getValue()));
+            ready(screen);
+            screen.onActivity(a->assertEquals("123",((EditText)a.findViewById(android.R.id.content).findViewWithTag("goalTarget")).getText().toString()));
+            fake.denied=true;
+            app.database.runInTransaction(()->app.database.getOpenHelper().getWritableDatabase().execSQL(
+                    "UPDATE channels SET displayName='changed' WHERE channelId=?",new Object[]{other}));
+            waitUntil(screen,a->Boolean.TRUE.equals(new androidx.lifecycle.ViewModelProvider(a).get(GoalFormViewModel.class).unavailable.getValue()));
+            screen.onActivity(a->assertFalse(a.findViewById(android.R.id.content).findViewWithTag("goalSave").isEnabled()));
+        }finally{app.goalForms=previous;app.database.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM channels WHERE channelId=?",new Object[]{other});}
+    }
+    @Test public void invalidNewGoalCanResumeWithoutLookingUpAnUncommittedId() throws Exception {
+        var fake=new Fake();fake.rejectUncommitted=true;
+        var previous=app.goalForms;app.goalForms=fake;
+        try(var screen=ActivityScenario.<GoalFormActivity>launch(intent())){
+            ready(screen);screen.onActivity(a->{
+                ((EditText)a.findViewById(android.R.id.content).findViewWithTag("goalTarget")).setText("99");
+                a.findViewById(android.R.id.content).findViewWithTag("goalSave").performClick();
+            });
+            waitUntil(screen,a->{var r=new androidx.lifecycle.ViewModelProvider(a).get(GoalFormViewModel.class).saved.getValue();
+                return r!=null&&r.status()==GoalRevisionEditor.Status.INVALID;});
+            screen.moveToState(Lifecycle.State.CREATED);screen.moveToState(Lifecycle.State.RESUMED);ready(screen);
+            screen.onActivity(a->assertFalse(new androidx.lifecycle.ViewModelProvider(a).get(GoalFormViewModel.class).state.contains("submittedGoalId")));
+        }finally{app.goalForms=previous;}
+    }
+    @Test public void titleRespectsStatusBarInsetsOnEdgeToEdgeAndroid() throws Exception {
+        var previous=app.goalForms;app.goalForms=new Fake();
+        try(var screen=ActivityScenario.<GoalFormActivity>launch(intent())){
+            ready(screen);
+            if(android.os.Build.VERSION.SDK_INT>=35)screen.onActivity(a->{
+                var insets=androidx.core.view.ViewCompat.getRootWindowInsets(a.getWindow().getDecorView());
+                assertNotNull(insets);int[] location=new int[2];
+                a.findViewById(android.R.id.content).findViewWithTag("goalTitle").getLocationOnScreen(location);
+                assertTrue("Title must be below system bar",location[1]>=insets.getInsets(
+                        androidx.core.view.WindowInsetsCompat.Type.statusBars()).top);
+            });
+        }finally{app.goalForms=previous;}
+    }
     @Test public void missingInputsDisableSaveWithoutAWrite() throws Exception {
         var previous=app.goalForms;app.goalForms=GoalFormAccess.unavailable();
         try(var screen=ActivityScenario.<GoalFormActivity>launch(intent())) {
@@ -118,21 +183,50 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
                 assertEquals("100",result.value().progressExact.rawProgressDecimal());
             });
             assertEquals(101,access.store().current("fixture-goal").target.longValueExact());
+            var listing=app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null));
+            assertTrue(listing.available());assertEquals(1,listing.goals().size());
+            assertEquals("fixture-goal",listing.goals().get(0).goalId());
         }finally{app.goalForms=previous;}
+        previous=app.goalForms;app.goalForms=GoalFormAccess.bind(access,selection->new Fake().prepare(selection));
+        insertChannel("fixture-channel","fixture-owner");
+        try(var dashboard=ActivityScenario.<com.socialpilot.app.ui.AnalyticsDashboardActivity>launch(com.socialpilot.app.ui.AnalyticsDashboardActivity.class)){
+            waitUntil(dashboard,a->((android.widget.Spinner)a.findViewById(com.socialpilot.app.R.id.analyticsSelector)).getCount()>0);
+            dashboard.onActivity(a->a.findViewById(com.socialpilot.app.R.id.analyticsGoalForm).performClick());
+            waitUntil(dashboard,a->{
+                try {
+                    var field=a.getClass().getDeclaredField("goalDialog");field.setAccessible(true);
+                    var dialog=(androidx.appcompat.app.AlertDialog)field.get(a);
+                    return dialog!=null&&dialog.isShowing()&&dialog.getListView().getCount()==2;
+                }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+            });
+            // The persisted list is independent of AnalyticsProjector's empty goals DTO.
+            dashboard.onActivity(a->assertTrue(((TextView)a.findViewById(com.socialpilot.app.R.id.analyticsGoalSummary))
+                    .getText().toString().contains("101")));
+        }finally{app.goalForms=previous;app.database.getOpenHelper().getWritableDatabase().execSQL(
+                "DELETE FROM channels WHERE channelId='fixture-channel'");}
     }
     private void ready(ActivityScenario<GoalFormActivity> screen)throws Exception {
         waitUntil(screen,a->a.findViewById(android.R.id.content).findViewWithTag("goalSave").isEnabled());
     }
-    private void waitUntil(ActivityScenario<GoalFormActivity> screen,java.util.function.Predicate<GoalFormActivity> test)throws Exception{
+    private <A extends android.app.Activity> void waitUntil(ActivityScenario<A> screen,java.util.function.Predicate<A> test)throws Exception{
         for(int i=0;i<100;i++){boolean[] ok={false};screen.onActivity(a->ok[0]=test.test(a));if(ok[0])return;Thread.sleep(50);}
         throw new AssertionError("UI did not reach expected state");
     }
-    private static final class Fake implements GoalFormAccess{
+    private void insertChannel(String id,String external) {
+        var row=new com.socialpilot.app.data.local.ChannelEntity();row.channelId=id;row.platform="FACEBOOK";
+        row.accountType="PAGE";row.externalAccountId=external;row.displayName=id;row.status="CONNECTED";
+        row.sessionId="fixture";row.tokenType="fixture";row.connectionRevision=2;row.graphApiVersion="v27.0";app.database.channels().save(row);
+    }
+    private static class Fake implements GoalFormAccess{
         static final long START=1796576400000L;
         final AtomicInteger writes=new AtomicInteger(),observes=new AtomicInteger(),cancels=new AtomicInteger();
+        final AtomicInteger prepares=new AtomicInteger();
+        volatile boolean denied,rejectUncommitted;
         GoalRevisionEditor.WriteOutcome outcome=GoalRevisionEditor.WriteOutcome.SAVED;
         volatile Consumer<GoalReadEnvelope.Result> changed;
         public Prepared prepare(Selection selected){
+            prepares.incrementAndGet();
+            if(denied||rejectUncommitted&&selected.goalId()!=null&&writes.get()==0)return null;
             var metadata=new GoalDefinition("fixture-goal",1,"fixture-scope",2,"followers","v1","COUNT",
                     GoalDefinition.Kind.FOLLOWER_LEVEL,BigDecimal.valueOf(100),List.of("baseline"),BigDecimal.valueOf(101),
                     START,START+604800000L,"Asia/Ho_Chi_Minh",List.of(),START);

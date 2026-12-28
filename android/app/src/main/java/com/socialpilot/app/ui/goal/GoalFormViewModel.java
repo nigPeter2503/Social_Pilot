@@ -21,6 +21,7 @@ public final class GoalFormViewModel extends AndroidViewModel {
     private final com.socialpilot.app.core.AppContainer app;
     private final java.util.concurrent.atomic.AtomicLong generation = new java.util.concurrent.atomic.AtomicLong();
     private volatile boolean active;
+    private volatile boolean started;
     private Cancelable subscription;
     private GoalFormAccess backend;
     private GoalFormAccess.Selection selected;
@@ -28,8 +29,12 @@ public final class GoalFormViewModel extends AndroidViewModel {
     private final androidx.room.InvalidationTracker.Observer channelChanges =
             new androidx.room.InvalidationTracker.Observer("channels") {
                 @Override public void onInvalidated(java.util.Set<String> tables) {
-                    active = false; generation.incrementAndGet();
-                    main.post(() -> { stop(); form.setValue(null); unavailable.setValue(true); });
+                    boolean reload = started;
+                    active = false;
+                    long fenced = generation.incrementAndGet();
+                    main.post(() -> {
+                        if (!cleared && started && reload && fenced == generation.get()) start(selected);
+                    });
                 }
             };
 
@@ -41,7 +46,7 @@ public final class GoalFormViewModel extends AndroidViewModel {
         });
     }
     void start(GoalFormAccess.Selection selection) {
-        stop(); active = true; selected = selection; backend = app.goalForms;
+        stop(); started = true; active = true; selected = selection; backend = app.goalForms;
         long request = generation.incrementAndGet();
         GoalFormAccess pinned = backend;
         form.setValue(null); saved.setValue(null); progress.setValue(null);
@@ -76,6 +81,10 @@ public final class GoalFormViewModel extends AndroidViewModel {
             var delivered = result;
             main.post(() -> {
                 if (!active || request != generation.get()) return;
+                if (delivered != null && (delivered.status() == GoalRevisionEditor.Status.INVALID
+                        || delivered.status() == GoalRevisionEditor.Status.STALE_SCOPE)) {
+                    state.remove("submittedGoalId");
+                }
                 busy.setValue(false); saved.setValue(delivered); unavailable.setValue(delivered == null);
                 if (delivered != null && delivered.status() == GoalRevisionEditor.Status.SAVED) {
                     // A committed revision is never saved again from the same form/CAS.
@@ -108,7 +117,7 @@ public final class GoalFormViewModel extends AndroidViewModel {
         });
     }
     private void cancelSubscription() { if (subscription != null) subscription.cancel(); subscription = null; }
-    void stop() { active = false; generation.incrementAndGet(); cancelSubscription(); busy.setValue(false); progress.setValue(null); }
+    void stop() { started = false; active = false; generation.incrementAndGet(); cancelSubscription(); busy.setValue(false); progress.setValue(null); }
     @Override protected void onCleared() {
         cleared = true; stop();
         app.io.execute(() -> {

@@ -11,6 +11,11 @@ public interface GoalFormAccess {
     record Prepared(GoalDefinition metadata, Map<String, GoalSample> baselines, long previousRevision) {
         public Prepared { baselines = Map.copyOf(baselines); }
     }
+    record SavedGoal(String goalId, long revision, GoalDefinition.Kind kind, java.math.BigDecimal target) {}
+    record Listing(boolean available, java.util.List<SavedGoal> goals) {
+        public Listing { goals = java.util.List.copyOf(goals); }
+    }
+    default Listing list(Selection selection) { return new Listing(false, java.util.List.of()); }
     Prepared prepare(Selection selection);
     GoalRevisionEditor.Result save(Prepared prepared, String baseline, String target);
     Cancelable observe(String goalId, Consumer<GoalReadEnvelope.Result> changed);
@@ -28,6 +33,32 @@ public interface GoalFormAccess {
             java.util.function.Function<Selection, Prepared> drafts) {
         if (access == null || !access.available() || drafts == null) return unavailable();
         return new GoalFormAccess() {
+            public Listing list(Selection selection) {
+                if (selection == null || selection.channelId() == null) return new Listing(false, java.util.List.of());
+                var current = access.inputs().authority().current();
+                if (current == null || current.connectionRevision() != selection.connectionRevision())
+                    return new Listing(false, java.util.List.of());
+                var heads = access.store().currentInScope(current.scope(), current.connectionRevision());
+                if (heads == null) return new Listing(false, java.util.List.of());
+                var listed = new java.util.ArrayList<SavedGoal>();
+                for (var goal : heads) {
+                    var sources = access.inputs().producer().read(goal);
+                    var metadata = sources == null ? null : sources.metadata();
+                    var scope = metadata == null ? null : metadata.scope();
+                    if (scope == null || scope.channel() == null || goal.target == null
+                            || !goal.goalId.equals(metadata.goalId()) || goal.revision != metadata.revision()
+                            || !goal.scope.equals(scope.scopeKey())
+                            || !selection.channelId().equals(scope.channel().channelId())
+                            || selection.connectionRevision() != scope.channel().connectionRevision())
+                        return new Listing(false, java.util.List.of());
+                    listed.add(new SavedGoal(goal.goalId, goal.revision, goal.kind, goal.target));
+                }
+                var after = access.inputs().authority().current();
+                if (after == null || !current.scope().equals(after.scope())
+                        || current.connectionRevision() != after.connectionRevision())
+                    return new Listing(false, java.util.List.of());
+                return new Listing(true, listed);
+            }
             public Prepared prepare(Selection selection) {
                 if (selection == null || selection.channelId() == null || selection.connectionRevision() < 1) return null;
                 Prepared prepared = drafts.apply(selection);
