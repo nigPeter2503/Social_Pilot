@@ -3,11 +3,21 @@ package com.socialpilot.app.data.local.reply;
 import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
 
 /** Room's structural model for the shared SQL stores. No second reply repository. */
 public final class ReplyTables {
+    /** One app-wide raw clock observation. Empty is not proof of first installation. */
+    @Entity(tableName="trusted_utc")
+    public static class TrustedUtc {
+        @PrimaryKey public int id;
+        public long utcMs;
+        public long elapsedRealtimeMs;
+        public long rttMs;
+        public Integer bootCount;
+    }
     private ReplyTables() {}
 
     @Entity(tableName="reply_drafts", primaryKeys="draftId")

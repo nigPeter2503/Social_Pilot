@@ -94,6 +94,12 @@ public final class ReplyMigrationDeviceTest {
     }
 
     private static void exerciseReplyConstraints(SupportSQLiteDatabase db) {
+        assertEquals(0,scalar(db,"SELECT COUNT(*) FROM trusted_utc"));
+        db.execSQL("INSERT INTO trusted_utc VALUES(1,1000,2000,12,NULL)");
+        assertThrows(RuntimeException.class,()->db.execSQL("INSERT INTO trusted_utc VALUES(2,1,1,1,NULL)"));
+        assertThrows(RuntimeException.class,()->db.execSQL("INSERT INTO trusted_utc VALUES(1,1,1,1,NULL)"));
+        for(String column:new String[]{"utcMs","elapsedRealtimeMs","rttMs","bootCount"})
+            assertThrows(RuntimeException.class,()->db.execSQL("UPDATE trusted_utc SET "+column+"=-1 WHERE id=1"));
         db.execSQL("INSERT INTO reply_drafts VALUES('d','a',1,'{}',1,1,'private')");
         db.execSQL("INSERT INTO reply_approvals VALUES('d',1,1,'private','h','{}')");
         db.execSQL("INSERT INTO reply_attempts VALUES('a','key','target','d',1,1,1,'h','RESERVED')");

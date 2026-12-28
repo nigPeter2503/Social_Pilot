@@ -31,7 +31,7 @@ import com.socialpilot.app.data.local.reply.ReplySchema;
         ReplyTables.Attempt.class, ReplyTables.Payload.class, ReplyTables.Claim.class,
         ReplyTables.Receipt.class, ReplyTables.Bucket.class, ReplyTables.Reservation.class,
         ReplyTables.Config.class, ReplyTables.AutoAttempt.class, ReplyTables.Marker.class,
-        ReplyTables.Cleanup.class, ReplyTables.CleanupAttempt.class},
+        ReplyTables.Cleanup.class, ReplyTables.CleanupAttempt.class, ReplyTables.TrustedUtc.class},
         version = 12, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
         RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema, AgentDao.Schema {

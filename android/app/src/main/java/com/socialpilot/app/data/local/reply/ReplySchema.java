@@ -7,6 +7,8 @@ public final class ReplySchema {
     private ReplySchema() {}
 
     public static void migrate11To12(SupportSQLiteDatabase db) {
+        db.execSQL("CREATE TABLE trusted_utc(id INTEGER NOT NULL PRIMARY KEY,utcMs INTEGER NOT NULL,"
+                + "elapsedRealtimeMs INTEGER NOT NULL,rttMs INTEGER NOT NULL,bootCount INTEGER)");
         for (String sql : SqlReplyStore.SCHEMA) db.execSQL(sql);
         for (String sql : SqlQuotaStore.SCHEMA) db.execSQL(sql);
         db.execSQL(SqlAutoReplyConfig.SCHEMA);
@@ -35,6 +37,7 @@ public final class ReplySchema {
     /** Room annotations cannot express CHECK. Apply equivalent INSERT/UPDATE guards to
      * both fresh Room creation and upgrades, in addition to the original store DDL checks. */
     public static void installConstraints(SupportSQLiteDatabase db) {
+        guard(db,"trusted_utc","NEW.id<>1 OR NEW.utcMs<0 OR NEW.elapsedRealtimeMs<0 OR NEW.rttMs<0 OR NEW.bootCount<0");
         String replyState="NEW.state NOT IN ('RESERVED','DISPATCHING','REVOKED','UNKNOWN','SUCCESS')";
         guard(db,"reply_attempts",replyState);
         guard(db,"reply_claims",replyState+" OR NEW.casVersion<=0");
