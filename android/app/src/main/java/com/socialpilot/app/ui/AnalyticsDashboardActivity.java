@@ -38,7 +38,10 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
             var data = model.data().getValue();
             var goals = data == null ? java.util.List.<DashboardData.GoalView>of() : data.goals();
             String[] labels = new String[goals.size() + 1]; labels[0] = getString(R.string.goal_form_create);
-            for (int i = 0; i < goals.size(); i++) labels[i+1] = goals.get(i).goalId();
+            for (int i = 0; i < goals.size(); i++) labels[i+1] =
+                    getString(goals.get(i).kind() == DashboardData.GoalKind.FOLLOWER_LEVEL
+                            ? R.string.analytics_goal_followers : R.string.analytics_goal_engagement)
+                            + " · " + goals.get(i).targetValue();
             long epoch = model.scopeVersion();
             new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.goal_form_title)
                     .setItems(labels, (dialog, index) -> {

@@ -28,4 +28,5 @@
     <string name="goal_form_reason_partial_coverage">Source coverage is incomplete.</string>
     <string name="goal_form_reason_stale">The measurement source is stale.</string>
     <string name="goal_form_reason_counter_reset">The source counter was reset.</string>
+    <string name="goal_form_ready">Enter the target and save to validate its sources.</string>
 </resources>

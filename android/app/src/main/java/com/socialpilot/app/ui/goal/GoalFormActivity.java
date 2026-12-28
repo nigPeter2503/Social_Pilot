@@ -28,6 +28,7 @@ public final class GoalFormActivity extends AppCompatActivity {
         model = new ViewModelProvider(this).get(GoalFormViewModel.class);
         model.form.observe(this, value -> {
             if (value != null) {
+                status.setText(R.string.goal_form_ready);
                 String b = model.state.get("baseline"), t = model.state.get("target");
                 baseline.setText(b == null ? (value.metadata().baseline == null ? "" : value.metadata().baseline.toPlainString()) : b);
                 target.setText(t == null ? (value.metadata().target == null ? "" : value.metadata().target.toPlainString()) : t);

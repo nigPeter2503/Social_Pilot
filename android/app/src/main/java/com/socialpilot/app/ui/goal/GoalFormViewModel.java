@@ -19,7 +19,7 @@ public final class GoalFormViewModel extends AndroidViewModel {
     final SavedStateHandle state;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final com.socialpilot.app.core.AppContainer app;
-    private volatile long generation;
+    private final java.util.concurrent.atomic.AtomicLong generation = new java.util.concurrent.atomic.AtomicLong();
     private volatile boolean active;
     private Cancelable subscription;
     private GoalFormAccess backend;
@@ -28,7 +28,7 @@ public final class GoalFormViewModel extends AndroidViewModel {
     private final androidx.room.InvalidationTracker.Observer channelChanges =
             new androidx.room.InvalidationTracker.Observer("channels") {
                 @Override public void onInvalidated(java.util.Set<String> tables) {
-                    active = false; ++generation;
+                    active = false; generation.incrementAndGet();
                     main.post(() -> { stop(); form.setValue(null); unavailable.setValue(true); });
                 }
             };
@@ -36,11 +36,13 @@ public final class GoalFormViewModel extends AndroidViewModel {
     public GoalFormViewModel(Application application, SavedStateHandle state) {
         super(application); this.state = state;
         app = ((SocialPilotApplication) application).container();
-        app.io.execute(() -> { if (!cleared) app.database.getInvalidationTracker().addObserver(channelChanges); });
+        app.io.execute(() -> {
+            synchronized (channelChanges) { if (!cleared) app.database.getInvalidationTracker().addObserver(channelChanges); }
+        });
     }
     void start(GoalFormAccess.Selection selection) {
         stop(); active = true; selected = selection; backend = app.goalForms;
-        long request = ++generation;
+        long request = generation.incrementAndGet();
         GoalFormAccess pinned = backend;
         form.setValue(null); saved.setValue(null); progress.setValue(null);
         unavailable.setValue(false); busy.setValue(true);
@@ -49,7 +51,7 @@ public final class GoalFormViewModel extends AndroidViewModel {
             try { loaded = pinned.prepare(selection); } catch (RuntimeException missing) { loaded = null; }
             var result = loaded;
             main.post(() -> {
-                if (!active || request != generation) return;
+                if (!active || request != generation.get()) return;
                 busy.setValue(false); form.setValue(result); unavailable.setValue(result == null);
                 if (result != null) {
                     if (!state.contains("baseline")) state.set("baseline", result.metadata().baseline == null ? "" : result.metadata().baseline.toPlainString());
@@ -64,16 +66,16 @@ public final class GoalFormViewModel extends AndroidViewModel {
         if (!active || prepared == null || Boolean.TRUE.equals(busy.getValue())) return;
         state.set("baseline", baseline); state.set("target", target);
         state.set("submittedGoalId", prepared.metadata().goalId);
-        long request = ++generation; cancelSubscription(); progress.setValue(null); busy.setValue(true);
+        long request = generation.incrementAndGet(); cancelSubscription(); progress.setValue(null); busy.setValue(true);
         GoalFormAccess pinned = backend;
         app.io.execute(() -> {
-            if (!active || request != generation) return;
+            if (!active || request != generation.get()) return;
             GoalRevisionEditor.Result result;
             try { result = pinned.save(prepared, baseline, target); }
             catch (RuntimeException missing) { result = null; }
             var delivered = result;
             main.post(() -> {
-                if (!active || request != generation) return;
+                if (!active || request != generation.get()) return;
                 busy.setValue(false); saved.setValue(delivered); unavailable.setValue(delivered == null);
                 if (delivered != null && delivered.status() == GoalRevisionEditor.Status.SAVED) {
                     // A committed revision is never saved again from the same form/CAS.
@@ -90,25 +92,27 @@ public final class GoalFormViewModel extends AndroidViewModel {
         GoalFormAccess pinned = backend;
         // observeProgress registration/source work belongs on IO, not the UI thread.
         app.io.execute(() -> {
-            if (!active || request != generation) return;
+            if (!active || request != generation.get()) return;
             Cancelable next;
             try {
                 next = pinned.observe(id, value -> main.post(() -> {
-                    if (active && request == generation) progress.setValue(value);
+                    if (active && request == generation.get()) progress.setValue(value);
                 }));
             } catch (RuntimeException missing) {
-                main.post(() -> { if (active && request == generation) unavailable.setValue(true); });
+                main.post(() -> { if (active && request == generation.get()) unavailable.setValue(true); });
                 return;
             }
             main.post(() -> {
-                if (active && request == generation) subscription = next; else next.cancel();
+                if (active && request == generation.get()) subscription = next; else next.cancel();
             });
         });
     }
     private void cancelSubscription() { if (subscription != null) subscription.cancel(); subscription = null; }
-    void stop() { active = false; ++generation; cancelSubscription(); busy.setValue(false); progress.setValue(null); }
+    void stop() { active = false; generation.incrementAndGet(); cancelSubscription(); busy.setValue(false); progress.setValue(null); }
     @Override protected void onCleared() {
         cleared = true; stop();
-        app.io.execute(() -> app.database.getInvalidationTracker().removeObserver(channelChanges));
+        app.io.execute(() -> {
+            synchronized (channelChanges) { app.database.getInvalidationTracker().removeObserver(channelChanges); }
+        });
     }
 }
