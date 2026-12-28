@@ -33,7 +33,7 @@ public final class MetricScheduleLifecycleDeviceTest {
             boolean fail=chain.request().url().encodedPath().contains("fail-page");
             return new okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
                     .code(fail?403:200).message("MO_PHONG").body(okhttp3.ResponseBody.create(
-                            fail?"{\"error\":{\"code\":10}}":"{\"followers_count\":0}",okhttp3.MediaType.get("application/json"))).build();
+                            fail?"{\"error\":{\"code\":10}}":"{\"id\":\"ok-page\",\"followers_count\":0}",okhttp3.MediaType.get("application/json"))).build();
         }).build();
         var entries=new MetricCollectionEntryPoints(channels,new ChannelMetricProvider(channels,client),work);
         var executor=java.util.concurrent.Executors.newSingleThreadExecutor();
@@ -45,10 +45,12 @@ public final class MetricScheduleLifecycleDeviceTest {
             long deadline=android.os.SystemClock.elapsedRealtime()+10000;
             while(android.os.SystemClock.elapsedRealtime()<deadline){
                 if(channels.find(ok.info.channelId).capability(SocialOperation.READ_FOLLOWER_COUNT).availability==CapabilityAvailability.AVAILABLE
-                        &&"SP046_INITIAL_PROBE_FAILED".equals(channels.find(bad.info.channelId).capability(SocialOperation.READ_FOLLOWER_COUNT).reasonCode))break;
+                        &&"SP046_INITIAL_PROBE_FAILED".equals(channels.find(bad.info.channelId).capability(SocialOperation.READ_FOLLOWER_COUNT).reasonCode)
+                        &&WorkManager.getInstance(context).getWorkInfosForUniqueWork("daily/sp045/1/"+ok.info.channelId).get().size()==1)break;
                 Thread.sleep(20);
             }
             lifecycle.reconcile();assertEquals(2,reads.get());
+            assertEquals(CapabilityAvailability.AVAILABLE,channels.find(ok.info.channelId).capability(SocialOperation.READ_FOLLOWER_COUNT).availability);
             assertEquals(1,WorkManager.getInstance(context).getWorkInfosForUniqueWork("daily/sp045/1/"+ok.info.channelId).get().size());
             assertTrue(WorkManager.getInstance(context).getWorkInfosForUniqueWork("daily/sp045/1/"+bad.info.channelId).get().isEmpty());
             lifecycle.close();executor.submit(()->{}).get(10,TimeUnit.SECONDS);
