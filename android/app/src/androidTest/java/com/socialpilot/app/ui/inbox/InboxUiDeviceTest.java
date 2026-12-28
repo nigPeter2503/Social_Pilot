@@ -62,7 +62,7 @@ public class InboxUiDeviceTest {
                                     (q,h)->view(state,null,row(q,"same")));
                             render.invoke(a,new InboxViewModel.State(false,false,snapshot,snapshot,labels));
                             LinearLayout rows=a.findViewById(R.id.inboxRows);assertEquals(2,rows.getChildCount());
-                            assertTrue(((TextView)rows.getChildAt(0)).getText().toString().contains("MO_PHONG"));
+                            assertTrue(((TextView)((LinearLayout)rows.getChildAt(0)).getChildAt(0)).getText().toString().contains("MO_PHONG"));
                             assertTrue(((TextView)a.findViewById(R.id.inboxContent)).getText().toString().contains("1970"));
                         }
                         for(var code:new SocialError.Code[]{SocialError.Code.AUTH_REQUIRED,SocialError.Code.PERMISSION_REQUIRED,SocialError.Code.NETWORK_ERROR}) {

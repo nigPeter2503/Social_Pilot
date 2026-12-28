@@ -97,6 +97,8 @@ public final class InboxActivity extends AppCompatActivity {
         }
         for (var row : state.snapshot().rows()) {
             var c = row.comment();
+            LinearLayout commentRow = new LinearLayout(this);
+            commentRow.setOrientation(LinearLayout.VERTICAL);
             TextView item = new TextView(this);
             item.setTextSize(16); item.setPadding(0,16,0,24); item.setMinHeight(48);
             String source = c.observation.source == com.socialpilot.app.data.remote.social.CommentRecord.Source.API_THAT
@@ -115,7 +117,7 @@ public final class InboxActivity extends AppCompatActivity {
                 model.compose(selection);
                 showComposer(details);
             }));
-            rows.addView(item);
+            commentRow.addView(item);
             Button mark = new Button(this);
             mark.setText(R.string.inbox_mark);
             mark.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(R.string.inbox_mark)
@@ -123,7 +125,8 @@ public final class InboxActivity extends AppCompatActivity {
                             (dialog,choice)->model.markHandled(row,choice==0,saved->{
                                 if(!saved)Toast.makeText(this,R.string.inbox_selection_expired,Toast.LENGTH_LONG).show();
                             })).show());
-            rows.addView(mark);
+            commentRow.addView(mark);
+            rows.addView(commentRow);
         }
         if (state.snapshot().rows().isEmpty()) text.append(getString(R.string.inbox_no_matches));
         content.setText(text);
