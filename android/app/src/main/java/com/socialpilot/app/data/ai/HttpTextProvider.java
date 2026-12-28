@@ -13,9 +13,7 @@ import com.socialpilot.app.domain.contract.ai.AiUsage;
 import com.socialpilot.app.domain.contract.ai.ModelCapabilities;
 import java.io.IOException;
 import java.io.InterruptedIOException;
-import java.net.ConnectException;
 import java.net.ProtocolException;
-import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -84,7 +82,7 @@ abstract class HttpTextProvider implements AiProvider {
         private boolean started;
         private volatile boolean cancelled;
         private boolean terminal;
-        private boolean dispatched;
+        /** The only evidence of possible provider work: false until the first request byte may be written. */
         private volatile boolean reachedExchange;
         private Call call;
 
@@ -113,8 +111,6 @@ abstract class HttpTextProvider implements AiProvider {
                 return false;
             }
             call = candidate;
-            // From this point onwards a caller must account for possible provider work.
-            dispatched = true;
             return true;
         }
 
@@ -125,9 +121,9 @@ abstract class HttpTextProvider implements AiProvider {
         private synchronized boolean claimExchange() {
             if (cancelled || !listener.mayDispatch()) {
                 cancelled = true;
-                dispatched = false;
                 return false;
             }
+            // From this point onwards a caller must account for possible provider work.
             reachedExchange = true;
             return true;
         }
@@ -152,14 +148,9 @@ abstract class HttpTextProvider implements AiProvider {
             } catch (JsonParseException | ProtocolException failure) {
                 error = new AiError(Code.PROTOCOL_ERROR, null);
             } catch (InterruptedIOException failure) {
-                error = new AiError(Code.TIMEOUT, null);
+                // Running out of time while still connecting is a failed connection, not a slow answer.
+                error = new AiError(reachedExchange ? Code.TIMEOUT : Code.CONNECTION_FAILED, null);
             } catch (IOException failure) {
-                // Only a failed DNS lookup or TCP connection before any HTTP exchange proves
-                // there was no provider request. A dropped response, HTTP error or timeout cannot.
-                if (!cancelled && !reachedExchange
-                        && (failure instanceof UnknownHostException || failure instanceof ConnectException)) {
-                    dispatched = false;
-                }
                 error = new AiError(Code.CONNECTION_FAILED, null);
             }
             AiEvent result;
@@ -169,7 +160,7 @@ abstract class HttpTextProvider implements AiProvider {
                         : error == null ? AiEvent.Type.COMPLETED : AiEvent.Type.FAILED;
                 result = AiEvent.terminal(request, ++stream.sequence, type,
                         cancelled ? null : error, stream.usage,
-                        type != AiEvent.Type.COMPLETED && stream.outputChars > 0, dispatched);
+                        type != AiEvent.Type.COMPLETED && stream.outputChars > 0, reachedExchange);
                 call = null;
             }
             listener.onEvent(result);
