@@ -1,0 +1,26 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentWorkDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.CommentWorkDeviceTest:
+INSTRUMENTATION_STATUS: test=offlineRestartAndPull
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=offline pid=9937 work=2e4e9a0c-cfe7-4332-826d-6670cb8b74eb requests=0
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.CommentWorkDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=offlineRestartAndPull
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.119
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
