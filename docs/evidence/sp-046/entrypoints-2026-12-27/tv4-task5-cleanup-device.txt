@@ -1,0 +1,95 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.SnapshotRoomDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.local.SnapshotRoomDeviceTest:
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.SnapshotRoomDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: Failed loading specified test class 'com.socialpilot.app.data.local.SnapshotRoomDeviceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: com.socialpilot.app.data.local.SnapshotRoomDeviceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.data.local.SnapshotRoomDeviceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~EsGSkjTtWAEJFAz6v6w51A==/com.socialpilot.app.qa.sp046v8qa.test-AXk1r9nmbWs-2GPlTblLgw==/base.apk", zip file "/data/app/~~BpX3vGhJ0cKvqiwxh0moxA==/com.socialpilot.app.qa.sp046v8qa-Q4Uulo_OQhaGEId-nsIizA==/base.apk"],nativeLibraryDirectories=[/data/app/~~EsGSkjTtWAEJFAz6v6w51A==/com.socialpilot.app.qa.sp046v8qa.test-AXk1r9nmbWs-2GPlTblLgw==/lib/x86_64, /data/app/~~BpX3vGhJ0cKvqiwxh0moxA==/com.socialpilot.app.qa.sp046v8qa-Q4Uulo_OQhaGEId-nsIizA==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 8 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in initializationError(com.socialpilot.app.data.local.SnapshotRoomDeviceTest):
+java.lang.RuntimeException: Failed loading specified test class 'com.socialpilot.app.data.local.SnapshotRoomDeviceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: com.socialpilot.app.data.local.SnapshotRoomDeviceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.data.local.SnapshotRoomDeviceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~EsGSkjTtWAEJFAz6v6w51A==/com.socialpilot.app.qa.sp046v8qa.test-AXk1r9nmbWs-2GPlTblLgw==/base.apk", zip file "/data/app/~~BpX3vGhJ0cKvqiwxh0moxA==/com.socialpilot.app.qa.sp046v8qa-Q4Uulo_OQhaGEId-nsIizA==/base.apk"],nativeLibraryDirectories=[/data/app/~~EsGSkjTtWAEJFAz6v6w51A==/com.socialpilot.app.qa.sp046v8qa.test-AXk1r9nmbWs-2GPlTblLgw==/lib/x86_64, /data/app/~~BpX3vGhJ0cKvqiwxh0moxA==/com.socialpilot.app.qa.sp046v8qa-Q4Uulo_OQhaGEId-nsIizA==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 8 more
+
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest:
+INSTRUMENTATION_STATUS: test=publicationSerializesWithRealChannelInvalidationAndDropsOldRevision
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=publicationSerializesWithRealChannelInvalidationAndDropsOldRevision
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.562
+There was 1 failure:
+1) initializationError(com.socialpilot.app.data.local.SnapshotRoomDeviceTest)
+java.lang.RuntimeException: Failed loading specified test class 'com.socialpilot.app.data.local.SnapshotRoomDeviceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:663)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:437)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2701)
+Caused by: java.lang.ClassNotFoundException: com.socialpilot.app.data.local.SnapshotRoomDeviceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.socialpilot.app.data.local.SnapshotRoomDeviceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~EsGSkjTtWAEJFAz6v6w51A==/com.socialpilot.app.qa.sp046v8qa.test-AXk1r9nmbWs-2GPlTblLgw==/base.apk", zip file "/data/app/~~BpX3vGhJ0cKvqiwxh0moxA==/com.socialpilot.app.qa.sp046v8qa-Q4Uulo_OQhaGEId-nsIizA==/base.apk"],nativeLibraryDirectories=[/data/app/~~EsGSkjTtWAEJFAz6v6w51A==/com.socialpilot.app.qa.sp046v8qa.test-AXk1r9nmbWs-2GPlTblLgw==/lib/x86_64, /data/app/~~BpX3vGhJ0cKvqiwxh0moxA==/com.socialpilot.app.qa.sp046v8qa-Q4Uulo_OQhaGEId-nsIizA==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+	... 8 more
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
