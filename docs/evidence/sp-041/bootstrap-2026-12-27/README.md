@@ -1,5 +1,9 @@
 # Inbox bootstrap / refresh — SP-041/042
 
+Followup28/12: [public-touch navigation regression](../navigation-2026-12-28/README.md)
+resolves the API37 harness gate on source10499c6e. This original receipt/log remains
+historical; live target/grant/expected-ID and RC gates are unchanged.
+
 Refs #43/#44. Code execution source `155ea2abceb71ea2d4c42cb3ff627324ef170a42`,
 base `4e08a835`. Later evidence commits do not change the tested Java.
 Main rechecked at continuation: `4e3f6642`, Room11. Its #175/#179/#184 delta does
