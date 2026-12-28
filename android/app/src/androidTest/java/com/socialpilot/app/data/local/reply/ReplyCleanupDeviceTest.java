@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.remote.social.BackendReplyClock;
 import com.socialpilot.app.domain.autoreply.QuotaProtocol;
 import com.socialpilot.app.domain.commentai.*;
 import com.socialpilot.app.domain.contract.social.*;
@@ -21,7 +22,12 @@ public final class ReplyCleanupDeviceTest {
     private String name;
     private ReplyStores stores;
     private ReplyCleanupJournal journal;
-    @Before public void open(){name="cleanup-"+UUID.randomUUID()+".db";connect();}
+    private String phase;
+    private final java.util.concurrent.atomic.AtomicLong elapsed=new java.util.concurrent.atomic.AtomicLong(1);
+    @Before public void open(){
+        phase=InstrumentationRegistry.getArguments().getString("cleanupPhase");
+        name=phase==null?"cleanup-"+UUID.randomUUID()+".db":"reply-cleanup-restart.db";connect();
+    }
     private void connect(){
         room=AppDatabase.open(InstrumentationRegistry.getInstrumentation().getTargetContext(),name);
         db=room.getOpenHelper().getWritableDatabase();
@@ -29,19 +35,33 @@ public final class ReplyCleanupDeviceTest {
         journal=new ReplyCleanupJournal(db,stores,null);
     }
     private void reopen(){room.close();connect();}
-    @After public void close(){if(room!=null)room.close();InstrumentationRegistry.getInstrumentation().getTargetContext().deleteDatabase(name);}
+    @After public void close(){if(room!=null)room.close();if(!"seed".equals(phase))InstrumentationRegistry.getInstrumentation().getTargetContext().deleteDatabase(name);}
+    /** Synthetic clock proof only. Production must use the one durable owner-policy clock. */
+    private BackendReplyClock.Result proof(Instant now,Instant previous,boolean continuity) {
+        var highWater=new BackendReplyClock.HighWater(){
+            public Instant load(){return previous;}
+            public void save(Instant value){}
+        };
+        var clock=new BackendReplyClock(id->new BackendReplyClock.Reading(BackendReplyClock.PROPOSED_CONTRACT,
+                id,now,elapsed.get()),highWater,()->"synthetic-cleanup-clock",elapsed::get,(old,next)->continuity);
+        return clock.refresh();
+    }
+    private int purge(Instant now,Instant previous){return journal.purge(proof(now,previous,true),previous);}
     private QuotaProtocol.Bucket bucket(){
         return new QuotaProtocol.Bucket(new QuotaProtocol.Owner("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner",ReplyBinding.ZONE),"2026-12-01");
     }
     private SqlReplyStore.Ticket reserve(String id,String channel,long revision,boolean dispatch){
-        var context=new CommentContext("FACEBOOK","PAGE","owner",channel,revision,"local","native",id,
-                "query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");
+        var context=context(id,channel,revision);
         assertTrue(stores.replies.saveDraft(id,context,0,10,"private "+id));
         assertTrue(stores.replies.approve(id,1,10,"private "+id));
         var identity=new ReplyActionIdentity("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner","native",null,CommentContext.Parent.ROOT,null,id);
         var ticket=stores.replies.reserve(id,1,"attempt-"+id,identity,stores.quota.reservation(bucket(),10));
         assertNotNull(ticket);
         return dispatch?stores.replies.transition(ticket,ReplyDispatchFence.Event.DISPATCH):ticket;
+    }
+    private CommentContext context(String comment,String channel,long revision){
+        return new CommentContext("FACEBOOK","PAGE","owner",channel,revision,"local","native",comment,
+                "query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");
     }
 
     @Test public void firstDisconnectIsStableAndDay29Then30PurgesWithoutRefundKeepingBAndNewRevision(){
@@ -56,8 +76,8 @@ public final class ReplyCleanupDeviceTest {
         assertEquals(3,stores.quota.held(bucket()));
         reopen();journal.recoverPrivateCleanup();journal.retire("a",1,FIRST.plusSeconds(86400));
         assertEquals(Long.valueOf(FIRST.toEpochMilli()),journal.firstDisconnect("a",1));
-        assertEquals(0,journal.purge(FIRST.plusSeconds(29*86400L),FIRST));
-        assertEquals(1,journal.purge(FIRST.plusSeconds(30*86400L),FIRST.plusSeconds(29*86400L)));
+        assertEquals(0,purge(FIRST.plusSeconds(29*86400L),FIRST));
+        assertEquals(1,purge(FIRST.plusSeconds(30*86400L),FIRST.plusSeconds(29*86400L)));
         assertEquals(3,stores.quota.held(bucket())); // private deletion is not quota settlement
         assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_drafts"));
         assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_attempts"));
@@ -65,7 +85,7 @@ public final class ReplyCleanupDeviceTest {
         assertEquals(0,number(db,"SELECT COUNT(*) FROM retired_reply_markers"));
         assertThrows(RuntimeException.class,()->stores.settleDispatched(old,"late"));
         assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_receipts"));
-        assertEquals(0,journal.purge(FIRST.plusSeconds(31*86400L),FIRST.plusSeconds(30*86400L)));
+        assertEquals(0,purge(FIRST.plusSeconds(31*86400L),FIRST.plusSeconds(30*86400L)));
     }
 
     @Test public void missingClockDeletesPrivatePayloadButCannotBeFilledByRetryOrPruned(){
@@ -76,7 +96,7 @@ public final class ReplyCleanupDeviceTest {
         assertEquals(0,stores.quota.held(bucket()));
         reopen();journal.retire("a",1,FIRST);journal.recoverPrivateCleanup();
         assertNull(journal.firstDisconnect("a",1));
-        assertEquals(0,journal.purge(FIRST.plusSeconds(60*86400L),FIRST));
+        assertEquals(0,purge(FIRST.plusSeconds(60*86400L),FIRST));
         assertTrue(journal.hasPending("a"));
         assertEquals("RECONCILE_REQUIRED",text(db,"SELECT phase FROM reply_cleanup_pending"));
     }
@@ -96,14 +116,14 @@ public final class ReplyCleanupDeviceTest {
     @Test public void purgeFailureKeepsAllLinkageForRestartAndDoesNotRefund(){
         reserve("failure","a",1,true);journal.retire("a",1,FIRST);
         db.execSQL("CREATE TRIGGER fail_purge BEFORE DELETE ON reply_attempts BEGIN SELECT RAISE(ABORT,'fixture'); END");
-        assertThrows(RuntimeException.class,()->journal.purge(FIRST.plusSeconds(30*86400L),FIRST));
+        assertThrows(RuntimeException.class,()->purge(FIRST.plusSeconds(30*86400L),FIRST));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_cleanup_attempts"));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM quota_reservations"));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_claims"));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM retired_reply_markers"));
         assertEquals(1,stores.quota.held(bucket()));
         db.execSQL("DROP TRIGGER fail_purge");reopen();journal.recoverPrivateCleanup();
-        assertEquals(1,journal.purge(FIRST.plusSeconds(30*86400L),FIRST));
+        assertEquals(1,purge(FIRST.plusSeconds(30*86400L),FIRST));
         assertEquals(0,number(db,"SELECT COUNT(*) FROM quota_buckets")); // expired and now unreferenced only
         assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_cleanup_attempts"));
     }
@@ -112,7 +132,7 @@ public final class ReplyCleanupDeviceTest {
         reserve("interrupted","a",1,true);
         db.execSQL("INSERT INTO reply_cleanup_pending VALUES('a',1,?,'INVALIDATED')",new Object[]{FIRST.toEpochMilli()});
         reopen();
-        assertEquals(1,journal.purge(FIRST.plusSeconds(30*86400L),FIRST));
+        assertEquals(1,purge(FIRST.plusSeconds(30*86400L),FIRST));
         assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_attempts"));
         assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
         assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_cleanup_pending"));
@@ -120,9 +140,9 @@ public final class ReplyCleanupDeviceTest {
 
     @Test public void missingOrRollbackClockNeverPrunes(){
         reserve("clock","a",1,true);journal.retire("a",1,FIRST);
-        assertThrows(IllegalStateException.class,()->journal.purge(null,FIRST));
-        assertThrows(IllegalStateException.class,()->journal.purge(FIRST,null));
-        assertThrows(IllegalStateException.class,()->journal.purge(FIRST.minusSeconds(1),FIRST));
+        assertThrows(IllegalStateException.class,()->purge(null,FIRST));
+        assertThrows(IllegalStateException.class,()->purge(FIRST,null));
+        assertThrows(IllegalStateException.class,()->purge(FIRST.minusSeconds(1),FIRST));
         assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_cleanup_pending"));
         assertEquals(1,stores.quota.held(bucket()));
     }
@@ -131,9 +151,48 @@ public final class ReplyCleanupDeviceTest {
         reserve("b","b",1,false);
         db.execSQL("INSERT INTO quota_buckets VALUES('MO_PHONG','FACEBOOK','PAGE','other','2026-12-01','Asia/Ho_Chi_Minh',2,3)");
         db.execSQL("INSERT INTO quota_buckets VALUES('MO_PHONG','FACEBOOK','PAGE','other','2026-12-02','Asia/Ho_Chi_Minh',2,3)");
-        assertEquals(0,journal.purge(FIRST.plusSeconds(86400),FIRST));
+        assertEquals(0,purge(FIRST.plusSeconds(86400),FIRST));
         assertEquals(2,number(db,"SELECT COUNT(*) FROM quota_buckets"));
         assertEquals(3,number(db,"SELECT reserved FROM quota_buckets WHERE accountId='other'"));
         assertEquals(1,stores.quota.held(bucket()));
+    }
+
+    @Test public void rejectedStaleOrMissingClockProofCannotPurge(){
+        reserve("proof","a",1,true);journal.retire("a",1,FIRST);
+        var now=FIRST.plusSeconds(31*86400L);
+        assertThrows(IllegalStateException.class,()->journal.purge(proof(now,FIRST,false),FIRST));
+        var stale=proof(now,FIRST,true);elapsed.addAndGet(1_000_000_000L);
+        assertThrows(IllegalStateException.class,()->journal.purge(stale,FIRST));
+        assertThrows(IllegalStateException.class,()->purge(null,FIRST));
+        assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_cleanup_pending"));
+        assertEquals(1,stores.quota.held(bucket()));
+    }
+
+    @Test public void unknownClaimWithMissingMarkerDoesNotAdmitFreshManualApproval(){
+        reserve("unknown","a",1,true);journal.retire("a",1,null);
+        assertEquals("UNKNOWN",text(db,"SELECT state FROM reply_claims"));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM retired_reply_markers"));
+        assertTrue(stores.replies.saveDraft("retry",context("unknown","a",2),0,11,"new private"));
+        assertTrue(stores.replies.approve("retry",1,11,"new private"));
+        var identity=new ReplyActionIdentity("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner","native",null,
+                CommentContext.Parent.ROOT,null,"unknown");
+        assertNull(stores.replies.reserveAfterUserApproval("retry",1,"retry-attempt",identity,stores.quota.reservation(bucket(),10)));
+        assertEquals(1,stores.quota.held(bucket()));
+    }
+
+    @Test public void processRestartRecoversPrivateCleanupWithoutExtendingFirstDisconnect(){
+        var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        if(!"recover".equals(phase)){
+            reserve("process","a",1,true);journal.retire("a",1,FIRST);
+            if("seed".equals(phase)){
+                assertTrue(context.getSharedPreferences("reply-cleanup-process",0).edit().putInt("pid",android.os.Process.myPid()).commit());return;
+            }
+            reopen();
+        }else assertNotEquals(context.getSharedPreferences("reply-cleanup-process",0).getInt("pid",0),android.os.Process.myPid());
+        journal.recoverPrivateCleanup();journal.retire("a",1,FIRST.plusSeconds(86400));
+        assertEquals(Long.valueOf(FIRST.toEpochMilli()),journal.firstDisconnect("a",1));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
+        assertEquals(1,purge(FIRST.plusSeconds(30*86400L),FIRST));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_cleanup_pending"));
     }
 }

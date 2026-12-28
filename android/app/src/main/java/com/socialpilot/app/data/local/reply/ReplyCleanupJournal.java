@@ -1,6 +1,7 @@
 package com.socialpilot.app.data.local.reply;
 
 import androidx.sqlite.db.SupportSQLiteDatabase;
+import com.socialpilot.app.data.remote.social.BackendReplyClock;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -87,14 +88,18 @@ public final class ReplyCleanupJournal {
         }
     }
 
-    /** Caller supplies two readings from the shared durable trusted clock. No wall-clock fallback.
+    /** Caller supplies a fresh VERIFIED result from the shared durable clock, after its continuity/
+     * reconciliation policy and durable high-water commit. Bare timestamps are not time authority.
      * Purge deletes linkage, never settles/refunds quota or authorizes a later send. */
-    public int purge(Instant now,Instant previousTrusted) {
+    public int purge(BackendReplyClock.Result proof,Instant previousTrusted) {
+        Instant now=proof==null?null:proof.utc();
         if(now==null||previousTrusted==null||now.isBefore(previousTrusted)||previousTrusted.isBefore(Instant.EPOCH))
             throw new IllegalStateException("Trusted monotonic UTC required");
         long cutoff=now.minusSeconds(30L*86400).toEpochMilli();
         int[] completed={0};
         stores.binding.atomic(()->{
+            // Waiting for the scope/Room lock must not turn an expired result into purge authority.
+            if(!now.equals(proof.utc())) throw new IllegalStateException("Fresh trusted UTC required");
             for(var pending:pending()) {
                 if(pending.first()==null||pending.first()>cutoff) continue;
                 // A crash may have left an INVALIDATED journal before the first capture.
