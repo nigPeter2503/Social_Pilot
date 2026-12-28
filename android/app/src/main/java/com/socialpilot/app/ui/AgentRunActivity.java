@@ -1,11 +1,8 @@
 package com.socialpilot.app.ui;
 
 import android.content.Intent;
-import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -50,9 +47,8 @@ public final class AgentRunActivity extends AppCompatActivity {
         super.onCreate(state);
         binding = ActivityAgentRunBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
-        binding.header.headerTitle.setText(R.string.sp_agent_scope);
-        binding.header.headerBack.setOnClickListener(view -> requestBack());
+        PrototypeChrome.applyHeroInsets(getWindow(), binding.getRoot(), binding.agentHero);
+        binding.agentUp.setOnClickListener(view -> requestBack());
         binding.agentBack.setOnClickListener(view -> requestBack());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { requestBack(); }
@@ -146,6 +142,9 @@ public final class AgentRunActivity extends AppCompatActivity {
         binding.agentStart.setEnabled(ready || invalid);
         binding.agentStart.setVisibility(state == AgentRunViewModel.State.RUNNING ? View.GONE : View.VISIBLE);
         binding.agentBack.setText(model.workInProgress() ? R.string.sp_agent_stop_all : R.string.sp_agent_drafts);
+        if (ready || invalid || state == AgentRunViewModel.State.LOADING) {
+            binding.agentStatus.setVisibility(View.VISIBLE);
+        }
         if (ready) binding.agentStatus.setText(R.string.agent_ready);
         if (invalid) binding.agentStatus.setText(R.string.agent_invalid_input);
         if (state == AgentRunViewModel.State.LOADING) {
@@ -172,20 +171,22 @@ public final class AgentRunActivity extends AppCompatActivity {
             if (views == null) {
                 views = new BranchViews(branch);
                 rows.put(channelId, views);
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                params.bottomMargin = PrototypeChrome.dp(this, 12);
-                binding.agentBranches.addView(views.row, params);
             }
             views.render(branch, draft);
         }
-        String summary = getString(R.string.sp_agent_completed, finished, snapshot.branches.size());
-        if (finished > 0 && finished < snapshot.branches.size()) summary += "\n" + getString(R.string.sp_agent_open_ready);
-        if (!summary.contentEquals(binding.agentStatus.getText())) binding.agentStatus.setText(summary);
+        int total = snapshot.branches.size();
+        binding.agentScore.setVisibility(total == 0 ? View.GONE : View.VISIBLE);
+        binding.agentCount.setText(getString(R.string.sp_agent_count, finished, total));
+        binding.agentCount.setContentDescription(getString(R.string.sp_agent_completed, finished, total));
+        binding.agentCountLabel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        String note = total == 0 || finished == 0 ? ""
+                : getString(finished == total ? R.string.sp_agent_all_saved : R.string.sp_agent_open_ready);
+        binding.agentStatus.setVisibility(note.isEmpty() ? View.GONE : View.VISIBLE);
+        if (!note.contentEquals(binding.agentStatus.getText())) binding.agentStatus.setText(note);
         binding.agentBack.setText(model.workInProgress() ? R.string.sp_agent_stop_all : R.string.sp_agent_drafts);
     }
 
-    private int stepLabel(PipelineStage step) {
+    static int stepLabel(PipelineStage step) {
         switch (step) {
             case OUTLINE: return R.string.agent_step_outline;
             case DRAFT: return R.string.agent_step_draft;
@@ -229,22 +230,22 @@ public final class AgentRunActivity extends AppCompatActivity {
         return R.string.agent_recovery_generic;
     }
 
-    private MaterialButton branchAction(int layout) {
-        return (MaterialButton) getLayoutInflater().inflate(layout, binding.agentBranches, false);
-    }
-
     private final class BranchViews {
-        private final LinearLayout row = new LinearLayout(AgentRunActivity.this);
-        private final TextView status = new TextView(AgentRunActivity.this);
-        private final TextView content = new TextView(AgentRunActivity.this);
-        private final TextView account = new TextView(AgentRunActivity.this);
-        private final View[] progress = new View[3];
-        private final TextView recovery = new TextView(AgentRunActivity.this);
-        private final MaterialButton open = new MaterialButton(AgentRunActivity.this);
-        private final MaterialButton cancel = branchAction(R.layout.item_workspace_text_action);
-        private final MaterialButton retry = branchAction(R.layout.item_workspace_outline_action);
-        private final ImageButton details = new ImageButton(AgentRunActivity.this);
-        private int cardTone = -1;
+        private final LinearLayout row = UiKit.card(binding.agentBranches);
+        private final TextView badge;
+        private final TextView account;
+        private final TextView status;
+        private final TextView step;
+        private final TextView recovery;
+        private final TextView content;
+        private final View[] progress = new View[PipelineStage.values().length];
+        private final LinearLayout track;
+        private final MaterialButton open;
+        private final MaterialButton settings;
+        private final MaterialButton retry;
+        private final MaterialButton retryAfterSettings;
+        private final MaterialButton cancel;
+        private final MaterialButton details;
         private final String channelId;
         private final String name;
 
@@ -252,98 +253,61 @@ public final class AgentRunActivity extends AppCompatActivity {
             channelId = branch.target.channelId;
             name = getString(branch.target.platform == ChannelPlatform.FACEBOOK
                     ? R.string.agent_facebook : R.string.agent_instagram);
-            row.setOrientation(LinearLayout.VERTICAL);
-            int padding = PrototypeChrome.dp(AgentRunActivity.this, 16);
-            row.setPadding(padding, padding, padding, padding);
-            TextView title = new TextView(AgentRunActivity.this);
-            title.setText(name);
-            title.setTextAppearance(R.style.TextAppearance_SocialPilot_Section);
-            status.setTextAppearance(R.style.TextAppearance_SocialPilot_Label);
-            status.setTextSize(13);
-            ViewCompat.setAccessibilityHeading(title, true);
+            LinearLayout header = UiKit.identity(row, branch.target.platform == ChannelPlatform.INSTAGRAM, name, null);
+            account = (TextView) ((LinearLayout) header.getChildAt(1)).getChildAt(1);
+            badge = UiKit.badge(header);
+            track = UiKit.row(row, 4);
+            track.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            for (int i = 0; i < progress.length; i++) {
+                progress[i] = new View(AgentRunActivity.this);
+                track.addView(progress[i], new LinearLayout.LayoutParams(0, UiKit.dp(AgentRunActivity.this, 6), 1));
+            }
+            LinearLayout state = UiKit.column(row, 4);
+            status = UiKit.text(state, R.style.TextAppearance_SocialPilot_Label, "");
             status.setId(R.id.agentBranchStatus);
-            content.setTextAppearance(R.style.TextAppearance_SocialPilot_Body);
-            content.setId(R.id.agentBranchContent);
-            account.setTextAppearance(R.style.TextAppearance_SocialPilot_Support);
             status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-            open.setText(getString(R.string.sp_agent_open, name));
-            open.setOnClickListener(view -> model.openDraft(channelId));
-            cancel.setText(getString(R.string.sp_agent_stop_channel, name));
+            step = UiKit.text(state, R.style.TextAppearance_SocialPilot_Support, "");
+            recovery = UiKit.text(state, R.style.TextAppearance_SocialPilot_Body, "");
+            open = UiKit.fullWidth(UiKit.primary(row, getString(R.string.sp_agent_open, name), 0,
+                    view -> model.openDraft(channelId)));
+            LinearLayout fixes = UiKit.row(row, 8);
+            PrototypeChrome.stackAtLargeText(fixes);
+            settings = UiKit.primary(fixes, "", 0, null);
+            retryAfterSettings = UiKit.textButton(fixes, getString(R.string.agent_retry_named, name), 0, this::retry);
+            retry = UiKit.outline(row, getString(R.string.agent_retry_named, name), 0, this::retry);
+            LinearLayout quiet = UiKit.row(row, 0);
+            quiet.setShowDividers(LinearLayout.SHOW_DIVIDER_NONE);
+            PrototypeChrome.stackAtLargeText(quiet);
+            ((LinearLayout.LayoutParams) quiet.getLayoutParams()).setMarginStart(-UiKit.dp(AgentRunActivity.this, 8));
+            cancel = UiKit.textButton(quiet, getString(R.string.sp_agent_stop_channel, name), 0, null);
             cancel.setOnClickListener(view -> {
-                model.cancelBranch(branch.target.channelId);
+                model.cancelBranch(channelId);
                 cancel.setEnabled(false);
             });
-            retry.setText(getString(R.string.agent_retry_named, name));
-            retry.setOnClickListener(view -> {
-                retry.setEnabled(false);
-                if (!model.retryBranch(channelId)) retry.setEnabled(true);
-            });
-            android.util.TypedValue ripple = new android.util.TypedValue();
-            getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true);
-            details.setBackgroundResource(ripple.resourceId);
-            details.setImageResource(R.drawable.sp_nav_drafts);
-            details.setImageTintList(android.content.res.ColorStateList.valueOf(
-                    ContextCompat.getColor(AgentRunActivity.this, R.color.sp_accent)));
-            details.setOnClickListener(view -> {
+            details = UiKit.textButton(quiet, "", 0, view -> {
                 if (!expanded.add(channelId)) expanded.remove(channelId);
                 renderDetails();
             });
-            LinearLayout header = new LinearLayout(AgentRunActivity.this);
-            header.addView(PrototypeChrome.channelTile(AgentRunActivity.this,
-                    branch.target.platform == ChannelPlatform.INSTAGRAM, 39));
-            LinearLayout identity = new LinearLayout(AgentRunActivity.this);
-            identity.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-            identityParams.setMarginStart(PrototypeChrome.dp(AgentRunActivity.this, 10));
-            header.addView(identity, identityParams);
-            identity.addView(title);
-            identity.addView(account);
-            int target = PrototypeChrome.dp(AgentRunActivity.this, 48);
-            header.addView(details, target, target);
-            row.addView(header);
-            LinearLayout track = new LinearLayout(AgentRunActivity.this);
-            track.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-            for (int i = 0; i < progress.length; i++) {
-                View segment = new View(AgentRunActivity.this);
-                LinearLayout.LayoutParams part = new LinearLayout.LayoutParams(
-                        0, PrototypeChrome.dp(AgentRunActivity.this, 4), 1);
-                if (i != 0) part.setMarginStart(PrototypeChrome.dp(AgentRunActivity.this, 4));
-                track.addView(segment, part);
-                progress[i] = segment;
-            }
-            LinearLayout.LayoutParams trackParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            trackParams.topMargin = PrototypeChrome.dp(AgentRunActivity.this, 8);
-            trackParams.bottomMargin = PrototypeChrome.dp(AgentRunActivity.this, 6);
-            row.addView(track, trackParams);
-            row.addView(status);
-            recovery.setTextAppearance(R.style.TextAppearance_SocialPilot_Support);
-            row.addView(recovery);
-            addAction(open);
-            addAction(cancel);
-            addAction(retry);
-            row.addView(content);
+            content = UiKit.text(row, R.style.TextAppearance_SocialPilot_Body, "");
+            content.setId(R.id.agentBranchContent);
         }
 
-        private void addAction(MaterialButton button) {
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.topMargin = PrototypeChrome.dp(AgentRunActivity.this, 8);
-            row.addView(button, params);
+        private void retry(View button) {
+            button.setEnabled(false);
+            if (!model.retryBranch(channelId)) button.setEnabled(true);
         }
 
         void render(ChannelBranch branch, ChannelPackage draft) {
-            int label;
-            switch (branch.status) {
-                case RUNNING: label = R.string.agent_running; break;
-                case CANCELLED: label = R.string.agent_cancelled; break;
-                case INTERRUPTED: label = R.string.agent_interrupted; break;
-                case FAILED: label = R.string.agent_failed; break;
-                default: label = R.string.agent_finished;
-            }
+            boolean running = branch.status == ChannelBranch.Status.RUNNING;
+            int label = switch (branch.status) {
+                case RUNNING -> R.string.agent_running;
+                case CANCELLED -> R.string.agent_cancelled;
+                case INTERRUPTED -> R.string.agent_interrupted;
+                case FAILED -> R.string.agent_failed;
+                default -> R.string.agent_finished;
+            };
             PipelineStage current = branch.failedStage;
-            if (branch.status == ChannelBranch.Status.RUNNING) {
+            if (running) {
                 for (StageResult stage : branch.stages) {
                     if (stage.status == StageResult.Status.RUNNING
                             || stage.status == StageResult.Status.NOT_STARTED) {
@@ -352,12 +316,20 @@ public final class AgentRunActivity extends AppCompatActivity {
                     }
                 }
             }
-            String state = current == null ? getString(label)
-                    : getString(R.string.agent_stage_status, getString(label), getString(stepLabel(current)));
             AgentRunViewModel.PackageState stored = model.packageState(channelId);
             boolean saved = draft != null && stored == AgentRunViewModel.PackageState.SAVED;
+            boolean failed = branch.status == ChannelBranch.Status.FAILED
+                    || stored == AgentRunViewModel.PackageState.FAILED;
+            UiKit.setBadge(badge, saved ? UiKit.Tone.OK : failed ? UiKit.Tone.WARN
+                            : running ? UiKit.Tone.INFO : UiKit.Tone.PLAIN,
+                    saved ? R.drawable.sp_check : failed ? R.drawable.sp_warn : R.drawable.sp_clock,
+                    getString(saved ? R.string.sp_agent_saved : label));
+            String state = current == null ? getString(label)
+                    : getString(R.string.agent_stage_status, getString(label), getString(stepLabel(current)));
             if (saved) state = getString(R.string.sp_agent_saved);
             if (!Objects.equals(status.getText().toString(), state)) status.setText(state);
+            status.setVisibility(saved ? View.GONE : View.VISIBLE);
+            renderSteps(current, saved, running, failed);
             int help = branch.status == ChannelBranch.Status.FAILED && current != null
                     ? recoveryFor(branch.stage(current)) : 0;
             if (stored == AgentRunViewModel.PackageState.FAILED) help = R.string.agent_autosave_failed;
@@ -378,40 +350,63 @@ public final class AgentRunActivity extends AppCompatActivity {
             account.setVisibility(accountName == null ? View.GONE : View.VISIBLE);
             if (accountName != null) account.setText(accountName);
             open.setVisibility(saved ? View.VISIBLE : View.GONE);
-            boolean running = branch.status == ChannelBranch.Status.RUNNING;
             cancel.setVisibility(running ? View.VISIBLE : View.GONE);
             if (!running) cancel.setEnabled(true);
             boolean canRetry = branch.resumeStage() != null;
-            retry.setVisibility(canRetry ? View.VISIBLE : View.GONE);
+            boolean fixFirst = renderSettingsAction(help);
+            retry.setVisibility(canRetry && !fixFirst ? View.VISIBLE : View.GONE);
+            retryAfterSettings.setVisibility(canRetry && fixFirst ? View.VISIBLE : View.GONE);
             retry.setEnabled(canRetry);
-            boolean failed = branch.status == ChannelBranch.Status.FAILED
-                    || stored == AgentRunViewModel.PackageState.FAILED;
-            int color = saved ? R.color.sp_success : failed ? R.color.sp_warning
-                    : running ? R.color.sp_accent : R.color.sp_muted;
-            status.setTextColor(ContextCompat.getColor(AgentRunActivity.this, color));
-            PrototypeChrome.setStatusMark(status, saved ? R.drawable.sp_check
-                    : failed ? R.drawable.sp_warn : R.drawable.sp_clock);
-            int tone = saved || failed || running ? color : 0;
-            if (cardTone != tone) {
-                cardTone = tone;
-                PrototypeChrome.setAccentedCard(row, tone);
-            }
-            int filled = saved ? 3 : draft != null ? 2 : current == null ? 0 : current.ordinal() < 3 ? 1 : 2;
-            for (int i = 0; i < progress.length; i++) {
-                progress[i].setBackground(PrototypeChrome.rounded(AgentRunActivity.this,
-                        i < filled ? color : R.color.sp_border, 0, 4));
-            }
+            retryAfterSettings.setEnabled(canRetry);
+            ((View) settings.getParent()).setVisibility(fixFirst ? View.VISIBLE : View.GONE);
             renderDetails();
+        }
+
+        private void renderSteps(PipelineStage current, boolean saved, boolean running, boolean failed) {
+            boolean visible = !saved && current != null;
+            track.setVisibility(visible ? View.VISIBLE : View.GONE);
+            step.setVisibility(visible ? View.VISIBLE : View.GONE);
+            if (!visible) return;
+            int at = current.ordinal();
+            for (int i = 0; i < progress.length; i++) {
+                int color = i < at || i == at && running ? R.color.sp_accent
+                        : i == at && failed ? R.color.sp_warning : R.color.sp_border;
+                progress[i].setBackground(PrototypeChrome.rounded(AgentRunActivity.this, color, 0, 3));
+            }
+            String position = running && at + 1 < progress.length
+                    ? getString(R.string.sp_agent_step_next, at + 1, progress.length,
+                            getString(stepLabel(PipelineStage.values()[at + 1])))
+                    : getString(R.string.sp_agent_step_of, at + 1, progress.length);
+            if (!position.contentEquals(step.getText())) step.setText(position);
+        }
+
+        /** A setup problem is fixed in AI settings, so that action comes before trying again. */
+        private boolean renderSettingsAction(int help) {
+            int tab = help == R.string.agent_recovery_model ? AiKeysActivity.TAB_MODELS
+                    : help == R.string.agent_recovery_budget ? AiKeysActivity.TAB_COST
+                    : help == R.string.agent_recovery_credentials ? AiKeysActivity.TAB_KEYS : -1;
+            settings.setVisibility(tab < 0 ? View.GONE : View.VISIBLE);
+            if (tab < 0) return false;
+            settings.setText(tab == AiKeysActivity.TAB_MODELS ? R.string.sp_agent_pick_model
+                    : tab == AiKeysActivity.TAB_COST ? R.string.sp_agent_check_budget : R.string.sp_agent_check_key);
+            settings.setOnClickListener(view -> startActivity(AiKeysActivity.intent(AgentRunActivity.this, tab)));
+            return true;
         }
 
         private void renderDetails() {
             boolean hasContent = content.length() != 0;
             boolean openDetails = expanded.contains(channelId);
             details.setVisibility(hasContent ? View.VISIBLE : View.GONE);
-            details.setContentDescription(getString(openDetails
+            details.setText(getString(openDetails
                     ? R.string.sp_agent_hide_details : R.string.sp_agent_show_details, name));
-            details.setSelected(openDetails);
+            ((View) details.getParent()).setVisibility(hasContent || cancel.getVisibility() == View.VISIBLE
+                    ? View.VISIBLE : View.GONE);
             content.setVisibility(hasContent && openDetails ? View.VISIBLE : View.GONE);
+            // A text action brings its own 48dp of height, so the card needs less space under it.
+            boolean endsWithAction = details.getParent() instanceof View quiet
+                    && quiet.getVisibility() == View.VISIBLE && content.getVisibility() != View.VISIBLE;
+            row.setPadding(row.getPaddingLeft(), row.getPaddingTop(), row.getPaddingRight(),
+                    endsWithAction ? UiKit.dp(AgentRunActivity.this, 8) : row.getPaddingTop());
         }
     }
 }

@@ -397,6 +397,15 @@ public final class ChannelRepository {
         return recordCapability(grant.scope, grant, expected, capability);
     }
 
+    /** Capability and retry/attempt metadata share one full-grant CAS and Room transaction. */
+    public synchronized boolean recordInitialFollowerProbe(Snapshot grant, ChannelCapability expected,
+            InitialFollowerProbeState expectedProbe, ChannelCapability capability, InitialFollowerProbeState nextProbe) {
+        if (capability.operation != SocialOperation.READ_FOLLOWER_COUNT) throw new IllegalArgumentException("Follower only");
+        synchronized (authorityLock) {
+            return recordCapabilityAuthorityLocked(grant.scope, grant, expected, capability, true, expectedProbe, nextProbe);
+        }
+    }
+
     private boolean recordCapability(Scope scope, Snapshot grant, ChannelCapability expected, ChannelCapability capability) {
         synchronized (authorityLock) {
             return recordCapabilityAuthorityLocked(scope, grant, expected, capability);
@@ -404,6 +413,12 @@ public final class ChannelRepository {
     }
 
     private boolean recordCapabilityAuthorityLocked(Scope scope, Snapshot grant, ChannelCapability expected, ChannelCapability capability) {
+        return recordCapabilityAuthorityLocked(scope, grant, expected, capability, false, null, null);
+    }
+
+    private boolean recordCapabilityAuthorityLocked(Scope scope, Snapshot grant, ChannelCapability expected,
+            ChannelCapability capability, boolean updateProbe, InitialFollowerProbeState expectedProbe,
+            InitialFollowerProbeState nextProbe) {
         boolean changed = database.runInTransaction(() -> {
             ChannelEntity row = current(scope);
             if (!usable(row) || readCredential(row) == null) return false;
@@ -417,6 +432,10 @@ public final class ChannelRepository {
                     || !java.util.Objects.equals(expected.verifiedAt, prior.verifiedAt))) return false;
             updated.put(capability.operation, capability);
             ChannelCapabilityState state = new ChannelCapabilityState(row.capabilitiesJson);
+            if (updateProbe && !java.util.Objects.equals(expectedProbe, state.initialFollowerProbe)) return false;
+            if (updateProbe) state.initialFollowerProbe = nextProbe;
+            else if (capability.operation == SocialOperation.READ_FOLLOWER_COUNT
+                    && capability.availability == CapabilityAvailability.AVAILABLE) state.initialFollowerProbe = null;
             state.capabilities.clear();
             state.capabilities.addAll(updated.values());
             // Decision event identity prevents equal-value/ABA permission writes reviving old probes.
@@ -600,6 +619,7 @@ public final class ChannelRepository {
         public final String expiresAt;
         public final List<String> grantedScopes;
         public final List<ChannelCapability> capabilities;
+        public final InitialFollowerProbeState initialFollowerProbe;
         public final SecretRead.Status credentialStatus;
         public final String credentialRevision;
         private final Long expiryMillis;
@@ -621,6 +641,7 @@ public final class ChannelRepository {
             tokenExpiryMillis = row.tokenExpiresAtMillis;
             dataExpiryMillis = row.dataAccessExpiresAtMillis;
             postDecisionRef = new ChannelCapabilityState(row.capabilitiesJson).postDecisionRef;
+            initialFollowerProbe = new ChannelCapabilityState(row.capabilitiesJson).initialFollowerProbe;
             grantedScopes = Collections.unmodifiableList(scopes);
             this.capabilities = Collections.unmodifiableList(capabilities);
         }

@@ -3,18 +3,16 @@ package com.socialpilot.app.ui;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import com.socialpilot.app.R;
 import com.socialpilot.app.databinding.ActivityWelcomeBinding;
+import com.socialpilot.app.databinding.ItemWelcomeStepBinding;
 
-/** Demonstrates the workflow using local examples before any connection. */
+/** Explains the three steps before any connection is made. */
 public final class WelcomeActivity extends AppCompatActivity {
     private static final String PREFS = "workspace_ui";
     private static final String OPENED = "opened_workspace";
-    private static final String DEMO_CHANNEL = "demo_instagram";
     private ActivityWelcomeBinding binding;
-    private boolean instagram;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -25,14 +23,10 @@ public final class WelcomeActivity extends AppCompatActivity {
         }
         binding = ActivityWelcomeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        PrototypeChrome.applyInsets(getWindow(), binding.getRoot());
-        binding.header.headerBack.setVisibility(View.GONE);
-        binding.header.headerLogo.setVisibility(View.VISIBLE);
-        binding.header.headerTitle.setText(R.string.app_name);
-        PrototypeChrome.stackAtLargeText(binding.demoChannels);
-        binding.demoFacebook.setOnClickListener(view -> showDemo(false));
-        binding.demoInstagram.setOnClickListener(view -> showDemo(true));
-        showDemo(state != null && state.getBoolean(DEMO_CHANNEL));
+        PrototypeChrome.applyHeroInsets(getWindow(), binding.getRoot(), binding.welcomeHero);
+        showStep(binding.welcomeWrite, 1, R.string.sp_intro_write, R.string.sp_intro_write_detail);
+        showStep(binding.welcomeCreate, 2, R.string.sp_intro_create, R.string.sp_intro_create_detail);
+        showStep(binding.welcomeReview, 3, R.string.sp_intro_review, R.string.sp_intro_review_detail);
         binding.welcomeConnect.setOnClickListener(view ->
                 startActivity(MainActivity.workspaceIntent(this, MainActivity.Panel.CONNECT)));
         binding.welcomeOffline.setOnClickListener(view -> {
@@ -47,19 +41,10 @@ public final class WelcomeActivity extends AppCompatActivity {
         if (binding != null && hasOpenedWorkspace()) finish();
     }
 
-    @Override protected void onSaveInstanceState(Bundle out) {
-        out.putBoolean(DEMO_CHANNEL, instagram);
-        super.onSaveInstanceState(out);
-    }
-
-    private void showDemo(boolean useInstagram) {
-        instagram = useInstagram;
-        binding.demoFacebook.setSelected(!instagram);
-        binding.demoInstagram.setSelected(instagram);
-        binding.demoAccount.setText(instagram ? R.string.sp_intro_demo_account_ig : R.string.sp_intro_demo_account);
-        PrototypeChrome.setChannelMark(binding.demoAccount, instagram);
-        binding.demoImage.setInstagram(instagram);
-        binding.demoCaption.setText(instagram ? R.string.sp_intro_demo_caption_ig : R.string.sp_intro_demo_caption_fb);
+    private static void showStep(ItemWelcomeStepBinding step, int number, int title, int detail) {
+        step.stepNumber.setText(String.valueOf(number));
+        step.stepTitle.setText(title);
+        step.stepDetail.setText(detail);
     }
 
     private boolean hasOpenedWorkspace() {

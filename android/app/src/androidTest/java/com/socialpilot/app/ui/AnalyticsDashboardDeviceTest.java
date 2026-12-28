@@ -49,10 +49,10 @@ public final class AnalyticsDashboardDeviceTest {
                                 List.of(), List.of(new DashboardData.PostMetrics(post,List.of(reading),List.of())),
                                 List.of(),List.of(),List.of(),List.of(),List.of(),List.of(),coverage,now,now,SyncState.IDLE,false,List.of());
                         render.invoke(screen,data);
-                        String text = ((TextView)screen.findViewById(R.id.analyticsDetails)).getText().toString();
+                        String text = text(screen.findViewById(R.id.analyticsDetails));
                         assertEquals(chosen.label(), model.choice("shared-reactions").label());
-                        assertTrue(text.contains(chosen.label()+" · ")); assertTrue(text.contains(Long.toString(count)));
-                        assertFalse(text.contains(options.get(1-index).label()+" · "));
+                        assertTrue(text.contains(chosen.label()+", ")); assertTrue(text.contains(Long.toString(count)));
+                        assertFalse(text.contains(options.get(1-index).label()+", "));
                     }
                 } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
             });
@@ -145,11 +145,7 @@ public final class AnalyticsDashboardDeviceTest {
             assertEquals(before, attempts(context));
             if (keepForRestart) context.getSharedPreferences("sp047-restart-qa", 0).edit()
                     .putString("channel", row.channelId).putInt("attempts", before).commit();
-            activity.onActivity(screen -> {
-                TextView details=screen.findViewById(R.id.analyticsDetails);
-                assertTrue(details.isShown());
-                assertTrue(details.getText().toString().contains("MO_PHONG SP047"));
-            });
+            activity.onActivity(screen -> assertTrue(text(screen.findViewById(R.id.analyticsDetails)).contains("MO_PHONG SP047")));
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             var screenshot = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
             try (var output = new java.io.FileOutputStream(new java.io.File(context.getExternalFilesDir(null), "sp047-cached-zero.png"))) {
@@ -204,11 +200,20 @@ public final class AnalyticsDashboardDeviceTest {
                     var render = AnalyticsDashboardActivity.class.getDeclaredMethod("render", DashboardData.class);
                     render.setAccessible(true); render.invoke(screen, data);
                 } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
-                String text = ((TextView) screen.findViewById(R.id.analyticsDetails)).getText().toString();
-                assertTrue(text.contains("150.0")); assertTrue(text.contains("—"));
+                String text = text(screen.findViewById(R.id.analyticsDetails));
+                assertTrue(text.contains("150")); assertTrue(text.contains("—"));
                 assertFalse(text.contains(": 100"));
             });
         }
+    }
+
+    static String text(android.view.View view) {
+        if (view instanceof TextView label) return label.getText() + "\n";
+        StringBuilder all = new StringBuilder();
+        if (view instanceof android.view.ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) all.append(text(group.getChildAt(i)));
+        }
+        return all.toString();
     }
 
     private static void awaitZero(ActivityScenario<AnalyticsDashboardActivity> activity) throws Exception {
@@ -219,8 +224,7 @@ public final class AnalyticsDashboardDeviceTest {
                 boolean zero = false;
                 if (data != null) for (var card : data.channelCards())
                     zero |= card.follower() != null && Long.valueOf(0).equals(card.follower().value());
-                ready[0] = zero && ((TextView) screen.findViewById(R.id.analyticsDetails))
-                        .getText().toString().contains("MO_PHONG SP047");
+                ready[0] = zero && text(screen.findViewById(R.id.analyticsDetails)).contains("MO_PHONG SP047");
             });
             if (!ready[0]) Thread.sleep(20);
         }

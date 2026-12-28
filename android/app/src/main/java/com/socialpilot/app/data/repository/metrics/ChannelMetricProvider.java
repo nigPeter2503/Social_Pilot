@@ -44,29 +44,103 @@ public final class ChannelMetricProvider implements MetricProvider {
                 &&sameCapability(storedFollower(plan.grant()),storedFollower(now));
     }
 
-    /** One automatic follower verification per grant. Durable UNVERIFIED marker is written BEFORE
-     * dispatch; failure/cancel/crash never becomes AVAILABLE or an endless startup retry. */
+    /** Startup never retries durable failure/pending. Explicit Refresh may recover only transient
+     * failure or an orphaned attempt; the process registry fences live attempts across providers. */
     public Cancelable verifyInitialFollower(com.socialpilot.app.data.local.snapshot.Snapshot.Scope scope,
                                            VerificationCallback callback) {
-        var expected=channels.find(scope.channelId());
-        if(expected==null||!expected.connected()||!scope.matches(expected.info)||version(expected)==null
-                ||!probeScopes(expected))return null;
-        var previous=storedFollower(expected);
-        if(previous!=null&&(previous.availability!=CapabilityAvailability.UNVERIFIED
-                ||!"NOT_CHECKED".equals(previous.reasonCode)))return null;
-        var pending=new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
-                CapabilityAvailability.UNVERIFIED,"SP046_INITIAL_PROBE_PENDING",null);
-        if(!channels.recordVerifiedCapability(expected,previous,pending))return null;
-        var pinned=channels.find(scope.channelId());
-        if(pinned==null||!expected.sameGrant(pinned)||!sameCapability(pending,storedFollower(pinned)))return null;
-        var request=new FollowerRequest(scope.account(),scope.channelId(),scope.connectionRevision(),
-                scope.externalAccountId(),version(expected),java.util.UUID.randomUUID().toString());
-        return verifyFollower(request,pinned,result->{
-            if(!result.verified())try{channels.recordVerifiedCapability(expected,pending,new ChannelCapability(
-                    SocialOperation.READ_FOLLOWER_COUNT,CapabilityAvailability.UNVERIFIED,"SP046_INITIAL_PROBE_FAILED",null));}
-            catch(RuntimeException storageUnavailable){/* Durable PENDING remains closed; no automatic replay. */}
-            callback.complete(result);
-        });
+        return verifyInitialFollower(scope, false, callback);
+    }
+
+    public Cancelable retryInitialFollower(com.socialpilot.app.data.local.snapshot.Snapshot.Scope scope,
+                                          VerificationCallback callback) {
+        return verifyInitialFollower(scope, true, callback);
+    }
+
+    private static final java.util.Map<String, InitialProbe> INITIAL_PROBES = new java.util.HashMap<>();
+    private static final class InitialProbe implements Cancelable {
+        final String key;
+        private Cancelable delegate;
+        private boolean stopped;
+        InitialProbe(String key) { this.key = key; }
+        void attach(Cancelable value) {
+            boolean cancel;
+            synchronized (this) { cancel = stopped; if (!cancel) delegate = value; }
+            if (cancel) value.cancel();
+        }
+        void finished() {
+            synchronized (this) { stopped = true; }
+            synchronized (INITIAL_PROBES) { INITIAL_PROBES.remove(key, this); }
+        }
+        @Override public void cancel() {
+            Cancelable value;
+            synchronized (this) { stopped = true; value = delegate; }
+            if (value != null) value.cancel();
+            finished();
+        }
+    }
+
+    private Cancelable verifyInitialFollower(com.socialpilot.app.data.local.snapshot.Snapshot.Scope scope,
+            boolean explicit, VerificationCallback callback) {
+        Objects.requireNonNull(callback);
+        if (scope == null || !probeNetwork.getAsBoolean()) return null;
+        ChannelRepository.Snapshot expected;
+        ChannelRepository.Snapshot pinned;
+        com.socialpilot.app.data.repository.InitialFollowerProbeState pendingState;
+        var pending = new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                CapabilityAvailability.UNVERIFIED, "SP046_INITIAL_PROBE_PENDING", null);
+        InitialProbe flight;
+        synchronized (INITIAL_PROBES) {
+            expected = channels.find(scope.channelId());
+            if (expected == null || !expected.connected() || !scope.matches(expected.info)
+                    || version(expected) == null || !probeScopes(expected)) return null;
+            String key = expected.verificationIdentity();
+            if (INITIAL_PROBES.containsKey(key)) return null;
+            var previous = storedFollower(expected);
+            if (previous != null && previous.availability != CapabilityAvailability.UNVERIFIED) return null;
+            var state = expected.initialFollowerProbe;
+            boolean fresh = state == null && (previous == null || "NOT_CHECKED".equals(previous.reasonCode));
+            boolean orphan = previous != null && "SP046_INITIAL_PROBE_PENDING".equals(previous.reasonCode)
+                    && (state == null || state.status() == com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.PENDING);
+            boolean retryable = previous != null && "SP046_INITIAL_PROBE_RETRYABLE".equals(previous.reasonCode)
+                    && state != null && state.status() == com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.RETRYABLE
+                    && (state.retryAfterAt() == null || probeNow.getAsLong() >= state.retryAfterAt());
+            if (!fresh && !(explicit && (orphan || retryable))) return null;
+            pendingState = new com.socialpilot.app.data.repository.InitialFollowerProbeState(
+                    java.util.UUID.randomUUID().toString(),
+                    com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.PENDING, null);
+            if (!channels.recordInitialFollowerProbe(expected, previous, state, pending, pendingState)) return null;
+            pinned = channels.find(scope.channelId());
+            if (pinned == null || !expected.sameGrant(pinned) || !pendingState.equals(pinned.initialFollowerProbe)
+                    || !sameCapability(pending, storedFollower(pinned))) return null;
+            flight = new InitialProbe(key);
+            INITIAL_PROBES.put(key, flight);
+        }
+        var request = new FollowerRequest(scope.account(), scope.channelId(), scope.connectionRevision(),
+                scope.externalAccountId(), version(expected), java.util.UUID.randomUUID().toString());
+        try {
+            flight.attach(verifyFollower(request, pinned, result -> {
+                try {
+                    if (!result.verified()) {
+                        var observed = result.observation();
+                        boolean retryable = observed != null && (observed.failure == FollowerResult.Failure.NETWORK_ERROR
+                                || observed.httpStatus != null && observed.httpStatus >= 500 && observed.httpStatus <= 599
+                                || observed.error != null && (observed.error.code == SocialError.Code.NETWORK_ERROR
+                                    || observed.error.code == SocialError.Code.RATE_LIMITED));
+                        var state = new com.socialpilot.app.data.repository.InitialFollowerProbeState(pendingState.attemptId(),
+                                retryable ? com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.RETRYABLE
+                                    : com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.FAILED,
+                                retryable ? observed.retryAfterAt : null);
+                        channels.recordInitialFollowerProbe(expected, pending, pendingState,
+                                new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT, CapabilityAvailability.UNVERIFIED,
+                                    retryable ? "SP046_INITIAL_PROBE_RETRYABLE" : "SP046_INITIAL_PROBE_FAILED", null), state);
+                    }
+                } catch (RuntimeException storageUnavailable) {
+                    // Durable PENDING stays closed; only a later explicit action may recover it.
+                } finally { flight.finished(); }
+                callback.complete(result);
+            }));
+            return flight;
+        } catch (RuntimeException dispatchFailed) { flight.finished(); throw dispatchFailed; }
     }
     private final ChannelRepository channels;
     private final FollowerMetricAdapter followers;
@@ -76,6 +150,16 @@ public final class ChannelMetricProvider implements MetricProvider {
     private final PublishedPostRepository posts;
     private final PostVerificationJournal postJournal;
     private final Runnable beforePostJournalWrite;
+    private java.util.function.BooleanSupplier probeNetwork = () -> true;
+    private java.util.function.LongSupplier probeNow = System::currentTimeMillis;
+
+    /** Production initial probes must check connectivity before changing durable state. */
+    public ChannelMetricProvider(ChannelRepository channels, PublishedPostRepository posts, OkHttpClient transport,
+            java.util.function.BooleanSupplier online, java.util.function.LongSupplier now) {
+        this(channels, posts, transport);
+        probeNetwork = Objects.requireNonNull(online);
+        probeNow = Objects.requireNonNull(now);
+    }
 
     public ChannelMetricProvider(ChannelRepository channels) {
         this(channels, new OkHttpClient());
@@ -156,7 +240,7 @@ public final class ChannelMetricProvider implements MetricProvider {
                     }
                     return probeBinding(request, pinned.get(), storedFollower(pinned.get()));
                 }, this::credential,
-                System::currentTimeMillis, "SP-045:app-follower-capability-probe");
+                probeNow::getAsLong, "SP-045:app-follower-capability-probe");
         return probe.read(request, result -> {
             ChannelRepository.Snapshot expected = pinned.get();
             ChannelCapability previous = storedFollower(expected);
@@ -191,6 +275,7 @@ public final class ChannelMetricProvider implements MetricProvider {
         if (expected == null || current == null || !request.matches(current.info) || !current.connected()
                 || !request.matches(expected.info) || !request.apiVersion.equals(version(current))
                 || !expected.sameGrant(current)
+                || !Objects.equals(expected.initialFollowerProbe, current.initialFollowerProbe)
                 || !sameCapability(previous, storedFollower(current)) || !probeScopes(current)) return null;
         // This temporary grant is confined to an explicitly requested, current-scope verification GET.
         // It never enters the repository before a successful normalized numeric response.

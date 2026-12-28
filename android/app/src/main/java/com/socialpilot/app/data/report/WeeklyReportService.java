@@ -53,7 +53,7 @@ public final class WeeklyReportService implements AutoCloseable {
                     active = null;
                     AttemptTrace completed = trace(source, result.requestId);
                     String error = failure(result, source);
-                    listener.finished(completed, error == null ? result.text : null, error);
+                    listener.finished(completed, error == null ? WeeklyReportValidator.completeModelReport(result.text,source) : null, error);
                 }
             }
         }
@@ -84,7 +84,7 @@ public final class WeeklyReportService implements AutoCloseable {
             return "PROVIDER_" + result.terminal.type;
         }
         try {
-            WeeklyReportValidator.validate(result.text, source);
+            WeeklyReportValidator.completeModelReport(result.text, source);
             return null;
         } catch (IllegalArgumentException invalid) {
             return "INVALID_REPORT";

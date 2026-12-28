@@ -82,7 +82,7 @@ public final class MetricCollectionEntryPoints {
             }
         }
         boolean verifying=false;
-        if(!plan.follower())verifying=provider.verifyInitialFollower(scope,result->{
+        if(!plan.follower())verifying=provider.retryInitialFollower(scope,result->{
             int count=result.verified()&&manualRefresh(scope,true,List.of())!=null?1:0;
             completed.accept(count);
         })!=null;

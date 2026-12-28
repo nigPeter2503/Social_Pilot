@@ -9,7 +9,50 @@ import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 import static org.junit.Assert.*;
 @RunWith(AndroidJUnit4.class)
 public class GoalStoreDeviceTest extends CandidateDatabaseTest {
-    protected void featureSchema(SupportSQLiteDatabase db){SqlGoalStore.createCandidateSchema(db);}
+    @Test public void subscriptionCancelAndCommitGenerationRejectQueuedCallbacks(){
+        var g=revision("subscription","a",1,1).goal;
+        store().saveRevision(revision("subscription","a",1,1),0,"a",1);
+        var reader=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),goal->null);
+        var io=new ArrayDeque<Runnable>();var ui=new ArrayDeque<Runnable>();
+        var changed=new java.util.concurrent.atomic.AtomicReference<Runnable>();int[] cancelled={0};
+        var results=new ArrayList<GoalReadEnvelope.Result>();
+        var subscription=new com.socialpilot.app.data.repository.goal.GoalProgressSubscription(reader,
+                ()->new com.socialpilot.app.data.repository.goal.GoalProgressSubscription.Current("a",1,g.start+2000),
+                callback->{changed.set(callback);return ()->cancelled[0]++;},io::add,ui::add);
+        subscription.observeProgress(g.goalId,results::add);subscription.cancel();
+        while(!io.isEmpty())io.remove().run();while(!ui.isEmpty())ui.remove().run();
+        assertTrue(results.isEmpty());assertEquals(1,cancelled[0]);
+        subscription.observeProgress(g.goalId,results::add);changed.get().run();
+        while(!io.isEmpty())io.remove().run();while(!ui.isEmpty())ui.remove().run();
+        assertFalse(results.isEmpty());assertNull(results.get(results.size()-1).value());
+        assertEquals(GoalReadEnvelope.Unavailable.MISSING_METADATA,results.get(results.size()-1).unavailable());
+        int delivered=results.size();subscription.cancel();changed.get().run();
+        while(!io.isEmpty())io.remove().run();while(!ui.isEmpty())ui.remove().run();
+        assertEquals(delivered,results.size());assertEquals(2,cancelled[0]);
+        reopen();assertNotNull(store().current(g.goalId));
+    }
+    @Test public void goalSwitchRejectsAlreadyCalculatedQueuedUiAndUnreleasedFactoryStaysClosed(){
+        store().saveRevision(revision("first","a",1,1),0,"a",1);
+        store().saveRevision(revision("second","b",1,1),0,"b",1);
+        var reader=new com.socialpilot.app.data.repository.goal.PersistedGoalReader(store(),goal->
+                new com.socialpilot.app.data.repository.goal.PersistedGoalReader.Sources(null,Map.of(),List.of(),Map.of()));
+        var io=new ArrayDeque<Runnable>();var ui=new ArrayDeque<Runnable>();
+        var first=new ArrayList<GoalReadEnvelope.Result>();var second=new ArrayList<GoalReadEnvelope.Result>();
+        var subscription=new com.socialpilot.app.data.repository.goal.GoalProgressSubscription(reader,
+                ()->new com.socialpilot.app.data.repository.goal.GoalProgressSubscription.Current("a",1,1796576402000L),
+                callback->()->{},io::add,ui::add);
+        subscription.observeProgress("first",first::add);while(!io.isEmpty())io.remove().run();
+        subscription.observeProgress("second",second::add);while(!io.isEmpty())io.remove().run();
+        while(!ui.isEmpty())ui.remove().run();assertTrue(first.isEmpty());assertFalse(second.isEmpty());
+        subscription.cancel();
+        assertFalse(com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.bind(db,null).available());
+        var in=new com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.Inputs((s,r)->true,
+                (leaf,goal)->new SqlGoalStore.Reference(leaf,"s1","raw","period"),goal->null,
+                ()->new com.socialpilot.app.data.repository.goal.GoalProgressSubscription.Current("a",1,0),
+                callback->()->{},Runnable::run,Runnable::run);
+        assertFalse(com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.bind(db,in).available());
+    }
+    protected void featureSchema(SupportSQLiteDatabase db){com.socialpilot.app.data.local.goal.GoalMigration.MIGRATION_12_13.migrate(db);}
     private GoalRevisionEditor.CountRevision revision(String id,String scope,long connection,long revision){
         long start=1796576400000L;var g=new GoalDefinition(id,revision,scope,connection,"follower","v1","COUNT",GoalDefinition.Kind.FOLLOWER_LEVEL,null,List.of("leaf"),null,start,start+604800000,"Asia/Ho_Chi_Minh",List.of(),start);
         var sample=new GoalSample("leaf",scope,connection,"follower","v1","COUNT",g.kind,new BigDecimal("100"),start,start,start,true,false,false,List.of());

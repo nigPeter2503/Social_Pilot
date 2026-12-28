@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.ai.AiGatewayTest" tests="38" skipped="0" failures="0" errors="0" timestamp="2026-12-27T13:06:31.135Z" hostname="MSI" time="0.388">
+  <properties/>
+  <testcase name="fullWorkerReleasesReservationWithoutCallback" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.083"/>
+  <testcase name="fallbackFixtureRespectsAlternateKeyModelCapAndBudget" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="loweringDailyCapToExactlyCommittedStopsQueuedCall" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.008"/>
+  <testcase name="replayedDeltaDoesNotDuplicateStreamOrFinalText" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="loweringMonthlyCapToExactlyCommittedStopsQueuedCall" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="cancelBeforeWorkerRunsReleasesExactlyOnce" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="capChangeRevokesQueuedDispatchBeforeAllListenersRun" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="lunaUnexpectedLongContextUsageCannotSettleAtShortRate" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.157"/>
+  <testcase name="lunaLongPromptDoesNotReachHttpOrSpend" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.012"/>
+  <testcase name="lunaShortContextByteBoundaryStillWorks" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.012"/>
+  <testcase name="consumerCancelledWhileQueuedReleasesWithoutRunningProvider" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="missingDeltaCannotProduceAnApparentlyCompleteDraft" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="capLoweredBetweenReserveAndDispatchNeverSendsAndReleasesOnce" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="callbackUsesThePeriodTheLedgerPinnedAcrossMidnight" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.004"/>
+  <testcase name="selectionStoreRejectsForeignEntriesAndForgetsRemovedModels" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="ledgerWriteFailureStillEndsTheCallClearlyAndStaysHeld" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.004"/>
+  <testcase name="fallbackFixtureUsesFreshReservationAndOneDeliveredResult" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="retiredGeminiSelectionRequiresExplicitReselection" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="cancelClosesInFlightHttpCallAndKeepsOneUnknownCharge" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.025"/>
+  <testcase name="exhaustionCancelsPendingAndRunningCallsKeepingTheirResults" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="contradictoryFinalUsageKeepsTheReservationUncertain" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="budgetLimitAndDuplicateAdmissionNeverDispatch" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="listenerFailureCannotTurnCommittedUsageIntoAWriteFailure" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="unpriceableUsageStillDeliversTheTerminalAndKeepsTheHold" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="fallbackFixtureReportsSecondaryQuotaWithoutResultOrThirdAttempt" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="switchingProviderKeepsRecordedUsageAndUsesNewProvider" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="dispatchedCallWithMissingOrPartialUsageStaysUncertain" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="withoutCapsNothingIsReservedOrPrepared" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="cancelFromTheUiThreadBeforeStartFinalizesOnTheWorkerExactlyOnce" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="withoutProductionLedgerNothingIsPreparedOrSent" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="blockedSelectionsAreRejectedBeforeReserve" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="adapterChecksConsumerAgainAtItsFinalDispatchBoundary" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.003"/>
+  <testcase name="cancelFreezesTextButLateProviderOutputStillHoldsBudget" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.002"/>
+  <testcase name="realOpenAiAdapterThroughGatewayUsesHeaderAndRecordsReportedUsage" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.006"/>
+  <testcase name="completedCallReservesFreshIdSettlesOnceAndPinsReservePeriod" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="registryAssetEnablesPricedTextModelsAndBlocksImageCandidate" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <testcase name="lunaDisablesCacheWritesAndOnlySettlesSupportedUsage" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.011"/>
+  <testcase name="fallbackFixtureStopsAfterPossibleDispatchOrCancellation" classname="com.socialpilot.app.data.ai.AiGatewayTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 27, 2026 8:06:31 PM okhttp3.mockwebserver.MockWebServer$SocketHandler handle
+WARNING: MockWebServer[61359] connection from /127.0.0.1 didn't make a request
+Dec 27, 2026 8:06:31 PM com.socialpilot.app.data.ai.ledger.BudgetLedger notifyExhaustion
+WARNING: AI budget exhaustion listener failed
+]]></system-err>
+</testsuite>

@@ -61,7 +61,7 @@ public final class AnalyticsScopeRetirementDeviceTest {
             screen.onActivity(activity -> {
                 var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
                 assertFalse(contains(model.data().getValue(),a.channelId,1,17L));
-                assertFalse(((android.widget.TextView)activity.findViewById(R.id.analyticsDetails)).getText().toString().contains("QA retire A"));
+                assertFalse(AnalyticsDashboardDeviceTest.text(activity.findViewById(R.id.analyticsDetails)).contains("QA retire A"));
             });
             assertEquals("Queued old revision must never be republished",0,staleDeliveries.get());
             select(screen,b.channelId,1);awaitValue(screen,b.channelId,1,83L);

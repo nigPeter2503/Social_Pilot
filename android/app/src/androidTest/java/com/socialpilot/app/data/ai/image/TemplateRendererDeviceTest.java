@@ -55,6 +55,59 @@ public final class TemplateRendererDeviceTest {
         }
     }
 
+    /** A centred 256 px square must stay square: equal scale on both axes, excess cropped evenly. */
+    @Test public void providerImageFillsThePresetWithoutStretching() {
+        for (ChannelPlatform platform : ChannelPlatform.values()) {
+            ImageSpec spec = ImageSpec.defaults(platform);
+            // Same ratio as the preset, then a square and a wide image, then one that is downsampled.
+            int[][] sizes = {{1024, 1024 * spec.heightPx / spec.widthPx}, {1024, 1024}, {1536, 1024}, {4096, 4096}};
+            for (int[] size : sizes) {
+                byte[] png = new BitmapImageResizer().fit(markedPng(size[0], size[1]), spec);
+                Bitmap fitted = BitmapFactory.decodeByteArray(png, 0, png.length);
+                String label = platform + " " + size[0] + "x" + size[1];
+                assertEquals(label, spec.widthPx, fitted.getWidth());
+                assertEquals(label, spec.heightPx, fitted.getHeight());
+                int midX = fitted.getWidth() / 2, midY = fitted.getHeight() / 2;
+                int left = midX, right = midX, top = midY, bottom = midY;
+                while (left > 0 && isMark(fitted.getPixel(left - 1, midY))) left--;
+                while (right < fitted.getWidth() - 1 && isMark(fitted.getPixel(right + 1, midY))) right++;
+                while (top > 0 && isMark(fitted.getPixel(midX, top - 1))) top--;
+                while (bottom < fitted.getHeight() - 1 && isMark(fitted.getPixel(midX, bottom + 1))) bottom++;
+                float scale = Math.max(spec.widthPx / (float) size[0], spec.heightPx / (float) size[1]);
+                assertEquals(label + " width", 256 * scale, right - left + 1, 2);
+                assertEquals(label + " height", 256 * scale, bottom - top + 1, 2);
+                assertEquals(label + " centred across", midX, (left + right + 1) / 2f, 2);
+                assertEquals(label + " centred down", midY, (top + bottom + 1) / 2f, 2);
+                for (int x : new int[] {0, fitted.getWidth() - 1}) {
+                    for (int y : new int[] {0, fitted.getHeight() - 1}) {
+                        assertEquals(label + " corner covered", 0xFF, fitted.getPixel(x, y) >>> 24);
+                    }
+                }
+                fitted.recycle();
+            }
+        }
+    }
+
+    private static boolean isMark(int pixel) {
+        return ((pixel >> 16) & 0xFF) > 128 && (pixel & 0xFF) < 128;
+    }
+
+    private static byte[] markedPng(int width, int height) {
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        try {
+            bitmap.eraseColor(0xFF0000FF);
+            android.graphics.Paint mark = new android.graphics.Paint();
+            mark.setColor(0xFFFF0000);
+            new android.graphics.Canvas(bitmap).drawRect(width / 2f - 128, height / 2f - 128,
+                    width / 2f + 128, height / 2f + 128, mark);
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+            assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, bytes));
+            return bytes.toByteArray();
+        } finally {
+            bitmap.recycle();
+        }
+    }
+
     @Test public void serviceTemplatePathStoresAPrivateReference() throws Exception {
         Context context = ApplicationProvider.getApplicationContext();
         File dir = new File(context.getCacheDir(), "sp032_store_test");

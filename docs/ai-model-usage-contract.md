@@ -1,6 +1,6 @@
 # SP-028 — Provider, lựa chọn model và usage dùng chung
 
-> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md) · The registry remains blocked and the shared database stays on v7.
+> [2026-12-15 offline implementation and test update](evidence/sp-030-034-offline-2026-12-15.md).
 
 Issue [#30](https://github.com/nigPeter2503/Social_Pilot/issues/30) · F8.B1, F8.B3, F8.B4 · Owner Nguyễn Đức Đạt (TV2). Phụ thuộc SP-027 (BYOK) và adapter SP-013. Bên tiêu thụ: Thiện (nội dung), Nghị (phân loại/trả lời comment, báo cáo), SP-031 pipeline, SP-029 ledger.
 
@@ -38,7 +38,7 @@ AiGateway.Call(session, channel+revision | shared, step, taskType, prompt, maxOu
 
 Sau khi được nhận, lỗi provider đi theo `AiError.Code` của SP-013 trong terminal event.
 
-**Trạng thái production hiện tại (từ SP-029):** `AppContainer` mở `ai_ledger.db` và truyền `BudgetLedger` vào gateway. Không lượt nào được gửi khi chưa đặt trần (`BUDGET_NOT_SET`) hoặc khi registry chưa có model đã xác minh và có giá (`MODEL_BLOCKED`), là trạng thái hiện tại của registry ứng viên. Khi chi tiêu vượt trần (quyết toán vượt reserve hoặc người dùng hạ trần), gateway hủy mọi lượt đang chạy; `Finished.budgetStopped = true` và giữ text partial.
+**Trạng thái production hiện tại (từ SP-029):** `AppContainer` mở `ai_ledger.db` và truyền `BudgetLedger` vào gateway. Không lượt nào được gửi khi chưa đặt trần (`BUDGET_NOT_SET`) hoặc khi registry chưa có model đã xác minh và có giá (`MODEL_BLOCKED`). Khi chi tiêu vượt trần (quyết toán vượt reserve hoặc người dùng hạ trần), gateway hủy mọi lượt đang chạy; `Finished.budgetStopped = true` và giữ text partial.
 
 ## 2. Registry model và bảng giá
 
@@ -46,8 +46,23 @@ Sau khi được nhận, lỗi provider đi theo `AiError.Code` của SP-013 tro
 
 - Một model chỉ dispatch được khi: tác vụ được phép, capability cần thiết là `SUPPORTED`, `verification = VERIFIED`, output yêu cầu ≤ cap, và có `price` với `priceRevision`, `source`, `capturedAt`.
 - Ảnh (`AiTaskType.IMAGE`) dùng capability `image` riêng, không suy ra từ text. Cấu hình ảnh/template thuộc SP-032.
-- **Registry hiện tại:** hai dòng ứng viên `gpt-4.1-mini` (OpenAI) và `gemini-3.5-flash-lite` (Gemini) để chuẩn bị phép thử live. Capability đều `UNKNOWN`, `UNVERIFIED`, `price = null`. Tên model là đề xuất cần xác minh theo `source`, không phải thông tin đã chốt; không có giá nào được điền theo trí nhớ. Test `registryAssetParsesAndEveryCandidateIsBlocked` khóa điều kiện này.
-- **Đổi model Gemini ngày 26/12/2026.** `gemini-3.5-flash-lite` thay `gemini-2.5-flash` theo [quyết định của Minh ở #15](https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7932630805). Người đã chọn model cũ sẽ thấy "chưa chọn" và phải chọn lại. App không tự chuyển vì giá của hai model khác nhau. [Giá Standard](https://ai.google.dev/gemini-api/docs/pricing) xem ngày 26/12/2026 là 0,30 USD input, 0,03 USD input cache và 2,50 USD output gồm thinking, tính trên mỗi triệu token. Giá này chưa nằm trong registry vì chưa đối chiếu với tier của project QA.
+
+Giá text Standard chụp ngày 27/12/2026, tính bằng USD trên một triệu token. Luna dùng mức Short (tối đa 272.000 input token). Hai model Gemini dùng mức Standard Paid Tier, với output gồm thinking token.
+
+| Model | Input | Cached input | Output | Nguồn giá |
+|---|---:|---:|---:|---|
+| `gpt-6-luna` | 0,10 | 0,01 | 0,50 | [OpenAI API Pricing](https://developers.openai.com/api/docs/pricing) |
+| `gemini-3.1-flash-lite` | 0,25 | 0,025 | 1,50 | [Gemini API Pricing](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) |
+| `gemini-3.5-flash-lite` | 0,30 | 0,03 | 2,50 | [Gemini API Pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) |
+
+Adapter gửi Luna với `prompt_cache_options.mode = explicit` và không đặt breakpoint. Theo OpenAI, request này không đọc hoặc ghi prompt cache. Giá cached input được lưu theo bảng niêm yết. Nếu response báo cache-write hoặc số liệu cache-write không hợp lệ, adapter giữ số token đã nhận và đánh dấu usage `PARTIAL` để ledger quyết toán `UNCERTAIN`. [OpenAI Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+
+Adapter gửi Luna với `reasoning.effort = none`. Luna mặc định ở mức `medium`, và `max_output_tokens` tính cả token suy luận. Các lượt gọi trong app chỉ xin 256 đến 1.000 token, nên nếu để mặc định, phần suy luận có thể dùng hết trần: provider trả `incomplete`, tính tiền mà không có nội dung. Muốn dùng mức suy luận cao hơn thì phải tăng trần output của từng tác vụ trước. [OpenAI Reasoning](https://developers.openai.com/api/docs/guides/reasoning) · [Model Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+Ba model text được đánh dấu `VERIFIED` theo xác nhận của người yêu cầu rằng đã thử live trong demo. Registry giữ trần của app ở 1.024 output token mỗi request và cho phép viết nội dung, phân loại bình luận, soạn phản hồi và báo cáo. Ứng viên ảnh vẫn là `UNVERIFIED`.
+
+`gpt-6-luna` và `gemini-3.5-flash-lite` thay các ID cũ `gpt-4.1-mini` và `gemini-2.5-flash`. Lựa chọn đã lưu với ID cũ sẽ hiển thị “chưa chọn” để người dùng chọn lại. Usage đã ghi giữ nguyên model và phiên bản giá đã ghim. [Quyết định thay model Gemini ở #15](https://github.com/nigPeter2503/Social_Pilot/issues/15#issuecomment-7932630805). [Lịch OpenAI](https://developers.openai.com/api/docs/deprecations) · [Lịch Gemini](https://aistudio.google.com/docs/deprecations#gemini-2-5-flash-models)
+
 - Khi có quyền thử: owner xác minh model với nguồn chính thức, ghi bảng giá (link, thời điểm lấy, currency), chạy tối đa số lượt được cấp, rồi mới đổi dòng sang `VERIFIED`/`SUPPORTED` kèm `price` trong PR riêng có evidence.
 
 ### Ước tính chi phí (`PriceSheet`)
@@ -81,8 +96,9 @@ Sau khi được nhận, lỗi provider đi theo `AiError.Code` của SP-013 tro
 |---|---|
 | `ModelPricingTest` (9): block reasons, ảnh tách capability, registry trùng/không có, upper bound, bucket OpenAI/Gemini, usage thiếu ≠ 0, provenance giá, kỳ Bangkok qua nửa đêm/cuối tháng, zone lạ | JVM, đạt |
 | `UsageSummaryTest` (4): uncertain/missing không cộng 0, tách provider/kỳ/currency, trùng requestId, ràng buộc estimate | JVM, đạt |
-| `AiGatewayTest` (12): không ledger → không prepare/gửi; chặn trước reserve; requestId mới mỗi lần; scope/step/cap đúng; settle một lần dù terminal lặp; kỳ ghim lúc reserve khi terminal sau nửa đêm; missing/partial → uncertain; hủy trước worker release một lần; hủy từ luồng UI (kho từ chối I/O trên luồng đó) không ném lỗi, kết thúc trên worker, không gọi provider, đúng một callback `CANCELLED`; limit; worker đầy; đổi provider giữ usage; selection bền và quên model bị gỡ; adapter OpenAI thật qua MockWebServer (header, `max_output_tokens`, usage REPORTED); asset registry đều bị chặn | JVM, đạt |
+| `AiGatewayTest` (12): không ledger → không prepare/gửi; chặn trước reserve; requestId mới mỗi lần; scope/step/cap đúng; settle một lần dù terminal lặp; kỳ ghim lúc reserve khi terminal sau nửa đêm; missing/partial → uncertain; hủy trước worker release một lần; hủy từ luồng UI (kho từ chối I/O trên luồng đó) không ném lỗi, kết thúc trên worker, không gọi provider, đúng một callback `CANCELLED`; limit; worker đầy; đổi provider giữ usage; selection bền và quên model bị gỡ; adapter OpenAI thật qua MockWebServer (header, `max_output_tokens`, usage REPORTED) | JVM, đạt |
+| Registry asset | Unit test kiểm tra giá, quyền dùng ba model text và việc chặn ứng viên ảnh. |
 | UI chọn model trên emulator API 37 | Đạt, xem [bằng chứng](evidence/sp-028-device-check-2026-11-23.md) |
-| OpenAI text thật, Gemini text thật qua Android | **NOT_RUN** — chưa có key/model/quota/số lượt/trần chi được cấp; ledger SP-029 đã có nhưng registry chỉ có ứng viên chưa xác minh nên vẫn không gửi được |
+| Ba model text qua Android | Người yêu cầu xác nhận đã thử live trong demo. Chưa có log usage hoặc transcript demo đính kèm để đối chiếu độc lập. |
 
 Lệnh tại `android/`: `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`.
