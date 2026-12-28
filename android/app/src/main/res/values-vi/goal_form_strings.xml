@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="goal_form_title">Mục tiêu tăng trưởng</string>
+    <string name="goal_form_baseline">Giá trị ban đầu</string>
+    <string name="goal_form_target">Giá trị mục tiêu</string>
+    <string name="goal_form_save">Lưu mục tiêu</string>
+    <string name="goal_form_cancel">Hủy</string>
+    <string name="goal_form_loading">Đang kiểm tra nguồn…</string>
+    <string name="goal_form_unavailable">Chưa có nguồn dữ liệu và quyền hiện hành để tạo hoặc sửa mục tiêu.</string>
+    <string name="goal_form_saved">Đã lưu mục tiêu.</string>
+    <string name="goal_form_invalid">Kiểm tra số đếm, mốc thời gian và nguồn ban đầu.</string>
+    <string name="goal_form_conflict">Mục tiêu đã thay đổi. Mở lại để xem bản mới; nội dung nhập vẫn được giữ.</string>
+    <string name="goal_form_stale">Kết nối đã thay đổi. Chọn lại kênh trước khi lưu.</string>
+    <string name="goal_form_no_progress">Chưa đủ dữ liệu để xác định tiến độ.</string>
+    <string name="goal_form_progress">Giá trị hiện tại: %1$s\nTiến độ theo nguồn: %2$s\n%3$s</string>
+    <string name="goal_form_reached">Đã đạt mục tiêu</string>
+    <string name="goal_form_not_reached">Chưa đạt mục tiêu khi kết thúc kỳ</string>
+    <string name="goal_form_in_progress">Đang thực hiện</string>
+    <string name="goal_form_select_channel">Chọn một kênh để quản lý mục tiêu.</string>
+    <string name="goal_form_create">Tạo mục tiêu</string>
+    <string name="goal_form_reason_none">Nguồn hợp lệ.</string>
+    <string name="goal_form_reason_invalid_input">Thông tin mục tiêu không hợp lệ.</string>
+    <string name="goal_form_reason_stale_scope">Kết nối nguồn đã thay đổi.</string>
+    <string name="goal_form_reason_missing_baseline">Thiếu nguồn giá trị ban đầu.</string>
+    <string name="goal_form_reason_missing_current">Chưa có số liệu hiện tại.</string>
+    <string name="goal_form_reason_zero_denominator">Chưa thể xác định tỉ lệ tiến độ.</string>
+    <string name="goal_form_reason_incompatible_source">Nguồn số liệu không tương thích.</string>
+    <string name="goal_form_reason_partial_coverage">Nguồn chưa bao phủ đủ kỳ.</string>
+    <string name="goal_form_reason_stale">Nguồn số liệu đã cũ.</string>
+    <string name="goal_form_reason_counter_reset">Bộ đếm nguồn đã đặt lại.</string>
+</resources>

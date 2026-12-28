@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="goal_form_title">Growth goals</string>
+    <string name="goal_form_baseline">Baseline count</string>
+    <string name="goal_form_target">Target count</string>
+    <string name="goal_form_save">Save goal</string>
+    <string name="goal_form_cancel">Cancel</string>
+    <string name="goal_form_loading">Checking sources…</string>
+    <string name="goal_form_unavailable">Current source data and authority are not available to create or edit this goal.</string>
+    <string name="goal_form_saved">Goal saved.</string>
+    <string name="goal_form_invalid">Check counts, dates and baseline sources.</string>
+    <string name="goal_form_conflict">The goal changed. Reopen to load the latest revision; your input is retained.</string>
+    <string name="goal_form_stale">The connection changed. Select the channel again before saving.</string>
+    <string name="goal_form_no_progress">Not enough data to determine progress.</string>
+    <string name="goal_form_progress">Current value: %1$s\nSource progress: %2$s\n%3$s</string>
+    <string name="goal_form_reached">Goal reached</string>
+    <string name="goal_form_not_reached">Goal not reached at period end</string>
+    <string name="goal_form_in_progress">In progress</string>
+    <string name="goal_form_select_channel">Select one channel to manage goals.</string>
+    <string name="goal_form_create">Create goal</string>
+    <string name="goal_form_reason_none">Source is valid.</string>
+    <string name="goal_form_reason_invalid_input">Goal input is invalid.</string>
+    <string name="goal_form_reason_stale_scope">The source connection changed.</string>
+    <string name="goal_form_reason_missing_baseline">Baseline source is missing.</string>
+    <string name="goal_form_reason_missing_current">Current measurements are missing.</string>
+    <string name="goal_form_reason_zero_denominator">Progress ratio cannot be determined.</string>
+    <string name="goal_form_reason_incompatible_source">The measurement source is incompatible.</string>
+    <string name="goal_form_reason_partial_coverage">Source coverage is incomplete.</string>
+    <string name="goal_form_reason_stale">The measurement source is stale.</string>
+    <string name="goal_form_reason_counter_reset">The source counter was reset.</string>
+</resources>

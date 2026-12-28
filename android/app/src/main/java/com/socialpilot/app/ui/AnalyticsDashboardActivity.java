@@ -27,6 +27,28 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         PrototypeChrome.applyInsets(getWindow(), findViewById(android.R.id.content));
         model = new ViewModelProvider(this).get(AnalyticsDashboardViewModel.class);
         selector = findViewById(R.id.analyticsSelector);
+        findViewById(R.id.analyticsGoalForm).setOnClickListener(v -> {
+            var choices = model.choices().getValue();
+            int selected = model.selection();
+            if (!active || choices == null || selected < 0 || selected >= choices.size()
+                    || choices.get(selected).query().scopes().size() != 1) {
+                Toast.makeText(this, R.string.goal_form_select_channel, Toast.LENGTH_LONG).show(); return;
+            }
+            var scope = choices.get(selected).query().scopes().get(0);
+            var data = model.data().getValue();
+            var goals = data == null ? java.util.List.<DashboardData.GoalView>of() : data.goals();
+            String[] labels = new String[goals.size() + 1]; labels[0] = getString(R.string.goal_form_create);
+            for (int i = 0; i < goals.size(); i++) labels[i+1] = goals.get(i).goalId();
+            long epoch = model.scopeVersion();
+            new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.goal_form_title)
+                    .setItems(labels, (dialog, index) -> {
+                        if (!active || epoch != model.scopeVersion()) return;
+                        var intent = new android.content.Intent(this, com.socialpilot.app.ui.goal.GoalFormActivity.class)
+                                .putExtra("channelId", scope.channelId()).putExtra("connectionRevision", scope.connectionRevision());
+                        if (index > 0) intent.putExtra("goalId", goals.get(index-1).goalId());
+                        startActivity(intent);
+                    }).show();
+        });
         status = findViewById(R.id.analyticsStatus); details = findViewById(R.id.analyticsDetails);
         findViewById(R.id.analyticsBack).setOnClickListener(v -> finish());
         findViewById(R.id.analyticsReload).setOnClickListener(v -> model.reloadChoices());
