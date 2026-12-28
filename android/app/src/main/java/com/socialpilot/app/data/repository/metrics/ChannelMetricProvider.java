@@ -93,7 +93,7 @@ public final class ChannelMetricProvider implements MetricProvider {
             expected = channels.find(scope.channelId());
             if (expected == null || !expected.connected() || !scope.matches(expected.info)
                     || version(expected) == null || !probeScopes(expected)) return null;
-            String key = expected.verificationIdentity();
+            String key = scope.platform() + "/" + scope.channelId() + "/" + scope.connectionRevision();
             if (INITIAL_PROBES.containsKey(key)) return null;
             var previous = storedFollower(expected);
             if (previous != null && previous.availability != CapabilityAvailability.UNVERIFIED) return null;
@@ -122,7 +122,12 @@ public final class ChannelMetricProvider implements MetricProvider {
                 try {
                     if (!result.verified()) {
                         var observed = result.observation();
-                        boolean retryable = observed != null && (observed.failure == FollowerResult.Failure.NETWORK_ERROR
+                        boolean terminal = observed == null || observed.failure == FollowerResult.Failure.SCOPE_MISMATCH
+                                || observed.error != null && (observed.error.code == SocialError.Code.AUTH_REQUIRED
+                                    || observed.error.code == SocialError.Code.PERMISSION_REQUIRED
+                                    || observed.error.code == SocialError.Code.CHANNEL_DISCONNECTED
+                                    || observed.error.code == SocialError.Code.UNSUPPORTED_OPERATION);
+                        boolean retryable = !terminal && (observed.failure == FollowerResult.Failure.NETWORK_ERROR
                                 || observed.httpStatus != null && observed.httpStatus >= 500 && observed.httpStatus <= 599
                                 || observed.error != null && (observed.error.code == SocialError.Code.NETWORK_ERROR
                                     || observed.error.code == SocialError.Code.RATE_LIMITED));

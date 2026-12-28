@@ -36,6 +36,7 @@ public final class InitialFollowerRecoveryDeviceTest {
     private final AtomicLong now = new AtomicLong(System.currentTimeMillis());
     private final AtomicInteger reads = new AtomicInteger();
     private volatile int status = 200;
+    private volatile int providerCode = 10;
     private volatile boolean networkFailure, wrongIdentity;
     private volatile Runnable onRead = () -> {};
 
@@ -56,7 +57,7 @@ public final class InitialFollowerRecoveryDeviceTest {
             onRead.run();
             if (networkFailure) throw new IOException("MO_PHONG network failure");
             String body = status == 200 ? "{\"id\":\"" + (wrongIdentity ? "other-page" : "qa-page")
-                    + "\",\"followers_count\":0}" : "{\"error\":{\"code\":10}}";
+                    + "\",\"followers_count\":0}" : "{\"error\":{\"code\":"+providerCode+"}}";
             return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(status)
                     .message("MO_PHONG").header("Retry-After","120")
                     .body(ResponseBody.create(body,MediaType.get("application/json"))).build();
@@ -132,6 +133,11 @@ public final class InitialFollowerRecoveryDeviceTest {
         wrongIdentity=true; initial(); assertEquals(InitialFollowerProbeState.Status.FAILED,current().initialFollowerProbe.status());
         wrongIdentity=false; assertFalse(entries.refreshChannel(scope(),List.of(),n->fail()).verifying()); assertEquals(1,reads.get());
     }
+    @Test public void explicitAuthenticationDenialIsTerminalEvenWithServerErrorStatus() throws Exception {
+        status=500;providerCode=190;initial();
+        assertEquals(InitialFollowerProbeState.Status.FAILED,current().initialFollowerProbe.status());
+        assertFalse(entries.refreshChannel(scope(),List.of(),n->fail()).verifying());assertEquals(1,reads.get());
+    }
     @Test public void activePendingIsNotOrphanAcrossProviderInstancesAndCancelFencesLateResponse() throws Exception {
         var entered=new CountDownLatch(1);var release=new CountDownLatch(1);var delivered=new AtomicInteger();
         onRead=()->{entered.countDown();try{assertTrue(release.await(10,TimeUnit.SECONDS));}
@@ -139,6 +145,9 @@ public final class InitialFollowerRecoveryDeviceTest {
         var handle=provider.verifyInitialFollower(scope(),r->delivered.incrementAndGet());
         assertNotNull(handle);assertTrue(entered.await(10,TimeUnit.SECONDS));
         assertNull(provider().retryInitialFollower(scope(),r->fail("live pending must not duplicate")));
+        assertTrue(channels.recordCapability(channel.scope,new ChannelCapability(SocialOperation.READ_POST_METRICS,
+                CapabilityAvailability.UNVERIFIED,"QA_OTHER_OPERATION",null)));
+        assertNull(provider().retryInitialFollower(scope(),r->fail("unrelated post decision must not duplicate follower probe")));
         handle.cancel();onRead=()->{};release.countDown();
         refreshSuccess(2);assertEquals(0,delivered.get());
     }
