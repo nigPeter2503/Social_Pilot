@@ -1,0 +1,15 @@
+{
+  "source": "523268486a0504717470b60e4199f52979473654",
+  "baseMain": "adb0bf69",
+  "package": "com.socialpilot.app.qa.thiengoal",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "apkSha256": "e306327981981bd859514f9f84d1dc10f2dd5611fec65fda7991551fcdf4adec",
+  "testApkSha256": "0e056d621591d650bbe00abad0e13387d9aee99d1f29add2065830319fc63971",
+  "signerSha256": "98534b04852399eca599b142305591b5c15e831196896e77fb7f5db45e11e5e7",
+  "runner": "API23 emulator-5582",
+  "performedBy": "Thiện",
+  "time": "2026-12-28T21:01:57.2118932+07:00",
+  "commonRc": false,
+  "realProviderCalls": 0
+}
