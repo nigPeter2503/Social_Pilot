@@ -1,6 +1,15 @@
 # Conditional reply runtime seam — SP-043/044
 
-Execution source `f0bf90c9f8babe5b165c06dc5d5d61ffffde4436`, integration base
+Latest execution source: `b146b604612e4478a988348c6d82310b13e89bbb`.
+Required DAO-only HistoryAuthority now gates reservation and handoff independently
+of current grant and marker/journal presence. UNKNOWN → purge → same target on a new
+revision without provider-history proof remains BLOCKED, with no new claim/handoff
+or quota refund. [Latest build](history-gradle.txt), [14 device methods](history-device.txt)
+and [exact APK/testAPK receipt](history-receipt.json): 14 pass/0 failure/0 skip;
+1136 JVM/114 suites, 0 failure/error/skip; lint0 errors/120 warnings. This includes
+the 7 journal methods again; do not add these to the initial 13-method run below.
+
+Initial execution source `f0bf90c9f8babe5b165c06dc5d5d61ffffde4436`, integration base
 `63a0b3bb` (journal + unmerged schema #187 / quota #186). Prepared branch only;
 avoid duplicate predecessor PRs. No production AppContainer binding or real send enabled.
 
@@ -34,7 +43,7 @@ provisioning still requires external proof/DB-history checks and owner reconcili
 
 | Verification | Actual |
 |---|---|
-| Final-head app/testAPK/full JVM/lint | [BUILD SUCCESSFUL](gradle.txt), 1136 methods/114 suites, 0 failure/error/skip; lint0 errors/120 warnings |
+| Initial-head app/testAPK/full JVM/lint | [BUILD SUCCESSFUL](gradle.txt), 1136 methods/114 suites, 0 failure/error/skip; lint0 errors/120 warnings |
 | Factory/lifecycle local TLS and journal regression | [13 device methods PASS](device.txt): 6 factory +7 existing journal; 0 failure/skip |
 | Device/artifact | [receipt](receipt.json), read-only Pixel_9 API37/Android17/x86_64/16KB; QA package only |
 
@@ -46,7 +55,8 @@ post-handoff late success keeping UNKNOWN/quota, stale time before reservation. 
 are labelled synthetic owner/provider fixtures, not live reply authority.
 
 An earlier build began before final key-helper/device-test edits; it is not used as
-the final APK receipt. All required tasks reran on final f0bf90c9 before the device run.
+the initial APK receipt. All required tasks reran on f0bf90c9 before that device run;
+the later history gate was independently rebuilt and retested on b146b604 above.
 No backend changes/tests, real app data, Meta/paid AI, deployment or common RC signoff.
 
 Remaining gates: #186/#187 integration; concrete DAO authority/current installation/
