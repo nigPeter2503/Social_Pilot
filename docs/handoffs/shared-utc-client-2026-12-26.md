@@ -3,6 +3,9 @@
 Refs #173, #149, #151, #167; SP-043/044 consumes the SP-024 backend contract.
 This extends the existing `BackendReplyClock`, rather than adding another time client.
 
+**Cập nhật 28/12/2026:** hai cổng `HighWater` và `AcceptancePolicy` đã có bản hiện thực, xem
+[TrustedUtcStore](trusted-utc-store-2026-12-28.md). Consumer thật dùng `store.clock()` thay cho `transport.clock(...)`.
+
 ## API for Đạt
 
 ```java
