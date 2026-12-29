@@ -99,3 +99,7 @@ SHA, endpoint/JAR/hash and verified deployment/callback handoff. QA72 is prior Q
 not the current RC. APK/hash/signer in this packet identify QA fixtures only.
 Clean install/upgrade on final RC, machine2/signoff and the video on that same RC
 remain pending. Auto OFF; no E100 rerun, new OAuth, live Meta or paid AI.
+# Review followup 29/12
+
+Goal consumer executable source cập nhật `39d4ac416adeed085904785f4d3c66a1e2e76950`: [receipt và callsite thay đổi](../evidence/sp-049/review-fixes-2026-12-29/README.md). Listing tách per-goal source miss, known identity mismatch vẫn đóng; create resolve trên IO sau explicit choice. Mapping/ACK cũ không yêu cầu gửi lại. Phần source ngày 28/12 bên dưới là lịch sử, không đại diện head mới.
+
