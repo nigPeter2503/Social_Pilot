@@ -111,3 +111,7 @@ require("./verify-sp056-ready-inputs.cjs");
 require("./verify-sp056-owner-fixes.cjs");
 
 require("./verify-sp056-runtime-implementation.cjs");
+
+require("./verify-sp056-continuation.cjs");
+
+require("./verify-sp056-execution.cjs");

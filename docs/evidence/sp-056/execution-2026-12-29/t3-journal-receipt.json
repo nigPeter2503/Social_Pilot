@@ -1,0 +1,521 @@
+{
+  "base": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "originalPatch": "6c484310a5fcfe73f0e75cf57a11f9de09dfb8f1",
+  "preparedDocumentaryHead": "d3550146",
+  "portCommit": "69b3e206",
+  "productionSource": "754ec83b7b709282dd96beeb63a9212fc7739575",
+  "postMergeSource": "800d4e1d1c03ea71400cef1cc0074625c186e9ca",
+  "instrumentationSource": "6c3704c8a5fe18bab86e84f4fb6aacbc455e5f63",
+  "documentaryHead": "containing commit; docs-only",
+  "qa": {
+    "runner": "androidx.test.runner.AndroidJUnitRunner",
+    "launcherPid": 12072,
+    "sourceLabel": "synthetic key/scope/authority/clock/transport; real production Room12",
+    "package": "com.socialpilot.app.qa.nghicleanup",
+    "avd": "Pixel_9/API37/emulator-5560"
+  },
+  "checks": {
+    "lint": {
+      "errors": 0,
+      "warnings": 151
+    },
+    "wrapper": "assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug PASS",
+    "jvm": {
+      "errors": 0,
+      "reuse": "800d4e1d adds main backend/docs only;6c3704c8 adds one androidTest method. Android production/JVM inputs identical, app SHA256 identical, final JVM UP-TO-DATE",
+      "failures": 0,
+      "tests": 1146,
+      "executedOn": "754ec83b",
+      "skipped": 0,
+      "suites": 113
+    }
+  },
+  "initialRun": {
+    "exitInfo": "LOW_MEMORY for QA package pid3287, t3-initial-exit-info.log; unrelated UWB crash buffer not treated as app cause",
+    "log": "t3-device.log",
+    "result": "process crashed before completed methods"
+  },
+  "runs": [
+    {
+      "passed": 35,
+      "methods": [
+        {
+          "method": "rejectedStaleOrMissingClockProofCannotPurge",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "purgeFailureKeepsAllLinkageForRestartAndDoesNotRefund",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "unknownClaimWithMissingMarkerDoesNotAdmitFreshManualApproval",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "missingOrRollbackClockNeverPrunes",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "processRestartRecoversPrivateCleanupWithoutExtendingFirstDisconnect",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "missingClockDeletesPrivatePayloadButCannotBeFilledByRetryOrPruned",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "interruptedJournalBeforeCaptureIsRecoveredBeforePurge",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "payloadCleanupFailureRollsBackJournalAndQuotaThenRetrySucceeds",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "onlyExpiredUnreferencedBucketsAreDeleted",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "firstDisconnectIsStableAndDay29Then30PurgesWithoutRefundKeepingBAndNewRevision",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "migrationFailureRollsBackNewTablesAndPreservesV11Data",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.ReplyMigrationDeviceTest"
+        },
+        {
+          "method": "freshProductionHasSameConstraintsAndDurableReplyRows",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.ReplyMigrationDeviceTest"
+        },
+        {
+          "method": "allSupportedVersionsValidateAndReopenThroughProductionChain",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.ReplyMigrationDeviceTest"
+        },
+        {
+          "method": "markerFailureRollsBackRetirementAndPreservesRecoveryData",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "missingClockInvalidatesNowAndLeavesCleanupPending",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "failedRetirementQuotaReleaseRollsBackInvalidation",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "optOutWhilePreparingCredentialsPreventsEnqueueAndReleasesQuota",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "configurationCannotEscapeTheSharedConnectionTransaction",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualAndAutoShareQuotaAndAtomicallyPersistBothReceipts",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "receiptFailureRollsBackSuccessAndQuotaThenRecoveryHoldsUnknown",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "reconnectCannotExtendMarkerAndExpiryNeverPermitsResend",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "missingKeyDoesNotCreateReplacementIdentity",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualFreshApprovalCanReplaceOnlyProvenUnsentCancellation",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualReapprovalCannotReplaceUnknown",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "duplicateCallbackFromAnotherThreadDoesNotSettleTwice",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualReapprovalCannotReplaceRetirementMarker",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualReceiptFailureDoesNotSpendQuotaOrAuthorizeAnotherSend",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "lostCallbackRecoversAfterReopenWithoutResendOrRelease",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "policyChangedBeforeDispatchReleasesOnlyTheRevokedReservation",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "exactReceiptAndQuotaCommitOnceAndSurviveReopen",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "handoffThenRevokeAndLateSuccessCannotReleaseOrConfirm",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "revokeWinningSharedLockPreventsAnyHandoff",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "retirementReleasesOnlyUndispatchedAttemptsInRetiredRevision",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "actualRevokeWhileCredentialsPreparedSendsNoRequest",
+          "status": 0,
+          "class": "com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest"
+        },
+        {
+          "method": "actualDisconnectCompletesWhileHttpIsPendingWithDaoOnlyAuthority",
+          "status": 0,
+          "class": "com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest"
+        }
+      ],
+      "failed": 0,
+      "log": "t3-device-rerun.log",
+      "skipped": 0
+    },
+    {
+      "passed": 36,
+      "methods": [
+        {
+          "method": "rejectedStaleOrMissingClockProofCannotPurge",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "proofExpiringWhileWaitingForScopeLockCannotPurge",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "purgeFailureKeepsAllLinkageForRestartAndDoesNotRefund",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "unknownClaimWithMissingMarkerDoesNotAdmitFreshManualApproval",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "missingOrRollbackClockNeverPrunes",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "processRestartRecoversPrivateCleanupWithoutExtendingFirstDisconnect",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "missingClockDeletesPrivatePayloadButCannotBeFilledByRetryOrPruned",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "interruptedJournalBeforeCaptureIsRecoveredBeforePurge",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "payloadCleanupFailureRollsBackJournalAndQuotaThenRetrySucceeds",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "onlyExpiredUnreferencedBucketsAreDeleted",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "firstDisconnectIsStableAndDay29Then30PurgesWithoutRefundKeepingBAndNewRevision",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        },
+        {
+          "method": "migrationFailureRollsBackNewTablesAndPreservesV11Data",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.ReplyMigrationDeviceTest"
+        },
+        {
+          "method": "freshProductionHasSameConstraintsAndDurableReplyRows",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.ReplyMigrationDeviceTest"
+        },
+        {
+          "method": "allSupportedVersionsValidateAndReopenThroughProductionChain",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.ReplyMigrationDeviceTest"
+        },
+        {
+          "method": "markerFailureRollsBackRetirementAndPreservesRecoveryData",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "missingClockInvalidatesNowAndLeavesCleanupPending",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "failedRetirementQuotaReleaseRollsBackInvalidation",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "optOutWhilePreparingCredentialsPreventsEnqueueAndReleasesQuota",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "configurationCannotEscapeTheSharedConnectionTransaction",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualAndAutoShareQuotaAndAtomicallyPersistBothReceipts",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "receiptFailureRollsBackSuccessAndQuotaThenRecoveryHoldsUnknown",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "reconnectCannotExtendMarkerAndExpiryNeverPermitsResend",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "missingKeyDoesNotCreateReplacementIdentity",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualFreshApprovalCanReplaceOnlyProvenUnsentCancellation",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualReapprovalCannotReplaceUnknown",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "duplicateCallbackFromAnotherThreadDoesNotSettleTwice",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualReapprovalCannotReplaceRetirementMarker",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "manualReceiptFailureDoesNotSpendQuotaOrAuthorizeAnotherSend",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "lostCallbackRecoversAfterReopenWithoutResendOrRelease",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "policyChangedBeforeDispatchReleasesOnlyTheRevokedReservation",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "exactReceiptAndQuotaCommitOnceAndSurviveReopen",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "handoffThenRevokeAndLateSuccessCannotReleaseOrConfirm",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "revokeWinningSharedLockPreventsAnyHandoff",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "retirementReleasesOnlyUndispatchedAttemptsInRetiredRevision",
+          "status": 0,
+          "class": "com.socialpilot.app.feature.SharedReplyBindingDeviceTest"
+        },
+        {
+          "method": "actualRevokeWhileCredentialsPreparedSendsNoRequest",
+          "status": 0,
+          "class": "com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest"
+        },
+        {
+          "method": "actualDisconnectCompletesWhileHttpIsPendingWithDaoOnlyAuthority",
+          "status": 0,
+          "class": "com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest"
+        }
+      ],
+      "failed": 0,
+      "log": "t3-final-device.log",
+      "skipped": 0
+    },
+    {
+      "passed": 1,
+      "methods": [
+        {
+          "method": "processRestartRecoversPrivateCleanupWithoutExtendingFirstDisconnect",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        }
+      ],
+      "failed": 0,
+      "log": "t3-restart-seed.log",
+      "skipped": 0
+    },
+    {
+      "passed": 1,
+      "methods": [
+        {
+          "method": "processRestartRecoversPrivateCleanupWithoutExtendingFirstDisconnect",
+          "status": 0,
+          "class": "com.socialpilot.app.data.local.reply.ReplyCleanupDeviceTest"
+        }
+      ],
+      "failed": 0,
+      "log": "t3-restart-recover.log",
+      "skipped": 0
+    }
+  ],
+  "counting": "35/35 intermediate and36/36 final overlap: do not sum. Separate seed/force-stop/recover one scenario, PID inequality; ordinary method only reopens Room.",
+  "artifacts": [
+    {
+      "sha256": "ab1978cbd8f38bb08233c4f68966e63ddb57e371e5104a159ca3390e4b8f7b6a",
+      "file": "app-debug.apk",
+      "variant": "754ec83b",
+      "availability": "local-only; not committed"
+    },
+    {
+      "sha256": "6fa59180d930777013288294fcf41c96a7e638eac00e5b62604d45333b7a3078",
+      "file": "app-debug-androidTest.apk",
+      "variant": "754ec83b",
+      "availability": "local-only; not committed"
+    },
+    {
+      "sha256": "ab1978cbd8f38bb08233c4f68966e63ddb57e371e5104a159ca3390e4b8f7b6a",
+      "file": "app-debug.apk",
+      "variant": "6c3704c8",
+      "availability": "local-only; not committed"
+    },
+    {
+      "sha256": "c6fd1164dc7703944a4fa511ed9f9bcea390190a2a26a03b2d6cfdb1db70f204",
+      "file": "app-debug-androidTest.apk",
+      "variant": "6c3704c8",
+      "availability": "local-only; not committed"
+    }
+  ],
+  "logs": [
+    {
+      "sha256": "cff8ebcf111e6ac6318008a94b36fbd3e5e2530526e24723765e5461f3f1b510",
+      "file": "t3-checks.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "file": "t3-device.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "3df805606a221647d3e897607ddb7e5d15ee220d306838b2744a58ed796cff79",
+      "file": "t3-initial-exit-info.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "11929760056cc5f429d036a46b25899a0b52ef519ad09028de91e91060df4c3a",
+      "file": "t3-initial-crash.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "f9247b0dd3f6ed5b8ab6b681ab67196a7cca63639f2c9c79638746e011377c41",
+      "file": "t3-device-rerun.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "ff2a6b8c30bb9292df8100c2e0fee717c04098b4eeb668bd15fb1b22527f8141",
+      "file": "t3-lock-test-checks.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "ff33a3e8500cef63946ebf95a8f970a7eea9e8f9d0f5434681e7171314aaa17b",
+      "file": "t3-final-device.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "215a1b7285528f5123a844065baf80e703deacfadc30455e59107036b2dfa787",
+      "file": "t3-restart-seed.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "c3a7b834b50285166b468ddbd0d7a2f24151a6817ca858e57b0bb30a24c5cb99",
+      "file": "t3-restart-recover.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    },
+    {
+      "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56",
+      "file": "t3-signer.log",
+      "availability": "local-only workspace tmp/tv4-execution-20261228; not public"
+    }
+  ],
+  "gates": [
+    "No production UTC thresholds/continuity reconciliation approval inferred",
+    "Production clock limits=null; TTL/sender/live unavailable until required authority is supplied",
+    "No schema version changed; no full SP/RC acceptance; rc=null;locked=false"
+  ]
+}

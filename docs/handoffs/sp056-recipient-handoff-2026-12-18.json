@@ -486,5 +486,38 @@
   },
   "currentImplementationSha": "58d0e139613faefe255ec9f8de793e23813fa556",
   "currentInputPacket": "docs/handoffs/sp056-unblock-inputs-2026-12-18.json",
-  "historicalArtifactReferencesRetained": true
+  "historicalArtifactReferencesRetained": true,
+  "continuation20261227": {
+    "file": "docs/evidence/sp-056/continuation-2026-12-27/packet.json",
+    "evidence": [
+      "E200",
+      "E201",
+      "E202",
+      "E203",
+      "E204",
+      "E205",
+      "E206",
+      "E207",
+      "E208",
+      "E209",
+      "E210"
+    ],
+    "acceptance": false,
+    "rc": null,
+    "locked": false,
+    "actualHours": "chưa có số liệu",
+    "updatedUtc": "2026-12-28T04:24:34.263Z"
+  },
+  "execution20261229": {
+    "file": "docs/evidence/sp-056/execution-2026-12-29/packet.json",
+    "sourceBinding": "docs/handoffs/tv4-source-binding-2026-12-29/packet.json",
+    "mainLastRead": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+    "roomAtLastRead": 12,
+    "acceptance": false,
+    "rc": null,
+    "locked": false,
+    "actualHours": null,
+    "video": "NOT_RECORDED",
+    "publication": "VALIDATED_PUBLICATION_SNAPSHOT"
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "knownNonblocking": "Owner reviewer reproduced proof expiry after DISPATCHING but before transport start producing conservative UNKNOWN/heldquota with zeroactualrequests. Source checked, not independently rerun here; typed definitely-not-dispatched protocol extension deferred. Not a duplicate-send defect or permission to retry UNKNOWN.",
+  "newCase": "Binding.retiredWork cleans reapproved claim after changed thread;2REVOKED/hashescleared,2journal links,unknownfirsttime,zeroheldquota,zeroUTC/fake-sendrequests",
+  "package": "com.socialpilot.app.qa.nghicomposition",
+  "task": "T6b",
+  "logs": [
+    {
+      "file": "t6b-checks.log",
+      "bytes": 5946,
+      "sha256": "018c68f1e6207e83f288c0701b962950ce3322cefff7e2a302da5a144075346e"
+    },
+    {
+      "file": "t6b-device.log",
+      "bytes": 36496,
+      "sha256": "5731081cf84ccb54e83507bf06144f6176f14e9bc1c5de72055d114b02e76fb5"
+    },
+    {
+      "file": "t6b-methods.json",
+      "bytes": 9196,
+      "sha256": "3965482fd2b9b2209797c29d88d6a24d9b723738254a84234aa31acb64f950ba"
+    },
+    {
+      "file": "t6b-jvm.json",
+      "bytes": 92,
+      "sha256": "0a15be8d37daaef87004bdf5117413025df51f835cfef2339641942a1ced4e56"
+    },
+    {
+      "file": "t6b-signer.log",
+      "bytes": 12490,
+      "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56"
+    },
+    {
+      "file": "t6b-factory-source-diff.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rc": null,
+  "factoryProductionChanged": false,
+  "rawLocation": "Local-only tmp/tv4-execution-20261228; artifacts/t6b-final",
+  "checks": {
+    "lint": {
+      "warnings": 151,
+      "errors": 0
+    },
+    "wrapper": "PASS",
+    "device": {
+      "selected": 50,
+      "skipped": 0,
+      "failed": 0,
+      "classes": {
+        "journal": 16,
+        "sharedBinding": 20,
+        "replyMigration": 3,
+        "factory": 11
+      },
+      "passed": 50
+    },
+    "jvm": {
+      "tests": 1146,
+      "suites": 113,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    }
+  },
+  "executionSource": "afd8be3a98ff94b2ee0a52df8cdc7d1eb92a7590",
+  "parentMerge": "23642e154ae3baed505ccb71fa9143c1c80126db",
+  "review": "https://github.com/nigPeter2503/Social_Pilot/pull/206#pullrequestreview-6541815945",
+  "stack": "Parent204 still unmerged at last check; keep base204, retargetmain only after actual parent merge. No self-merge.",
+  "locked": false,
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "parent": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c",
+  "actualHours": null,
+  "reused": "No new process restart; T3b process proof at25aea4fb retained as source-pinned dependency evidence, not counted again",
+  "artifacts": [
+    {
+      "file": "app-debug-androidTest.apk",
+      "bytes": 2206088,
+      "sha256": "09af041718ddccaae6b58b7ea09dec6507f31ac978d312fe0dc07af7e4feccfa"
+    },
+    {
+      "file": "app-debug.apk",
+      "bytes": 11285842,
+      "sha256": "f6d7b1fce2fcdeea073cf8864831516d311358dede0cb78410480c9488b18fd6"
+    }
+  ],
+  "api": 37,
+  "factoryProductionSource": "f5d2dd1757e946c55b073ea1f7b74b7c0946d573"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "tv4-source-binding-audit/1",
+  "mode": "READ_SOURCE_AND_SYNTHETIC_TESTS_NOT_PRODUCTION_ACCEPTANCE",
+  "main": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "consumerHead": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+  "testApkSource": "f5d2dd1757e946c55b073ea1f7b74b7c0946d573",
+  "schemaStatus": {"main": 12, "goalCandidatePr": 205, "goalCandidateHead": "a078ab1f1bdf938a87ddf6e27bfe1bebdde10a08", "goalMerged": false, "report14Registered": false},
+  "goal": {
+    "decision": {"platform": "FACEBOOK", "accountType": "PAGE", "demoDecisionRevision": 2, "kind": "FOLLOWER_LEVEL", "metric": "FOLLOWER_COUNT", "measurementKind": "GAUGE", "aggregation": "LATEST", "unit": "COUNT", "zone": "Asia/Ho_Chi_Minh", "durationDays": 7, "target": "validBaseline + 1"},
+    "currentInstallationScope": null, "goalId": null, "goalRevision": null, "start": null, "end": null,
+    "definitionId": null, "definitionVersion": null,
+    "baseline": {"value": null, "observedAt": null, "collectedAt": null, "leafId": null, "snapshotId": null, "collectionId": null, "attemptId": null, "sourceRef": null, "quality": null, "freshness": null, "reuseRights": null},
+    "current": {"value": null, "observedAt": null, "collectedAt": null, "leafId": null, "snapshotId": null, "collectionId": null, "attemptId": null, "sourceRef": null, "quality": null, "freshness": null, "reuseRights": null},
+    "concreteRuntimeInputs": null, "draftsSelectionToPrepared": null, "committedUpdateBinding": null,
+    "rawReferenceRule": {"leafId": "exact mapped GoalSample.id after Sp046GoalSourceMapper validation", "snapshotId": "same persisted Snapshot.snapshotId", "definitionId": "same raw.definition.definitionId and explicit registry version", "periodKey": "exact persisted metric_samples.periodKey; RoomSnapshotDao uses requested bounds, NONE only when both absent", "missing": "resolver null / consumer unavailable; no ID or timestamp fallback"},
+    "status": "WAIT_REAL_AUTHORITY_BASELINE_CURRENT_AND_PRODUCER_BINDING"
+  },
+  "report": {
+    "periods": [
+      {"id": "P1", "startLocal": "2026-11-30T00:00:00+07:00", "endExclusiveLocal": "2026-12-07T00:00:00+07:00", "zone": "Asia/Ho_Chi_Minh", "dataset": null, "typedScope": null, "freeze": null, "citations": [], "status": "WAIT_REAL_PERIOD_1"},
+      {"id": "P2", "startLocal": "2026-12-07T00:00:00+07:00", "endExclusiveLocal": "2026-12-14T00:00:00+07:00", "zone": "Asia/Ho_Chi_Minh", "dataset": null, "typedScope": null, "freeze": null, "citations": [], "status": "WAIT_METADATA_COVERAGE_PERIOD_2"}
+    ],
+    "rights": {"reuseInReport": null, "reuseInAiPrompt": null, "deleteOnDisconnect": null, "retention": null},
+    "required": ["same-scope current grant/ownership/revision", "typed definition/version/unit/kind", "event and actual/provider interval bounds", "cohort/coverage/freshness", "exact snapshot/collection/attempt/leaf references", "provider reuse attestation"],
+    "rawReferenceRule": "SqlReportStore.RawRef(snapshotId,definitionId,periodKey) resolved from the exact included frozen leaf and persisted tuple; missing tuple denies admission",
+    "runtimeProducerBinding": null, "production14Gate": "Goal13 must actually merge into main first",
+    "ai": {"approvedBudgetUsd": 0.75, "approvedAttemptCap": 100, "project": null, "model": null, "tier": null, "priceRevision": null, "quota": null, "usage": null, "cap": null, "taskPermit": null, "paidCallsRun": 0}
+  },
+  "registry": {"default": "0.1", "observed": "0.2_NOT_RELEASED"},
+  "checks": {"newReportDevice": {"api": 37, "selected": 11, "passed": 11, "failed": 0, "skipped": 0, "ordinary": true, "fixture": "SYNTHETIC_MO_PHONG_FAKE_GATEWAY"}, "jvm": "Reused newly self-run T6 1146tests/113suites0failure/error/skip, relevant source equal to main; not a separate rerun", "realSource": "NOT_RUN", "realAi": "NOT_RUN", "production14": "NOT_STARTED"},
+  "owners": {"Nghi": "conditional producer/prepare/update wiring after required facts and reviewed consumer/schema; raw mapping and packet", "Minh": "current grant/ownership/reuse/source attestations and datasets", "Thien": "consumer199 listing isolation/shared UI followups; existing form/callsite already delivered", "Dat": "UTC200 and production clock policy coordination; no branch edits by this audit"},
+  "rc": null, "locked": false, "video": "NOT_RECORDED", "actualHours": null
+}

@@ -1,0 +1,393 @@
+{
+  "schema": "tv4-execution/1",
+  "task": "task4",
+  "receiptWrittenUtc": "2026-12-28T03:49:51.390Z",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "executionSource": "155ea2abceb71ea2d4c42cb3ff627324ef170a42",
+  "currentHeadAtCapture": "155ea2abceb71ea2d4c42cb3ff627324ef170a42",
+  "artifacts": [
+    {
+      "role": "app",
+      "workspacePath": "tmp/tv4-task4-artifacts/app.apk",
+      "sha256": "0e5bab9adee30665529ca08708b9f15a32d482c8cce05b83e69b758c879ef7c2",
+      "committed": false
+    },
+    {
+      "role": "normalTestApk",
+      "workspacePath": "tmp/tv4-task4-artifacts/normal-test.apk",
+      "sha256": "26d3c4f6019c40ab305b58df85f90acde84b7b071fcf71af76a71236a54ba0e9",
+      "committed": false
+    },
+    {
+      "role": "workerTestApk",
+      "workspacePath": "tmp/tv4-task4-artifacts/worker-test.apk",
+      "sha256": "6adc12e315cf198224b9fe57edc90c9abef31a526103fa988f80d878b37bef4d",
+      "committed": false
+    }
+  ],
+  "packages": [
+    "com.socialpilot.app.qa.nghiinbox"
+  ],
+  "environment": {
+    "serial": "emulator-5560",
+    "avd": "Pixel_9",
+    "api": 37,
+    "readOnly": true,
+    "createdByThisSession": true
+  },
+  "jvm": {
+    "tests": 1131,
+    "suites": 113,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "0 errors, 120 warnings",
+  "logs": [
+    {
+      "file": "tv4-task4-checks.txt",
+      "sha256": "73fb4ab2955e3d86bba26ac0f7db5a775b3f85d851cc14c7435ac7fb8fde4cc6",
+      "gradle": "BUILD FAILED",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task4-checks-rerun.txt",
+      "sha256": "91a3a3cbbe6fdee64601d073d4951f76b58067bef2865c4de0dfbee4358f5be3",
+      "gradle": "BUILD FAILED",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task4-final-checks.txt",
+      "sha256": "71985c487480d322cd1ad4fb8d1fbc411b54b360f8798949482f49badfca3b74",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task4-device.txt",
+      "sha256": "5aa8e6e1aac60b6d76499aa3d3834c144b6592ed9e8db5c36c31edf3f4651731",
+      "gradle": null,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 6,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "missingPermissionAndRetiredPostCannotBootstrapNewRevision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxDiscoveryDeviceTest",
+          "test": "onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+          "test": "threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+          "test": "cacheAndTimestampsSurviveNewProcessOffline",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "retryBudgetCountsActualFailuresAcrossWorkerRecreation",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "stopCancelsInFlightHttp",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "offlineRestartAndPull",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "networkLossDuringSecondPageKeepsCheckpointAndResumes",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "invalidatedWorkCancelsRunningAndNetworkConstrainedQueries",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.ProductionCommentWiringDeviceTest",
+          "test": "applicationProvidesProductionRepositoryToWorker",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-ui.txt",
+      "sha256": "aeb46d45268250b23317527af13e678e2277b356b7969165151bb5fe262b686f",
+      "gradle": null,
+      "passed": 6,
+      "failed": 1,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "englishStateMatrixAndScopedRows",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "vietnameseStateMatrixAndScopedRows",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "channelInvalidationClearsRenderedOldScopeBeforeReload",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "mainNavigationOpensInbox",
+          "status": -2
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-final-device.txt",
+      "sha256": "0c21915d49acbbfc79110e33715f60107a0e56950de64a43453d9b212e70db52",
+      "gradle": null,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "missingPermissionAndRetiredPostCannotBootstrapNewRevision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxDiscoveryDeviceTest",
+          "test": "onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+          "test": "threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+          "test": "cacheAndTimestampsSurviveNewProcessOffline",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.ProductionCommentWiringDeviceTest",
+          "test": "applicationProvidesProductionRepositoryToWorker",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "englishStateMatrixAndScopedRows",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "vietnameseStateMatrixAndScopedRows",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "channelInvalidationClearsRenderedOldScopeBeforeReload",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-final-seed.txt",
+      "sha256": "2b5000f1ca616123e15c23b70ebe5c647f1a164006a5ed844297f419081e548c",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-final-recover.txt",
+      "sha256": "dd7956038c00809962fa3c0a9b5caa16ec50f42daddb8d1f86222e5dc4693f9b",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-worker-build.txt",
+      "sha256": "9b40152ca964101fc33fd7b51679df0028e69393936992f558e5701059572ba6",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task4-worker-device.txt",
+      "sha256": "1e4bc21421c9b7cbd8f86b659a9bce9498534f5c19f84d224c3419e08efd73d1",
+      "gradle": null,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 1,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "retryBudgetCountsActualFailuresAcrossWorkerRecreation",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "stopCancelsInFlightHttp",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "offlineRestartAndPull",
+          "status": -4
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "longRetryAfterSurvivesBackoffWakeupsAndAutomaticallyResumesCursor",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "networkLossDuringSecondPageKeepsCheckpointAndResumes",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "invalidatedWorkCancelsRunningAndNetworkConstrainedQueries",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-normal-testapk.txt",
+      "sha256": "699e98e00e642c6d7b0e5ed6fb85de0fc08a9a39a4ea38487b27467c356ad099",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task4-worker-queue.txt",
+      "sha256": "c58c6a9e93420c1dd36546c8917d7c3b58760b9766f1b067ab1df405268a5186",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "offlineRestartAndPull",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task4-worker-resume.txt",
+      "sha256": "20d215b00c3c99670b3893f8a89d952f62d8ae7ef897cc5c36061fcad89aaf68",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.core.CommentWorkDeviceTest",
+          "test": "offlineRestartAndPull",
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "counting": "Initial core7 pass/6 skip overlaps final core/UI selection; phase seed/recover is one method. UI suite includes one no-phase return and an Espresso failure. Use per-log counters, never runner selected total.",
+  "remainingGates": [
+    "LIVE_EXACT_APK_TARGET_GRANT_EXPECTED_IDS",
+    "ESPRESSO_NAVIGATION_API37_INPUTMANAGER_FAILURE"
+  ],
+  "metaCalls": 0,
+  "paidAiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false
+}

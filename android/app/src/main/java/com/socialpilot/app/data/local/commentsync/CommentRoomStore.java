@@ -25,6 +25,15 @@ public final class CommentRoomStore {
         this.dao = db.commentSync();
     }
 
+    /** Local user workflow state, independent of provider payload and reply delivery receipt. */
+    public boolean markHandled(com.socialpilot.app.data.repository.comment.CommentInbox.Row row,boolean handled) {
+        var q=row.query();var comment=row.comment();
+        if(!q.channelId.equals(comment.observation.scope.channelId)
+                ||q.connectionRevision!=comment.observation.scope.connectionRevision)return false;
+        return db.runInTransaction(()->dao.markHandled(q.platform.name(),q.channelId,q.connectionRevision,
+                comment.observation.commentId,comment.localPostId,q.queryFingerprint,handled)==1);
+    }
+
     public final PublishedPostStore posts = new PublishedPostStore() {
         @Override public <T> T transaction(Work<T> work) {
             return db.runInTransaction(() -> work.run(tx));
