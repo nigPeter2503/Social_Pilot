@@ -108,7 +108,17 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
             runOnUiThread(() -> {
                 if (!active || request != (showPicker ? goalPickerGeneration : goalListGeneration) || epoch != model.scopeVersion()
                         || access != app.goalForms || !scope.equals(goalScope())) return;
-                if (result == null || !result.available()) { summary.setText(R.string.goal_form_unavailable); return; }
+                if (result == null || !result.available()) {
+                    summary.setText(R.string.goal_form_unavailable);
+                    if (showPicker) {
+                        if (goalDialog != null) goalDialog.dismiss();
+                        goalDialog = new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(R.string.goal_form_title).setMessage(R.string.goal_form_unavailable)
+                                .setPositiveButton(android.R.string.ok, null).create();
+                        goalDialog.show();
+                    }
+                    return;
+                }
                 var goals = result.goals();
                 String[] labels = new String[goals.size() + 1]; labels[0] = getString(R.string.goal_form_create);
                 for (int i = 0; i < goals.size(); i++) labels[i+1] =
@@ -117,6 +127,8 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
                                 + " · " + goals.get(i).target().toPlainString();
                 summary.setText(goals.isEmpty() ? getString(R.string.analytics_no_goals)
                         : android.text.TextUtils.join("\n", java.util.Arrays.copyOfRange(labels, 1, labels.length)));
+                if (result.unavailableCount() > 0) summary.append("\n"
+                        + getString(R.string.goal_form_missing_sources, result.unavailableCount()));
                 if (!showPicker) return;
                 if (goalDialog != null) goalDialog.dismiss();
                 goalDialog = new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.goal_form_title)
@@ -125,8 +137,25 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
                                     || access != app.goalForms || !scope.equals(goalScope())) return;
                             var intent = new android.content.Intent(this, com.socialpilot.app.ui.goal.GoalFormActivity.class)
                                     .putExtra("channelId", scope.channelId()).putExtra("connectionRevision", scope.connectionRevision());
-                            if (index > 0) intent.putExtra("goalId", goals.get(index-1).goalId());
-                            startActivity(intent);
+                            if (index > 0) {
+                                intent.putExtra("goalId", goals.get(index-1).goalId());
+                                startActivity(intent);
+                            } else {
+                                // Resolve create inputs only after an explicit Create choice, off the UI thread.
+                                app.io.execute(() -> {
+                                    boolean ready;
+                                    try { ready = access.prepare(new com.socialpilot.app.data.repository.goal.GoalFormAccess.Selection(
+                                            scope.channelId(), scope.connectionRevision(), null)) != null; }
+                                    catch (RuntimeException unavailable) { ready = false; }
+                                    boolean canCreate = ready;
+                                    runOnUiThread(() -> {
+                                        if (!active || request != goalPickerGeneration || epoch != model.scopeVersion()
+                                                || access != app.goalForms || !scope.equals(goalScope())) return;
+                                        if (canCreate) startActivity(intent);
+                                        else Toast.makeText(this, R.string.goal_form_unavailable, Toast.LENGTH_LONG).show();
+                                    });
+                                });
+                            }
                         }).create();
                 goalDialog.show();
             });

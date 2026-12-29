@@ -29,4 +29,5 @@
     <string name="goal_form_reason_stale">Nguồn số liệu đã cũ.</string>
     <string name="goal_form_reason_counter_reset">Bộ đếm nguồn đã đặt lại.</string>
     <string name="goal_form_ready">Nhập mục tiêu và lưu để kiểm tra nguồn.</string>
+    <string name="goal_form_missing_sources">%1$d mục tiêu đang thiếu nguồn; các mục tiêu còn đủ nguồn vẫn xem được.</string>
 </resources>

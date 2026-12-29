@@ -99,6 +99,34 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
                     ((TextView)a.findViewById(android.R.id.content).findViewWithTag("goalStatus")).getText().toString()));
         } finally {app.goalForms=previous;}
     }
+    @Test public void formUsesSharedHeaderFieldsAndFooter() throws Exception {
+        var previous=app.goalForms;app.goalForms=new Fake();
+        try(var screen=ActivityScenario.<GoalFormActivity>launch(intent())) {
+            ready(screen);screen.onActivity(a->{
+                assertTrue(a.findViewById(com.socialpilot.app.R.id.goalSave) instanceof com.google.android.material.button.MaterialButton);
+                var input=a.findViewById(com.socialpilot.app.R.id.goalTarget);
+                assertTrue(input instanceof com.google.android.material.textfield.TextInputEditText);
+                assertTrue(input.getParent().getParent() instanceof com.google.android.material.textfield.TextInputLayout);
+                assertNotNull(a.findViewById(com.socialpilot.app.R.id.headerBack));
+                assertSame(a.findViewById(com.socialpilot.app.R.id.goalFooter),a.findViewById(com.socialpilot.app.R.id.goalSave).getParent());
+            });
+        }finally{app.goalForms=previous;}
+    }
+    @Test public void unavailableDashboardClickExplainsMissingInputs() throws Exception {
+        var previous=app.goalForms;app.goalForms=GoalFormAccess.unavailable();
+        insertChannel("fixture-channel","fixture-owner");
+        try(var screen=ActivityScenario.<com.socialpilot.app.ui.AnalyticsDashboardActivity>launch(com.socialpilot.app.ui.AnalyticsDashboardActivity.class)){
+            waitUntil(screen,a->((Spinner)a.findViewById(com.socialpilot.app.R.id.analyticsSelector)).getCount()>0);
+            screen.onActivity(a->a.findViewById(com.socialpilot.app.R.id.analyticsGoalForm).performClick());
+            waitUntil(screen,a->{
+                try{var field=a.getClass().getDeclaredField("goalDialog");field.setAccessible(true);
+                    var dialog=(androidx.appcompat.app.AlertDialog)field.get(a);
+                    return dialog!=null&&dialog.isShowing()&&dialog.findViewById(android.R.id.message)!=null;
+                }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+            });
+        }finally{app.goalForms=previous;app.database.getOpenHelper().getWritableDatabase().execSQL(
+                "DELETE FROM channels WHERE channelId='fixture-channel'");}
+    }
     @Test public void editedCountsSurviveRecreationAndConflictWithoutOverwrite() throws Exception {
         var fake=new Fake();fake.outcome=GoalRevisionEditor.WriteOutcome.CONFLICT;
         var previous=app.goalForms;app.goalForms=fake;
@@ -152,10 +180,14 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
     }
     @Test public void formSavesAndObservesThroughApi192SqlAdapter() throws Exception {
         db.setVersion(13); // Explicit candidate fixture; not production Room13 migration.
+        var missing=new java.util.concurrent.atomic.AtomicBoolean(false);
+        var mismatch=new java.util.concurrent.atomic.AtomicBoolean(false);
+        var revoked=new java.util.concurrent.atomic.AtomicBoolean(false);
         var producer=(com.socialpilot.app.data.repository.goal.PersistedGoalReader.Producer)goal->{
+            if(missing.get()&&goal.goalId.equals("missing-goal"))return null;
             var scope=new GoalReadEnvelope.Scope(goal.scope,
                     new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
-                            com.socialpilot.app.domain.contract.social.Platform.FACEBOOK,"fixture-channel",2),
+                            com.socialpilot.app.domain.contract.social.Platform.FACEBOOK,mismatch.get()?"wrong-channel":"fixture-channel",2),
                     com.socialpilot.app.domain.contract.social.AccountType.PAGE,"fixture-owner");
             var baseline=new Fake().prepare(new GoalFormAccess.Selection("fixture-channel",2,null)).baselines().get("baseline");
             var actual=new GoalSample("actual",goal.scope,2,goal.definition,goal.definitionVersion,goal.unit,goal.kind,
@@ -168,7 +200,7 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
         };
         var inputs=new com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.Inputs(
                 (scope,revision)->true,(leaf,goal)->new com.socialpilot.app.data.local.goal.SqlGoalStore.Reference(leaf,"s1","raw","period"),
-                producer,()->new com.socialpilot.app.data.repository.goal.GoalProgressSubscription.Current("fixture-scope",2,Fake.START+2000),
+                producer,()->revoked.get()?null:new com.socialpilot.app.data.repository.goal.GoalProgressSubscription.Current("fixture-scope",2,Fake.START+2000),
                 changed->()->{},app.io,Runnable::run);
         var access=com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.bind(db,inputs);
         assertTrue(access.available());var previous=app.goalForms;
@@ -186,6 +218,20 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
             var listing=app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null));
             assertTrue(listing.available());assertEquals(1,listing.goals().size());
             assertEquals("fixture-goal",listing.goals().get(0).goalId());
+            var prepared=new Fake().prepare(new GoalFormAccess.Selection("fixture-channel",2,null));
+            var old=prepared.metadata();
+            var second=new GoalDefinition("missing-goal",1,old.scope,old.connectionRevision,old.definition,old.definitionVersion,
+                    old.unit,old.kind,old.baseline,old.baselineIds,old.target,old.start,old.end,old.zoneId,old.cohort,old.createdAt);
+            assertEquals(GoalRevisionEditor.Status.SAVED,app.goalForms.save(
+                    new GoalFormAccess.Prepared(second,prepared.baselines(),0),"100","102").status());
+            assertEquals(2,app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null)).goals().size());
+            missing.set(true);
+            listing=app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null));
+            assertTrue(listing.available());assertEquals(1,listing.goals().size());assertEquals(1,listing.unavailableCount());
+            assertEquals("fixture-goal",listing.goals().get(0).goalId());
+            mismatch.set(true);assertFalse(app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null)).available());
+            mismatch.set(false);revoked.set(true);assertFalse(app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null)).available());
+            revoked.set(false);
         }finally{app.goalForms=previous;}
         previous=app.goalForms;app.goalForms=GoalFormAccess.bind(access,selection->new Fake().prepare(selection));
         insertChannel("fixture-channel","fixture-owner");

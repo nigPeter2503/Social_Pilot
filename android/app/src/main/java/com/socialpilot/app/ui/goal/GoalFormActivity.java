@@ -5,6 +5,7 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import com.socialpilot.app.R;
+import com.socialpilot.app.ui.UiKit;
 import com.socialpilot.app.data.repository.goal.GoalFormAccess;
 
 /** Counts are user input; baseline provenance, periods, definition and progress belong to the producer. */
@@ -15,29 +16,28 @@ public final class GoalFormActivity extends AppCompatActivity {
     private Button save;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * getResources().getDisplayMetrics().density); root.setPadding(pad,pad,pad,pad);
-        TextView title = new TextView(this); title.setTag("goalTitle"); title.setText(R.string.goal_form_title); root.addView(title);
-        baseline = field(root, R.string.goal_form_baseline, "goalBaseline");
-        target = field(root, R.string.goal_form_target, "goalTarget");
-        save = new Button(this); save.setText(R.string.goal_form_save); save.setTag("goalSave"); root.addView(save);
-        Button cancel = new Button(this); cancel.setText(R.string.goal_form_cancel); root.addView(cancel);
-        status = new TextView(this); status.setTag("goalStatus"); root.addView(status);
-        progress = new TextView(this); progress.setTag("goalProgress"); root.addView(progress);
-        ScrollView scroll = new ScrollView(this); scroll.addView(root); setContentView(scroll);
-        com.socialpilot.app.ui.PrototypeChrome.applyInsets(getWindow(), scroll);
+        setContentView(R.layout.activity_goal_form);
+        TextView title = findViewById(R.id.headerTitle);
+        title.setTag("goalTitle"); title.setText(R.string.goal_form_title);
+        findViewById(R.id.headerBack).setOnClickListener(v -> { model.stop(); finish(); });
+        baseline = findViewById(R.id.goalBaseline); target = findViewById(R.id.goalTarget);
+        save = findViewById(R.id.goalSave); status = findViewById(R.id.goalStatus);
+        LinearLayout card = UiKit.card(findViewById(R.id.goalContent));
+        progress = UiKit.text(card, R.style.TextAppearance_SocialPilot_Body, getString(R.string.goal_form_no_progress));
+        progress.setTag("goalProgress");
+        com.socialpilot.app.ui.PrototypeChrome.applyInsets(getWindow(), findViewById(R.id.goalRoot));
         model = new ViewModelProvider(this).get(GoalFormViewModel.class);
         model.form.observe(this, value -> {
             if (value != null) {
-                status.setText(R.string.goal_form_ready);
+                message(R.string.goal_form_ready);
                 String b = model.state.get("baseline"), t = model.state.get("target");
                 baseline.setText(b == null ? (value.metadata().baseline == null ? "" : value.metadata().baseline.toPlainString()) : b);
                 target.setText(t == null ? (value.metadata().target == null ? "" : value.metadata().target.toPlainString()) : t);
             }
             renderEnabled();
         });
-        model.busy.observe(this, busy -> { if (busy) status.setText(R.string.goal_form_loading); renderEnabled(); });
-        model.unavailable.observe(this, unavailable -> { if (unavailable) status.setText(R.string.goal_form_unavailable); });
+        model.busy.observe(this, busy -> { if (busy) message(R.string.goal_form_loading); renderEnabled(); });
+        model.unavailable.observe(this, unavailable -> { if (unavailable) message(R.string.goal_form_unavailable); });
         model.saved.observe(this, result -> {
             if (result == null) return;
             int label = switch(result.status()) {
@@ -46,7 +46,7 @@ public final class GoalFormActivity extends AppCompatActivity {
                 case CONFLICT -> R.string.goal_form_conflict;
                 case STALE_SCOPE -> R.string.goal_form_stale;
             };
-            status.setText(label); renderEnabled();
+            message(label); renderEnabled();
         });
         model.progress.observe(this, result -> {
             if (result == null || result.value() == null) { progress.setText(R.string.goal_form_no_progress); return; }
@@ -67,7 +67,6 @@ public final class GoalFormActivity extends AppCompatActivity {
             if (reason != 0) progress.append("\n" + getString(reason));
         });
         save.setOnClickListener(v -> model.save(baseline.getText().toString(), target.getText().toString()));
-        cancel.setOnClickListener(v -> { model.stop(); finish(); });
         android.text.TextWatcher edits = new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
             public void onTextChanged(CharSequence s,int start,int before,int count) {
@@ -78,10 +77,10 @@ public final class GoalFormActivity extends AppCompatActivity {
         };
         baseline.addTextChangedListener(edits); target.addTextChangedListener(edits);
     }
-    private EditText field(LinearLayout root, int label, String tag) {
-        TextView text = new TextView(this); text.setText(label); root.addView(text);
-        EditText field = new EditText(this); field.setTag(tag); field.setSingleLine(true);
-        field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER); root.addView(field); return field;
+    private void message(int label) {
+        UiKit.setMessage(status, label == R.string.goal_form_saved ? UiKit.Tone.OK
+                : label == R.string.goal_form_loading || label == R.string.goal_form_ready ? UiKit.Tone.INFO
+                : UiKit.Tone.WARN, getString(label));
     }
     private void renderEnabled() {
         boolean enabled = model.form.getValue() != null && !Boolean.TRUE.equals(model.busy.getValue());

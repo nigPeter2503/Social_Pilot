@@ -1,0 +1,42 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/goalRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:id="@+id/goalContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/goal_form_baseline" android:labelFor="@+id/goalBaseline"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@id/goalBaseline" android:tag="goalBaseline"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="number" android:singleLine="true" android:saveEnabled="false" android:importantForAutofill="no" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/goal_form_target" android:labelFor="@+id/goalTarget"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@id/goalTarget" android:tag="goalTarget"
+              android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="number" android:singleLine="true" android:saveEnabled="false" android:importantForAutofill="no" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+      <TextView android:id="@+id/goalStatus" android:tag="goalStatus" style="@style/Widget.SocialPilot.Message"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+  </ScrollView>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sp_border" />
+  <LinearLayout android:id="@+id/goalFooter" style="@style/Widget.SocialPilot.BottomBar"
+      android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.button.MaterialButton android:id="@+id/goalSave" android:tag="goalSave"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_form_save" />
+  </LinearLayout>
+</LinearLayout>

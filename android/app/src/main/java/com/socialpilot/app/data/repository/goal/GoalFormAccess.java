@@ -12,8 +12,9 @@ public interface GoalFormAccess {
         public Prepared { baselines = Map.copyOf(baselines); }
     }
     record SavedGoal(String goalId, long revision, GoalDefinition.Kind kind, java.math.BigDecimal target) {}
-    record Listing(boolean available, java.util.List<SavedGoal> goals) {
+    record Listing(boolean available, java.util.List<SavedGoal> goals, int unavailableCount) {
         public Listing { goals = java.util.List.copyOf(goals); }
+        public Listing(boolean available, java.util.List<SavedGoal> goals) { this(available, goals, 0); }
     }
     default Listing list(Selection selection) { return new Listing(false, java.util.List.of()); }
     Prepared prepare(Selection selection);
@@ -41,23 +42,28 @@ public interface GoalFormAccess {
                 var heads = access.store().currentInScope(current.scope(), current.connectionRevision());
                 if (heads == null) return new Listing(false, java.util.List.of());
                 var listed = new java.util.ArrayList<SavedGoal>();
+                int unavailable = 0;
                 for (var goal : heads) {
                     var sources = access.inputs().producer().read(goal);
                     var metadata = sources == null ? null : sources.metadata();
                     var scope = metadata == null ? null : metadata.scope();
-                    if (scope == null || scope.channel() == null || goal.target == null
-                            || !goal.goalId.equals(metadata.goalId()) || goal.revision != metadata.revision()
-                            || !goal.scope.equals(scope.scopeKey())
-                            || !selection.channelId().equals(scope.channel().channelId())
-                            || selection.connectionRevision() != scope.channel().connectionRevision())
+                    // Missing producer data belongs to this goal. Known identity mismatches
+                    // still invalidate the whole listing rather than hiding an authority fault.
+                    if (goal.target == null || metadata != null && (
+                            !goal.goalId.equals(metadata.goalId()) || goal.revision != metadata.revision())
+                            || scope != null && !goal.scope.equals(scope.scopeKey())
+                            || scope != null && scope.channel() != null && (
+                            !selection.channelId().equals(scope.channel().channelId())
+                            || selection.connectionRevision() != scope.channel().connectionRevision()))
                         return new Listing(false, java.util.List.of());
+                    if (scope == null || scope.channel() == null) { unavailable++; continue; }
                     listed.add(new SavedGoal(goal.goalId, goal.revision, goal.kind, goal.target));
                 }
                 var after = access.inputs().authority().current();
                 if (after == null || !current.scope().equals(after.scope())
                         || current.connectionRevision() != after.connectionRevision())
                     return new Listing(false, java.util.List.of());
-                return new Listing(true, listed);
+                return new Listing(true, listed, unavailable);
             }
             public Prepared prepare(Selection selection) {
                 if (selection == null || selection.channelId() == null || selection.connectionRevision() < 1) return null;
