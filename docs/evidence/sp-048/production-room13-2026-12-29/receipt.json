@@ -1,0 +1,142 @@
+{
+  "task": "T4 / SP-048",
+  "base": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "productionSource": "70c9d024",
+  "executionSource": "c979ef0c7a2777131c83017920329e9ddc282bce",
+  "schema": 13,
+  "existingTablesUnchanged": 39,
+  "newGoalTables": 5,
+  "checks": {
+    "wrapper": "PASS",
+    "jvm": {
+      "suites": 113,
+      "tests": 1146,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 151
+    },
+    "javacAdvisory": "GoalHead composite FK: goalId PK already bounds child lookup to one row; no additional index added to canonical head table",
+    "device": {
+      "skipReasons": [
+        "GoalMigration.processRestartPhase requires explicit phase; separate scenario passed",
+        "PublicShareProductionReplay.realCaptureThroughDefaultBindingAndRestart package whitelist excludes this QA package; not rerun",
+        "AgentProductionRoom.forceStoppedStreamIsRestoredByTheOrdinaryScreen requires phase; not rerun"
+      ],
+      "passed": 82,
+      "avd": "Pixel_9",
+      "failed": 0,
+      "skipped": 3,
+      "selected": 85,
+      "api": 37,
+      "serial": "emulator-5560"
+    },
+    "upgradeCases": "versions1..12 each via helper-export validation then production reopen, and direct production upgrade (24 paths within one method)",
+    "processRestart": "One separate seed/force-stop/recover scenario PASS. Persisted seed PID and recover PID compared inside test. Host pidof after seed returned empty (runner process already ended); no claim that force-stop killed a still-live PID.",
+    "initialFailure": "First testAPK compile failed16errors: four historical AppDatabase subclasses inherited new GoalDAO. Test-only explicit unsupported port overrides fixed compile, historical exports unchanged."
+  },
+  "apks": [
+    {
+      "file": "app-debug-androidTest.apk",
+      "sha256": "955f6389dac9ef73c0f9b30b8e1418e071f1a109b6711998c4de446aa4c2408e",
+      "bytes": 2086449
+    },
+    {
+      "file": "app-debug.apk",
+      "sha256": "413872f05a1367c6f02c8f174e4b56ed61972faff9b7cedaa66bdc622d4fece3",
+      "bytes": 11169128
+    }
+  ],
+  "package": "com.socialpilot.app.qa.nghigoal13",
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "manifest": {
+    "debuggable": true,
+    "targetSdk": 36,
+    "runner": "androidx.test.runner.AndroidJUnitRunner",
+    "versionName": "0.1.0",
+    "minSdk": 23
+  },
+  "rawEvidence": {
+    "location": "Local-only audit folder tmp/tv4-execution-20261228; APKs under artifacts/t4-final; raw logs are not repository files",
+    "files": [
+      {
+        "file": "t4-checks.log",
+        "sha256": "e1bcaa8873f9b1b421024a262138ad865ffe0536780db8e85ffa8176afddbefc",
+        "bytes": 7298
+      },
+      {
+        "file": "t4-final-checks.log",
+        "sha256": "5d2a425834ac48aca075aeab76bd82bde42b87d9d01d8b8bf0608ad16cf6197f",
+        "bytes": 6173
+      },
+      {
+        "file": "t4-device.log",
+        "sha256": "cb595c01dd812e399e6d6dc68d45b80d6bd34d73b229bb53c8069ea988c6fd59",
+        "bytes": 70356
+      },
+      {
+        "file": "t4-device-methods.json",
+        "sha256": "8b6560a106e6e304309fd0afba63fdf7e4e64f374ab51b01325463262d5de889",
+        "bytes": 14751
+      },
+      {
+        "file": "t4-selection.txt",
+        "sha256": "a3a77360ab852bd14e19b96e3d74024b6fb66bd1989a839bd0b1fa5af579bb6b",
+        "bytes": 802
+      },
+      {
+        "file": "t4-process-seed.log",
+        "sha256": "4a23f0198f97d24f1360cc2b3ed79d6b384929bc8c827d0bf8b9ab160766d492",
+        "bytes": 789
+      },
+      {
+        "file": "t4-process-recover.log",
+        "sha256": "4653579b18dec95780f46bf8f551ae7508aba170aa0da1d456cf47a6736bfbc2",
+        "bytes": 789
+      },
+      {
+        "file": "t4-process-pid-before.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "file": "t4-process-pid-stopped.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "file": "t4-manifest.log",
+        "sha256": "d727cb264332bb97cb8ff8a6f9255d55c31096bc0dff776ada49e7cf595175d1",
+        "bytes": 5366
+      },
+      {
+        "file": "t4-signer.log",
+        "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56",
+        "bytes": 12490
+      },
+      {
+        "file": "t4-schema-parity.json",
+        "sha256": "481801e67a5f1b236cba703d37dbbe9cf2ed4ec3535bfe38f9e64a8cfa923f07",
+        "bytes": 217
+      },
+      {
+        "file": "t4-jvm.json",
+        "sha256": "384c73231ec776f0237881ae714d35e97a15137c0e34e79e8be3420f1551ce40",
+        "bytes": 92
+      }
+    ]
+  },
+  "reused": "Canonical Goal SQL/API and existing historical test expectations reused as source; all reported wrapper/JVM/lint/device results above newly executed on this source.",
+  "notRun": [
+    "Real provider/Meta/UTC endpoints",
+    "Real Goal baseline/current authority or acceptance",
+    "Production Report14 registration",
+    "Live sender/quota/TTL",
+    "Common RC/video/actual hours"
+  ],
+  "rc": null,
+  "locked": false
+}
