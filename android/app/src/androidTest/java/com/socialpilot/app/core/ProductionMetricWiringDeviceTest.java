@@ -1,4 +1,5 @@
 package com.socialpilot.app.core;
+import com.socialpilot.app.data.local.AppDatabase;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.work.ListenableWorker;
@@ -17,7 +18,7 @@ public class ProductionMetricWiringDeviceTest {
         SocialPilotApplication app = (SocialPilotApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         AppContainer container = app.container();
-        assertEquals(12, container.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(AppDatabase.VERSION, container.database.getOpenHelper().getWritableDatabase().getVersion());
         assertEquals("socialpilot.db", new java.io.File(container.database.getOpenHelper().getDatabaseName()).getName());
         assertNotNull(container.publishedPosts);
         assertNotNull(container.comments());

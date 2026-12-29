@@ -1,0 +1,10 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-20 21:01:35.482
+  package: com.socialpilot.app.qa.nghiinboxnav
+    Historical Process Exit for uid=10240
+        ApplicationExitInfo #0:
+          timestamp=2026-12-28 11:18:14.434 pid=6489 realUid=10240 packageUid=10240 definingUid=10240 user=0 startSeq=126
+          process=com.socialpilot.app.qa.nghiinboxnav reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=118MB state=empty trace=null
+          description=null
+          anrInfo=null

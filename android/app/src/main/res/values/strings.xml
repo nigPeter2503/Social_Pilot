@@ -447,4 +447,7 @@
   <string name="analytics_refresh_unavailable">Chưa thể làm mới lúc này. Kiểm tra trạng thái kênh rồi thử lại.</string>
   <string name="analytics_refresh_offline">Ngoại tuyến: đang hiển thị dữ liệu đã lưu; chưa xếp hàng làm mới.</string>
   <string name="analytics_cache_hint">Dữ liệu 28 ngày gần nhất từ bộ nhớ ứng dụng. Mở màn hình chỉ đọc dữ liệu đã lưu. Làm mới từ nhà cung cấp có thể gọi API khi có mạng và đủ quyền. Thời gian theo Việt Nam.</string>
+  <string name="inbox_mark">Đánh dấu xử lý…</string>
+  <string name="inbox_mark_handled">Đã xử lý (do bạn đánh dấu)</string>
+  <string name="inbox_mark_unhandled">Chưa xử lý</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.socialpilot.app.ui;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -12,6 +13,7 @@ import androidx.room.Room;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.socialpilot.app.R;
 import com.socialpilot.app.data.ai.pipeline.AgentTestDatabase;
 import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.domain.agent.ChannelBranch;
@@ -19,6 +21,7 @@ import com.socialpilot.app.domain.agent.ChannelPlatform;
 import com.socialpilot.app.domain.agent.ChannelTarget;
 import com.socialpilot.app.domain.agent.PipelineSnapshot;
 import com.socialpilot.app.domain.agent.PipelineStage;
+import com.socialpilot.app.domain.agent.RuleCheck;
 import com.socialpilot.app.domain.agent.StageResult;
 import java.util.Collections;
 import java.util.concurrent.CountDownLatch;
@@ -44,8 +47,12 @@ public final class AgentHistoryDialogDeviceTest {
             ChannelBranch fb = ChannelBranch.initial(new ChannelTarget("fb", ChannelPlatform.FACEBOOK, 1));
             StageResult outline = fb.stage(PipelineStage.OUTLINE).running(1, 1)
                     .finished(StageResult.Status.COMPLETED, "request", "Visible outline", null, null, false, 2);
-            store.save(new PipelineSnapshot("visible-run", "brief-history", "digest", 1,
-                    Collections.singletonList(fb.withStage(outline))));
+            StageResult review = fb.stage(PipelineStage.RULE_CHECK).running(1, 1)
+                    .finished(StageResult.Status.COMPLETED, "review", "VERDICT: REVISE", null, null, false, 2);
+            RuleCheck check = RuleCheck.of("VERDICT: REVISE", "https://example.org/unknown", Collections.emptyList());
+            store.save(new PipelineSnapshot("visible-run", "brief-history", "digest", 1, Collections.singletonList(
+                    new ChannelBranch(fb.target, fb.status, fb.withStage(outline).withStage(review).stages,
+                            null, check))));
             store.save(new PipelineSnapshot("other-run", "other-brief", "other", 1,
                     Collections.singletonList(fb)));
             CountDownLatch saved = new CountDownLatch(1);
@@ -77,6 +84,10 @@ public final class AgentHistoryDialogDeviceTest {
                 TextView message = dialog.findViewById(android.R.id.message);
                 assertTrue(message.getText().toString().contains("Visible outline"));
                 assertTrue(message.getText().toString().contains("Book swap"));
+                assertTrue(message.getText().toString().contains(activity.getString(R.string.agent_check_revise)));
+                assertTrue(message.getText().toString().contains(activity.getString(
+                        R.string.agent_check_links, "https://example.org/unknown")));
+                assertFalse(message.getText().toString().contains("VERDICT"));
                 assertTrue(dialog.getButton(DialogInterface.BUTTON_NEUTRAL).performClick());
             });
             instrumentation.waitForIdleSync();

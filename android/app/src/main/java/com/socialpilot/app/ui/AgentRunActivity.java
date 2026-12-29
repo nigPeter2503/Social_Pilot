@@ -237,9 +237,11 @@ public final class AgentRunActivity extends AppCompatActivity {
         private final TextView status;
         private final TextView step;
         private final TextView recovery;
+        private final TextView review;
         private final TextView content;
         private final View[] progress = new View[PipelineStage.values().length];
         private final LinearLayout track;
+        private final MaterialButton save;
         private final MaterialButton open;
         private final MaterialButton settings;
         private final MaterialButton retry;
@@ -268,6 +270,10 @@ public final class AgentRunActivity extends AppCompatActivity {
             status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             step = UiKit.text(state, R.style.TextAppearance_SocialPilot_Support, "");
             recovery = UiKit.text(state, R.style.TextAppearance_SocialPilot_Body, "");
+            review = UiKit.text(row, R.style.TextAppearance_SocialPilot_Body, "");
+            review.setId(R.id.agentBranchReview);
+            save = UiKit.fullWidth(UiKit.primary(row, getString(R.string.agent_save_again, name), 0,
+                    view -> model.retrySave(channelId)));
             open = UiKit.fullWidth(UiKit.primary(row, getString(R.string.sp_agent_open, name), 0,
                     view -> model.openDraft(channelId)));
             LinearLayout fixes = UiKit.row(row, 8);
@@ -318,8 +324,9 @@ public final class AgentRunActivity extends AppCompatActivity {
             }
             AgentRunViewModel.PackageState stored = model.packageState(channelId);
             boolean saved = draft != null && stored == AgentRunViewModel.PackageState.SAVED;
-            boolean failed = branch.status == ChannelBranch.Status.FAILED
-                    || stored == AgentRunViewModel.PackageState.FAILED;
+            boolean unsaved = stored == AgentRunViewModel.PackageState.FAILED;
+            boolean outdated = stored == AgentRunViewModel.PackageState.OUTDATED;
+            boolean failed = branch.status == ChannelBranch.Status.FAILED || unsaved || outdated;
             UiKit.setBadge(badge, saved ? UiKit.Tone.OK : failed ? UiKit.Tone.WARN
                             : running ? UiKit.Tone.INFO : UiKit.Tone.PLAIN,
                     saved ? R.drawable.sp_check : failed ? R.drawable.sp_warn : R.drawable.sp_clock,
@@ -332,18 +339,25 @@ public final class AgentRunActivity extends AppCompatActivity {
             renderSteps(current, saved, running, failed);
             int help = branch.status == ChannelBranch.Status.FAILED && current != null
                     ? recoveryFor(branch.stage(current)) : 0;
-            if (stored == AgentRunViewModel.PackageState.FAILED) help = R.string.agent_autosave_failed;
+            if (unsaved) help = R.string.agent_save_failed;
+            else if (outdated) help = R.string.agent_autosave_failed;
             else if (stored == AgentRunViewModel.PackageState.SAVING) help = R.string.agent_autosaving;
             recovery.setVisibility(help == 0 ? View.GONE : View.VISIBLE);
             if (help != 0) {
                 String message = getString(help, name);
                 if (!message.contentEquals(recovery.getText())) recovery.setText(message);
             }
+            save.setVisibility(unsaved ? View.VISIBLE : View.GONE);
+            String notice = branch.ruleCheck == null ? null
+                    : RuleCheckText.notice(AgentRunActivity.this, branch.ruleCheck);
+            review.setVisibility(notice == null ? View.GONE : View.VISIBLE);
+            if (notice != null && !notice.contentEquals(review.getText())) review.setText(notice);
             StringBuilder text = new StringBuilder();
             for (StageResult stage : branch.stages) {
                 if (stage.text.isEmpty()) continue;
                 if (text.length() != 0) text.append("\n\n");
-                text.append(stage.text);
+                text.append(stage.stage == PipelineStage.RULE_CHECK && branch.ruleCheck != null
+                        ? RuleCheckText.result(AgentRunActivity.this, branch.ruleCheck, stage.text) : stage.text);
             }
             content.setText(text);
             String accountName = model.account(channelId);

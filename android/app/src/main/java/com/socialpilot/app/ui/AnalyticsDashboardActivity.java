@@ -23,6 +23,9 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
     private ActivityAnalyticsDashboardBinding binding;
     private boolean active;
     private long sourceGeneration;
+    private long goalListGeneration;
+    private long goalPickerGeneration;
+    private androidx.appcompat.app.AlertDialog goalDialog;
     private boolean picking;
     private DashboardQuery displayedQuery;
     private List<DashboardData.TopPost> displayedTopPosts = Collections.emptyList();
@@ -39,6 +42,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         binding.analyticsReload.setOnClickListener(v -> model.refreshSelected());
         binding.analyticsOpenChannels.setOnClickListener(v -> startActivity(
                 new android.content.Intent(this, com.socialpilot.app.ui.channels.MyChannelsActivity.class)));
+        binding.analyticsGoalForm.setOnClickListener(v -> loadGoals(true));
         model.choices().observe(this, options -> {
             List<String> labels = new ArrayList<>();
             for (var option : options) labels.add(choiceLabel(option));
@@ -53,7 +57,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         });
         selector.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (active) model.select(position);
+                if (active) { goalPickerGeneration++; model.select(position); loadGoals(false); }
             }
             public void onNothingSelected(AdapterView<?> parent) { }
         });
@@ -85,7 +89,93 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
         model.data().observe(this, this::render);
     }
     @Override protected void onStart() { super.onStart(); active = true; model.select(model.selection()); }
-    @Override protected void onStop() { active = false; sourceGeneration++; picking = false; model.stop(); super.onStop(); }
+    @Override protected void onStop() {
+        active = false; goalListGeneration++; goalPickerGeneration++; sourceGeneration++; picking = false;
+        if (goalDialog != null) goalDialog.dismiss(); goalDialog = null;
+        model.stop(); super.onStop();
+    }
+    private DashboardQuery.ChannelScope goalScope() {
+        var choices = model.choices().getValue();
+        int selected = model.selection();
+        return choices != null && selected >= 0 && selected < choices.size()
+                && choices.get(selected).query().scopes().size() == 1
+                ? choices.get(selected).query().scopes().get(0) : null;
+    }
+    private void loadGoals(boolean showPicker) {
+        long request = showPicker ? ++goalPickerGeneration : ++goalListGeneration;
+        TextView summary = findViewById(R.id.analyticsGoalSummary);
+        var scope = goalScope();
+        if (!active || scope == null) {
+            summary.setText(R.string.goal_form_select_channel);
+            if (showPicker) Toast.makeText(this, R.string.goal_form_select_channel, Toast.LENGTH_LONG).show();
+            return;
+        }
+        long epoch = model.scopeVersion();
+        var app = ((com.socialpilot.app.SocialPilotApplication)getApplication()).container();
+        var access = app.goalForms;
+        summary.setText(R.string.goal_form_loading);
+        app.io.execute(() -> {
+            com.socialpilot.app.data.repository.goal.GoalFormAccess.Listing loaded;
+            try { loaded = access.list(new com.socialpilot.app.data.repository.goal.GoalFormAccess.Selection(
+                    scope.channelId(), scope.connectionRevision(), null)); }
+            catch (RuntimeException unavailable) { loaded = null; }
+            var result = loaded;
+            runOnUiThread(() -> {
+                if (!active || request != (showPicker ? goalPickerGeneration : goalListGeneration) || epoch != model.scopeVersion()
+                        || access != app.goalForms || !scope.equals(goalScope())) return;
+                if (result == null || !result.available()) {
+                    summary.setText(R.string.goal_form_unavailable);
+                    if (showPicker) {
+                        if (goalDialog != null) goalDialog.dismiss();
+                        goalDialog = new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(R.string.goal_form_title).setMessage(R.string.goal_form_unavailable)
+                                .setPositiveButton(android.R.string.ok, null).create();
+                        goalDialog.show();
+                    }
+                    return;
+                }
+                var goals = result.goals();
+                String[] labels = new String[goals.size() + 1]; labels[0] = getString(R.string.goal_form_create);
+                for (int i = 0; i < goals.size(); i++) labels[i+1] =
+                        getString(goals.get(i).kind() == com.socialpilot.app.domain.goal.GoalDefinition.Kind.FOLLOWER_LEVEL
+                                ? R.string.analytics_goal_followers : R.string.analytics_goal_engagement)
+                                + " · " + goals.get(i).target().toPlainString();
+                summary.setText(goals.isEmpty() ? getString(R.string.analytics_no_goals)
+                        : android.text.TextUtils.join("\n", java.util.Arrays.copyOfRange(labels, 1, labels.length)));
+                if (result.unavailableCount() > 0) summary.append("\n"
+                        + getString(R.string.goal_form_missing_sources, result.unavailableCount()));
+                if (!showPicker) return;
+                if (goalDialog != null) goalDialog.dismiss();
+                goalDialog = new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.goal_form_title)
+                        .setItems(labels, (dialog, index) -> {
+                            if (!active || request != goalPickerGeneration || epoch != model.scopeVersion()
+                                    || access != app.goalForms || !scope.equals(goalScope())) return;
+                            var intent = new android.content.Intent(this, com.socialpilot.app.ui.goal.GoalFormActivity.class)
+                                    .putExtra("channelId", scope.channelId()).putExtra("connectionRevision", scope.connectionRevision());
+                            if (index > 0) {
+                                intent.putExtra("goalId", goals.get(index-1).goalId());
+                                startActivity(intent);
+                            } else {
+                                // Resolve create inputs only after an explicit Create choice, off the UI thread.
+                                app.io.execute(() -> {
+                                    boolean ready;
+                                    try { ready = access.prepare(new com.socialpilot.app.data.repository.goal.GoalFormAccess.Selection(
+                                            scope.channelId(), scope.connectionRevision(), null)) != null; }
+                                    catch (RuntimeException unavailable) { ready = false; }
+                                    boolean canCreate = ready;
+                                    runOnUiThread(() -> {
+                                        if (!active || request != goalPickerGeneration || epoch != model.scopeVersion()
+                                                || access != app.goalForms || !scope.equals(goalScope())) return;
+                                        if (canCreate) startActivity(intent);
+                                        else Toast.makeText(this, R.string.goal_form_unavailable, Toast.LENGTH_LONG).show();
+                                    });
+                                });
+                            }
+                        }).create();
+                goalDialog.show();
+            });
+        });
+    }
     private String time(Long value) {
         if (value == null) return getString(R.string.dashboard_time_unknown);
         DateFormat format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT,
@@ -195,6 +285,7 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
     }
     private static String title(DashboardData.PostMetadata post) { return post.title() == null ? post.postId() : post.title(); }
     private void render(DashboardData data) {
+        loadGoals(false);
         if (data == null || !Objects.equals(displayedQuery, data.query()) || !displayedTopPosts.equals(data.topPosts())) {
             sourceGeneration++; picking = false;
         }
@@ -255,19 +346,9 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
             LinearLayout groups = section(R.string.analytics_groups);
             for (var group : data.groupedMetrics()) pair(groups, group.label(), calculated(group.metric()));
         }
-        if (!data.goals().isEmpty()) {
-            LinearLayout goals = section(R.string.analytics_goals);
-            for (var goal : data.goals()) {
-                pair(goals, getString(goal.kind() == DashboardData.GoalKind.FOLLOWER_LEVEL
-                        ? R.string.analytics_goal_followers : R.string.analytics_goal_engagement), number(goal.targetValue()));
-                UiKit.text(goals, R.style.TextAppearance_SocialPilot_Support,
-                        goal.progress() == null ? "—" : calculated(goal.progress().rawProgress()));
-            }
-        }
         if (!data.errors().isEmpty()) UiKit.message(details, UiKit.Tone.WARN, getString(R.string.analytics_cached_error));
         List<String> absent = new ArrayList<>();
         if (data.postMetrics().isEmpty()) absent.add(getString(R.string.analytics_no_posts));
-        if (data.goals().isEmpty()) absent.add(getString(R.string.analytics_no_goals));
         if (!absent.isEmpty()) UiKit.message(details, UiKit.Tone.INFO, String.join(" ", absent));
     }
 

@@ -1,0 +1,170 @@
+{
+  "reportRelevantDiff": "EMPTY vs main",
+  "logs": [
+    {
+      "bytes": 8115,
+      "file": "t7-report-device.log",
+      "sha256": "d191a873ec98d4a6988e489ffa3a3df40e44ee3ffbf61338f55b4d746385b26a"
+    },
+    {
+      "bytes": 1875,
+      "file": "t7-report-methods.json",
+      "sha256": "516deed84a53bd50b6c898f1ae9789cab5099ad50bc35393a781aeec4420b87c"
+    },
+    {
+      "bytes": 1353,
+      "file": "t7-reused-jvm-suites.json",
+      "sha256": "297702face4cf3731f5cbe3aa799fb462d4da395b4c60d7d7c30e3df71c2f712"
+    },
+    {
+      "bytes": 0,
+      "file": "t7-relevant-source-diff.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "executableChanges": "NONE in T7",
+  "main": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "apks": [
+    {
+      "sha256": "0a609deecd67821a7068cf77505dd343ff8d5307542049efd59a500bf0313488",
+      "bytes": 2090083,
+      "file": "app-debug-androidTest.apk"
+    },
+    {
+      "sha256": "ea21db2ac90203eb1afd99fb2b62d62fb134589fdd0df1795413c3ecd91c0f4c",
+      "bytes": 11176881,
+      "file": "app-debug.apk"
+    }
+  ],
+  "limits": [
+    "Synthetic fake gateway/ledger; no real dataset or paidAI",
+    "Reused JVM already self-run in T6; not additional total",
+    "No process restart or production14 acceptance"
+  ],
+  "rc": null,
+  "executionApkSource": "f5d2dd1757e946c55b073ea1f7b74b7c0946d573",
+  "reusedJvm": [
+    {
+      "suite": "com.socialpilot.app.data.report.WeeklyReportBackendTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.data.report.WeeklyReportServiceTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.data.repository.goal.GoalConsumerSamplesTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.data.repository.goal.Sp046GoalSourceMapperTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.domain.goal.GoalReadEnvelopeTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.domain.goal.GoalRevisionEditorTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.domain.report.TypedReportConsumerSamplesTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "suite": "com.socialpilot.app.domain.report.WeeklyLeafIdentityTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "locked": false,
+  "newDevice": {
+    "failed": 0,
+    "ordinary": true,
+    "passed": 11,
+    "skipped": 0,
+    "methods": [
+      {
+        "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+        "code": 0,
+        "method": "conditionalFactoryPreservesTypedFrozenSourceAndHistoryWithWithdrawnAuthority"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+        "code": 0,
+        "method": "stableSourceManifestExcludesLogicalRequestAndLostAuthorityBlocksCompletion"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+        "code": 0,
+        "method": "atomicReportReplayCancelAndRestartHistory"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+        "code": 0,
+        "method": "sourceFailureRollsBackAndDeleteKeepsOtherScope"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportStoreDeviceTest",
+        "code": 0,
+        "method": "conditionalFactoryStoresLabelledSparseRowsWithoutReplacingMissingValues"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+        "code": 0,
+        "method": "backgroundReturnReloadsVisibleHistoryUsingCurrentAuthority"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+        "code": 0,
+        "method": "cancelAfterAdmissionRejectsLateCompletionAndReplayDoesNotCallAi"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+        "code": 0,
+        "method": "openingScreenDoesNotClaimAUserCancellation"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportFlowDeviceTest",
+        "code": 0,
+        "method": "screenGatewaySqlHistoryOfflineReplayAndLateDialogAreScoped"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportUiDeviceTest",
+        "code": 0,
+        "method": "actualScreenRendersValidatedReportAndUnavailableState"
+      },
+      {
+        "class": "com.socialpilot.app.feature.ReportOrdinaryBuildGateDeviceTest",
+        "code": 0,
+        "method": "lifecycleBootstrapIsAbsentAndDefaultPortStillBlocks"
+      }
+    ],
+    "api": 37,
+    "selected": 11
+  }
+}

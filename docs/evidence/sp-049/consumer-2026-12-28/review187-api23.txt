@@ -1,0 +1,95 @@
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.local.ReplyMigrationDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=migrationFailureRollsBackNewTablesAndPreservesV11Data
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.ReplyMigrationDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=migrationFailureRollsBackNewTablesAndPreservesV11Data
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.ReplyMigrationDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=freshProductionHasSameConstraintsAndDurableReplyRows
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.ReplyMigrationDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=freshProductionHasSameConstraintsAndDurableReplyRows
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.ReplyMigrationDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=allSupportedVersionsValidateAndReopenThroughProductionChain
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.ReplyMigrationDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=allSupportedVersionsValidateAndReopenThroughProductionChain
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.local.ReplyMigrationDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.ProductionCommentWiringDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=applicationProvidesProductionRepositoryToWorker
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.ProductionCommentWiringDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=applicationProvidesProductionRepositoryToWorker
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.ProductionCommentWiringDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualRevokeWhileCredentialsPreparedSendsNoRequest
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualRevokeWhileCredentialsPreparedSendsNoRequest
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualDisconnectCompletesWhileHttpIsPendingWithDaoOnlyAuthority
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=actualDisconnectCompletesWhileHttpIsPendingWithDaoOnlyAuthority
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.commentai.ReplyL1ChannelDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 8.435
+
+OK (6 tests)
+
+
+INSTRUMENTATION_CODE: -1

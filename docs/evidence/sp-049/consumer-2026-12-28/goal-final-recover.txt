@@ -1,0 +1,27 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.GoalStoreProcessDeathTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaSeedPid=4509
+INSTRUMENTATION_STATUS: qaPhase=recover
+INSTRUMENTATION_STATUS: qaPid=4558
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.031
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

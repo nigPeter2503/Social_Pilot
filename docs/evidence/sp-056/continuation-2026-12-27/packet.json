@@ -1,0 +1,381 @@
+{
+  "schema": "sp056-continuation/1",
+  "recordedUtc": "2026-12-27T16:55:20.098Z",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "actualHours": "chưa có số liệu",
+  "required": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "statusCounts": {
+    "accepted": 0,
+    "partial": 19,
+    "blocked": 5,
+    "unconcluded": 20
+  },
+  "evidence": [
+    "E200",
+    "E201",
+    "E202",
+    "E203",
+    "E204",
+    "E205",
+    "E206",
+    "E207",
+    "E208",
+    "E209",
+    "E210"
+  ],
+  "runs": [
+    {
+      "task": 1,
+      "sp": [
+        "SP-043"
+      ],
+      "pr": 185,
+      "executionSource": "da95d37963f178b4016e6e9a7262d480bdcb1fd8",
+      "documentaryHead": "cbac4e3531ecc932934b85ff1b4863d852d86eb7",
+      "ciRun": 52140141206,
+      "ci": "success",
+      "focusedMethods": 14,
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "NOT_RUN_JVM_FIXTURE_ONLY",
+      "dockerReproduced": false,
+      "sumFocusedWithFull": false
+    },
+    {
+      "task": 2,
+      "sp": [
+        "SP-043",
+        "SP-044"
+      ],
+      "pr": 186,
+      "executionSource": "f159a8d0189ebdb5b8efe59e5689a3b922368cf5",
+      "documentaryHead": "2efaa094f2c2777bbfa2b94fca8aabbcc3dc448b",
+      "adoptedPatch": "4f59ca3f7e0084f79a378e7d257096159e3b6087",
+      "ciRun": 52140356590,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deviceMethods": 30,
+      "deviceFailures": 0,
+      "deviceSkipped": 0,
+      "synthetic": true,
+      "initialCommandAndRunnerFailureRetained": true
+    },
+    {
+      "task": "3a",
+      "sp": [
+        "SP-043",
+        "SP-044"
+      ],
+      "pr": 187,
+      "branch": "feat/sp-043-reply-room12-nghi",
+      "executionSource": "3dd5ea13263e029bccddf686014e9d8471933a28",
+      "documentaryHead": "876c4bab498576038ff04a1676da436237fb111c",
+      "ciRun": 52145658092,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "17pass0skip; separate51pass2skip0fail, not53passed",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "OFFLINE_REVIEW_READY",
+      "evidence": "E203"
+    },
+    {
+      "task": "3b",
+      "sp": [
+        "SP-043",
+        "SP-044"
+      ],
+      "pr": null,
+      "branch": "feat/sp-043-reply-cleanup-nghi",
+      "executionSource": "6c484310a5fcfe73f0e75cf57a11f9de09dfb8f1",
+      "documentaryHead": "d35501460ac00b28b8352e01667e01288b95358c",
+      "ciRun": null,
+      "ci": "NOT_RUN_NO_PR",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "24pass0skip, synthetic; PR held for186/187",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "PUSHED_WAIT_PREDECESSOR",
+      "evidence": "E204"
+    },
+    {
+      "task": "3c",
+      "sp": [
+        "SP-043",
+        "SP-044"
+      ],
+      "pr": null,
+      "branch": "feat/sp-043-reply-composition-nghi",
+      "executionSource": "b146b604612e4478a988348c6d82310b13e89bbb",
+      "documentaryHead": "d703e7168c50063d6ea7cffb494c9f6e1a4a9f59",
+      "ciRun": null,
+      "ci": "NOT_RUN_NO_PR",
+      "jvmMethods": 1136,
+      "jvmSuites": 114,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "14pass0skip latest history gate; earlier13 overlap; PR held for186/187",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "PUSHED_WAIT_PREDECESSOR",
+      "evidence": "E205"
+    },
+    {
+      "task": "4",
+      "sp": [
+        "SP-041",
+        "SP-042"
+      ],
+      "pr": 190,
+      "branch": "fix/sp-041-inbox-bootstrap-nghi",
+      "executionSource": "155ea2abceb71ea2d4c42cb3ff627324ef170a42",
+      "documentaryHead": "13b00a7d2485a8d49b9ab672f6fa13cb522411c9",
+      "ciRun": 52220725076,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "12pass0skip final; worker5pass1phaseSkip; restart/queue/resume paired. API37 Espresso navigation unresolved, Draft",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "DRAFT_NAVIGATION_GATE",
+      "evidence": "E206"
+    },
+    {
+      "task": "5",
+      "sp": [
+        "SP-046"
+      ],
+      "pr": 191,
+      "branch": "feat/sp-046-collection-entrypoints-nghi",
+      "executionSource": "33ec0622a0dbdc57e017fce849376aa3301ce887",
+      "documentaryHead": "a0dee2b8751b886d03fd6a0ed78056d298077c31",
+      "ciRun": 52220757875,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "initial36pass1skip; exact-QA replay1pass; cleanup7pass0skip; wrong-class initial retained",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "OFFLINE_REVIEW_READY",
+      "evidence": "E207"
+    },
+    {
+      "task": "6",
+      "sp": [
+        "SP-048",
+        "SP-049"
+      ],
+      "pr": 192,
+      "branch": "feat/sp-048-observe-seam-nghi",
+      "executionSource": "73080d657070f7655987dc9ed7ef1f93d20738d7",
+      "documentaryHead": "7799610211ba1511f7ec274c92f9d0cabf801afc",
+      "ciRun": 52220788762,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "8pass0skip; separate process identity seed/recover, candidate not Room13",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "OFFLINE_REVIEW_READY",
+      "evidence": "E208"
+    },
+    {
+      "task": "7",
+      "sp": [
+        "SP-050"
+      ],
+      "pr": 193,
+      "branch": "feat/sp-050-report-access-nghi",
+      "executionSource": "4ce26d678fcd94a97410d48496e44855eee43ac3",
+      "documentaryHead": "e4f836b8bcf799c54e0bbac693823dae376519ab",
+      "ciRun": 52220797353,
+      "ci": "success",
+      "jvmMethods": 1131,
+      "jvmSuites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 120,
+      "device": "11pass0skip latest; process identity seed/recover, candidate not Room14; initial sparse failure retained",
+      "synthetic": true,
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "status": "OFFLINE_REVIEW_READY",
+      "evidence": "E209"
+    }
+  ],
+  "historicalAvd": {
+    "execution167": "03d2c4c2a81bd985f4cf0fa96865435a452a8c18",
+    "execution175": "3a655c3014f104d1c7ad954dbe72d07bd73cb6ae",
+    "resolve175": "2894fbca934a9ae17606ca73c00e23e01ef9e82e",
+    "documentary": "2dd1d210b220021e7c67e1f27ed9d6db37530bde",
+    "initialInboxSkipAndSeedFailureRetained": true,
+    "cleanQaRequired": true,
+    "sumAcrossSources": false,
+    "seedRecoveryPhasesNotDistinctMethods": true
+  },
+  "gates": [
+    {
+      "scope": "UTC",
+      "owner": "Minh/Đạt",
+      "missing": "URL/deploy SHA; independent ready/restart/cold-start clock measurements; production jump/restore/reconciliation policy",
+      "opens": "trusted runtime clock and prune"
+    },
+    {
+      "scope": "Reply",
+      "owner": "Nghị → Minh → Thiện",
+      "missing": "merge/reconcile186+187 then isolate journal/composition PRs; required DAO history/current authority/continuity/UTC inputs; integrated APK/hash/signer; installation/account/channel/revision/grants/ROOT/source-content-tone; exact-APK preflight/readback",
+      "opens": "scoped production QA; Auto remains OFF"
+    },
+    {
+      "scope": "SP-046",
+      "owner": "Minh/Đạt/Nghị",
+      "missing": "current authority, reuse rights, exact source linkage and cleanup/retry receipts",
+      "opens": "production producer linkage"
+    },
+    {
+      "scope": "SP-048",
+      "owner": "Nghị producer; Thiện UI",
+      "missing": "valid fresh baseline at/before start plus separate in-period current with metadata/IDs",
+      "opens": "real baseline+1 Goal, 7 days, Asia/Ho_Chi_Minh"
+    },
+    {
+      "scope": "SP-050",
+      "owner": "Minh/Đạt/Nghị",
+      "missing": "P1[2026-11-30,2026-12-07) dataset; P2[2026-12-07,2026-12-14) coverage; rights/linkage and task-specific AI runtime",
+      "opens": "real report"
+    },
+    {
+      "scope": "RC",
+      "owner": "Minh/Thiện; Nghị packet",
+      "missing": "Android/backend SHA, endpoint/callback, JAR/APK hash/signer, SP052 per case, second device/signoff/video same RC",
+      "opens": "recording and acceptance lock"
+    },
+    {
+      "scope": "Inbox",
+      "owner": "Nghị build/source; Minh target/current grant; Thiện QA",
+      "missing": "exact APK/install/channel/revision/native post/comment expected IDs/current read grant; thread-real UI/refresh/offline receipts",
+      "opens": "target Inbox receipts without repeating E100"
+    }
+  ],
+  "invariants": {
+    "autoOff": true,
+    "paidAiCalls": 0,
+    "metaCalls": 0,
+    "noLiveGrantInferred": true,
+    "ownerBudgetAlreadyApproved": "0.75 USD / 100 attempts; runtime/task permit still required",
+    "qa72c31abeIsRc": false
+  },
+  "updatedUtc": "2026-12-28T04:24:34.263Z",
+  "currentMain": "4e3f66420cb06d847aebfffc37b0e9f7280eb797",
+  "currentRoomVersion": 11,
+  "mergedSinceSnapshot": [
+    {
+      "pr": 175,
+      "merge": "d6882052c3ac10c443aad6e80bb09f96b3c67592"
+    },
+    {
+      "pr": 179,
+      "merge": "a75672e3cdc6bbe59aa3153a8fe7c04cbd641ede"
+    },
+    {
+      "pr": 184,
+      "merge": "4e3f66420cb06d847aebfffc37b0e9f7280eb797"
+    }
+  ],
+  "uiRedesign": {
+    "pr": 189,
+    "state": "OPEN_OTHER_AUTHOR_BRANCH",
+    "integration": "reconcile consumer UI after review; no writes to author branch"
+  },
+  "counting": "No sum across runs/suites/branches; initial failures/skips retained; seed/recover/queue/resume phases count one identity. Logs retain execution-era sources; receipt.executionSource denotes final code only. Followup4b13 selected methods supersedes the harness gate; navigation-only overlaps, no count sum with older12. LOW_MEMORY before methods is not a test pass/fail.",
+  "hashPolicy": "Captured receipts use UTF8-LF Git object hashes. Nested log sha256 values record raw capture bytes, possibly CRLF; normalize only where explicitly stated. Missing initial testAPK hashes remain unknown.",
+  "ciCheckedUtc": "2026-12-28T04:03:15.025Z",
+  "followups": [
+    {
+      "task": "4b",
+      "sp": [
+        "SP-041",
+        "SP-042"
+      ],
+      "pr": 190,
+      "executionSource": "10499c6e5624fae08b6acfa48855f0bd116db23e",
+      "documentaryHead": "65247569a5c2215f66d7a0a553645548179f1c12",
+      "evidence": "E210",
+      "ciRun": 52223778608,
+      "ci": "success",
+      "status": "OFFLINE_REVIEW_READY",
+      "supersedesGate": "ESPRESSO_NAVIGATION_API37_INPUTMANAGER_FAILURE",
+      "deviceFinal": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "restart": "one additional identity,two phases seed/recover,new PID asserted",
+      "initialCrashesRetained": true,
+      "acceptance": false,
+      "ciCheckedUtc": "2026-12-28T04:27:16.968Z"
+    }
+  ],
+  "latestTaskStates": {
+    "4": {
+      "status": "OFFLINE_REVIEW_READY",
+      "followup": "4b",
+      "historicalRunRetained": true,
+      "prDraft": false
+    }
+  }
+}

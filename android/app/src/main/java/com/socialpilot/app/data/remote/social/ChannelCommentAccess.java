@@ -22,6 +22,8 @@ import okhttp3.OkHttpClient;
 /** Meta reads authorized by the persisted Channel, including non-selected channels. */
 public final class ChannelCommentAccess {
     private static final String VERIFIED_VERSION = "v27.0";
+    private static final int FACEBOOK_PAGE_SIZE = 2;
+    private static final int INSTAGRAM_PAGE_SIZE = 1;
     private final ChannelRepository channels;
     private final OkHttpClient http;
     private final InstagramGraphClient graph;
@@ -65,6 +67,28 @@ public final class ChannelCommentAccess {
                 || channel.info.platform == Platform.FACEBOOK && channel.graphApiVersion == null;
     }
 
+    /** IO-only discovery, no provider request. Persist the first query through the existing
+     * current-revision/ownership/source guard so an empty Inbox can later refresh it. */
+    public CommentPageRequest bootstrapPostQuery(PublishedPost post, CommentRepository repository) {
+        if (post==null||post.source!=PublishedPostInput.Source.API_THAT||post.ownershipEvidenceRef==null
+                ||post.ownershipEvidenceRef.isBlank()) return null;
+        var channel=channels.find(post.scope.channelId);
+        if (channel==null||!channel.connected()||!PublishedPostScope.from(channel.info).same(post.scope)
+                ||!verifiedVersion(channel)||!canPlanRead(channel)) return null;
+        CommentPageRequest.Account account;
+        CommentPageRequest.Query kind;
+        if(post.scope.platform==Platform.FACEBOOK&&post.scope.accountType==AccountType.PAGE) {
+            account=CommentPageRequest.Account.FACEBOOK_PAGE;kind=CommentPageRequest.Query.FB_TOPLEVEL;
+        } else if(post.scope.platform==Platform.INSTAGRAM&&post.scope.accountType==AccountType.PROFESSIONAL) {
+            account=CommentPageRequest.Account.INSTAGRAM_PROFESSIONAL;kind=CommentPageRequest.Query.IG_COMMENTS;
+        } else return null;
+        var query=new CommentPageRequest(account,post.scope.channelId,post.scope.connectionRevision,
+                post.scope.externalAccountId,post.externalPostId,CommentPageRequest.Target.POST,post.externalPostId,
+                null,kind,maxPageSize(post.scope.platform),null,VERIFIED_VERSION,null);
+        repository.prepareWork(query);
+        return query;
+    }
+
     public CommentRepository repository(CommentStore store, CommentCursorCodec codec,
             CommentSyncCoordinator.Network network, Executor io, long freshForMillis) {
         CommentPageWriter writer = CommentPageWriter.forProduction(store, codec);
@@ -75,15 +99,20 @@ public final class ChannelCommentAccess {
     }
 
     private CommentAdapter adapter(CommentPageRequest query, CommentPageWriter writer, CommentCursorCodec codec) {
+        var pinned = new java.util.concurrent.atomic.AtomicReference<ChannelRepository.Snapshot>();
         CommentAdapter.ConnectionSource source = new CommentAdapter.ConnectionSource() {
             @Override public CommentAdapter.Binding current(String channelId) {
                 ChannelRepository.Snapshot channel = channels.find(channelId);
                 if (channel == null || !query.matches(channel.info) || !verifiedVersion(channel)
                         || !VERIFIED_VERSION.equals(query.apiVersion)) return null;
+                pinned.compareAndSet(null, channel);
+                if (!pinned.get().sameGrant(channel)) return null;
                 PublishedPost post = channel.connected() ? writer.ownedTarget(query) : null;
+                boolean probe = post != null && CommentContinuation.isFirstPage(query)
+                        && mayVerifyRead(channel);
                 return new CommentAdapter.Binding(channel.info, query, channel.capability(SocialOperation.READ_COMMENTS),
                         channel.capability(SocialOperation.REPLY_COMMENT), post == null ? "retired" : post.id,
-                        post == null ? null : post.ownershipEvidenceRef, query.platform == Platform.INSTAGRAM ? 1 : 2, null);
+                        post == null ? null : post.ownershipEvidenceRef, maxPageSize(query.platform), null, null, probe);
             }
 
             @Override public void observed(CommentAdapter.Binding sent, CommentPageResult result) {
@@ -94,11 +123,22 @@ public final class ChannelCommentAccess {
                     SimpleDateFormat utc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.ROOT);
                     utc.setTimeZone(TimeZone.getTimeZone("UTC"));
                     String verifiedAt = utc.format(new Date(result.page.fetchedAt));
-                    if (sent.readCapability.verifiedAt != null
+                    if (!sent.firstReadProbe && sent.readCapability.verifiedAt != null
                             && verifiedAt.compareTo(sent.readCapability.verifiedAt) <= 0) return;
-                    channels.recordCapability(scope, sent.readCapability, new ChannelCapability(
+                    ChannelCapability previous = null;
+                    for (var capability : pinned.get().capabilities)
+                        if (capability.operation == SocialOperation.READ_COMMENTS) previous = capability;
+                    if (!channels.recordVerifiedCapability(pinned.get(), previous, new ChannelCapability(
                             SocialOperation.READ_COMMENTS, CapabilityAvailability.AVAILABLE,
-                            sent.readCapability.reasonCode, verifiedAt));
+                            sent.firstReadProbe ? "SP041_FIRST_PAGE_VERIFIED" : sent.readCapability.reasonCode, verifiedAt))) {
+                        // Another post may have verified this exact grant while our GET was in flight.
+                        // A failed CAS alone does not distinguish that promotion from revocation.
+                        var current = channels.find(sent.channel.channelId);
+                        if (current == null || !current.connected() || !pinned.get().sameGrant(current)
+                                || current.capability(SocialOperation.READ_COMMENTS).availability
+                                    != CapabilityAvailability.AVAILABLE)
+                            throw new IllegalStateException("Comment grant changed before verification commit");
+                    }
                 }
             }
         };
@@ -117,5 +157,24 @@ public final class ChannelCommentAccess {
 
     private static Scope scopeOf(ChannelInfo channel) {
         return new Scope(channel.platform.name(), channel.channelId, channel.connectionRevision);
+    }
+
+    private static int maxPageSize(Platform platform) {
+        return platform == Platform.INSTAGRAM ? INSTAGRAM_PAGE_SIZE : FACEBOOK_PAGE_SIZE;
+    }
+
+    private static boolean canPlanRead(ChannelRepository.Snapshot channel) {
+        return channel.capability(SocialOperation.READ_COMMENTS).availability == CapabilityAvailability.AVAILABLE
+                || mayVerifyRead(channel);
+    }
+
+    private static boolean mayVerifyRead(ChannelRepository.Snapshot channel) {
+        if (!channel.connected() || channel.capability(SocialOperation.READ_COMMENTS).availability
+                != CapabilityAvailability.UNVERIFIED) return false;
+        if (!channel.grantedScopes.contains("pages_read_engagement")) return false;
+        return channel.info.platform == Platform.FACEBOOK && channel.info.accountType == AccountType.PAGE
+                && channel.grantedScopes.contains("pages_read_user_content")
+                || channel.info.platform == Platform.INSTAGRAM && channel.info.accountType == AccountType.PROFESSIONAL
+                && channel.grantedScopes.contains("instagram_basic") && channel.grantedScopes.contains("instagram_manage_comments");
     }
 }

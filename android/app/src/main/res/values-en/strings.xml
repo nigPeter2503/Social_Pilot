@@ -448,4 +448,7 @@
   <string name="analytics_refresh_unavailable">Cannot refresh right now. Check the channel status and try again.</string>
   <string name="analytics_refresh_offline">Offline: showing saved data; no refresh queued.</string>
   <string name="analytics_cache_hint">The last 28 days from app storage. Opening this screen reads cached data. Refresh from provider may call the API when online and authorized. Times use Vietnam time.</string>
+  <string name="inbox_mark">Mark handling status…</string>
+  <string name="inbox_mark_handled">Handled (marked by you)</string>
+  <string name="inbox_mark_unhandled">Not handled</string>
 </resources>

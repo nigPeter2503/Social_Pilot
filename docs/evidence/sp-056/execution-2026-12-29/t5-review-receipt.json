@@ -1,0 +1,85 @@
+{
+  "worktree": "Detached; no production edits; temporary probe removed; clean",
+  "app": null,
+  "task": "T5",
+  "evidence": [
+    {
+      "sha256": "6b40806d559b3263e28b7a63e42d7e5c6f6d063e3e988a9a2e287bd2b912cdba",
+      "file": "t5-checks.log"
+    },
+    {
+      "sha256": "1fb6fc61b3841df2c718ca0b6d807aa9bc0937ffc81cf2ece97f0fee0005e500",
+      "file": "t5-original-device.log"
+    },
+    {
+      "sha256": "87bb6478fd6ca26e69a65b49908a2b5cb23d7958c407541566f616238aeefea3",
+      "file": "t5-original-methods.json"
+    },
+    {
+      "sha256": "52a4198f7152ea09c3942bb0ac1d9f7eb9e03cd598e7e65d26114f19a6bc0d3a",
+      "file": "t5-probe-checks.log"
+    },
+    {
+      "sha256": "487e5d4707ee670505cb2b559eea151ee885f504bc47fed4587f5d40cc5c41b5",
+      "file": "t5-probe-device.log"
+    },
+    {
+      "sha256": "f403df4408bd4d0e831dc97a609ad4532589145fd82489a0b0f3db62641d36ec",
+      "file": "t5-probe-app-equality.txt"
+    },
+    {
+      "sha256": "f3018cb1f8e6b53a201ba570b81bf098c9aca3affc4684167e37669e56f228ac",
+      "file": "GoalListingReviewProbe.java"
+    },
+    {
+      "sha256": "5e7197636caa246cf3e7fd4524eb408496cad67591df353e4740aaeb491256dd",
+      "file": "t5-review-body.md"
+    },
+    {
+      "sha256": "e8dc54ce0e688a865d324c567382e2628fe716de355578523f35a52564d5f094",
+      "file": "t5-review-readback.json"
+    },
+    {
+      "sha256": "01f5748305acf730247a0c9c40b276464400c0c4feb388022097060a8f393c87",
+      "file": "t5-goal-form-synthetic.png"
+    },
+    {
+      "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56",
+      "file": "t5-signer.log"
+    }
+  ],
+  "head": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+  "mainReadback": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "actor": "bob35306",
+  "verdict": "CHANGES_REQUESTED",
+  "rc": null,
+  "checks": {
+    "probe": {
+      "productionAppByteIdentical": true,
+      "expectedRegressionFailure": 1,
+      "tests": 2,
+      "guardPassed": 1
+    },
+    "lint": {
+      "warnings": 163,
+      "errors": 0
+    },
+    "deviceOriginal": {
+      "skipped": 3,
+      "api": 37,
+      "failed": 0,
+      "selected": 23,
+      "passed": 20
+    },
+    "jvm": {
+      "skipped": 0,
+      "tests": 1146,
+      "errors": 0,
+      "suites": 113,
+      "failures": 0
+    }
+  },
+  "locked": false,
+  "comparisonBase": "740a877c3d96d7d2b4bb9135ccca8403b1d58db2",
+  "review": "https://github.com/nigPeter2503/Social_Pilot/pull/199#pullrequestreview-6539848031"
+}

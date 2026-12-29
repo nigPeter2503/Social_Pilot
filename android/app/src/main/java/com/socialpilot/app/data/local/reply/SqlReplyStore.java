@@ -206,7 +206,9 @@ public final class SqlReplyStore {
     /** Scope invalidation and payload deletion share one transaction; retained keyed claims never cascade. */
     public void invalidateRetired(String channel,long throughRevision){transaction(db,()-> {
         update(db,"UPDATE reply_claims SET state=CASE WHEN state='RESERVED' THEN 'REVOKED' ELSE 'UNKNOWN' END,casVersion=CASE WHEN casVersion<9223372036854775807 THEN casVersion+1 ELSE casVersion END WHERE state IN ('RESERVED','DISPATCHING') AND currentAttemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON d.draftId=p.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
-        update(db,"UPDATE reply_attempts SET state=(SELECT c.state FROM reply_claims c WHERE c.currentAttemptId=reply_attempts.attemptId) WHERE attemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON p.draftId=d.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
+        // A fresh manual approval can move the claim to a new attempt/action. Old REVOKED
+        // attempts retain their terminal state; a missing current claim is never a NULL state.
+        update(db,"UPDATE reply_attempts SET state=(SELECT c.state FROM reply_claims c WHERE c.currentAttemptId=reply_attempts.attemptId AND c.actionKey=reply_attempts.actionKey) WHERE EXISTS(SELECT 1 FROM reply_claims c WHERE c.currentAttemptId=reply_attempts.attemptId AND c.actionKey=reply_attempts.actionKey) AND attemptId IN (SELECT p.attemptId FROM reply_attempt_payload p JOIN reply_drafts d ON p.draftId=d.draftId WHERE d.channelId=? AND d.connectionRevision<=?)",channel,throughRevision);
         return null;
     });}
     public void deleteRetired(String channel,long throughRevision){transaction(db,()-> {

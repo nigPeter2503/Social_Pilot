@@ -18,6 +18,10 @@ import com.socialpilot.app.data.local.analytics.*;
 import com.socialpilot.app.data.ai.pipeline.AgentDao;
 import com.socialpilot.app.data.local.reply.ReplyTables;
 import com.socialpilot.app.data.local.reply.ReplySchema;
+import com.socialpilot.app.data.local.goal.GoalTables;
+import com.socialpilot.app.data.local.goal.GoalDao;
+import com.socialpilot.app.data.local.goal.GoalSchema;
+import com.socialpilot.app.data.local.goal.GoalMigration;
 
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
@@ -31,11 +35,14 @@ import com.socialpilot.app.data.local.reply.ReplySchema;
         ReplyTables.Attempt.class, ReplyTables.Payload.class, ReplyTables.Claim.class,
         ReplyTables.Receipt.class, ReplyTables.Bucket.class, ReplyTables.Reservation.class,
         ReplyTables.Config.class, ReplyTables.AutoAttempt.class, ReplyTables.Marker.class,
-        ReplyTables.Cleanup.class, ReplyTables.CleanupAttempt.class, ReplyTables.TrustedUtc.class},
-        version = 12, exportSchema = true)
+        ReplyTables.Cleanup.class, ReplyTables.CleanupAttempt.class, ReplyTables.TrustedUtc.class,
+        GoalTables.Revision.class, GoalTables.Head.class, GoalTables.BaselineRef.class,
+        GoalTables.Cache.class, GoalTables.CacheRef.class},
+        version = AppDatabase.VERSION, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
         RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema, AgentDao.Schema {
     public static final String FILE_NAME = "socialpilot.db";
+    public static final int VERSION = 13;
 
     public static AppDatabase open(Context context) { return open(context, FILE_NAME); }
 
@@ -48,10 +55,11 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
         return Room.databaseBuilder(context, AppDatabase.class, name)
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
                         MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10,
-                        MIGRATION_10_11, MIGRATION_11_12)
+                        MIGRATION_10_11, MIGRATION_11_12, GoalMigration.MIGRATION_12_13)
                 .addCallback(new RoomDatabase.Callback() {
                     @Override public void onCreate(@NonNull SupportSQLiteDatabase db) {
                         ReplySchema.installConstraints(db);
+                        GoalSchema.installRoomMetadata(db);
                     }
                 });
     }
@@ -228,6 +236,7 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
     };
 
     public abstract VersionMediaDao versionMedia();
+    public abstract GoalDao goalRecords();
     @Override public abstract AgentDao agentDao();
     @Override public boolean ownsAgentRevision(String channelId, long revision) {
         return channels().isActiveRevision(channelId, revision);

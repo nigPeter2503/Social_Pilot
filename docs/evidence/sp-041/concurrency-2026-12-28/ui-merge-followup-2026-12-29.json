@@ -1,0 +1,187 @@
+{
+  "base": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "previousHead": "e2c89832475f32334507b71f7baec0c30d220c65",
+  "executionSource": "a549a8f8b035480add9abfa6addf953f3ff4df3a",
+  "documentaryHead": "containing commit; docs-only",
+  "delta": "Three editor_image_profile_help entries restored exactly from main; merge delta otherwise backend/docs from198",
+  "canonicalXmlEquality": "PASS for values/values-vi/values-en",
+  "checks": "assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug PASS; JVM1146 reused UP-TO-DATE from unchanged Java/JVM inputs, lint0errors151warnings",
+  "package": "com.socialpilot.app.qa.nghirace190",
+  "runner": "androidx.test.runner.AndroidJUnitRunner",
+  "device": "Pixel_9/API37/emulator-5560, launcher12072",
+  "methods": [
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "missingGrantAndExplicitDenialCannotBootstrap"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "rateLimitUsesExistingBackoffWithoutPromotingCapability"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "concurrentFirstReadsAcceptSameGrantPromotion"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "ownershipEvidenceChangeDuringReadRejectsLatePage"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "permissionDenialDuringReadIsNotASiblingPromotion"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "failedProbeKeepsUnavailableAndPersistsFailure"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "firstReadVerifiesBothPlatformsAndCommitsRoomWithoutPretendingAvailable"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "concurrentAvailableReadsAcceptSameGrantVerification"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "grantReplacementDuringReadRejectsLatePageAndVerification"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+      "method": "cancelBeforeResponseDoesNotVerifyOrDeliver"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+      "method": "emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+      "method": "channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+      "method": "missingPermissionAndRetiredPostCannotBootstrapNewRevision"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.core.PublishedCommentHandoffDeviceTest",
+      "method": "instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.core.PublishedCommentHandoffDeviceTest",
+      "method": "facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.core.PublishedCommentHandoffDeviceTest",
+      "method": "missingReadPermissionKeepsPublishedPostWithoutCreatingQuery"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.core.ProductionCommentWiringDeviceTest",
+      "method": "applicationProvidesProductionRepositoryToWorker"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "englishStateMatrixAndScopedRows"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "vietnameseStateMatrixAndScopedRows"
+    },
+    {
+      "conditionalNoop": true,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "processRestartRetainsFiltersWithNewPid"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "channelInvalidationClearsRenderedOldScopeBeforeReload"
+    },
+    {
+      "conditionalNoop": false,
+      "status": 0,
+      "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+      "method": "mainNavigationOpensInbox"
+    }
+  ],
+  "counting": "24 runner PASS/0FAIL/0SKIP; one conditional restart hook returns without phase,23 methods execute behavior. Historical race/Room/restart receipts retain their source and are not summed.",
+  "artifacts": [
+    {
+      "availability": "local-only; not committed",
+      "sha256": "d06a2861eaed7d4ca05479bb68fdf5f2222f41ce84634d7b052bb9aa27a6e055",
+      "file": "app-debug.apk"
+    },
+    {
+      "availability": "local-only; not committed",
+      "sha256": "93dbd6161333c51ddbc13b167fb59ba7a083dac9b7057e29377d3d1c15359bcb",
+      "file": "app-debug-androidTest.apk"
+    }
+  ],
+  "logs": [
+    {
+      "availability": "local-only tmp/tv4-execution-20261228",
+      "sha256": "c9e24770ad029095d21ce1ead261f54f15ec52af981064ad867c63de2a65e61c",
+      "file": "t1b-checks.log"
+    },
+    {
+      "availability": "local-only tmp/tv4-execution-20261228",
+      "sha256": "dcd31a76f71ab359966144027431b126f21399790b14140ae13398518ab61133",
+      "file": "t1b-device.log"
+    }
+  ],
+  "gates": [
+    "new-head reviews/CI",
+    "live/current authority/exact target QA/commonRC remain closed"
+  ]
+}

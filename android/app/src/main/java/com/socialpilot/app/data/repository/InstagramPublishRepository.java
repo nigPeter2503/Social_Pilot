@@ -71,6 +71,10 @@ public final class InstagramPublishRepository {
     private final InstagramGraphClient graph;
     private final Clock clock;
     private final Gson gson = new Gson();
+    public interface PublishedListener {
+        void published(InstagramSession session, String mediaId, String permalink);
+    }
+    private PublishedListener publishedListener = (session, media, link) -> {};
 
     public static final class StaleEditorVersion extends IllegalStateException {
         private StaleEditorVersion() { super("Instagram editor version is no longer current and approved"); }
@@ -91,6 +95,12 @@ public final class InstagramPublishRepository {
     public InstagramPublishRepository(Context context, EncryptedOAuthStore connections,
             InstagramGraphClient graph, EditorDao editor) {
         this(context, connections, graph, System::currentTimeMillis, editor);
+    }
+
+    public InstagramPublishRepository(Context context, EncryptedOAuthStore connections,
+            InstagramGraphClient graph, EditorDao editor, PublishedListener publishedListener) {
+        this(context, connections, graph, System::currentTimeMillis, editor);
+        this.publishedListener = java.util.Objects.requireNonNull(publishedListener);
     }
 
     InstagramPublishRepository(Context context, EncryptedOAuthStore connections, InstagramGraphClient graph, Clock clock) {
@@ -452,7 +462,14 @@ public final class InstagramPublishRepository {
         return new Result(session, session, status, null, null);
     }
 
-    private static Result published(InstagramSession session, Attempt attempt) {
+    private Result published(InstagramSession session, Attempt attempt) {
+        if (!connections.isCurrentInstagramSession(session)) return cancelled(session);
+        try {
+            publishedListener.published(session, attempt.mediaId, attempt.permalink);
+        } catch (RuntimeException deferred) {
+            // The post is already published. Local comment registration must never retry publishing.
+            // Reconciliation of the saved permalink retries this idempotent registration.
+        }
         return new Result(session, session, Status.PUBLISHED, attempt.mediaId, attempt.permalink);
     }
 

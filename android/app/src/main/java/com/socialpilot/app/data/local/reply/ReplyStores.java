@@ -83,6 +83,7 @@ public final class ReplyStores {
             long disconnectedAt = originalDisconnect.toEpochMilli();
             var actions = new ArrayList<String>();
             try (var rows = db.query("SELECT DISTINCT a.actionKey FROM reply_attempts a "
+                    + "JOIN reply_claims c ON c.currentAttemptId=a.attemptId AND c.actionKey=a.actionKey "
                     + "JOIN reply_drafts d ON d.draftId=a.draftId "
                     + "WHERE d.channelId=? AND d.connectionRevision<=?",
                     new Object[]{channel, throughRevision})) {

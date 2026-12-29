@@ -12,6 +12,29 @@ import okhttp3.mockwebserver.MockWebServer;
 import org.junit.Test;
 
 public final class PublicArticleRepositoryTest {
+    @Test public void unfinishedUtf8TitleIsDroppedWhileEarlierDescriptionSurvives() throws Exception {
+        String lead="<html><head><meta charset='utf-8'><meta name='description' content='Complete summary'>";
+        String html=lead+" ".repeat(131_072-lead.getBytes(java.nio.charset.StandardCharsets.UTF_8).length-10)
+                +"<title>Tiêu đề dài</title></head>"+"x".repeat(5000);
+        try(MockWebServer server=new MockWebServer()){
+            server.enqueue(new MockResponse().setHeader("Content-Type","text/html").setBody(html));
+            server.enqueue(new MockResponse().setHeader("Content-Type","text/html").setChunkedBody(html,4096));
+            server.start();String input=server.url("/cut-title").newBuilder().host("example.com").build().toString();
+            for(int i=0;i<2;i++){
+                var result=repository().inspect(input);assertTrue(result.isSuccess());
+                assertEquals("",result.title);assertEquals("Complete summary",result.description);
+            }
+        }
+    }
+    @Test public void longLoginPreviewIsMetadataOnlyWhenPasswordFormIsOutsidePrefix() throws Exception {
+        try(MockWebServer server=new MockWebServer()){
+            server.enqueue(new MockResponse().setHeader("Content-Type","text/html").setBody(
+                    "<html><head><title>Sign in</title></head><body>"+" ".repeat(150_000)
+                    +"<form><input type='password'></form></body></html>"));
+            server.start();String input=server.url("/login-preview").newBuilder().host("example.com").build().toString();
+            var result=repository().inspect(input);assertTrue(result.isSuccess());assertEquals("Sign in",result.title);
+        }
+    }
     @Test public void largeHtmlUsesBoundedMetadataWithKnownOrChunkedLength() throws Exception {
         String html = "<html><head><meta charset='utf-8'><title>Bài báo lớn</title>"
                 + "<meta name='description' content='Mô tả công khai'></head><body>"

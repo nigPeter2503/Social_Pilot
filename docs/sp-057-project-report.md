@@ -2,7 +2,7 @@
 
 Bản dự thảo do Nguyễn Đức Đạt lập ngày 01/12/2026 cho [SP-057](https://github.com/nigPeter2503/Social_Pilot/issues/59). Cập nhật ngày 11/12/2026 theo `main` tại [`6939a62a`](https://github.com/nigPeter2503/Social_Pilot/commit/6939a62afb22adf01c04f87620819b6afd7c9537). Mỗi ca kiểm dưới đây giữ revision của hồ sơ gốc. Số giờ thực tế của từng thành viên đang chờ nguồn xác nhận.
 
-> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi sau đó nằm ở các mục Cập nhật ngày 25/12, 26/12 và 27/12/2026. Mục ngày 27/12 là trạng thái mới nhất.
+> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi sau đó nằm ở các mục Cập nhật ngày 25/12, 26/12, 27/12 và 28/12/2026. Mục ngày 28/12 là trạng thái mới nhất.
 
 ## Sản phẩm và cách tái lập
 
@@ -139,6 +139,54 @@ PR còn mở vào thời điểm đối chiếu:
 #149, #150 và #167 đưa mã ứng viên vào `main`. App production chưa tạo kho reply hay client giờ UTC, auto reply vẫn tắt. Mô tả của mười PR trên không ghi lượt gọi provider AI thật nào.
 
 Ma trận SP-056 tại head `870ff421` của #153 giữ số đếm ngày 26/12: trong 44 yêu cầu bắt buộc có 0 đạt, 19 một phần, 5 bị chặn, 20 chưa kết luận. RC null và ma trận chưa khóa. Bốn đầu vào còn thiếu để khóa báo cáo giữ nguyên như bảng cuối mục ngày 26/12.
+
+## Cập nhật ngày 28/12/2026
+
+Đối chiếu với `main` [`740a877c`](https://github.com/nigPeter2503/Social_Pilot/commit/740a877c), Room v12, CI Android và backend đạt trên commit này. Mười bảy PR dưới đây vào `main` sau `9ebf2c1c`, từ tối 27/12 đến hết ngày 28/12. Cột cuối lấy từ review có trạng thái approve trên GitHub.
+
+| PR | Tác giả | Nội dung | Người approve |
+|---|---|---|---|
+| [#151](https://github.com/nigPeter2503/Social_Pilot/pull/151) | Nghị | Quy tắc tự trả lời, mặc định từ chối, SP-044 | Thiện, Đạt, Minh |
+| [#152](https://github.com/nigPeter2503/Social_Pilot/pull/152) | Nghị | Khóa nguồn báo cáo tuần và kiểm số liệu, SP-050 | Thiện, Đạt, Minh |
+| [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153) | Nghị | Ma trận 44 yêu cầu và chỉ mục bằng chứng, SP-056 | Thiện, Đạt, Minh |
+| [#175](https://github.com/nigPeter2503/Social_Pilot/pull/175) | Đạt | Đổi cỡ ảnh theo preset của kênh, SP-032 | Nghị, Minh |
+| [#179](https://github.com/nigPeter2503/Social_Pilot/pull/179) | Minh | Bật ba model văn bản và giá Standard, SP-028 | Nghị, Đạt |
+| [#181](https://github.com/nigPeter2503/Social_Pilot/pull/181) | Thiện | Trần output của editor theo model, SP-039 | Đạt, Minh |
+| [#183](https://github.com/nigPeter2503/Social_Pilot/pull/183) | Đạt | Cỡ, chất lượng và trần token của ảnh Flare, SP-032 | Thiện, Minh |
+| [#184](https://github.com/nigPeter2503/Social_Pilot/pull/184) | Đạt | Cập nhật báo cáo đến ngày 27/12, SP-057 | Nghị, Minh |
+| [#185](https://github.com/nigPeter2503/Social_Pilot/pull/185) | Nghị | Cố định địa chỉ máy chủ giả trong test giờ UTC, SP-043 | Thiện, Đạt |
+| [#186](https://github.com/nigPeter2503/Social_Pilot/pull/186) | Nghị | Trả lại quota chưa gửi và cho duyệt lại thủ công, SP-043/044 | Thiện, Đạt |
+| [#187](https://github.com/nigPeter2503/Social_Pilot/pull/187) | Nghị | Kho reply và bảng giờ UTC, Room v12, SP-043/044 | Thiện, Đạt |
+| [#189](https://github.com/nigPeter2503/Social_Pilot/pull/189) | Đạt | Thiết kế lại các màn theo bộ thành phần chung, SP-069 | Nghị, Minh |
+| [#192](https://github.com/nigPeter2503/Social_Pilot/pull/192) | Nghị | Theo dõi tiến độ mục tiêu và migration chuẩn bị, SP-048 | Thiện, Đạt |
+| [#193](https://github.com/nigPeter2503/Social_Pilot/pull/193) | Nghị | Kho báo cáo và giới hạn output của model, SP-050 | Thiện, Đạt |
+| [#194](https://github.com/nigPeter2503/Social_Pilot/pull/194) | Đạt | Trả khoản giữ khi yêu cầu chưa rời máy, SP-028 | Nghị, Minh |
+| [#195](https://github.com/nigPeter2503/Social_Pilot/pull/195) | Đạt | Xóa ảnh không còn dùng khi mở app, SP-032 | Nghị, Minh |
+| [#197](https://github.com/nigPeter2503/Social_Pilot/pull/197) | Thiện | Đọc trang báo lớn và hiện đủ brief đã lưu, SP-035/037 | Đạt, Minh |
+
+[#180](https://github.com/nigPeter2503/Social_Pilot/pull/180) của Thiện (giữ Luna trong bậc giá đã hỗ trợ) và [#182](https://github.com/nigPeter2503/Social_Pilot/pull/182) của Đạt (tắt reasoning cho Luna) được ghép vào nhánh của #179, rồi vào `main` cùng #179.
+
+PR còn mở vào thời điểm đối chiếu:
+
+| Thành viên | PR còn mở |
+|---|---|
+| TV1 · Minh | [#198](https://github.com/nigPeter2503/Social_Pilot/pull/198) tùy chọn quyền Instagram Insights, SP-053, đã đủ approve |
+| TV2 · Đạt | [#196](https://github.com/nigPeter2503/Social_Pilot/pull/196) lưu lại bản nháp và kết quả rà quy tắc, SP-031. [#200](https://github.com/nigPeter2503/Social_Pilot/pull/200) kho giờ UTC tin cậy, SP-033. [#202](https://github.com/nigPeter2503/Social_Pilot/pull/202) icon và ngôn ngữ mặc định, SP-069 |
+| TV3 · Thiện | [#199](https://github.com/nigPeter2503/Social_Pilot/pull/199) form mục tiêu, SP-049. [#201](https://github.com/nigPeter2503/Social_Pilot/pull/201) phân trang brief, SP-035/037 |
+| TV4 · Nghị | [#188](https://github.com/nigPeter2503/Social_Pilot/pull/188) hồ sơ AVD, SP-056. [#190](https://github.com/nigPeter2503/Social_Pilot/pull/190) Hộp thư bình luận, SP-041/042. [#191](https://github.com/nigPeter2503/Social_Pilot/pull/191) thu và làm mới số liệu, SP-046 |
+
+Phần đã có mã trên `main` nhưng app production chưa dùng:
+
+- **Reply:** Room v12 đã có bảng, nhưng app chưa nối kho nháp và đường gửi. Auto reply vẫn tắt.
+- **Mục tiêu và báo cáo tuần:** migration 12→13 và 13→14 đã viết, chưa đăng ký vào `AppDatabase`.
+- **Giờ UTC:** bảng `trusted_utc` đã có và còn trống. Phần đọc, ghi và quy tắc nhận giờ nằm ở #200. Ngưỡng production chưa chốt.
+- **Ảnh AI:** `gpt-image-2.5-flare` còn `UNVERIFIED` trong registry, nên app dùng template.
+
+Ba model văn bản đã ở trạng thái `VERIFIED`. #179 ghi căn cứ là lượt thử live trong demo, không kèm hồ sơ kết quả. [Hợp đồng AI](ai-provider-contract.md) vẫn ghi hai lượt văn bản thật là `NOT_RUN`. Cần bổ sung model, số token, chi phí và thời điểm trước khi tính là bằng chứng cho F8.B1 và F8.B4.
+
+[Ma trận SP-056](evidence/sp-056/matrix.json) đã vào `main` qua #153, số đếm không đổi: trong 44 yêu cầu bắt buộc có 0 đạt, 19 một phần, 5 bị chặn, 20 chưa kết luận. RC null và ma trận chưa khóa. Các thay đổi sau đó chưa được phản ánh vào ma trận.
+
+Còn thiếu để khóa báo cáo: bốn đầu vào trong bảng cuối mục ngày 26/12. Riêng giờ thực tế, [Minh đã xác nhận](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-8107817344) ghi "chưa có số liệu" cho các SP của mình nếu không có nguồn, và [Nghị đã ghi "chưa có số liệu"](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-8097924734) cho từng SP. Còn chờ Thiện và Đạt.
 
 ## Chốt báo cáo và bàn giao
 

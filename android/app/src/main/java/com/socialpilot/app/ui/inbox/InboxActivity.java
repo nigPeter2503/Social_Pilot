@@ -166,6 +166,12 @@ public final class InboxActivity extends AppCompatActivity {
         });
         card.setOnClickListener(reply);
         UiKit.textButton(UiKit.cardActions(card), getString(R.string.reply_title), R.drawable.sp_pencil, reply);
+        UiKit.textButton(UiKit.cardActions(card), getString(R.string.inbox_mark), R.drawable.sp_pencil,
+                view -> new MaterialAlertDialogBuilder(this).setTitle(R.string.inbox_mark)
+                        .setItems(new String[]{getString(R.string.inbox_mark_handled), getString(R.string.inbox_mark_unhandled)},
+                                (dialog, choice) -> model.markHandled(row, choice == 0, saved -> {
+                                    if (!saved) Toast.makeText(this, R.string.inbox_selection_expired, Toast.LENGTH_LONG).show();
+                                })).show());
     }
     private void showComposer(String details) {
         if(composerDialog!=null)composerDialog.dismiss();

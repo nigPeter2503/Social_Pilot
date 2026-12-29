@@ -1,0 +1,148 @@
+{
+  "api": 37,
+  "environment": "New owned read-only Pixel_9 launcher25096; boot pending guards exited before settings/install; pre-app UWB/bootanimation crashes retained separately, not attributed to app",
+  "executionSource": "25aea4fbe70244548cdca6b984e7d6ed9f482198",
+  "checks": {
+    "red": {
+      "reason": "NOT NULL reply_attempts.state on unchanged app; second superseded-action bug addressed by source/current-marker assertion after both SQL fixes",
+      "failed": 5,
+      "selected": 5,
+      "passed": 0,
+      "skipped": 0
+    },
+    "jvm": {
+      "errors": 0,
+      "tests": 1146,
+      "suites": 113,
+      "failures": 0,
+      "skipped": 0
+    },
+    "testApkByteIdenticalRedGreen": true,
+    "lint": {
+      "warnings": 151,
+      "errors": 0
+    },
+    "green": {
+      "selection": "16journal+20shared-binding+3migration; different selection from original36, not summed",
+      "failed": 0,
+      "selected": 39,
+      "passed": 39,
+      "skipped": 0
+    },
+    "process": "One additional seed/force-stop/recover scenario PASS; persisted seedPID8199 differs from recover PID by in-test assertion. Host pidof after seed empty; no claim force-stop killed a live PID.",
+    "wrapper": "PASS"
+  },
+  "locked": false,
+  "schemaChanged": false,
+  "actualHours": null,
+  "base": "84dcb05ef4cc87aba334fddbaaadd76fc1aace6f",
+  "task": "T3b",
+  "rawLocation": "Local-only tmp/tv4-execution-20261228; artifacts/t3b-red and t3b-green",
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "review": "https://github.com/nigPeter2503/Social_Pilot/pull/204#pullrequestreview-6541815256",
+  "artifacts": [
+    {
+      "file": "app-debug-androidTest.apk",
+      "bytes": 2122537,
+      "sha256": "838844b6e8487e54c6b73e0519893c884d265739427bcdec14ba7d1da3d7df98",
+      "run": "red"
+    },
+    {
+      "file": "app-debug.apk",
+      "bytes": 11167532,
+      "sha256": "ab1978cbd8f38bb08233c4f68966e63ddb57e371e5104a159ca3390e4b8f7b6a",
+      "run": "red"
+    },
+    {
+      "file": "app-debug-androidTest.apk",
+      "bytes": 2122537,
+      "sha256": "838844b6e8487e54c6b73e0519893c884d265739427bcdec14ba7d1da3d7df98",
+      "run": "green"
+    },
+    {
+      "file": "app-debug.apk",
+      "bytes": 11276493,
+      "sha256": "440380933810e9169a9cb3fa08cf2f4676dbb799c471e9eb53538971809f2e69",
+      "run": "green"
+    }
+  ],
+  "productionFiles": [
+    "SqlReplyStore.java",
+    "ReplyStores.java"
+  ],
+  "logs": [
+    {
+      "file": "t3b-red-build.log",
+      "bytes": 5258,
+      "sha256": "7b52f0a0a973c2bb41d7fcb933d06610fdd1501167d43d6aab565a8e259ed580"
+    },
+    {
+      "file": "t3b-red-device.log",
+      "bytes": 42945,
+      "sha256": "bf7d60c9ae7168e99affb5aa23562527ecfea154445596f6f134d6326d50dc86"
+    },
+    {
+      "file": "t3b-red-methods.json",
+      "bytes": 1049,
+      "sha256": "fd392e17fd55ca01c5377d6a204ea43e7ae6745916d190f516fa63c20827f459"
+    },
+    {
+      "file": "t3b-green-checks.log",
+      "bytes": 5996,
+      "sha256": "3495df0274a6ea3376010ae78771d3193df7158f333235cbc2ae1f0b2174d945"
+    },
+    {
+      "file": "t3b-green-device.log",
+      "bytes": 28268,
+      "sha256": "ae6b22a20122592e6ab8a0e3ff695c222c54a8e5fd1c7d1da9a890ae37b62c15"
+    },
+    {
+      "file": "t3b-green-methods.json",
+      "bytes": 7103,
+      "sha256": "c14b7485c1dd5e3daf67cb8a4f287a0d90e71837e20fa014ec1194be7fa71cce"
+    },
+    {
+      "file": "t3b-process-seed.log",
+      "bytes": 900,
+      "sha256": "a2ff408d5b47f2d326b0c6026d645877ea92a6fe9d771306968017b6c5be4333"
+    },
+    {
+      "file": "t3b-process-recover.log",
+      "bytes": 900,
+      "sha256": "35dd518e830a985032e98c35e7850bad75eff84862380a32636005d6eca0634d"
+    },
+    {
+      "file": "t3b-seed-pid.xml",
+      "bytes": 110,
+      "sha256": "e7fbc6c1737be53eed92b1f7a48fdf06b73de0b177c614597db8655a20b05f3b"
+    },
+    {
+      "file": "t3b-host-pid-before.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "t3b-test-apk-equality.txt",
+      "bytes": 89,
+      "sha256": "33c81ecfcbaf71e62698f88c057409a1999175b7e26caca704038aa9496b6c9b"
+    },
+    {
+      "file": "t3b-signer.log",
+      "bytes": 12490,
+      "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56"
+    },
+    {
+      "file": "t3b-jvm.json",
+      "bytes": 92,
+      "sha256": "d95e363863ed587d6067c212691a7261ff1f23120e9ae2ad71d7dc6fd05a0a95"
+    },
+    {
+      "file": "t3b-before-app-environment-crash.log",
+      "bytes": 39618,
+      "sha256": "6433b3717b33a8363aa6bc09e5d0e3c7201858c7aa1b447d5f9f81015de1f3fe"
+    }
+  ],
+  "redSource": "50b0ba8c691b6db51bdb5fb3ac2a1370867ead6a",
+  "package": "com.socialpilot.app.qa.nghicleanup",
+  "rc": null
+}
