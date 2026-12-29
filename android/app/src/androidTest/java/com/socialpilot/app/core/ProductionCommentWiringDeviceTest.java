@@ -1,4 +1,5 @@
 package com.socialpilot.app.core;
+import com.socialpilot.app.data.local.AppDatabase;
 
 import static org.junit.Assert.*;
 
@@ -19,7 +20,7 @@ public final class ProductionCommentWiringDeviceTest {
         assertSame(container.comments(), ((CommentSyncWorker.Provider) app).comments());
         assertEquals("socialpilot.db", new java.io.File(container.database.getOpenHelper()
                 .getWritableDatabase().getPath()).getName());
-        assertEquals(12, container.database.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(AppDatabase.VERSION, container.database.getOpenHelper().getWritableDatabase().getVersion());
         CommentSyncWorker worker = TestListenableWorkerBuilder.from(app, CommentSyncWorker.class).build();
         ListenableWorker.Result outcome = worker.doWork();
         assertTrue(outcome instanceof ListenableWorker.Result.Failure);

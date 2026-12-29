@@ -1,4 +1,5 @@
 package com.socialpilot.app.data.local.snapshot;
+import com.socialpilot.app.data.local.AppDatabase;
 
 import android.content.Context;
 import android.database.Cursor;
@@ -282,7 +283,7 @@ public class SnapshotRoomDeviceTest {
         assertNotNull(new RoomSnapshotDao(database, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
         AppDatabase current = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         try {
-            assertEquals(12, current.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(AppDatabase.VERSION, current.getOpenHelper().getWritableDatabase().getVersion());
             assertNotNull(new RoomSnapshotDao(current, FollowerResult.Source.API_THAT, RoomSnapshotDao.PostOwnership.UNAVAILABLE));
             assertNotNull(current.commentSync()); assertNotNull(current.publishJobs());
         }
@@ -412,7 +413,7 @@ public class SnapshotRoomDeviceTest {
             if (version >= 6) seedQueue(old);
             old.close();
             open();
-            assertEquals(12, database.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(AppDatabase.VERSION, database.getOpenHelper().getWritableDatabase().getVersion());
             try (Cursor rows = database.getOpenHelper().getReadableDatabase().query("SELECT id,topic,createdAt FROM drafts ORDER BY createdAt DESC,id DESC")) {
                 assertEquals(3, rows.getCount()); assertTrue(rows.moveToFirst()); assertEquals(42, rows.getInt(0));
                 assertTrue(rows.isNull(1)); assertEquals(AT + 1, rows.getLong(2));
@@ -476,7 +477,7 @@ public class SnapshotRoomDeviceTest {
         }
         AppDatabase production = AppDatabase.open(context, name);
         try {
-            assertEquals(12, production.getOpenHelper().getWritableDatabase().getVersion());
+            assertEquals(AppDatabase.VERSION, production.getOpenHelper().getWritableDatabase().getVersion());
             assertQueue(production.getOpenHelper().getWritableDatabase());
         } finally { production.close(); }
     }

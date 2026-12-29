@@ -159,7 +159,7 @@ public final class VersionMediaStoreDeviceTest {
             AppDatabase upgraded = AppDatabase.open(context, old);
             try {
                 SupportSQLiteDatabase sql = upgraded.getOpenHelper().getWritableDatabase();
-                assertEquals(12, sql.getVersion());
+                assertEquals(AppDatabase.VERSION, sql.getVersion());
                 assertNull(upgraded.versionMedia().find("v"));
                 assertEquals("old.png", upgraded.editor().version("v").imageReference);
                 assertEquals("v", upgraded.editor().link("b", "fb").approvedVersionId);

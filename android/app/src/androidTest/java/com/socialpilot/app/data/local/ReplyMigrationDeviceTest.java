@@ -34,7 +34,7 @@ public final class ReplyMigrationDeviceTest {
                     var room=AppDatabase.open(context,name);
                     try {
                         var db=room.getOpenHelper().getWritableDatabase();
-                        assertEquals(12,db.getVersion());
+                        assertEquals(AppDatabase.VERSION,db.getVersion());
                         assertEquals(1,scalar(db,"SELECT COUNT(*) FROM drafts WHERE id=97 AND topic='legacy' AND createdAt=1234"));
                         exerciseReplyConstraints(db);
                         integrity(db);

@@ -7,7 +7,7 @@ import com.socialpilot.app.domain.goal.*;
 import java.util.*;
 import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 
-/** M2 adapter, unregistered until the production schema slot is released. */
+/** Guarded SQL persistence shared by production Room13 and labeled candidate fixtures. */
 public final class SqlGoalStore implements GoalRevisionEditor.WritePort {
     public record Reference(String leafId,String snapshotId,String definitionId,String periodKey) {
         public Reference { required(leafId); if((snapshotId==null)!=(definitionId==null)||(snapshotId==null)!=(periodKey==null))throw new IllegalArgumentException("Partial raw reference"); }
