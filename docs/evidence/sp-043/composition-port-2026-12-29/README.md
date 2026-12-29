@@ -1,3 +1,5 @@
+> Latest [dependency followup](dependency-followup-2026-12-29.md) merges corrected parent204ee2bb045 and verifies50methods; original44/source receipt below remains historical. Factory production code unchanged.
+
 # Conditional Reply composition port
 
 Stacked on PR204 / `84dcb05ef4cc87aba334fddbaaadd76fc1aace6f`; underlying main `92c1b0dda37bebb4aa83ada07b5a530c507be33c` (Room12). Only ReplyRuntimeFactory and its synthetic tests are new executable delta; ReplyStores, dispatcher, key lifecycle and journal APIs are reused. Original prepared factory source7d73c000 + lookup17c957ca/historyb146b604 are source references, not reused execution results.
