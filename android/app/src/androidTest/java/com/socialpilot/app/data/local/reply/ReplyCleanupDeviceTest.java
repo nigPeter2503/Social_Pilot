@@ -64,6 +64,41 @@ public final class ReplyCleanupDeviceTest {
                 "query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c1","t1","post","comment","friendly","en");
     }
 
+    @Test public void cancelledThenReapprovedReservedAttemptRetiresWithTrustedTime(){cancelledThenReapproved(false,false,false);}
+    @Test public void cancelledThenReapprovedReservedAttemptRetiresWithoutTime(){cancelledThenReapproved(true,false,false);}
+    @Test public void cancelledThenReapprovedSuccessfulAttemptRetires(){cancelledThenReapproved(false,false,true);}
+    @Test public void changedThreadAfterCancellationRetiresCurrentClaimOnly(){cancelledThenReapproved(false,true,false);}
+    @Test public void changedThreadSuccessfulReapprovalRetiresWithoutLosingQuota(){cancelledThenReapproved(false,true,true);}
+
+    private void cancelledThenReapproved(boolean missingTime,boolean changedThread,boolean success){
+        var old=reserve("retry","a",1,false);stores.cancelBeforeDispatch(old);
+        String thread=changedThread?"new-thread":null;
+        var selected=new CommentContext("FACEBOOK","PAGE","owner","a",1,"local","native","retry",
+                "query","POST",thread,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c2","t1","post","comment","friendly","en");
+        assertTrue(stores.replies.saveDraft("retry-new",selected,0,11,"new private text"));
+        assertTrue(stores.replies.approve("retry-new",1,11,"new private text"));
+        var identity=new ReplyActionIdentity("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner","native",thread,CommentContext.Parent.ROOT,null,"retry");
+        var next=stores.replies.reserveAfterUserApproval("retry-new",1,"attempt-retry-new",identity,stores.quota.reservation(bucket(),10));
+        assertNotNull(next);
+        if(success){next=stores.replies.transition(next,ReplyDispatchFence.Event.DISPATCH);assertNotNull(next);stores.settleDispatched(next,"confirmed");}
+        reserve("keep-b","b",1,false);reserve("keep-new","a",2,false);
+        journal.retire("a",1,missingTime?null:FIRST);
+        assertEquals("REVOKED",text(db,"SELECT state FROM reply_attempts WHERE attemptId=?",old.attemptId()));
+        assertEquals(success?"SUCCESS":"REVOKED",text(db,"SELECT state FROM reply_attempts WHERE attemptId='attempt-retry-new'"));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts WHERE channelId='a' AND connectionRevision=1"));
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_attempts WHERE attemptId IN ('attempt-retry','attempt-retry-new') AND approvedHash IS NOT NULL"));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_cleanup_attempts WHERE channelId='a' AND throughRevision=1"));
+        assertEquals(missingTime?0:1,number(db,"SELECT COUNT(*) FROM retired_reply_markers"));
+        assertEquals(2,stores.quota.held(bucket()));
+        assertEquals(success?1:0,number(db,"SELECT used FROM quota_buckets"));
+        assertEquals(success?"USED":"RELEASED",text(db,"SELECT state FROM quota_reservations WHERE attemptId='attempt-retry-new'"));
+        reopen();journal.recoverPrivateCleanup();journal.retire("a",1,FIRST.plusSeconds(86400));
+        assertEquals(missingTime?null:Long.valueOf(FIRST.toEpochMilli()),journal.firstDisconnect("a",1));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_drafts"));
+        assertEquals(2,stores.quota.held(bucket()));
+        try(var rows=db.query("PRAGMA foreign_key_check")){assertFalse(rows.moveToFirst());}
+    }
+
     @Test public void firstDisconnectIsStableAndDay29Then30PurgesWithoutRefundKeepingBAndNewRevision(){
         var old=reserve("old","a",1,true);
         reserve("b","b",1,false);reserve("new","a",2,false);
