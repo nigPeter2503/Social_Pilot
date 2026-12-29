@@ -19,11 +19,8 @@ public final class AnalyticsRefreshDeviceTest {
             Thread.sleep(300);
             screen.onActivity(activity->{
                 var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
-                model.stop();
                 try {
-                    // Fence initial catalog delivery, then install a renderer-only long-body fixture.
-                    var generation=AnalyticsDashboardViewModel.class.getDeclaredField("choicesGeneration");generation.setAccessible(true);
-                    generation.setLong(model,generation.getLong(model)+1);
+                    isolateSyntheticCatalog(model);
                     var choices=AnalyticsDashboardViewModel.class.getDeclaredField("choices");choices.setAccessible(true);
                     ((MutableLiveData<List<AnalyticsDashboardViewModel.Selection>>)choices.get(model)).setValue(List.of());
                     android.widget.LinearLayout details=activity.findViewById(R.id.analyticsDetails);
@@ -72,6 +69,19 @@ public final class AnalyticsRefreshDeviceTest {
             ((MutableLiveData<AnalyticsDashboardViewModel.RefreshState>)field.get(model)).setValue(value);
         }catch(ReflectiveOperationException e){throw new AssertionError(e);}
     }
+    /** These selections are renderer fixtures, not Room-backed current scopes. Real invalidation
+     * stays covered by AnalyticsScopeRetirementDeviceTest; do not race its catalog with this fixture. */
+    private void isolateSyntheticCatalog(AnalyticsDashboardViewModel model)throws ReflectiveOperationException{
+        model.stop();
+        var changes=AnalyticsDashboardViewModel.class.getDeclaredField("channelChanges");changes.setAccessible(true);
+        var app=((com.socialpilot.app.SocialPilotApplication)model.getApplication()).container();
+        app.database.getInvalidationTracker().removeObserver((androidx.room.InvalidationTracker.Observer)changes.get(model));
+        var epoch=AnalyticsDashboardViewModel.class.getDeclaredField("scopeEpoch");epoch.setAccessible(true);
+        ((java.util.concurrent.atomic.AtomicLong)epoch.get(model)).incrementAndGet();
+        var generation=AnalyticsDashboardViewModel.class.getDeclaredField("choicesGeneration");generation.setAccessible(true);
+        generation.setLong(model,generation.getLong(model)+1);
+        var preferred=AnalyticsDashboardViewModel.class.getDeclaredField("preferredSelection");preferred.setAccessible(true);preferred.set(model,null);
+    }
     private void visibleBelowHeader(ActivityScenario<AnalyticsDashboardActivity> screen)throws Exception{
         long deadline=android.os.SystemClock.elapsedRealtime()+5000;var visible=new boolean[1];
         while(!visible[0]&&android.os.SystemClock.elapsedRealtime()<deadline){
@@ -89,11 +99,14 @@ public final class AnalyticsRefreshDeviceTest {
         assertTrue("Refresh feedback must be fully visible below fixed header without scrolling",visible[0]);
     }
     @Test public void refreshStatusSurvivesCachedSelectionAndOfflineRefreshInBothLanguages() throws Exception {
+        assertFalse("QA network precondition",com.socialpilot.app.core.NetworkStatus.of(
+                InstrumentationRegistry.getInstrumentation().getTargetContext()).isOnline());
         try(var screen=ActivityScenario.launch(AnalyticsDashboardActivity.class)){
             Thread.sleep(300); // Let the initial cached catalog settle before installing synthetic selections.
             screen.onActivity(activity->{
                 var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
                 try {
+                    isolateSyntheticCatalog(model);
                     var field=AnalyticsDashboardViewModel.class.getDeclaredField("choices");field.setAccessible(true);
                     ((MutableLiveData<List<AnalyticsDashboardViewModel.Selection>>)field.get(model)).setValue(List.of());
                     model.refreshSelected();
@@ -117,16 +130,18 @@ public final class AnalyticsRefreshDeviceTest {
                 } catch(ReflectiveOperationException e){throw new AssertionError(e);}
             });
             long deadline=android.os.SystemClock.elapsedRealtime()+10000;var offline=new boolean[1];
+            var observed=new java.util.concurrent.atomic.AtomicReference<AnalyticsDashboardViewModel.RefreshState>();
             while(!offline[0]&&android.os.SystemClock.elapsedRealtime()<deadline){
                 screen.onActivity(activity->{
                     var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
+                    observed.set(model.refresh().getValue());
                     offline[0]=model.refresh().getValue()==AnalyticsDashboardViewModel.RefreshState.OFFLINE;
                     if(offline[0]){model.select(0);assertEquals(AnalyticsDashboardViewModel.RefreshState.OFFLINE,model.refresh().getValue());
                         assertEquals(activity.getString(R.string.analytics_refresh_offline),((TextView)activity.findViewById(R.id.analyticsRefreshStatus)).getText().toString());}
                 });
                 if(!offline[0])Thread.sleep(20);
             }
-            assertTrue("Owned QA emulator must be offline; no network refresh should enqueue",offline[0]);
+            assertTrue("Offline refresh must not enqueue; observed="+observed.get(),offline[0]);
         }
     }
 }
