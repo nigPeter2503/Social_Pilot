@@ -1,0 +1,19 @@
+{
+  "executionSource": "f159a8d0189ebdb5b8efe59e5689a3b922368cf5",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "patch": "4f59ca3f7e0084f79a378e7d257096159e3b6087",
+  "recordedUtc": "2026-12-27T16:49:12.3154952Z",
+  "package": "com.socialpilot.app.qa.nghiretire",
+  "apkSha256": "5894308c6c3377260f988fd5ddc986aba28b2bb3cd190a4468cd56e51b023c4d",
+  "testApkSha256": "218519af23db6acaeddbd5aac083f806c1bd4300c778c05a43dec636c93c988e",
+  "serial": "emulator-5560",
+  "avd": "Pixel_9",
+  "readOnly": true,
+  "passed": 30,
+  "skipped": 0,
+  "failed": 0,
+  "liveMetaCalls": 0,
+  "liveAiCalls": 0,
+  "autoEnabled": false,
+  "commonRc": false
+}

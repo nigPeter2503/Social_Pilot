@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "lint": {
+      "errors": 0,
+      "warnings": 151
+    },
+    "wrapper": "PASS",
+    "device": {
+      "classes": {
+        "replyMigration": 3,
+        "journal": 11,
+        "factory": 10,
+        "sharedBinding": 20
+      },
+      "skipped": 0,
+      "failed": 0,
+      "passed": 44,
+      "serial": "emulator-5560",
+      "api": 37,
+      "selected": 44
+    },
+    "jvm": {
+      "suites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "tests": 1146
+    }
+  },
+  "oldSourceReferences": [
+    "7d73c000",
+    "17c957ca",
+    "b146b604"
+  ],
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "main": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "manifest": {
+    "minSdk": 23,
+    "runner": "androidx.test.runner.AndroidJUnitRunner",
+    "debuggable": true,
+    "targetSdk": 36,
+    "versionName": "0.1.0"
+  },
+  "rawEvidence": {
+    "logs": [
+      {
+        "sha256": "ee65b6f8ef24ba8809db00541a0b6b63a462ecaa9f755c5785e90c7c93814fb3",
+        "bytes": 5664,
+        "file": "t6-checks.log"
+      },
+      {
+        "sha256": "aecf2c10c1aad74bd093faaf194468695fe77600e5b34584c9aae85948eeee3e",
+        "bytes": 32114,
+        "file": "t6-device.log"
+      },
+      {
+        "sha256": "0c8c76152c7caa77ca9cc3f3f61f8c6d3f6d95848004adf1c8345fc9d413b026",
+        "bytes": 7736,
+        "file": "t6-methods.json"
+      },
+      {
+        "sha256": "1799336af879cbd689fa20e5047eba9346a55e74fb2858339e8bf22ea371e8bc",
+        "bytes": 92,
+        "file": "t6-jvm.json"
+      },
+      {
+        "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56",
+        "bytes": 12490,
+        "file": "t6-signer.log"
+      },
+      {
+        "sha256": "6fa328fbea2b60d53011ac9034d7dd8647542a1d23b44101696fe76e2a32d9d8",
+        "bytes": 5376,
+        "file": "t6-manifest.log"
+      }
+    ],
+    "location": "Local-only tmp/tv4-execution-20261228; artifacts/t6-final"
+  },
+  "clockContractSource": "UTC200 head0b55e2b4f4e1281e0a2d6b844991e701785f7035, read only; implementation not copied",
+  "reused": [
+    "Canonical ReplyStores/dispatcher/key lifecycle and PR204 journal APIs; all reported44device newly run",
+    "PR204 distinct-PID restart evidence retained at original source; no new process restart claimed here"
+  ],
+  "locked": false,
+  "source": "f5d2dd1757e946c55b073ea1f7b74b7c0946d573",
+  "package": "com.socialpilot.app.qa.nghicomposition",
+  "task": "T6",
+  "stackBase": "84dcb05ef4cc87aba334fddbaaadd76fc1aace6f",
+  "notRun": [
+    "Default AppContainer production installation; factory remains conditional",
+    "Actual TrustedUtcStore/boot/reconciliation implementation200: not merged/copied and production limits/policy/origin absent",
+    "ChannelRepository credential-read refactor/full integrated wiring; existing authorityLock credential paths require reconciliation with PR190 before installation",
+    "Real key provisioning/history/DAO grant/quota",
+    "Live provider/UTC/paidAI/send/TTL",
+    "Common RC/video/machine2/actual hours"
+  ],
+  "artifacts": [
+    {
+      "sha256": "0a609deecd67821a7068cf77505dd343ff8d5307542049efd59a500bf0313488",
+      "bytes": 2090083,
+      "file": "app-debug-androidTest.apk"
+    },
+    {
+      "sha256": "ea21db2ac90203eb1afd99fb2b62d62fb134589fdd0df1795413c3ecd91c0f4c",
+      "bytes": 11176881,
+      "file": "app-debug.apk"
+    }
+  ],
+  "rc": null
+}

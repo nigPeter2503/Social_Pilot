@@ -1,0 +1,1129 @@
+{
+  "schema": "sp056-execution-followup/1",
+  "recordedUtc": "2026-12-29T08:52:22.675Z",
+  "mainLastFetched": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+  "mainRoomVersionAtLastFetch": 12,
+  "localBaseHead": "0b222404410287a7252811fbff9cc90414089ced",
+  "historicalPacket": "docs/evidence/sp-056/continuation-2026-12-27/packet.json",
+  "historicalEvidenceCount": 76,
+  "required": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "statusCounts": {
+    "accepted": 0,
+    "partial": 19,
+    "blocked": 5,
+    "unconcluded": 20
+  },
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "video": "NOT_RECORDED",
+  "actualHours": null,
+  "historical27And62": "Preserved unchanged at original source; never reassigned to new heads or summed with new runs.",
+  "tasks": [
+    {
+      "task": "T0",
+      "pr": null,
+      "executionSource": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+      "documentaryHead": null,
+      "status": "BASELINE_VERIFIED_BEFORE_MUTATIONS",
+      "results": "Fetched main/review/source state, isolated own worktrees; protected main user checkout and untracked analytics/handoffs. Final GitHub refresh initially rejected before execution, then succeeded through the normal review mechanism after user clarification; no bypass.",
+      "acceptance": false,
+      "sumAcrossSources": false
+    },
+    {
+      "task": "T1",
+      "pr": 190,
+      "executionSource": "a549a8f8b035480add9abfa6addf953f3ff4df3a",
+      "raceSource": "77361328e5dd609162706497a92fbc65d673e18c",
+      "documentaryHead": "a9b86aa94339f3f616da18a539237d7a5fb110d1",
+      "status": "DAT_APPROVED_EXACT_HEAD_OTHER_GATES_REMAIN",
+      "results": "Primary race red2/2 then green; initial primary35selected34pass1runner mismatch, isolated correct-runner1pass; UI followup24runnerpass including1phase-only no-op. See separate receipts; no sum.",
+      "acceptance": false,
+      "sumAcrossSources": false
+    },
+    {
+      "task": "T2",
+      "pr": 191,
+      "executionSource": "35b3cbc75db4a401c929b4aac4e3b59829a8a2dc",
+      "testSource": "ad721705a24cf2c5b17bb08d83732449d123876e",
+      "documentaryHead": "57415cb209e14b4bde854d8a12d2fb44b07bba16",
+      "status": "DAT_APPROVED_EXACT_HEAD_OTHER_GATES_REMAIN",
+      "results": "Final77selected75PASS0FAIL2phaseSKIP; initial74/1/2 retained, isolated old OFFLINE pass retained. Viewport crossAPK red-old-app/green-current, one cached-zero process scenario; no sums.",
+      "acceptance": false,
+      "sumAcrossSources": false
+    },
+    {
+      "task": "T3",
+      "pr": 204,
+      "executionSource": "25aea4fbe70244548cdca6b984e7d6ed9f482198",
+      "productionSource": "25aea4fbe70244548cdca6b984e7d6ed9f482198",
+      "documentaryHead": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c",
+      "status": "REVIEWER_FIX_PUSHED_METADATA_RECORDED",
+      "results": "Same testAPK5expected red→39/39green0skip; new separate PID scenario. Original36/intermediate35/pre-methodLOW_MEMORY retained at original sources; not summed.",
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "originalProductionSource": "754ec83b7b709282dd96beeb63a9212fc7739575"
+    },
+    {
+      "task": "T4",
+      "pr": 205,
+      "executionSource": "af13d8b0ced730d6e1ab977a3ffe13df5b840116",
+      "productionSource": "af13d8b0ced730d6e1ab977a3ffe13df5b840116",
+      "documentaryHead": "324d86974034ddb9b6e380ff78e612c778a67f24",
+      "status": "LIFECYCLE_FIX_PUSHED_NOT_MERGED",
+      "results": "Actual-container retirement/raw-tuple guard4expected red→89selected86PASS0FAIL3SKIP, same testAPK; new separate PID scenario. Original85/82/3,24upgradepaths andcompile16errors retained; noDDL/exportdelta.",
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "originalProductionSource": "70c9d024b7b4b339ca2743b0ddc9dd140b366e3c"
+    },
+    {
+      "task": "T5",
+      "pr": 199,
+      "executionSource": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+      "documentaryHead": null,
+      "status": "REVIEW_POSTED_CHANGES_REQUESTED",
+      "review": "https://github.com/nigPeter2503/Social_Pilot/pull/199#pullrequestreview-6539848031",
+      "results": "Original23selected20PASS0FAIL3SKIP;9form+8store pass. Separate reviewer-only testAPK probe2=1guardPASS/1expected listing-isolation FAIL; original app byte-identical, author tree unchanged.",
+      "acceptance": false,
+      "sumAcrossSources": false
+    },
+    {
+      "task": "T6",
+      "pr": 206,
+      "executionSource": "afd8be3a98ff94b2ee0a52df8cdc7d1eb92a7590",
+      "documentaryHead": "8b1661333579933ded88545f15583a91eb95fedb",
+      "stackBase": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c",
+      "status": "CORRECTED_PARENT_PUSHED_INSTALLATION_GATED",
+      "results": "50/50PASS0skip(11factory+16journal+20shared+3migration), original44separate. Noendpoint/defaultinstall/newprocessproof. Nonblocking expiry-after-DISPATCHING conservativeUNKNOWN/heldquota remains owner-reproduced/source-inspected, not changed.",
+      "acceptance": false,
+      "sumAcrossSources": false,
+      "factoryProductionSource": "f5d2dd1757e946c55b073ea1f7b74b7c0946d573"
+    },
+    {
+      "task": "T7",
+      "pr": 188,
+      "executionSource": "f5d2dd1757e946c55b073ea1f7b74b7c0946d573",
+      "documentaryHead": "ba5d8127e0ddd2a6fc0572cdcd4a7a63e2d98b5d",
+      "status": "AUDIT_HANDOFF_IN_THIS_PACKET",
+      "results": "New Report11/11PASS0fail/skip ordinary=true, same hashed T6APK with relevant main source equality. T6JVM reused. Production producer/prepare/updates NOT_BOUND; no duplicate implementation or Report14 registration.",
+      "acceptance": false,
+      "sumAcrossSources": false
+    },
+    {
+      "task": "T8",
+      "pr": 188,
+      "executionSource": null,
+      "documentaryHead": null,
+      "status": "DOCUMENTARY_DELTA_VALIDATED_FOR_PUBLICATION",
+      "results": "Docs-only delta; no local Gradle rerun. Full validators and portability PASS after normal escalation became available; final22PR source/CI refresh succeeded. Containing commit and PR188 publication identify this documentary delta.",
+      "acceptance": false,
+      "sumAcrossSources": false
+    }
+  ],
+  "ci": [
+    {
+      "pr": 190,
+      "head": "a9b86aa94339f3f616da18a539237d7a5fb110d1",
+      "lastReadChecks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52439975588/job/162220346987",
+          "head": "a9b86aa94339f3f616da18a539237d7a5fb110d1"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52439975588/job/162220346465",
+          "head": "a9b86aa94339f3f616da18a539237d7a5fb110d1"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52439967422/job/162220319495",
+          "head": "a9b86aa94339f3f616da18a539237d7a5fb110d1"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52439967422/job/162220319268",
+          "head": "a9b86aa94339f3f616da18a539237d7a5fb110d1"
+        }
+      ],
+      "currentRemoteState": "OPEN"
+    },
+    {
+      "pr": 191,
+      "head": "57415cb209e14b4bde854d8a12d2fb44b07bba16",
+      "lastReadChecks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52442324321/job/162228152718",
+          "head": "57415cb209e14b4bde854d8a12d2fb44b07bba16"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52442324321/job/162228152350",
+          "head": "57415cb209e14b4bde854d8a12d2fb44b07bba16"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52442318211/job/162228133485",
+          "head": "57415cb209e14b4bde854d8a12d2fb44b07bba16"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52442318211/job/162228133134",
+          "head": "57415cb209e14b4bde854d8a12d2fb44b07bba16"
+        }
+      ],
+      "currentRemoteState": "OPEN"
+    },
+    {
+      "pr": 204,
+      "head": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c",
+      "lastReadChecks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52481821667/job/162358024932",
+          "head": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52481821667/job/162358024471",
+          "head": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52481812731/job/162357994255",
+          "head": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52481812731/job/162357993868",
+          "head": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c"
+        }
+      ],
+      "currentRemoteState": "OPEN"
+    },
+    {
+      "pr": 205,
+      "head": "324d86974034ddb9b6e380ff78e612c778a67f24",
+      "lastReadChecks": [
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52483753882/job/162364513928",
+          "head": "324d86974034ddb9b6e380ff78e612c778a67f24"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52483753882/job/162364513570",
+          "head": "324d86974034ddb9b6e380ff78e612c778a67f24"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52483746418/job/162364489311",
+          "head": "324d86974034ddb9b6e380ff78e612c778a67f24"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52483746418/job/162364488992",
+          "head": "324d86974034ddb9b6e380ff78e612c778a67f24"
+        }
+      ],
+      "currentRemoteState": "OPEN"
+    },
+    {
+      "pr": 206,
+      "head": "8b1661333579933ded88545f15583a91eb95fedb",
+      "lastReadChecks": [
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52484721550/job/162367719776",
+          "head": "8b1661333579933ded88545f15583a91eb95fedb"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52484721550/job/162367719394",
+          "head": "8b1661333579933ded88545f15583a91eb95fedb"
+        },
+        {
+          "name": "android",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52484712406/job/162367689001",
+          "head": "8b1661333579933ded88545f15583a91eb95fedb"
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/actions/runs/52484712406/job/162367688465",
+          "head": "8b1661333579933ded88545f15583a91eb95fedb"
+        }
+      ],
+      "currentRemoteState": "OPEN"
+    }
+  ],
+  "captures": [
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t1-race-receipt.json",
+      "sourceSha": "a9b86aa94339f3f616da18a539237d7a5fb110d1",
+      "file": "docs/evidence/sp-041/concurrency-2026-12-28/receipt.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a9b86aa94339f3f616da18a539237d7a5fb110d1/docs/evidence/sp-041/concurrency-2026-12-28/receipt.json",
+      "contentSha256": "f0357b172fa87f10bc6fb5a98000d2b91823edafb70f955da34e2df148420162",
+      "gitBlob": "03428c208dfefd096e40ab70671c38d3db338910",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t1-ui-followup.json",
+      "sourceSha": "a9b86aa94339f3f616da18a539237d7a5fb110d1",
+      "file": "docs/evidence/sp-041/concurrency-2026-12-28/ui-merge-followup-2026-12-29.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a9b86aa94339f3f616da18a539237d7a5fb110d1/docs/evidence/sp-041/concurrency-2026-12-28/ui-merge-followup-2026-12-29.json",
+      "contentSha256": "180835ce207a2f190c9ed995b37bdff4c3bc217482a8f5ac04114eabbc1b99f7",
+      "gitBlob": "1d1aa5a8d6995e2d5c82d1d4e756b3ce93808932",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t2-recovery-receipt.json",
+      "sourceSha": "57415cb209e14b4bde854d8a12d2fb44b07bba16",
+      "file": "docs/evidence/sp-046/recovery-2026-12-28/receipt.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/57415cb209e14b4bde854d8a12d2fb44b07bba16/docs/evidence/sp-046/recovery-2026-12-28/receipt.json",
+      "contentSha256": "054860771333a5a5e2937da501d7040f9e692966d42df48cea3e91da692c502d",
+      "gitBlob": "0c511376a103a6cb5923e414b34883132652d5fb",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t2-viewport-followup.json",
+      "sourceSha": "57415cb209e14b4bde854d8a12d2fb44b07bba16",
+      "file": "docs/evidence/sp-046/recovery-2026-12-28/viewport-followup-2026-12-29.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/57415cb209e14b4bde854d8a12d2fb44b07bba16/docs/evidence/sp-046/recovery-2026-12-28/viewport-followup-2026-12-29.json",
+      "contentSha256": "2651b9b87a3cd002541da00366cfc5e25bafca050de53b97010056c2b68fdb9b",
+      "gitBlob": "6123e90ff36684a11e144475624f6d70c632ac5e",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t3-journal-receipt.json",
+      "sourceSha": "84dcb05ef4cc87aba334fddbaaadd76fc1aace6f",
+      "file": "docs/evidence/sp-043/journal-port-2026-12-29/receipt.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/84dcb05ef4cc87aba334fddbaaadd76fc1aace6f/docs/evidence/sp-043/journal-port-2026-12-29/receipt.json",
+      "contentSha256": "d877854cb3a2e20c1e8d6a7b273592d339be57753d5ba782e172ebb435ea8092",
+      "gitBlob": "a8f0d52c2a5a6c3b1a851520e94e97bd96ac4a7d",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t4-goal13-receipt.json",
+      "sourceSha": "a078ab1f1bdf938a87ddf6e27bfe1bebdde10a08",
+      "file": "docs/evidence/sp-048/production-room13-2026-12-29/receipt.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/a078ab1f1bdf938a87ddf6e27bfe1bebdde10a08/docs/evidence/sp-048/production-room13-2026-12-29/receipt.json",
+      "contentSha256": "157d793aef7540a51c1b735184766f6aed16cd75736088fd3ff1d5f98c7dcf93",
+      "gitBlob": "dddeff06930bb45d24b06237899182ccae2f166e",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t6-composition-receipt.json",
+      "sourceSha": "91e229ffbfce6ee8821b1acb043d420bb305f184",
+      "file": "docs/evidence/sp-043/composition-port-2026-12-29/receipt.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/91e229ffbfce6ee8821b1acb043d420bb305f184/docs/evidence/sp-043/composition-port-2026-12-29/receipt.json",
+      "contentSha256": "0b3c8b6c7cb27112e97f52f1957b946dc89615201997d1f4aa50b442ea47fd47",
+      "gitBlob": "09c6e976ebef7a576260501a161812706007dd1e",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t3-reapproval-followup.json",
+      "sourceSha": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c",
+      "file": "docs/evidence/sp-043/journal-port-2026-12-29/reapproval-followup-2026-12-29.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/ee2bb04526807015b91daddf3e95d41d4b4c2e8c/docs/evidence/sp-043/journal-port-2026-12-29/reapproval-followup-2026-12-29.json",
+      "contentSha256": "59d5caf93d2ed394fb2a8fab63493e0519c4c436d992790f5a757e1c6343a599",
+      "gitBlob": "1b5d3412a6ca28be4f52988c3900f0cd85f3ebf8",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t4-retirement-followup.json",
+      "sourceSha": "324d86974034ddb9b6e380ff78e612c778a67f24",
+      "file": "docs/evidence/sp-048/production-room13-2026-12-29/retirement-followup-2026-12-29.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/324d86974034ddb9b6e380ff78e612c778a67f24/docs/evidence/sp-048/production-room13-2026-12-29/retirement-followup-2026-12-29.json",
+      "contentSha256": "53d7f4037a106f759e5e6d0758d8abab532807ff5459d0a29025fa7b59c900eb",
+      "gitBlob": "6617567eb75d3e6097c96ce2dfe935389ea213a6",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t6-dependency-followup.json",
+      "sourceSha": "8b1661333579933ded88545f15583a91eb95fedb",
+      "file": "docs/evidence/sp-043/composition-port-2026-12-29/dependency-followup-2026-12-29.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/8b1661333579933ded88545f15583a91eb95fedb/docs/evidence/sp-043/composition-port-2026-12-29/dependency-followup-2026-12-29.json",
+      "contentSha256": "3947408c3084eca02c47d8ee7a1aaf44d16090b49ce98b09bd89dd4bd78eaf95",
+      "gitBlob": "19f9701330e00cbefed5cd36373dca8f3cbc3635",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t5-review-receipt.json",
+      "sourceSha": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+      "file": null,
+      "url": null,
+      "contentSha256": "455055b3304082cae1db182eba96c39c3817b4ac20c7783f91363a7c5393a3b2",
+      "gitBlob": "12dd8bef4c1e0b95330b2f282abe74e6469f412f",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "LOCAL_REVIEW_OR_EXECUTION_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t5-review-body.md",
+      "sourceSha": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+      "file": null,
+      "url": null,
+      "contentSha256": "dd2d7ca113db755b1f38f51ca3ea0930484de5aeb338aba4646cc89163117fcb",
+      "gitBlob": "27695cc69358b20b43e9f4d78cb529b4c7bcacb1",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "LOCAL_REVIEW_OR_EXECUTION_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/GoalListingReviewProbe.java.txt",
+      "sourceSha": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+      "file": null,
+      "url": null,
+      "contentSha256": "f3018cb1f8e6b53a201ba570b81bf098c9aca3affc4684167e37669e56f228ac",
+      "gitBlob": "68b79f65039af5e912447c090d037fcccb0c8d2f",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "LOCAL_REVIEW_OR_EXECUTION_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t5-probe-device.txt",
+      "sourceSha": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+      "file": null,
+      "url": null,
+      "contentSha256": "a06d0f1c90c0d9dafdcd7fcff1507704dab754c0b7ab41f2d2b00efa16cbb62a",
+      "gitBlob": "3a41847d333d7597acfb9ec0b720047ef6d527be",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "LOCAL_REVIEW_OR_EXECUTION_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    },
+    {
+      "capturedFile": "docs/evidence/sp-056/execution-2026-12-29/t7-source-binding-receipt.json",
+      "sourceSha": "ba5d8127e0ddd2a6fc0572cdcd4a7a63e2d98b5d",
+      "file": "docs/handoffs/tv4-source-binding-2026-12-29/receipt.json",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/blob/ba5d8127e0ddd2a6fc0572cdcd4a7a63e2d98b5d/docs/handoffs/tv4-source-binding-2026-12-29/receipt.json",
+      "contentSha256": "9252f5fc9426edc29773327826af7fe389d33f8277c4e6b177e683a8c98db488",
+      "gitBlob": "5f05d6302192d582899c6f6535764ab386a1c07b",
+      "hashNormalization": "UTF8-LF",
+      "sourceKind": "COMMITTED_RECEIPT_CAPTURE",
+      "acceptance": false,
+      "rc": null,
+      "sumAcrossSources": false
+    }
+  ],
+  "remotePrs": [
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "cbac4e3531ecc932934b85ff1b4863d852d86eb7",
+      "mergeSha": "d8a987448eda289e96a7c915f52175b0cb8f268e",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T13:48:43Z",
+      "number": 185,
+      "state": "closed",
+      "title": "test(android): pin UTC TLS fixture to localhost [SP-043]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/185"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "7dc3f24897b34ecd036a3d81979ec29294e12357",
+      "mergeSha": "654a4a4b414837e1deb80d15caa763683bb1b2b9",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T13:48:52Z",
+      "number": 186,
+      "state": "closed",
+      "title": "fix(sp-043/044): release unsent quota and permit fresh manual reapproval",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/186"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "6cfc2e091146b93e58af86b39bbf6e84dea3372b",
+      "mergeSha": "414b6bab379ed18866564a7b7a3dc4cbbed1eea7",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T13:49:24Z",
+      "number": 187,
+      "state": "closed",
+      "title": "feat(android): register reply Room v12 with trusted UTC storage",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/187"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "41e53192cfe25427ab1c79c0d4c6df70eb3d27e9",
+      "mergeSha": "bddad1302440293a2beed02287f4c8394d4c3a0b",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 188,
+      "state": "open",
+      "title": "docs(sp-056): reconcile AVD and task1-7 working evidence",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/188"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "65c1805aa4690be71f327b7e5def2a6010df93cd",
+      "mergeSha": "1239b66e893557a2c9249b53f234d2a2a0ea8585",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T14:58:23Z",
+      "number": 189,
+      "state": "closed",
+      "title": "feat(android): thiết kế lại toàn bộ màn theo một bộ thành phần chung [SP-069]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/189"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "a9b86aa94339f3f616da18a539237d7a5fb110d1",
+      "mergeSha": "0b772eaf0d803f47c4c69912c6f5b36069c83968",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 190,
+      "state": "open",
+      "title": "fix(social): repair Inbox bootstrap and first verification [SP-041/042]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "57415cb209e14b4bde854d8a12d2fb44b07bba16",
+      "mergeSha": "15054f303a551c564c2dfd615287e69a3036df6a",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 191,
+      "state": "open",
+      "title": "fix(metrics): repair admission and refresh lifecycle [SP-046]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/191"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "7799610211ba1511f7ec274c92f9d0cabf801afc",
+      "mergeSha": "d3e6ada61aeb1b8c5ed1376e7b7ff00fbd345419",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T13:50:39Z",
+      "number": 192,
+      "state": "closed",
+      "title": "feat(sp-048): prepare guarded Goal observation and migration seam",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/192"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "248e42512afd4c747b6a473bc6ee82733e76f70e",
+      "mergeSha": "adb0bf69cec3601dd8172eeb4fd70e75c3cda030",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T13:51:02Z",
+      "number": 193,
+      "state": "closed",
+      "title": "fix(sp-050): prepare report access and bound model output with deterministic claims",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/193"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "21bc2caad60eef52bf0d24817a044a4f820a0824",
+      "mergeSha": "47b8f5c4ef4d4f9d58524abd07de7ef3bf8ba648",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T14:59:13Z",
+      "number": 194,
+      "state": "closed",
+      "title": "fix(ai): release the hold when a request never left the device [SP-028]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/194"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "680fe4a43c988215305298d5bc0953497d636873",
+      "mergeSha": "59f55e2292b41373b76bf63720fccf2fa7f8dabb",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T14:59:24Z",
+      "number": 195,
+      "state": "closed",
+      "title": "fix(ai): remove images nothing uses when the app starts [SP-032]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/195"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "124d376692321f62ebed11cda056760fa8db8390",
+      "mergeSha": "13e06d37490326df654b1f62835d05f622e15b46",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 196,
+      "state": "open",
+      "title": "fix(ai): let a failed draft save be repeated and show rule check results [SP-031]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/196"
+    },
+    {
+      "author": "PhuocThien06",
+      "base": "main",
+      "draft": false,
+      "head": "fbc504694cc777d534758a05e6563756b4282416",
+      "mergeSha": "740a877c3d96d7d2b4bb9135ccca8403b1d58db2",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-28T14:59:55Z",
+      "number": 197,
+      "state": "closed",
+      "title": "fix(editor): keep large-page previews and all saved briefs [SP-035/SP-037]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/197"
+    },
+    {
+      "author": "nigPeter2503",
+      "base": "main",
+      "draft": false,
+      "head": "5f2953c8f21f0eddd76d0d0cf9b39f25c06bbf3d",
+      "mergeSha": "92c1b0dda37bebb4aa83ada07b5a530c507be33c",
+      "mergeable": null,
+      "merged": true,
+      "mergedAt": "2026-12-29T01:38:11Z",
+      "number": 198,
+      "state": "closed",
+      "title": "feat(oauth): thêm tùy chọn scope Instagram Insights [SP-053]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/198"
+    },
+    {
+      "author": "PhuocThien06",
+      "base": "main",
+      "draft": false,
+      "head": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+      "mergeSha": "77fa8f95bff5af4fecafc05770c6d025969dfca4",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 199,
+      "state": "open",
+      "title": "feat(analytics): wire Goal form and guarded consumer bindings [SP-049]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/199"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "0b55e2b4f4e1281e0a2d6b844991e701785f7035",
+      "mergeSha": "cff591eb6f05fcff623dffdba9edd16c916348d0",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 200,
+      "state": "open",
+      "title": "feat(android): add durable trusted UTC store and acceptance policy [SP-033]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/200"
+    },
+    {
+      "author": "PhuocThien06",
+      "base": "main",
+      "draft": false,
+      "head": "ba5b23690bb1d63efa07028b6386225fae287f24",
+      "mergeSha": "254386535389a8950d897245884dde42eeef59a3",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 201,
+      "state": "open",
+      "title": "fix(editor): bound brief rendering and drop partial preview titles [SP-035/SP-037]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/201"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "0eac366373871663c47fddc773d4e980c5d13f89",
+      "mergeSha": "9eeb6a468b09a350266b88b118765d8d4d21ac37",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 202,
+      "state": "open",
+      "title": "fix(android): đổi icon sang màu tím và thống nhất ngôn ngữ mặc định [SP-069]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/202"
+    },
+    {
+      "author": "dat532006",
+      "base": "main",
+      "draft": false,
+      "head": "83860303220c745ee29fab9811292fbc6fda0d5b",
+      "mergeSha": "425ac6faab9c6b29f3e35fe0309440c1076fec71",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 203,
+      "state": "open",
+      "title": "docs(project): reconcile report with main through December 28 [SP-057]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/203"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "ee2bb04526807015b91daddf3e95d41d4b4c2e8c",
+      "mergeSha": "b9978e6e3b9282f973c03b295ed6c954070a6a3b",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 204,
+      "state": "open",
+      "title": "feat(social): journal private reply cleanup on Room12 [SP-043]",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/204"
+    },
+    {
+      "author": "bob35306",
+      "base": "main",
+      "draft": false,
+      "head": "324d86974034ddb9b6e380ff78e612c778a67f24",
+      "mergeSha": "0e6b6f14a5f0a04addc503f3c36976c7be8c8db7",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 205,
+      "state": "open",
+      "title": "feat(sp-048): register canonical Goal storage in production Room13",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/205"
+    },
+    {
+      "author": "bob35306",
+      "base": "feat/sp-043-reply-journal-port-nghi",
+      "draft": false,
+      "head": "8b1661333579933ded88545f15583a91eb95fedb",
+      "mergeSha": "38939b143c8e88c9afd74c497623e99d1509ee63",
+      "mergeable": true,
+      "merged": false,
+      "mergedAt": null,
+      "number": 206,
+      "state": "open",
+      "title": "feat(sp-043): port conditional Reply composition using shared clock",
+      "url": "https://github.com/nigPeter2503/Social_Pilot/pull/206"
+    }
+  ],
+  "observedMerges": [
+    185,
+    186,
+    187,
+    189,
+    192,
+    193,
+    194,
+    195,
+    197,
+    198
+  ],
+  "otherPrLastRead": {
+    "196": {
+      "head": "124d376692321f62ebed11cda056760fa8db8390",
+      "status": "OPEN_AT_PRIOR_SNAPSHOT_OLD_APPROVALS_DISMISSED"
+    },
+    "200": {
+      "head": "0b55e2b4f4e1281e0a2d6b844991e701785f7035",
+      "status": "OPEN_AT_LAST_READ_BOOT_CONTINUITY_FIX_PRESENT_POLICY_MISSING"
+    },
+    "203": {
+      "head": "83860303220c745ee29fab9811292fbc6fda0d5b",
+      "status": "SP057_REPORT_OPEN_LAST_READ",
+      "scope": "Send this delta; do not rewrite the portfolio report"
+    }
+  },
+  "missingGates": [
+    {
+      "owner": "Nghi + reviewers + integration owner",
+      "fields": [
+        "Independent reviews of current190/191/204/205/206",
+        "PR199 per-Goal listing isolation/shared UI followups",
+        "Merge/reconcile in dependency order; no self-merge"
+      ]
+    },
+    {
+      "owner": "Nghi + Minh + Dat",
+      "fields": [
+        "ChannelRepository credential reads outside shared lock with full-grant DAO recheck before default Reply install",
+        "UTC200 merge/reconciliation",
+        "approved HTTPS origin and measured production limits/policyRevision; production limits=null until then",
+        "same TrustedUtcStore.clock() and high-water",
+        "real DAO authority/provider history/quota inputs"
+      ]
+    },
+    {
+      "owner": "Minh/source owner + Nghi",
+      "fields": [
+        "Current installation/grant/ownership/revision/provider reuse",
+        "Goal valid baseline plus separately collected current, raw refs/quality/freshness",
+        "concrete Goal producer/drafts/committed-update binding",
+        "Report P1 real data/P2 coverage/interval/cohort/rights",
+        "actual project/model/tier/priceRevision/quota/usage/cap/taskPermit; budget0.75USD/100 already approved"
+      ]
+    },
+    {
+      "owner": "Minh + Thien + Nghi",
+      "fields": [
+        "Exact Inbox APK/installation/channel/revision/thread/native expected IDs and owner preflight",
+        "common Android/backend RC source/APK/JAR/hash/endpoint/callback proof",
+        "device2/signoff/video on sameRC"
+      ]
+    }
+  ],
+  "optionalWork": {
+    "SP066": "Existing95/comment/Insights and ACK audit only; no new samples collected",
+    "closedOrReplaced": [
+      "SP018",
+      "SP020",
+      "SP045",
+      "SP019 replaced by IG"
+    ]
+  },
+  "publication": {
+    "status": "VALIDATED_PUBLICATION_SNAPSHOT",
+    "snapshotBeforeContainingCommit": true,
+    "remote188HeadAtRefresh": "41e53192cfe25427ab1c79c0d4c6df70eb3d27e9",
+    "documentaryIdentity": "Containing Git commit and PR188 final readback; not a self-referential source SHA",
+    "priorApprovalReviewFailure": {
+      "operation": "Final GitHub read",
+      "requestNotExecuted": true,
+      "message": "Automatic approval review reported workspace out of credits",
+      "resolvedBy": "User said usage remained; one retry through unchanged normal approval mechanism succeeded. No alternate auth or bypass used."
+    },
+    "fullValidator": "PASS",
+    "portability": "PASS",
+    "gradle": "NOT_RUN_DOCS_ONLY"
+  },
+  "reviewSnapshots": [
+    {
+      "reviews": {
+        "commit": "41e53192cfe25427ab1c79c0d4c6df70eb3d27e9",
+        "id": 6528714923,
+        "state": "APPROVED",
+        "submittedAt": "2026-12-28T09:55:07Z",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/188#pullrequestreview-6528714923",
+        "user": "nigPeter2503"
+      },
+      "pr": 188
+    },
+    {
+      "reviews": [
+        {
+          "commit": "a829fc8eba7ad13c131dee677b0cb5cddf311e6a",
+          "id": 6528443699,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T09:30:53Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6528443699",
+          "user": "dat532006"
+        },
+        {
+          "commit": "a829fc8eba7ad13c131dee677b0cb5cddf311e6a",
+          "id": 6528756233,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T09:58:48Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6528756233",
+          "user": "nigPeter2503"
+        },
+        {
+          "commit": "a7e1c4aa0d6ad833d15bb019a803b135de4a6008",
+          "id": 6529908817,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T11:45:43Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6529908817",
+          "user": "dat532006"
+        },
+        {
+          "commit": "a7e1c4aa0d6ad833d15bb019a803b135de4a6008",
+          "id": 6531280053,
+          "state": "DISMISSED",
+          "submittedAt": "2026-12-28T13:47:22Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6531280053",
+          "user": "PhuocThien06"
+        },
+        {
+          "commit": "a7e1c4aa0d6ad833d15bb019a803b135de4a6008",
+          "id": 6531283687,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T13:47:39Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6531283687",
+          "user": "nigPeter2503"
+        },
+        {
+          "commit": "e2c89832475f32334507b71f7baec0c30d220c65",
+          "id": 6532890819,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T15:57:44Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6532890819",
+          "user": "dat532006"
+        },
+        {
+          "commit": "a9b86aa94339f3f616da18a539237d7a5fb110d1",
+          "id": 6541814473,
+          "state": "APPROVED",
+          "submittedAt": "2026-12-29T07:58:09Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/190#pullrequestreview-6541814473",
+          "user": "dat532006"
+        }
+      ],
+      "pr": 190
+    },
+    {
+      "reviews": [
+        {
+          "commit": "12ad164c499df813e03edf0f72db31e7db40f468",
+          "id": 6528444156,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T09:30:55Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/191#pullrequestreview-6528444156",
+          "user": "dat532006"
+        },
+        {
+          "commit": "220fd0b0346395953eede870b7983e1a9b16d55e",
+          "id": 6529909061,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T11:45:45Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/191#pullrequestreview-6529909061",
+          "user": "dat532006"
+        },
+        {
+          "commit": "220fd0b0346395953eede870b7983e1a9b16d55e",
+          "id": 6531280559,
+          "state": "DISMISSED",
+          "submittedAt": "2026-12-28T13:47:24Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/191#pullrequestreview-6531280559",
+          "user": "PhuocThien06"
+        },
+        {
+          "commit": "e343b5baf48b772004814c316d1cee81241d1248",
+          "id": 6533006189,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T16:06:42Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/191#pullrequestreview-6533006189",
+          "user": "dat532006"
+        },
+        {
+          "commit": "57415cb209e14b4bde854d8a12d2fb44b07bba16",
+          "id": 6541814865,
+          "state": "APPROVED",
+          "submittedAt": "2026-12-29T07:58:11Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/191#pullrequestreview-6541814865",
+          "user": "dat532006"
+        }
+      ],
+      "pr": 191
+    },
+    {
+      "reviews": [
+        {
+          "commit": "729efe5309eea828af3369d62832db0b9363128d",
+          "id": 6531862407,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T14:34:12Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/199#pullrequestreview-6531862407",
+          "user": "dat532006"
+        },
+        {
+          "commit": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+          "id": 6532652777,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T15:38:10Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/199#pullrequestreview-6532652777",
+          "user": "dat532006"
+        },
+        {
+          "commit": "8d69d4f42cf814480defa82a5b57263bbfc5ffea",
+          "id": 6539848031,
+          "state": "CHANGES_REQUESTED",
+          "submittedAt": "2026-12-29T04:03:04Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/199#pullrequestreview-6539848031",
+          "user": "bob35306"
+        }
+      ],
+      "pr": 199
+    },
+    {
+      "reviews": [
+        {
+          "commit": "f668d79253255b711ed2292d1ce6db5622a78c9b",
+          "id": 6532033178,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T14:49:00Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/200#pullrequestreview-6532033178",
+          "user": "nigPeter2503"
+        },
+        {
+          "commit": "f668d79253255b711ed2292d1ce6db5622a78c9b",
+          "id": 6532093992,
+          "state": "CHANGES_REQUESTED",
+          "submittedAt": "2026-12-28T14:53:56Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/200#pullrequestreview-6532093992",
+          "user": "bob35306"
+        },
+        {
+          "commit": "0b55e2b4f4e1281e0a2d6b844991e701785f7035",
+          "id": 6532503856,
+          "state": "COMMENTED",
+          "submittedAt": "2026-12-28T15:26:10Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/200#pullrequestreview-6532503856",
+          "user": "dat532006"
+        },
+        {
+          "commit": "0b55e2b4f4e1281e0a2d6b844991e701785f7035",
+          "id": 6538833619,
+          "state": "APPROVED",
+          "submittedAt": "2026-12-29T01:42:10Z",
+          "url": "https://github.com/nigPeter2503/Social_Pilot/pull/200#pullrequestreview-6538833619",
+          "user": "nigPeter2503"
+        }
+      ],
+      "pr": 200
+    },
+    {
+      "reviews": {
+        "commit": "84dcb05ef4cc87aba334fddbaaadd76fc1aace6f",
+        "id": 6541815256,
+        "state": "COMMENTED",
+        "submittedAt": "2026-12-29T07:58:13Z",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/204#pullrequestreview-6541815256",
+        "user": "dat532006"
+      },
+      "pr": 204
+    },
+    {
+      "reviews": {
+        "commit": "a078ab1f1bdf938a87ddf6e27bfe1bebdde10a08",
+        "id": 6541815589,
+        "state": "COMMENTED",
+        "submittedAt": "2026-12-29T07:58:14Z",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/205#pullrequestreview-6541815589",
+        "user": "dat532006"
+      },
+      "pr": 205
+    },
+    {
+      "reviews": {
+        "commit": "91e229ffbfce6ee8821b1acb043d420bb305f184",
+        "id": 6541815945,
+        "state": "COMMENTED",
+        "submittedAt": "2026-12-29T07:58:16Z",
+        "url": "https://github.com/nigPeter2503/Social_Pilot/pull/206#pullrequestreview-6541815945",
+        "user": "dat532006"
+      },
+      "pr": 206
+    }
+  ],
+  "avdCleanup": {
+    "stopped": true,
+    "avd": "Pixel_9",
+    "pathVerified": true,
+    "restoredAirplane": 0,
+    "restoredWifi": 1,
+    "start": "2026-12-29T15:17:16.7659093+07:00",
+    "hostVolumeChanged": false,
+    "argsVerified": true,
+    "pid": 25096,
+    "serial": "emulator-5560"
+  }
+}
