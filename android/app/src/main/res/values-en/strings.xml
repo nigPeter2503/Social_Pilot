@@ -445,7 +445,7 @@
   <string name="analytics_refresh_checking">Checking refresh permission…</string>
   <string name="analytics_refresh_verification">Verification requested; values are not collected yet.</string>
   <string name="analytics_refresh_queued">Collection queued; cached values remain until a successful read.</string>
-  <string name="analytics_refresh_unavailable">Refresh unavailable: check current permission and source metadata.</string>
+  <string name="analytics_refresh_unavailable">Cannot refresh right now. Check the channel status and try again.</string>
   <string name="analytics_refresh_offline">Offline: showing saved data; no refresh queued.</string>
   <string name="analytics_cache_hint">The last 28 days from app storage. Opening this screen reads cached data. Refresh from provider may call the API when online and authorized. Times use Vietnam time.</string>
 </resources>

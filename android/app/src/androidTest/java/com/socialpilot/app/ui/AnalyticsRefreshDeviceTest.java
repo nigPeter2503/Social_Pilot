@@ -14,6 +14,80 @@ import org.junit.Test;
 
 /** Offline, synthetic selections only. Never grants provider or observed source authority. */
 public final class AnalyticsRefreshDeviceTest {
+    @Test public void refreshFeedbackIsFullyVisibleBelowHeaderWithLongCachedBody() throws Exception {
+        try(var screen=ActivityScenario.launch(AnalyticsDashboardActivity.class)){
+            Thread.sleep(300);
+            screen.onActivity(activity->{
+                var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
+                model.stop();
+                try {
+                    // Fence initial catalog delivery, then install a renderer-only long-body fixture.
+                    var generation=AnalyticsDashboardViewModel.class.getDeclaredField("choicesGeneration");generation.setAccessible(true);
+                    generation.setLong(model,generation.getLong(model)+1);
+                    var choices=AnalyticsDashboardViewModel.class.getDeclaredField("choices");choices.setAccessible(true);
+                    ((MutableLiveData<List<AnalyticsDashboardViewModel.Selection>>)choices.get(model)).setValue(List.of());
+                    android.widget.LinearLayout details=activity.findViewById(R.id.analyticsDetails);
+                    details.removeAllViews();
+                    int height=(int)(160*activity.getResources().getDisplayMetrics().density);
+                    for(int day=1;day<=7;day++){
+                        var row=new TextView(activity);row.setText("MO_PHONG cached follower detail · day "+day+"/7");
+                        row.setMinHeight(height);details.addView(row);
+                    }
+                    activity.findViewById(R.id.analyticsReload).performClick();
+                    assertEquals(AnalyticsDashboardViewModel.RefreshState.UNAVAILABLE,model.refresh().getValue());
+                } catch(ReflectiveOperationException e){throw new AssertionError(e);}
+            });
+            visibleBelowHeader(screen);
+            screen.onActivity(activity->{
+                android.view.View details=activity.findViewById(R.id.analyticsDetails);
+                var parent=details.getParent();
+                while(parent!=null&&!(parent instanceof android.widget.ScrollView))parent=parent.getParent();
+                assertTrue(parent instanceof android.widget.ScrollView);
+                var scroll=(android.widget.ScrollView)parent;
+                assertTrue("Fixture must exceed the viewport",scroll.getChildAt(0).getHeight()>scroll.getHeight());
+                assertEquals(0,scroll.getScrollY());
+            });
+            for(var state:List.of(AnalyticsDashboardViewModel.RefreshState.CHECKING,
+                    AnalyticsDashboardViewModel.RefreshState.QUEUED,AnalyticsDashboardViewModel.RefreshState.OFFLINE,
+                    AnalyticsDashboardViewModel.RefreshState.VERIFICATION_REQUESTED)){
+                screen.onActivity(activity->setRefresh(activity,state));
+                visibleBelowHeader(screen);
+            }
+            var instrumentation=InstrumentationRegistry.getInstrumentation();
+            var screenshot=instrumentation.getUiAutomation().takeScreenshot();
+            try(var output=new java.io.FileOutputStream(new java.io.File(
+                    instrumentation.getTargetContext().getExternalFilesDir(null),"refresh-feedback-visible.png"))){
+                assertTrue(screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,output));
+            }finally{screenshot.recycle();}
+            screen.onActivity(activity->{
+                setRefresh(activity,AnalyticsDashboardViewModel.RefreshState.IDLE);
+                assertEquals(android.view.View.GONE,activity.findViewById(R.id.analyticsRefreshStatus).getVisibility());
+            });
+        }
+    }
+    private void setRefresh(AnalyticsDashboardActivity activity,AnalyticsDashboardViewModel.RefreshState value){
+        try{
+            var model=new ViewModelProvider(activity).get(AnalyticsDashboardViewModel.class);
+            var field=AnalyticsDashboardViewModel.class.getDeclaredField("refresh");field.setAccessible(true);
+            ((MutableLiveData<AnalyticsDashboardViewModel.RefreshState>)field.get(model)).setValue(value);
+        }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+    }
+    private void visibleBelowHeader(ActivityScenario<AnalyticsDashboardActivity> screen)throws Exception{
+        long deadline=android.os.SystemClock.elapsedRealtime()+5000;var visible=new boolean[1];
+        while(!visible[0]&&android.os.SystemClock.elapsedRealtime()<deadline){
+            screen.onActivity(activity->{
+                TextView message=activity.findViewById(R.id.analyticsRefreshStatus);
+                var bounds=new android.graphics.Rect();var header=new android.graphics.Rect();var viewport=new android.graphics.Rect();
+                activity.getWindow().getDecorView().getWindowVisibleDisplayFrame(viewport);
+                activity.findViewById(R.id.analyticsHero).getGlobalVisibleRect(header);
+                visible[0]=message.getVisibility()==android.view.View.VISIBLE&&message.getHeight()>0
+                        &&message.getGlobalVisibleRect(bounds)&&bounds.height()==message.getHeight()
+                        &&viewport.contains(bounds)&&bounds.top>=header.bottom;
+            });
+            if(!visible[0])Thread.sleep(20);
+        }
+        assertTrue("Refresh feedback must be fully visible below fixed header without scrolling",visible[0]);
+    }
     @Test public void refreshStatusSurvivesCachedSelectionAndOfflineRefreshInBothLanguages() throws Exception {
         try(var screen=ActivityScenario.launch(AnalyticsDashboardActivity.class)){
             Thread.sleep(300); // Let the initial cached catalog settle before installing synthetic selections.

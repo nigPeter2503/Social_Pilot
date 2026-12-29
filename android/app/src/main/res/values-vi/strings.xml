@@ -444,7 +444,7 @@
   <string name="analytics_refresh_checking">Đang kiểm tra quyền làm mới…</string>
   <string name="analytics_refresh_verification">Đã yêu cầu xác minh; chưa thu số liệu.</string>
   <string name="analytics_refresh_queued">Đã xếp hàng thu; tiếp tục hiển thị cache đến khi đọc thành công.</string>
-  <string name="analytics_refresh_unavailable">Chưa thể làm mới: kiểm tra quyền hiện hành và metadata nguồn.</string>
+  <string name="analytics_refresh_unavailable">Chưa thể làm mới lúc này. Kiểm tra trạng thái kênh rồi thử lại.</string>
   <string name="analytics_refresh_offline">Ngoại tuyến: đang hiển thị dữ liệu đã lưu; chưa xếp hàng làm mới.</string>
   <string name="analytics_cache_hint">Dữ liệu 28 ngày gần nhất từ bộ nhớ ứng dụng. Mở màn hình chỉ đọc dữ liệu đã lưu. Làm mới từ nhà cung cấp có thể gọi API khi có mạng và đủ quyền. Thời gian theo Việt Nam.</string>
 </resources>

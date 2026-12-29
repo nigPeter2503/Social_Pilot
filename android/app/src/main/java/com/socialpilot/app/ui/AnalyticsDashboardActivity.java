@@ -77,7 +77,10 @@ public final class AnalyticsDashboardActivity extends AppCompatActivity {
                 case OFFLINE -> R.string.analytics_refresh_offline;
                 default -> 0;
             };
-            message.setText(text==0?"":getString(text));
+            UiKit.setMessage(message,value==AnalyticsDashboardViewModel.RefreshState.OFFLINE
+                    ||value==AnalyticsDashboardViewModel.RefreshState.UNAVAILABLE?UiKit.Tone.WARN:UiKit.Tone.INFO,
+                    text==0?"":getString(text));
+            message.setVisibility(text==0?View.GONE:View.VISIBLE);
         });
         model.data().observe(this, this::render);
     }
