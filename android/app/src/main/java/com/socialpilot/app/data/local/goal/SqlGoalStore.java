@@ -7,7 +7,7 @@ import com.socialpilot.app.domain.goal.*;
 import java.util.*;
 import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 
-/** M2 adapter, unregistered until the production schema slot is released. */
+/** Guarded SQL persistence shared by production Room13 and labeled candidate fixtures. */
 public final class SqlGoalStore implements GoalRevisionEditor.WritePort {
     public record Reference(String leafId,String snapshotId,String definitionId,String periodKey) {
         public Reference { required(leafId); if((snapshotId==null)!=(definitionId==null)||(snapshotId==null)!=(periodKey==null))throw new IllegalArgumentException("Partial raw reference"); }
@@ -89,5 +89,26 @@ public final class SqlGoalStore implements GoalRevisionEditor.WritePort {
     public void deleteRetired(String scope,long throughRevision) {
         transaction(db,()-> {db.execSQL("DELETE FROM goal_heads WHERE goalId IN (SELECT goalId FROM goal_revisions WHERE scope=? AND connectionRevision<=?)",new Object[]{scope,throughRevision});
             db.execSQL("DELETE FROM goal_revisions WHERE scope=? AND connectionRevision<=?",new Object[]{scope,throughRevision});return null;});
+    }
+    /** Default container has the retired channel/revision, not the producer's opaque scope key.
+     * Delete dependents of exactly the raw rows Snapshot retirement will delete. The caller must
+     * run this immediately before Snapshot's retirement guard/delete in the same Room transaction;
+     * any invalid scope or raw-delete failure rolls back Goal deletion too. */
+    public static void deleteRetiredByRawChannel(SupportSQLiteDatabase db,String channel,long revision) {
+        required(channel);
+        if(revision<1||!db.inTransaction())throw new IllegalStateException("Shared retirement transaction required");
+        var ids=new LinkedHashSet<String>();
+        for(String table:new String[]{"goal_baseline_refs","goal_cache_refs"})
+            try(var rows=db.query("SELECT DISTINCT ref.goalId FROM "+table+" ref "
+                    +"JOIN snapshots s ON s.snapshotId=ref.snapshotId "
+                    +"JOIN goal_revisions g ON g.goalId=ref.goalId AND g.revision=ref.revision "
+                    +"WHERE s.channelId=? AND s.connectionRevision=? AND g.connectionRevision=?",
+                    new Object[]{channel,revision,revision})) {
+                while(rows.moveToNext())ids.add(rows.getString(0));
+            }
+        for(String id:ids) {
+            db.execSQL("DELETE FROM goal_heads WHERE goalId=? AND connectionRevision=?",new Object[]{id,revision});
+            db.execSQL("DELETE FROM goal_revisions WHERE goalId=? AND connectionRevision=?",new Object[]{id,revision});
+        }
     }
 }

@@ -27,4 +27,5 @@ public abstract class CommentCandidateDatabase extends AppDatabase implements Co
     @Override public final com.socialpilot.app.data.ai.pipeline.AgentDao agentDao() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
 
     @Override public final com.socialpilot.app.data.local.VersionMediaDao versionMedia() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
+    @Override public final com.socialpilot.app.data.local.goal.GoalDao goalRecords() { throw new UnsupportedOperationException("Historical fixture excludes this port" ); }
 }

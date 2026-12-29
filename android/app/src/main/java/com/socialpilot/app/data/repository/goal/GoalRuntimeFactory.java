@@ -24,7 +24,15 @@ public final class GoalRuntimeFactory {
         if(db.getVersion()<13)return new Access(null,null,null,"GOAL_SCHEMA_NOT_RELEASED");
         try(var rows=db.query("SELECT goalId FROM goal_heads LIMIT 0")) { rows.getCount(); }
         catch(RuntimeException missing){return new Access(null,null,null,"GOAL_SCHEMA_UNAVAILABLE");}
-        var store=new SqlGoalStore(db,in.guard(),in.references());
+        // Production Goal creation/cache requires exact persisted linkage. Logical-only references
+        // remain supported by low-level candidate fixtures, never by the released consumer binding.
+        SqlGoalStore.References linked=(leaf,goal)->{
+            var ref=in.references().resolve(leaf,goal);
+            if(ref==null||ref.snapshotId()==null||ref.definitionId()==null||ref.periodKey()==null)
+                throw new IllegalStateException("GOAL_RAW_REFERENCE_UNAVAILABLE");
+            return ref;
+        };
+        var store=new SqlGoalStore(db,in.guard(),linked);
         return new Access(store,new GoalRevisionEditor(store),in,null);
     }
 }

@@ -279,7 +279,11 @@ public final class AppContainer {
                 new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
                         com.socialpilot.app.domain.contract.social.Platform.valueOf(scope.platform),
                         scope.channelId, scope.connectionRevision),
-                () -> snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision));
+                () -> {
+                    com.socialpilot.app.data.local.goal.SqlGoalStore.deleteRetiredByRawChannel(
+                            database.getOpenHelper().getWritableDatabase(),scope.channelId,scope.connectionRevision);
+                    snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision);
+                });
     }
 
     /** IO after the collection transaction; materialization never issues another provider read. */
