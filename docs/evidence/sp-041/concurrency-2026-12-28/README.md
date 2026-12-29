@@ -13,3 +13,7 @@ Pixel_9/API37, isolated package `com.socialpilot.app.qa.nghirace190`: ordinary r
 Initial red-run instrumentation crash is retained (no completed methods, cause unconfirmed). The crash buffer contains an unrelated UWB HAL failure and does not establish an app crash cause. After stopping this session's completed Gradle daemon, the unchanged installed red APK ran both assertions and failed2/2. No failure/skip/crash discarded.
 
 Live/current authority/native expected IDs/exact installed-target QA and new-head independent reviews remain gates. Auto/paidAI/live closed; rc=null,locked=false. No full SP or RC acceptance.
+
+## UI merge follow-up — 2026-12-29
+
+Reviewer on e2c89832 confirmed the race fix and found three stale editor-help strings restored during merge. Source `a549a8f8b035480add9abfa6addf953f3ff4df3a` restores exactly the main92c1b0dd entries in default/VI/EN; no Java/schema delta. [Follow-up receipt](ui-merge-followup-2026-12-29.json) records new APK/log hashes and run methods. Build/testAPK/JVM/lint command PASS; JVM1146 UP-TO-DATE from unchanged Java/JVM inputs, lint0errors151warnings. New API37 run24 runner PASS/0fail/skip; one restart hook returns without phase (not new restart evidence),23 methods execute behavior. Historical Room/cancellation/restart/race runs retain their original sources and are not summed. The optional action-row/icon suggestion is not changed by this narrow correction. New-head reviews/live/exact-target/commonRC remain gates.
