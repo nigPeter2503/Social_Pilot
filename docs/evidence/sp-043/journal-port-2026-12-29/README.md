@@ -1,3 +1,5 @@
+> Latest reviewer followup: [reapproval retirement fix](reapproval-followup-2026-12-29.md), execution25aea4fb. The original scope and results below remain historical; the new delta also changes two shared SQL queries.
+
 # Reply journal port on production Room12
 
 Base/main `92c1b0dda37bebb4aa83ada07b5a530c507be33c`. Original implementation patch `6c484310`, not prepared documentary head `d3550146`; port `69b3e206` carries only journal/test. Production source `754ec83b7b709282dd96beeb63a9212fc7739575`; main merge `800d4e1d` changes backend/docs only; final instrumentation `6c3704c8a5fe18bab86e84f4fb6aacbc455e5f63` adds one lock-expiry test. The containing evidence commit is documentary. [Receipt](receipt.json) preserves hashes, method identities, crash and per-run boundaries. Raw logs/APKs are local-only.
