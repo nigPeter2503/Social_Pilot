@@ -1,0 +1,309 @@
+{
+  "pr": 190,
+  "base": "4e3f66420cb06d847aebfffc37b0e9f7280eb797",
+  "previousHead": "a829fc8eba7ad13c131dee677b0cb5cddf311e6a",
+  "executionSource": "b0cc3e08503fbc043102e0e2f7da9fc27dd4a4cf",
+  "documentaryCommit": "see containing commit; source unchanged",
+  "qa": {
+    "avd": "Pixel_9",
+    "api": 37,
+    "serial": "emulator-5560",
+    "readOnly": true,
+    "package": "com.socialpilot.app.qa.tv4sp043",
+    "network": "airplane; wifi disabled; intercepted synthetic HTTP only"
+  },
+  "gradle": {
+    "tasks": [
+      "assembleDebug",
+      "assembleDebugAndroidTest",
+      "testDebugUnitTest",
+      "lintDebug"
+    ],
+    "result": "BUILD SUCCESSFUL",
+    "jvm": {
+      "suites": 113,
+      "tests": 1131,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 120
+    }
+  },
+  "device": {
+    "source": "b0cc3e08503fbc043102e0e2f7da9fc27dd4a4cf",
+    "package": "com.socialpilot.app.qa.tv4sp043",
+    "log": "tv4-block190-final-rerun-device.log",
+    "artifacts": [
+      {
+        "role": "app.apk",
+        "file": "D:/CNTT/mobile/tmp/pr-block-artifacts/b0cc3e08/tv4sp043/app.apk",
+        "sha256": "afde72ef62443b0b515bda0bbe064e6b9b70efefbc20f9ccc6a0643938d92b80"
+      },
+      {
+        "role": "test.apk",
+        "file": "D:/CNTT/mobile/tmp/pr-block-artifacts/b0cc3e08/tv4sp043/test.apk",
+        "sha256": "87f3cd467f8dee2f61d3f3d2f6c506becbe5da109cba3cb2600e0b9858e69b0b"
+      }
+    ],
+    "methods": [
+      {
+        "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+        "test": "missingGrantAndExplicitDenialCannotBootstrap",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+        "test": "rateLimitUsesExistingBackoffWithoutPromotingCapability",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+        "test": "failedProbeKeepsUnavailableAndPersistsFailure",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+        "test": "firstReadVerifiesBothPlatformsAndCommitsRoomWithoutPretendingAvailable",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+        "test": "grantReplacementDuringReadRejectsLatePageAndVerification",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.CommentBootstrapFlowDeviceTest",
+        "test": "cancelBeforeResponseDoesNotVerifyOrDeliver",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+        "test": "emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+        "test": "channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+        "test": "missingPermissionAndRetiredPostCannotBootstrapNewRevision",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+        "test": "threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+        "test": "cacheAndTimestampsSurviveNewProcessOffline",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+        "test": "explicitHandlingSurvivesReopenAndRejectsRetiredSelection",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.InboxDiscoveryDeviceTest",
+        "test": "onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.PublishedCommentHandoffDeviceTest",
+        "test": "instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.PublishedCommentHandoffDeviceTest",
+        "test": "facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.PublishedCommentHandoffDeviceTest",
+        "test": "missingReadPermissionKeepsPublishedPostWithoutCreatingQuery",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest",
+        "test": "unrecognizedBytesRejectedBeforeAnyGraphCall",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest",
+        "test": "jpegMultipartMatchesApproval",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.FacebookPhotoWorkerDeviceTest",
+        "test": "pngMultipartMatchesApproval",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+        "test": "englishStateMatrixAndScopedRows",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+        "test": "recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+        "test": "vietnameseStateMatrixAndScopedRows",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+        "test": "stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+        "test": "channelInvalidationClearsRenderedOldScopeBeforeReload",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+        "test": "mainNavigationOpensInbox",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.ui.inbox.InboxScopeComposerFixtureTest",
+        "test": "launcherInboxSwitchesToInstagramAndPassesOnlyItsSelectionToComposer",
+        "status": 0
+      },
+      {
+        "class": "com.socialpilot.app.core.ProductionCommentWiringDeviceTest",
+        "test": "applicationProvidesProductionRepositoryToWorker",
+        "status": 0
+      }
+    ],
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "processCrashed": false
+  },
+  "restart": {
+    "identity": "InboxUiDeviceTest#processRestartRetainsFiltersWithNewPid",
+    "seed": {
+      "source": "b0cc3e08503fbc043102e0e2f7da9fc27dd4a4cf",
+      "package": "com.socialpilot.app.qa.tv4sp043",
+      "log": "tv4-block190-restart-seed.log",
+      "artifacts": [
+        {
+          "role": "app.apk",
+          "file": "D:/CNTT/mobile/tmp/pr-block-artifacts/b0cc3e08/tv4sp043/app.apk",
+          "sha256": "afde72ef62443b0b515bda0bbe064e6b9b70efefbc20f9ccc6a0643938d92b80"
+        },
+        {
+          "role": "test.apk",
+          "file": "D:/CNTT/mobile/tmp/pr-block-artifacts/b0cc3e08/tv4sp043/test.apk",
+          "sha256": "87f3cd467f8dee2f61d3f3d2f6c506becbe5da109cba3cb2600e0b9858e69b0b"
+        }
+      ],
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "processCrashed": false
+    },
+    "recover": {
+      "source": "b0cc3e08503fbc043102e0e2f7da9fc27dd4a4cf",
+      "package": "com.socialpilot.app.qa.tv4sp043",
+      "log": "tv4-block190-restart-recover.log",
+      "artifacts": [
+        {
+          "role": "app.apk",
+          "file": "D:/CNTT/mobile/tmp/pr-block-artifacts/b0cc3e08/tv4sp043/app.apk",
+          "sha256": "afde72ef62443b0b515bda0bbe064e6b9b70efefbc20f9ccc6a0643938d92b80"
+        },
+        {
+          "role": "test.apk",
+          "file": "D:/CNTT/mobile/tmp/pr-block-artifacts/b0cc3e08/tv4sp043/test.apk",
+          "sha256": "87f3cd467f8dee2f61d3f3d2f6c506becbe5da109cba3cb2600e0b9858e69b0b"
+        }
+      ],
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "processCrashed": false
+    },
+    "counting": "one identity, two phases; not added to the 27-method run"
+  },
+  "initialResults": [
+    {
+      "source": "e821749dfd8698422619812253d55173c45acf5e",
+      "passed": 23,
+      "failed": 2,
+      "skipped": 0,
+      "reason": "synthetic Instagram account/link IDs violated existing numeric OAuth contract; fixture fixed only"
+    },
+    {
+      "source": "b0cc3e08503fbc043102e0e2f7da9fc27dd4a4cf",
+      "completedMethods": 0,
+      "processCrashed": true,
+      "reason": "instrumentation exited before method completion; cause unconfirmed; not pass/skip"
+    }
+  ],
+  "logs": [
+    {
+      "workspace": "tmp/tv4-block190-qa-checks.log",
+      "sha256": "405f3d02c69f783bccb3f6396c7301a5e25a49cc6fa48050a32268aeeeb33d7d",
+      "availability": "local workspace; raw log not uploaded"
+    },
+    {
+      "workspace": "tmp/tv4-block190-device.log",
+      "sha256": "0689b65cfe8931393bf787a54777e7c4661785e86cb0abd3c59e20e358222404",
+      "availability": "local workspace; raw log not uploaded"
+    },
+    {
+      "workspace": "tmp/tv4-block190-final-device.log",
+      "sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "availability": "local workspace; raw log not uploaded"
+    },
+    {
+      "workspace": "tmp/tv4-block190-final-rerun-device.log",
+      "sha256": "80caa0710036c2270905f3d5d82e256efde03cb50faa0882e01fdfa4c8806d2c",
+      "availability": "local workspace; raw log not uploaded"
+    },
+    {
+      "workspace": "tmp/tv4-block190-restart-seed.log",
+      "sha256": "5d387931e05356abc15c8c017595699b48989b9c8a65df22e9bc322cd96ffe7e",
+      "availability": "local workspace; raw log not uploaded"
+    },
+    {
+      "workspace": "tmp/tv4-block190-restart-recover.log",
+      "sha256": "862f9883c73660128bbf433ebdc44df3cfd1721e0b8f0568beef88976fc7fd6e",
+      "availability": "local workspace; raw log not uploaded"
+    }
+  ],
+  "live": false,
+  "accepted": false,
+  "rc": null,
+  "locked": false,
+  "remaining": [
+    "Minh review of first-verification flow",
+    "Exact installed target/current grant/native expected IDs and live UI receipts; no live retest authorized",
+    "Two independent approvals and exact-head CI; no merge performed"
+  ]
+}

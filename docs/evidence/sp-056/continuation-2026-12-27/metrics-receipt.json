@@ -1,0 +1,360 @@
+{
+  "schema": "tv4-execution/1",
+  "task": "task5",
+  "receiptWrittenUtc": "2026-12-28T03:57:25.672Z",
+  "base": "4e08a835ef1a922752dfba4f5f66de0a71ac93c3",
+  "executionSource": "33ec0622a0dbdc57e017fce849376aa3301ce887",
+  "currentHeadAtCapture": "33ec0622a0dbdc57e017fce849376aa3301ce887",
+  "artifacts": [
+    {
+      "role": "initialApp",
+      "workspacePath": "tmp/tv4-task5-artifacts/com.socialpilot.app.qa.nghimetrics.apk",
+      "sha256": "161e102bed7f7d1a8998290b4423edb834f1813e780f0dbd05ffd9dacdacdf77",
+      "committed": false
+    },
+    {
+      "role": "initialTestApk",
+      "workspacePath": "tmp/tv4-task5-artifacts/com.socialpilot.app.qa.nghimetrics.test.apk",
+      "sha256": "a19375a4d59c90e137541ffe56c4d1d7e877fd6b8389fde5e8da1064b4f66af2",
+      "committed": false
+    },
+    {
+      "role": "replayApp",
+      "workspacePath": "tmp/tv4-task5-metrics/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "93a1226d704d230d19b10b7f853e712190ae43454a06fd460700f44d8c272279",
+      "committed": false
+    },
+    {
+      "role": "replayTestApk",
+      "workspacePath": "tmp/tv4-task5-metrics/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "3d2c29001de77d1fc0c79225de874aad8a5f8b2e58ec61bd7b4d17d50d407126",
+      "committed": false
+    }
+  ],
+  "packages": [
+    "com.socialpilot.app.qa.nghimetrics",
+    "com.socialpilot.app.qa.sp046v8qa"
+  ],
+  "environment": {
+    "serial": "emulator-5560",
+    "avd": "Pixel_9",
+    "api": 37,
+    "readOnly": true,
+    "createdByThisSession": true
+  },
+  "jvm": {
+    "tests": 1131,
+    "suites": 113,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "0 errors, 120 warnings",
+  "logs": [
+    {
+      "file": "tv4-task5-checks.txt",
+      "sha256": "3a4829968be1263db3c682106c03d36b1c1da468717c2fda361b1e3dd6a9968a",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task5-device.txt",
+      "sha256": "8745b3c266053ca99924cd19f855cc42c528d93c094b56f83ab029ec03437c17",
+      "gradle": null,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 1,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.core.ProductionMetricWiringDeviceTest",
+          "test": "sharedV7KeepsCommentsAndRejectsUnknownScopeWithoutCollecting",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.MetricRoomWorkerDeviceTest",
+          "test": "recreatedWorkerReadsDurableAttemptAndDoesNotRepeatHttp",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.MetricRoomWorkerDeviceTest",
+          "test": "offlineRetryKeepsCollectionIdentityAcrossRoomReopen",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.MetricRoomWorkerDeviceTest",
+          "test": "frozenBridgeCapturesRoomRetainedInputsAndReplaysAfterReopen",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "wrongVersionAndRetiredRevisionRejectBeforeHttp",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "concurrentProbesOnlyOneCanReplacePriorCapability",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "authDiagnosticCommitsBeforeChannelRequiresReconnect",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "sameReferenceNewCredentialRevisionRejectsOldResponse",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "capabilityStorageFailureReturnsUnverifiedAndPreservesOtherCapabilities",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "scopedCredentialFollowerZeroPersistsAndReplayDoesNoHttp",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "failedOrOmittedProbeDoesNotPromoteCapability",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "readCommentsGrantCannotAuthorizeFollowerOrPostMetrics",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "cancellationDuringGetSuppressesLateCallbackAndCapabilityWrite",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "unverifiedDoesNotCallHttpOrPromoteExplorerEvidence",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "initialStorageFailureIsReportedThroughCallback",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "retiredProbeCannotGrantNextRevisionOrOtherOperation",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "collectionEntryAdmissionNeverInfersGrantAndRejectsReconnectedScope",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "probeVersionScopeAndMetadataRejectBeforeHttp",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "explicitNumericProbePersistsCapabilityThenNormalCollectionAndReplayUseSharedStore",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "credentialRevisionChangedDuringGetCannotPromoteOldProbe",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "cancellationBeforeExecutorStartsDoesNotLookupDatabaseOrSendHttp",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "legacyPageGrantUsesVerifiedV27ButStillRequiresFollowerCapability",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "missingPostRootDoesNotPreventGrantedFollowerCollection",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.ChannelMetricBindingDeviceTest",
+          "test": "staleProbeCannotOverwriteNewPermissionDecision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "anotherPostQueryVersionOrMissingRootCannotReuseEvidence",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "exactOwnedTargetAndIndependentMetricGrantAllowZero",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "missingSubmetricGrantDoesNotFallBackToOperationGrant",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "newPermissionDecisionDuringGetIsRetained",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "recreatedDefaultProviderDoesNotInventDurableEvidence",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "concurrentQueryCannotReplaceInFlightTarget",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "verificationStorageFailureIsLocalErrorNotEmptySuccess",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "localIdAndOwnershipEvidenceMustMatchCurrentRoot",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "changedCredentialRevisionDuringGetDiscardsOldResponse",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest",
+          "test": "ownedMetadataAndGenericGrantsCannotAuthorizePostTarget",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest",
+          "test": "realCaptureThroughDefaultBindingAndRestart",
+          "status": -4
+        }
+      ]
+    },
+    {
+      "file": "tv4-task5-replay-checks.txt",
+      "sha256": "b7a0e1694197c6783ce477865cb45ca1ae1c4a82b9ad56b31cd448e8e3b30adf",
+      "gradle": "BUILD SUCCESSFUL",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "tv4-task5-replay-device.txt",
+      "sha256": "3d851f4cf8ef58885fb0db98891420ad9aa4732bf87a840592b62f3bc3c8ecfa",
+      "gradle": null,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.repository.analytics.PublicShareProductionReplayDeviceTest",
+          "test": "realCaptureThroughDefaultBindingAndRestart",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task5-cleanup-device.txt",
+      "sha256": "b62a45cf7c4b5010dfc0cba35a48a1ae0c1e5c53239a887aa60f6b8ae522ae1b",
+      "gradle": null,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.local.SnapshotRoomDeviceTest",
+          "test": "initializationError",
+          "status": -2
+        },
+        {
+          "class": "com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest",
+          "test": "publicationSerializesWithRealChannelInvalidationAndDropsOldRevision",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "tv4-task5-cleanup-rerun.txt",
+      "sha256": "b8ac9fb6a2d3abfb0053327371962ecdc1972be1849b57ef1a5b6fc7cf8db9e0",
+      "gradle": null,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest",
+          "test": "cleanupStorageFailureRollsBackBothTablesThenRetries",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest",
+          "test": "reconnectSamePostRequiresRevalidationAndNeverGrantsOldSnapshotRevision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest",
+          "test": "postOwnershipCheckedAgainWithinAtomicSampleAttemptWrite",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest",
+          "test": "retiredCleanupAfterRestartDeletesEveryNamespaceAndKeepsBAndNextRevision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest",
+          "test": "invalidationSerializesWithCommitAndRejectsLateWrite",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.local.snapshot.SnapshotRoomDeviceTest",
+          "test": "sameRevisionTombstoneCleansOnlyRetiredRevisionAndCanRetry",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.local.analytics.RoomAnalyticsSourceDeviceTest",
+          "test": "publicationSerializesWithRealChannelInvalidationAndDropsOldRevision",
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "counting": "Initial device source392b85d8:36 pass/1 skip. Final33ec0622 changes only exact QA guard; one skipped replay reruns on correct package. No sum with historical live capture/weekly coverage.",
+  "remainingGates": [
+    "PRODUCTION_AUTHORITY_CURRENT",
+    "PROVIDER_REUSE_RIGHTS",
+    "EXACT_LIVE_SOURCE_LINKAGE",
+    "PRODUCTION_CLEANUP_RETRY_RECEIPT"
+  ],
+  "metaCalls": 0,
+  "paidAiCalls": 0,
+  "acceptance": false,
+  "rc": null,
+  "locked": false
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "sp041-target-receipt-checklist/1",
+  "acceptance": false,
+  "liveAuthorizedByThisPacket": false,
+  "historicalEvidence": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-7956946360",
+  "historicalTargetsOnly": [
+    {"platform": "FACEBOOK", "postId": "1427548503779474_122109617565532657", "observedCountE100": 4},
+    {"platform": "INSTAGRAM", "postId": "18111630677338097", "observedCountE100": 4}
+  ],
+  "exactTargetInstallation": {
+    "androidSource": null, "apkSha256": null, "signerSha256": null, "package": null,
+    "device": null, "androidUser": null, "installation": null,
+    "account": null, "channelId": null, "connectionRevision": null,
+    "currentGrantReceipt": null, "currentReadComments": null
+  },
+  "expectedIdSets": {
+    "sourceReceipt": null,
+    "facebookAll": null, "instagramAll": null,
+    "byChannel": null, "byLocalPost": null, "handled": null, "unhandled": null,
+    "reason": "Need scoped expected sets from exact target installation before acceptance; E100 published counts/equality are not a new target ID-set receipt."
+  },
+  "cases": [
+    "channel/post/handled filters return exact scoped expected IDs",
+    "UI refresh reuses queries, zero duplicate IDs, lastAttempt and lastComplete timestamps distinguished",
+    "offline restart preserves cached IDs and last successful timestamp with zero Meta GET",
+    "permission/error/429/cancel/disconnect keep explicit states and reject late callbacks",
+    "VI and EN show loading/no-cache/empty/error/permission/offline consistently"
+  ],
+  "owners": {
+    "Nghi": "build/source/manifest and expected-ID packet on allowed target",
+    "Minh": "exact-APK/current scope/grant/target preflight within existing authorization",
+    "Thien": "target UI/filter/restart receipt and device signoff"
+  },
+  "keptClosed": ["live without exact APK/target/current grant matching permit", "default OAuth re-grant", "acceptance/RC signoff"]
+}

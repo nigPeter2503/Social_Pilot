@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.domain.report.WeeklyReportDuplicateFieldsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-28T04:47:56.854Z" hostname="BOB35306" time="0.027">
+  <properties/>
+  <testcase name="duplicateDecodedNamesAtRootAndEveryStructuredObjectAreRejected" classname="com.socialpilot.app.domain.report.WeeklyReportDuplicateFieldsTest" time="0.023"/>
+  <testcase name="exactlyOneStrictDocumentIsRequiredAndSiblingObjectsKeepTheirOwnNames" classname="com.socialpilot.app.domain.report.WeeklyReportDuplicateFieldsTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

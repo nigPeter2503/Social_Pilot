@@ -1,0 +1,67 @@
+package com.socialpilot.app.ui.goal;
+
+import static org.junit.Assert.*;
+import com.socialpilot.app.data.local.goal.SqlGoalStore;
+import com.socialpilot.app.data.repository.goal.*;
+import com.socialpilot.app.domain.goal.*;
+import com.socialpilot.app.domain.contract.analytics.DashboardQuery;
+import com.socialpilot.app.domain.contract.social.*;
+import java.math.BigDecimal;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.junit.Test;
+
+/** Reviewer-only synthetic probe. No production changes or real authority. */
+public final class GoalListingReviewProbe extends com.socialpilot.app.feature.CandidateDatabaseTest {
+    @Override protected void featureSchema(androidx.sqlite.db.SupportSQLiteDatabase db) {
+        SqlGoalStore.createCandidateSchema(db);
+    }
+    @Test public void oneMissingGoalMustNotHideAHealthySibling() {
+        db.setVersion(13); // Labeled candidate; not production migration proof.
+        var missing=new AtomicBoolean(false);
+        var inputs=new GoalRuntimeFactory.Inputs((scope,revision)->true,
+                (leaf,goal)->new SqlGoalStore.Reference(leaf,"s1","raw","period"),
+                goal->{
+                    if(missing.get()&&goal.goalId.equals("missing"))return null;
+                    var scope=new GoalReadEnvelope.Scope(goal.scope,
+                            new DashboardQuery.ChannelScope(Platform.FACEBOOK,"channel-a",1),AccountType.PAGE,"qa-owner");
+                    return new PersistedGoalReader.Sources(new GoalReadEnvelope.Metadata(goal.goalId,goal.revision,
+                            goal.definition,goal.definitionVersion,goal.unit,scope),Map.of(),List.of(),Map.of());
+                },()->new GoalProgressSubscription.Current("a",1,1796576401000L),changed->()->{},Runnable::run,Runnable::run);
+        var access=GoalRuntimeFactory.bind(db,inputs);assertTrue(access.available());
+        for(String id:List.of("healthy","missing"))
+            assertEquals(GoalRevisionEditor.WriteOutcome.SAVED,access.store().saveRevision(revision(id),0,"a",1));
+        var forms=GoalFormAccess.bind(access,selection->null);
+        var selection=new GoalFormAccess.Selection("channel-a",1,null);
+        assertTrue(forms.list(selection).available());assertEquals(2,forms.list(selection).goals().size());
+        missing.set(true);
+        assertNotNull(access.store().current("healthy"));
+        assertNotNull(inputs.producer().read(access.store().current("healthy")));
+        assertNotNull(inputs.authority().current());
+        var listing=forms.list(selection);
+        // Expected to fail on the reviewed source: one per-goal source miss locks the entire picker.
+        assertTrue("Healthy Goal must remain accessible when sibling producer returns null; actual="+listing,listing.available());
+        assertTrue(listing.goals().stream().anyMatch(goal->goal.goalId().equals("healthy")));
+    }
+    @Test public void productionConsumerBindingsRemainUnavailableWithMissingInputs() {
+        var context=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().getTargetContext();
+        var app=((com.socialpilot.app.SocialPilotApplication)context.getApplicationContext()).container();
+        var oldGoal=app.goalForms;var oldReport=app.weeklyReports;
+        try {
+            app.bindGoalConsumer(null,null);
+            assertFalse(app.goalForms.list(new GoalFormAccess.Selection("channel-a",1,null)).available());
+            assertNull(app.goalForms.prepare(new GoalFormAccess.Selection("channel-a",1,null)));
+            app.bindReportConsumer(null);
+            assertNull(app.weeklyReports.load(null));assertFalse(app.weeklyReports.history(null).available());
+        } finally {app.goalForms=oldGoal;app.weeklyReports=oldReport;}
+    }
+    private static GoalRevisionEditor.CountRevision revision(String id) {
+        long start=1796576400000L;
+        var goal=new GoalDefinition(id,1,"a",1,"follower","v1","COUNT",GoalDefinition.Kind.FOLLOWER_LEVEL,
+                null,List.of("leaf"),null,start,start+604800000L,"Asia/Ho_Chi_Minh",List.of(),start);
+        var sample=new GoalSample("leaf","a",1,"follower","v1","COUNT",goal.kind,new BigDecimal("100"),start,start,start,true,false,false,List.of());
+        var result=new GoalRevisionEditor((r,e,s,c)->GoalRevisionEditor.WriteOutcome.SAVED).saveRevision(
+                new GoalRevisionEditor.Input(goal,"100","101"),0,"a",1,Map.of("leaf",sample),start+1000);
+        assertEquals(GoalRevisionEditor.Status.SAVED,result.status());return result.revision();
+    }
+}

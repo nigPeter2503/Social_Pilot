@@ -63,6 +63,9 @@ public final class FacebookPhotoWorkerDeviceTest {
                 null, "bearer", null, null, Arrays.asList("pages_manage_posts", "pages_read_engagement",
                 "pages_show_list"), "v27.0"));
         String brief = UUID.randomUUID().toString();
+        assertTrue(app.channels.recordCapability(channel.scope,new com.socialpilot.app.domain.contract.social.ChannelCapability(
+                com.socialpilot.app.domain.contract.social.SocialOperation.READ_COMMENTS,
+                com.socialpilot.app.domain.contract.social.CapabilityAvailability.AVAILABLE,null,"2026-12-28T00:00:00Z")));
         String version = UUID.randomUUID().toString();
         ImageStore.Stored image = app.imageStore.save(input.toByteArray());
         SupportSQLiteDatabase db = app.database.getOpenHelper().getWritableDatabase();
@@ -100,6 +103,8 @@ public final class FacebookPhotoWorkerDeviceTest {
                 return;
             }
             assertEquals("SUCCESS", app.database.publishJobs().job(job).state);
+            assertEquals(1,new com.socialpilot.app.data.local.commentsync.CommentRoomStore(app.database).inboxQueries().stream()
+                    .filter(q->q.channelId.equals(channel.scope.channelId)&&q.postId.equals(post)).count());
             assertEquals(4, server.getRequestCount());
             assertEquals("GET", server.takeRequest(2, TimeUnit.SECONDS).getMethod());
             RecordedRequest upload = server.takeRequest(2, TimeUnit.SECONDS);

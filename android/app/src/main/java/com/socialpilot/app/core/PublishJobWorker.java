@@ -59,6 +59,12 @@ public final class PublishJobWorker extends Worker {
         PublishJobDao dao = app.database.publishJobs();
         PublishJobEntity job = dao.job(id);
         if (job == null) return Result.success();
+        if ("SUCCESS".equals(job.state)) {
+            ChannelRepository.Snapshot current = app.channels.find(job.channelId);
+            if (current != null && current.scope.connectionRevision == job.connectionRevision)
+                app.afterPublishedPost(com.socialpilot.app.data.local.publishedpost.PublishedPostScope.from(current.info), job.postId);
+            return Result.success();
+        }
         if ("DISPATCHING".equals(job.state)) {
             dao.markInterrupted(id, job.dispatchId);
             return Result.success();
@@ -133,7 +139,9 @@ public final class PublishJobWorker extends Worker {
         try {
             PublishedPostInput post = publisher.verifyPublishedPost(result,
                     PublishedPostScope.from(channel.info), credential, System.currentTimeMillis());
-            return dao.complete(job.jobId, result, post, app.publishedPosts) != null ? Result.success() : retryRead();
+            if (dao.complete(job.jobId, result, post, app.publishedPosts) == null) return retryRead();
+            app.afterPublishedPost(post.scope, post.externalPostId);
+            return Result.success();
         } catch (IOException readFailed) {
             return retryRead();
         }
