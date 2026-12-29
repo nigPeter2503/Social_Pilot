@@ -6,7 +6,7 @@ Phần chuẩn bị của [SP-030](https://github.com/nigPeter2503/Social_Pilot/
 
 | Trạng thái lượt chính hoặc điều kiện lượt phụ | Quyết định |
 |---|---|
-| `PROVIDER_UNAVAILABLE` hoặc `CONNECTION_FAILED`, terminal xác nhận chưa dispatch, không partial và ledger đã `RELEASED` | Xét tối đa một provider khác cho đúng session/kênh/revision/bước. |
+| `PROVIDER_UNAVAILABLE` hoặc `CONNECTION_FAILED`, terminal xác nhận chưa dispatch, không partial và ledger đã `RELEASED`. Gồm lỗi DNS, TCP, TLS và hết giờ khi còn đang kết nối | Xét tối đa một provider khác cho đúng session/kênh/revision/bước. |
 | Có thể đã dispatch, đã nhận text, kết quả/usage chưa rõ hoặc ghi ledger thất bại | Dừng tự chuyển. Giữ text nhận được, giữ khoản `UNCERTAIN` hoặc khoản còn đang giữ theo ledger. |
 | Người dùng hủy, kết nối đã đổi, budget stop hoặc session/step đã hết hiệu lực | Dừng. Khi tích hợp cần kiểm lại guard dưới cùng vòng đời trước khi tạo attempt. |
 | Provider phụ thiếu key, model/capability/giá chưa xác minh, output cap không đủ hoặc reserve bị từ chối | Gateway trả lý do và không dispatch. |

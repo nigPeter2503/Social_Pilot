@@ -52,6 +52,14 @@ public final class TextRevision {
 
     /** A malformed response is never silently converted into fewer or extra choices. */
     public static List<String> hooks(String json) {
+        if (json == null) throw new IllegalArgumentException("Expected three hooks");
+        json = json.trim();
+        // Accept one whole-response JSON fence, never extract JSON out of surrounding prose.
+        if (json.startsWith("```json\n") || json.startsWith("```json\r\n")) {
+            int firstLine = json.indexOf('\n');
+            if (!json.endsWith("\n```")) throw new IllegalArgumentException("Incomplete JSON fence");
+            json = json.substring(firstLine + 1, json.length() - 4).trim();
+        }
         JsonElement parsed = JsonParser.parseString(json);
         if (!parsed.isJsonArray()) throw new IllegalArgumentException("Expected three hooks");
         JsonArray array = parsed.getAsJsonArray();

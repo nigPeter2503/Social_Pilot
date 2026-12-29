@@ -1,0 +1,57 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/sp_paper">
+  <include android:id="@+id/header" layout="@layout/prototype_header" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="@dimen/sp_page_gutter" android:paddingVertical="20dp"
+        android:divider="@drawable/sp_gap_16" android:showDividers="middle" android:focusableInTouchMode="true">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/aiEditText" android:text="@string/ai_edit_pick"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/aiEditText" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textMultiLine" android:minLines="6" android:gravity="top" android:tag="aiEditText" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/aiEditStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:tag="aiEditStatus"
+            android:accessibilityLiveRegion="polite" android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/aiEditInstruction" android:text="@string/ai_edit_instruction"
+            android:textAppearance="@style/TextAppearance.SocialPilot.Label" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+          <com.google.android.material.textfield.TextInputEditText android:id="@+id/aiEditInstruction" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:inputType="textCapSentences" android:hint="@string/ai_edit_instruction_hint" />
+        </com.google.android.material.textfield.TextInputLayout>
+      </LinearLayout>
+      <com.google.android.material.button.MaterialButton android:id="@+id/aiEditRewrite"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ai_edit_rewrite" android:tag="aiEditRewrite" app:icon="@drawable/sp_spark" app:iconGravity="textStart" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:text="@string/ai_edit_other" android:accessibilityHeading="true" android:paddingBottom="8dp" />
+        <include android:id="@+id/aiEditHooks" layout="@layout/item_link_row" />
+        <include android:id="@+id/aiEditImage" layout="@layout/item_link_row" />
+      </LinearLayout>
+      <com.google.android.material.button.MaterialButton android:id="@+id/aiEditCancel" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ai_edit_stop" android:tag="aiEditCancel" />
+      <LinearLayout android:id="@+id/aiEditResult" style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Section" android:text="@string/ai_edit_suggestion" android:accessibilityHeading="true" />
+        <LinearLayout android:id="@+id/aiEditChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:tag="aiEditChoices"
+            android:orientation="vertical" android:divider="@drawable/sp_gap_8" android:showDividers="middle" />
+        <TextView android:id="@+id/aiEditSuggestion" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Body" />
+        <ImageView android:id="@+id/aiEditPreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true"
+            android:contentDescription="@string/editor_image_preview" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/aiEditApply"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ai_edit_apply" android:tag="aiEditApply" />
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:text="@string/ai_edit_help" />
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

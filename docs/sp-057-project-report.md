@@ -2,7 +2,7 @@
 
 Bản dự thảo do Nguyễn Đức Đạt lập ngày 01/12/2026 cho [SP-057](https://github.com/nigPeter2503/Social_Pilot/issues/59). Cập nhật ngày 11/12/2026 theo `main` tại [`6939a62a`](https://github.com/nigPeter2503/Social_Pilot/commit/6939a62afb22adf01c04f87620819b6afd7c9537). Mỗi ca kiểm dưới đây giữ revision của hồ sơ gốc. Số giờ thực tế của từng thành viên đang chờ nguồn xác nhận.
 
-> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi đến ngày 25/12/2026 nằm ở mục Cập nhật ngày 25/12/2026. Mục Cập nhật ngày 26/12/2026 là trạng thái mới nhất.
+> [Working update · 2026-12-15](evidence/sp-057-working-update-2026-12-15.md) covers main `1580f453`, the provisional SP-056 counts and additional offline checks. Các thay đổi sau đó nằm ở các mục Cập nhật ngày 25/12, 26/12 và 27/12/2026. Mục ngày 27/12 là trạng thái mới nhất.
 
 ## Sản phẩm và cách tái lập
 
@@ -109,6 +109,36 @@ Còn thiếu để khóa báo cáo:
 | APK của RC, SHA-256, signer, kết quả cài mới và nâng cấp | Thiện |
 | Ma trận đã khóa, danh sách hạn chế và video | Nghị |
 | Giờ thực tế có nguồn, hoặc xác nhận chưa có số liệu | Cả bốn thành viên |
+
+## Cập nhật ngày 27/12/2026
+
+Đối chiếu với `main` [`9ebf2c1c`](https://github.com/nigPeter2503/Social_Pilot/commit/9ebf2c1c). Room vẫn ở v11, CI Android và backend đạt trên commit này. Mười PR dưới đây vào `main` trong ngày 27/12. Cột cuối lấy từ review có trạng thái approve trên GitHub.
+
+| PR | Tác giả | Nội dung | Người approve |
+|---|---|---|---|
+| [#149](https://github.com/nigPeter2503/Social_Pilot/pull/149) | Nghị | Phân loại comment offline và lõi trả lời đã duyệt, SP-043 | Thiện, Đạt |
+| [#150](https://github.com/nigPeter2503/Social_Pilot/pull/150) | Nghị | Kiểm phiên bản nguồn và tính tiến độ mục tiêu, SP-048 | Thiện, Minh |
+| [#167](https://github.com/nigPeter2503/Social_Pilot/pull/167) | Nghị | Kết toán quota chung, khóa định danh và client giờ UTC cho reply, SP-043 | Thiện, Minh |
+| [#170](https://github.com/nigPeter2503/Social_Pilot/pull/170) | Thiện | Giao diện mô tả ảnh theo phiên bản, SP-039 | Đạt, Minh |
+| [#171](https://github.com/nigPeter2503/Social_Pilot/pull/171) | Đạt | Ghim model Gemini ứng viên cho văn bản, SP-028 | Nghị, Minh |
+| [#172](https://github.com/nigPeter2503/Social_Pilot/pull/172) | Đạt | Giữ trước và kết toán chi phí ảnh theo token, SP-032 | Thiện, Nghị |
+| [#173](https://github.com/nigPeter2503/Social_Pilot/pull/173) | Minh | Endpoint giờ UTC ở backend, mặc định tắt, SP-024 | Nghị, Đạt |
+| [#174](https://github.com/nigPeter2503/Social_Pilot/pull/174) | Thiện | Hồ sơ bàn giao consumer và mẫu packet QA, SP-058 | Nghị, Minh |
+| [#176](https://github.com/nigPeter2503/Social_Pilot/pull/176) | Đạt | Thử lại từng kênh sau khôi phục và kiểm rò key, SP-033/034 | Nghị, Minh |
+| [#177](https://github.com/nigPeter2503/Social_Pilot/pull/177) | Đạt | Cập nhật báo cáo đến ngày 26/12, SP-057 | Nghị, Minh |
+
+PR còn mở vào thời điểm đối chiếu:
+
+| Thành viên | PR còn mở |
+|---|---|
+| TV1 · Minh | [#179](https://github.com/nigPeter2503/Social_Pilot/pull/179) model văn bản và giá Standard, SP-028 |
+| TV2 · Đạt | [#175](https://github.com/nigPeter2503/Social_Pilot/pull/175) đổi cỡ ảnh theo preset, SP-032. [#182](https://github.com/nigPeter2503/Social_Pilot/pull/182) tắt reasoning cho Luna, SP-028. [#183](https://github.com/nigPeter2503/Social_Pilot/pull/183) cỡ, chất lượng và trần token của ảnh Flare, SP-032 |
+| TV3 · Thiện | [#180](https://github.com/nigPeter2503/Social_Pilot/pull/180) giữ Luna trong bậc giá đã hỗ trợ, SP-028. [#181](https://github.com/nigPeter2503/Social_Pilot/pull/181) trần output của editor theo model, SP-039 |
+| TV4 · Nghị | [#151](https://github.com/nigPeter2503/Social_Pilot/pull/151) auto reply, SP-044. [#152](https://github.com/nigPeter2503/Social_Pilot/pull/152) báo cáo tuần, SP-050. [#153](https://github.com/nigPeter2503/Social_Pilot/pull/153) ma trận SP-056 |
+
+#149, #150 và #167 đưa mã ứng viên vào `main`. App production chưa tạo kho reply hay client giờ UTC, auto reply vẫn tắt. Mô tả của mười PR trên không ghi lượt gọi provider AI thật nào.
+
+Ma trận SP-056 tại head `870ff421` của #153 giữ số đếm ngày 26/12: trong 44 yêu cầu bắt buộc có 0 đạt, 19 một phần, 5 bị chặn, 20 chưa kết luận. RC null và ma trận chưa khóa. Bốn đầu vào còn thiếu để khóa báo cáo giữ nguyên như bảng cuối mục ngày 26/12.
 
 ## Chốt báo cáo và bàn giao
 

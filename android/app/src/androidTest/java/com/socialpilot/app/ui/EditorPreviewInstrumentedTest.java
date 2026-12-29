@@ -94,7 +94,7 @@ public final class EditorPreviewInstrumentedTest {
                 assertNotNull("Instagram form did not open", form);
                 instrumentation.runOnMainSync(() -> {
                     try {
-                        assertEquals(View.VISIBLE, form.findViewById(R.id.settingsPanel).getVisibility());
+                        assertEquals(View.VISIBLE, form.findViewById(R.id.publishPanel).getVisibility());
                         EditText captionInput = form.findViewById(R.id.instagramCaption);
                         EditText imageInput = form.findViewById(R.id.instagramImageUrl);
                         assertEquals(caption, captionInput.getText().toString());
@@ -152,9 +152,8 @@ public final class EditorPreviewInstrumentedTest {
             if (retry) {
                 activity.onActivity(screen -> {
                     assertEquals(View.GONE, screen.findViewById(R.id.publishVersion).getVisibility());
-                    TextView status = screen.findViewById(R.id.publishStatus);
-                    assertEquals(screen.getString(R.string.editor_publish_instagram_url),
-                            status.getText().toString());
+                    // The Instagram target has no version yet, so the posting hint waits for an approved one.
+                    assertEquals(View.GONE, screen.findViewById(R.id.publishStatus).getVisibility());
                     assertTrue(screen.findViewById(R.id.editorFacebook).performClick());
                 });
                 await(activity, true);
@@ -164,7 +163,7 @@ public final class EditorPreviewInstrumentedTest {
                 activity.onActivity(screen -> {
                     TextView button = screen.findViewById(R.id.publishVersion);
                     String label = retry ? screen.getString(R.string.editor_publish_retry)
-                            : screen.getString(R.string.sp_editor_queue_version, 1);
+                            : screen.getString(R.string.sp_editor_queue_version);
                     actionReady[0] = button.isEnabled() && label.contentEquals(button.getText());
                 });
                 if (!actionReady[0]) Thread.sleep(25);

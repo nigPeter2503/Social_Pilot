@@ -69,7 +69,7 @@ public final class CandidateReplyDispatcher {
         var result=new ReplyCompletion();
         var once=new AtomicBoolean();
         synchronized (scopeLock) {
-            var reserved=store.reserve(draftId,approvedVersion,attemptId,identity,reservation);
+            var reserved=store.reserveAfterUserApproval(draftId,approvedVersion,attemptId,identity,reservation);
             if(reserved==null)return ReplySendResult.of(Outcome.BLOCKED);
             dispatch=store.transition(reserved,ReplyDispatchFence.Event.DISPATCH);
             if(dispatch==null){

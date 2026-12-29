@@ -1,0 +1,21 @@
+{
+  "schema": "sp048-producer-packet/1",
+  "mode": "REQUIRED_REAL_INPUTS_NOT_COLLECTED",
+  "acceptance": false,
+  "decision": {"platform": "FACEBOOK", "accountType": "PAGE", "demoDecisionRevision": 2,
+    "kind": "FOLLOWER_LEVEL", "sourceMetric": "FOLLOWER_COUNT", "sourceKind": "GAUGE", "aggregation": "LATEST",
+    "unit": "COUNT", "zone": "Asia/Ho_Chi_Minh", "durationDays": 7, "targetFormula": "validBaseline + 1"},
+  "currentInstallationScope": null,
+  "goalId": null, "goalRevision": null, "start": null, "end": null,
+  "definitionId": null, "definitionVersion": null,
+  "baseline": {"value": null, "observedAt": null, "collectedAt": null, "leafId": null,
+    "snapshotId": null, "collectionId": null, "attemptId": null, "sourceRef": null, "quality": null, "freshness": null, "reuseRights": null},
+  "current": {"value": null, "observedAt": null, "collectedAt": null, "leafId": null,
+    "snapshotId": null, "collectionId": null, "attemptId": null, "sourceRef": null, "quality": null, "freshness": null, "reuseRights": null},
+  "requirements": ["baseline at/before start and sufficiently fresh", "start when baseline valid and Goal created",
+    "current from separate collection inside period on identical scope/revision", "exact producer definition/version/provenance/quality/IDs",
+    "missing proof stays UNKNOWN; no default baseline from 21 December"],
+  "owners": {"Nghi": "producer binding/start-end/source packet", "Minh": "current source rights/authority", "Thien": "form and observe UI"},
+  "productionSchemaRegistered": false,
+  "migrationGate": "reply v12 merged, then Goal entities/export/production12→13 validation"
+}

@@ -16,6 +16,8 @@ import com.socialpilot.app.data.local.snapshot.SnapshotRoomQueries;
 import com.socialpilot.app.data.local.snapshot.SnapshotSchema;
 import com.socialpilot.app.data.local.analytics.*;
 import com.socialpilot.app.data.ai.pipeline.AgentDao;
+import com.socialpilot.app.data.local.reply.ReplyTables;
+import com.socialpilot.app.data.local.reply.ReplySchema;
 
 @Database(entities = {DraftEntity.class, ChannelEntity.class, ChannelSecretCleanup.class,
         BriefEntity.class, BriefSourceEntity.class, BriefTargetEntity.class,
@@ -25,8 +27,12 @@ import com.socialpilot.app.data.ai.pipeline.AgentDao;
         SnapshotRows.Definition.class, SnapshotRows.Header.class, SnapshotRows.Sample.class,
         SnapshotRows.Attempt.class, ProjectionCommit.class, ProjectionExecution.class,
         AgentDao.Session.class, AgentDao.Step.class, AgentDao.Content.class, AgentDao.Retirement.class,
-        VersionMediaEntity.class},
-        version = 11, exportSchema = true)
+        VersionMediaEntity.class, ReplyTables.Draft.class, ReplyTables.Approval.class,
+        ReplyTables.Attempt.class, ReplyTables.Payload.class, ReplyTables.Claim.class,
+        ReplyTables.Receipt.class, ReplyTables.Bucket.class, ReplyTables.Reservation.class,
+        ReplyTables.Config.class, ReplyTables.AutoAttempt.class, ReplyTables.Marker.class,
+        ReplyTables.Cleanup.class, ReplyTables.CleanupAttempt.class, ReplyTables.TrustedUtc.class},
+        version = 12, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements CommentRoomStore.Schema, RoomSnapshotDao.Schema,
         RoomAnalyticsSource.Schema, DurableProjectionPlanner.Schema, AgentDao.Schema {
     public static final String FILE_NAME = "socialpilot.db";
@@ -42,8 +48,18 @@ public abstract class AppDatabase extends RoomDatabase implements CommentRoomSto
         return Room.databaseBuilder(context, AppDatabase.class, name)
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5,
                         MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10,
-                        MIGRATION_10_11);
+                        MIGRATION_10_11, MIGRATION_11_12)
+                .addCallback(new RoomDatabase.Callback() {
+                    @Override public void onCreate(@NonNull SupportSQLiteDatabase db) {
+                        ReplySchema.installConstraints(db);
+                    }
+                });
     }
+    public static final Migration MIGRATION_11_12 = new Migration(11, 12) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            ReplySchema.migrate11To12(db);
+        }
+    };
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
             db.execSQL("CREATE TABLE channels (channelId TEXT NOT NULL PRIMARY KEY, platform TEXT NOT NULL,"

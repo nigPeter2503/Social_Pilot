@@ -149,6 +149,16 @@ public final class BriefFormInstrumentedTest {
         return null;
     }
 
+    private static java.util.List<TextView> labels(android.view.ViewGroup group) {
+        java.util.List<TextView> found = new java.util.ArrayList<>();
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View child = group.getChildAt(index);
+            if (child instanceof TextView) found.add((TextView) child);
+            else if (child instanceof android.view.ViewGroup) found.addAll(labels((android.view.ViewGroup) child));
+        }
+        return found;
+    }
+
     @Test public void savingThenRotatingDoesNotDuplicateBrief() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         BriefDao dao = ((SocialPilotApplication) context.getApplicationContext())
@@ -182,8 +192,7 @@ public final class BriefFormInstrumentedTest {
                     for (int index = 0; index < cards.getChildCount(); index++) {
                         LinearLayout card = (LinearLayout) cards.getChildAt(index);
                         if (!topic.contentEquals(((TextView) card.getChildAt(0)).getText())) continue;
-                        for (int child = 1; child < card.getChildCount(); child++) {
-                            TextView label = (TextView) card.getChildAt(child);
+                        for (TextView label : labels(card)) {
                             if (label.getText().equals(screen.getText(R.string.sp_brief_show_details))) label.performClick();
                             String text = label.getText().toString();
                             visible[0] |= label.getVisibility() == View.VISIBLE
