@@ -180,6 +180,31 @@ public final class ReplyCleanupDeviceTest {
         assertEquals(1,stores.quota.held(bucket()));
     }
 
+    @Test public void proofExpiringWhileWaitingForScopeLockCannotPurge() throws Exception {
+        reserve("waiting-proof","a",1,true);journal.retire("a",1,FIRST);
+        var fresh=proof(FIRST.plusSeconds(31*86400L),FIRST,true);
+        var executor=java.util.concurrent.Executors.newSingleThreadExecutor();
+        var worker=new java.util.concurrent.atomic.AtomicReference<Thread>();
+        try {
+            java.util.concurrent.Future<Integer> pending;
+            synchronized(stores.binding.scopeLock){
+                pending=executor.submit(()->{worker.set(Thread.currentThread());return journal.purge(fresh,FIRST);});
+                long deadline=android.os.SystemClock.elapsedRealtime()+5000;
+                while((worker.get()==null||worker.get().getState()!=Thread.State.BLOCKED)
+                        &&android.os.SystemClock.elapsedRealtime()<deadline)Thread.sleep(5);
+                assertNotNull(worker.get());assertEquals(Thread.State.BLOCKED,worker.get().getState());
+                elapsed.addAndGet(1_000_000_000L);
+            }
+            var failure=assertThrows(java.util.concurrent.ExecutionException.class,
+                    ()->pending.get(10,java.util.concurrent.TimeUnit.SECONDS));
+            assertTrue(failure.getCause() instanceof IllegalStateException);
+            assertEquals(1,number(db,"SELECT COUNT(*) FROM reply_cleanup_pending"));
+            assertEquals(1,stores.quota.held(bucket()));
+        } finally {
+            executor.shutdownNow();assertTrue(executor.awaitTermination(10,java.util.concurrent.TimeUnit.SECONDS));
+        }
+    }
+
     @Test public void processRestartRecoversPrivateCleanupWithoutExtendingFirstDisconnect(){
         var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         if(!"recover".equals(phase)){
