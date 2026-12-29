@@ -1,6 +1,6 @@
 {
   "schema": "tv4-evaluation-runner/1",
-  "recordedUtc": "2026-12-29T14:59:53.435Z",
+  "recordedUtc": "2026-12-29T15:01:07.904Z",
   "tasks": [
     1,
     2
@@ -169,7 +169,19 @@
       "wifi": 1
     },
     "evalPackageForceStopped": true,
-    "emulatorRetainedForNextAuthorizedReport14Task": true,
+    "emulatorRetainedForNextTask": false,
+    "cleanup": {
+      "pid": 24152,
+      "startTicks": "639341523603570330",
+      "utc": "2026-12-29T15:00:39.9609396Z",
+      "restoredAirplane": "0",
+      "restoredWifi": "1",
+      "liveAvdVerified": true,
+      "stopCommandSucceeded": true,
+      "pathVerified": true,
+      "hostVolumeChanged": false,
+      "argumentsVerified": true
+    },
     "hostVolumeChanged": false
   },
   "live": {
@@ -368,6 +380,11 @@
       "file": "eval-apk-final-equality.json",
       "bytes": 45,
       "sha256": "c033b468786c59cdd0458fb47354388d55efda18d4708f2b5d59898ec03f7dbc"
+    },
+    {
+      "file": "cleanup.json",
+      "bytes": 302,
+      "sha256": "1afaefbc19ccfe9f85959aea4281aa06ee9d764614b448ca91b42cc7cc8750ce"
     }
   ],
   "acceptance": false,

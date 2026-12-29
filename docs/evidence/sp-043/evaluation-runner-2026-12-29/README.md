@@ -19,6 +19,6 @@ The initial15test RED run failed explicit unimplemented setup, not15old product 
 
 The first native invocation completed0methods: Android exit-info reports LOW_MEMORY,pid3717,rss117MB; same binaries passed after build/cold boot settled. UWB service boot aborts are not app-cause evidence. Raw logs/APKs stay local; the receipt's hashes do not imply public artifact downloads.
 
-The evaluation QA package was force-stopped. The owned emulator remains offline for the immediately following authorized Report14 task; original guest network0/1 is recorded and final shared-session cleanup belongs to the execution report. Host volume/user apps/data unchanged.
+The evaluation QA package was force-stopped. PID/start ticks/path/arguments/live AVD ownership checks passed; original guest network0/1 was restored and the owned emulator was stopped. Host volume/user apps/data unchanged. Report14 is an independent task and is not implemented by this PR.
 
 **Real AI calls/spend0, AutoOFF, default runner not bound.** M2 still supplies actual project/key binding,tier,quota and separate evaluation/report permits. No permission is inferred from the approved0.75USD/100budget or registry/corpus metadata. Production source/reuse/time authority and commonRC/video are independent gates. No self merge; rc=null,locked=false,acceptance=false,actual hours chưa có số liệu.
