@@ -19,6 +19,7 @@ public final class FacebookOAuthUrlBuilder {
         if (properties.isCommentReadEnabled() || facebookReplyEnabled) {
             scopes += instagram ? ",instagram_manage_comments" : ",pages_read_user_content";
         }
+        if (instagram && properties.isInstagramInsightsEnabled()) scopes += ",instagram_manage_insights";
         if (facebookReplyEnabled) scopes += ",pages_manage_engagement";
         if (properties.isBusinessManagedPage()) scopes += ",business_management";
         return UriComponentsBuilder.fromUriString("https://www.facebook.com")
