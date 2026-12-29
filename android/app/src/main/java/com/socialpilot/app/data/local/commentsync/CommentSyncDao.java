@@ -6,6 +6,9 @@ import com.socialpilot.app.data.local.commentsync.CommentTables.*;
 
 @Dao
 public interface CommentSyncDao {
+    @Query("SELECT p.payload FROM published_posts p JOIN channels c ON c.channelId=p.channelId "
+            + "WHERE c.status='CONNECTED' AND c.platform IN ('FACEBOOK','INSTAGRAM') ORDER BY p.id")
+    List<String> inboxPostPayloads();
     // Read-only discovery: no schema/version change. Retired connections never enter the inbox.
     @Query("SELECT q.fingerprint FROM comment_queries q JOIN channels c ON c.channelId=q.channelId"
             + " WHERE c.connectionRevision=q.revision AND c.status!='DISCONNECTED'"
@@ -21,6 +24,15 @@ public interface CommentSyncDao {
     @Query("SELECT * FROM comments WHERE platform=:platform AND channelId=:channel AND commentId=:id")
     Comment comment(String platform, String channel, String id);
     @Upsert void save(Comment comment);
+
+    @Query("UPDATE comments SET handled=:handled WHERE platform=:platform AND channelId=:channel "
+            + "AND revision=:revision AND commentId=:id AND localPostId=:post "
+            + "AND EXISTS(SELECT 1 FROM channels c WHERE c.channelId=:channel AND c.platform=:platform "
+            + "AND c.connectionRevision=:revision AND c.status='CONNECTED') "
+            + "AND EXISTS(SELECT 1 FROM comment_membership m JOIN comment_queries q ON q.fingerprint=m.fingerprint "
+            + "WHERE m.commentId=:id AND q.fingerprint=:query AND q.channelId=:channel "
+            + "AND q.revision=:revision AND q.localPostId=:post)")
+    int markHandled(String platform,String channel,long revision,String id,String post,String query,boolean handled);
 
     @Insert(onConflict = OnConflictStrategy.IGNORE) void remember(QueryState query);
     @Query("SELECT definition FROM comment_queries WHERE fingerprint=:fingerprint")

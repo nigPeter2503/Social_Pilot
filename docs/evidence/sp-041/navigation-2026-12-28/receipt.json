@@ -1,0 +1,255 @@
+{
+  "schema": "sp041-navigation-execution/1",
+  "recordedUtc": "2026-12-28T04:22:45.861Z",
+  "base": "13b00a7d2485a8d49b9ab672f6fa13cb522411c9",
+  "main": "4e3f66420cb06d847aebfffc37b0e9f7280eb797",
+  "executionSource": "10499c6e5624fae08b6acfa48855f0bd116db23e",
+  "package": "com.socialpilot.app.qa.nghiinboxnav",
+  "environment": {
+    "avd": "Pixel_9",
+    "serial": "emulator-5560",
+    "api": 37,
+    "readOnly": true,
+    "noSnapshot": true,
+    "noAudio": true,
+    "createdBySession": true,
+    "emulatorPid": 26908,
+    "effectiveGuestMemTotalKb": 4006168,
+    "initialHostFreeKb": 950940,
+    "afterIdleQaDaemonStopHostFreeKb": 2734252,
+    "initialProcessDeaths": "LOW_MEMORY before method completion; device.txt/nav-only.txt and exit-info.txt preserved",
+    "changeBeforeRerun": "Only idle Gradle8.13 QA daemon23720 stopped; same AVD/APK, no user app killed"
+  },
+  "checks": {
+    "command": "gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug '-PsocialpilotQaSuffix=.qa.nghiinboxnav' --offline --console=plain",
+    "jvm": {
+      "tests": 1131,
+      "suites": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": "0 errors, 120 warnings"
+  },
+  "artifacts": [
+    {
+      "role": "APK",
+      "file": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "6b733ba358ce752865ec3a0b9d65c3c3369cbe2c402ce1acdc6fe02c5a3a4962",
+      "committed": false
+    },
+    {
+      "role": "testAPK",
+      "file": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "53353064a4d5b7ca6a6f5578a958867c96e657b3787278bff5eef440ebc66b0d",
+      "committed": false
+    }
+  ],
+  "logs": [
+    {
+      "file": "checks.txt",
+      "rawCaptureSha256": "6e1f37714c9ea994660af5136ce500e688b4b07f69b0a87ed37909773c3f357d",
+      "contentSha256": "bfd577bc9c3778fdd518e5f449518445ef34943c8deee8c8782a381676d6528f",
+      "hashNormalization": "UTF8-LF",
+      "build": "BUILD FAILED",
+      "processCrashed": false,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "checks-rerun.txt",
+      "rawCaptureSha256": "ac186125a541e6ae23b65ec0104b40b2f85d3918e0229ce8541a7825084d7353",
+      "contentSha256": "1daad7c5c5e7d1e64f2ce2daf6aef3bfc84beaa245a3bdcdc0dbf0fe55dfe45a",
+      "hashNormalization": "UTF8-LF",
+      "build": "BUILD SUCCESSFUL",
+      "processCrashed": false,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "device.txt",
+      "rawCaptureSha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "contentSha256": "cc376fcd260b55a01f82c04af5e0a9ead88516f600131a38bdea1a3e05b10a8d",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "exit-info.txt",
+      "rawCaptureSha256": "977aa67292643ac518f764c6fc059d4a5a9f7915bdfb62db42ef92a0f507e0f4",
+      "contentSha256": "d7b738115be36882595ff6d799667c2a4233034b260639ca82281e6ce11445a6",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": false,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "nav-only.txt",
+      "rawCaptureSha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94",
+      "contentSha256": "cc376fcd260b55a01f82c04af5e0a9ead88516f600131a38bdea1a3e05b10a8d",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": true,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "methods": []
+    },
+    {
+      "file": "nav-rerun.txt",
+      "rawCaptureSha256": "d69860e5607718e10362179accbd4e9478f4a91bfc62c8a07d7ac5dfd43baebf",
+      "contentSha256": "13d5f2d8009fda69ab5ab42072d7b0dd63a7d946373553a4ab41ac723f658c02",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": false,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "mainNavigationOpensInbox",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "final-device.txt",
+      "rawCaptureSha256": "daa12360fdc44b4555ec3961e817bb0e5114f6911058312c44cc4f49d6eae0c4",
+      "contentSha256": "8ccc2346a1c27eacdf93995262aeacfa08f2c263833f4f9aa6e27a33c4689fa7",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": false,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.repository.InboxBootstrapDeviceTest",
+          "test": "missingPermissionAndRetiredPostCannotBootstrapNewRevision",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxDiscoveryDeviceTest",
+          "test": "onlyCurrentRevisionNonDisconnectedQueriesAreDiscovered",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+          "test": "threeFiltersReturnExactIdsWithReauthAndCleanupKeepsOtherChannel",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.InboxCacheDeviceTest",
+          "test": "cacheAndTimestampsSurviveNewProcessOffline",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.core.ProductionCommentWiringDeviceTest",
+          "test": "applicationProvidesProductionRepositoryToWorker",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "englishStateMatrixAndScopedRows",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "recreateRetainsExactEmptyFiltersAndDoesNotAttachRefresh",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "vietnameseStateMatrixAndScopedRows",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "stopRejectsQueuedLoadsAndReattachDoesNotDispatchRefresh",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "channelInvalidationClearsRenderedOldScopeBeforeReload",
+          "status": 0
+        },
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "mainNavigationOpensInbox",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "seed.txt",
+      "rawCaptureSha256": "0c0202be59ad52b84fa18ab5c120aa07d148a9c57c6b7b4d230e064e8b7f91c9",
+      "contentSha256": "60abb0afd69a4610b5972e5a04038e99260efba5ffd37b50143c0b0aa03ee616",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": false,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        }
+      ]
+    },
+    {
+      "file": "recover.txt",
+      "rawCaptureSha256": "a679794ba6fd62e5b0efda22207bbd74d3f263043f7e62cf210677dbec00e290",
+      "contentSha256": "e204b1924002eaa1cdbeb1a6336cc0371b5a589486bf93a6edc51638012c69ec",
+      "hashNormalization": "UTF8-LF",
+      "build": null,
+      "processCrashed": false,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        {
+          "class": "com.socialpilot.app.ui.inbox.InboxUiDeviceTest",
+          "test": "processRestartRetainsFiltersWithNewPid",
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "counting": "Navigation-only rerun overlaps final13; never sum. Seed/recover are phases of one additional process-restart identity; no-phase return excluded from13.",
+  "reusedEvidence": "Worker/offline queue-resume155ea2ab historical, not rerun on10499c6e; production code unchanged.",
+  "remainingGates": [
+    "exact target APK/install/current read grant and expected native IDs",
+    "thread-real filter/refresh/timestamp/offline receipts",
+    "common RC/signoff"
+  ],
+  "metaCalls": 0,
+  "paidAiCalls": 0,
+  "autoEnabled": false,
+  "acceptance": false,
+  "rc": null,
+  "locked": false
+}

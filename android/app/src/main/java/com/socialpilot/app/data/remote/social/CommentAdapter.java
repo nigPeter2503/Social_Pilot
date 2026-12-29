@@ -62,6 +62,8 @@ public abstract class CommentAdapter {
         public final int maxPageSize;
         public final Map<String, ItemEvidence> itemEvidence;
         public final PermissionEvidence permissionEvidence;
+        /** Current-grant first-page verification only; never a persisted AVAILABLE capability. */
+        public final boolean firstReadProbe;
 
         public Binding(ChannelInfo channel, CommentPageRequest scope, ChannelCapability read,
                 ChannelCapability reply, String bindingId, String postThreadEvidenceRef,
@@ -72,6 +74,14 @@ public abstract class CommentAdapter {
         public Binding(ChannelInfo channel, CommentPageRequest scope, ChannelCapability read,
                 ChannelCapability reply, String bindingId, String postThreadEvidenceRef,
                 int maxPageSize, Map<String, ItemEvidence> itemEvidence, PermissionEvidence permissionEvidence) {
+            this(channel, scope, read, reply, bindingId, postThreadEvidenceRef, maxPageSize, itemEvidence,
+                    permissionEvidence, false);
+        }
+
+        public Binding(ChannelInfo channel, CommentPageRequest scope, ChannelCapability read,
+                ChannelCapability reply, String bindingId, String postThreadEvidenceRef,
+                int maxPageSize, Map<String, ItemEvidence> itemEvidence, PermissionEvidence permissionEvidence,
+                boolean firstReadProbe) {
             this.channel = Objects.requireNonNull(channel, "channel");
             this.scope = Objects.requireNonNull(scope, "scope");
             readCapability = Objects.requireNonNull(read, "read");
@@ -89,6 +99,7 @@ public abstract class CommentAdapter {
             }
             this.itemEvidence = Collections.unmodifiableMap(copy);
             this.permissionEvidence = permissionEvidence;
+            this.firstReadProbe = firstReadProbe;
         }
     }
 
@@ -240,7 +251,9 @@ public abstract class CommentAdapter {
         if (b.readCapability.operation != SocialOperation.READ_COMMENTS
                 || b.replyCapability.operation != SocialOperation.REPLY_COMMENT) return fail(Failure.SCOPE_MISMATCH);
         CapabilityAvailability availability = b.readCapability.availability;
-        if (availability != CapabilityAvailability.AVAILABLE) {
+        boolean probe = b.firstReadProbe && availability == CapabilityAvailability.UNVERIFIED
+                && CommentContinuation.isFirstPage(r) && b.postThreadEvidenceRef != null;
+        if (availability != CapabilityAvailability.AVAILABLE && !probe) {
             SocialError error = availability == CapabilityAvailability.PERMISSION_REQUIRED
                     ? new SocialError(SocialError.Code.PERMISSION_REQUIRED, SocialError.NextAction.RESOLVE_PERMISSION)
                     : availability == CapabilityAvailability.UNSUPPORTED
@@ -256,11 +269,17 @@ public abstract class CommentAdapter {
         Binding current = connections.current(r.channelId);
         CommentPageResult denied = admission(r, current);
         if (denied != null) return denied;
+        // ConnectionSource still validates the complete pinned grant and owned target.
+        // A sibling first-page request can promote only the read capability during this GET.
+        boolean promoted = sent.firstReadProbe && !current.firstReadProbe
+                && sent.readCapability.availability == CapabilityAvailability.UNVERIFIED
+                && current.readCapability.availability == CapabilityAvailability.AVAILABLE;
         if (!Objects.equals(sent.channel.tokenReference, current.channel.tokenReference)
                 || !sent.bindingId.equals(current.bindingId)
                 || !Objects.equals(sent.postThreadEvidenceRef, current.postThreadEvidenceRef)
                 || sent.maxPageSize != current.maxPageSize
-                || !sameCapability(sent.readCapability, current.readCapability)
+                || !promoted && (sent.firstReadProbe != current.firstReadProbe
+                    || !sameCapability(sent.readCapability, current.readCapability))
                 || !sameCapability(sent.replyCapability, current.replyCapability)
                 || sent.permissionEvidence != current.permissionEvidence
                 || !sent.itemEvidence.equals(current.itemEvidence)) return fail(Failure.SCOPE_MISMATCH);

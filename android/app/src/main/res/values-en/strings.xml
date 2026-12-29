@@ -442,4 +442,7 @@
   <string name="editor_caption_invalid">The text needs 1 to 2,200 characters. You can save a longer draft, but shorten it before approval.</string>
   <string name="editor_image_profile_invalid">Image outside publishing limits: %1$s · %2$d bytes · %3$d × %4$d px</string>
   <string name="editor_image_profile_help">The image must be a JPEG or PNG, up to 10 MB.</string>
+  <string name="inbox_mark">Mark handling status…</string>
+  <string name="inbox_mark_handled">Handled (marked by you)</string>
+  <string name="inbox_mark_unhandled">Not handled</string>
 </resources>

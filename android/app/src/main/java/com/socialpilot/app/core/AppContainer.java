@@ -63,6 +63,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class AppContainer {
+    private final Context contextForComments;
     public com.socialpilot.app.data.repository.commentai.ReplyDraftAccess replyDrafts = com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.unavailable();
     public com.socialpilot.app.data.repository.commentai.ReplySendAccess replySender = com.socialpilot.app.data.repository.commentai.ReplySendAccess.unavailable();
     public com.socialpilot.app.data.repository.commentai.SelectedCommentContext.Authority replyContextAuthority = facts -> null;
@@ -116,7 +117,13 @@ public final class AppContainer {
 
     public AppContainer(Context context, MetricCollectionCoordinator collector,
             AnalyticsProductionFactory.Provider analyticsProvider) {
+        this(context, collector, analyticsProvider, null);
+    }
+
+    AppContainer(Context context, MetricCollectionCoordinator collector,
+            AnalyticsProductionFactory.Provider analyticsProvider, InstagramGraphClient testGraph) {
         Context app = context.getApplicationContext();
+        contextForComments = app;
         database = AppDatabase.open(app);
         drafts = new DraftRepository(database.drafts(), io);
         briefs = new BriefRepository(database.briefs(), io);
@@ -168,7 +175,7 @@ public final class AppContainer {
                         return AppContainer.this.channels.claimIfConnectedRevision(id, revision, claim);
                     }
                 }, io, System::currentTimeMillis);
-        InstagramGraphClient graph = new InstagramGraphClient(connection -> database.channels().isConnectedGrant(
+        InstagramGraphClient graph = testGraph != null ? testGraph : new InstagramGraphClient(connection -> database.channels().isConnectedGrant(
                 connection.provider, connection.externalAccountId, connection.sessionId, System.currentTimeMillis()));
         channels = new ChannelRepository(database, socialSecrets, graph, (scope, externalId, retiredAt) -> {
             ai.cancelChannel(scope.channelId, scope.connectionRevision);
@@ -221,7 +228,29 @@ public final class AppContainer {
                 CheckpointStore.NONE, images, channels::wasRetired);
         oauthStore = new EncryptedOAuthStore(app, channels);
         channelDirectory = new ChannelDirectoryRepository(app, channels, oauthStore, io);
-        instagram = new InstagramPublishRepository(app, oauthStore, graph, database.editor());
+        instagram = new InstagramPublishRepository(app, oauthStore, graph, database.editor(),
+                (session, media, link) -> {
+                    var scope = session.scope();
+                    if (scope == null) return;
+                    var channel = channels.find(scope.channelId);
+                    if (channel == null || !scope.matches(channel.scope) || !channel.connected()) return;
+                    var credential = channels.credential(scope);
+                    if (credential == null) return;
+                    try {
+                        graph.verifyPostOwner(credential, channel.graphApiVersion == null ? "v27.0" : channel.graphApiVersion, media);
+                        var postScope = com.socialpilot.app.data.local.publishedpost.PublishedPostScope.from(channel.info);
+                        var owner = new com.socialpilot.app.data.local.publishedpost.PublishedPostInput.Ownership(postScope, media, "ig-media-owner");
+                        var canonical = okhttp3.HttpUrl.parse(link);
+                        String safeLink = canonical != null && canonical.query() == null && canonical.fragment() == null ? link : null;
+                        var saved = publishedPosts.upsert(new com.socialpilot.app.data.local.publishedpost.PublishedPostInput(
+                                postScope, media, owner, null, safeLink, null, null, System.currentTimeMillis(),
+                                com.socialpilot.app.data.local.publishedpost.PublishedPostInput.Source.API_THAT, "ig-media-owner"));
+                        if (saved.status == com.socialpilot.app.data.local.publishedpost.PublishedPostRepository.Status.COMMITTED)
+                            afterPublishedPost(postScope, media);
+                    } catch (IOException deferred) {
+                        // Saved publish identity remains PUBLISHED; reconciliation can retry ownership/import.
+                    }
+                });
         metaPublish = new MetaPublishAdapter(graph);
         io.execute(instagram::purgeExpiredEvidence);
         io.execute(() -> {
@@ -263,6 +292,39 @@ public final class AppContainer {
         } catch (com.socialpilot.app.domain.analytics.AnalyticsSource.SourceFailure failure) {
             // The durable collection is already committed. Its replay can retry materialization.
             throw new IllegalStateException("Projection materialization pending", failure);
+        }
+    }
+
+    /** IO only. The Worker and inbox share the production Channel/post/comment transaction. */
+    public boolean markCommentHandled(com.socialpilot.app.data.repository.comment.CommentInbox.Row row,boolean handled) {
+        return commentStore.markHandled(row,handled);
+    }
+
+    public void afterPublishedPost(com.socialpilot.app.data.local.publishedpost.PublishedPostScope scope, String nativeId) {
+        try {
+            var found = publishedPosts.lookupByExternalId(scope, nativeId);
+            if (found.status != com.socialpilot.app.data.local.publishedpost.PublishedPostRepository.Status.FOUND) return;
+            var query = commentAccess.bootstrapPostQuery(found.post, comments());
+            if (query != null) CommentSyncWorker.enqueue(contextForComments, comments(), query);
+        } catch (RuntimeException deferred) {
+            // Publishing is durable already. Opening Inbox retries query creation, never the POST.
+        }
+    }
+
+    public void bootstrapCommentQueries() {
+        record Root(String channel,long revision,String post) {}
+        var existing=new java.util.HashSet<Root>();
+        for(var query:commentStore.inboxQueries()) if(query.target==com.socialpilot.app.data.remote.social.CommentPageRequest.Target.POST)
+            existing.add(new Root(query.channelId,query.connectionRevision,query.postId));
+        var json=new com.google.gson.Gson();
+        for(String payload:database.commentSync().inboxPostPayloads()) {
+            var post=json.fromJson(payload,com.socialpilot.app.data.local.publishedpost.PublishedPost.class);
+            if(post==null||post.scope==null||existing.contains(new Root(post.scope.channelId,post.scope.connectionRevision,post.externalPostId)))continue;
+            try { commentAccess.bootstrapPostQuery(post,comments()); }
+            catch(com.socialpilot.app.data.local.comment.CommentPageWriter.Rejected stale) {
+                if(stale.reason==com.socialpilot.app.data.local.comment.CommentPageWriter.Failure.STORAGE)throw stale;
+                // Lifecycle/ownership changed since discovery. The persisted guard rejects this root.
+            }
         }
     }
 

@@ -1,0 +1,165 @@
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.PublishedCommentHandoffDeviceTest:
+INSTRUMENTATION_STATUS: test=instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<PUBLISHED> but was:<ERROR>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain(PublishedCommentHandoffDeviceTest.java:75)
+
+INSTRUMENTATION_STATUS: stream=
+Error in instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain(com.socialpilot.app.core.PublishedCommentHandoffDeviceTest):
+java.lang.AssertionError: expected:<PUBLISHED> but was:<ERROR>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain(PublishedCommentHandoffDeviceTest.java:75)
+
+INSTRUMENTATION_STATUS: test=instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: expected:<[SUCCESS]> but was:<[PUBLISHED_URL_PENDING]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish(PublishedCommentHandoffDeviceTest.java:57)
+
+INSTRUMENTATION_STATUS: stream=
+Error in facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish(com.socialpilot.app.core.PublishedCommentHandoffDeviceTest):
+org.junit.ComparisonFailure: expected:<[SUCCESS]> but was:<[PUBLISHED_URL_PENDING]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish(PublishedCommentHandoffDeviceTest.java:57)
+
+INSTRUMENTATION_STATUS: test=facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=missingReadPermissionKeepsPublishedPostWithoutCreatingQuery
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.PublishedCommentHandoffDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: expected:<[SUCCESS]> but was:<[PUBLISHED_URL_PENDING]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.missingReadPermissionKeepsPublishedPostWithoutCreatingQuery(PublishedCommentHandoffDeviceTest.java:64)
+
+INSTRUMENTATION_STATUS: stream=
+Error in missingReadPermissionKeepsPublishedPostWithoutCreatingQuery(com.socialpilot.app.core.PublishedCommentHandoffDeviceTest):
+org.junit.ComparisonFailure: expected:<[SUCCESS]> but was:<[PUBLISHED_URL_PENDING]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.missingReadPermissionKeepsPublishedPostWithoutCreatingQuery(PublishedCommentHandoffDeviceTest.java:64)
+
+INSTRUMENTATION_STATUS: test=missingReadPermissionKeepsPublishedPostWithoutCreatingQuery
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InboxCacheDeviceTest:
+INSTRUMENTATION_STATUS: test=explicitHandlingSurvivesReopenAndRejectsRetiredSelection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InboxCacheDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=explicitHandlingSurvivesReopenAndRejectsRetiredSelection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.repository.InboxBootstrapDeviceTest:
+INSTRUMENTATION_STATUS: test=emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=emptyInboxDiscoversFirstQueryOnceAndReopensOfflineWithoutFetch
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=channelAndPostFiltersUsePersistedLocalIdsWithoutCreatingDuplicates
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=missingPermissionAndRetiredPostCannotBootstrapNewRevision
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.InboxBootstrapDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=missingPermissionAndRetiredPostCannotBootstrapNewRevision
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 17.5
+There were 3 failures:
+1) instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain(com.socialpilot.app.core.PublishedCommentHandoffDeviceTest)
+java.lang.AssertionError: expected:<PUBLISHED> but was:<ERROR>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.instagramReconciliationRegistersOwnedMediaAndItsQueryWithoutPublishingAgain(PublishedCommentHandoffDeviceTest.java:75)
+2) facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish(com.socialpilot.app.core.PublishedCommentHandoffDeviceTest)
+org.junit.ComparisonFailure: expected:<[SUCCESS]> but was:<[PUBLISHED_URL_PENDING]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.facebookCompletionCreatesOneQueryAndRepeatedSuccessDoesNotRepublish(PublishedCommentHandoffDeviceTest.java:57)
+3) missingReadPermissionKeepsPublishedPostWithoutCreatingQuery(com.socialpilot.app.core.PublishedCommentHandoffDeviceTest)
+org.junit.ComparisonFailure: expected:<[SUCCESS]> but was:<[PUBLISHED_URL_PENDING]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.socialpilot.app.core.PublishedCommentHandoffDeviceTest.missingReadPermissionKeepsPublishedPostWithoutCreatingQuery(PublishedCommentHandoffDeviceTest.java:64)
+
+FAILURES!!!
+Tests run: 7,  Failures: 3
+
+
+INSTRUMENTATION_CODE: -1

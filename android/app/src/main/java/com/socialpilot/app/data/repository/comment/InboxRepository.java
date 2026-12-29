@@ -23,8 +23,12 @@ public final class InboxRepository {
             ChannelCapability currentReplyCapability) {}
     private final AppDatabase db;
     private final Comments comments;
+    private final Runnable discoverQueries;
     private final Gson json = new Gson();
-    public InboxRepository(AppDatabase db, Comments comments) { this.db = db; this.comments = comments; }
+    public InboxRepository(AppDatabase db, Comments comments) { this(db,comments,()->{}); }
+    public InboxRepository(AppDatabase db, Comments comments, Runnable discoverQueries) {
+        this.db=db;this.comments=comments;this.discoverQueries=Objects.requireNonNull(discoverQueries);
+    }
 
     public Cancelable observe(Changed changed) {
         var observer = new InvalidationTracker.Observer("channels", "published_posts", "comments", "comment_queries", "comment_membership") {
@@ -34,6 +38,7 @@ public final class InboxRepository {
         return () -> db.getInvalidationTracker().removeObserver(observer);
     }
     public Loaded load(CommentInbox.Filter filter) {
+        discoverQueries.run(); // ChannelRepository reads must remain outside the Room transaction.
         return db.runInTransaction(() -> {
             var queries = new CommentRoomStore(db).inboxQueries();
             var repository = comments.get();
@@ -60,6 +65,7 @@ public final class InboxRepository {
         return payload == null ? null : json.fromJson(payload, PublishedPost.class);
     }
     public List<CommentPageRequest> refreshQueries(CommentInbox.Filter filter) {
+        discoverQueries.run();
         return db.runInTransaction(() -> {
             List<CommentPageRequest> result = new ArrayList<>();
             for (var q : new CommentRoomStore(db).inboxQueries()) {
