@@ -73,6 +73,23 @@ class FacebookOAuthUrlBuilderTest {
     }
 
     @Test
+    void insightsAreOptInAndIsolatedFromPageAndCommentPermissions() {
+        FacebookOAuthProperties p = properties();
+        for (boolean comments : new boolean[] {false, true}) {
+            p.setCommentReadEnabled(comments);
+            String page = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(p, "state-token")).get("scope");
+            String ig = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(p, "state-token", true)).get("scope");
+            assertFalse(ig.contains("instagram_manage_insights"));
+            assertFalse(page.contains("instagram_manage_insights"));
+            p.setInstagramInsightsEnabled(true);
+            assertEquals(ig + ",instagram_manage_insights",
+                    decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(p, "state-token", true)).get("scope"));
+            assertEquals(page, decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(p, "state-token")).get("scope"));
+            p.setInstagramInsightsEnabled(false);
+        }
+    }
+
+    @Test
     void instagramCommentsUseFacebookLoginScopeOnlyWhenEnabled() {
         FacebookOAuthProperties properties = properties();
         String before = decodedQuery(FacebookOAuthUrlBuilder.authorizationUri(properties, "state-token", true)).get("scope");

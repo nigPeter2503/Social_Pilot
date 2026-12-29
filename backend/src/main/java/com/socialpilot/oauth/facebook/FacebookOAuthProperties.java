@@ -17,6 +17,7 @@ public class FacebookOAuthProperties {
     private String targetPageId = "";
     private String graphApiVersion = "v27.0";
     private boolean businessManagedPage;
+    private boolean instagramInsightsEnabled;
     private boolean commentReadEnabled;
     private boolean commentReplyEnabled;
     private boolean appSecretHadOuterWhitespace;
@@ -38,6 +39,8 @@ public class FacebookOAuthProperties {
     public void setGraphApiVersion(String graphApiVersion) { this.graphApiVersion = graphApiVersion == null ? "" : graphApiVersion.trim(); }
     public boolean isBusinessManagedPage() { return businessManagedPage; }
     public void setBusinessManagedPage(boolean businessManagedPage) { this.businessManagedPage = businessManagedPage; }
+    public boolean isInstagramInsightsEnabled() { return instagramInsightsEnabled; }
+    public void setInstagramInsightsEnabled(boolean enabled) { this.instagramInsightsEnabled = enabled; }
     public boolean isCommentReadEnabled() { return commentReadEnabled; }
     public void setCommentReadEnabled(boolean commentReadEnabled) { this.commentReadEnabled = commentReadEnabled; }
     public boolean isCommentReplyEnabled() { return commentReplyEnabled; }
