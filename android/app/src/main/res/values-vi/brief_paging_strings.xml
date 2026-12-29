@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brief_previous_page">Trang trước</string>
+    <string name="brief_next_page">Xem tiếp</string>
+    <string name="brief_page_status">Trang %1$d/%2$d</string>
+</resources>

@@ -109,6 +109,12 @@ public final class PublicArticleRepository {
                     return failed(input, Failure.LOGIN_REQUIRED);
                 }
                 String title = document.title().trim();
+                if (truncated) {
+                    // Jsoup repairs an unfinished title; do not publish a decoded partial value.
+                    String prefix = new String(bytes.toByteArray(), document.charset());
+                    if (!java.util.regex.Pattern.compile("</title\\s*>", java.util.regex.Pattern.CASE_INSENSITIVE)
+                            .matcher(prefix).find()) title = "";
+                }
                 Element descriptionMeta = document.selectFirst(
                         "meta[property=og:description], meta[name=description]");
                 String description = descriptionMeta == null ? ""
