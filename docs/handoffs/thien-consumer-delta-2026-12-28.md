@@ -102,4 +102,6 @@ remain pending. Auto OFF; no E100 rerun, new OAuth, live Meta or paid AI.
 
 ## Review followup 29/12
 
+Integration source mới `1657b350976fca0e4f0c2468c586b613c300ae97` ghép main `a026f683`, giữ Goal consumer cùng Inbox bootstrap: [receipt](../evidence/sp-049/main-integration-2026-12-29/README.md), 1.146 JVM/build/lint và API23 32/32 PASS. Đây là bản ghép tiếp theo; không đổi source của receipt API36 cũ.
+
 Goal consumer executable source cập nhật `39d4ac416adeed085904785f4d3c66a1e2e76950`: [receipt và callsite thay đổi](../evidence/sp-049/review-fixes-2026-12-29/README.md). Listing tách per-goal source miss, known identity mismatch vẫn đóng; create resolve trên IO sau explicit choice. Mapping/ACK cũ không yêu cầu gửi lại. Phần source ngày 28/12 bên trên là lịch sử, không đại diện head mới.
