@@ -64,6 +64,8 @@ import java.util.concurrent.Executors;
 
 public final class AppContainer {
     private final Context contextForComments;
+    public volatile com.socialpilot.app.data.repository.goal.GoalFormAccess goalForms =
+            com.socialpilot.app.data.repository.goal.GoalFormAccess.unavailable();
     public com.socialpilot.app.data.repository.commentai.ReplyDraftAccess replyDrafts = com.socialpilot.app.data.repository.commentai.ReplyDraftAccess.unavailable();
     public com.socialpilot.app.data.repository.commentai.ReplySendAccess replySender = com.socialpilot.app.data.repository.commentai.ReplySendAccess.unavailable();
     public com.socialpilot.app.data.repository.commentai.SelectedCommentContext.Authority replyContextAuthority = facts -> null;
@@ -99,7 +101,7 @@ public final class AppContainer {
     /** One shared budget and usage ledger for every provider, task and channel ({@code ai_ledger.db}). */
     public final AttemptLedger ledger;
     public final AiGateway ai;
-    public com.socialpilot.app.data.report.WeeklyReportAccess weeklyReports = com.socialpilot.app.data.report.WeeklyReportAccess.unavailable();
+    public volatile com.socialpilot.app.data.report.WeeklyReportAccess weeklyReports = com.socialpilot.app.data.report.WeeklyReportAccess.unavailable();
     /** Per-channel content pipeline using the shared text and image services. */
     public final ChannelPipeline pipeline;
     /** Durable agent checkpoints and history in the shared Room database (SP-033/034). */
@@ -338,6 +340,21 @@ public final class AppContainer {
             comments = commentAccess.repository(commentStore.comments, KeystoreRecordCipher.commentCursors(),
                     commentNetwork::isOnline, io, java.util.concurrent.TimeUnit.MINUTES.toMillis(5));
         return comments;
+    }
+
+    /** IO only, before opening/recreating the Goal UI. Requires the reviewed schema/source release. */
+    public void bindGoalConsumer(com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.Inputs inputs,
+            java.util.function.Function<com.socialpilot.app.data.repository.goal.GoalFormAccess.Selection,
+                    com.socialpilot.app.data.repository.goal.GoalFormAccess.Prepared> drafts) {
+        var access = com.socialpilot.app.data.repository.goal.GoalRuntimeFactory.bind(
+                database.getOpenHelper().getWritableDatabase(), inputs);
+        goalForms = com.socialpilot.app.data.repository.goal.GoalFormAccess.bind(access, drafts);
+    }
+
+    /** IO only. Cancel/close an existing report consumer before rebinding and opening its replacement. */
+    public void bindReportConsumer(com.socialpilot.app.data.report.WeeklyReportRuntimeFactory.Inputs inputs) {
+        weeklyReports = com.socialpilot.app.data.report.WeeklyReportRuntimeFactory.bind(
+                database.getOpenHelper().getWritableDatabase(), inputs);
     }
 
     private static ModelRegistry loadRegistry(Context context) {

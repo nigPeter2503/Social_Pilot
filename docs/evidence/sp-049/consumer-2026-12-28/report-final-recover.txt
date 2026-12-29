@@ -1,0 +1,27 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.ReportStoreProcessDeathTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: qaSeedPid=4598
+INSTRUMENTATION_STATUS: qaPhase=recover
+INSTRUMENTATION_STATUS: qaPid=4647
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=seedAndRecoverInNewProcess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.ReportStoreProcessDeathTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.056
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

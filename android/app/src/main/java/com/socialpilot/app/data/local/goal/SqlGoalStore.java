@@ -54,6 +54,27 @@ public final class SqlGoalStore implements GoalRevisionEditor.WritePort {
         if(payload==null)return null;GoalDefinition goal=json.fromJson(payload,GoalDefinition.class);
         return guard.current(goal.scope,goal.connectionRevision)?goal:null;
     });}
+    /** Guarded persisted heads for a canonical scope. Null means authority became unavailable. */
+    public List<GoalDefinition> currentInScope(String scope, long revision) {
+        return transaction(db, () -> {
+            if (!guard.current(scope, revision)) return null;
+            var goals = new ArrayList<GoalDefinition>();
+            try (var rows = db.query("SELECT r.payload FROM goal_heads h JOIN goal_revisions r "
+                    + "ON h.goalId=r.goalId AND h.revision=r.revision "
+                    + "WHERE h.scope=? AND h.connectionRevision=?", new Object[]{scope, revision})) {
+                while (rows.moveToNext()) {
+                    var goal = json.fromJson(rows.getString(0), GoalDefinition.class);
+                    if (!Objects.equals(scope, goal.scope) || revision != goal.connectionRevision) return null;
+                    goals.add(goal);
+                }
+            }
+            if (!guard.current(scope, revision)) return null;
+            goals.sort(Comparator.comparingLong((GoalDefinition g) -> g.createdAt).reversed()
+                    .thenComparing(g -> g.goalId));
+            return Collections.unmodifiableList(goals);
+        });
+    }
+
     /** Actual and baseline roles retain distinct ordinals even when they refer to the same raw leaf. */
     public void cache(GoalDefinition goal,String queryKey,String sourceSetHash,String envelopeJson,Map<String,List<String>> roles) {
         required(queryKey);required(sourceSetHash);required(envelopeJson);

@@ -1,0 +1,238 @@
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.goal.GoalFormDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=missingInputsDisableSaveWithoutAWrite
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=missingInputsDisableSaveWithoutAWrite
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=saveObservesOnceAndStopRejectsLateDelivery
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+Error in saveObservesOnceAndStopRejectsLateDelivery(com.socialpilot.app.ui.goal.GoalFormDeviceTest):
+java.lang.RuntimeException: Error while connecting UiAutomation
+	at android.app.UiAutomation.connect(UiAutomation.java:212)
+	at android.app.Instrumentation.getUiAutomation(Instrumentation.java:1858)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest.lambda$saveObservesOnceAndStopRejectsLateDelivery$7(GoalFormDeviceTest.java:58)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest.$r8$lambda$N0MfsN0IMgypf0OpNhwqlaEKHOI(GoalFormDeviceTest.java)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest$$ExternalSyntheticLambda9.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:423)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:1897)
+	at android.os.Handler.handleCallback(Handler.java:739)
+	at android.os.Handler.dispatchMessage(Handler.java:95)
+	at android.os.Looper.loop(Looper.java:148)
+	at android.app.ActivityThread.main(ActivityThread.java:5417)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=saveObservesOnceAndStopRejectsLateDelivery
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: Error while connecting UiAutomation
+	at android.app.UiAutomation.connect(UiAutomation.java:212)
+	at android.app.Instrumentation.getUiAutomation(Instrumentation.java:1858)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest.lambda$saveObservesOnceAndStopRejectsLateDelivery$7(GoalFormDeviceTest.java:58)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest.$r8$lambda$N0MfsN0IMgypf0OpNhwqlaEKHOI(GoalFormDeviceTest.java)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest$$ExternalSyntheticLambda9.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:423)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:1897)
+	at android.os.Handler.handleCallback(Handler.java:739)
+	at android.os.Handler.dispatchMessage(Handler.java:95)
+	at android.os.Looper.loop(Looper.java:148)
+	at android.app.ActivityThread.main(ActivityThread.java:5417)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=invalidCountNeverReachesWritePort
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=invalidCountNeverReachesWritePort
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=editedCountsSurviveRecreationAndConflictWithoutOverwrite
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=editedCountsSurviveRecreationAndConflictWithoutOverwrite
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.goal.GoalFormDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.feature.GoalStoreDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=casRollbackRestartAndRawProtection
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=casRollbackRestartAndRawProtection
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=lostAuthorityWritesNothingAndHidesCurrentGoal
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=lostAuthorityWritesNothingAndHidesCurrentGoal
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=referenceFailureAndCacheOrdinalFailureRollbackEverything
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=referenceFailureAndCacheOrdinalFailureRollbackEverything
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=goalSwitchRejectsAlreadyCalculatedQueuedUiAndUnreleasedFactoryStaysClosed
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=goalSwitchRejectsAlreadyCalculatedQueuedUiAndUnreleasedFactoryStaysClosed
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=cleanupPreservesOtherAccountAndReconnectedRevision
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=cleanupPreservesOtherAccountAndReconnectedRevision
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=subscriptionCancelAndCommitGenerationRejectQueuedCallbacks
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=subscriptionCancelAndCommitGenerationRejectQueuedCallbacks
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=persistedGoalRefreshUsesExactEnvelopeAndDropsOldSelection
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=independentWritersHaveOneWinnerAndZeroRowHeadCasRollsBack
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=independentWritersHaveOneWinnerAndZeroRowHeadCasRollsBack
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.feature.GoalStoreDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 8.895
+There was 1 failure:
+1) saveObservesOnceAndStopRejectsLateDelivery(com.socialpilot.app.ui.goal.GoalFormDeviceTest)
+java.lang.RuntimeException: Error while connecting UiAutomation
+	at android.app.UiAutomation.connect(UiAutomation.java:212)
+	at android.app.Instrumentation.getUiAutomation(Instrumentation.java:1858)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest.lambda$saveObservesOnceAndStopRejectsLateDelivery$7(GoalFormDeviceTest.java:58)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest.$r8$lambda$N0MfsN0IMgypf0OpNhwqlaEKHOI(GoalFormDeviceTest.java)
+	at com.socialpilot.app.ui.goal.GoalFormDeviceTest$$ExternalSyntheticLambda9.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:423)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:1897)
+	at android.os.Handler.handleCallback(Handler.java:739)
+	at android.os.Handler.dispatchMessage(Handler.java:95)
+	at android.os.Looper.loop(Looper.java:148)
+	at android.app.ActivityThread.main(ActivityThread.java:5417)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+FAILURES!!!
+Tests run: 12,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

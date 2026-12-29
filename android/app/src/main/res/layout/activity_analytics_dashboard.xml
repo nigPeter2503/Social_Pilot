@@ -46,6 +46,12 @@
           <com.google.android.material.button.MaterialButton android:id="@+id/analyticsOpenChannels" style="@style/Widget.SocialPilot.Outline"
           android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/analytics_open_channels" />
         </LinearLayout>
+        <LinearLayout style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+          <com.google.android.material.button.MaterialButton android:id="@+id/analyticsGoalForm" style="@style/Widget.SocialPilot.Outline"
+              android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_form_title" />
+          <TextView android:id="@+id/analyticsGoalSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+              android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
         <LinearLayout android:id="@+id/analyticsTopChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
             android:divider="@drawable/sp_gap_8" android:showDividers="middle" android:visibility="gone" />
         <LinearLayout android:id="@+id/analyticsChartCard" style="@style/Widget.SocialPilot.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
