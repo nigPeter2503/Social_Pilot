@@ -172,4 +172,28 @@ public final class ReplyRuntimeFactoryDeviceTest {
             }
         } finally {pool.shutdownNow();}
     }
+    @Test public void retiredWorkCleansReapprovedClaimAfterThreadChangeWithoutRequest(){
+        var access=bind(p->done->{sends.incrementAndGet();done.complete("unexpected");});
+        var stores=access.binding().stores;var first=context();
+        var next=new CommentContext("FACEBOOK","PAGE","owner","a",1,"local","native","comment",
+                "query","POST","changed-thread",CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c2","t1","post","comment","friendly","en");
+        stores.binding.atomic(()->{
+            assertTrue(stores.replies.saveDraft("cancelled",first,0,1,"first text"));
+            assertTrue(stores.replies.approve("cancelled",1,1,"first text"));
+            var old=stores.replies.reserve("cancelled",1,"first-attempt",
+                    new com.socialpilot.app.domain.commentai.ReplyActionIdentity("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner","native",null,CommentContext.Parent.ROOT,null,"comment"),
+                    stores.quota.reservation(bucket(),10));assertNotNull(old);stores.cancelBeforeDispatch(old);
+            assertTrue(stores.replies.saveDraft("reapproved",next,0,2,"new text"));
+            assertTrue(stores.replies.approve("reapproved",1,2,"new text"));
+            assertNotNull(stores.replies.reserveAfterUserApproval("reapproved",1,"new-attempt",
+                    new com.socialpilot.app.domain.commentai.ReplyActionIdentity("MO_PHONG",Platform.FACEBOOK,AccountType.PAGE,"owner","native","changed-thread",CommentContext.Parent.ROOT,null,"comment"),
+                    stores.quota.reservation(bucket(),10)));
+        });
+        access.binding().retiredWork().clean(new ConnectionLifecycle.Scope("FACEBOOK","a",1),"owner",1234);
+        assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_drafts"));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_attempts WHERE state='REVOKED' AND approvedHash IS NULL"));
+        assertEquals(2,number(db,"SELECT COUNT(*) FROM reply_cleanup_attempts"));
+        assertNull(access.binding().cleanup.firstDisconnect("a",1));
+        assertEquals(0,stores.quota.held(bucket()));assertEquals(0,requests.get());assertEquals(0,sends.get());
+    }
 }
