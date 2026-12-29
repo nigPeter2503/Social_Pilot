@@ -1,3 +1,5 @@
+> Latest reviewer followup: [Goal-before-Snapshot retirement](retirement-followup-2026-12-29.md), sourceaf13d8b0; original registration receipt below remains historical. No schema/export delta.
+
 # Production Room 13 registration — SP-048
 
 Base: `92c1b0dda37bebb4aa83ada07b5a530c507be33c` (main, Room12).

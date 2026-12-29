@@ -1,0 +1,150 @@
+{
+  "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+  "artifacts": [
+    {
+      "run": "red",
+      "sha256": "a00a336a6f357974e5f8b466e168f705b152cd9695ae2ec96a9750a884632a7a",
+      "bytes": 2268513,
+      "file": "app-debug-androidTest.apk"
+    },
+    {
+      "run": "red",
+      "sha256": "413872f05a1367c6f02c8f174e4b56ed61972faff9b7cedaa66bdc622d4fece3",
+      "bytes": 11169128,
+      "file": "app-debug.apk"
+    },
+    {
+      "run": "green",
+      "sha256": "a00a336a6f357974e5f8b466e168f705b152cd9695ae2ec96a9750a884632a7a",
+      "bytes": 2268513,
+      "file": "app-debug-androidTest.apk"
+    },
+    {
+      "run": "green",
+      "sha256": "95039a363e88a9fdb885d08de20d58e419fdea9db701f3294255ba37f3b3bab5",
+      "bytes": 11277267,
+      "file": "app-debug.apk"
+    }
+  ],
+  "rawLocation": "Local-only tmp/tv4-execution-20261228; artifacts/t4b-red and t4b-green",
+  "productionFiles": [
+    "AppContainer.java",
+    "SqlGoalStore.java",
+    "GoalRuntimeFactory.java"
+  ],
+  "actualHours": null,
+  "rc": null,
+  "task": "T4b",
+  "executionSource": "af13d8b0ced730d6e1ab977a3ffe13df5b840116",
+  "base": "a078ab1f1bdf938a87ddf6e27bfe1bebdde10a08",
+  "schema": 13,
+  "locked": false,
+  "logicalNullPolicy": "Low-level store keeps canonical nullable references for candidate fixtures; production factory requires complete persisted tuples on writes/cache. Entirely unlinked logical-only Goals are not supported production inputs; no opaque scope parsing or invented mapping. Future support requires explicit retirement identity before release.",
+  "behavior": "Default AppContainer retirement deletes Goal heads/revisions found via baseline OR cache raw references for exactly retired channel/revision, then Snapshot under same Room transaction. Snapshot failure rolls back Goal deletion. Other channel/future revision survive and same account reconnects.",
+  "redSource": "fa14abf26a671921ddde48f9323c88568cfac38d",
+  "api": 37,
+  "package": "com.socialpilot.app.qa.nghigoal13",
+  "review": "https://github.com/nigPeter2503/Social_Pilot/pull/205#pullrequestreview-6541815589",
+  "checks": {
+    "red": {
+      "failed": 4,
+      "selected": 4,
+      "skipped": 0,
+      "passed": 0,
+      "observed": [
+        "DISCONNECTED expected/CLEANUP_PENDING actual",
+        "reconnect Previous channel cleanup is pending",
+        "production logical-null reference unexpectedly persisted"
+      ]
+    },
+    "testApkByteIdenticalRedGreen": true,
+    "wrapper": "PASS",
+    "green": {
+      "newLifecycleCases": 4,
+      "skipped": 3,
+      "skipReasons": [
+        "Goal restart phase separately executed",
+        "PublicShare replay package whitelist not rerun",
+        "Agent restart phase not rerun"
+      ],
+      "selected": 89,
+      "passed": 86,
+      "failed": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 151
+    },
+    "process": "One new seed/force-stop/recover scenario PASS; seedPID15719 differs from recover by in-test assertion. Host pidof after seed empty, no live-PID kill claim.",
+    "jvm": {
+      "errors": 0,
+      "failures": 0,
+      "suites": 113,
+      "tests": 1146,
+      "skipped": 0
+    }
+  },
+  "ddlExportChanged": false,
+  "logs": [
+    {
+      "sha256": "d89feab5d2b1faf9a77e7e5f6c687780aa479c38d12e757c1c4cd6cb5a5672c1",
+      "bytes": 5249,
+      "file": "t4b-red-build.log"
+    },
+    {
+      "sha256": "439bebcbeb802c91dce18144cc6e103ac6bcaa54a2d5c47e28de7f2280cbb9a7",
+      "bytes": 10496,
+      "file": "t4b-red-device.log"
+    },
+    {
+      "sha256": "8b8a1e9af99501aa53e87f72e28ec869a2e6a8bc003e727cc0cf0642c0200904",
+      "bytes": 872,
+      "file": "t4b-red-methods.json"
+    },
+    {
+      "sha256": "95c42da4abf131956461bcd4d5075757e44d6a260ad6ae5997a63d06454d3635",
+      "bytes": 6303,
+      "file": "t4b-green-checks.log"
+    },
+    {
+      "sha256": "1437ba7d082a3351a10605700a3bb295f03043ad19fef5d973d041d8a8950eb0",
+      "bytes": 73209,
+      "file": "t4b-green-device.log"
+    },
+    {
+      "sha256": "6301a221df2bdad42be530cbcc4259e7cccae6bc318f462e4a3dc66d7e0b850c",
+      "bytes": 16054,
+      "file": "t4b-green-methods.json"
+    },
+    {
+      "sha256": "2148c4806f47319e987b4b6d7aea13410ae709e81f5052da4173a9434e1fe164",
+      "bytes": 789,
+      "file": "t4b-process-seed.log"
+    },
+    {
+      "sha256": "31ba480d85b4e4d30e81879b95591f51ae6598213c2f0582d36d3e19a32305d1",
+      "bytes": 789,
+      "file": "t4b-process-recover.log"
+    },
+    {
+      "sha256": "631078e4a6442c3bbfe68896d3f6f89240ae962fda07e43c1126a927ce41fc90",
+      "bytes": 111,
+      "file": "t4b-seed-pid.xml"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "file": "t4b-host-pid-before.txt"
+    },
+    {
+      "sha256": "41d3458c4d661638c7811b9595db0104e7e45cc32aa7a87122181a33a1e3fd70",
+      "bytes": 92,
+      "file": "t4b-jvm.json"
+    },
+    {
+      "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56",
+      "bytes": 12490,
+      "file": "t4b-signer.log"
+    }
+  ]
+}
