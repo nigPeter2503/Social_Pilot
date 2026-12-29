@@ -323,6 +323,7 @@ public final class MainActivity extends AppCompatActivity {
                 model.acknowledge();
                 if (assigned || openAi) {
                     setBriefInputsEnabled(true);
+                    if (!assigned) { briefPage = 0; renderBriefs(displayedBriefs); }
                     showPanel(Panel.DRAFTS, true);
                     LinearLayout card = draftCards.get(id);
                     if (card != null) reveal(card.getChildAt(0));
