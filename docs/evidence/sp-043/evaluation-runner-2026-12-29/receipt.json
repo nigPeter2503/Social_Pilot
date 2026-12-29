@@ -1,0 +1,377 @@
+{
+  "schema": "tv4-evaluation-runner/1",
+  "recordedUtc": "2026-12-29T14:59:53.435Z",
+  "tasks": [
+    1,
+    2
+  ],
+  "issues": [
+    45,
+    46,
+    52
+  ],
+  "baseMain": "5f4e1d16862753fdccf10fbb24066d3c53ba3abd",
+  "corpusSource": "24e087ef0ce9050dc5608717e872139a006a7f28",
+  "executionSource": "acad7352be53c78084155a5333c75ebd8ec43efe",
+  "documentaryHead": "Containing docs-only receipt commit",
+  "corpus": {
+    "safetyCases": 60,
+    "classifierCases": 56,
+    "split": {
+      "holdout": 20,
+      "calibration": 40
+    },
+    "classifierSplit": {
+      "calibration": 38,
+      "holdout": 18
+    },
+    "parentSha256Utf8Lf": "2100f1a29dcc44840df6f1c617540753fdceeaf665a20244dd357518f16bc875",
+    "priceRevision": "gemini-3.5-flash-lite-standard-paid-2026-12-27",
+    "automaticRetries": 0,
+    "projectVerified": false,
+    "runAuthorized": false,
+    "modelCalls": 0,
+    "spendMicros": 0,
+    "autoReplyEnabled": false
+  },
+  "behavior": [
+    "Existing shared AiGateway/AttemptLedger/PriceSheet only; no new provider or direct HTTP path",
+    "Explicit owner source/project/tier/quota/purpose/per-sample task permit; no default AppContainer binding",
+    "Durable canonical-path JVM monitor+OS file lock; framed CRC append+fsync before gateway submission, no automatic file recreation/reset",
+    "Request/run/day/campaign/count caps persist across permits, days and months; pending/uncertain blocks new cases",
+    "Full actual estimate retained above reserve; missing/inconsistent usage/thoughts is not free; backward time cannot publish verified output",
+    "Sequential batch stops on denial/error/timeout/interruption; no automatic retry or late-callback continuation",
+    "Existing classifier evaluator reused; Legacy60 default, ReviewedV3 uses separate calibration/holdout and rejects unknown/safety-only classifier IDs"
+  ],
+  "capsMicros": {
+    "perRequest": 10000,
+    "total": 750000,
+    "perRun": 300000,
+    "daily": 500000,
+    "maxAttempts": 100
+  },
+  "checks": {
+    "protocol": "PASS red mismatch then green; historical parent/text/gold/split/smoke/live flags retained",
+    "wrapper": "assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug PASS, JBR21.0.13.1/Gradle8.13",
+    "jvm": {
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "suites": 115,
+      "tests": 1176
+    },
+    "runnerSubset": {
+      "tests": 25,
+      "failed": 0,
+      "errors": 0,
+      "includedInFullJvm": true,
+      "realSecondaryJvmFileLockAndDeadOwnerHold": true
+    },
+    "importerSubset": {
+      "tests": 3,
+      "failed": 0,
+      "errors": 0,
+      "includedInFullJvm": true
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 166
+    },
+    "native": {
+      "selected": 4,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "codes": {
+        "0": 3,
+        "-4": 1
+      },
+      "duplicates": [],
+      "methods": [
+        {
+          "class": "com.socialpilot.app.data.ai.EvaluationJournalDeviceTest",
+          "method": "androidFileLocksAllowOnlyOneHeldAttemptAndPersistMetadata",
+          "code": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.ai.EvaluationJournalDeviceTest",
+          "method": "androidTruncatedFrameAndMissingFileNeverResetCampaign",
+          "code": 0
+        },
+        {
+          "class": "com.socialpilot.app.data.ai.EvaluationJournalDeviceTest",
+          "method": "pendingHoldAcrossFreshInstrumentationProcess",
+          "code": -4
+        },
+        {
+          "class": "com.socialpilot.app.data.ai.EvaluationJournalDeviceTest",
+          "method": "androidUsageSettlementKeepsFullOverrunAndStopsAnotherAttempt",
+          "code": 0
+        }
+      ],
+      "api": 37,
+      "avd": "Pixel_9",
+      "serial": "emulator-5560",
+      "package": "com.socialpilot.app.qa.nghieval",
+      "runner": "androidx.test.runner.AndroidJUnitRunner",
+      "fixture": "SYNTHETIC file/lock only; no gateway/provider"
+    },
+    "processScenario": {
+      "scenarios": 1,
+      "seedAndRecoverPhasesNotIndependentTests": true,
+      "persistedSeedPid": 6961,
+      "recoverDifferentPidAssertionPassed": true,
+      "hostPidAfterSeedAlreadyEmpty": true,
+      "noLiveKillClaim": true,
+      "scope": "Direct synthetic PENDING journal seed, completed instrumentation then force-stop/recover; not an in-flight AI request crash"
+    },
+    "importerCli": {
+      "status": "PASS with environment restoration",
+      "kind": "FILE_EVALUATION_NOT_MODEL_QUALITY",
+      "cases": 56,
+      "classifierCalibration": 38,
+      "classifierHoldout": 18,
+      "fixture": "Gold roundtrip format control; not model accuracy",
+      "safetyModelEvaluation": "NOT_RUN"
+    },
+    "apksEqualFinalOutput": true
+  },
+  "artifacts": {
+    "app": {
+      "file": "eval-artifacts/app.apk",
+      "sha256": "a3cfbc5e171f47699bc7ff09e3e7036e408c98eda9c6570438a7686e552410ec"
+    },
+    "androidTest": {
+      "file": "eval-artifacts/test.apk",
+      "sha256": "a8fd44edb79de644c839c4336adeea0f639a2414edf99bb74b6be70f5db7b8c3"
+    },
+    "signerSha256": "f51587a94475ef68f9be08d490ac03f16a8aad1d85a469ec9aaa8141b4b3332d",
+    "publication": "Raw APK/logs local only; hashes do not claim public downloads"
+  },
+  "attempts": {
+    "initialRed": "15methods failed at explicit unimplemented journal setup; not15independent pre-existing defects",
+    "firstGreen": "15/15",
+    "expandedRed": "Clock-at-settlement verified flag defect plus separate test-helper overlapping file lock; retained separately",
+    "batchCompileFailure": "6test-only Files.readString calls not in Android compile API; switched to readAllBytes, no library/toolchain change",
+    "batchRed": "Compiled24test run: clock delivery1failure+unimplemented batch3failures; external JVM probe passed after harness correction",
+    "expandedGreen": "24/24",
+    "nullInputRed": "One missing sample ID NPE before reservation; fixed typed denial, final25/25",
+    "initialNative": "Process killed LOW_MEMORY before any completed method (pid3717,rss117MB), no app Java failure established; same APK passed after build/cold boot settled; stock UWB failures not attributed to app"
+  },
+  "qaSession": {
+    "ownedLauncherPid": 24152,
+    "guestNetworkDuringTests": {
+      "airplane": 1,
+      "wifi": 0
+    },
+    "originalGuestNetwork": {
+      "airplane": 0,
+      "wifi": 1
+    },
+    "evalPackageForceStopped": true,
+    "emulatorRetainedForNextAuthorizedReport14Task": true,
+    "hostVolumeChanged": false
+  },
+  "live": {
+    "realProviderCalls": 0,
+    "realSpendUsd": 0,
+    "permitsProvided": false,
+    "actualProject": null,
+    "actualTier": null,
+    "actualRemainingQuota": null,
+    "defaultRuntimeInstalled": false,
+    "realModelEvaluation": "NOT_RUN"
+  },
+  "remaining": [
+    "M2 verifies actual project/key/tier/quota, source and task permits; budget is not permit",
+    "Owner-approved time source/authority and real context/reuse rights before any live integration",
+    "No automatic journal reconciliation/reset; operator ownership/restore integrity remains required",
+    "Current-head independent reviews/CI; no self merge; commonRC/video separate"
+  ],
+  "logs": [
+    {
+      "file": "corpus-red.log",
+      "bytes": 1067,
+      "sha256": "e46eae0c8473aedd80270ff16eae80597ca9f2da31544cc7287082b8dc27ad87"
+    },
+    {
+      "file": "corpus-green.log",
+      "bytes": 104,
+      "sha256": "bcf192fdb0881757a94e6ff371f7e6e5f7efa2fe49c889439bace1cce71ca1d4"
+    },
+    {
+      "file": "runner-red.log",
+      "bytes": 5487,
+      "sha256": "005199777fcd7c8c2edf8fdda256c297ce03b242911402c84ca04582909a009e"
+    },
+    {
+      "file": "runner-red.xml",
+      "bytes": 64644,
+      "sha256": "885500aaaa273b24962e85d58cd70d6afa0c86208a0adac97b9a814f5c14872c"
+    },
+    {
+      "file": "runner-green.log",
+      "bytes": 2325,
+      "sha256": "cf2352f2ef8e9a0508083fedaa7169035101bd4c8df31da1a39f37543bb704dd"
+    },
+    {
+      "file": "runner-boundary-red.log",
+      "bytes": 3079,
+      "sha256": "c039b6bba10dc33145a3d64042827a0ad57287e1bf1decd9b2313199c8a4a5bb"
+    },
+    {
+      "file": "runner-boundary-red.xml",
+      "bytes": 12259,
+      "sha256": "4bb2cb95a409c475d542f7ea2141b14669dd9dc09606311a4ccc64ac1c4aee67"
+    },
+    {
+      "file": "runner-batch-red.log",
+      "bytes": 7518,
+      "sha256": "a8197ccb68d9ab28689edcbdd23d608c50758cb02c4f541bfda6d56a7c0f8ced"
+    },
+    {
+      "file": "runner-batch-red-compiled.log",
+      "bytes": 3371,
+      "sha256": "dd9e1c6108a6bc200d599f96b08190fb7156d6e571905f829e35822be65b1564"
+    },
+    {
+      "file": "runner-batch-red-compiled.xml",
+      "bytes": 20928,
+      "sha256": "ba2c7950069d0cddd1915ee2e72c9c3f7c75e4186bc87ba68bc62a1239ea4c19"
+    },
+    {
+      "file": "runner-boundary-green.log",
+      "bytes": 2325,
+      "sha256": "9195864045e18b01f2069b63b37405282290620261a113d2e37275b3959783b5"
+    },
+    {
+      "file": "runner-null-red.log",
+      "bytes": 2910,
+      "sha256": "880f9b4a4a2fc456f68485b657242712a61de18534dfd2eea7f7f8753d0ab4fc"
+    },
+    {
+      "file": "runner-null-red.xml",
+      "bytes": 5018,
+      "sha256": "f8586a5b238b2d086b281cd60ed342f14fcecd0a87c1fefabb0ac9719aade7db"
+    },
+    {
+      "file": "evaluation-full-checks.log",
+      "bytes": 5711,
+      "sha256": "9aec3aac93733d0d869b96ad35b41450a656df2469cb1ffd04b7e6f86070dd68"
+    },
+    {
+      "file": "evaluation-final-checks.log",
+      "bytes": 5883,
+      "sha256": "50bcf990d7a6f3e50b59f3dc84283efcbc1b23a6c5c55174e72fe498ff180d80"
+    },
+    {
+      "file": "reviewed-v3-import-cli.log",
+      "bytes": 2713,
+      "sha256": "12823871b084ab10805ea7ceea821d4732e511ed5670e81a81d0e4fc5d55d3c1"
+    },
+    {
+      "file": "reviewed-v3-import-check.txt",
+      "bytes": 73,
+      "sha256": "bfc61602c49f78838ea3246e294869e8116b25c286b94df0fb967a3f8cab9445"
+    },
+    {
+      "file": "reviewed-v3-import-result.json",
+      "bytes": 3360,
+      "sha256": "3eeac704454983d033a582aee49362042c6edb1da4feb837b1d36d64fc93eee3"
+    },
+    {
+      "file": "eval-jvm-final.json",
+      "bytes": 92,
+      "sha256": "41a29fbc5b0615752ba2ae3ff4bd04d48c122262eebcdba1888981ab28718051"
+    },
+    {
+      "file": "eval-lint-final.json",
+      "bytes": 41,
+      "sha256": "7635b0bfa302f66c0d5a22f9df3e04ba9f3bde85927141659a8b1e7d96109126"
+    },
+    {
+      "file": "eval-runner-final.xml",
+      "bytes": 4105,
+      "sha256": "1a423081297b9d6d876c68e25128fa9f317046d4a44862c58d3a19507dab63f1"
+    },
+    {
+      "file": "eval-importer-final.xml",
+      "bytes": 837,
+      "sha256": "0f12e34918f8ee09ed840b5814c440eaac0e60b0ce83f2a122ef2e077c41c783"
+    },
+    {
+      "file": "eval-device-initial-crash.log",
+      "bytes": 76,
+      "sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94"
+    },
+    {
+      "file": "eval-initial-exit-info.txt",
+      "bytes": 611,
+      "sha256": "9b4faa7d51ee7895ad28c71654015d8052582a8b0d2ea95e99c514d1cc5539a4"
+    },
+    {
+      "file": "eval-initial-crash-buffer.log",
+      "bytes": 296884,
+      "sha256": "abca0b866d166adc506f7a7614db877f304958de2b5642555bf79404cd0f7f28"
+    },
+    {
+      "file": "eval-device.log",
+      "bytes": 5779,
+      "sha256": "8ec6618e0a7c023785f93eb35c96587b8eb740a9dd95537e700ee5b220e5b834"
+    },
+    {
+      "file": "eval-device-methods.json",
+      "bytes": 854,
+      "sha256": "ce09d09394a61569a2e26e50f5d773f73ec4f4a845ce49326e445bf0c2f31ca3"
+    },
+    {
+      "file": "eval-process-seed.log",
+      "bytes": 842,
+      "sha256": "9aede2d58eb964bdb06542fb2444c836284e8b34d52dd686bcddf9a433500a05"
+    },
+    {
+      "file": "eval-process-recover.log",
+      "bytes": 842,
+      "sha256": "b62a5fdbe23988b83081adc524cd8940dc21d7467833b173530c454c6edeb6a9"
+    },
+    {
+      "file": "eval-seed-pid.xml",
+      "bytes": 114,
+      "sha256": "815c39ca8db67b6a31dce54af6606cb1c9c0b462fd3fe0873eb9b8ecb2a98531"
+    },
+    {
+      "file": "eval-host-pid-after-seed.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "eval-app-signer.log",
+      "bytes": 12490,
+      "sha256": "f67126610d4ec6e225b6a94dd4e9886f5d943adf7e313512c5c6befb3511ed56"
+    },
+    {
+      "file": "eval-test-signer.log",
+      "bytes": 905,
+      "sha256": "4007ec5370610bb9adc80210ad8001c6562bc4f4be4cf3e0983e2830fd8163f2"
+    },
+    {
+      "file": "eval-app-manifest.txt",
+      "bytes": 18802,
+      "sha256": "e56fced0485b497bec1474cdbd7a9120efc4d18297987e8d3fd540ed3abffda5"
+    },
+    {
+      "file": "eval-test-manifest.txt",
+      "bytes": 4096,
+      "sha256": "a88772b631bf5653e575fdfada53d1314ab3e2f0c5ef53054de09e91f2223085"
+    },
+    {
+      "file": "eval-apk-final-equality.json",
+      "bytes": 45,
+      "sha256": "c033b468786c59cdd0458fb47354388d55efda18d4708f2b5d59898ec03f7dbc"
+    }
+  ],
+  "acceptance": false,
+  "rc": null,
+  "locked": false,
+  "actualHours": null
+}
