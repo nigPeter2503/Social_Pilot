@@ -58,27 +58,63 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public final class AgentRunLifecycleDeviceTest {
-    @Test public void actualOfflineStartKeepsRunReady() {
+    @Test public void actualOfflineStartKeepsRunReady() throws Exception {
         var instrumentation = InstrumentationRegistry.getInstrumentation();
         org.junit.Assume.assumeTrue("Explicit offline device phase required",
                 "true".equals(InstrumentationRegistry.getArguments().getString("sp051Offline")));
         assertFalse(com.socialpilot.app.core.NetworkStatus.of(
                 instrumentation.getTargetContext()).isOnline());
+        var app = ((com.socialpilot.app.SocialPilotApplication) instrumentation.getTargetContext()
+                .getApplicationContext()).container();
+        String id = "brief-offline-" + UUID.randomUUID();
+        seedBrief(app, id);
         var intent = new Intent(instrumentation.getTargetContext(), AgentRunActivity.class)
-                .putExtra(AgentRunActivity.BRIEF_ID, "brief-offline-fixture")
+                .putExtra(AgentRunActivity.BRIEF_ID, id)
                 .putExtra(AgentRunActivity.START_NOW, true);
         try (ActivityScenario<AgentRunActivity> screen = ActivityScenario.launch(intent)) {
-            screen.onActivity(activity -> {
-                var model = new ViewModelProvider(activity).get(AgentRunViewModel.class);
-                assertEquals(AgentRunViewModel.State.READY, model.state().getValue());
-                org.junit.Assert.assertNull(model.snapshots().getValue());
-                assertTrue(activity.findViewById(R.id.agentStart).isEnabled());
-                activity.findViewById(R.id.agentStart).performClick();
-                assertEquals(AgentRunViewModel.State.READY, model.state().getValue());
-                org.junit.Assert.assertNull(model.snapshots().getValue());
-                assertTrue(activity.findViewById(R.id.agentStart).isEnabled());
-            });
+            awaitReadyWithoutRun(screen);
+            screen.onActivity(activity -> activity.findViewById(R.id.agentStart).performClick());
+            awaitReadyWithoutRun(screen);
+        } finally {
+            var sql = app.database.getOpenHelper().getWritableDatabase();
+            sql.execSQL("DELETE FROM briefs WHERE briefId=?", new Object[] {id});
+            sql.execSQL("DELETE FROM channels WHERE channelId=?", new Object[] {id});
         }
+    }
+
+    /** The brief is read on another thread first, so the offline refusal arrives a moment after the tap. */
+    private static void awaitReadyWithoutRun(ActivityScenario<AgentRunActivity> screen) throws Exception {
+        AgentRunViewModel.State[] seen = new AgentRunViewModel.State[1];
+        for (int i = 0; i < 100; i++) {
+            screen.onActivity(activity -> seen[0] = new ViewModelProvider(activity)
+                    .get(AgentRunViewModel.class).state().getValue());
+            if (seen[0] != AgentRunViewModel.State.LOADING) break;
+            Thread.sleep(50);
+        }
+        assertEquals(AgentRunViewModel.State.READY, seen[0]);
+        screen.onActivity(activity -> {
+            org.junit.Assert.assertNull(new ViewModelProvider(activity).get(AgentRunViewModel.class).snapshots().getValue());
+            assertTrue(activity.findViewById(R.id.agentStart).isEnabled());
+        });
+    }
+
+    private static void seedBrief(com.socialpilot.app.core.AppContainer app, String id) throws Exception {
+        var ref = new com.socialpilot.app.domain.contract.secret.SecretRef(
+                com.socialpilot.app.domain.contract.secret.SecretNamespace.SOCIAL_TOKEN, id);
+        var channel = new com.socialpilot.app.data.local.ChannelEntity();
+        channel.channelId = id;
+        channel.platform = "FACEBOOK";
+        channel.accountType = "PAGE";
+        channel.externalAccountId = id;
+        channel.displayName = "Offline fixture";
+        channel.status = "CONNECTED";
+        channel.connectionRevision = 1;
+        channel.credentialRevision = app.socialSecrets.write(ref, "{\"accessToken\":\"fixture\"}");
+        channel.credentialRef = ref.opaque();
+        app.database.channels().save(channel);
+        app.database.briefs().insert(new com.socialpilot.app.data.local.BriefEntity(id, null, "Topic", "Goal", "Audience",
+                "Tone", "vi", 1, 1), Collections.emptyList(), Collections.singletonList(
+                new com.socialpilot.app.data.local.BriefTargetEntity(id, id, "FACEBOOK")));
     }
 
     @Test public void offlineStartDoesNotReadInputOrScheduleAi() {

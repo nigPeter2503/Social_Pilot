@@ -252,7 +252,12 @@ final class AgentHistoryDialog {
                                 input == null ? screen.getString(R.string.agent_log_hidden) : input));
                     }
                     if (step.attempt == result.attempt || step.content != null) {
-                        String visible = AgentText.display(step.content == null ? result.text : step.content.output);
+                        String output = step.content == null ? result.text : step.content.output;
+                        if (step.attempt == result.attempt && result.stage == PipelineStage.RULE_CHECK
+                                && branch.ruleCheck != null) {
+                            output = RuleCheckText.log(screen, branch.ruleCheck, output);
+                        }
+                        String visible = AgentText.display(output);
                         if (visible == null) text.append("\n").append(screen.getString(R.string.agent_log_hidden));
                         else if (!visible.isEmpty()) text.append("\n").append(visible);
                         if (step.attempt == result.attempt && result.image != null) text.append("\n").append(result.image.kind.name())

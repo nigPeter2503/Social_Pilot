@@ -2,6 +2,13 @@
     <string name="agent_history">Nhật ký phiên</string>
     <string name="agent_no_history">Chưa có phiên đã lưu.</string>
     <string name="agent_log_unavailable">Không đọc được nhật ký. Hãy thử lại.</string>
+    <string name="agent_save_failed">Chưa lưu được bản nháp %1$s. Nội dung vẫn còn trong phiên này, hãy lưu lại.</string>
+    <string name="agent_save_again">Lưu lại bản nháp %1$s</string>
+    <string name="agent_check_links">Bài có link không nằm trong nguồn của brief. Hãy kiểm tra trước khi duyệt:\n%1$s</string>
+    <string name="agent_check_open">AI đề nghị xem lại bài. Mở chi tiết để đọc góp ý.</string>
+    <string name="agent_check_revise">Rà quy tắc: AI đề nghị xem lại bài.</string>
+    <string name="agent_check_ok">Rà quy tắc: không có góp ý.</string>
+    <string name="agent_check_unread">Rà quy tắc: chưa đọc được kết quả. Hãy tự kiểm tra bài trước khi duyệt.</string>
     <string name="agent_log_deleted">Đã xóa nhật ký và điểm khôi phục của phiên.</string>
     <string name="agent_log_delete">Xóa phiên</string>
     <string name="agent_log_confirm">Xóa nhật ký và điểm khôi phục này? Các bản nháp và sổ chi phí được giữ nguyên.</string>
