@@ -1,5 +1,10 @@
+<!-- Before API 26. The launcher does not follow dark mode, so the brand color is fixed here. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
-  <path android:fillColor="#176B61" android:pathData="M0,0h48v48h-48z" />
-  <path android:fillColor="#FFFFFF" android:pathData="M10,23L38,10L28,38L22,27L10,23M24,24L28,31L33,16Z" />
+  <path android:fillColor="#51288F" android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+  <group android:scaleX="1.25" android:scaleY="1.25" android:translateX="9" android:translateY="9">
+    <path android:strokeWidth="1.8" android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M21 3 9.5 14.5M21 3l-7 18-4.5-6.5L3 10l18-7Z" />
+  </group>
 </vector>
