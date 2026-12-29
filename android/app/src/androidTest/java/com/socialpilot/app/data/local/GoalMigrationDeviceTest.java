@@ -133,6 +133,106 @@ public final class GoalMigrationDeviceTest {
         } finally {context.deleteDatabase(name);}
     }
 
+    @Test public void appContainerDisconnectDeletesGoalBeforeRawAndReconnectsKeepingOtherScopes(){
+        disconnectFixture(false,false);
+    }
+    @Test public void appContainerDisconnectFindsCacheOnlyRawLink(){
+        disconnectFixture(true,false);
+    }
+    @Test public void snapshotFailureRollsBackGoalCleanupAndReconnectRetriesAtomically(){
+        disconnectFixture(false,true);
+    }
+    @Test public void productionFactoryRejectsLogicalReferencesWithoutPersistedRawTuple(){
+        String name="goal-no-raw-"+UUID.randomUUID();
+        try {var room=AppDatabase.open(context,name);
+            try {var db=room.getOpenHelper().getWritableDatabase();
+                var inputs=new GoalRuntimeFactory.Inputs((s,r)->true,
+                        (leaf,goal)->new SqlGoalStore.Reference(leaf,null,null,null),goal->null,
+                        ()->new GoalProgressSubscription.Current("a",1,1796576401000L),changed->()->{},Runnable::run,Runnable::run);
+                var access=GoalRuntimeFactory.bind(db,inputs);assertTrue(access.available());
+                assertThrows(IllegalStateException.class,()->access.store().saveRevision(revision("no-raw","a",1),0,"a",1));
+                assertEquals(0,scalar(db,"SELECT COUNT(*) FROM goal_revisions"));
+            } finally {room.close();}
+        } finally {context.deleteDatabase(name);}
+    }
+
+    /** Real default container lifecycle with synthetic local grants/raw storage, never provider IO.
+     * The cache-only case deliberately uses the low-level store's logical-null baseline support;
+     * production factory must reject such new writes, as tested above. */
+    private void disconnectFixture(boolean cacheOnly,boolean forceRollback){
+        var app=((com.socialpilot.app.SocialPilotApplication)context.getApplicationContext()).container();
+        var db=app.database.getOpenHelper().getWritableDatabase();
+        String run=UUID.randomUUID().toString(),definition="qa-definition-"+run;
+        String aGoal="qa-goal-a-"+run,bGoal="qa-goal-b-"+run,newGoal="qa-goal-new-"+run;
+        String aScope="SYNTHETIC_SCOPE_A_"+run,bScope="SYNTHETIC_SCOPE_B_"+run,newScope="SYNTHETIC_SCOPE_A2_"+run;
+        String aRaw="qa-raw-a-"+run,bRaw="qa-raw-b-"+run,newRaw="qa-raw-new-"+run;
+        String trigger="goal_retire_fault_"+run.replace("-","");
+        var aResponse=new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
+                "qa-session-a-"+run,"FACEBOOK","synthetic-goal-owner-a-"+run,"PAGE","SYNTHETIC Goal A",
+                "synthetic-not-a-provider-token",null,"bearer",null);
+        var bResponse=new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
+                "qa-session-b-"+run,"FACEBOOK","synthetic-goal-owner-b-"+run,"PAGE","SYNTHETIC Goal B",
+                "synthetic-not-a-provider-token",null,"bearer",null);
+        var a=app.channels.save(aResponse);var b=app.channels.save(bResponse);
+        try {
+            db.execSQL("INSERT INTO metric_definitions VALUES(?,?)",new Object[]{definition,"{}"});
+            seedLifecycleRaw(db,aRaw,a.scope.channelId,1,definition);
+            seedLifecycleRaw(db,bRaw,b.scope.channelId,1,definition);
+            seedLifecycleRaw(db,newRaw,a.scope.channelId,2,definition);
+            var store=new SqlGoalStore(db,(s,r)->true,(leaf,goal)->{
+                if(cacheOnly&&goal.goalId.equals(aGoal)&&leaf.equals("leaf"))return new SqlGoalStore.Reference(leaf,null,null,null);
+                String snapshot=goal.scope.equals(bScope)?bRaw:goal.connectionRevision==2?newRaw:aRaw;
+                return new SqlGoalStore.Reference(leaf,snapshot,definition,"NONE");
+            });
+            var aRevision=revision(aGoal,aScope,1);
+            assertEquals(GoalRevisionEditor.WriteOutcome.SAVED,store.saveRevision(aRevision,0,aScope,1));
+            assertEquals(GoalRevisionEditor.WriteOutcome.SAVED,store.saveRevision(revision(bGoal,bScope,1),0,bScope,1));
+            assertEquals(GoalRevisionEditor.WriteOutcome.SAVED,store.saveRevision(revision(newGoal,newScope,2),0,newScope,2));
+            store.cache(aRevision.goal,"qa-query","qa-source-set","synthetic storage envelope",Map.of("ACTUAL",List.of("actual")));
+            if(forceRollback)db.execSQL("CREATE TRIGGER "+trigger+" BEFORE DELETE ON snapshots WHEN OLD.snapshotId='"+aRaw+"' BEGIN SELECT RAISE(ABORT,'QA forced snapshot rollback'); END");
+            var outcome=app.channels.disconnect(a.scope);
+            if(forceRollback){
+                assertEquals(com.socialpilot.app.data.repository.ChannelRepository.DisconnectResult.CLEANUP_PENDING,outcome);
+                assertNotNull(store.current(aGoal));
+                assertEquals(1,countId(db,"snapshots","snapshotId",aRaw));
+                assertEquals(1,countId(db,"goal_cache_refs","goalId",aGoal));
+                db.execSQL("DROP TRIGGER "+trigger);
+            }else assertEquals(com.socialpilot.app.data.repository.ChannelRepository.DisconnectResult.DISCONNECTED,outcome);
+            // save retries a pending retirement before reconnecting the same external account.
+            var reconnected=app.channels.save(aResponse);
+            assertEquals(a.scope.channelId,reconnected.scope.channelId);assertEquals(2,reconnected.scope.connectionRevision);
+            assertNull(store.current(aGoal));assertNotNull(store.current(bGoal));assertNotNull(store.current(newGoal));
+            assertEquals(0,countId(db,"snapshots","snapshotId",aRaw));
+            assertEquals(0,countId(db,"goal_baseline_refs","goalId",aGoal));
+            assertEquals(0,countId(db,"goal_cache_refs","goalId",aGoal));
+            assertEquals(1,countId(db,"snapshots","snapshotId",bRaw));
+            assertEquals(1,countId(db,"snapshots","snapshotId",newRaw));integrity(db);
+        } finally {
+            db.execSQL("DROP TRIGGER IF EXISTS "+trigger);
+            app.database.runInTransaction(()->{
+                for(String id:List.of(aGoal,bGoal,newGoal)){
+                    db.execSQL("DELETE FROM goal_heads WHERE goalId=?",new Object[]{id});
+                    db.execSQL("DELETE FROM goal_revisions WHERE goalId=?",new Object[]{id});
+                }
+                for(String id:List.of(aRaw,bRaw,newRaw))db.execSQL("DELETE FROM snapshots WHERE snapshotId=?",new Object[]{id});
+            });
+            for(String channel:List.of(a.scope.channelId,b.scope.channelId)){
+                var row=app.database.channels().find(channel);
+                if(row!=null&&!row.status.equals("DISCONNECTED"))app.channels.disconnect(
+                        new com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope(row.platform,channel,row.connectionRevision));
+                db.execSQL("DELETE FROM channels WHERE channelId=?",new Object[]{channel});
+            }
+            db.execSQL("DELETE FROM metric_definitions WHERE definitionId=?",new Object[]{definition});
+        }
+    }
+    private static void seedLifecycleRaw(SupportSQLiteDatabase db,String snapshot,String channel,long revision,String definition){
+        db.execSQL("INSERT INTO snapshots VALUES(?,?,?,'MO_PHONG','CHANNEL',?,?,'{}')",new Object[]{snapshot,channel,revision,channel,"qa-collection-"+snapshot});
+        db.execSQL("INSERT INTO metric_samples VALUES(?,?,'NONE',1796576400000,'{}')",new Object[]{snapshot,definition});
+    }
+    private static long countId(SupportSQLiteDatabase db,String table,String column,String id){
+        try(var row=db.query("SELECT COUNT(*) FROM "+table+" WHERE "+column+"=?",new Object[]{id})){assertTrue(row.moveToFirst());return row.getLong(0);}
+    }
+
     @Test public void processRestartPhase() {
         String phase=InstrumentationRegistry.getArguments().getString("goalPhase");
         org.junit.Assume.assumeTrue("Requires explicit seed/force-stop/recover protocol",phase!=null);
