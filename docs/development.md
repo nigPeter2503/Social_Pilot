@@ -99,6 +99,11 @@ Backend đọc cấu hình từ biến môi trường; không đưa App Secret h
 - `FACEBOOK_COMMENT_READ_ENABLED` — mặc định `false`. Khi bật, OAuth xin
   `pages_read_user_content` cho Facebook Page hoặc `instagram_manage_comments`
   cho Instagram Professional qua Facebook Login.
+- `INSTAGRAM_INSIGHTS_ENABLED` — mặc định `false`. Bật trên backend QA để
+  Facebook Login cho Instagram Professional xin thêm `instagram_manage_insights`.
+  Facebook Page giữ nguyên. Cờ này không cấp quyền cho token cũ. Xác minh
+  grant và ownership riêng trước khi đọc Insights. Tắt cờ và triển khai lại
+  để ngừng yêu cầu scope trong các phiên OAuth mới.
 - `FACEBOOK_COMMENT_REPLY_ENABLED` — mặc định `false`. Khi bật, OAuth của
   Facebook Page xin `pages_manage_engagement` cùng `pages_read_user_content`.
   Sau khi deploy, cấp lại quyền cho Page cần thử. Kiểm tra quyền thực cấp và
