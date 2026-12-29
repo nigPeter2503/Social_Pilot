@@ -1,0 +1,131 @@
+{
+  "base": "740a877c3d96d7d2b4bb9135ccca8403b1d58db2",
+  "previousHead": "a7e1c4aa0d6ad833d15bb019a803b135de4a6008",
+  "reproductionSource": "2dde14ba",
+  "executionSource": "77361328e5dd609162706497a92fbc65d673e18c",
+  "documentaryHead": "resolve from containing commit; docs-only after executionSource",
+  "package": "com.socialpilot.app.qa.nghirace190",
+  "device": "Pixel_9 / emulator-5560 / API37 / read-only",
+  "runner": "androidx.test.runner.AndroidJUnitRunner",
+  "fixtureRunner": "com.socialpilot.app.core.CommentDeviceRunner",
+  "sourceLabel": "MO_PHONG transport / production Room12",
+  "build": "assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug PASS, JDK21 Wrapper8.13",
+  "jvm": {
+    "errors": 0,
+    "tests": 1146,
+    "skipped": 0,
+    "failures": 0,
+    "suites": 113
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 151
+  },
+  "deviceRuns": [
+    {
+      "log": "t1-red-device.log",
+      "result": "process crashed before completed methods; cause unconfirmed"
+    },
+    {
+      "log": "t1-red-rerun.log",
+      "result": "2 methods / 2 failures expected COMPLETE actual FAILED"
+    },
+    {
+      "skipped": 0,
+      "failed": 1,
+      "passed": 34,
+      "log": "t1-green-device.log",
+      "note": "One cancellation method requires FixtureApp; ordinary runner mismatch. processRestart method without phase returns; not proof of restart."
+    },
+    {
+      "failed": 0,
+      "passed": 1,
+      "log": "t1-fixture-runner-device.log",
+      "note": "Only failed cancellation method rerun with required fixture runner; do not add overlapping suites."
+    },
+    {
+      "result": "one scenario PASS; seed/force-stop/recover with PID identity; overlaps ordinary method, not two independent tests",
+      "logs": [
+        "t1-restart-seed.log",
+        "t1-restart-recover.log"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "availability": "local-only; not committed",
+      "file": "app-debug.apk",
+      "variant": "default",
+      "sha256": "c02750c50d76d3a10933ddc99ac51958c21dd18c88bd5e2cab8f8037caeba03e"
+    },
+    {
+      "availability": "local-only; not committed",
+      "file": "app-debug-androidTest.apk",
+      "variant": "default",
+      "sha256": "ed2920e3b7d05428dcc2ed0d254ecf1fcc58368242526051d0a4f77fd9dc754c"
+    },
+    {
+      "availability": "local-only; not committed",
+      "file": "app-debug-androidTest.apk",
+      "variant": "fixture-runner",
+      "sha256": "20b2cda1fae650932cc7fec252520af1c0480d6818efe06760e7e09143b86ee7"
+    }
+  ],
+  "logs": [
+    {
+      "file": "t1-red-build.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "94457e21cab266bb739430c0c69e63390f5f5bcb061115745a56130ab70aa95a"
+    },
+    {
+      "file": "t1-red-device.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94"
+    },
+    {
+      "file": "t1-red-crash.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "34fe228bf48b44191730f316e97f2622a0af5d281cd65f5d69129d4a31d94d4b"
+    },
+    {
+      "file": "t1-red-rerun.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "6d0d5056fac5c89437df7902387298470170a626391bef0fd1bf1979410c4b61"
+    },
+    {
+      "file": "t1-green-checks.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "768858a13c755c8a7335e6adddeae2662d2c0a19f55d65ec1c4002d30f4589aa"
+    },
+    {
+      "file": "t1-green-device.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "8cf98a23db2abec909abb7424c6022684913fce66d3a5c3b5c00990b85236a47"
+    },
+    {
+      "file": "t1-restart-seed.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "1456596b6b8bb7d81ffb2e1d33f2ab6bd39d0fd7f147558d93b724b99e9d9f8f"
+    },
+    {
+      "file": "t1-restart-recover.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "b8b21e4c5bbae36701e1e5b3b201514f71e36b5f8209405e1c11d54af7d93481"
+    },
+    {
+      "file": "t1-fixture-runner-build.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "7146a31b9bb3185583bc56f26830fff9f96fe7e3c70ba9f2d0a64a549c8f0a64"
+    },
+    {
+      "file": "t1-fixture-runner-device.log",
+      "availability": "local-only in workspace tmp/tv4-execution-20261228; not public",
+      "sha256": "092a6122434bd7d6958326ef47b45d5feda877146479c1b52ff2812377052c63"
+    }
+  ],
+  "gates": [
+    "Live/current grant/native expected IDs/exact target receipts missing",
+    "Independent reviews required on new head",
+    "No whole-SP/RC acceptance; rc=null; locked=false"
+  ]
+}

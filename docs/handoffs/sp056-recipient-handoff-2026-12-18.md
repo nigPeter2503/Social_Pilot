@@ -1,3 +1,5 @@
+> Delta29/12: [T0–T8/source/CI/gates](../evidence/sp-056/execution-2026-12-29/README.md) and [producer field mapping](tv4-source-binding-2026-12-29/README.md). Main last read92c1b0dd/Room12; prior paragraphs remain historical. Publication checks passed; the containing commit and PR188 identify this delta. No acceptance or hours inferred.
+
 > Delta hiện hành 27/12: [working packet E200–E210](../evidence/sp-056/continuation-2026-12-27/README.md) và `continuation20261227` trong JSON. Phần bên dưới giữ nguyên ý nghĩa lịch sử; v11 hiện đã vào main, v12 có PR187; Task3–7 offline có receipt/PR trong packet. RC/null và nghiệm thu không đổi, giờ thực tế chưa có số liệu.
 
 <!-- current-unblock-20261218 -->

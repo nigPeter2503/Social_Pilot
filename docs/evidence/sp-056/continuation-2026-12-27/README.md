@@ -1,3 +1,5 @@
+> Historical snapshot below. Latest29/12: [T0–T8 execution followup](../execution-2026-12-29/README.md); main last read92c1b0dd/Room12. Publication checks passed after normal retry; no approval/RC acceptance carries forward.
+
 # Working packet delta — 27/12/2026
 
 Latest28/12: [Inbox public-touch followup E210](inbox-followup.md) resolves the
