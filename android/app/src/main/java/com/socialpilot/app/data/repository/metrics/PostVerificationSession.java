@@ -14,6 +14,7 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
     private final PostRequest request;
     private final PublishedPostMetricBindings.MediaType media;
     private final Runnable beforeJournalWrite;
+    private final ChannelRepository.Snapshot requiredGrant;
     private ChannelRepository.Snapshot grant;
     private PublishedPost root;
     private String priorJournal;
@@ -27,16 +28,24 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
     PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
             PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media,
             Runnable beforeJournalWrite) {
+        this(channels,posts,journal,request,media,beforeJournalWrite,null);
+    }
+    PostVerificationSession(ChannelRepository channels, PublishedPostRepository posts,
+            PostVerificationJournal journal, PostRequest request, PublishedPostMetricBindings.MediaType media,
+            Runnable beforeJournalWrite, ChannelRepository.Snapshot requiredGrant) {
         this.channels = channels; this.posts = posts; this.journal = journal;
         this.request = request; this.media = Objects.requireNonNull(media);
         this.beforeJournalWrite = Objects.requireNonNull(beforeJournalWrite);
+        this.requiredGrant=requiredGrant;
     }
 
     @Override public PostMetricAdapter.Binding current(String channelId) {
         ChannelRepository.Snapshot now = channels.find(channelId);
         if (now == null || !request.channelId.equals(channelId) || !now.connected()
                 || !request.matches(now.info) || !request.apiVersion.equals(ChannelMetricProvider.version(now))
-                || !scopes(now)) return null;
+                || !scopes(request,now)
+                || requiredGrant!=null&&(!requiredGrant.sameGrant(now)
+                    ||!requiredGrant.verificationIdentity().equals(now.verificationIdentity()))) return null;
         PublishedPost currentPost = owned(now);
         if (currentPost == null) return null;
         String currentJournal = channels.postMetricEvidence(channelId);
@@ -90,7 +99,7 @@ final class PostVerificationSession implements PostMetricAdapter.ConnectionSourc
         return value.status == PublishedPostRepository.Status.FOUND ? value.post : null;
     }
 
-    private boolean scopes(ChannelRepository.Snapshot now) {
+    static boolean scopes(PostRequest request,ChannelRepository.Snapshot now) {
         return request.platform == Platform.INSTAGRAM && request.query == PostRequest.Query.IG_REACH
                 && now.grantedScopes.contains("instagram_basic") && now.grantedScopes.contains("instagram_manage_insights")
                 || request.platform == Platform.FACEBOOK && now.grantedScopes.contains("pages_read_engagement")

@@ -102,14 +102,26 @@ public final class FollowerResult {
     /** Null when Social v1 has no evidence-backed error classification. */
     public final SocialError error;
     public final Long retryAfterAt;
+    /** HTTP response classification, absent for local/network rejection. No response body retained. */
+    public final Integer httpStatus;
 
     FollowerResult(Status status, MetricDefinition definition, MetricSample sample,
             Failure failure, SocialError error, Long retryAfterAt) {
+        this(status, definition, sample, failure, error, retryAfterAt, null);
+    }
+
+    private FollowerResult(Status status, MetricDefinition definition, MetricSample sample,
+            Failure failure, SocialError error, Long retryAfterAt, Integer httpStatus) {
         this.status = status;
         this.definition = definition;
         this.sample = sample;
         this.failure = failure;
         this.error = error;
         this.retryAfterAt = retryAfterAt;
+        this.httpStatus = httpStatus;
+    }
+
+    FollowerResult withHttpStatus(int code) {
+        return new FollowerResult(status, definition, sample, failure, error, retryAfterAt, code);
     }
 }

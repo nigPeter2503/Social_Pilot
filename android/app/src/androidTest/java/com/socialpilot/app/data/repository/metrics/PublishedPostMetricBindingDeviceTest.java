@@ -31,6 +31,7 @@ public class PublishedPostMetricBindingDeviceTest {
     private PublishedPost post;
     private OkHttpClient client;
     private final AtomicInteger requests = new AtomicInteger();
+    private final AtomicInteger credentialReads = new AtomicInteger();
     private final AtomicReference<PublishedPostMetricBindings.Evidence> proof = new AtomicReference<>();
     private Runnable duringGet = () -> {};
     private int responseCode = 200;
@@ -47,6 +48,7 @@ public class PublishedPostMetricBindingDeviceTest {
                 values.put(ref, SecretRead.success(value, revision)); return revision;
             }
             @Override public SecretRead read(SecretRef ref) {
+                credentialReads.incrementAndGet();
                 SecretRead value = values.get(ref); return value == null ? SecretRead.missing() : value;
             }
             @Override public void delete(SecretRef ref) { values.remove(ref); }
@@ -71,9 +73,79 @@ public class PublishedPostMetricBindingDeviceTest {
         }).build();
     }
 
+    @Test public void fortyPostRefreshReadsCredentialOncePerPlanAndOnceAtEnqueue() throws Exception {
+        var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(context,
+                new androidx.work.Configuration.Builder().setExecutor(new androidx.work.testing.SynchronousExecutor()).build());
+        var fixture=new DeviceMetricFixture(System::currentTimeMillis);
+        var work=new com.socialpilot.app.core.MetricCollectionWork(context,fixture.coordinator,System::currentTimeMillis);
+        try {
+            var ids=new ArrayList<String>();
+            for(int i=0;i<40;i++)ids.add(importPost("batch-"+i).externalPostId);
+            assertTrue(channels.recordCapability(connected.scope,new ChannelCapability(SocialOperation.READ_FOLLOWER_COUNT,
+                    CapabilityAvailability.AVAILABLE,"MO_PHONG","2026-12-28T00:00:00Z")));
+            var queries=new AtomicInteger();
+            var provider=new ChannelMetricProvider(channels,posts,(request,owned)->{
+                assertFalse("planning must not hold Channel monitor",Thread.holdsLock(channels));
+                assertEquals(Platform.INSTAGRAM,request.platform);queries.incrementAndGet();return null;
+            },client);
+            var entries=new com.socialpilot.app.core.MetricCollectionEntryPoints(channels,provider,work);
+            credentialReads.set(0);
+            assertEquals(1,entries.refreshChannel(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),ids));
+            assertEquals(200,queries.get()); // 40 * the five IG query definitions; no FB/LinkedIn planning.
+            assertEquals("constant credential reads, independent of 40*19 old loop",2,credentialReads.get());
+            assertEquals(0,requests.get());
+        } finally {work.cancel(connected.info.channelId,connected.info.connectionRevision).getResult().get(10,TimeUnit.SECONDS);
+            androidx.work.testing.WorkManagerTestInitHelper.closeWorkDatabase();}
+    }
+
     @After public void close() {
         if (db != null) db.close();
         if (client != null) client.dispatcher().executorService().shutdownNow();
+    }
+
+    @Test public void failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion() throws Exception {
+        var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(context,
+                new androidx.work.Configuration.Builder().setExecutor(new androidx.work.testing.SynchronousExecutor()).build());
+        var releaseFollower = new CountDownLatch(1);
+        var followerTransport = new OkHttpClient.Builder().addInterceptor(chain -> {
+            assertTrue(chain.request().url().queryParameter("fields").contains("followers_count"));
+            try {
+                assertTrue(releaseFollower.await(8, TimeUnit.SECONDS));
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new java.io.IOException(interrupted);
+            }
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                    .code(500).message("MO_PHONG").body(ResponseBody.create(
+                            "{\"error\":{\"code\":2}}", MediaType.get("application/json"))).build();
+        }).build();
+        var fixture = new DeviceMetricFixture(System::currentTimeMillis);
+        var work = new com.socialpilot.app.core.MetricCollectionWork(context, fixture.coordinator, System::currentTimeMillis);
+        var scope = com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected);
+        try {
+            var verified = new CompletableFuture<ChannelMetricProvider.PostVerification>();
+            assertNotNull(new ChannelMetricProvider(channels, posts, client).verifyInitialPost(
+                    request(), PublishedPostMetricBindings.MediaType.IMAGE, verified::complete));
+            assertTrue(verified.get(10, TimeUnit.SECONDS).verified());
+
+            var provider = new ChannelMetricProvider(channels, posts, followerTransport, () -> true, System::currentTimeMillis);
+            var entries = new com.socialpilot.app.core.MetricCollectionEntryPoints(channels, provider, work);
+            var completion = new CompletableFuture<Integer>();
+            var result = entries.refreshChannel(scope, List.of(post.externalPostId), completion::complete);
+            assertEquals(1, result.queued());
+            assertTrue(result.verifying());
+            releaseFollower.countDown();
+            assertEquals(1, completion.get(10, TimeUnit.SECONDS).intValue());
+            assertEquals(com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.RETRYABLE,
+                    channels.find(scope.channelId()).initialFollowerProbe.status());
+        } finally {
+            releaseFollower.countDown();
+            followerTransport.dispatcher().executorService().shutdownNow();
+            work.cancel(scope.channelId(), scope.connectionRevision()).getResult().get(10, TimeUnit.SECONDS);
+            androidx.work.testing.WorkManagerTestInitHelper.closeWorkDatabase();
+        }
     }
 
     private PublishedPost importPost(String externalId) {
@@ -93,6 +165,45 @@ public class PublishedPostMetricBindingDeviceTest {
     }
 
     private PostRequest request() { return request(post.externalPostId, PostRequest.Query.IG_REACH, "v27.0"); }
+    @Test public void initialPostEntryPointPersistsExactProofOnceWithRequiredMedia() throws Exception {
+        var provider=new ChannelMetricProvider(channels,posts,client);
+        var entries=new com.socialpilot.app.core.MetricCollectionEntryPoints(channels,provider,
+                new com.socialpilot.app.core.MetricCollectionWork(InstrumentationRegistry.getInstrumentation().getTargetContext(),null,System::currentTimeMillis));
+        var done=new CountDownLatch(1);var result=new AtomicReference<ChannelMetricProvider.PostVerification>();
+        var request=request();
+        assertNotNull(entries.verifyPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->{result.set(value);done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertTrue(result.get().verified());assertEquals(1,requests.get());
+        assertNull(entries.verifyPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->fail("one first probe")));
+        assertEquals("v27.0",provider.collectionVersion(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),false,
+                List.of(new MetricJob.PostTarget(request.postId,request.query,null))));
+        assertEquals(CapabilityAvailability.UNVERIFIED,channels.find(connected.info.channelId).capability(SocialOperation.READ_POST_METRICS).availability);
+    }
+    @Test public void failedInitialPostJournalDoesNotRepeatAfterProviderRecreation() throws Exception {
+        responseCode=401;var provider=new ChannelMetricProvider(channels,posts,client);var request=request();
+        var done=new CountDownLatch(1);
+        assertNotNull(provider.verifyInitialPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->{assertFalse(value.verified());done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertEquals(1,requests.get());
+        assertTrue(channels.postMetricEvidence(request.channelId).contains("SP046_INITIAL_POST_FAILED"));
+        var restored=new ChannelMetricProvider(channels,posts,client);
+        assertNull(restored.verifyInitialPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->fail("durable failure")));
+        assertNull(restored.collectionVersion(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),false,
+                List.of(new MetricJob.PostTarget(request.postId,request.query,null))));assertEquals(1,requests.get());
+    }
+    @Test public void missingPostMediaAndUnownedTargetCannotDispatchInitialProbe() {
+        var provider=new ChannelMetricProvider(channels,posts,client);
+        assertThrows(NullPointerException.class,()->provider.verifyInitialPost(request(),null,value->fail()));
+        assertNull(provider.verifyInitialPost(request("missing",PostRequest.Query.IG_REACH,"v27.0"),
+                PublishedPostMetricBindings.MediaType.IMAGE,value->fail()));assertEquals(0,requests.get());
+    }
+    @Test public void changedGrantDuringInitialPostProbeCannotPublishPermission() throws Exception {
+        var provider=new ChannelMetricProvider(channels,posts,client);var request=request();
+        duringGet=()->{var row=db.channels().find(request.channelId);row.credentialRevision="changed-synthetic-revision";db.channels().save(row);};
+        var done=new CountDownLatch(1);
+        assertNotNull(provider.verifyInitialPost(request,PublishedPostMetricBindings.MediaType.IMAGE,value->{assertFalse(value.verified());done.countDown();}));
+        assertTrue(done.await(10,TimeUnit.SECONDS));assertEquals(1,requests.get());
+        assertNull(provider.collectionVersion(com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected),false,
+                List.of(new MetricJob.PostTarget(request.postId,request.query,null))));
+    }
     private ChannelCapability capability(CapabilityAvailability status) {
         return new ChannelCapability(SocialOperation.READ_POST_METRICS, status, "MO_PHONG-decision", "2026-12-09T00:00:00Z");
     }

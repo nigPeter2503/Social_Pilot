@@ -149,7 +149,7 @@ public final class FollowerMetricAdapter {
                     Binding receivedBinding = connections.current(request.channelId);
                     FollowerResult guard = responseGuard(request, binding, receivedBinding);
                     result = guard != null ? guard : normalize(request, receivedBinding, code, body,
-                            retryAfter, receivedAt);
+                            retryAfter, receivedAt).withHttpStatus(code);
                 } catch (IOException exception) {
                     onFailure(call, exception); return;
                 } catch (RuntimeException ignored) { result = rejected(Failure.LOCAL_ERROR, null); }

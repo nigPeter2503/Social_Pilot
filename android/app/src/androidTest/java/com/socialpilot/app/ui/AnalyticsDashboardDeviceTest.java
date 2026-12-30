@@ -60,7 +60,7 @@ public final class AnalyticsDashboardDeviceTest {
     }
     @Test public void vietnameseMetricLabelsFollowActivityLocaleAfterRecreation() throws Exception {
         var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        org.junit.Assume.assumeTrue("Private QA only", context.getPackageName().equals("com.socialpilot.app.sp047qa"));
+        org.junit.Assume.assumeTrue("Private QA only", (context.getPackageName().equals("com.socialpilot.app.sp047qa") || context.getPackageName().equals("com.socialpilot.app.qa.nghiblock191") || context.getPackageName().equals("com.socialpilot.app.qa.nghirecovery191")));
         var app = ((SocialPilotApplication) context.getApplicationContext()).container();
         var connection = app.channels.save(new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
                 UUID.randomUUID().toString(), "FACEBOOK", "QA-" + UUID.randomUUID(), "PAGE", "MO_PHONG locale",
@@ -113,7 +113,7 @@ public final class AnalyticsDashboardDeviceTest {
 
     @Test public void cachedZeroSurvivesRecreationAndReloadWithoutCollection() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        org.junit.Assume.assumeTrue("Private QA package required", context.getPackageName().equals("com.socialpilot.app.sp047qa"));
+        org.junit.Assume.assumeTrue("Private QA package required", (context.getPackageName().equals("com.socialpilot.app.sp047qa") || context.getPackageName().equals("com.socialpilot.app.qa.nghiblock191") || context.getPackageName().equals("com.socialpilot.app.qa.nghirecovery191")));
         var app = ((SocialPilotApplication) context.getApplicationContext()).container();
         var connection = app.channels.save(new com.socialpilot.app.domain.contract.oauth.OAuthContract.OAuthExchangeResponse(
                 UUID.randomUUID().toString(), "FACEBOOK", "QA-" + UUID.randomUUID(), "PAGE", "MO_PHONG SP047",
@@ -145,10 +145,7 @@ public final class AnalyticsDashboardDeviceTest {
             assertEquals(before, attempts(context));
             if (keepForRestart) context.getSharedPreferences("sp047-restart-qa", 0).edit()
                     .putString("channel", row.channelId).putInt("attempts", before).commit();
-            androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.analyticsDetails))
-                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(
-                            androidx.test.espresso.matcher.ViewMatchers.hasDescendant(
-                                    androidx.test.espresso.matcher.ViewMatchers.withText(org.hamcrest.Matchers.containsString("MO_PHONG SP047")))));
+            activity.onActivity(screen -> assertTrue(text(screen.findViewById(R.id.analyticsDetails)).contains("MO_PHONG SP047")));
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             var screenshot = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
             try (var output = new java.io.FileOutputStream(new java.io.File(context.getExternalFilesDir(null), "sp047-cached-zero.png"))) {

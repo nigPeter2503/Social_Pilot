@@ -15,6 +15,20 @@ final class PostVerificationJournal implements PublishedPostMetricBindings.Evide
 
     PostVerificationJournal(ChannelRepository channels) { this.channels = channels; }
 
+    @Override public PublishedPostMetricBindings.EvidenceSource snapshot(String channelId) {
+        var values = new ArrayList<PublishedPostMetricBindings.Evidence>();
+        for (JsonElement element : JsonParser.parseString(channels.postMetricEvidence(channelId)).getAsJsonArray())
+            values.add(gson.fromJson(element, Record.class).restore());
+        return (request, post) -> {
+            PublishedPostMetricBindings.Evidence found = null;
+            for (var value : values) if (request.sameTarget(value.target)) {
+                if (found != null) throw new IllegalStateException("Duplicate post verification target");
+                found = value;
+            }
+            return found;
+        };
+    }
+
     @Override public PublishedPostMetricBindings.Evidence find(PostRequest request, PublishedPost post) {
         return find(channels.postMetricEvidence(request.channelId), request);
     }

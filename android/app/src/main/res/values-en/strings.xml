@@ -386,7 +386,7 @@
   <string name="dashboard_no_posts">Top posts: no compatible sample yet.</string>
   <string name="analytics_title">Channel metrics</string>
   <string name="analytics_selector">Channel and metric</string>
-  <string name="analytics_reload">Reload saved data</string>
+  <string name="analytics_reload">Refresh from provider</string>
   <string name="analytics_no_channels">No channel has matching data yet. Check the connection and permission to read metrics.</string>
   <string name="analytics_loading">Reading saved data…</string>
   <string name="analytics_unavailable">Saved metrics could not be read. Reload them or check the channel status.</string>
@@ -442,6 +442,12 @@
   <string name="editor_caption_invalid">The text needs 1 to 2,200 characters. You can save a longer draft, but shorten it before approval.</string>
   <string name="editor_image_profile_invalid">Image outside publishing limits: %1$s · %2$d bytes · %3$d × %4$d px</string>
   <string name="editor_image_profile_help">The image must be a JPEG or PNG, up to 10 MB.</string>
+  <string name="analytics_refresh_checking">Checking refresh permission…</string>
+  <string name="analytics_refresh_verification">Verification requested; values are not collected yet.</string>
+  <string name="analytics_refresh_queued">Collection queued; cached values remain until a successful read.</string>
+  <string name="analytics_refresh_unavailable">Cannot refresh right now. Check the channel status and try again.</string>
+  <string name="analytics_refresh_offline">Offline: showing saved data; no refresh queued.</string>
+  <string name="analytics_cache_hint">The last 28 days from app storage. Opening this screen reads cached data. Refresh from provider may call the API when online and authorized. Times use Vietnam time.</string>
   <string name="inbox_mark">Mark handling status…</string>
   <string name="inbox_mark_handled">Handled (marked by you)</string>
   <string name="inbox_mark_unhandled">Not handled</string>

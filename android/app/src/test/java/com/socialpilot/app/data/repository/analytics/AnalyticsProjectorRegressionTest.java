@@ -15,6 +15,19 @@ import static com.socialpilot.app.data.repository.analytics.AnalyticsFixture.*;
 import static org.junit.Assert.*;
 
 public final class AnalyticsProjectorRegressionTest {
+    @Test public void omittedEndIsExcludedEvenWhenOtherPostReallyHasZero() {
+        var raw = pair("zero", 0, 0, 0, 100);
+        raw.addAll(pair("gap", 10, 0, 0, 100));
+        raw.set(12, sample(REACTION, "gap", END, null));
+        var dashboard = project(query(ENGAGEMENT.id(), "zero", "gap"), batch(List.of(
+                post("zero", START, null, null), post("gap", START, null, null)), raw));
+        var metric = dashboard.weeklyEngagement().get(0).metric();
+        assertEquals(Long.valueOf(0), metric.value());
+        assertEquals(CalculationReason.PARTIAL_COVERAGE, metric.reason());
+        assertEquals("gap", metric.coverage().excludedReasons().get(0).postId());
+        assertEquals(Long.valueOf(START + 7), metric.freshness().lastSuccessAt());
+        for (var source : metric.provenance()) assertEquals("zero", source.entityId());
+    }
     private DashboardData project(DashboardQuery q, Batch b) {
         return new AnalyticsProjector(STALE_POLICY).project(q, b, EvidenceSource.MO_PHONG, END + 10);
     }
@@ -152,5 +165,27 @@ public final class AnalyticsProjectorRegressionTest {
                 mock.posts(), mock.samples(), mock.attempt());
         assertThrows(IllegalArgumentException.class, () -> new AnalyticsProjector(STALE_POLICY)
                 .project(query(FOLLOWER.id()), disguised, EvidenceSource.API_THAT, END));
+    }
+    @Test public void sharedCollectionDoesNotMakeMillisecondSkewACommonMeasurementWindow() {
+        List<Sample> raw=new ArrayList<>(pair("a",20,0,0,100));
+        for(Sample s:pair("b",10,0,0,100)) {
+            var p=s.provenance();long at=p.observedAt()==START?START+1:END-1;
+            var moved=new MetricSource(p.snapshotId(),p.collectionId(),p.scope(),p.entityId(),p.definitionId(),
+                    p.source(),p.sourceRef(),at,p.observedAtBasis(),p.collectedAt(),p.providerPeriodStart(),p.providerPeriodEnd(),p.providerApiVersion());
+            raw.add(new Sample(s.definition(),s.subject(),s.value(),s.missingReason(),moved,s.alignmentId()));
+        }
+        // Even assigning the same collection ID does not attest that two provider instants coincide.
+        List<Sample> sameCollections=new ArrayList<>();
+        for(Sample s:raw){var p=s.provenance();boolean start=p.observedAt()<=START+1;
+            var common=new MetricSource(p.snapshotId(),start?"same-start-collection":"same-end-collection",p.scope(),p.entityId(),
+                    p.definitionId(),p.source(),p.sourceRef(),p.observedAt(),p.observedAtBasis(),p.collectedAt(),
+                    p.providerPeriodStart(),p.providerPeriodEnd(),p.providerApiVersion());
+            sameCollections.add(new Sample(s.definition(),s.subject(),s.value(),s.missingReason(),common,s.alignmentId()));}
+        var d=project(query(ENGAGEMENT.id(),"a","b"),batch(List.of(post("a",START,null,null),post("b",START,null,null)),sameCollections));
+        assertTrue(d.topPosts().isEmpty());
+        assertTrue(d.topPostExclusions().stream().allMatch(p->p.reason()==CalculationReason.INCOMPATIBLE_PERIOD));
+        assertEquals(2,d.topPostExclusions().size());
+        assertTrue(d.postMetrics().stream().flatMap(p->p.readings().stream()).flatMap(v->v.provenance().stream())
+                .anyMatch(p->p.observedAt()==END-1));
     }
 }
