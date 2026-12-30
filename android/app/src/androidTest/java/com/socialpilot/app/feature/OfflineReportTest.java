@@ -18,6 +18,36 @@ public class OfflineReportTest extends OfflinePageFixture implements PersistedWe
     private final Selection p2 = new Selection(PAGE,2,START,ZONE,"vi");
     private final Map<String,Boolean> coverage = Map.of("p1",true,"p2",false);
 
+    @Test public void cleanupUsesReportOwnerEvenWhenEveryReadingWasExcluded() {
+        var store = new SqlReportStore(db, (scope, revision) -> true,
+                sample -> { throw new AssertionError("Excluded samples must not become raw refs"); });
+        var excluded = excludedReport("excluded", PAGE, 2);
+        assertTrue(excluded.included.isEmpty());
+        assertEquals("OUTSIDE_WEEK", excluded.excluded.get(0).reason);
+        store.admit(excluded, 1, 1);
+        store.admit(excludedReport("new-revision", PAGE, 3), 1, 1);
+        store.admit(excludedReport("other-channel", "other-page", 2), 1, 1);
+        assertEquals(0, number(db, "SELECT COUNT(*) FROM report_sources"));
+
+        room.runInTransaction(() -> SqlReportStore.deleteRetiredByRawChannel(db, PAGE, 2));
+
+        assertEquals(0, number(db, "SELECT COUNT(*) FROM report_revisions WHERE reportId='excluded'"));
+        assertEquals(2, number(db, "SELECT COUNT(*) FROM report_revisions"));
+    }
+
+    private WeeklySource excludedReport(String id, String channel, long revision) {
+        String scopeKey = "owner/" + channel + "/" + revision;
+        var query = new WeeklySource.Query(id, "request-" + id, scopeKey, channel, revision, "vi", START, ZONE);
+        var scope = new WeeklyLeafIdentity.Scope(scopeKey, new ChannelScope(Platform.FACEBOOK, channel, revision),
+                AccountType.PAGE, channel);
+        var metric = new WeeklySource.Metric("followers", "follower", "v1", "COUNT", WeeklySource.Kind.LEVEL, null, null);
+        var leaf = new WeeklyLeafIdentity("MO_PHONG", scope, "discarded", "collection", "CHANNEL", channel, channel,
+                metric.definition, metric.version, metric.unit, metric.kind);
+        long outside = START - 1;
+        var reading = new WeeklySource.Reading(leaf, metric, BigDecimal.ONE, outside, outside, outside, outside, false, true);
+        return WeeklySource.freeze(query, scope, List.of(metric), List.of(reading));
+    }
+
     @Test public void separateWeeksRequireCurrentEvidenceAndRetireReferences() {
         var access = bind();
         assertNull(access.load(new Selection(PAGE,2,START+WEEK,ZONE,"vi")));

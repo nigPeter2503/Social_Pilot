@@ -32,15 +32,16 @@ public final class GoalMigrationDeviceTest {
                     var db=room.getOpenHelper().getWritableDatabase();
                     assertEquals(14,db.getVersion());
                     for(int i=1;i<=2;i++)
-                        db.execSQL("INSERT INTO report_revisions VALUES(?,1,'scope',?,?,'s','m',1,'PENDING','{}',NULL,NULL)",
+                        db.execSQL("INSERT INTO report_revisions(reportId,revision,scope,channelId,connectionRevision,logicalRequestId,sourceHash,manifestHash,generation,state,sourceJson) "
+                                        + "VALUES(?,1,'scope','channel',?,?,'s','m',1,'PENDING','{}')",
                                 new Object[]{"id"+i,i,"request"+i});
                     try {
                         db.execSQL("UPDATE report_revisions SET state='INVALID'");
                         fail("invalid report state");
                     } catch(android.database.sqlite.SQLiteConstraintException expected) {}
                     db.execSQL("INSERT INTO report_claims VALUES('id1',1,0,'row','{}')");
-                    new com.socialpilot.app.data.local.report.SqlReportStore(db,(s,v)->true,s->null)
-                            .deleteRetired("scope",1);
+                    room.runInTransaction(() -> com.socialpilot.app.data.local.report.SqlReportStore
+                            .deleteRetiredByRawChannel(db, "channel", 1));
                     assertEquals(0,scalar(db,"SELECT COUNT(*) FROM report_claims"));
                     assertTrue(room.reportRecords().revisions("scope",1).isEmpty());
                     assertEquals(1,room.reportRecords().revisions("scope",2).size());
@@ -238,8 +239,9 @@ public final class GoalMigrationDeviceTest {
                 String snapshot=goal.scope.equals(bScope)?bRaw:goal.connectionRevision==2?newRaw:aRaw;
                 return new SqlGoalStore.Reference(leaf,snapshot,definition,"NONE");
             });
-            db.execSQL("INSERT INTO report_revisions VALUES(?,1,?,1,?,'s','m',1,'PENDING','{}',NULL,NULL)",
-                    new Object[]{aGoal,aScope,aGoal});
+            db.execSQL("INSERT INTO report_revisions(reportId,revision,scope,channelId,connectionRevision,logicalRequestId,sourceHash,manifestHash,generation,state,sourceJson) "
+                            + "VALUES(?,1,?,?,1,?,'s','m',1,'PENDING','{}')",
+                    new Object[]{aGoal,aScope,a.scope.channelId,aGoal});
             db.execSQL("INSERT INTO report_sources VALUES(?,1,0,'leaf',?,?,'NONE','{}')",
                     new Object[]{aGoal,aRaw,definition});
             var aRevision=revision(aGoal,aScope,1);

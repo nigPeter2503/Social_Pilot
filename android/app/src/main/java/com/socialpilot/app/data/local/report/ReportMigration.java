@@ -12,6 +12,7 @@ public final class ReportMigration {
 
     public static void install(SupportSQLiteDatabase db) {
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_report_revisions_scope_logicalRequestId ON report_revisions(scope,logicalRequestId)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS index_report_revisions_channelId_connectionRevision ON report_revisions(channelId,connectionRevision)");
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_report_sources_reportId_revision_leafId ON report_sources(reportId,revision,leafId)");
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_report_claims_reportId_revision_rowId ON report_claims(reportId,revision,rowId)");
         db.execSQL("CREATE INDEX IF NOT EXISTS index_report_claim_sources_reportId_revision_sourceOrdinal ON report_claim_sources(reportId,revision,sourceOrdinal)");

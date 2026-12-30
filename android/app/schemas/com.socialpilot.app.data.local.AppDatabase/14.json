@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 14,
-    "identityHash": "9ca0a3bce1e0d7b3d7c649fcf24b3047",
+    "identityHash": "f48f05035c8bf37ae7059de7d0b1e43a",
     "entities": [
       {
         "tableName": "drafts",
@@ -2974,7 +2974,7 @@
       },
       {
         "tableName": "report_revisions",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`reportId` TEXT NOT NULL, `revision` INTEGER NOT NULL, `scope` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `logicalRequestId` TEXT NOT NULL, `sourceHash` TEXT NOT NULL, `manifestHash` TEXT NOT NULL, `generation` INTEGER NOT NULL, `state` TEXT NOT NULL, `sourceJson` TEXT NOT NULL, `validatedJson` TEXT, `gatewayRequestId` TEXT, PRIMARY KEY(`reportId`, `revision`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`reportId` TEXT NOT NULL, `revision` INTEGER NOT NULL, `scope` TEXT NOT NULL, `channelId` TEXT NOT NULL, `connectionRevision` INTEGER NOT NULL, `logicalRequestId` TEXT NOT NULL, `sourceHash` TEXT NOT NULL, `manifestHash` TEXT NOT NULL, `generation` INTEGER NOT NULL, `state` TEXT NOT NULL, `sourceJson` TEXT NOT NULL, `validatedJson` TEXT, `gatewayRequestId` TEXT, PRIMARY KEY(`reportId`, `revision`))",
         "fields": [
           {
             "fieldPath": "reportId",
@@ -2991,6 +2991,12 @@
           {
             "fieldPath": "scope",
             "columnName": "scope",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelId",
+            "columnName": "channelId",
             "affinity": "TEXT",
             "notNull": true
           },
@@ -3064,6 +3070,16 @@
             ],
             "orders": [],
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_report_revisions_scope_logicalRequestId` ON `${TABLE_NAME}` (`scope`, `logicalRequestId`)"
+          },
+          {
+            "name": "index_report_revisions_channelId_connectionRevision",
+            "unique": false,
+            "columnNames": [
+              "channelId",
+              "connectionRevision"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_report_revisions_channelId_connectionRevision` ON `${TABLE_NAME}` (`channelId`, `connectionRevision`)"
           }
         ]
       },
@@ -3342,7 +3358,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9ca0a3bce1e0d7b3d7c649fcf24b3047')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f48f05035c8bf37ae7059de7d0b1e43a')"
     ]
   }
 }

@@ -8,11 +8,13 @@ public final class ReportTables {
     private ReportTables() {}
 
     @Entity(tableName="report_revisions", primaryKeys={"reportId", "revision"},
-            indices={@Index(value={"scope", "logicalRequestId"}, unique=true)})
+            indices={@Index(value={"scope", "logicalRequestId"}, unique=true),
+                    @Index(value={"channelId", "connectionRevision"})})
     public static class Revision {
         @NonNull public String reportId;
         public long revision;
         @NonNull public String scope;
+        @NonNull public String channelId;
         public long connectionRevision;
         @NonNull public String logicalRequestId;
         @NonNull public String sourceHash;
