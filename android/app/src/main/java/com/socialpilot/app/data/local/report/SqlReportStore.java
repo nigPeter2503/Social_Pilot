@@ -8,7 +8,7 @@ import com.socialpilot.app.data.local.feature.FeatureSql.Guard;
 import java.util.*;
 import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 
-/** Candidate persistence on the caller's connection. No production schema version is assigned. */
+/** Room 14 persistence on the caller's connection. */
 public final class SqlReportStore {
     public record Ticket(String reportId,long revision,long generation,String scope,long connectionRevision,String sourceHash,String manifestHash,boolean newlyAdmitted) {}
     public record RawRef(String snapshotId,String definitionId,String periodKey) {
@@ -74,6 +74,15 @@ public final class SqlReportStore {
             }return Collections.unmodifiableList(result);
         });
     }
+    public static void deleteRetiredByRawChannel(SupportSQLiteDatabase db,String channel,long revision) {
+        required(channel);
+        if(revision<1 || !db.inTransaction()) throw new IllegalStateException("Shared retirement transaction required");
+        db.execSQL("DELETE FROM report_revisions WHERE connectionRevision=? AND EXISTS (" +
+                "SELECT 1 FROM report_sources ref JOIN snapshots s ON s.snapshotId=ref.snapshotId " +
+                "WHERE ref.reportId=report_revisions.reportId AND ref.revision=report_revisions.revision " +
+                "AND s.channelId=? AND s.connectionRevision=?)",new Object[]{revision,channel,revision});
+    }
+
     public void deleteRetired(String scope,long throughRevision) {
         transaction(db,()-> {update(db,"UPDATE report_revisions SET state='RETIRED' WHERE scope=? AND connectionRevision<=?",scope,throughRevision);
             db.execSQL("DELETE FROM report_revisions WHERE scope=? AND connectionRevision<=?",new Object[]{scope,throughRevision});return null;});
