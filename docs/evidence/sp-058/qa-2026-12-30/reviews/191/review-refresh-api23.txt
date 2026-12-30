@@ -1,0 +1,468 @@
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=anotherPostQueryVersionOrMissingRootCannotReuseEvidence
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=anotherPostQueryVersionOrMissingRootCannotReuseEvidence
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=evidenceDecisionOrMediaChangeDuringGetDiscardsOldResponse
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+Error in failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest):
+java.lang.NoClassDefFoundError: Failed resolution of: Ljava/util/concurrent/CompletableFuture;
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion(PublishedPostMetricBindingDeviceTest.java:128)
+	... 33 trimmed
+Caused by: java.lang.ClassNotFoundException: Didn't find class "java.util.concurrent.CompletableFuture" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/data/app/com.socialpilot.app.qa.thien191.test-2/base.apk", zip file "/data/app/com.socialpilot.app.qa.thien191-2/base.apk"],nativeLibraryDirectories=[/data/app/com.socialpilot.app.qa.thien191.test-2/lib/x86_64, /data/app/com.socialpilot.app.qa.thien191-2/lib/x86_64, /vendor/lib64, /system/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:56)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:511)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:469)
+	... 35 more
+	Suppressed: java.lang.ClassNotFoundException: java.util.concurrent.CompletableFuture
+		at java.lang.Class.classForName(Native Method)
+		at java.lang.BootClassLoader.findClass(ClassLoader.java:781)
+		at java.lang.BootClassLoader.loadClass(ClassLoader.java:841)
+		at java.lang.ClassLoader.loadClass(ClassLoader.java:504)
+		... 36 more
+	Caused by: java.lang.NoClassDefFoundError: Class not found using the boot class loader; no stack trace available
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: stack=java.lang.NoClassDefFoundError: Failed resolution of: Ljava/util/concurrent/CompletableFuture;
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion(PublishedPostMetricBindingDeviceTest.java:128)
+	... 33 trimmed
+Caused by: java.lang.ClassNotFoundException: Didn't find class "java.util.concurrent.CompletableFuture" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/data/app/com.socialpilot.app.qa.thien191.test-2/base.apk", zip file "/data/app/com.socialpilot.app.qa.thien191-2/base.apk"],nativeLibraryDirectories=[/data/app/com.socialpilot.app.qa.thien191.test-2/lib/x86_64, /data/app/com.socialpilot.app.qa.thien191-2/lib/x86_64, /vendor/lib64, /system/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:56)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:511)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:469)
+	... 35 more
+	Suppressed: java.lang.ClassNotFoundException: java.util.concurrent.CompletableFuture
+		at java.lang.Class.classForName(Native Method)
+		at java.lang.BootClassLoader.findClass(ClassLoader.java:781)
+		at java.lang.BootClassLoader.loadClass(ClassLoader.java:841)
+		at java.lang.ClassLoader.loadClass(ClassLoader.java:504)
+		... 36 more
+	Caused by: java.lang.NoClassDefFoundError: Class not found using the boot class loader; no stack trace available
+
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=explicitUnverifiedDecisionCannotMasqueradeAsAbsentCapability
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=exactOwnedTargetAndIndependentMetricGrantAllowZero
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=exactOwnedTargetAndIndependentMetricGrantAllowZero
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=missingSubmetricGrantDoesNotFallBackToOperationGrant
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=missingSubmetricGrantDoesNotFallBackToOperationGrant
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=newPermissionDecisionDuringGetIsRetained
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=newPermissionDecisionDuringGetIsRetained
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=recreatedDefaultProviderDoesNotInventDurableEvidence
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=recreatedDefaultProviderDoesNotInventDurableEvidence
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=concurrentQueryCannotReplaceInFlightTarget
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=concurrentQueryCannotReplaceInFlightTarget
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=initialPostEntryPointPersistsExactProofOnceWithRequiredMedia
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=initialPostEntryPointPersistsExactProofOnceWithRequiredMedia
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=verificationStorageFailureIsLocalErrorNotEmptySuccess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=verificationStorageFailureIsLocalErrorNotEmptySuccess
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=missingPostMediaAndUnownedTargetCannotDispatchInitialProbe
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=missingPostMediaAndUnownedTargetCannotDispatchInitialProbe
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=localIdAndOwnershipEvidenceMustMatchCurrentRoot
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=localIdAndOwnershipEvidenceMustMatchCurrentRoot
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=failedInitialPostJournalDoesNotRepeatAfterProviderRecreation
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=failedInitialPostJournalDoesNotRepeatAfterProviderRecreation
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=fortyPostRefreshReadsCredentialOncePerPlanAndOnceAtEnqueue
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=fortyPostRefreshReadsCredentialOncePerPlanAndOnceAtEnqueue
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=changedCredentialRevisionDuringGetDiscardsOldResponse
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=changedCredentialRevisionDuringGetDiscardsOldResponse
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=ownedMetadataAndGenericGrantsCannotAuthorizePostTarget
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=ownedMetadataAndGenericGrantsCannotAuthorizePostTarget
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=changedGrantDuringInitialPostProbeCannotPublishPermission
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=changedGrantDuringInitialPostProbeCannotPublishPermission
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=permissionDenialCannotBeRetriedAsTransientFailure
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=permissionDenialCannotBeRetriedAsTransientFailure
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=activePendingIsNotOrphanAcrossProviderInstancesAndCancelFencesLateResponse
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=activePendingIsNotOrphanAcrossProviderInstancesAndCancelFencesLateResponse
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=identityMismatchCannotBeRetriedAsTransientFailure
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=identityMismatchCannotBeRetriedAsTransientFailure
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=networkFailureThenExplicitRefreshRecovers
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=networkFailureThenExplicitRefreshRecovers
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=offlineStartupPreservesNotCheckedThenExplicitOnlineRefreshSucceeds
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=offlineStartupPreservesNotCheckedThenExplicitOnlineRefreshSucceeds
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=rateLimitDeadlineSurvivesProviderRecreationAndExplicitRefresh
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=rateLimitDeadlineSurvivesProviderRecreationAndExplicitRefresh
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=orphanPendingAfterProcessRestartRequiresExplicitRefresh
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=orphanPendingAfterProcessRestartRequiresExplicitRefresh
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=explicitAuthenticationDenialIsTerminalEvenWithServerErrorStatus
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=explicitAuthenticationDenialIsTerminalEvenWithServerErrorStatus
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=server500DoesNotRetryOnReconcileButExplicitRefreshRecovers
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=server500DoesNotRetryOnReconcileButExplicitRefreshRecovers
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.core.InitialFollowerRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+com.socialpilot.app.ui.AnalyticsRefreshDeviceTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=refreshStatusSurvivesCachedSelectionAndOfflineRefreshInBothLanguages
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AnalyticsRefreshDeviceTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=refreshStatusSurvivesCachedSelectionAndOfflineRefreshInBothLanguages
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AnalyticsRefreshDeviceTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=refreshFeedbackIsFullyVisibleBelowHeaderWithLongCachedBody
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AnalyticsRefreshDeviceTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=29
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=refreshFeedbackIsFullyVisibleBelowHeaderWithLongCachedBody
+INSTRUMENTATION_STATUS: class=com.socialpilot.app.ui.AnalyticsRefreshDeviceTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 7.504
+There was 1 failure:
+1) failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion(com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest)
+java.lang.NoClassDefFoundError: Failed resolution of: Ljava/util/concurrent/CompletableFuture;
+	at com.socialpilot.app.data.repository.metrics.PublishedPostMetricBindingDeviceTest.failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion(PublishedPostMetricBindingDeviceTest.java:128)
+	... 33 trimmed
+Caused by: java.lang.ClassNotFoundException: Didn't find class "java.util.concurrent.CompletableFuture" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/data/app/com.socialpilot.app.qa.thien191.test-2/base.apk", zip file "/data/app/com.socialpilot.app.qa.thien191-2/base.apk"],nativeLibraryDirectories=[/data/app/com.socialpilot.app.qa.thien191.test-2/lib/x86_64, /data/app/com.socialpilot.app.qa.thien191-2/lib/x86_64, /vendor/lib64, /system/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:56)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:511)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:469)
+	... 35 more
+	Suppressed: java.lang.ClassNotFoundException: java.util.concurrent.CompletableFuture
+		at java.lang.Class.classForName(Native Method)
+		at java.lang.BootClassLoader.findClass(ClassLoader.java:781)
+		at java.lang.BootClassLoader.loadClass(ClassLoader.java:841)
+		at java.lang.ClassLoader.loadClass(ClassLoader.java:504)
+		... 36 more
+	Caused by: java.lang.NoClassDefFoundError: Class not found using the boot class loader; no stack trace available
+
+FAILURES!!!
+Tests run: 29,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

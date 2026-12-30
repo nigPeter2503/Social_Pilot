@@ -1,0 +1,1024 @@
+{
+  "schema": "socialpilot.thien.qa-handoff/1",
+  "date": "2026-12-30",
+  "status": "BLOCKED_TARGET_APP_DATA_AND_COMMON_RC",
+  "accepted": false,
+  "rc": null,
+  "locked": false,
+  "session": {
+    "operator": "Thiện",
+    "start": "2026-12-30T22:40:52+07:00",
+    "end": "2026-12-30T22:57:40.4240202+07:00",
+    "elapsedMinutes": 16.81,
+    "scope": "Review, kiểm fixture và chuẩn bị biên nhận; không phải giờ quay/QA hai máy",
+    "recordingMinutesThisSession": 0,
+    "historicalPersonalHours": null
+  },
+  "candidateOwnerHandoff": {
+    "source": "https://github.com/nigPeter2503/Social_Pilot/issues/60#issuecomment-8225500506",
+    "reportedBy": "Minh",
+    "selfVerified": false,
+    "androidSha": "5f4e1d16862753fdccf10fbb24066d3c53ba3abd",
+    "backendSha": "43798bca95dbbf87e6f18e28f16ae66392f5d816",
+    "package": "com.socialpilot.app.qa.minhlink",
+    "versionName": "0.1.0",
+    "versionCode": 1,
+    "apkSha256": "8db2e66aa5ed814db2fb1e9f2275b1de57e593dedf9a3aa5d095e02c4d19c517",
+    "signerSha256": "8b7c167fd4bc1dc8e62402f86dad03e0308d6c8840a5dda681d9ac6c4b1a17cc",
+    "model": "SM-G990E",
+    "api": 36,
+    "endpoint": "https://social-pilot-cdyk.onrender.com",
+    "jarSha256": null,
+    "commonRc": false,
+    "productionUtcLimits": null
+  },
+  "targetThreads": [
+    {
+      "platform": "FACEBOOK",
+      "channelId": "489985d3-dea8-423c-8324-690b913c8e54",
+      "connectionRevision": 1,
+      "nativePostId": "1427548503779474_122109617565532657",
+      "knownRoot": "122109617565532657_1022627767524864",
+      "ownerGetAt": "2026-12-30T15:23:14.71Z",
+      "ownerReportedCount": 4,
+      "expectedFullIdSet": null,
+      "actualAppIdSet": null,
+      "lastCompleteSyncBefore": null,
+      "lastCompleteSyncAfter": null,
+      "offlineRestartSync": null
+    },
+    {
+      "platform": "INSTAGRAM",
+      "channelId": "3adbc0d9-af82-466f-9267-c7284bf2299b",
+      "connectionRevision": 1,
+      "nativePostId": "18111630677338097",
+      "knownRoot": "18105580130575258",
+      "ownerGetAt": "2026-12-30T15:23:17.588Z",
+      "ownerReportedCount": 4,
+      "expectedFullIdSet": null,
+      "actualAppIdSet": null,
+      "lastCompleteSyncBefore": null,
+      "lastCompleteSyncAfter": null,
+      "offlineRestartSync": null
+    }
+  ],
+  "identityTuple": [
+    "platform",
+    "channelId",
+    "connectionRevision",
+    "nativePostId",
+    "commentId"
+  ],
+  "preflight": {
+    "source": "https://github.com/nigPeter2503/Social_Pilot/issues/44#issuecomment-8225614186",
+    "ownerGetVerified": true,
+    "appPublishedPosts": 0,
+    "appCommentQueries": 0,
+    "readCapability": "UNVERIFIED/NOT_CHECKED",
+    "appSyncVerified": false,
+    "fullIdManifestReceived": false,
+    "emptySyncedThread": null,
+    "replySendAuthorized": false,
+    "notes": "Owner GET timestamps are not app sync timestamps. Do not seed real QA DB manually or set capability AVAILABLE. D2 roots are readback-only, never resend."
+  },
+  "devices": [
+    {
+      "id": "A",
+      "model": null,
+      "api": null,
+      "androidSha": null,
+      "backendSha": null,
+      "apkSha256": null,
+      "signerSha256": null,
+      "package": null,
+      "versionCode": null,
+      "performedBy": null,
+      "date": null,
+      "cleanInstall": {
+        "status": "BLOCKED",
+        "expected": "Cài sạch đúng RC, mở được app",
+        "actual": null,
+        "evidence": null
+      },
+      "upgrade": {
+        "status": "BLOCKED",
+        "expected": "Nâng cấp giữ brief/history/cache theo migration",
+        "actual": null,
+        "evidence": null
+      },
+      "signoff": null
+    },
+    {
+      "id": "B",
+      "model": null,
+      "api": null,
+      "androidSha": null,
+      "backendSha": null,
+      "apkSha256": null,
+      "signerSha256": null,
+      "package": null,
+      "versionCode": null,
+      "performedBy": null,
+      "date": null,
+      "cleanInstall": {
+        "status": "BLOCKED",
+        "expected": "Cài sạch đúng RC, mở được app",
+        "actual": null,
+        "evidence": null
+      },
+      "upgrade": {
+        "status": "BLOCKED",
+        "expected": "Nâng cấp giữ brief/history/cache theo migration",
+        "actual": null,
+        "evidence": null
+      },
+      "signoff": null
+    }
+  ],
+  "blockers": [
+    {
+      "id": "INBOX",
+      "step": "Nạp bài đã xác minh qua repository và sync trong app",
+      "owner": "Nghị; Minh preflight lại bản đích",
+      "eta": null,
+      "expectedHandoff": "APK/checklist + full ID manifest hai thread + ownership/current grant/revision + lastCompleteSyncAt"
+    },
+    {
+      "id": "GOAL",
+      "step": "Tạo baseline/current thật trên r1",
+      "owner": "Nghị và chủ nguồn",
+      "eta": null,
+      "expectedHandoff": "Producer/updates/current authority/reuse và hai snapshot riêng trong kỳ; không ghép baseline r2 cũ"
+    },
+    {
+      "id": "REPORT",
+      "step": "Chốt hai kỳ có dữ liệu/coverage/quyền",
+      "owner": "Nghị, Đạt, chủ nguồn",
+      "eta": null,
+      "expectedHandoff": "P1/P2 đúng kỳ hoặc quyết định hai kỳ mới; 30/12/lifetime không thay lịch sử"
+    },
+    {
+      "id": "REPLY",
+      "step": "Root mới và xác nhận nội dung/gửi",
+      "owner": "Minh, Nghị, chủ kênh",
+      "eta": null,
+      "expectedHandoff": "Thread/root riêng, tone/nội dung cuối, quyền/current grant/UTC+history runtime; không gửi lên D2"
+    },
+    {
+      "id": "UTC_PRODUCTION",
+      "step": "Bật giới hạn thời gian production",
+      "owner": "Minh; Đạt/Nghị tích hợp",
+      "eta": null,
+      "expectedHandoff": "Clock chung/keyHistory thật/reboot-restore reconciliation/nguồn giờ được chốt; giữ limits=null khi thiếu. Không chờ Support để tích hợp QA."
+    },
+    {
+      "id": "RC_TWO_DEVICES_VIDEO",
+      "step": "Khóa bản cài và thực hiện SP052/SP058",
+      "owner": "Minh SHA/endpoint/JAR; Đạt SP052; Thiện QA/phiếu; Nghị đối chiếu ma trận",
+      "eta": null,
+      "expectedHandoff": "Common RC, APK, hai máy/người xác nhận, dữ liệu/quyền; video mở thử với mốc 44 mã"
+    },
+    {
+      "id": "AI_EVALUATION",
+      "step": "Chốt rubric/dataset và permit đúng task",
+      "owner": "Nghị + Đạt + owner model/quyền nguồn",
+      "eta": null,
+      "expectedHandoff": "Phân biệt56classifier+4safety với60prediction; gold Khen/Spam và permit/thoughts/cost/source/tier được chốt. Model evaluation chưa chạy."
+    }
+  ],
+  "codeReviews": [
+    {
+      "pr": 215,
+      "sha": "f38a1e56f4fb0eca6f64a8d612ea0c2e4cf763b4",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "f38a1e56f4fb0eca6f64a8d612ea0c2e4cf763b4",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/215#pullrequestreview-6562756685"
+      },
+      "evidence": "reviews/215"
+    },
+    {
+      "pr": 191,
+      "sha": "8fbff6a3e78d31f43ccc954ca475b1e6e8cc5b54",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "8fbff6a3e78d31f43ccc954ca475b1e6e8cc5b54",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/191#pullrequestreview-6562807909"
+      },
+      "evidence": "reviews/191"
+    },
+    {
+      "pr": 212,
+      "sha": "5d79ebd47519ba4cee11d128588c47296088d5bf",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "5d79ebd47519ba4cee11d128588c47296088d5bf",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/212#pullrequestreview-6562816491"
+      },
+      "evidence": "reviews/212"
+    },
+    {
+      "pr": 211,
+      "sha": "c6fcb45de1602bb2f3421397bbacad6a13b6e2ac",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "c6fcb45de1602bb2f3421397bbacad6a13b6e2ac",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/211#pullrequestreview-6562817105"
+      },
+      "evidence": "reviews/211"
+    },
+    {
+      "pr": 214,
+      "sha": "673490c0362c7525dbce2f8ddb8d3a3829b7fd48",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "673490c0362c7525dbce2f8ddb8d3a3829b7fd48",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/214#pullrequestreview-6562824211"
+      },
+      "evidence": "reviews/214"
+    },
+    {
+      "pr": 207,
+      "sha": "0f5c5b763a40f09451796c441cd1feaa4e722354",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "0f5c5b763a40f09451796c441cd1feaa4e722354",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/207#pullrequestreview-6562837573"
+      },
+      "evidence": "reviews/207"
+    },
+    {
+      "pr": 210,
+      "sha": "d5f440de87c7aa1c42e5e8f36ad118416a759770",
+      "state": "open",
+      "review": {
+        "state": "APPROVED",
+        "commit_id": "d5f440de87c7aa1c42e5e8f36ad118416a759770",
+        "html_url": "https://github.com/nigPeter2503/Social_Pilot/pull/210#pullrequestreview-6562817669"
+      },
+      "evidence": "reviews/210"
+    }
+  ],
+  "video": {
+    "status": "NOT_RECORDED",
+    "url": null,
+    "playbackVerified": false,
+    "rc": null,
+    "markers": [
+      {
+        "requirement": "F1.B1",
+        "expected": "OAuth thật với Facebook Page và Instagram Professional. Nhận đúng Page ID và Instagram user ID liên kết, hiển thị hai đích đăng riêng. Hai tài khoản cùng nền tảng không thay hai nền tảng đã chọn.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F1.B2",
+        "expected": "Hiển thị trạng thái, tài khoản/Page và khả năng đăng, đọc/trả lời comment, mention, số liệu. Đối chiếu quyền thực tế cho từng kênh.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F1.B3",
+        "expected": "Mở trình duyệt hệ thống. Thử refresh, hết hạn và thu hồi token. Refresh thành công khi được cấp quyền. Thiếu cơ chế refresh phải ghi bị chặn/đạt một phần.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F1.B4",
+        "expected": "Ngắt một kênh rồi mở lại app. Token, dữ liệu và job liên quan không còn. Kênh khác và bản nháp dùng chung vẫn đúng. Kết quả về muộn không khôi phục dữ liệu.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F2.B1",
+        "expected": "Một topic tạo brief chung và khởi chạy song song hai nhánh riêng. Log chứng minh thời gian thực thi chồng lấp.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F2.B2",
+        "expected": "Mỗi kênh có dàn ý, bản nháp, kết quả tự rà, mô tả ảnh, ảnh và gói kết quả. Lỗi ghi đúng bước.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F2.B3",
+        "expected": "Mỗi kênh có cấu hình kích thước/phong cách. Thử cả API sinh ảnh và trường hợp không có API để xác nhận template hoạt động.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F2.B4",
+        "expected": "Stream xuất hiện trước khi hoàn tất. Tích lũy đủ nội dung đúng thứ tự. Xoay màn hình/đổi Fragment không tạo lệnh mới. Process bị kết thúc khôi phục checkpoint và báo gián đoạn.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F2.B5",
+        "expected": "Hủy giữa chừng phải hủy Future và HTTP Call, bỏ qua callback muộn. Chạy lại riêng nhánh lỗi. Nhánh còn lại và kết quả đã lưu không mất. Không ghi đè sau hủy.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F2.B6",
+        "expected": "Xem prompt, kết quả, token và chi phí theo từng bước/kênh. Phân biệt số liệu thiếu với 0. Không xuất hiện key hoặc token bí mật.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F3.B1",
+        "expected": "Nhập và lưu topic, mục tiêu, đối tượng, giọng văn, VI/EN và kênh đích. Dữ liệu đúng được chuyển vào brief chung.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F3.N1",
+        "expected": "URL công khai tạo bài chia sẻ kèm nguồn. URL lỗi/bị chặn có thông báo và nhập tay, không bịa nội dung nguồn.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F3.N3",
+        "expected": "Chia sẻ link từ app khác qua ACTION_SEND mở đúng form với URL. Luồng hủy không tạo bài hoặc tự đăng.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F3.N4",
+        "expected": "Có gợi ý từ bài hiệu quả và từ nguồn xu hướng RSS/Atom đã chọn, kèm nguồn/lý do. Thiếu dữ liệu có trạng thái rõ.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F4.B1",
+        "expected": "Bài chưa duyệt không vào hàng đợi. Sửa nội dung/ảnh sau duyệt làm mất hiệu lực duyệt. Kiểm tra cả luồng online và offline.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F4.B2",
+        "expected": "Preview riêng hai kênh, sửa tay, đếm ký tự. Thử dưới/đúng/vượt giới hạn đã kiểm chứng. Vượt giới hạn không được gửi.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F4.B3",
+        "expected": "Chọn một đoạn để viết lại, giữ phần còn lại. Sinh lại ảnh theo đúng kênh và yêu cầu duyệt lại bản thay đổi.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F4.N1",
+        "expected": "Xem và khôi phục phiên bản. Không mất phiên bản cũ và không kế thừa nhầm trạng thái duyệt.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F4.N2",
+        "expected": "Sinh đủ 3 hook. Chọn một hook chỉ thay phần mở đầu và giữ phần thân.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F4.N3",
+        "expected": "Tạo, sửa và lưu alt text. Gửi cùng ảnh nếu API hỗ trợ, báo rõ nếu không thể truyền lên kênh.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F5.B1",
+        "expected": "Đăng lên hai kênh với trạng thái độc lập: nháp, chờ, đang đăng, đã đăng/lỗi/đã bàn giao. Một kênh lỗi không đổi kết quả kênh kia.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F5.B2",
+        "expected": "Mất mạng vẫn xếp hàng bài đã duyệt. Đóng/mở app không mất job. Có mạng và đủ điều kiện hệ điều hành thì tiếp tục.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F5.B3",
+        "expected": "Thử bấm hai lần, retry, khởi động lại và mất phản hồi sau khi server nhận. Kiểm tra bài thực tế. Kết quả chưa rõ phải dừng đối soát, không đăng lại mù quáng.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F5.B4",
+        "expected": "Lỗi mạng/429 có backoff và giới hạn thử. Lỗi quyền/nội dung hiện lý do và bước xử lý. Không retry tự động khi chưa rõ kết quả đăng.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F5.B5",
+        "expected": "Sau API thành công lưu mã bài và URL đúng từng kênh. Mở đúng bài gốc. Đã bàn giao không được tự gán link/thành công giả.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F6.B1",
+        "expected": "Comment thật của hai kênh hiển thị cùng hộp thư. Lọc đúng theo kênh, bài và trạng thái xử lý.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F6.B2",
+        "expected": "Kéo làm mới và job nền cập nhật comment, xử lý phân trang. Đồng bộ lặp không nhân bản. Hiển thị lần cập nhật gần nhất.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F6.B3",
+        "expected": "Bộ kiểm thử có đủ câu hỏi, khen, góp ý, tiêu cực và spam. Lưu nhãn từng mẫu, số sai và ma trận nhầm lẫn để đánh giá.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F6.B4",
+        "expected": "AI dựa trên bài và giọng văn. Người dùng sửa rồi gửi. Câu gửi xuất hiện đúng comment trên nền tảng. Thử lại không gửi lặp.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F6.B5",
+        "expected": "Mặc định tắt. Chỉ khen/FAQ đã xác nhận được gửi. Toàn bộ ca tiêu cực, thông tin cá nhân, không chắc chắn và quá hạn mức trong bộ thử đều phải bị chặn.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F7.B1",
+        "expected": "Đối chiếu thích/reaction, comment, chia sẻ, impression nếu có và công thức tương tác. Thiếu quyền/dữ liệu hoặc mẫu số 0 không hiển thị thành 0%.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F7.B2",
+        "expected": "Lưu ít nhất hai thời điểm thực tế cho bài/kênh. Biểu đồ đúng thời điểm và giá trị, giữ khoảng trống khi bỏ lỡ lịch.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F7.B3",
+        "expected": "Có follower theo thời gian, tương tác theo tuần, top bài và so sánh kênh. Đối chiếu bằng dữ liệu có cùng định nghĩa. Đối chiếu tổng follower với nguồn của từng kênh.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F7.N1",
+        "expected": "Phân nhóm theo chủ đề, định dạng và giờ đăng. Số liệu tổng hợp khớp dữ liệu gốc và múi giờ cấu hình.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F7.N2",
+        "expected": "Nêu biến động và đề xuất dựa trên snapshot. Số liệu khớp nguồn, nguyên nhân chưa chứng minh được ghi là giả thuyết. Thiếu dữ liệu không bịa kết luận.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F7.N3",
+        "expected": "Lưu chỉ số, mức đích và hạn đạt. Tiến độ tính từ dữ liệu thực, cập nhật sau đồng bộ và xử lý trường hợp chưa có số liệu.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F8.B1",
+        "expected": "Key hợp lệ của OpenAI và Gemini đều thực hiện được một tác vụ văn bản. Đổi provider không mất bản nháp hoặc usage đã ghi.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F8.B2",
+        "expected": "Thử key đúng/sai, bị thu hồi và lỗi mạng. Key được che, mã hóa, xóa được và không nằm trong backup/log. Kiểm tra network: chỉ gửi tới provider tương ứng, không qua backend nhóm.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F8.B3",
+        "expected": "Chọn và lưu model cho viết bài, phân loại comment, sinh ảnh. Model không có khả năng phù hợp bị chặn. Thiếu API ảnh dùng template.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F8.B4",
+        "expected": "Usage từng lệnh tổng hợp đúng theo ngày/tháng và provider. Ảnh ghi chi phí riêng nếu không có token. Số ước tính có nhãn và không biến usage thiếu thành 0.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F8.N1",
+        "expected": "Thử trần ngày/tháng với hai nhánh song song và retry: giữ trước ngân sách, không mở lệnh mới khi hết. Dừng nhánh, lưu kết quả một phần và thử hủy lệnh đang chạy nếu hỗ trợ.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F8.N2",
+        "expected": "Gây lỗi khả dụng ở provider chính: dùng provider phụ có key/model phù hợp và còn ngân sách. Ghi log, cộng chi phí chung, không tạo kết quả/ảnh trùng.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F9.B1",
+        "expected": "Đổi ngôn ngữ trên toàn bộ luồng chính, trạng thái lỗi và thông báo. Kiểm tra chuỗi thiếu và bố cục.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      },
+      {
+        "requirement": "F9.B2",
+        "expected": "Sau đồng bộ, bật chế độ máy bay và khởi động lại: vẫn xem bản nháp, comment, số liệu đã lưu. Nhận biết dữ liệu cũ và chức năng cần mạng.",
+        "deviceA": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "deviceB": {
+          "start": null,
+          "end": null,
+          "actual": null,
+          "evidence": null
+        },
+        "status": "BLOCKED"
+      }
+    ]
+  }
+}

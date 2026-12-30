@@ -1,0 +1,23 @@
+[
+  {
+    "pr": 191,
+    "package": "com.socialpilot.app.qa.thien191",
+    "builtSha256": "b51696af8f33f300a7a044f436c2de31921aa30f1cdd9fe7c6a319fb77618f9e",
+    "installedSha256": "b51696af8f33f300a7a044f436c2de31921aa30f1cdd9fe7c6a319fb77618f9e",
+    "match": true
+  },
+  {
+    "pr": 214,
+    "package": "com.socialpilot.app.qa.thien214",
+    "builtSha256": "9f36cedba33f64a8022e931cdd9c134808024b32aec3617d7eaab22e3efc5119",
+    "installedSha256": "9f36cedba33f64a8022e931cdd9c134808024b32aec3617d7eaab22e3efc5119",
+    "match": true
+  },
+  {
+    "pr": 207,
+    "package": "com.socialpilot.app.qa.nghieval",
+    "builtSha256": "4f77c39409cc489775e4c6be07ec5f362cc0c339d03d3e0247422bb1b69abdd4",
+    "installedSha256": "4f77c39409cc489775e4c6be07ec5f362cc0c339d03d3e0247422bb1b69abdd4",
+    "match": true
+  }
+]
