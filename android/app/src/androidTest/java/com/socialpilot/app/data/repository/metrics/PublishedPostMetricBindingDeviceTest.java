@@ -104,6 +104,50 @@ public class PublishedPostMetricBindingDeviceTest {
         if (client != null) client.dispatcher().executorService().shutdownNow();
     }
 
+    @Test public void failedFollowerProbeKeepsAlreadyQueuedPostRefreshInCompletion() throws Exception {
+        var context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(context,
+                new androidx.work.Configuration.Builder().setExecutor(new androidx.work.testing.SynchronousExecutor()).build());
+        var releaseFollower = new CountDownLatch(1);
+        var followerTransport = new OkHttpClient.Builder().addInterceptor(chain -> {
+            assertTrue(chain.request().url().queryParameter("fields").contains("followers_count"));
+            try {
+                assertTrue(releaseFollower.await(8, TimeUnit.SECONDS));
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new java.io.IOException(interrupted);
+            }
+            return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                    .code(500).message("MO_PHONG").body(ResponseBody.create(
+                            "{\"error\":{\"code\":2}}", MediaType.get("application/json"))).build();
+        }).build();
+        var fixture = new DeviceMetricFixture(System::currentTimeMillis);
+        var work = new com.socialpilot.app.core.MetricCollectionWork(context, fixture.coordinator, System::currentTimeMillis);
+        var scope = com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected);
+        try {
+            var verified = new CompletableFuture<ChannelMetricProvider.PostVerification>();
+            assertNotNull(new ChannelMetricProvider(channels, posts, client).verifyInitialPost(
+                    request(), PublishedPostMetricBindings.MediaType.IMAGE, verified::complete));
+            assertTrue(verified.get(10, TimeUnit.SECONDS).verified());
+
+            var provider = new ChannelMetricProvider(channels, posts, followerTransport, () -> true, System::currentTimeMillis);
+            var entries = new com.socialpilot.app.core.MetricCollectionEntryPoints(channels, provider, work);
+            var completion = new CompletableFuture<Integer>();
+            var result = entries.refreshChannel(scope, List.of(post.externalPostId), completion::complete);
+            assertEquals(1, result.queued());
+            assertTrue(result.verifying());
+            releaseFollower.countDown();
+            assertEquals(1, completion.get(10, TimeUnit.SECONDS).intValue());
+            assertEquals(com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.RETRYABLE,
+                    channels.find(scope.channelId()).initialFollowerProbe.status());
+        } finally {
+            releaseFollower.countDown();
+            followerTransport.dispatcher().executorService().shutdownNow();
+            work.cancel(scope.channelId(), scope.connectionRevision()).getResult().get(10, TimeUnit.SECONDS);
+            androidx.work.testing.WorkManagerTestInitHelper.closeWorkDatabase();
+        }
+    }
+
     private PublishedPost importPost(String externalId) {
         PublishedPostScope scope = PublishedPostScope.from(connected.info);
         PublishedPostInput input = new PublishedPostInput(scope, externalId,

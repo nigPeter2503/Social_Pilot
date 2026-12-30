@@ -63,6 +63,7 @@ public final class MetricCollectionEntryPoints {
         return refreshChannel(scope,nativePosts,ignored->{}).queued();
     }
     public record Dispatch(int queued,boolean verifying) {}
+    /** A follower probe completion reports the total queued by this channel refresh. */
     public Dispatch refreshChannel(Snapshot.Scope scope,List<String> nativePosts,java.util.function.IntConsumer completed) {
         int queued=0;
         var targets=new java.util.ArrayList<MetricJob.PostTarget>();
@@ -81,10 +82,11 @@ public final class MetricCollectionEntryPoints {
                 work.manualRefresh(scope,plan.version(),false,plan.posts().subList(start,Math.min(start+MetricJob.MAX_TARGETS,plan.posts().size())));queued++;
             }
         }
+        final int alreadyQueued = queued;
         boolean verifying=false;
         if(!plan.follower())verifying=provider.retryInitialFollower(scope,result->{
-            int count=result.verified()&&manualRefresh(scope,true,List.of())!=null?1:0;
-            completed.accept(count);
+            int followerQueued = result.verified() && manualRefresh(scope, true, List.of()) != null ? 1 : 0;
+            completed.accept(alreadyQueued + followerQueued);
         })!=null;
         return new Dispatch(queued,verifying);
     }
