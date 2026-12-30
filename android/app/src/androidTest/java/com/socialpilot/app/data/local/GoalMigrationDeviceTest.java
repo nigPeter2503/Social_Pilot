@@ -18,6 +18,60 @@ import org.junit.Test;
 
 /** Production builder/export checks. All source rows are synthetic MO_PHONG storage fixtures. */
 public final class GoalMigrationDeviceTest {
+    @Test public void reportUpgradeAndFreshEnforceStateAndRetireOnlyOldRevision() throws Exception {
+        for(boolean upgrade:new boolean[]{true,false}) {
+            String name="report-"+UUID.randomUUID();
+            try {
+                if(upgrade) {
+                    helper.createDatabase(name,13).close();
+                    helper.runMigrationsAndValidate(name,14,true,
+                            com.socialpilot.app.data.local.report.ReportMigration.MIGRATION_13_14).close();
+                }
+                var room=AppDatabase.open(context,name);
+                try {
+                    var db=room.getOpenHelper().getWritableDatabase();
+                    assertEquals(14,db.getVersion());
+                    for(int i=1;i<=2;i++)
+                        db.execSQL("INSERT INTO report_revisions VALUES(?,1,'scope',?,?,'s','m',1,'PENDING','{}',NULL,NULL)",
+                                new Object[]{"id"+i,i,"request"+i});
+                    try {
+                        db.execSQL("UPDATE report_revisions SET state='INVALID'");
+                        fail("invalid report state");
+                    } catch(android.database.sqlite.SQLiteConstraintException expected) {}
+                    db.execSQL("INSERT INTO report_claims VALUES('id1',1,0,'row','{}')");
+                    new com.socialpilot.app.data.local.report.SqlReportStore(db,(s,v)->true,s->null)
+                            .deleteRetired("scope",1);
+                    assertEquals(0,scalar(db,"SELECT COUNT(*) FROM report_claims"));
+                    assertTrue(room.reportRecords().revisions("scope",1).isEmpty());
+                    assertEquals(1,room.reportRecords().revisions("scope",2).size());
+                    integrity(db);
+                } finally {room.close();}
+            } finally {context.deleteDatabase(name);}
+        }
+    }
+
+    @Test public void failedReportUpgradeRollsBackTables() throws Exception {
+        String name="report-failure-"+UUID.randomUUID();
+        try {
+            var old=helper.createDatabase(name,13);
+            old.execSQL("CREATE TABLE report_claims(marker TEXT)");
+            old.close();
+            var room=AppDatabase.open(context,name);
+                try {
+                room.getOpenHelper().getWritableDatabase();
+                fail("expected schema collision");
+            } catch(android.database.sqlite.SQLiteException expected) {
+                assertTrue(expected.getMessage().contains("report_claims"));
+            } finally {room.close();}
+            try(var db=SQLiteDatabase.openDatabase(context.getDatabasePath(name).getPath(),null,SQLiteDatabase.OPEN_READONLY)) {
+                assertEquals(13,db.getVersion());
+                try(var rows=db.rawQuery("SELECT name FROM sqlite_master WHERE name='report_revisions'",null)){
+                    assertFalse(rows.moveToFirst());
+                }
+            }
+        } finally {context.deleteDatabase(name);}
+    }
+
     @Rule public final MigrationTestHelper helper = new MigrationTestHelper(
             InstrumentationRegistry.getInstrumentation(), AppDatabase.class);
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
@@ -39,7 +93,7 @@ public final class GoalMigrationDeviceTest {
                 var room=AppDatabase.open(context,name);
                 try {
                     var db=room.getOpenHelper().getWritableDatabase();
-                    assertEquals(13,db.getVersion());
+                    assertEquals(AppDatabase.VERSION,db.getVersion());
                     assertEquals(1,scalar(db,"SELECT COUNT(*) FROM drafts WHERE id=97 AND topic='legacy' AND createdAt=1234"));
                     if(from==12) verifyReply(db);
                     constraints(db); integrity(db);
@@ -184,6 +238,10 @@ public final class GoalMigrationDeviceTest {
                 String snapshot=goal.scope.equals(bScope)?bRaw:goal.connectionRevision==2?newRaw:aRaw;
                 return new SqlGoalStore.Reference(leaf,snapshot,definition,"NONE");
             });
+            db.execSQL("INSERT INTO report_revisions VALUES(?,1,?,1,?,'s','m',1,'PENDING','{}',NULL,NULL)",
+                    new Object[]{aGoal,aScope,aGoal});
+            db.execSQL("INSERT INTO report_sources VALUES(?,1,0,'leaf',?,?,'NONE','{}')",
+                    new Object[]{aGoal,aRaw,definition});
             var aRevision=revision(aGoal,aScope,1);
             assertEquals(GoalRevisionEditor.WriteOutcome.SAVED,store.saveRevision(aRevision,0,aScope,1));
             assertEquals(GoalRevisionEditor.WriteOutcome.SAVED,store.saveRevision(revision(bGoal,bScope,1),0,bScope,1));
@@ -194,6 +252,7 @@ public final class GoalMigrationDeviceTest {
             if(forceRollback){
                 assertEquals(com.socialpilot.app.data.repository.ChannelRepository.DisconnectResult.CLEANUP_PENDING,outcome);
                 assertNotNull(store.current(aGoal));
+                assertEquals(1,countId(db,"report_sources","reportId",aGoal));
                 assertEquals(1,countId(db,"snapshots","snapshotId",aRaw));
                 assertEquals(1,countId(db,"goal_cache_refs","goalId",aGoal));
                 db.execSQL("DROP TRIGGER "+trigger);
@@ -202,6 +261,7 @@ public final class GoalMigrationDeviceTest {
             var reconnected=app.channels.save(aResponse);
             assertEquals(a.scope.channelId,reconnected.scope.channelId);assertEquals(2,reconnected.scope.connectionRevision);
             assertNull(store.current(aGoal));assertNotNull(store.current(bGoal));assertNotNull(store.current(newGoal));
+            assertEquals(0,countId(db,"report_revisions","reportId",aGoal));
             assertEquals(0,countId(db,"snapshots","snapshotId",aRaw));
             assertEquals(0,countId(db,"goal_baseline_refs","goalId",aGoal));
             assertEquals(0,countId(db,"goal_cache_refs","goalId",aGoal));
