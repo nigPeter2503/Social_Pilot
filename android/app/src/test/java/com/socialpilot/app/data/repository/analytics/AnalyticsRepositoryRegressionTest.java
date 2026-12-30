@@ -36,6 +36,17 @@ public final class AnalyticsRepositoryRegressionTest {
     private final DashboardQuery q = query(ENGAGEMENT.id(), "p");
     private final List<DashboardData> states = new ArrayList<>();
     private final List<RefreshResult> results = new ArrayList<>();
+    @Test public void revocationBeforeDeliverySuppressesCachedAndRefreshedNumbers() {
+        source.raw.cached = content(8);
+        source.raw.refreshed = content(9);
+        repo.observeCachedDashboard(q, states::add);
+        repo.refresh(q, results::add);
+        io.all();
+        source.raw.connected.clear();
+        drain();
+        assertTrue(results.isEmpty());
+        for (var state : states) assertTrue(state.weeklyEngagement().isEmpty());
+    }
     private Batch content(long n) { return batch(List.of(post("p", START, null, null)), pair("p", n, 0, 0, 100)); }
     private Batch contentWithFollower(long n, long follower) {
         List<Sample> samples = pair("p", n, 0, 0, 100);

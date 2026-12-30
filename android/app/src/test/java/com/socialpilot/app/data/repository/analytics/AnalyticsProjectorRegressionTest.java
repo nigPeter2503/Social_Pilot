@@ -15,6 +15,19 @@ import static com.socialpilot.app.data.repository.analytics.AnalyticsFixture.*;
 import static org.junit.Assert.*;
 
 public final class AnalyticsProjectorRegressionTest {
+    @Test public void omittedEndIsExcludedEvenWhenOtherPostReallyHasZero() {
+        var raw = pair("zero", 0, 0, 0, 100);
+        raw.addAll(pair("gap", 10, 0, 0, 100));
+        raw.set(12, sample(REACTION, "gap", END, null));
+        var dashboard = project(query(ENGAGEMENT.id(), "zero", "gap"), batch(List.of(
+                post("zero", START, null, null), post("gap", START, null, null)), raw));
+        var metric = dashboard.weeklyEngagement().get(0).metric();
+        assertEquals(Long.valueOf(0), metric.value());
+        assertEquals(CalculationReason.PARTIAL_COVERAGE, metric.reason());
+        assertEquals("gap", metric.coverage().excludedReasons().get(0).postId());
+        assertEquals(Long.valueOf(START + 7), metric.freshness().lastSuccessAt());
+        for (var source : metric.provenance()) assertEquals("zero", source.entityId());
+    }
     private DashboardData project(DashboardQuery q, Batch b) {
         return new AnalyticsProjector(STALE_POLICY).project(q, b, EvidenceSource.MO_PHONG, END + 10);
     }

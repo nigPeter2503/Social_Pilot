@@ -162,6 +162,10 @@ public final class AnalyticsCalculator {
         if (reason != null) return failure(reason, samples);
         if (baseline.provenance().observedAt() >= current.provenance().observedAt())
             return failure(CalculationReason.INVALID_TIME_ORDER, samples);
+        String first = baseline.provenance().snapshotId();
+        String last = current.provenance().snapshotId();
+        if (first == null || last == null || first.trim().isEmpty() || last.trim().isEmpty() || first.equals(last))
+            return failure(CalculationReason.INCOMPATIBLE_SOURCE, samples);
         try {
             long d = Math.subtractExact(current.value(), baseline.value());
             if (growth && baseline.value() == 0) return failure(CalculationReason.ZERO_DENOMINATOR, samples);

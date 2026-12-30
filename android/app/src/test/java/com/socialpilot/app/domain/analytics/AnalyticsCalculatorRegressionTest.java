@@ -9,6 +9,18 @@ import static org.junit.Assert.*;
 
 /** SP-046: raw-input gaps beyond the pinned SP-046 suite. */
 public final class AnalyticsCalculatorRegressionTest {
+    @Test public void reusedSnapshotCannotProveChangeEvenWhenTimesDiffer() {
+        Sample a = sample(REACTION, "p", START, 1L);
+        Sample b = sample(REACTION, "p", END, 3L);
+        MetricSource p = b.provenance();
+        Sample reused = new Sample(REACTION, b.subject(), 3L, null,
+                new MetricSource(a.provenance().snapshotId(), p.collectionId(), p.scope(), p.entityId(),
+                        p.definitionId(), p.source(), p.sourceRef(), END, p.observedAtBasis(),
+                        p.collectedAt(), null, null, p.providerApiVersion()), b.alignmentId());
+        assertNull(AnalyticsCalculator.delta(a, reused, false).value());
+        assertNull(AnalyticsCalculator.delta(a, sample(COMMENT, "p", END, 3L), false).value());
+        assertNull(AnalyticsCalculator.delta(a, version(b, "v2"), false).value());
+    }
     private Sample version(Sample s, String api) {
         MetricSource p = s.provenance();
         return new Sample(s.definition(), s.subject(), s.value(), s.missingReason(),
