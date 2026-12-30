@@ -182,6 +182,18 @@ public final class SqlReplyStore {
             &&Objects.equals(identity.parentNativeId(),context.parentId)&&identity.nativeCommentId().equals(context.nativeCommentId);
     }
     /** Success means the dispatch state was committed. Caller may send once only after this method returns. */
+    void revokeBeforeStart(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.BeforeStart proof) {
+        Ticket ticket = proof.ticket;
+        if (!db.inTransaction() || ticket.casVersion()==Long.MAX_VALUE ||
+                update(db,"UPDATE reply_claims SET state='REVOKED',casVersion=casVersion+1 " +
+                        "WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state='DISPATCHING'",
+                        ticket.actionKey(),ticket.attemptId(),ticket.casVersion())!=1 ||
+                update(db,"UPDATE reply_attempts SET state='REVOKED' WHERE attemptId=? AND actionKey=? " +
+                        "AND generation=? AND connectionRevision=? AND approvedHash=? AND state='DISPATCHING'",
+                        ticket.attemptId(),ticket.actionKey(),ticket.generation(),ticket.revision(),ticket.approvedHash())!=1)
+            throw new Conflict();
+    }
+
     public Ticket transition(Ticket ticket,ReplyDispatchFence.Event event) {
         try{return transaction(db,()-> {
             ReplyDispatchFence.State state;

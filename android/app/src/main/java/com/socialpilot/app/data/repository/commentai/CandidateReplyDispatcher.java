@@ -17,8 +17,14 @@ public final class CandidateReplyDispatcher {
     /** One nonblocking enqueue/handoff only, under scopeLock after durable DISPATCHING and ticket check.
      * No credential lookup, waiting for HTTP/readback, or ChannelRepository calls in start().
      * Once handed off, cancellation cannot establish that a request did not leave the device. */
-    public interface Prepared { void start(Completion completion); }
+    public interface Prepared { void start(Completion completion); default boolean allowed(){return true;} }
+    /** Only the dispatcher can attest that start has never been called for this ticket. */
+    public static final class BeforeStart {
+        public final SqlReplyStore.Ticket ticket;
+        private BeforeStart(SqlReplyStore.Ticket ticket) { this.ticket = ticket; }
+    }
     public interface Settlement {
+        default boolean cancelBeforeStart(BeforeStart proof) { return false; }
         SqlReplyStore.Ticket finish(SqlReplyStore.Ticket dispatch, String replyId);
         void cancelReserved(SqlReplyStore.Ticket reserved);
     }
@@ -80,6 +86,11 @@ public final class CandidateReplyDispatcher {
             payload=store.dispatchPayload(dispatch);
             if(payload==null || !same(initial,payload))result.complete(null);
             else try {
+                if (!prepared.allowed()) {
+                    if (settlement.cancelBeforeStart(new BeforeStart(dispatch)))
+                        return ReplySendResult.of(Outcome.BLOCKED);
+                    return ReplySendResult.of(Outcome.UNKNOWN);
+                }
                 // Linearization point: revoke cannot interleave between this ticket check and enqueue.
                 prepared.start(id->{if(once.compareAndSet(false,true))result.complete(id);});
             } catch(RuntimeException uncertain){result.complete(null);}
