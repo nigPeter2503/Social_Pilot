@@ -450,9 +450,9 @@
   <string name="inbox_mark">Đánh dấu xử lý…</string>
   <string name="inbox_mark_handled">Đã xử lý (do bạn đánh dấu)</string>
   <string name="inbox_mark_unhandled">Chưa xử lý</string>
-    <string name="inbox_import">Import post</string>
-    <string name="inbox_import_id">Native post or media ID</string>
-    <string name="inbox_import_no_channels">Connect a Facebook Page or Instagram professional account first.</string>
-    <string name="inbox_import_queued">Comment sync queued.</string>
-    <string name="inbox_import_failed">Import failed. Check the post ID, channel and permissions.</string>
+    <string name="inbox_import">Nhập bài viết</string>
+    <string name="inbox_import_id">ID bài viết hoặc media trên kênh</string>
+    <string name="inbox_import_no_channels">Hãy kết nối Trang Facebook hoặc tài khoản Instagram chuyên nghiệp trước.</string>
+    <string name="inbox_import_queued">Đã xếp lịch đồng bộ bình luận.</string>
+    <string name="inbox_import_failed">Không nhập được bài. Kiểm tra ID, kênh và quyền truy cập.</string>
 </resources>
