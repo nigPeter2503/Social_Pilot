@@ -87,6 +87,37 @@ public final class InboxViewModel extends AndroidViewModel {
         state.setValue(new State(true, false, null, previous == null ? null : previous.options(), previous == null ? null : previous.labels()));
         reload();
     }
+    void importChannels(java.util.function.Consumer<java.util.List<com.socialpilot.app.domain.contract.social.ChannelInfo>> callback) {
+        container.io.execute(() -> {
+            var channels = container.channels.list().stream()
+                    .filter(channel -> channel.connected() &&
+                            (channel.info.platform == com.socialpilot.app.domain.contract.social.Platform.FACEBOOK
+                            || channel.info.platform == com.socialpilot.app.domain.contract.social.Platform.INSTAGRAM))
+                    .map(channel -> channel.info).collect(java.util.stream.Collectors.toList());
+            main.post(() -> { if (active) callback.accept(channels); });
+        });
+    }
+
+    void importPost(com.socialpilot.app.domain.contract.social.ChannelInfo channel, String postId,
+            java.util.function.Consumer<Boolean> done) {
+        container.io.execute(() -> {
+            boolean queued;
+            try {
+                container.importInboxPost(
+                        com.socialpilot.app.data.local.publishedpost.PublishedPostScope.from(channel), postId);
+                queued = true;
+            } catch (java.io.IOException | RuntimeException rejected) {
+                queued = false;
+            }
+            boolean result = queued;
+            main.post(() -> {
+                if (!active) return;
+                if (result) select(channel.channelId, null, CommentStore.Handled.ALL);
+                done.accept(result);
+            });
+        });
+    }
+
     CommentStore.Handled handled() {
         String value = saved.get("handled");
         try { return value == null ? CommentStore.Handled.ALL : CommentStore.Handled.valueOf(value); }

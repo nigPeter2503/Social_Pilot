@@ -17,6 +17,8 @@
               android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_post" />
         </LinearLayout>
       </HorizontalScrollView>
+      <com.google.android.material.button.MaterialButton android:id="@+id/inboxImport" style="@style/Widget.SocialPilot.Outline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inbox_import" />
       <TextView android:id="@+id/inboxContent" android:layout_width="match_parent" android:layout_height="wrap_content"
           android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:accessibilityLiveRegion="polite" />
       <LinearLayout android:id="@+id/inboxNotices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"

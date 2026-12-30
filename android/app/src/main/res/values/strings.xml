@@ -450,4 +450,9 @@
   <string name="inbox_mark">Đánh dấu xử lý…</string>
   <string name="inbox_mark_handled">Đã xử lý (do bạn đánh dấu)</string>
   <string name="inbox_mark_unhandled">Chưa xử lý</string>
+    <string name="inbox_import">Import post</string>
+    <string name="inbox_import_id">Native post or media ID</string>
+    <string name="inbox_import_no_channels">Connect a Facebook Page or Instagram professional account first.</string>
+    <string name="inbox_import_queued">Comment sync queued.</string>
+    <string name="inbox_import_failed">Import failed. Check the post ID, channel and permissions.</string>
 </resources>

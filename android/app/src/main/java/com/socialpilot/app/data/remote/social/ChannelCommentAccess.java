@@ -41,8 +41,8 @@ public final class ChannelCommentAccess {
         if (postId == null || postId.trim().isEmpty() || ".".equals(postId) || "..".equals(postId))
             throw new IllegalArgumentException("Invalid provider post ID");
         if (channel == null || !PublishedPostScope.from(channel.info).same(scope) || !channel.connected()
-                || channel.capability(SocialOperation.READ_COMMENTS).availability != CapabilityAvailability.AVAILABLE
-                || !verifiedVersion(channel)) throw new IOException("Channel is not verified for comment reads");
+                || !canPlanRead(channel) || !verifiedVersion(channel))
+            throw new IOException("Channel does not allow comment reads or verification");
         OAuthExchangeResponse grant = channels.credential(channel.scope);
         if (grant == null || !scope.externalAccountId.equals(grant.externalAccountId))
             throw new IOException("Channel credential unavailable");
@@ -52,13 +52,25 @@ public final class ChannelCommentAccess {
             channels.requireReconnect(channel.scope);
             throw expired;
         }
-        ChannelRepository.Snapshot current = channels.find(scope.channelId);
-        if (current == null || !channel.scope.matches(current.scope) || !current.connected()
-                || current.capability(SocialOperation.READ_COMMENTS).availability != CapabilityAvailability.AVAILABLE)
-            throw new IOException("Channel authorization changed during ownership read");
-        String evidence = scope.platform == Platform.INSTAGRAM ? "ig-media-owner" : "fb-post-from";
-        PublishedPostInput.Ownership owner = new PublishedPostInput.Ownership(scope, postId, evidence);
-        return posts.revalidateOwnership(owner, System.currentTimeMillis());
+        synchronized (channels) {
+            ChannelRepository.Snapshot current = channels.find(scope.channelId);
+            if (!channel.sameGrant(current) || !current.connected() || !canPlanRead(current))
+                throw new IOException("Channel authorization changed during ownership read");
+            String evidence = scope.platform == Platform.INSTAGRAM ? "ig-media-owner" : "fb-post-from";
+            PublishedPostInput.Ownership owner = new PublishedPostInput.Ownership(scope, postId, evidence);
+            return posts.revalidateOwnership(owner, System.currentTimeMillis());
+        }
+    }
+
+    /** Worker thread. Ownership is verified before the first-read query is persisted. */
+    public CommentPageRequest importAndBootstrap(PublishedPostRepository posts, PublishedPostScope scope,
+            String postId, CommentRepository comments) throws IOException {
+        var imported = importPost(posts, scope, postId);
+        if (imported.status != PublishedPostRepository.Status.COMMITTED)
+            throw new IOException("Post import failed: " + imported.status);
+        var query = bootstrapPostQuery(imported.entries.get(0).post, comments);
+        if (query == null) throw new IOException("Post scope changed before comment query preparation");
+        return query;
     }
 
     private static boolean verifiedVersion(ChannelRepository.Snapshot channel) {

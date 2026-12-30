@@ -314,6 +314,14 @@ public final class AppContainer {
         return commentStore.markHandled(row,handled);
     }
 
+    /** IO only. Starts a scoped, read-only import of an existing native post. */
+    public void importInboxPost(com.socialpilot.app.data.local.publishedpost.PublishedPostScope scope,
+            String nativeId) throws java.io.IOException {
+        var repository = comments();
+        var query = commentAccess.importAndBootstrap(publishedPosts, scope, nativeId, repository);
+        CommentSyncWorker.enqueue(contextForComments, repository, query);
+    }
+
     public void afterPublishedPost(com.socialpilot.app.data.local.publishedpost.PublishedPostScope scope, String nativeId) {
         try {
             var found = publishedPosts.lookupByExternalId(scope, nativeId);

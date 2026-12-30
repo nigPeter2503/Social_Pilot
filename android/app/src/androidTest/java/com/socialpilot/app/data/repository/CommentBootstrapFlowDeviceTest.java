@@ -34,6 +34,9 @@ public final class CommentBootstrapFlowDeviceTest {
     private volatile Runnable onRead=()->{};
     private volatile java.util.function.Consumer<String> onPostRead=postId->{};
     private volatile String limit;
+    private volatile String ownerId;
+    private volatile boolean pagedImport;
+    private final AtomicInteger ownershipCalls = new AtomicInteger();
     private final Map<SecretRef,SecretRead> secrets=new HashMap<>();
     private final SecretStore secretStore=new SecretStore(){
         public SecretNamespace namespace(){return SecretNamespace.SOCIAL_TOKEN;}
@@ -47,7 +50,27 @@ public final class CommentBootstrapFlowDeviceTest {
         channels=new ChannelRepository(db,secretStore);store=new CommentRoomStore(db);posts=PublishedPostRepository.forProduction(store.posts);
         client=new OkHttpClient.Builder().addInterceptor(chain->{
             assertEquals("graph.facebook.com",chain.request().url().host());
-            assertEquals("GET",chain.request().method());calls.incrementAndGet();limit=chain.request().url().queryParameter("limit");
+            assertEquals("GET", chain.request().method());
+            String fields = chain.request().url().queryParameter("fields");
+            if ("id,from{id}".equals(fields) || "id,owner{id}".equals(fields)) {
+                ownershipCalls.incrementAndGet();
+                String field = fields.startsWith("id,from") ? "from" : "owner";
+                String body = "{\"id\":\"" + chain.request().url().pathSegments().get(1)
+                        + "\",\"" + field + "\":{\"id\":\"" + ownerId + "\"}}";
+                return response(chain, 200, body);
+            }
+            if (pagedImport) {
+                calls.incrementAndGet();
+                boolean second = chain.request().url().queryParameter("after") != null;
+                if (second) assertEquals("page-two", chain.request().url().queryParameter("after"));
+                String id = second ? "second-01" : "shared-01";
+                String paging = second ? "" : "{\"next\":\"https://graph.facebook.com/next\","
+                        + "\"cursors\":{\"after\":\"page-two\"}}";
+                return response(chain, 200, "{\"data\":[{\"id\":\"" + id
+                        + "\",\"message\":\"MO_PHONG\",\"text\":\"MO_PHONG\"}],\"paging\":"
+                        + (second ? "{}" : paging) + "}");
+            }
+            calls.incrementAndGet();limit=chain.request().url().queryParameter("limit");
             onRead.run();
             String postId=chain.request().url().pathSegments().get(1);
             onPostRead.accept(postId);
@@ -59,6 +82,12 @@ public final class CommentBootstrapFlowDeviceTest {
         access=new ChannelCommentAccess(channels,client);
         comments=access.repository(store.comments,new CommentCursorCodec(new SecretKeySpec(new byte[32],"AES")),()->true,io,300000);
     }
+    private static Response response(Interceptor.Chain chain, int code, String body) {
+        return new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                .code(code).message("QA synthetic").body(ResponseBody.create(body,
+                        MediaType.get("application/json"))).build();
+    }
+
     @After public void close() throws Exception {
         io.shutdownNow();io.awaitTermination(10,TimeUnit.SECONDS);
         client.dispatcher().executorService().shutdownNow();client.dispatcher().executorService().awaitTermination(10,TimeUnit.SECONDS);
@@ -82,6 +111,55 @@ public final class CommentBootstrapFlowDeviceTest {
         var done=new CountDownLatch(1);var result=new AtomicReference<CommentSyncCoordinator.Result>();
         comments.refresh(q,r->{result.set(r);done.countDown();});assertTrue(done.await(10,TimeUnit.SECONDS));return result.get();
     }
+    @Test public void importsOwnedPostsWithUnverifiedReadAndTraversesBothPages() throws Exception {
+        pagedImport = true;
+        var inbox = new InboxRepository(db, () -> comments);
+        for (boolean ig : new boolean[]{false, true}) {
+            var channel = grant(ig, "import", true);
+            ownerId = channel.info.externalAccountId;
+            var scope = PublishedPostScope.from(channel.info);
+            String postId = ig ? "444444" : "qa-page_333333";
+            var query = access.importAndBootstrap(posts, scope, postId, comments);
+            assertEquals(CapabilityAvailability.UNVERIFIED,
+                    channels.find(scope.channelId).capability(SocialOperation.READ_COMMENTS).availability);
+            assertEquals(CommentSyncCoordinator.State.COMPLETE, refresh(query).state());
+            assertEquals(CapabilityAvailability.AVAILABLE,
+                    channels.find(scope.channelId).capability(SocialOperation.READ_COMMENTS).availability);
+            var cache = comments.loadCached(query, CommentStore.Handled.ALL);
+            assertEquals(Set.of("shared-01", "second-01"), cache.rows().stream()
+                    .map(row -> row.observation.commentId).collect(java.util.stream.Collectors.toSet()));
+            assertNotNull(cache.lastCompleteSyncAt());
+
+            String localId = posts.lookupByExternalId(scope, postId).post.id;
+            var filter = new CommentInbox.Filter(scope.channelId, localId, CommentStore.Handled.ALL);
+            var shared = inbox.load(filter).snapshot().rows().stream()
+                    .filter(row -> row.comment().observation.commentId.equals("shared-01")).findFirst().orElseThrow();
+            assertTrue(store.markHandled(shared, true));
+            assertEquals(CommentSyncCoordinator.State.COMPLETE, refresh(query).state());
+            var handled = new CommentInbox.Filter(scope.channelId, localId, CommentStore.Handled.HANDLED);
+            assertEquals(1, inbox.load(handled).snapshot().rows().size());
+            assertTrue(store.markHandled(inbox.load(handled).snapshot().rows().get(0), false));
+            assertTrue(inbox.load(handled).snapshot().rows().isEmpty());
+        }
+        assertEquals(2, ownershipCalls.get());
+        assertEquals(8, calls.get());
+        assertEquals(4, inbox.load(new CommentInbox.Filter(null, null, CommentStore.Handled.ALL))
+                .snapshot().rows().size());
+    }
+
+    @Test public void importRejectsWrongOwnerAndMissingScopesBeforeQuery() throws Exception {
+        var scoped = grant(false, "scoped-import", true);
+        ownerId = "different-owner";
+        assertThrows(java.io.IOException.class, () -> access.importAndBootstrap(posts,
+                PublishedPostScope.from(scoped.info), "qa-page_333333", comments));
+        var missing = grant(true, "missing-import", false);
+        assertThrows(java.io.IOException.class, () -> access.importAndBootstrap(posts,
+                PublishedPostScope.from(missing.info), "444444", comments));
+        assertEquals(1, ownershipCalls.get());
+        assertEquals(0, calls.get());
+        assertTrue(store.inboxQueries().isEmpty());
+    }
+
     @Test public void concurrentFirstReadsAcceptSameGrantPromotion() throws Exception {
         concurrentPosts(false);
     }

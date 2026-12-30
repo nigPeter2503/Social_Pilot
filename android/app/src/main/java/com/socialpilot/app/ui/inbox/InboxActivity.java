@@ -44,11 +44,41 @@ public final class InboxActivity extends AppCompatActivity {
         }
         model = new ViewModelProvider(this).get(InboxViewModel.class);
         binding.header.headerIcon.setOnClickListener(v -> model.refreshProvider());
+        binding.inboxImport.setOnClickListener(v -> model.importChannels(this::chooseImportChannel));
         binding.inboxRefresh.setOnClickListener(v -> model.refreshProvider());
         binding.inboxCancel.setOnClickListener(v -> { model.cancelRefresh(); model.reload(); });
         binding.inboxClearFilters.setOnClickListener(v -> model.select(null, null, CommentStore.Handled.ALL));
         model.state.observe(this, this::render);
     }
+    private void chooseImportChannel(List<com.socialpilot.app.domain.contract.social.ChannelInfo> channels) {
+        if (channels.isEmpty()) {
+            Toast.makeText(this, R.string.inbox_import_no_channels, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] names = channels.stream().map(channel -> channel.platform + " · " + channel(channel.channelId)
+                + " (" + shortId(channel.externalAccountId) + ")").toArray(String[]::new);
+        new MaterialAlertDialogBuilder(this).setTitle(R.string.inbox_channel)
+                .setItems(names, (dialog, which) -> showImportDialog(channels.get(which))).show();
+    }
+
+    private void showImportDialog(com.socialpilot.app.domain.contract.social.ChannelInfo channel) {
+        EditText input = new EditText(this);
+        input.setSingleLine();
+        input.setHint(R.string.inbox_import_id);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        new MaterialAlertDialogBuilder(this).setTitle(R.string.inbox_import).setView(input)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.inbox_import, (dialog, which) -> {
+                    String postId = input.getText().toString().trim();
+                    binding.inboxImport.setEnabled(false);
+                    model.importPost(channel, postId, queued -> {
+                        binding.inboxImport.setEnabled(true);
+                        Toast.makeText(this, queued ? R.string.inbox_import_queued : R.string.inbox_import_failed,
+                                Toast.LENGTH_LONG).show();
+                    });
+                }).show();
+    }
+
     private String date(long value) {
         return UiKit.time(this, value);
     }
