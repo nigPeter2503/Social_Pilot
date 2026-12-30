@@ -40,6 +40,15 @@ public final class ReplyStores {
                     public SqlReplyStore.Ticket finish(SqlReplyStore.Ticket ticket,String replyId) {
                         return settleDispatched(ticket,replyId);
                     }
+                    public boolean cancelBeforeStart(CandidateReplyDispatcher.BeforeStart proof) {
+                        binding.atomic(() -> {
+                            replies.revokeBeforeStart(proof);
+                            if (!quota.settle(proof.ticket.attemptId(),
+                                    QuotaProtocol.Outcome.DEFINITELY_NOT_DISPATCHED, true))
+                                throw new FeatureSql.Conflict();
+                        });
+                        return true;
+                    }
                     public void cancelReserved(SqlReplyStore.Ticket ticket) {
                         cancelBeforeDispatch(ticket);
                     }

@@ -90,10 +90,13 @@ public final class ReplyRuntimeFactory {
             var reading=clock.refresh();
             if(reading.utc()==null)return null;
             sample.set(new Admission(payload.context(),reading));
-            return completion->{
-                if(reading.utc()==null||!in.history().permits(db,payload.context()))
-                    throw new IllegalStateException("UTC/history unavailable before handoff");
-                prepared.start(completion);
+            return new CandidateReplyDispatcher.Prepared() {
+                public boolean allowed() {
+                    return prepared.allowed() && in.history().permits(db,payload.context()) && reading.utc()!=null;
+                }
+                public void start(CandidateReplyDispatcher.Completion completion) {
+                    prepared.start(completion);
+                }
             };
         },in.readback());
         var drafts=new SqlReplyDraftAccess(stores.replies);
