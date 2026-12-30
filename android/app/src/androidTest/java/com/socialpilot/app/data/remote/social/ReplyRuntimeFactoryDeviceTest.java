@@ -134,6 +134,18 @@ public final class ReplyRuntimeFactoryDeviceTest {
         assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,access.sender().send(context(),2,1,"exact"));
         assertEquals(0,sends.get());assertEquals(0,access.binding().stores.quota.held(bucket()));
     }
+    @Test public void expiryAtFinalCheckReleasesReservation(){
+        var in=inputs(p->done->{sends.incrementAndGet();done.complete("unexpected");});
+        var delayed=new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.clock(),in.authority(),
+                in.quotas(),in.transport(),in.readback(),in.disconnectTime(),in.cancelQueued(),(same,c)->{
+                    if(number(same,"SELECT COUNT(*) FROM reply_claims WHERE state='DISPATCHING'")>0)
+                        elapsed.set(1_000_000_000L);
+                    return true;
+                });
+        var access=factory.bind(delayed);bound.set(access);approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,access.sender().send(context(),2,1,"exact"));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));assertEquals(0,sends.get());assertEquals(0,access.binding().stores.quota.held(bucket()));
+    }
     @Test public void missingHistoryAfterUnknownPurgeAndReconnectCannotAuthorizeRetry(){
         var access=bind(p->done->{sends.incrementAndGet();done.complete(null);});approve(access);
         assertEquals(CandidateReplyDispatcher.Outcome.UNKNOWN,access.sender().send(context(),2,1,"exact"));
