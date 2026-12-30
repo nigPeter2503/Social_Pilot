@@ -180,10 +180,12 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
     }
     @Test public void formSavesAndObservesThroughApi192SqlAdapter() throws Exception {
         db.setVersion(13); // Explicit candidate fixture; not production Room13 migration.
+        var broken=new java.util.concurrent.atomic.AtomicBoolean(false);
         var missing=new java.util.concurrent.atomic.AtomicBoolean(false);
         var mismatch=new java.util.concurrent.atomic.AtomicBoolean(false);
         var revoked=new java.util.concurrent.atomic.AtomicBoolean(false);
         var producer=(com.socialpilot.app.data.repository.goal.PersistedGoalReader.Producer)goal->{
+            if(broken.get() && goal.goalId.equals("missing-goal")) throw new IllegalStateException("fixture");
             if(missing.get()&&goal.goalId.equals("missing-goal"))return null;
             var scope=new GoalReadEnvelope.Scope(goal.scope,
                     new com.socialpilot.app.domain.contract.analytics.DashboardQuery.ChannelScope(
@@ -225,6 +227,13 @@ public final class GoalFormDeviceTest extends com.socialpilot.app.feature.Candid
             assertEquals(GoalRevisionEditor.Status.SAVED,app.goalForms.save(
                     new GoalFormAccess.Prepared(second,prepared.baselines(),0),"100","102").status());
             assertEquals(2,app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null)).goals().size());
+            broken.set(true);
+            listing=app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null));
+            assertTrue(listing.available());
+            assertEquals(1,listing.unavailableCount());
+            assertEquals(1,listing.goals().size());
+            assertEquals("fixture-goal",listing.goals().get(0).goalId());
+            broken.set(false);
             missing.set(true);
             listing=app.goalForms.list(new GoalFormAccess.Selection("fixture-channel",2,null));
             assertTrue(listing.available());assertEquals(1,listing.goals().size());assertEquals(1,listing.unavailableCount());
