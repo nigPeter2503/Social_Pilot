@@ -125,6 +125,59 @@ public final class ReplyRuntimeFactoryDeviceTest {
             assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_receipts"));
         } finally {pool.shutdownNow();}
     }
+    @Test public void transportDenialAtLastCheckNeverStarts() {
+        var access = bind(payload -> new CandidateReplyDispatcher.Prepared() {
+            public boolean allowed() { return false; }
+            public void start(CandidateReplyDispatcher.Completion done) {
+                sends.incrementAndGet();
+                done.complete("unexpected");
+            }
+        });
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED, access.sender().send(context(),2,1,"exact"));
+        assertEquals(0, sends.get());
+        assertEquals("RELEASED", text(db,"SELECT state FROM quota_reservations"));
+    }
+
+    @Test public void elapsedResetDuringFinalHistoryReadBlocksOldUtcProof() {
+        elapsed.set(900);
+        var in = inputs(p -> done -> { sends.incrementAndGet(); done.complete("unexpected"); });
+        var access = factory.bind(new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.clock(),in.authority(),
+                in.quotas(),in.transport(),in.readback(),in.disconnectTime(),in.cancelQueued(),(same,c) -> {
+                    if (number(same,"SELECT COUNT(*) FROM reply_claims WHERE state='DISPATCHING'") > 0)
+                        elapsed.set(0);
+                    return true;
+                }));
+        bound.set(access);
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED, access.sender().send(context(),2,1,"exact"));
+        assertEquals(0, sends.get());
+        assertEquals("RELEASED", text(db,"SELECT state FROM quota_reservations"));
+    }
+
+    @Test public void prepareExceptionHasNoReservationOrHandoff() {
+        var access = bind(p -> { throw new IllegalStateException("fixture preparation"); });
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED, access.sender().send(context(),2,1,"exact"));
+        assertEquals(0, number(db,"SELECT COUNT(*) FROM quota_reservations"));
+    }
+
+    @Test public void enqueueThrowsAfterHandoffAndLateSuccessCannotReopenAttempt() {
+        var callback = new AtomicReference<CandidateReplyDispatcher.Completion>();
+        var access = bind(p -> done -> {
+            sends.incrementAndGet();
+            callback.set(done);
+            throw new IllegalStateException("fixture lost acknowledgement");
+        });
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.UNKNOWN, access.sender().send(context(),2,1,"exact"));
+        callback.get().complete("late");
+        assertEquals("UNKNOWN", text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(1, access.binding().stores.quota.held(bucket()));
+        assertEquals(0, number(db,"SELECT COUNT(*) FROM reply_receipts"));
+        assertEquals(1, sends.get());
+    }
+
     @Test public void expiredProofAtQuotaAdmissionCannotHandoff(){
         var in=inputs(p->done->{sends.incrementAndGet();done.complete("unexpected");});
         var delayed=new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.clock(),in.authority(),

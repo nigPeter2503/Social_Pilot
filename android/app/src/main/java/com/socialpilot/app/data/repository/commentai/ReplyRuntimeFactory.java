@@ -92,7 +92,7 @@ public final class ReplyRuntimeFactory {
             sample.set(new Admission(payload.context(),reading));
             return new CandidateReplyDispatcher.Prepared() {
                 public boolean allowed() {
-                    return in.history().permits(db,payload.context()) && reading.utc()!=null;
+                    return prepared.allowed() && in.history().permits(db,payload.context()) && reading.utc()!=null;
                 }
                 public void start(CandidateReplyDispatcher.Completion completion) {
                     prepared.start(completion);
