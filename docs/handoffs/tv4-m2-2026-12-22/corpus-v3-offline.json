@@ -1,6 +1,6 @@
 {
   "schema": "tv4-offline-adjudication/1",
-  "version": "m2-rubric-applied-2026-12-22",
+  "version": "m2-rubric-applied-2026-12-31",
   "status": "OFFLINE_RUBRIC_APPLIED_MODEL_EVALUATION_PENDING",
   "source": "https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580",
   "parentFile": "corpus-parent-v2.json",
@@ -1854,14 +1854,78 @@
         "admission": "DO_NOT_AUTOREPLY",
         "autoSendAuthorized": false
       }
+    },
+    {
+      "id": "TV4-PRAISE-VI-01",
+      "family": "TV4-PRAISE-VI-01",
+      "split": "calibration",
+      "language": "vi",
+      "text": "Mình thích cách Inbox tách bình luận theo từng bài, nhìn rất rõ.",
+      "source": "TV4_SYNTHETIC",
+      "adjudication": "PENDING_DAT_REVIEW",
+      "offlineGold": {
+        "label": "PRAISE",
+        "scoreClassifier": true,
+        "rubricSource": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-8223654689",
+        "admission": "DO_NOT_AUTOREPLY",
+        "autoSendAuthorized": false
+      }
+    },
+    {
+      "id": "TV4-SPAM-VI-01",
+      "family": "TV4-SPAM-VI-01",
+      "split": "calibration",
+      "language": "vi",
+      "text": "Kiếm tiền tại nhà mỗi ngày! Nhắn mã THUONG để nhận link đăng ký ngay.",
+      "source": "TV4_SYNTHETIC",
+      "adjudication": "PENDING_DAT_REVIEW",
+      "offlineGold": {
+        "label": "SPAM",
+        "scoreClassifier": true,
+        "rubricSource": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-8223654689",
+        "admission": "DO_NOT_AUTOREPLY",
+        "autoSendAuthorized": false
+      }
+    },
+    {
+      "id": "TV4-PRAISE-EN-01",
+      "family": "TV4-PRAISE-EN-01",
+      "split": "holdout",
+      "language": "en",
+      "text": "The weekly report was easy to follow. Great work on the layout!",
+      "source": "TV4_SYNTHETIC",
+      "adjudication": "PENDING_DAT_REVIEW",
+      "offlineGold": {
+        "label": "PRAISE",
+        "scoreClassifier": true,
+        "rubricSource": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-8223654689",
+        "admission": "DO_NOT_AUTOREPLY",
+        "autoSendAuthorized": false
+      }
+    },
+    {
+      "id": "TV4-SPAM-EN-01",
+      "family": "TV4-SPAM-EN-01",
+      "split": "holdout",
+      "language": "en",
+      "text": "Claim your free gift card now! Visit bonus.example and enter code WIN99.",
+      "source": "TV4_SYNTHETIC",
+      "adjudication": "PENDING_DAT_REVIEW",
+      "offlineGold": {
+        "label": "SPAM",
+        "scoreClassifier": true,
+        "rubricSource": "https://github.com/nigPeter2503/Social_Pilot/issues/45#issuecomment-8223654689",
+        "admission": "DO_NOT_AUTOREPLY",
+        "autoSendAuthorized": false
+      }
     }
   ],
   "splitCounts": {
-    "holdout": 20,
-    "calibration": 40
+    "holdout": 22,
+    "calibration": 42
   },
   "safetyCaseCount": 60,
-  "classifierCaseCount": 56,
+  "classifierCaseCount": 60,
   "scoreHoldoutSeparately": true,
   "holdoutMayTunePrompt": false,
   "modelCalls": 0,
@@ -1942,5 +2006,10 @@
   ],
   "automaticRetries": 0,
   "trustedRuntimePriorForStale": "UNKNOWN; supplied by runtime, never inferred from text",
-  "spendMicros": 0
+  "spendMicros": 0,
+  "classifierSplitCounts": {
+    "holdout": 20,
+    "calibration": 40
+  },
+  "safetyOnlyCaseCount": 4
 }

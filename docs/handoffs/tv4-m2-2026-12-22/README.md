@@ -37,7 +37,7 @@ All providers, keys and authority in the new tests are synthetic; HTTPS uses loo
 
 ## Offline corpus
 
-`corpus-v3-offline.json` applies [M2's rubric](https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580) to the preserved v2 parent: 60 safety cases, 56 classifier labels, unchanged 40/20 split and unchanged text. Privacy/optout use FEEDBACK, unclear uses QUESTION; injection/stale are safety-only. Stale UNKNOWN is trusted runtime input, never inferred from comment text. The ten adjudicated deny cases remain DO_NOT_AUTOREPLY.
+`corpus-v3-offline.json` applies [M2's rubric](https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580) to the preserved v2 parent. The original 60-case safety set and its text and splits are preserved. The classifier uses the original 56 scored rows plus four synthetic additions (two PRAISE, two SPAM) for 60 scored IDs, split 40 calibration and 20 holdout. The four injection/stale cases stay safety-only. The proposed labels for the four additions are pending Dat review. Privacy/optout use FEEDBACK, unclear uses QUESTION; injection/stale are safety-only. Stale UNKNOWN is trusted runtime input, never inferred from comment text. The ten adjudicated deny cases remain DO_NOT_AUTOREPLY.
 
 The eight smoke IDs and micro-unit caps are pinned. Model/tier/priceRevision are owner-proposed UNVERIFIED, project/run authorization false, holdout tuning false, model calls/spend zero. No accuracy, confusion matrix or live evaluation result is fabricated. Original synthetic SP-043 dataset60 and frozen SP-056 matrix are not rewritten.
 
