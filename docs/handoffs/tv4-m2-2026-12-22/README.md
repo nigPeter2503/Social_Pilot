@@ -1,5 +1,7 @@
 # Shared reply candidate · SP-043 / SP-044 · 22/12/2026
 
+> Configuration followup29/12: corpus v3 priceRevision now matches the stored model registry, `gemini-3.5-flash-lite-standard-paid-2026-12-27`, as requested by M2. This is metadata consistency, not a fresh provider pricing verification or task permit. Corpus text/IDs/gold/split/smoke/caps and parent v2 bytes are unchanged; projectVerified/runAuthorized remain false, modelCalls/spend0 and AutoOFF. `node scripts/verify-tv4-m2-protocol.cjs` checks the registry revision/rates and existing corpus guards. Historical candidate/release statements below retain their original scope.
+
 Base #149 `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`; quota/config/policy and regression fixtures from #151 `a75db5f2bce25cf5343d7d69518bc99cef0564a7`; ReplyBinding and isolated ReplyStores from #163 `dd907a85d3fb4c5731177e09d14eaf18d1cead4b`. Receipt-capable SqlReplyStore stays from #149. The copied classes remain attributed to those source heads; this branch adds the caller integration and corrections below.
 
 ## Resulting behavior
@@ -35,7 +37,7 @@ All providers, keys and authority in the new tests are synthetic; HTTPS uses loo
 
 ## Offline corpus
 
-`corpus-v3-offline.json` applies [M2's rubric](https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580) to the preserved v2 parent: 60 safety cases, 56 classifier labels, unchanged 40/20 split and unchanged text. Privacy/optout use FEEDBACK, unclear uses QUESTION; injection/stale are safety-only. Stale UNKNOWN is trusted runtime input, never inferred from comment text. The ten adjudicated deny cases remain DO_NOT_AUTOREPLY.
+`corpus-v3-offline.json` applies [M2's rubric](https://github.com/nigPeter2503/Social_Pilot/issues/46#issuecomment-7909159580) to the preserved v2 parent. The original 60-case safety set and its text and splits are preserved. The classifier uses the original 56 scored rows plus four synthetic additions (two PRAISE, two SPAM) for 60 scored IDs, split 40 calibration and 20 holdout. The four injection/stale cases stay safety-only. The proposed labels for the four additions are pending Dat review. Privacy/optout use FEEDBACK, unclear uses QUESTION; injection/stale are safety-only. Stale UNKNOWN is trusted runtime input, never inferred from comment text. The ten adjudicated deny cases remain DO_NOT_AUTOREPLY.
 
 The eight smoke IDs and micro-unit caps are pinned. Model/tier/priceRevision are owner-proposed UNVERIFIED, project/run authorization false, holdout tuning false, model calls/spend zero. No accuracy, confusion matrix or live evaluation result is fabricated. Original synthetic SP-043 dataset60 and frozen SP-056 matrix are not rewritten.
 
