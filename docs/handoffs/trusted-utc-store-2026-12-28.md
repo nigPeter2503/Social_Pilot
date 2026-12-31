@@ -47,4 +47,5 @@ Lấy và lưu mẫu UTC đầu tiên trước, sau đó mới gọi `provisionF
 - Căn cứ đối soát sau reboot và khi thiếu bootCount.
 - Origin HTTPS đã duyệt và kết quả đo QA.
 
-Chưa nối vào `AppContainer`. Gate reply, quota live và dọn marker vẫn đóng.
+**Cập nhật 31/12/2026:** đã nối vào `AppContainer` qua [TrustedUtcRuntime](trusted-utc-runtime-2026-12-31.md),
+vẫn với `limits = null`. Gate reply, quota live và dọn marker vẫn đóng.
