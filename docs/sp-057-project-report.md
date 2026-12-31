@@ -217,7 +217,7 @@ PR còn mở vào thời điểm đối chiếu:
 | Thành viên | PR còn mở |
 |---|---|
 | TV2 · Đạt | [#219](https://github.com/nigPeter2503/Social_Pilot/pull/219) một đồng hồ UTC và một khóa reply dùng chung, SP-033 |
-| TV3 · Thiện | [#217](https://github.com/nigPeter2503/Social_Pilot/pull/217) hồ sơ review và phiếu QA, SP-058, đang được yêu cầu sửa. [#218](https://github.com/nigPeter2503/Social_Pilot/pull/218) test Refresh trên API 23, SP-052 |
+| TV3 · Thiện | [#217](https://github.com/nigPeter2503/Social_Pilot/pull/217) hồ sơ review và phiếu QA, SP-058, đang được yêu cầu sửa. [#218](https://github.com/nigPeter2503/Social_Pilot/pull/218) test Refresh trên API 23, SP-052, đã đủ approve |
 | TV4 · Nghị | [#207](https://github.com/nigPeter2503/Social_Pilot/pull/207) giới hạn lượt đánh giá AI và kiểm soát gửi reply, SP-043, đang chờ sửa theo review. Đã đủ approve: [#210](https://github.com/nigPeter2503/Social_Pilot/pull/210) đối chiếu khảo sát Instagram, SP-066, [#214](https://github.com/nigPeter2503/Social_Pilot/pull/214) lỗi nguồn từng mục tiêu, SP-048, và [#215](https://github.com/nigPeter2503/Social_Pilot/pull/215) báo cáo tuần trong Room 14, SP-050 |
 
 Phần đã có mã trên `main` nhưng app production chưa dùng:
@@ -250,9 +250,40 @@ Theo [quy trình hai lượt của Minh](https://github.com/nigPeter2503/Social_
 | SHA Android và backend của RC, hash JAR, endpoint, kết quả SP-052 | Minh |
 | APK của RC, SHA-256, signer, kết quả cài mới và nâng cấp | Thiện |
 | Ma trận đã khóa, danh sách hạn chế và video | Nghị |
-| Giờ thực tế có nguồn, hoặc xác nhận chưa có số liệu | Đạt và Thiện |
+| Giờ thực tế có nguồn, hoặc xác nhận chưa có số liệu | Thiện |
 
 Về giờ thực tế, Thiện đã ghi [16,81 phút cho phiên review và chuẩn bị ngày 30/12](https://github.com/nigPeter2503/Social_Pilot/issues/59#issuecomment-8226574891), và nêu rõ đây không phải tổng giờ công. Minh và Nghị đã xác nhận như mục ngày 28/12.
+
+### Giờ công của Đạt
+
+**Giờ thực tế: chưa có số liệu** cho mọi SP, vì không có ghi chép chấm công. Bảng dưới là **ước tính** cho giai đoạn 10/11 đến 31/12/2026, Đạt đã xem và xác nhận ngày 31/12. Không dùng bảng này làm giờ thực tế hoặc cộng với giờ của thành viên khác.
+
+- **Dấu vết:** gộp 561 mốc thời gian của commit, PR, review và bình luận thành phiên khi cách nhau không quá 90 phút, cộng 45 phút đầu mỗi phiên. Cách này không thấy phần làm trước commit đầu tiên.
+- **Dự toán:** số giờ kế hoạch ghi trong issue hoặc taskbrief.
+- **Ước tính:** trung bình của dấu vết và dự toán, làm tròn 0,5 giờ. SP không có dự toán được ước lượng theo kích thước PR nên kém chắc hơn. Phần review lấy theo dấu vết.
+
+| Mã | Phần việc | Dấu vết (giờ) | Dự toán (giờ) | Ước tính (giờ) |
+|---|---|---:|---:|---:|
+| SP-012 | Quy ước Room và thứ tự migration | 2,2 | 5 | 3,5 |
+| SP-013 | Hợp đồng AI | 0,4 | 7 | 3,5 |
+| SP-014 | Thử hai nhánh stream | 1,2 | 8 | 4,5 |
+| SP-027 | Kho key và kiểm BYOK | 3,7 | 10 | 7 |
+| SP-028 | Adapter văn bản và chọn model | 3,4 | 12 | 7,5 |
+| SP-029 | Ledger ngân sách | 1,6 | 12 | 7 |
+| SP-030 | Provider dự phòng | 2,8 | 8 | 5,5 |
+| SP-031 | Chuỗi tạo nội dung hai kênh | 2,7 | 12 | 7,5 |
+| SP-032 | Ảnh theo kênh và template | 2 | 10 | 6 |
+| SP-033 | Stream, checkpoint và giờ UTC | 5,1 | 12 | 8,5 |
+| SP-034 | Nhật ký agent | 1 | 8 | 4,5 |
+| SP-057 | Báo cáo dự án | 1,2 | 6 | 3,5 |
+| SP-039 | Alt text theo phiên bản | 1,7 | Không có | 4 |
+| SP-043/044 | Định danh và quota Reply | 0,4 | Không có | 1 |
+| SP-068 | Sáu màn Android | 1,5 | Không có | 5 |
+| SP-069 | Thiết kế lại giao diện | 1,1 | Không có | 5 |
+| Review | 170 lượt review trên 67 PR của thành viên khác | 31,9 | Khoảng 50, theo 0,75 giờ mỗi PR | 32 |
+| **Tổng** | | **63,9** | | **115,5** |
+
+Chưa tính họp nhóm và chuẩn bị demo, vì không có mốc thời gian để đối chiếu.
 
 ## Chốt báo cáo và bàn giao
 
