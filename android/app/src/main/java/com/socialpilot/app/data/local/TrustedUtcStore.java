@@ -35,10 +35,15 @@ public final class TrustedUtcStore implements BackendReplyClock.Transport, Backe
     /** True when a reply key or its journal exists. A key is provisioned only after the first saved sample. */
     public interface KeyHistory { boolean exists() throws Exception; }
 
-    /** Rows that could only exist after trusted time was used. Drafts and untimed disconnects are not proof. */
-    private static final String[] HISTORY = {"reply_attempts", "reply_claims", "reply_receipts", "auto_reply_attempts",
-            "quota_buckets", "quota_reservations", "retired_reply_markers",
-            "reply_cleanup_pending WHERE firstDisconnectUtcMs IS NOT NULL",
+    /**
+     * Rows holding identities made with the reply key, or quota spent under it. The clock and the key use
+     * this one list, so neither can treat as a first installation what the other calls lost continuity.
+     */
+    private static final String[] KEYED_ROWS = {"reply_attempts", "reply_claims", "reply_receipts",
+            "auto_reply_attempts", "quota_buckets", "quota_reservations", "retired_reply_markers",
+            "reply_cleanup_attempts"};
+    /** Further rows that need trusted time, but no key. Drafts and untimed disconnects are not proof. */
+    private static final String[] TIMED_ROWS = {"reply_cleanup_pending WHERE firstDisconnectUtcMs IS NOT NULL",
             "agent_retired WHERE firstDisconnectUtcMs IS NOT NULL"};
 
     private record Sample(long utcMs, long elapsedMs, long rttMs, Integer boot) {}
@@ -70,13 +75,21 @@ public final class TrustedUtcStore implements BackendReplyClock.Transport, Backe
         pending = null;
         Sample stored = stored();
         if (stored != null) return Instant.ofEpochMilli(stored.utcMs);
-        if (keys.exists()) throw new IllegalStateException("UTC_CONTINUITY_UNKNOWN");
-        for (String rows : HISTORY) {
-            try (var row = db.query("SELECT 1 FROM " + rows + " LIMIT 1")) {
-                if (row.moveToFirst()) throw new IllegalStateException("UTC_CONTINUITY_UNKNOWN");
-            }
+        if (keys.exists() || hasKeyedRows(db) || anyRow(db, TIMED_ROWS)) {
+            throw new IllegalStateException("UTC_CONTINUITY_UNKNOWN");
         }
         return null;
+    }
+
+    static boolean hasKeyedRows(SupportSQLiteDatabase db) { return anyRow(db, KEYED_ROWS); }
+
+    private static boolean anyRow(SupportSQLiteDatabase db, String[] sources) {
+        for (String rows : sources) {
+            try (var row = db.query("SELECT 1 FROM " + rows + " LIMIT 1")) {
+                if (row.moveToFirst()) return true;
+            }
+        }
+        return false;
     }
 
     @Override public BackendReplyClock.Reading read(String requestId) throws Exception {

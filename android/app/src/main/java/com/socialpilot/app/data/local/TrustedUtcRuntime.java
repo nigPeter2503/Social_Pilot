@@ -14,11 +14,6 @@ import java.util.function.Consumer;
  * a lost high-water or key, a reboot and an unknown boot count all wait for a confirmed reconciliation.
  */
 public final class TrustedUtcRuntime {
-    /** Rows holding identities made with the reply key, or quota spent under it. A new key would orphan them. */
-    private static final String[] KEYED_ROWS = {"reply_attempts", "reply_claims", "reply_receipts",
-            "auto_reply_attempts", "quota_buckets", "quota_reservations", "retired_reply_markers",
-            "reply_cleanup_attempts"};
-
     private final SupportSQLiteDatabase db;
     private final ReplyKeyLifecycle.Store keyStore;
     private final ReplyKeyLifecycle keys;
@@ -52,7 +47,7 @@ public final class TrustedUtcRuntime {
     /** Reads only. A missing key next to rows made with it is lost continuity, never a first installation. */
     public ReplyKeyLifecycle.Result lookupKey() {
         boolean keyed;
-        try { keyed = hasKeyedRows(); }
+        try { keyed = TrustedUtcStore.hasKeyedRows(db); }
         catch (RuntimeException unreadable) {
             return new ReplyKeyLifecycle.Result(ReplyKeyLifecycle.Status.UNAVAILABLE, null);
         }
@@ -78,7 +73,8 @@ public final class TrustedUtcRuntime {
     private boolean mayProvision(ReplyKeyLifecycle.Result found) {
         if (found.status() == ReplyKeyLifecycle.Status.MISSING) return true;
         if (found.status() != ReplyKeyLifecycle.Status.UNAVAILABLE) return false;
-        try { return keyStore.journal() == ReplyKeyLifecycle.Journal.PROVISIONING && !hasKeyedRows(); }
+        try { return keyStore.journal() == ReplyKeyLifecycle.Journal.PROVISIONING
+                && !TrustedUtcStore.hasKeyedRows(db); }
         catch (Exception unreadable) { return false; }
     }
 
@@ -92,14 +88,5 @@ public final class TrustedUtcRuntime {
             } catch (Exception unavailable) { return BackendReplyClock.Status.STORAGE_UNAVAILABLE; }
             return clock().withTrustedTime(work);
         }
-    }
-
-    private boolean hasKeyedRows() {
-        for (String table : KEYED_ROWS) {
-            try (var row = db.query("SELECT 1 FROM " + table + " LIMIT 1")) {
-                if (row.moveToFirst()) return true;
-            }
-        }
-        return false;
     }
 }

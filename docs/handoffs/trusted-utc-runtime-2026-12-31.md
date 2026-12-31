@@ -34,7 +34,8 @@ var clock = new ReplyRuntimeFactory.ClockInputs(utc.clock(), utc.highWater(), ut
 | Đã lưu mốc, chưa có khóa, đã reboot hoặc thiếu bootCount | `MISSING`, không tạo khóa, chờ đối soát |
 | Reboot hoặc thiếu bootCount khi đã có mốc và khóa | Đọc được khóa cũ, đồng hồ trả `RECONCILIATION_REQUIRED`, giữ nguyên mốc |
 
-Bản nháp và lần ngắt chưa có giờ không gắn khóa nên không chặn cài mới. Không có hàm đặt lại mốc hoặc khóa.
+Đồng hồ và khóa dùng chung một danh sách bảng gắn khóa trong `TrustedUtcStore`. Thêm bảng mới có định danh gắn khóa
+hoặc quota thì thêm vào danh sách này. Bản nháp và lần ngắt chưa có giờ không gắn khóa nên không chặn cài mới. Không có hàm đặt lại mốc hoặc khóa.
 
 ## Dọn marker agent
 

@@ -34,6 +34,16 @@ public final class TrustedUtcRuntimeDeviceTest {
     private static final long DAY = 86_400_000;
     /** Values the backend owner fixed for RC tests on 30/12/2026. Production stays null. */
     private static final TrustedUtcStore.Limits RC = new TrustedUtcStore.Limits(2_000, DAY);
+    /** One row of every table that holds a keyed identity or quota. */
+    private static final String[] KEYED_ROWS = {
+            "reply_attempts VALUES('a','key','target','d',1,1,1,'h','UNKNOWN')",
+            "reply_claims VALUES('key','target','a',1,'UNKNOWN')",
+            "reply_receipts VALUES('a','d','r','NOT_CHECKED')",
+            "auto_reply_attempts VALUES('a','c',1,1,'{}')",
+            "quota_buckets VALUES('n','FACEBOOK','PAGE','o','2026-12-31','Asia/Ho_Chi_Minh',0,0)",
+            "quota_reservations VALUES('a','n','FACEBOOK','PAGE','o','2026-12-31','Asia/Ho_Chi_Minh','USED')",
+            "retired_reply_markers VALUES('key','UNKNOWN',1)",
+            "reply_cleanup_attempts VALUES('c',1,'a','key')"};
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
     private final String alias = "qa.utc." + UUID.randomUUID(), name = alias + ".db";
     private SharedPreferences journal;
@@ -194,21 +204,36 @@ public final class TrustedUtcRuntimeDeviceTest {
         assertKey(ReplyKeyLifecycle.Status.CONTINUITY_LOST, runtime.openKey());
         journal.edit().clear().commit();
         db.execSQL("PRAGMA foreign_keys=OFF");
-        for (String insert : new String[]{
-                "reply_attempts VALUES('a','key','target','d',1,1,1,'h','UNKNOWN')",
-                "reply_claims VALUES('key','target','a',1,'UNKNOWN')",
-                "reply_receipts VALUES('a','d','r','NOT_CHECKED')",
-                "auto_reply_attempts VALUES('a','c',1,1,'{}')",
-                "quota_buckets VALUES('n','FACEBOOK','PAGE','o','2026-12-31','Asia/Ho_Chi_Minh',0,0)",
-                "quota_reservations VALUES('a','n','FACEBOOK','PAGE','o','2026-12-31','Asia/Ho_Chi_Minh','USED')",
-                "retired_reply_markers VALUES('key','UNKNOWN',1)",
-                "reply_cleanup_attempts VALUES('c',1,'a','key')"}) {
+        for (String insert : KEYED_ROWS) {
             db.execSQL("INSERT INTO " + insert);
             assertKey(ReplyKeyLifecycle.Status.CONTINUITY_LOST, runtime.openKey());
             assertEquals(insert, "EMPTY/false", state());
             db.execSQL("DELETE FROM " + insert.substring(0, insert.indexOf(' ')));
         }
         assertEquals(1, calls);
+    }
+
+    /** Clock and key must agree on what counts as history when the high-water, key and journal are all gone. */
+    @Test public void keyedRowsAloneCloseBothTheClockAndTheKey() throws Exception {
+        db.execSQL("INSERT INTO reply_cleanup_pending VALUES('c',1,NULL,'RECONCILE_REQUIRED')");
+        db.execSQL("INSERT INTO reply_cleanup_attempts VALUES('c',1,'a','key')");
+        assertHistoryClosesEverything("reply_cleanup_attempts");
+        db.execSQL("DELETE FROM reply_cleanup_attempts");
+        db.execSQL("PRAGMA foreign_keys=OFF");
+        for (String insert : KEYED_ROWS) {
+            db.execSQL("INSERT INTO " + insert);
+            assertHistoryClosesEverything(insert);
+            db.execSQL("DELETE FROM " + insert.substring(0, insert.indexOf(' ')));
+        }
+        assertKey(ReplyKeyLifecycle.Status.AVAILABLE, runtime.openKey());
+    }
+
+    private void assertHistoryClosesEverything(String rows) throws Exception {
+        assertKey(ReplyKeyLifecycle.Status.CONTINUITY_LOST, runtime.openKey());
+        assertEquals(rows, Status.STORAGE_UNAVAILABLE, runtime.clock().refresh().status());
+        assertEquals(rows, 0, calls);
+        assertEquals(rows, -1, highWater());
+        assertEquals(rows, "EMPTY/false", state());
     }
 
     @Test public void rebootBeforeTheKeyWaitsForReconciliation() throws Exception {
