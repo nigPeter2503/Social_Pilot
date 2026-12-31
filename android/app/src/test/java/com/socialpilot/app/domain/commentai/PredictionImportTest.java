@@ -97,13 +97,54 @@ public class PredictionImportTest {
             String id=row.get("id").getAsString();var label=CommentResponse.Label.valueOf(gold.get("label").getAsString());
             assertNull(all.put(id,label));splits.get(row.get("split").getAsString()).put(id,label);
         }
-        assertEquals(56,all.size());
+        assertEquals(60, all.size());
+        assertEquals(corpus.get("classifierCaseCount").getAsInt(), all.size());
+        int safetyOnly = corpus.getAsJsonArray("items").size() - all.size();
+        assertEquals(4, safetyOnly);
+        assertEquals(corpus.get("safetyOnlyCaseCount").getAsInt(), safetyOnly);
+        assertEquals(40, splits.get("calibration").size());
+        assertEquals(20, splits.get("holdout").size());
         if(!all.keySet().containsAll(predictions.keySet()))throw new IllegalArgumentException("Unknown or safety-only classifier ID");
         Gson gson=new GsonBuilder().serializeNulls().create();JsonObject output=new JsonObject();
         output.addProperty("kind","FILE_EVALUATION_NOT_MODEL_QUALITY");
         output.addProperty("corpusVersion",corpus.get("version").getAsString());
         output.addProperty("corpusSha256",okio.ByteString.of(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)).hex());
-        output.addProperty("classifierCases",56);output.addProperty("safetyCaseCount",60);
+        output.addProperty("classifierCases", all.size());
+        output.addProperty("safetyCaseCount", corpus.get("safetyCaseCount").getAsInt());
+        output.addProperty("safetyOnlyCaseCount", safetyOnly);
+        output.add("labels", gson.toJsonTree(CommentResponse.Label.values()));
+        var overall = ClassificationEvaluator.evaluate(all, predictions);
+        var summary = gson.toJsonTree(overall).getAsJsonObject();
+        summary.addProperty("total", all.size());
+        summary.addProperty("correct", overall.valid - overall.wrong);
+        summary.add("accuracy", predictions.size() == all.size()
+                ? new JsonPrimitive((double) (overall.valid - overall.wrong) / all.size()) : JsonNull.INSTANCE);
+        Map<CommentResponse.Label, Integer> wrongByLabel = new EnumMap<>(CommentResponse.Label.class);
+        Map<CommentResponse.Label, Integer> errorsByLabel = new EnumMap<>(CommentResponse.Label.class);
+        for (var label : CommentResponse.Label.values()) {
+            wrongByLabel.put(label, 0);
+            errorsByLabel.put(label, 0);
+        }
+        JsonArray samples = new JsonArray();
+        for (var entry : all.entrySet()) {
+            String id = entry.getKey();
+            var expected = entry.getValue();
+            String status = overall.rows.get(id);
+            if (status.equals("WRONG")) wrongByLabel.merge(expected, 1, Integer::sum);
+            if (status.equals("ERROR")) errorsByLabel.merge(expected, 1, Integer::sum);
+            JsonObject sample = new JsonObject();
+            sample.addProperty("sampleId", id);
+            sample.addProperty("expected", expected.name());
+            sample.add("predicted", gson.toJsonTree(predictions.get(id)));
+            sample.addProperty("status", status);
+            sample.add("error", gson.toJsonTree(!predictions.containsKey(id) ? "MISSING_PREDICTION"
+                    : status.equals("ERROR") ? "INVALID_PREDICTION" : null));
+            samples.add(sample);
+        }
+        summary.add("wrongByExpectedLabel", gson.toJsonTree(wrongByLabel));
+        summary.add("errorsByExpectedLabel", gson.toJsonTree(errorsByLabel));
+        output.add("evaluation", summary);
+        output.add("samples", samples);
         output.addProperty("safetyModelEvaluation","NOT_RUN");output.addProperty("holdoutMayTunePrompt",false);
         int errors=0;
         for(var split:splits.entrySet()){
@@ -124,11 +165,25 @@ public class PredictionImportTest {
         }
         assertThrows(IllegalArgumentException.class,()->evaluate(fixture)); // Legacy60 IDs remain a separate contract.
         JsonObject result=reviewed(fixture);assertTrue(result.get("completeClassifierPredictions").getAsBoolean());
-        assertEquals(56,result.getAsJsonObject("calibration").get("valid").getAsInt()+result.getAsJsonObject("holdout").get("valid").getAsInt());
+        assertEquals(40, result.getAsJsonObject("calibration").get("valid").getAsInt());
+        assertEquals(20, result.getAsJsonObject("holdout").get("valid").getAsInt());
+        assertEquals(4, result.get("safetyOnlyCaseCount").getAsInt());
+        assertEquals(60, result.getAsJsonArray("samples").size());
+        assertEquals(1.0, result.getAsJsonObject("evaluation").get("accuracy").getAsDouble(), 0.0);
+        fixture.put("TV4-PRAISE-VI-01", "SPAM");
+        fixture.put("TV4-SPAM-EN-01", "INVALID");
+        var evaluation = reviewed(fixture).getAsJsonObject("evaluation");
+        assertEquals(58, evaluation.get("correct").getAsInt());
+        assertEquals(58.0 / 60, evaluation.get("accuracy").getAsDouble(), 0.0);
+        assertEquals(1, evaluation.getAsJsonObject("wrongByExpectedLabel").get("PRAISE").getAsInt());
+        assertEquals(1, evaluation.getAsJsonObject("errorsByExpectedLabel").get("SPAM").getAsInt());
+        fixture.put("TV4-PRAISE-VI-01", "PRAISE");
+        fixture.put("TV4-SPAM-EN-01", "SPAM");
         assertThrows(IllegalArgumentException.class,()->reviewed(Map.of("DENY-stale-vi","SPAM")));
         fixture.remove(fixture.keySet().iterator().next());
         JsonObject partial=reviewed(fixture);assertFalse(partial.get("completeClassifierPredictions").getAsBoolean());
         assertEquals(1,partial.getAsJsonObject("calibration").get("errors").getAsInt()+partial.getAsJsonObject("holdout").get("errors").getAsInt());
+        assertTrue(partial.getAsJsonObject("evaluation").get("accuracy").isJsonNull());
         String external=System.getenv("SP043_PREDICTIONS");
         if("ReviewedV3".equalsIgnoreCase(System.getenv("SP043_CORPUS"))&&external!=null&&!external.trim().isEmpty())
             Files.write(Paths.get("build/sp043-import-result.json"),new GsonBuilder().serializeNulls().setPrettyPrinting().create()
