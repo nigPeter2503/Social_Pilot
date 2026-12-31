@@ -152,9 +152,9 @@ public final class CommentBootstrapFlowDeviceTest {
         ownerId = "different-owner";
         assertThrows(java.io.IOException.class, () -> access.importAndBootstrap(posts,
                 PublishedPostScope.from(scoped.info), "qa-page_333333", comments));
-        var missing = grant(true, "missing-import", false);
+        var missing = grant(false, "missing-import", false);
         assertThrows(java.io.IOException.class, () -> access.importAndBootstrap(posts,
-                PublishedPostScope.from(missing.info), "444444", comments));
+                PublishedPostScope.from(missing.info), "qa-page_444444", comments));
         assertEquals(1, ownershipCalls.get());
         assertEquals(0, calls.get());
         assertTrue(store.inboxQueries().isEmpty());
