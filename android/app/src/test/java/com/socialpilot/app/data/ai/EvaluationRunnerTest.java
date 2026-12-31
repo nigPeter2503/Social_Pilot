@@ -117,8 +117,15 @@ public final class EvaluationRunnerTest {
     }
     @Test public void semanticFailureStillBooksCostAndDoesNotRetry() throws Exception {
         assertTrue(runner().submit(permit("r"),"a",call("r","a"),r->false,results::add).accepted());drain();
-        assertFalse(results.get(0).verified());assertEquals(6,journal.snapshot().entries().get(0).chargedMicros());
-        assertFalse(send("r","b").accepted());assertEquals(1,sends.get());
+        assertFalse(results.get(0).verified());
+        assertEquals("a",results.get(0).sampleId());
+        var snapshot=journal.snapshot();
+        assertEquals(1,snapshot.entries().size());
+        assertEquals("SETTLED",snapshot.entries().get(0).state());
+        assertEquals(6,snapshot.entries().get(0).chargedMicros());
+        assertNull(snapshot.stopped());
+        assertFalse(send("r","a").accepted());
+        assertEquals(1,sends.get());
     }
     @Test public void crashPendingMissingAndTruncatedJournalDenyBeforeGateway() throws Exception {
         journal.reserve(permit("r"),"a",AiTaskType.COMMENT_CLASSIFICATION,10,now);
@@ -240,11 +247,20 @@ public final class EvaluationRunnerTest {
                 new EvaluationRunner.Case("b",call("r","b"),r->true)),1000);
         assertEquals("SUCCEEDED",result.status());assertEquals(2,result.completed().size());assertEquals(2,sends.get());
     }
-    @Test public void batchStopsAfterFirstRejectedResultAndNeverRetriesOrStartsSecondCase() throws Exception {
+    @Test public void rejectedResultStopsBatchButNextPermitCanRunRemainingSample() throws Exception {
         synchronousGateway();
         var result=runner().runBatch(permit("r"),List.of(new EvaluationRunner.Case("a",call("r","a"),r->false),
                 new EvaluationRunner.Case("b",call("r","b"),r->true)),1000);
         assertEquals("RESULT_REJECTED",result.status());assertEquals(1,result.completed().size());assertEquals(1,sends.get());
+        assertEquals("a",result.completed().get(0).sampleId());
+        var remaining=runner().runBatch(permit("next"),List.of(
+                new EvaluationRunner.Case("b",call("next","b"),r->true)),1000);
+        assertEquals("SUCCEEDED",remaining.status());
+        assertEquals("b",remaining.completed().get(0).sampleId());
+        assertEquals(2,sends.get());
+        var entries=journal.snapshot().entries();
+        assertEquals(List.of("a","b"),entries.stream().map(EvaluationRunJournal.Entry::sampleId).toList());
+        assertEquals(12,entries.stream().mapToLong(EvaluationRunJournal.Entry::chargedMicros).sum());
     }
     @Test public void timedOutBatchCancelsAndDoesNotContinueOnLateCallback() throws Exception {
         var result=runner().runBatch(permit("r"),List.of(new EvaluationRunner.Case("a",call("r","a"),r->true),

@@ -97,7 +97,7 @@ public final class SqlReplyStore {
     public com.socialpilot.app.data.repository.commentai.ReplySendResult receipt(String draftId,CommentContext context) {
         return transaction(db,()->{
             if(context==null||!authority.permits(context))return null;
-            try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT r.replyId,r.verification,a.state FROM reply_attempts a JOIN reply_drafts d ON d.draftId=a.draftId LEFT JOIN reply_receipts r ON r.attemptId=a.attemptId WHERE d.draftId=? AND d.contextJson=? ORDER BY a.rowid DESC LIMIT 1",new Object[]{draftId,gson.toJson(context)}))){
+            try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT r.replyId,r.verification,a.state FROM reply_attempts a JOIN reply_drafts d ON d.draftId=a.draftId LEFT JOIN reply_receipts r ON r.attemptId=a.attemptId WHERE d.draftId=? AND d.contextJson=? AND a.state<>'REVOKED' ORDER BY a.rowid DESC LIMIT 1",new Object[]{draftId,gson.toJson(context)}))){
                 if(!row.moveToFirst())return null;
                 var outcome="SUCCESS".equals(row.getString(2))?com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS:com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN;
                 return new com.socialpilot.app.data.repository.commentai.ReplySendResult(outcome,row.isNull(0)?null:row.getString(0),row.isNull(1)?com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.NOT_CHECKED:com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.valueOf(row.getString(1)));

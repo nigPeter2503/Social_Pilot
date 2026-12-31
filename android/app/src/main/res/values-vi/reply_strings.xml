@@ -15,7 +15,7 @@
     <string name="reply_sending">Đang gửi…</string>
     <string name="reply_sent">Đã gửi.</string>
     <string name="reply_send_unknown">Chưa rõ đã gửi hay chưa. Hãy kiểm tra trên nền tảng trước khi gửi lại.</string>
-    <string name="reply_send_blocked">Chưa gửi được. Kiểm tra kết nối và quyền của kênh.</string>
+    <string name="reply_send_blocked">Chưa gửi được. Kiểm tra kết nối và quyền của kênh, sau đó sửa và duyệt lại để gửi.</string>
     <string name="reply_receipt">Mã phản hồi: %1$s</string>
     <string name="reply_readback_verified">Đã kiểm tra lại: câu trả lời nằm đúng chỗ.</string>
     <string name="reply_readback_mismatch">Kiểm tra lại không khớp. Đừng gửi lại, hãy xem trên nền tảng.</string>

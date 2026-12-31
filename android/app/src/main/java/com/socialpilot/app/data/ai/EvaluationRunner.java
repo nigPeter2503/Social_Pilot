@@ -36,7 +36,7 @@ public final class EvaluationRunner {
     }
     /** Fast, nonblocking trusted project/tier/quota/owner-decision check; never parsed from comment/model text. */
     public interface Authority { boolean current(Permit permit); }
-    public record Result(boolean verified,AiGateway.Finished finished,String status) {}
+    public record Result(boolean verified,AiGateway.Finished finished,String status,String sampleId) {}
     public record Decision(boolean accepted,String status,Cancelable cancelable) {}
     public record Case(String sampleId,AiGateway.Call call,Predicate<AiGateway.Finished> verifier) {}
     public record BatchResult(List<Result> completed,String status) {}
@@ -119,10 +119,10 @@ public final class EvaluationRunner {
                     catch(RuntimeException rejected){valid=false;}
                     String status=valid?"VERIFIED":released?"NOT_DISPATCHED":costKnown?"RESULT_REJECTED":"UNCERTAIN";
                     try{journal.complete(ticket,value.requestId,costKnown?priced.micros:null,row==null?AiUsage.MISSING:row.usage,
-                            released,valid||released?null:status,clock.nowMillis());
+                            released,costKnown||released?null:status,clock.nowMillis());
                         if(valid&&journal.snapshot().stopped()!=null){valid=false;status="CAMPAIGN_STOPPED";}}
-                    catch(Exception storage){callback.accept(new Result(false,value,"STORAGE_UNAVAILABLE"));return;}
-                    callback.accept(new Result(valid,value,status));
+                    catch(Exception storage){callback.accept(new Result(false,value,"STORAGE_UNAVAILABLE",sampleId));return;}
+                    callback.accept(new Result(valid,value,status,sampleId));
                 }
             },resolution.entry,()->current(permit));
             if(!submission.accepted()){

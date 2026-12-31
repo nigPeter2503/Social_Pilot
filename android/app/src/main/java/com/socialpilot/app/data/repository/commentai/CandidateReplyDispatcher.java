@@ -85,15 +85,23 @@ public final class CandidateReplyDispatcher {
             }
             payload=store.dispatchPayload(dispatch);
             if(payload==null || !same(initial,payload))result.complete(null);
-            else try {
-                if (!prepared.allowed()) {
-                    if (settlement.cancelBeforeStart(new BeforeStart(dispatch)))
-                        return ReplySendResult.of(Outcome.BLOCKED);
+            else {
+                boolean allowed;
+                try { allowed=prepared.allowed(); }
+                catch(RuntimeException unavailable) { allowed=false; }
+                if (!allowed) {
+                    try {
+                        if (settlement.cancelBeforeStart(new BeforeStart(dispatch)))
+                            return ReplySendResult.of(Outcome.BLOCKED);
+                    } catch(RuntimeException persistenceFailure) {
+                        return ReplySendResult.of(Outcome.UNKNOWN);
+                    }
                     return ReplySendResult.of(Outcome.UNKNOWN);
                 }
                 // Linearization point: revoke cannot interleave between this ticket check and enqueue.
-                prepared.start(id->{if(once.compareAndSet(false,true))result.complete(id);});
-            } catch(RuntimeException uncertain){result.complete(null);}
+                try { prepared.start(id->{if(once.compareAndSet(false,true))result.complete(id);}); }
+                catch(RuntimeException uncertain){result.complete(null);}
+            }
         }
         String replyId=null;
         try {replyId=result.await();}
