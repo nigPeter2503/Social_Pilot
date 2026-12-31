@@ -5,6 +5,14 @@ const crypto = require('node:crypto');
 const folder = path.resolve(__dirname, '../docs/handoffs/tv4-m2-2026-12-22');
 const text = name => fs.readFileSync(path.join(folder, name), 'utf8').replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
 const corpus = JSON.parse(text('corpus-v3-offline.json'));
+const registry = JSON.parse(fs.readFileSync(path.resolve(__dirname,
+  '../android/app/src/main/assets/ai_model_registry.json'), 'utf8'));
+const model = registry.models.find(row => row.provider === 'GEMINI' && row.model === corpus.model.id);
+assert.ok(model, 'Corpus model must exist in the current registry');
+assert.equal(model.price.currency, 'USD');
+assert.equal(corpus.model.priceRevision, model.price.priceRevision, 'Corpus/registry priceRevision mismatch');
+assert.equal(Number(corpus.model.inputUsdPerMillion), Number(model.price.uncachedInputPerMillion));
+assert.equal(Number(corpus.model.outputIncludingThinkingUsdPerMillion), Number(model.price.outputPerMillion));
 const parentBytes = fs.readFileSync(path.join(folder, corpus.parentFile), 'utf8').replaceAll('\r\n', '\n');
 assert.equal(crypto.createHash('sha256').update(parentBytes).digest('hex'), corpus.parentSha256Utf8Lf);
 const parent = JSON.parse(parentBytes.replace(/^\uFEFF/, ''));
@@ -37,6 +45,7 @@ assert.deepEqual(corpus.smoke.map(row => row.id), [
 assert.deepEqual(corpus.capsMicros, { perRequest: 10000, perRun: 300000, daily: 500000, total: 750000, maxAttempts: 100 });
 assert.equal(corpus.model.verification, 'UNVERIFIED_OWNER_PROPOSAL');
 assert.equal(corpus.model.runAuthorized, false);
+assert.equal(corpus.model.projectVerified, false);
 assert.equal(corpus.autoReplyEnabled, false);
 assert.equal(corpus.modelCalls, 0);
 assert.equal(corpus.spendMicros, 0);

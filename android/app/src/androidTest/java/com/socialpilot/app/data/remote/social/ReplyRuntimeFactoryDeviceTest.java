@@ -125,6 +125,98 @@ public final class ReplyRuntimeFactoryDeviceTest {
             assertEquals(0,number(db,"SELECT COUNT(*) FROM reply_receipts"));
         } finally {pool.shutdownNow();}
     }
+    @Test public void transportDenialAtLastCheckNeverStarts() {
+        var access = bind(payload -> new CandidateReplyDispatcher.Prepared() {
+            public boolean allowed() { return false; }
+            public void start(CandidateReplyDispatcher.Completion done) {
+                sends.incrementAndGet();
+                done.complete("unexpected");
+            }
+        });
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED, access.sender().send(context(),2,1,"exact"));
+        assertEquals(0, sends.get());
+        assertEquals("RELEASED", text(db,"SELECT state FROM quota_reservations"));
+    }
+
+    @Test public void elapsedResetDuringFinalHistoryReadBlocksOldUtcProof() {
+        elapsed.set(900);
+        var in = inputs(p -> done -> { sends.incrementAndGet(); done.complete("unexpected"); });
+        var access = factory.bind(new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.clock(),in.authority(),
+                in.quotas(),in.transport(),in.readback(),in.disconnectTime(),in.cancelQueued(),(same,c) -> {
+                    if (number(same,"SELECT COUNT(*) FROM reply_claims WHERE state='DISPATCHING'") > 0)
+                        elapsed.set(0);
+                    return true;
+                }));
+        bound.set(access);
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED, access.sender().send(context(),2,1,"exact"));
+        assertEquals(0, sends.get());
+        assertEquals("RELEASED", text(db,"SELECT state FROM quota_reservations"));
+    }
+
+    @Test public void prepareExceptionHasNoReservationOrHandoff() {
+        var access = bind(p -> { throw new IllegalStateException("fixture preparation"); });
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED, access.sender().send(context(),2,1,"exact"));
+        assertEquals(0, number(db,"SELECT COUNT(*) FROM quota_reservations"));
+    }
+
+    @Test public void failedFinalCheckRestoresEditableDraftAndAllowsFreshApproval() {
+        var allow=new AtomicBoolean(false);
+        var access=bind(payload -> new CandidateReplyDispatcher.Prepared() {
+            public boolean allowed() {
+                if(!allow.get())throw new IllegalStateException("fixture final history unavailable");
+                return true;
+            }
+            public void start(CandidateReplyDispatcher.Completion done) {
+                sends.incrementAndGet();
+                done.complete("verified-reply");
+            }
+        });
+        var original=context();
+        approve(access);
+        assertNull(access.sender().restored(original));
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,access.sender().send(original,2,1,"exact"));
+        assertEquals(0,sends.get());
+        assertEquals("REVOKED",text(db,"SELECT state FROM reply_attempts"));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(0,access.binding().stores.quota.held(bucket()));
+        assertNull(access.sender().restored(original));
+
+        allow.set(true);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,access.sender().send(original,2,1,"exact"));
+        var reopened=access.drafts().load("selection",original);
+        assertTrue(access.drafts().save("selection",original,reopened.revision(),1,"edited"));
+        assertTrue(access.drafts().approve("selection",original,reopened.revision()+1,1,"edited"));
+        assertEquals(CandidateReplyDispatcher.Outcome.SUCCESS,
+                access.sender().send(original,reopened.revision()+1,1,"edited"));
+        assertEquals(CandidateReplyDispatcher.Outcome.SUCCESS,access.sender().restored(original).outcome());
+        assertEquals(1,sends.get());
+
+        selected=new CommentContext("FACEBOOK","PAGE","owner","a",1,"local","native","other-comment",
+                "query","POST",null,CommentContext.Parent.ROOT,null,"MO_PHONG","v1","c2","t1",
+                "post","other comment","friendly","en");
+        assertNull(access.sender().restored(selected));
+    }
+
+    @Test public void enqueueThrowsAfterHandoffAndLateSuccessCannotReopenAttempt() {
+        var callback = new AtomicReference<CandidateReplyDispatcher.Completion>();
+        var access = bind(p -> done -> {
+            sends.incrementAndGet();
+            callback.set(done);
+            throw new IllegalStateException("fixture lost acknowledgement");
+        });
+        approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.UNKNOWN, access.sender().send(context(),2,1,"exact"));
+        callback.get().complete("late");
+        assertEquals("UNKNOWN", text(db,"SELECT state FROM quota_reservations"));
+        assertEquals(1, access.binding().stores.quota.held(bucket()));
+        assertEquals(CandidateReplyDispatcher.Outcome.UNKNOWN, access.sender().restored(context()).outcome());
+        assertEquals(0, number(db,"SELECT COUNT(*) FROM reply_receipts"));
+        assertEquals(1, sends.get());
+    }
+
     @Test public void expiredProofAtQuotaAdmissionCannotHandoff(){
         var in=inputs(p->done->{sends.incrementAndGet();done.complete("unexpected");});
         var delayed=new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.clock(),in.authority(),
@@ -133,6 +225,19 @@ public final class ReplyRuntimeFactoryDeviceTest {
         var access=factory.bind(delayed);bound.set(access);approve(access);
         assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,access.sender().send(context(),2,1,"exact"));
         assertEquals(0,sends.get());assertEquals(0,access.binding().stores.quota.held(bucket()));
+    }
+    @Test public void expiryAtFinalCheckReleasesReservation(){
+        var in=inputs(p->done->{sends.incrementAndGet();done.complete("unexpected");});
+        var delayed=new ReplyRuntimeFactory.Inputs(in.namespace(),in.key(),in.clock(),in.authority(),
+                in.quotas(),in.transport(),in.readback(),in.disconnectTime(),in.cancelQueued(),(same,c)->{
+                    if(number(same,"SELECT COUNT(*) FROM reply_claims WHERE state='DISPATCHING'")>0)
+                        elapsed.set(1_000_000_000L);
+                    return true;
+                });
+        var access=factory.bind(delayed);bound.set(access);approve(access);
+        assertEquals(CandidateReplyDispatcher.Outcome.BLOCKED,access.sender().send(context(),2,1,"exact"));
+        assertEquals("RELEASED",text(db,"SELECT state FROM quota_reservations"));assertEquals(0,sends.get());assertEquals(0,access.binding().stores.quota.held(bucket()));
+        assertNull(access.sender().restored(context()));
     }
     @Test public void missingHistoryAfterUnknownPurgeAndReconnectCannotAuthorizeRetry(){
         var access=bind(p->done->{sends.incrementAndGet();done.complete(null);});approve(access);
