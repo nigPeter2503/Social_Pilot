@@ -125,19 +125,21 @@ public class PublishedPostMetricBindingDeviceTest {
         var work = new com.socialpilot.app.core.MetricCollectionWork(context, fixture.coordinator, System::currentTimeMillis);
         var scope = com.socialpilot.app.core.MetricCollectionEntryPoints.scopeOf(connected);
         try {
-            var verified = new CompletableFuture<ChannelMetricProvider.PostVerification>();
+            var verified = new ArrayBlockingQueue<ChannelMetricProvider.PostVerification>(1);
             assertNotNull(new ChannelMetricProvider(channels, posts, client).verifyInitialPost(
-                    request(), PublishedPostMetricBindings.MediaType.IMAGE, verified::complete));
-            assertTrue(verified.get(10, TimeUnit.SECONDS).verified());
+                    request(), PublishedPostMetricBindings.MediaType.IMAGE, verified::offer));
+            var verification = verified.poll(10, TimeUnit.SECONDS);
+            assertNotNull("Post verification callback must arrive", verification);
+            assertTrue(verification.verified());
 
             var provider = new ChannelMetricProvider(channels, posts, followerTransport, () -> true, System::currentTimeMillis);
             var entries = new com.socialpilot.app.core.MetricCollectionEntryPoints(channels, provider, work);
-            var completion = new CompletableFuture<Integer>();
-            var result = entries.refreshChannel(scope, List.of(post.externalPostId), completion::complete);
+            var completion = new ArrayBlockingQueue<Integer>(1);
+            var result = entries.refreshChannel(scope, List.of(post.externalPostId), completion::offer);
             assertEquals(1, result.queued());
             assertTrue(result.verifying());
             releaseFollower.countDown();
-            assertEquals(1, completion.get(10, TimeUnit.SECONDS).intValue());
+            assertEquals(Integer.valueOf(1), completion.poll(10, TimeUnit.SECONDS));
             assertEquals(com.socialpilot.app.data.repository.InitialFollowerProbeState.Status.RETRYABLE,
                     channels.find(scope.channelId()).initialFollowerProbe.status());
         } finally {
