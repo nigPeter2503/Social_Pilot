@@ -190,7 +190,7 @@ Còn thiếu để khóa báo cáo: bốn đầu vào trong bảng cuối mục 
 
 ## Cập nhật ngày 31/12/2026
 
-Đối chiếu với `main` [`aa171586`](https://github.com/nigPeter2503/Social_Pilot/commit/aa171586), Room v14, CI Android và backend đạt trên commit này. Mười tám PR dưới đây vào `main` sau `740a877c`, từ ngày 29/12 đến sáng 31/12. Cột cuối lấy từ review có trạng thái approve trên GitHub.
+Đối chiếu với `main` [`40c4f808`](https://github.com/nigPeter2503/Social_Pilot/commit/40c4f808), Room v14, CI Android và backend đạt trên commit này. Hai mươi PR dưới đây vào `main` sau `740a877c`, từ ngày 29/12 đến 13:41 ngày 31/12. Cột cuối lấy từ review có trạng thái approve trên GitHub.
 
 | PR | Tác giả | Nội dung | Người approve |
 |---|---|---|---|
@@ -212,6 +212,8 @@ Còn thiếu để khóa báo cáo: bốn đầu vào trong bảng cuối mục 
 | [#210](https://github.com/nigPeter2503/Social_Pilot/pull/210) | Nghị | Đối chiếu khảo sát Instagram IG-01 đến IG-13, SP-066 | Thiện, Đạt |
 | [#214](https://github.com/nigPeter2503/Social_Pilot/pull/214) | Nghị | Cô lập lỗi nguồn của từng mục tiêu, SP-048 | Thiện, Đạt |
 | [#215](https://github.com/nigPeter2503/Social_Pilot/pull/215) | Nghị | Đăng ký Room 14 cho báo cáo tuần, SP-050 | Thiện, Đạt |
+| [#207](https://github.com/nigPeter2503/Social_Pilot/pull/207) | Nghị | Giới hạn lượt đánh giá AI và kiểm soát gửi reply thủ công, SP-043 | Đạt, Minh |
+| [#218](https://github.com/nigPeter2503/Social_Pilot/pull/218) | Thiện | Test Refresh chạy được trên API 23, SP-052 | Nghị, Đạt |
 
 [#216](https://github.com/nigPeter2503/Social_Pilot/pull/216) của Nghị được ghép vào nhánh của #191, rồi vào `main` cùng #191. #208 và #209 đã đóng, phần việc được tách thành các PR nhỏ hơn, trong đó có #211 và #212.
 
@@ -220,12 +222,12 @@ PR còn mở vào thời điểm đối chiếu:
 | Thành viên | PR còn mở |
 |---|---|
 | TV2 · Đạt | [#219](https://github.com/nigPeter2503/Social_Pilot/pull/219) một đồng hồ UTC và một khóa reply dùng chung, SP-033 |
-| TV3 · Thiện | [#217](https://github.com/nigPeter2503/Social_Pilot/pull/217) hồ sơ review và phiếu QA, SP-058, đang được yêu cầu sửa. [#218](https://github.com/nigPeter2503/Social_Pilot/pull/218) test Refresh trên API 23, SP-052, đã đủ approve |
-| TV4 · Nghị | [#207](https://github.com/nigPeter2503/Social_Pilot/pull/207) giới hạn lượt đánh giá AI và kiểm soát gửi reply, SP-043, đã sửa theo review, Đạt đã approve, chờ thêm một approve |
+| TV3 · Thiện | [#217](https://github.com/nigPeter2503/Social_Pilot/pull/217) hồ sơ review và phiếu QA, SP-058, đang được yêu cầu sửa |
 
 Phần đã có mã trên `main` nhưng app production chưa dùng:
 
 - **Reply:** đã có kho nháp, nhật ký xóa và bộ ghép, nhưng app chưa nối. Auto reply vẫn tắt.
+- **Đánh giá AI:** bộ giới hạn lượt và chi phí đã có qua #207, app không tự cài. Chưa cấp permit nên chưa chạy đánh giá bằng model thật.
 - **Mục tiêu:** bảng có từ Room v13 và đã có form. App chưa gắn nguồn dữ liệu thật nên form báo chưa khả dụng.
 - **Báo cáo tuần:** bảng đã đăng ký ở Room v14 qua #215. App chưa nối nguồn dữ liệu thật vào phần tạo báo cáo.
 - **Giờ UTC:** kho mốc giờ đã có trên `main`, việc nối vào app nằm ở #219. Production giữ `limits = null` theo [quyết định của Minh ngày 30/12](https://github.com/nigPeter2503/Social_Pilot/issues/55#issuecomment-8225133268), nên chưa nhận mẫu giờ nào.
