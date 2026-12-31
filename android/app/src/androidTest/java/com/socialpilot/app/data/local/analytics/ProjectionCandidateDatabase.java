@@ -30,4 +30,5 @@ public abstract class ProjectionCandidateDatabase extends AppDatabase implements
 
     @Override public final com.socialpilot.app.data.local.VersionMediaDao versionMedia() { throw new UnsupportedOperationException("Historical fixture excludes this port"); }
     @Override public final com.socialpilot.app.data.local.goal.GoalDao goalRecords() { throw new UnsupportedOperationException("Historical fixture excludes this port" ); }
+    @Override public final com.socialpilot.app.data.local.report.ReportDao reportRecords() { throw new UnsupportedOperationException("Historical fixture excludes this port" ); }
 }

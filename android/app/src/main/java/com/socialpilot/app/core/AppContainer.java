@@ -288,6 +288,8 @@ public final class AppContainer {
                         com.socialpilot.app.domain.contract.social.Platform.valueOf(scope.platform),
                         scope.channelId, scope.connectionRevision),
                 () -> {
+                    com.socialpilot.app.data.local.report.SqlReportStore.deleteRetiredByRawChannel(
+                            database.getOpenHelper().getWritableDatabase(),scope.channelId,scope.connectionRevision);
                     com.socialpilot.app.data.local.goal.SqlGoalStore.deleteRetiredByRawChannel(
                             database.getOpenHelper().getWritableDatabase(),scope.channelId,scope.connectionRevision);
                     snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision);

@@ -8,7 +8,7 @@ import com.socialpilot.app.data.local.feature.FeatureSql.Guard;
 import java.util.*;
 import static com.socialpilot.app.data.local.feature.FeatureSql.*;
 
-/** Candidate persistence on the caller's connection. No production schema version is assigned. */
+/** Room 14 persistence on the caller's connection. */
 public final class SqlReportStore {
     public record Ticket(String reportId,long revision,long generation,String scope,long connectionRevision,String sourceHash,String manifestHash,boolean newlyAdmitted) {}
     public record RawRef(String snapshotId,String definitionId,String periodKey) {
@@ -16,7 +16,7 @@ public final class SqlReportStore {
     }
     public interface References { RawRef resolve(WeeklySource.Sample sample); }
     public static final String[] SCHEMA={
-        "CREATE TABLE report_revisions(reportId TEXT NOT NULL,revision INTEGER NOT NULL,scope TEXT NOT NULL,connectionRevision INTEGER NOT NULL,logicalRequestId TEXT NOT NULL,sourceHash TEXT NOT NULL,manifestHash TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL CHECK(state IN ('PENDING','COMPLETED','CANCELLED','RETIRED')),sourceJson TEXT NOT NULL,validatedJson TEXT,gatewayRequestId TEXT,PRIMARY KEY(reportId,revision),UNIQUE(scope,logicalRequestId))",
+        "CREATE TABLE report_revisions(reportId TEXT NOT NULL,revision INTEGER NOT NULL,scope TEXT NOT NULL,channelId TEXT NOT NULL,connectionRevision INTEGER NOT NULL,logicalRequestId TEXT NOT NULL,sourceHash TEXT NOT NULL,manifestHash TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL CHECK(state IN ('PENDING','COMPLETED','CANCELLED','RETIRED')),sourceJson TEXT NOT NULL,validatedJson TEXT,gatewayRequestId TEXT,PRIMARY KEY(reportId,revision),UNIQUE(scope,logicalRequestId))",
         "CREATE TABLE report_sources(reportId TEXT NOT NULL,revision INTEGER NOT NULL,ordinal INTEGER NOT NULL,leafId TEXT NOT NULL,snapshotId TEXT NOT NULL,definitionId TEXT NOT NULL,periodKey TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(reportId,revision,ordinal),UNIQUE(reportId,revision,leafId),FOREIGN KEY(reportId,revision) REFERENCES report_revisions(reportId,revision) ON DELETE CASCADE,FOREIGN KEY(snapshotId,definitionId,periodKey) REFERENCES metric_samples(snapshotId,definitionId,periodKey))",
         "CREATE INDEX report_sources_raw ON report_sources(snapshotId,definitionId,periodKey)",
         "CREATE TABLE report_claims(reportId TEXT NOT NULL,revision INTEGER NOT NULL,ordinal INTEGER NOT NULL,rowId TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(reportId,revision,ordinal),UNIQUE(reportId,revision,rowId),FOREIGN KEY(reportId,revision) REFERENCES report_revisions(reportId,revision) ON DELETE CASCADE)",
@@ -36,9 +36,11 @@ public final class SqlReportStore {
                     return new Ticket(replay.getString(0),replay.getLong(1),replay.getLong(2),q.scope,q.revision,replay.getString(4),replay.getString(6),false);
                 }
             }
-            if(number(db,"SELECT COUNT(*) FROM report_revisions WHERE reportId=? AND (scope<>? OR connectionRevision<>?)",q.reportId,q.scope,q.revision)>0)throw new Conflict();
+            if(number(db,"SELECT COUNT(*) FROM report_revisions WHERE reportId=? AND (scope<>? OR channelId<>? OR connectionRevision<>?)",q.reportId,q.scope,q.channelId,q.revision)>0)throw new Conflict();
             if(revision!=number(db,"SELECT COALESCE(MAX(revision),0)+1 FROM report_revisions WHERE reportId=?",q.reportId))throw new Conflict();
-            db.execSQL("INSERT INTO report_revisions VALUES(?,?,?,?,?,?,?,?,'PENDING',?,NULL,NULL)",new Object[]{q.reportId,revision,q.scope,q.revision,q.requestId,source.key(),WeeklySourceManifest.hash(source),generation,gson.toJson(source)});
+            db.execSQL("INSERT INTO report_revisions(reportId,revision,scope,channelId,connectionRevision,logicalRequestId,sourceHash,manifestHash,generation,state,sourceJson) "
+                    + "VALUES(?,?,?,?,?,?,?,?,?,'PENDING',?)",
+                    new Object[]{q.reportId,revision,q.scope,q.channelId,q.revision,q.requestId,source.key(),WeeklySourceManifest.hash(source),generation,gson.toJson(source)});
             List<WeeklySource.Sample> ordered=new ArrayList<>(source.included);ordered.sort(Comparator.comparing(sample->sample.id));int ordinal=0;
             for(var sample:ordered){RawRef ref=references.resolve(sample);if(ref==null||sample.identity==null||!sample.identity.snapshotId().equals(ref.snapshotId()))throw new IllegalArgumentException("Source reference unavailable");
                 db.execSQL("INSERT INTO report_sources VALUES(?,?,?,?,?,?,?,?)",new Object[]{q.reportId,revision,ordinal++,sample.id,ref.snapshotId(),ref.definitionId(),ref.periodKey(),gson.toJson(sample)});}
@@ -74,6 +76,16 @@ public final class SqlReportStore {
             }return Collections.unmodifiableList(result);
         });
     }
+    public static void deleteRetiredByRawChannel(SupportSQLiteDatabase db,String channel,long revision) {
+        required(channel);
+        if(revision<1 || !db.inTransaction()) throw new IllegalStateException("Shared retirement transaction required");
+        // A sparse report still belongs to its channel even when it has no raw references.
+        db.execSQL("DELETE FROM report_revisions WHERE connectionRevision=? AND (channelId=? OR EXISTS (" +
+                "SELECT 1 FROM report_sources ref JOIN snapshots s ON s.snapshotId=ref.snapshotId " +
+                "WHERE ref.reportId=report_revisions.reportId AND ref.revision=report_revisions.revision " +
+                "AND s.channelId=? AND s.connectionRevision=?))",new Object[]{revision,channel,channel,revision});
+    }
+
     public void deleteRetired(String scope,long throughRevision) {
         transaction(db,()-> {update(db,"UPDATE report_revisions SET state='RETIRED' WHERE scope=? AND connectionRevision<=?",scope,throughRevision);
             db.execSQL("DELETE FROM report_revisions WHERE scope=? AND connectionRevision<=?",new Object[]{scope,throughRevision});return null;});
