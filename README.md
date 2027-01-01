@@ -1,5 +1,7 @@
 # SocialPilot
 
+> **[Bàn giao TV4 ngày 01/01/2027](docs/handoffs/tv4-2027-01-01.md)** · Minh giao Nghị toàn quyền thao tác thật trên Facebook Page và Instagram Professional của đồ án. Nghị tự quyết nội dung và xác nhận từng đích. Xem biên bản để tra điều kiện UTC, AI và phần việc còn lại của Đạt, Thiện. Quyết định này thay các yêu cầu cũ về việc xin Minh duyệt từng lượt.
+
 SocialPilot là ứng dụng Android sử dụng AI Agent để hỗ trợ xây dựng nội dung và quản lý kênh mạng xã hội. Từ một ý tưởng chung, ứng dụng hướng đến việc tạo nội dung riêng cho **Facebook Page và Instagram Professional**, cho phép người dùng chỉnh sửa, duyệt và đăng bài, sau đó theo dõi bình luận và hiệu quả hoạt động.
 
 SocialPilot là đồ án môn học của **4 thành viên**. Nhóm phát triển ứng dụng Android và backend OAuth bằng **Java**.
@@ -62,7 +64,7 @@ Android quản lý giao diện, nghiệp vụ và dữ liệu cục bộ. API AI
 
 ## Trạng thái hiện tại
 
-Project đang ở giai đoạn khởi tạo nền tảng:
+Mốc main 40c4f808 ngày 01/01/2027. Nhóm đang tích hợp và kiểm thử các luồng trên thiết bị.
 
 - Đã có cấu trúc Android/backend, cấu hình build và Gradle Wrapper riêng.
 - Đã có màn hình nhập topic, kiểm tra đầu vào, lưu bản nháp bằng Room và danh sách gần đây.
@@ -71,7 +73,7 @@ Project đang ở giai đoạn khởi tạo nền tảng:
 - Ngày 20/11, nhóm đã dùng Graph API Explorer để đăng ảnh Instagram, lấy permalink, đọc và trả lời bình luận, lấy follower và reach trên tài khoản demo. Luồng Instagram từ Android còn cần kiểm thử.
 - Đã có bộ kiểm thử nền tảng và cấu hình CI; xem [kết quả kiểm tra](docs/build-verification.md).
 
-OAuth Facebook cơ bản đã được kiểm chứng trong spike SP-010; luồng publish production trong app, AI/BYOK, sinh ảnh, duyệt phiên bản, hàng đợi đăng, inbox, analytics và lựa chọn ngôn ngữ còn cần triển khai. Các nhóm chức năng F1–F9 chưa được nghiệm thu đầy đủ.
+Room 14 đã có migration cho Goal và Report. Inbox và Metrics có luồng đọc qua repository. Reply, Auto-reply, Goal và Report còn thiếu kết nối production. Các nhóm F1–F9 chưa nghiệm thu đầy đủ.
 
 ## Cấu trúc thư mục
 
