@@ -24,8 +24,12 @@ import com.socialpilot.app.data.ai.pipeline.ChannelPipeline;
 import com.socialpilot.app.data.ai.pipeline.CheckpointStore;
 import com.socialpilot.app.data.ai.pipeline.RoomAgentStore;
 import com.socialpilot.app.data.local.AppDatabase;
+import com.socialpilot.app.data.local.TrustedUtcRuntime;
+import com.socialpilot.app.data.local.TrustedUtcStore;
 import com.socialpilot.app.data.local.snapshot.RoomSnapshotDao;
 import com.socialpilot.app.data.local.snapshot.RoomPostOwnership;
+import com.socialpilot.app.data.remote.social.BackendReplyClock;
+import com.socialpilot.app.data.remote.social.BackendUtcTransport;
 import com.socialpilot.app.data.remote.social.FollowerResult;
 import com.socialpilot.app.data.repository.metrics.ChannelMetricProvider;
 import com.socialpilot.app.data.local.commentsync.CommentRoomStore;
@@ -45,6 +49,8 @@ import com.socialpilot.app.data.remote.instagram.MetaPublishAdapter;
 import com.socialpilot.app.data.repository.InstagramPublishRepository;
 import com.socialpilot.app.data.repository.metrics.MetricCollectionCoordinator;
 import com.socialpilot.app.data.repository.analytics.AnalyticsProductionFactory;
+import com.socialpilot.app.data.repository.commentai.ReplyRuntimeFactory;
+import com.socialpilot.app.data.security.AndroidReplyKeyStore;
 import com.socialpilot.app.data.security.EncryptedOAuthStore;
 import com.socialpilot.app.data.security.EncryptedSecretStore;
 import com.socialpilot.app.domain.contract.ai.AiRequest;
@@ -97,6 +103,7 @@ public final class AppContainer {
     private final NetworkStatus commentNetwork;
     public final PublishedPostRepository publishedPosts;
     private CommentRepository comments;
+    private TrustedUtcRuntime trustedUtc;
     public final AiKeyRepository aiKeys;
     public final ModelRegistry modelRegistry;
     public final ModelSelectionStore modelSelections;
@@ -185,7 +192,7 @@ public final class AppContainer {
             ai.cancelChannel(scope.channelId, scope.connectionRevision);
             images.cancelChannel(scope.channelId, scope.connectionRevision);
             budgetLedger.forgetChannel(scope.channelId, scope.connectionRevision);
-            // No trusted UTC source yet: retiredAt is device time, so the marker stays pending.
+            // retiredAt is device time and a disconnect never waits for the clock, so the marker stays pending.
             if (agentHistory != null) agentHistory.forgetChannel(scope.channelId, scope.connectionRevision);
             if ("INSTAGRAM".equals(scope.platform)) {
                 InstagramPublishRepository.retireAttempt(app, scope, externalId, retiredAt);
@@ -268,6 +275,13 @@ public final class AppContainer {
                 android.util.Log.w("SP032", "Image cleanup postponed");
             }
         });
+        io.execute(() -> {
+            try {
+                if (agentHistory != null && agentHistory.hasTimedRetirement()) trustedUtc().prune(agentHistory::pruneRetired);
+            } catch (RuntimeException unavailable) {
+                android.util.Log.w("SP033", "Agent marker cleanup postponed");
+            }
+        });
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
         metricSchedules.start();
@@ -348,6 +362,30 @@ public final class AppContainer {
             comments = commentAccess.repository(commentStore.comments, KeystoreRecordCipher.commentCursors(),
                     commentNetwork::isOnline, io, java.util.concurrent.TimeUnit.MINUTES.toMillis(5));
         return comments;
+    }
+
+    /**
+     * IO only. The single UTC clock, high-water and reply key: reply, quota and cleanup must all use this
+     * instance. Limits stay null in production until the owner verifies the time source, so every use is closed.
+     */
+    public synchronized TrustedUtcRuntime trustedUtc() {
+        if (trustedUtc == null) {
+            trustedUtc = new TrustedUtcRuntime(database.getOpenHelper().getWritableDatabase(),
+                    new BackendReplyClock.Transport() {
+                        private BackendUtcTransport backend;
+
+                        // Called under the clock's lock. An unusable origin fails the reading, not the app.
+                        @Override public BackendReplyClock.Reading read(String requestId) throws IOException {
+                            if (backend == null) backend = new BackendUtcTransport(BuildConfig.OAUTH_API_BASE_URL);
+                            return backend.read(requestId);
+                        }
+                    },
+                    TrustedUtcStore.device(contextForComments),
+                    new AndroidReplyKeyStore(ReplyRuntimeFactory.KEY_ALIAS, contextForComments.getSharedPreferences(
+                            ReplyRuntimeFactory.KEY_CONTINUITY_PREFERENCES, Context.MODE_PRIVATE)),
+                    null, null);
+        }
+        return trustedUtc;
     }
 
     /** IO only, before opening/recreating the Goal UI. Requires the reviewed schema/source release. */

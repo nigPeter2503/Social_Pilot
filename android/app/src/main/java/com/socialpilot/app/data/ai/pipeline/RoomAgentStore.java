@@ -342,6 +342,9 @@ public final class RoomAgentStore implements CheckpointStore {
         });
     }
 
+    /** False while no marker can ever expire, so cleanup need not ask for the time. */
+    public boolean hasTimedRetirement() { return dao.hasTimedRetirement(); }
+
     /** Removes markers 30 days after the first disconnect. Needs trusted UTC, never the device clock. */
     public int pruneRetired(Instant trustedNow) {
         long cutoff = Objects.requireNonNull(trustedNow).toEpochMilli() - RETIRED_MARKER_MILLIS;

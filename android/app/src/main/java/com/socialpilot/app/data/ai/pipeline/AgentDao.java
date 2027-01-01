@@ -85,6 +85,7 @@ public interface AgentDao {
     List<String> ids(String brief);
     @Query("SELECT throughRevision FROM agent_retired WHERE channelId=:channel") Long through(String channel);
     @Query("SELECT * FROM agent_retired WHERE channelId=:channel") Retirement retired(String channel);
+    @Query("SELECT EXISTS(SELECT 1 FROM agent_retired WHERE firstDisconnectUtcMs IS NOT NULL)") boolean hasTimedRetirement();
     @Query("DELETE FROM agent_retired WHERE firstDisconnectUtcMs IS NOT NULL AND firstDisconnectUtcMs<=:cutoff")
     int pruneRetired(long cutoff);
     @Query("SELECT * FROM agent_steps WHERE sessionId=:id ORDER BY startedAt, channelId, attempt")
