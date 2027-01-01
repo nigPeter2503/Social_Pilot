@@ -139,30 +139,30 @@
     {
       "id": "INBOX",
       "step": "Nạp bài đã xác minh qua repository và sync trong app",
-      "owner": "Nghị; Minh preflight lại bản đích",
+      "owner": "Nghị tự preflight/import/sync; Thiện ghi biên nhận trên bản đích",
       "eta": null,
-      "expectedHandoff": "APK/checklist + full ID manifest hai thread + ownership/current grant/revision + lastCompleteSyncAt"
+      "expectedHandoff": "APK/SHA/hash/signer, current grant/revision/ownership và full ID manifest; worker/cursor/terminal trace"
     },
     {
       "id": "GOAL",
       "step": "Tạo baseline/current thật trên r1",
-      "owner": "Nghị và chủ nguồn",
+      "owner": "Nghị nối producer và ghi quyền nguồn, Thiện đối chiếu UI/receipt",
       "eta": null,
-      "expectedHandoff": "Producer/updates/current authority/reuse và hai snapshot riêng trong kỳ; không ghép baseline r2 cũ"
+      "expectedHandoff": "Baseline observedAt<=periodStart, current khác ID trong kỳ cùng identity; late-baseline rejection/source proof"
     },
     {
       "id": "REPORT",
       "step": "Chốt hai kỳ có dữ liệu/coverage/quyền",
-      "owner": "Nghị, Đạt, chủ nguồn",
+      "owner": "Nghị source/producer; Đạt nếu cần permit AI",
       "eta": null,
       "expectedHandoff": "P1/P2 đúng kỳ hoặc quyết định hai kỳ mới; 30/12/lifetime không thay lịch sử"
     },
     {
       "id": "REPLY",
       "step": "Root mới và xác nhận nội dung/gửi",
-      "owner": "Minh, Nghị, chủ kênh",
+      "owner": "Nghị tự chọn/xác nhận Meta; Đạt/Minh theo gate AI/UTC",
       "eta": null,
-      "expectedHandoff": "Thread/root riêng, tone/nội dung cuối, quyền/current grant/UTC+history runtime; không gửi lên D2"
+      "expectedHandoff": "Đúng đích/current grant/runtime clock/history/transport/readback; không chờ Thiện duyệt từng lượt, không tự resend UNKNOWN"
     },
     {
       "id": "UTC_PRODUCTION",
@@ -1020,5 +1020,107 @@
         "status": "BLOCKED"
       }
     ]
+  },
+  "followup20270101": {
+    "date": "2027-01-01",
+    "metaDecision": "https://github.com/nigPeter2503/Social_Pilot/blob/10ca06249df502d86505fbad7504fd71b56705a3/docs/handoffs/tv4-2027-01-01.md",
+    "nghiSelfAuthorizesProjectMeta": true,
+    "thienPerActionGate": false,
+    "actualGrantAndOwnershipStillVerifiedOnTarget": true,
+    "aiPermitSeparate": true,
+    "utcProductionLimits": null,
+    "historyNote": "Preflight0published_posts/0queries và session16.81phút là mốc30/12, không tự coi là trạng thái/giờ công hiện tại",
+    "personalHoursWithoutSource": "chưa có số liệu",
+    "realGoalProof": "BLOCKED",
+    "realWorkerPagingProof": "BLOCKED"
+  },
+  "reviewChecklist": {
+    "goal": {
+      "proofFile": "goal-source-proof.csv",
+      "requiredFields": [
+        "case_id",
+        "platform",
+        "channel_id",
+        "connection_revision",
+        "scope_key",
+        "definition",
+        "definition_version",
+        "unit",
+        "period_start",
+        "period_end",
+        "zone",
+        "baseline_source",
+        "baseline_snapshot_id",
+        "baseline_observed_at",
+        "baseline_collected_at",
+        "baseline_raw_reference",
+        "current_source",
+        "current_snapshot_id",
+        "current_observed_at",
+        "current_raw_reference",
+        "rights_evidence",
+        "authority_evidence",
+        "result",
+        "evidence",
+        "baseline_value",
+        "target_value",
+        "current_value",
+        "baseline_stale",
+        "baseline_full_coverage",
+        "baseline_reset",
+        "expected_rule",
+        "expected_reason",
+        "actual_reason",
+        "revision_before",
+        "revision_after",
+        "head_before",
+        "head_after",
+        "cache_rows_before",
+        "cache_rows_after",
+        "executed_by",
+        "executed_at"
+      ],
+      "baselineRule": "observedAt <= periodStart, compatible current scope/revision/source/definition/version/unit, quality verified",
+      "currentRule": "distinct snapshot, within [periodStart, periodEnd), same identity",
+      "lateBaselineExpected": "Editor INVALID/BASELINE_SOURCE/INVALID_SOURCE; sourceReason INCOMPATIBLE_SOURCE; no Goal revision/head/cache write",
+      "lateBaselineActual": null,
+      "status": "BLOCKED"
+    },
+    "inboxBackgroundPaging": {
+      "proofFile": "inbox-pages.csv",
+      "requiredFields": [
+        "case_id",
+        "worker_id",
+        "attempt",
+        "ui_closed_at",
+        "worker_started_at",
+        "worker_finished_at",
+        "platform",
+        "channel_id",
+        "revision",
+        "native_post_id",
+        "page",
+        "cursor_in_hash",
+        "cursor_out_hash",
+        "cursor_evidence_ref",
+        "expected_top_level_id_set",
+        "actual_top_level_id_set",
+        "terminal_page",
+        "sync_before_page",
+        "sync_after_page",
+        "refresh_dedup_count",
+        "handled_state_unchanged",
+        "result",
+        "evidence",
+        "worker_enqueued_at",
+        "worker_state",
+        "process_id"
+      ],
+      "workerRule": "Close UI/leave activity, not force-stop running background case",
+      "pagingRule": "Real cursor evidence and top-level ID sets through terminal; no complete sync before terminal; dedup refresh and preserve handled",
+      "offlineRule": "After terminal force-stop and reopen offline; same ID set/handled/syncAt",
+      "actual": null,
+      "status": "BLOCKED"
+    }
   }
 }

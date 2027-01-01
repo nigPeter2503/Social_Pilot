@@ -1,0 +1,26 @@
+[
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/ai/EvaluationRunner.java",
+    "reviewedBlob": "60e53dbebf1d3dca36a05451505ba0dad8c4a6b5",
+    "mergedBlob": "60e53dbebf1d3dca36a05451505ba0dad8c4a6b5",
+    "equal": true
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/local/reply/SqlReplyStore.java",
+    "reviewedBlob": "79ab957ecbe62e36ffff4c3b53a9ee2dbce6f608",
+    "mergedBlob": "79ab957ecbe62e36ffff4c3b53a9ee2dbce6f608",
+    "equal": true
+  },
+  {
+    "path": "android/app/src/main/java/com/socialpilot/app/data/repository/commentai/CandidateReplyDispatcher.java",
+    "reviewedBlob": "348294c7746abaf2499a2f6db6b913836db6bb9b",
+    "mergedBlob": "348294c7746abaf2499a2f6db6b913836db6bb9b",
+    "equal": true
+  },
+  {
+    "path": "android/app/src/androidTest/java/com/socialpilot/app/data/remote/social/ReplyRuntimeFactoryDeviceTest.java",
+    "reviewedBlob": "3c223650a49ca178ae8d2b047ba7739b05dff703",
+    "mergedBlob": "3c223650a49ca178ae8d2b047ba7739b05dff703",
+    "equal": true
+  }
+]
