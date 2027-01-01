@@ -385,7 +385,7 @@
   <string name="dashboard_no_posts">Bài nổi bật: chưa có mẫu tương thích.</string>
   <string name="analytics_title">Số liệu kênh</string>
   <string name="analytics_selector">Kênh và chỉ số</string>
-  <string name="analytics_reload">Đọc lại dữ liệu đã lưu</string>
+  <string name="analytics_reload">Làm mới từ nhà cung cấp</string>
   <string name="analytics_no_channels">Chưa có kênh nào có dữ liệu phù hợp. Kiểm tra kết nối và quyền đọc số liệu của kênh.</string>
   <string name="analytics_loading">Đang đọc dữ liệu đã lưu…</string>
   <string name="analytics_unavailable">Chưa đọc được số liệu đã lưu. Đọc lại hoặc kiểm tra trạng thái kênh.</string>
@@ -441,6 +441,12 @@
   <string name="editor_caption_invalid">Nội dung cần từ 1 đến 2.200 ký tự. Bạn vẫn lưu được bản dài hơn, nhưng phải rút gọn trước khi duyệt.</string>
   <string name="editor_image_profile_invalid">Ảnh ngoài giới hạn đăng: %1$s · %2$d byte · %3$d × %4$d px</string>
   <string name="editor_image_profile_help">Ảnh phải là JPEG hoặc PNG, tối đa 10 MB.</string>
+  <string name="analytics_refresh_checking">Đang kiểm tra quyền làm mới…</string>
+  <string name="analytics_refresh_verification">Đã yêu cầu xác minh; chưa thu số liệu.</string>
+  <string name="analytics_refresh_queued">Đã xếp hàng thu; tiếp tục hiển thị cache đến khi đọc thành công.</string>
+  <string name="analytics_refresh_unavailable">Chưa thể làm mới lúc này. Kiểm tra trạng thái kênh rồi thử lại.</string>
+  <string name="analytics_refresh_offline">Ngoại tuyến: đang hiển thị dữ liệu đã lưu; chưa xếp hàng làm mới.</string>
+  <string name="analytics_cache_hint">Dữ liệu 28 ngày gần nhất từ bộ nhớ ứng dụng. Mở màn hình chỉ đọc dữ liệu đã lưu. Làm mới từ nhà cung cấp có thể gọi API khi có mạng và đủ quyền. Thời gian theo Việt Nam.</string>
   <string name="inbox_mark">Đánh dấu xử lý…</string>
   <string name="inbox_mark_handled">Đã xử lý (do bạn đánh dấu)</string>
   <string name="inbox_mark_unhandled">Chưa xử lý</string>

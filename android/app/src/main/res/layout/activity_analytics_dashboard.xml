@@ -16,6 +16,10 @@
           android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/analytics_reload" />
     </LinearLayout>
   </LinearLayout>
+  <TextView android:id="@+id/analyticsRefreshStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginHorizontal="@dimen/sp_page_gutter" android:layout_marginVertical="8dp"
+      android:visibility="gone" android:textAppearance="@style/TextAppearance.SocialPilot.Support"
+      android:accessibilityLiveRegion="polite" />
   <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
       <LinearLayout android:id="@+id/analyticsSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
@@ -64,6 +68,8 @@
         </LinearLayout>
         <LinearLayout android:id="@+id/analyticsDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
             android:divider="@drawable/sp_gap_12" android:showDividers="middle" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analytics_cache_hint"
+          android:textAppearance="@style/TextAppearance.SocialPilot.Support" />
         <TextView android:id="@+id/analyticsStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
           android:textAppearance="@style/TextAppearance.SocialPilot.Support" android:accessibilityLiveRegion="polite" />
       </LinearLayout>

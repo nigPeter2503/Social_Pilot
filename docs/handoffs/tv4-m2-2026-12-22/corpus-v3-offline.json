@@ -1869,7 +1869,7 @@
   "model": {
     "id": "gemini-3.5-flash-lite",
     "tier": "Standard paid",
-    "priceRevision": "gemini-3.5-flash-lite-standard-030-250-v1",
+    "priceRevision": "gemini-3.5-flash-lite-standard-paid-2026-12-27",
     "inputUsdPerMillion": "0.30",
     "outputIncludingThinkingUsdPerMillion": "2.50",
     "verification": "UNVERIFIED_OWNER_PROPOSAL",

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-28T05:05:11.899Z" hostname="BOB35306" time="0.014">
+  <properties/>
+  <testcase name="duplicateOrAmbiguousLocalIdentityNeverSubstitutesScope" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.001"/>
+  <testcase name="fullCohortAndPartialTemporalCoverageAreIndependent" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.001"/>
+  <testcase name="shuffledOutOfWindowSamplesCannotChangeExactBoundaryDelta" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.001"/>
+  <testcase name="fixedCohortExcludesUnrequestedPostAndItsProvenance" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.001"/>
+  <testcase name="weightedRateCancellingDenominatorsReturnsReason" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.002"/>
+  <testcase name="sharedCollectionDoesNotMakeMillisecondSkewACommonMeasurementWindow" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.002"/>
+  <testcase name="partialSubtotalFreshnessUsesOnlyIncludedInput" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.001"/>
+  <testcase name="instagramZeroAndReachStayScopedAndDoNotSupplyImpressions" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.002"/>
+  <testcase name="topLimitAndRanksAreIndependentForEachScope" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.001"/>
+  <testcase name="mixedSampleNamespaceIsRejectedInsideProductionBatch" classname="com.socialpilot.app.data.repository.analytics.AnalyticsProjectorRegressionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

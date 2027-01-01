@@ -97,7 +97,7 @@ public final class SqlReplyStore {
     public com.socialpilot.app.data.repository.commentai.ReplySendResult receipt(String draftId,CommentContext context) {
         return transaction(db,()->{
             if(context==null||!authority.permits(context))return null;
-            try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT r.replyId,r.verification,a.state FROM reply_attempts a JOIN reply_drafts d ON d.draftId=a.draftId LEFT JOIN reply_receipts r ON r.attemptId=a.attemptId WHERE d.draftId=? AND d.contextJson=? ORDER BY a.rowid DESC LIMIT 1",new Object[]{draftId,gson.toJson(context)}))){
+            try(Cursor row=db.query(new SimpleSQLiteQuery("SELECT r.replyId,r.verification,a.state FROM reply_attempts a JOIN reply_drafts d ON d.draftId=a.draftId LEFT JOIN reply_receipts r ON r.attemptId=a.attemptId WHERE d.draftId=? AND d.contextJson=? AND a.state<>'REVOKED' ORDER BY a.rowid DESC LIMIT 1",new Object[]{draftId,gson.toJson(context)}))){
                 if(!row.moveToFirst())return null;
                 var outcome="SUCCESS".equals(row.getString(2))?com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.SUCCESS:com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.Outcome.UNKNOWN;
                 return new com.socialpilot.app.data.repository.commentai.ReplySendResult(outcome,row.isNull(0)?null:row.getString(0),row.isNull(1)?com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.NOT_CHECKED:com.socialpilot.app.data.repository.commentai.ReplyReadbackVerifier.Status.valueOf(row.getString(1)));
@@ -182,6 +182,18 @@ public final class SqlReplyStore {
             &&Objects.equals(identity.parentNativeId(),context.parentId)&&identity.nativeCommentId().equals(context.nativeCommentId);
     }
     /** Success means the dispatch state was committed. Caller may send once only after this method returns. */
+    void revokeBeforeStart(com.socialpilot.app.data.repository.commentai.CandidateReplyDispatcher.BeforeStart proof) {
+        Ticket ticket = proof.ticket;
+        if (!db.inTransaction() || ticket.casVersion()==Long.MAX_VALUE ||
+                update(db,"UPDATE reply_claims SET state='REVOKED',casVersion=casVersion+1 " +
+                        "WHERE actionKey=? AND currentAttemptId=? AND casVersion=? AND state='DISPATCHING'",
+                        ticket.actionKey(),ticket.attemptId(),ticket.casVersion())!=1 ||
+                update(db,"UPDATE reply_attempts SET state='REVOKED' WHERE attemptId=? AND actionKey=? " +
+                        "AND generation=? AND connectionRevision=? AND approvedHash=? AND state='DISPATCHING'",
+                        ticket.attemptId(),ticket.actionKey(),ticket.generation(),ticket.revision(),ticket.approvedHash())!=1)
+            throw new Conflict();
+    }
+
     public Ticket transition(Ticket ticket,ReplyDispatchFence.Event event) {
         try{return transaction(db,()-> {
             ReplyDispatchFence.State state;

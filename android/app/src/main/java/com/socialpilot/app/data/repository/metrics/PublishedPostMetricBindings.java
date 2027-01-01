@@ -16,6 +16,7 @@ public final class PublishedPostMetricBindings {
      * Production reads its journal; absent evidence remains UNVERIFIED. */
     public interface EvidenceSource {
         Evidence find(PostRequest request, PublishedPost post);
+        default EvidenceSource snapshot(String channelId) { return this; }
         EvidenceSource UNVERIFIED = (request, post) -> null;
     }
 
@@ -98,6 +99,36 @@ public final class PublishedPostMetricBindings {
         this.channels = Objects.requireNonNull(channels);
         this.posts = Objects.requireNonNull(posts);
         this.evidence = Objects.requireNonNull(evidence);
+    }
+
+    /** IO planning only: one ownership lookup per post, one durable journal snapshot per batch.
+     * Caller must recheck the pinned grant before enqueue; worker admission remains independent. */
+    public java.util.List<com.socialpilot.app.data.repository.metrics.MetricJob.PostTarget> admitted(
+            ChannelRepository.Snapshot current, String api,
+            java.util.List<com.socialpilot.app.data.repository.metrics.MetricJob.PostTarget> targets) {
+        var source = evidence.snapshot(current.info.channelId);
+        var roots = new java.util.HashMap<String, PublishedPostRepository.LookupResult>();
+        var result = new java.util.ArrayList<com.socialpilot.app.data.repository.metrics.MetricJob.PostTarget>();
+        String identity = current.verificationIdentity();
+        for (var target : targets) {
+            var lookup = roots.computeIfAbsent(target.postId(), id -> posts.lookupByExternalId(
+                    PublishedPostScope.from(current.info), id));
+            if (lookup.status == PublishedPostRepository.Status.STORAGE_ERROR)
+                throw new IllegalStateException("post binding storage unavailable");
+            if (lookup.status != PublishedPostRepository.Status.FOUND) continue;
+            var request = new PostRequest(ChannelMetricProvider.account(current.info), current.info.channelId,
+                    current.info.connectionRevision, current.info.externalAccountId, target.postId(), api,
+                    "admission-only", target.query(), target.period());
+            Evidence proof = source.find(request, lookup.post);
+            if (proof != null && request.sameTarget(proof.target) && lookup.post.id.equals(proof.localPostId)
+                    && lookup.post.ownershipEvidenceRef.equals(proof.ownershipEvidenceRef)
+                    && identity.equals(proof.grantIdentity)
+                    && sameCapability(proof.priorDecision, storedPostDecision(current))
+                    && proof.operation.availability == CapabilityAvailability.AVAILABLE
+                    && proof.metrics.values().stream().anyMatch(c -> c.availability == CapabilityAvailability.AVAILABLE))
+                result.add(target);
+        }
+        return java.util.List.copyOf(result);
     }
 
     /** A separate closure per read prevents concurrent queries from sharing a mutable target. */

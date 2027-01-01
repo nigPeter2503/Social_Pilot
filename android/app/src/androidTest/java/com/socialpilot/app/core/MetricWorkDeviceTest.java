@@ -32,6 +32,23 @@ import static com.socialpilot.app.data.remote.social.DeviceMetricFixture.SCOPE;
 public class MetricWorkDeviceTest {
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
 
+    @Test public void newlyAdmittedRevisionRetiresRememberedDailyWork() throws Exception {
+        var fixture=new DeviceMetricFixture(System::currentTimeMillis);
+        WorkManagerTestInitHelper.initializeTestWorkManager(context,new Configuration.Builder().setExecutor(new SynchronousExecutor()).build());
+        var work=new MetricCollectionWork(context,fixture.coordinator,System::currentTimeMillis);
+        var next=new Snapshot.Scope(SCOPE.platform(),SCOPE.account(),SCOPE.channelId(),SCOPE.externalAccountId(),8);
+        try {
+            work.scheduleDailyFollower(SCOPE,"v27.0").getResult().get(10,TimeUnit.SECONDS);
+            var manager=WorkManager.getInstance(context);
+            var old=manager.getWorkInfosForUniqueWork("daily/sp045/7/"+SCOPE.channelId()).get().get(0).getId();
+            work.scheduleDailyFollower(next,"v27.0").getResult().get(10,TimeUnit.SECONDS);
+            assertEquals(WorkInfo.State.CANCELLED,manager.getWorkInfoById(old).get().getState());
+            assertEquals(1,manager.getWorkInfosForUniqueWork("daily/sp045/8/"+SCOPE.channelId()).get().size());
+        } finally {work.cancel(SCOPE.channelId(),7).getResult().get(10,TimeUnit.SECONDS);
+            work.cancel(SCOPE.channelId(),8).getResult().get(10,TimeUnit.SECONDS);work.forgetDaily(SCOPE.channelId(),7);work.forgetDaily(SCOPE.channelId(),8);
+            WorkManagerTestInitHelper.closeWorkDatabase();}
+    }
+
     @Test public void dailyDispatchReusesDurableIdentityAndNextSlotCreatesFreshCollection() throws Exception {
         java.util.concurrent.atomic.AtomicLong time = new java.util.concurrent.atomic.AtomicLong(System.currentTimeMillis());
         DeviceMetricFixture fixture = new DeviceMetricFixture(time::get);

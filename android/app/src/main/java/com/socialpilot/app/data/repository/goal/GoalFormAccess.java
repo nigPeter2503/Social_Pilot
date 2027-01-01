@@ -44,7 +44,15 @@ public interface GoalFormAccess {
                 var listed = new java.util.ArrayList<SavedGoal>();
                 int unavailable = 0;
                 for (var goal : heads) {
-                    var sources = access.inputs().producer().read(goal);
+                    PersistedGoalReader.Sources sources;
+                    try {
+                        sources = access.inputs().producer().read(goal);
+                    } catch (SecurityException denied) {
+                        return new Listing(false, java.util.List.of());
+                    } catch (RuntimeException failedRead) {
+                        unavailable++;
+                        continue;
+                    }
                     var metadata = sources == null ? null : sources.metadata();
                     var scope = metadata == null ? null : metadata.scope();
                     // Missing producer data belongs to this goal. Known identity mismatches

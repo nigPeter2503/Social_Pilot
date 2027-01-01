@@ -1,0 +1,2 @@
+# Đối chiếu SP066
+[Ma trận IG-01–13](api-verification/instagram/verification-manifest.md) và [bàn giao](handoffs/tv4-coordination-sp066-2026-12-18.md) đủ để đề nghị chốt khảo sát #91 theo PR95. IG-01–11 có bằng chứng phản hồi gồm cả lỗi unsupported. Owner xác nhận binding IG-12 và hai mốc T1/T2 ngày 21/11/2026 cho IG-13. Cả hai lần có follower 1 và reach 0. Thiện đã ACK mapping. Không suy ra xu hướng tuần hoặc quyền production từ hai mẫu.

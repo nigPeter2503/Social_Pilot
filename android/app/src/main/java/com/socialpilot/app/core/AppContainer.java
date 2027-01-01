@@ -75,6 +75,8 @@ public final class AppContainer {
     public final DraftRepository drafts;
     public final BriefRepository briefs;
     public final MetricCollectionWork metrics;
+    public final MetricCollectionEntryPoints metricCollection;
+    public final MetricScheduleLifecycle metricSchedules;
     public final AnalyticsProductionFactory.Binding analytics;
     /** Shared production v7 store; provider requests still require current scoped capabilities. */
     public final RoomSnapshotDao snapshots;
@@ -202,13 +204,16 @@ public final class AppContainer {
             }
         });
         commentAccess = new ChannelCommentAccess(channels, new OkHttpClient());
-        metricAccess = new ChannelMetricProvider(channels, publishedPosts);
+        metricAccess = new ChannelMetricProvider(channels, publishedPosts, new OkHttpClient(),
+                commentNetwork::isOnline, System::currentTimeMillis);
         MetricCollectionCoordinator metricCollector = collector;
         if (metricCollector == null && snapshots != null) {
             metricCollector = new MetricCollectionCoordinator(snapshots, FollowerResult.Source.API_THAT,
                     metricAccess, System::currentTimeMillis, NetworkStatus.of(app)::isOnline, metricAccess::afterCommit);
         }
         metrics = new MetricCollectionWork(app, metricCollector, System::currentTimeMillis);
+        metricCollection = new MetricCollectionEntryPoints(channels,metricAccess,metrics);
+        metricSchedules = new MetricScheduleLifecycle(database,channels,metricCollection,metrics,io);
         AnalyticsProductionFactory.Provider provider = analyticsProvider == null
                 ? new com.socialpilot.app.data.repository.analytics.DefaultAnalyticsProvider() : analyticsProvider;
         analytics = AnalyticsProductionFactory.bind(database, channels,
@@ -265,6 +270,7 @@ public final class AppContainer {
         });
         facebookOAuth = new FacebookOAuthCoordinator(oauthStore, Executors.newSingleThreadExecutor(),
                 BuildConfig.OAUTH_API_BASE_URL);
+        metricSchedules.start();
     }
 
     private void retireMetrics(com.socialpilot.app.domain.contract.social.ConnectionLifecycle.Scope scope) {
@@ -282,6 +288,8 @@ public final class AppContainer {
                         com.socialpilot.app.domain.contract.social.Platform.valueOf(scope.platform),
                         scope.channelId, scope.connectionRevision),
                 () -> {
+                    com.socialpilot.app.data.local.report.SqlReportStore.deleteRetiredByRawChannel(
+                            database.getOpenHelper().getWritableDatabase(),scope.channelId,scope.connectionRevision);
                     com.socialpilot.app.data.local.goal.SqlGoalStore.deleteRetiredByRawChannel(
                             database.getOpenHelper().getWritableDatabase(),scope.channelId,scope.connectionRevision);
                     snapshots.deleteRetired(scope.platform, scope.channelId, scope.connectionRevision);

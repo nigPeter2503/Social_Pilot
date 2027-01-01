@@ -1,5 +1,7 @@
 # Shared reply candidate · SP-043 / SP-044 · 22/12/2026
 
+> Configuration followup29/12: corpus v3 priceRevision now matches the stored model registry, `gemini-3.5-flash-lite-standard-paid-2026-12-27`, as requested by M2. This is metadata consistency, not a fresh provider pricing verification or task permit. Corpus text/IDs/gold/split/smoke/caps and parent v2 bytes are unchanged; projectVerified/runAuthorized remain false, modelCalls/spend0 and AutoOFF. `node scripts/verify-tv4-m2-protocol.cjs` checks the registry revision/rates and existing corpus guards. Historical candidate/release statements below retain their original scope.
+
 Base #149 `890f8cc92042c255b4d1f76cbf222d8f9a51c53f`; quota/config/policy and regression fixtures from #151 `a75db5f2bce25cf5343d7d69518bc99cef0564a7`; ReplyBinding and isolated ReplyStores from #163 `dd907a85d3fb4c5731177e09d14eaf18d1cead4b`. Receipt-capable SqlReplyStore stays from #149. The copied classes remain attributed to those source heads; this branch adds the caller integration and corrections below.
 
 ## Resulting behavior

@@ -42,7 +42,7 @@ public final class PublicShareProductionReplayDeviceTest {
     private long from, through;
 
     private void load() throws Exception {
-        Assume.assumeTrue("Private QA package required; never run against a user installation", "com.socialpilot.app.sp046v8qa".equals(context.getPackageName()));
+        Assume.assumeTrue("Private QA package required; never run against a user installation", "com.socialpilot.app.qa.sp046v8qa".equals(context.getPackageName()));
         try (Reader input = new InputStreamReader(InstrumentationRegistry.getInstrumentation().getContext()
                 .getAssets().open("sp046-real-evidence/public-share-t1t2.json"), StandardCharsets.UTF_8)) {
             capture = JsonParser.parseReader(input).getAsJsonObject();

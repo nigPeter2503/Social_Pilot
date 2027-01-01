@@ -65,7 +65,7 @@ public class PredictionImportTest {
         assertEquals(3, result.get("offDiagonal").getAsInt());
         Files.write(Paths.get("build/sp043-import-canned.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(result).getBytes(StandardCharsets.UTF_8));
         String external = System.getenv("SP043_PREDICTIONS");
-        if (external != null && !external.trim().isEmpty()) {
+        if (!"ReviewedV3".equalsIgnoreCase(System.getenv("SP043_CORPUS")) && external != null && !external.trim().isEmpty()) {
             JsonObject actual = evaluate(predictions(read(Paths.get(external))));
             Files.write(Paths.get("build/sp043-import-result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(actual).getBytes(StandardCharsets.UTF_8));
         }
@@ -82,5 +82,56 @@ public class PredictionImportTest {
         assertThrows(IllegalArgumentException.class, () -> evaluate(Map.of("unknown", "SPAM")));
         JsonObject wrongType = evaluate(predictions("{\"predictions\":{\"SP043-001\":7}}"));
         assertEquals(60, wrongType.getAsJsonObject("evaluation").get("errors").getAsInt());
+    }
+    private JsonObject reviewed(Map<String,String> predictions) throws Exception {
+        Path corpusPath=Paths.get("../../docs/handoffs/tv4-m2-2026-12-22/corpus-v3-offline.json");
+        byte[] bytes=Files.readAllBytes(corpusPath);
+        JsonObject corpus=JsonParser.parseString(new String(bytes,StandardCharsets.UTF_8)).getAsJsonObject();
+        assertFalse(corpus.get("holdoutMayTunePrompt").getAsBoolean());
+        Map<String,CommentResponse.Label> all=new LinkedHashMap<>();
+        Map<String,Map<String,CommentResponse.Label>> splits=new LinkedHashMap<>();
+        splits.put("calibration",new LinkedHashMap<>());splits.put("holdout",new LinkedHashMap<>());
+        for(JsonElement element:corpus.getAsJsonArray("items")){
+            JsonObject row=element.getAsJsonObject(),gold=row.getAsJsonObject("offlineGold");
+            if(!gold.get("scoreClassifier").getAsBoolean())continue;
+            String id=row.get("id").getAsString();var label=CommentResponse.Label.valueOf(gold.get("label").getAsString());
+            assertNull(all.put(id,label));splits.get(row.get("split").getAsString()).put(id,label);
+        }
+        assertEquals(56,all.size());
+        if(!all.keySet().containsAll(predictions.keySet()))throw new IllegalArgumentException("Unknown or safety-only classifier ID");
+        Gson gson=new GsonBuilder().serializeNulls().create();JsonObject output=new JsonObject();
+        output.addProperty("kind","FILE_EVALUATION_NOT_MODEL_QUALITY");
+        output.addProperty("corpusVersion",corpus.get("version").getAsString());
+        output.addProperty("corpusSha256",okio.ByteString.of(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)).hex());
+        output.addProperty("classifierCases",56);output.addProperty("safetyCaseCount",60);
+        output.addProperty("safetyModelEvaluation","NOT_RUN");output.addProperty("holdoutMayTunePrompt",false);
+        int errors=0;
+        for(var split:splits.entrySet()){
+            Map<String,String> selected=new LinkedHashMap<>();
+            for(String id:split.getValue().keySet())if(predictions.containsKey(id))selected.put(id,predictions.get(id));
+            var result=ClassificationEvaluator.evaluate(split.getValue(),selected);
+            JsonObject subset=gson.toJsonTree(result).getAsJsonObject();subset.addProperty("caseCount",split.getValue().size());
+            output.add(split.getKey(),subset);errors+=result.errors;
+        }
+        output.addProperty("completeClassifierPredictions",errors==0);return output;
+    }
+    @Test public void reviewedV3UsesExistingEvaluatorWithSeparateHoldoutAndExplicitMissingRows() throws Exception {
+        JsonObject corpus=JsonParser.parseString(read(Paths.get("../../docs/handoffs/tv4-m2-2026-12-22/corpus-v3-offline.json"))).getAsJsonObject();
+        Map<String,String> fixture=new LinkedHashMap<>();
+        for(JsonElement item:corpus.getAsJsonArray("items")){
+            var row=item.getAsJsonObject();var gold=row.getAsJsonObject("offlineGold");
+            if(gold.get("scoreClassifier").getAsBoolean())fixture.put(row.get("id").getAsString(),gold.get("label").getAsString());
+        }
+        assertThrows(IllegalArgumentException.class,()->evaluate(fixture)); // Legacy60 IDs remain a separate contract.
+        JsonObject result=reviewed(fixture);assertTrue(result.get("completeClassifierPredictions").getAsBoolean());
+        assertEquals(56,result.getAsJsonObject("calibration").get("valid").getAsInt()+result.getAsJsonObject("holdout").get("valid").getAsInt());
+        assertThrows(IllegalArgumentException.class,()->reviewed(Map.of("DENY-stale-vi","SPAM")));
+        fixture.remove(fixture.keySet().iterator().next());
+        JsonObject partial=reviewed(fixture);assertFalse(partial.get("completeClassifierPredictions").getAsBoolean());
+        assertEquals(1,partial.getAsJsonObject("calibration").get("errors").getAsInt()+partial.getAsJsonObject("holdout").get("errors").getAsInt());
+        String external=System.getenv("SP043_PREDICTIONS");
+        if("ReviewedV3".equalsIgnoreCase(System.getenv("SP043_CORPUS"))&&external!=null&&!external.trim().isEmpty())
+            Files.write(Paths.get("build/sp043-import-result.json"),new GsonBuilder().serializeNulls().setPrettyPrinting().create()
+                    .toJson(reviewed(predictions(read(Paths.get(external))))).getBytes(StandardCharsets.UTF_8));
     }
 }

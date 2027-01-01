@@ -11,6 +11,7 @@ final class ChannelCapabilityState {
     final List<ChannelCapability> capabilities;
     String postEvidence;
     String postDecisionRef;
+    InitialFollowerProbeState initialFollowerProbe;
 
     ChannelCapabilityState(String json) {
         JsonElement root = JsonParser.parseString(json);
@@ -25,6 +26,10 @@ final class ChannelCapabilityState {
             values = envelope.getAsJsonArray("capabilities");
             postEvidence = envelope.getAsJsonArray("postMetricEvidence").toString();
             postDecisionRef = envelope.has("postDecisionRef") ? envelope.get("postDecisionRef").getAsString() : null;
+            if (envelope.has("initialFollowerProbe")) {
+                var probe = gson.fromJson(envelope.get("initialFollowerProbe"), InitialFollowerProbeState.class);
+                initialFollowerProbe = new InitialFollowerProbeState(probe.attemptId(), probe.status(), probe.retryAfterAt());
+            }
         }
         capabilities = new ArrayList<>();
         for (JsonElement value : values) {
@@ -34,12 +39,13 @@ final class ChannelCapabilityState {
     }
 
     String encode() {
-        if ("[]".equals(postEvidence) && postDecisionRef == null) return gson.toJson(capabilities);
+        if ("[]".equals(postEvidence) && postDecisionRef == null && initialFollowerProbe == null) return gson.toJson(capabilities);
         JsonObject envelope = new JsonObject();
         envelope.addProperty("formatVersion", 1);
         envelope.add("capabilities", gson.toJsonTree(capabilities));
         envelope.add("postMetricEvidence", JsonParser.parseString(postEvidence).getAsJsonArray());
         if (postDecisionRef != null) envelope.addProperty("postDecisionRef", postDecisionRef);
+        if (initialFollowerProbe != null) envelope.add("initialFollowerProbe", gson.toJsonTree(initialFollowerProbe));
         return envelope.toString();
     }
 }
