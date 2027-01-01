@@ -1,5 +1,7 @@
 # Kiến trúc SocialPilot
 
+> **[Bàn giao TV4 ngày 01/01/2027](handoffs/tv4-2027-01-01.md)** · Minh giao Nghị toàn quyền thao tác thật trên Facebook Page và Instagram Professional của đồ án. Nghị tự quyết nội dung và xác nhận từng đích. Xem biên bản để tra điều kiện UTC, AI và phần việc còn lại của Đạt, Thiện. Quyết định này thay các yêu cầu cũ về việc xin Minh duyệt từng lượt.
+
 Android Java/XML → ViewModel/LiveData → nghiệp vụ Java → Repository → Room/API.
 ExecutorService dùng chung cho tác vụ nền trong process. WorkManager dành cho công việc bền vững có thể trì hoãn.
 AI gọi trực tiếp từ thiết bị đến provider. Backend Spring Boot phục vụ OAuth có client secret.
@@ -9,7 +11,7 @@ không tự chứng minh clock tin cậy hoặc cho phép gửi. Hợp đồng v
 [backend UTC](backend-utc-contract.md).
 
 Hiện đã nối luồng topic → kiểm tra → lưu Room → quan sát danh sách. Room chưa chứa key/token.
-Các interface trong domain/contract là điểm mở rộng, chưa có thực thi AI, đăng bài, ngân sách hoặc đồng bộ.
+Tại main 40c4f808, AppContainer đã nối dịch vụ AI, adapter đăng bài, đồng bộ comment và collector số liệu. AppDatabase dùng Room 14 với migration Goal và Report. Reply vẫn thiếu authority, draft và sender thực. Hai hàm bindGoalConsumer và bindReportConsumer chưa được gọi trong production. Clock và khóa dùng chung đang ở PR #219. Giữ riêng trạng thái có code và kết quả kiểm thử trên thiết bị.
 
 Hợp đồng social v1 (SP-009) có DTO kênh/capability, request/result đăng, lỗi chuẩn hóa và DTO OAuth đồng bộ Android/backend. Xem [hợp đồng social](social-contract.md) cho ví dụ, ràng buộc phiên, ownership và ca kiểm chứng. Các interface chưa thay thế adapter đăng bài production hoặc queue. SP-010 đã ghi nhận callback/handoff Facebook trên điện thoại thật và một bài Page qua Graph API Explorer. State/replay, TTL và race có test hồi quy với provider giả; vòng đời token và publish từ app vẫn chưa nghiệm thu.
 

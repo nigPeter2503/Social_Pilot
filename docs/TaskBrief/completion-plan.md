@@ -1,5 +1,7 @@
 # SocialPilot · Kế hoạch hoàn thiện 44 yêu cầu
 
+> **[Bàn giao TV4 ngày 01/01/2027](../handoffs/tv4-2027-01-01.md)** · Minh giao Nghị toàn quyền thao tác thật trên Facebook Page và Instagram Professional của đồ án. Nghị tự quyết nội dung và xác nhận từng đích. Xem biên bản để tra điều kiện UTC, AI và phần việc còn lại của Đạt, Thiện. Quyết định này thay các yêu cầu cũ về việc xin Minh duyệt từng lượt. Các số lượng issue, PR và lịch bên dưới thuộc mốc 17/12.
+
 [SP-055 · Điều phối và theo dõi trở ngại](https://github.com/nigPeter2503/Social_Pilot/issues/57) · [Project 5](https://github.com/users/nigPeter2503/projects/5) · [Proposal §5.1](../SocialPilot_Proposal_Java.md) · [Ma trận](../requirements.md) · [Quy trình](../../CONTRIBUTING.md)
 
 **Mốc rà soát 17/12/2026, UTC+7** · [main 3829250c](https://github.com/nigPeter2503/Social_Pilot/tree/3829250c3d3a2b753ad76f63c6b0456fb9c61c50). Kế hoạch tiếp nối [đợt 24/11–03/12](W4-W5/week-4-5-taskbrief.md). Mốc 03/12 đã qua. Ngày 1 là ngày làm việc đầu tiên nhóm thống nhất bắt đầu. Các hạn dưới đây là đề xuất, chưa có hạn chính thức mới.
