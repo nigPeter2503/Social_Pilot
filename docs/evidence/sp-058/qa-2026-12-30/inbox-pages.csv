@@ -1,0 +1,3 @@
+"case_id","worker_id","attempt","ui_closed_at","worker_started_at","worker_finished_at","platform","channel_id","revision","native_post_id","page","cursor_in_hash","cursor_out_hash","cursor_evidence_ref","expected_top_level_id_set","actual_top_level_id_set","terminal_page","sync_before_page","sync_after_page","refresh_dedup_count","handled_state_unchanged","result","evidence","worker_enqueued_at","worker_state","process_id"
+"INBOX-BG-PAGES-vi","","","","","","","","","","","","","","","","","","","","","BLOCKED","","","",""
+"INBOX-BG-PAGES-en","","","","","","","","","","","","","","","","","","","","","BLOCKED","","","",""

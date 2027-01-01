@@ -1,0 +1,1 @@
+PASS: corpus 60 safety / 56 classification; 40/20 unchanged; 8 smoke IDs; caps and live gates retained

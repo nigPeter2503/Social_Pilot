@@ -1,0 +1,1 @@
+PASS: LF and CRLF; real edits rejected on both; true duplicate rejected; references accepted; seven historical scripts explicitly not run. Fixtures: C:\Users\tdo60\AppData\Local\Temp\sp056-portability-Ec8EIJ

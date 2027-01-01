@@ -1,0 +1,18 @@
+{
+  "commitments": 44,
+  "B": 33,
+  "N": 11,
+  "optional": 2,
+  "counts": {
+    "MỘT_PHẦN": 19,
+    "CHƯA_KẾT_LUẬN": 20,
+    "BỊ_CHẶN": 5
+  },
+  "total": 44,
+  "locked": false
+}
+{"status":"PASS","sources":6,"preservedEvidence":49,"totalEvidence":76,"storyboardSteps":44,"products":8,"rc":null,"locked":false,"video":"NOT_RECORDED","accepted":0}
+{"status":"PASS","preservedEvidence":55,"totalEvidence":60,"unchangedRows":46,"fixEvidence":5,"accepted":0,"rc":null,"locked":false,"video":"NOT_RECORDED"}
+{"status":"PASS","preservedEvidence":60,"totalEvidence":65,"unchangedRows":46,"branches":5,"deviceApis":[23,36],"acceptance":false,"rc":null,"locked":false,"video":"NOT_RECORDED"}
+Continuation packet: hashes, source links, local links, duplicates and acceptance guards PASS
+Execution followup PASS:15 pinned source/hash/link/count/null/gate captures;LF+CRLF;real edits and duplicates rejected;exact-head CI and publication boundary.
